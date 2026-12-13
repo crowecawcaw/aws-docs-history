@@ -171,7 +171,9 @@ To enable HTTPS, your web server application (NGINX or Apache) needs a private k
 #### Generate a private key
 <a name="ssl-offload-generate-private-key"></a>
 
-This section shows you how to generate a keypair using the [CloudHSM CLI](cloudhsm_cli.md). Once you have a key pair generated inside the HSM, you can export it as a fake PEM file and generate the corresponding certificate. <a name="ssl-offload-generate-private-key-prerequisites"></a>
+This section shows you how to generate a keypair using the [CloudHSM CLI](cloudhsm_cli.md). Once you have a key pair generated inside the HSM, you can export it as a fake PEM file and generate the corresponding certificate. 
+
+<a name="ssl-offload-generate-private-key-prerequisites"></a>
 
 **Install and configure the CloudHSM CLI**
 
@@ -434,13 +436,17 @@ In a production environment, you typically use a certificate authority (CA) to c
 As an alternative to using a CA, you can use the AWS CloudHSM OpenSSL Dynamic Engine to create a self-signed certificate. Self-signed certificates are not trusted by browsers and should not be used in production environments. They can be used in test environments. 
 
 **Warning**  
-Self-signed certificates should be used in a test environment only. For a production environment, use a more secure method such as a certificate authority to create a certificate. <a name="ssl-offload-generate-certificate-prerequisites"></a>
+Self-signed certificates should be used in a test environment only. For a production environment, use a more secure method such as a certificate authority to create a certificate. 
+
+<a name="ssl-offload-generate-certificate-prerequisites"></a>
 
 **Install and configure the OpenSSL Dynamic Engine**
 
 1. Connect to your client instance.
 
-1. [Install the OpenSSL Dynamic Engine for AWS CloudHSM Client SDK 5](openssl5-install.md)<a name="ssl-offload-generate-certificate-steps"></a>
+1. [Install the OpenSSL Dynamic Engine for AWS CloudHSM Client SDK 5](openssl5-install.md)
+
+<a name="ssl-offload-generate-certificate-steps"></a>
 
 **Generate a certificate**
 
@@ -483,7 +489,9 @@ Complete the steps from one of the following sections.
 ### Configure NGINX web server
 <a name="ssl-offload-nginx"></a>
 
-Use this section to configure NGINX on supported platforms.<a name="update-web-server-config-nginx"></a>
+Use this section to configure NGINX on supported platforms.
+
+<a name="update-web-server-config-nginx"></a>
 
 **To update the web server configuration for NGINX**
 
@@ -1279,7 +1287,9 @@ After you update your web server configuration, go to [Step 4: Enable HTTPS traf
 ### Configure Apache web server
 <a name="ssl-offload-apache"></a>
 
- Use this section to configure Apache on supported platforms. <a name="update-web-server-config-apache"></a>
+ Use this section to configure Apache on supported platforms. 
+
+<a name="update-web-server-config-apache"></a>
 
 **To update the web server configuration for Apache**
 

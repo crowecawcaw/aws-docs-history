@@ -116,7 +116,9 @@ As an alternative to using a CA, you can use the KeyTool to create a self-signed
 **Warning**  
 Self-signed certificates should be used in a test environment only. For a production environment, use a more secure method, such as a certificate authority to create a certificate.
 
-**Topics**<a name="jsse-ssl-procedure-offload-generate-certificate"></a>
+**Topics**
+
+<a name="jsse-ssl-procedure-offload-generate-certificate"></a>
 
 **Generate a certificate**
 
@@ -131,7 +133,9 @@ Self-signed certificates should be used in a test environment only. For a produc
            -keypass {{<KEY PASSWORD>}} -storepass {{<KEYSTORE PASSWORD>}}
    ```
 **Note**  
-The output file of the certificate signing request is `certreq.csr`.<a name="jsse-ssl-procedure-offload-sign-certificate"></a>
+The output file of the certificate signing request is `certreq.csr`.
+
+<a name="jsse-ssl-procedure-offload-sign-certificate"></a>
 
 **Sign a certificate**
 + After replacing the {{<VARIABLES>}} below with your specific data, run the following command to sign your CSR with your private key on your HSM. This creates a self-signed certificate.
@@ -143,7 +147,9 @@ The output file of the certificate signing request is `certreq.csr`.<a name="jss
       -keystore jsse_keystore.keystore
   ```
 **Note**  
-`certificate.crt` is the signed certificate that uses the alias’s private key.<a name="jsse-ssl-procedure-offload-import-certificate"></a>
+`certificate.crt` is the signed certificate that uses the alias’s private key.
+
+<a name="jsse-ssl-procedure-offload-import-certificate"></a>
 
 **Import a certificate in Keystore**
 + After replacing the {{<VARIABLES>}} below with your specific data, run the following command to import a signed certificate as a trusted certificate. This step will store the certificate in the keystore entry identified by alias.
@@ -153,7 +159,9 @@ The output file of the certificate signing request is `certreq.csr`.<a name="jss
       -file certificate.crt -storetype CLOUDHSM \
       -v -J-classpath '-J$JAVA_LIB/*:/opt/cloudhsm/java/*:./*' \
       -keypass {{<KEY PASSWORD>}} -storepass {{<KEYSTORE_PASSWORD>}}
-  ```<a name="jsse-ssl-procedure-offload-convert-certificate"></a>
+  ```
+
+<a name="jsse-ssl-procedure-offload-convert-certificate"></a>
 
 **Convert a certificate to a PEM**
 + Run following command to convert the signed certificate file (`.crt`) to a PEM. The PEM file will be used to send the request from the http client.
@@ -167,7 +175,9 @@ After you complete these steps, go to [Step 3: Configure the web server](#third-
 ## Step 3: Configure the Tomcat web server
 <a name="third-offload-linux-jsse-config"></a>
 
-Update your web server software's configuration to use the HTTPS certificate and corresponding PEM file that you created in the previous step. Remember to backup your existing certificates and keys before you start. This will finish setting up your Linux web server software for SSL/TLS offload with AWS CloudHSM. For more information, refer to the [Apache Tomcat 9 Configuration Reference](https://tomcat.apache.org/tomcat-9.0-doc/config/http.html).<a name="jsse-config-stop-server"></a>
+Update your web server software's configuration to use the HTTPS certificate and corresponding PEM file that you created in the previous step. Remember to backup your existing certificates and keys before you start. This will finish setting up your Linux web server software for SSL/TLS offload with AWS CloudHSM. For more information, refer to the [Apache Tomcat 9 Configuration Reference](https://tomcat.apache.org/tomcat-9.0-doc/config/http.html).
+
+<a name="jsse-config-stop-server"></a>
 
 **Stop the server**
 + After replacing the {{<VARIABLES>}} below with your specific data, run following command to stop Tomcat Server before updating configuration
@@ -175,7 +185,9 @@ Update your web server software's configuration to use the HTTPS certificate and
   ```
   $ /{{<TOMCAT DIRECTORY>}}/bin/shutdown.sh
   ```
-  + **{{<TOMCAT DIRECTORY>}}**: Your Tomcat installation directory.<a name="jsse-config-update-class-path"></a>
+  + **{{<TOMCAT DIRECTORY>}}**: Your Tomcat installation directory.
+
+<a name="jsse-config-update-class-path"></a>
 
 **Update the Tomcat classpath**
 
@@ -190,7 +202,9 @@ Update your web server software's configuration to use the HTTPS certificate and
            {{<JAVA LIBRARY>}}"'\/*:\/opt\/cloudhsm\/java\/*:.\/*@' {{<TOMCAT PATH>}} /bin/catalina.sh
    ```
    + **{{<JAVA LIBRARY>}}**: Java JRE Library location.
-   + **{{<TOMCAT PATH>}}**: Tomcat installation folder.<a name="jsse-config-add-https"></a>
+   + **{{<TOMCAT PATH>}}**: Tomcat installation folder.
+
+<a name="jsse-config-add-https"></a>
 
 **Add an HTTPS connector in the server configuration.**
 
@@ -208,7 +222,9 @@ Update your web server software's configuration to use the HTTPS certificate and
    + **{{<KEYSTORE PASSWORD>}}**: This is the password for your local keystore file.
    + **{{<KEY PASSWORD>}}**: We store reference to your key in the local keystore file, and this password protects that local reference.
    + **{{<UNIQUE ALIAS FOR KEYS>}}**: This is used to uniquely identify your key on the HSM. This alias will be set as the LABEL attribute for the key.
-   + **{{<TOMCAT PATH>}}**: The path to your Tomcat folder.<a name="jsse-config-start-server"></a>
+   + **{{<TOMCAT PATH>}}**: The path to your Tomcat folder.
+
+<a name="jsse-config-start-server"></a>
 
 **Start Server**
 + After replacing the {{<VARIABLES>}} below with your specific data, use the following command to start Tomcat Server:

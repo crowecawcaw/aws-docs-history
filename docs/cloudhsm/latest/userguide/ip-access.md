@@ -56,9 +56,9 @@ For example, below policy identifies allowed IPv4 address ranges `192.0.2.0.*` a
         "Resource": "*",
         "Condition": {
             "NotIpAddress": {
-                "*aws:SourceIp*": [
-                    "*192.0.2.0/24*",
-                    "*203.0.113.0/24*"
+                "aws:SourceIp": [
+                    "192.0.2.0/24",
+                    "203.0.113.0/24"
                 ]
             },
             "Bool": {

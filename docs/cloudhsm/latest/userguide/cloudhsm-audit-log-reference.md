@@ -7,60 +7,58 @@ AWS CloudHSM records HSM management commands in audit log events. Each event has
 The following table defines the `Opcode` values in an AWS CloudHSM audit log.
 
 
-| Operation Code (Opcode) | Description | 
-| --- |--- |
-| **User Login**: These events include the user name and user type | 
-| --- |
-| CN\_LOGIN (0xd) | [User login](cloudhsm_mgmt_util-loginLogout.md) | 
-| CN\_LOGOUT (0xe) | [User logout](cloudhsm_mgmt_util-loginLogout.md) | 
-| CN\_APP\_FINALIZE | The connection with the HSM was closed. Any session keys or quorum tokens from this connection were deleted. | 
-| CN\_CLOSE\_SESSION | The session with the HSM was closed. Any session keys or quorum tokens from this session were deleted. | 
-| **User Management**: These events include the user name and user type | 
-| --- |
-| CN\_CREATE\_USER (0x3) | [Create a crypto user (CU)](cloudhsm_mgmt_util-createUser.md) | 
-| CN\_CREATE\_CO | [Create a crypto officer (CO)](cloudhsm_mgmt_util-createUser.md) | 
-| CN\_DELETE\_USER | [Delete a user](cloudhsm_mgmt_util-deleteUser.md) | 
-| CN\_CHANGE\_PSWD | [Change a user password](cloudhsm_mgmt_util-changePswd.md) | 
-| CN\_SET\_M\_VALUE | Set [quorum authentication](quorum-auth-chsm-cli.md) (M of N) for a user action | 
-| CN\_APPROVE\_TOKEN | Approve a [quorum authentication](quorum-auth-chsm-cli.md) token for a user action | 
-| CN\_DELETE\_TOKEN | Delete one or more [quorum tokens](quorum-auth-chsm-cli.md) | 
-| CN\_GET\_TOKEN | Request a signing token to initiate a [quorum operation](quorum-auth-chsm-cli.md) | 
-| **Key Management**: These events include the key handle | 
-| --- |
-| CN\_GENERATE\_KEY | [Generate a symmetric key](key_mgmt_util-genSymKey.md) | 
-| CN\_GENERATE\_KEY\_PAIR (0x19) | Generate an asymmetric key pair | 
-| CN\_CREATE\_OBJECT | Import a public key (without wrapping) | 
-| CN\_MODIFY\_OBJECT | Set a key attribute | 
-| CN\_DESTROY\_OBJECT (0x11) | Deletion of a [session key](https://docs.aws.amazon.com/cloudhsm/latest/userguide/manage-key-sync.html#concepts-key-sync) | 
-| CN\_TOMBSTONE\_OBJECT | Deletion of a [token key](https://docs.aws.amazon.com/cloudhsm/latest/userguide/manage-key-sync.html#concepts-key-sync) | 
-| CN\_SHARE\_OBJECT | [Share or unshare a key](cloudhsm_mgmt_util-shareKey.md) | 
-| CN\_WRAP\_KEY | Export an encrypted copy of a key ([wrapKey](key_mgmt_util-wrapKey.md)) | 
-| CN\_UNWRAP\_KEY | Import an encrypted copy of a key ([unwrapKey](key_mgmt_util-unwrapKey.md)) | 
-| CN\_DERIVE\_KEY | Derive a symmetric key from an existing key | 
-| CN\_NIST\_AES\_WRAP | Encrypt or decrypt a key with an AES key | 
-| CN\_INSERT\_MASKED\_OBJECT\_USER | Insert an encrypted key with attributes from another HSM in the cluster. | 
-| CN\_EXTRACT\_MASKED\_OBJECT\_USER | Wraps/encrypts a key with attributes from the HSM to be sent to another HSM in the cluster. | 
-| **Session Management** | 
-| --- |
-| CN\_ENCRYPT\_SESSION\_V2 (0x107) | Establishes an authenticated end-to-end encrypted session. | 
-| END\_MARKER\_OPCODE (0xffff) | Inserts an end-marker in the audit logs buffer indicating no more loggable commands are allowed on the HSM | 
-| **Back up HSMs** | 
-| --- |
-| CN\_BACKUP\_BEGIN | Begin the backup process | 
-| CN\_BACKUP\_END | Completed the backup process | 
-| CN\_RESTORE\_BEGIN | Begin restoring from a backup | 
-| CN\_RESTORE\_END | Completed the restoration process from a backup | 
-| **Certificate-Based Authentication** | 
-| --- |
-| CN\_CERT\_AUTH\_STORE\_CERT | Stores the cluster certificate | 
-| **HSM Instance Commands** | 
-| --- |
-| CN\_INIT\_TOKEN (0x1) | Start the HSM initialization process | 
-| CN\_INIT\_DONE | The HSM initialization process has finished | 
-| CN\_GEN\_KEY\_ENC\_KEY | Generate a key encryption key (KEK) | 
-| CN\_GEN\_PSWD\_ENC\_KEY (0x1d) | Generate a password encryption key (PEK) | 
-| **HSM crypto commands** | 
-| --- |
-| CN\_FIPS\_RAND | Generate a FIPS-compliant random number[1](#hsm-audit-log-note-1) | 
+<table>
+<thead>
+  <tr><th>Operation Code (Opcode)</th><th>Description</th></tr>
+</thead>
+<tbody>
+  <tr><th colspan="2"><b>User Login</b>: These events include the user name and user type</th></tr>
+  <tr><td><code>CN_LOGIN (0xd)</code></td><td><a href="cloudhsm_mgmt_util-loginLogout.md">User login</a></td></tr>
+  <tr><td><code>CN_LOGOUT (0xe)</code></td><td><a href="cloudhsm_mgmt_util-loginLogout.md">User logout</a></td></tr>
+  <tr><td><code>CN_APP_FINALIZE</code></td><td>The connection with the HSM was closed. Any session keys or quorum tokens from this connection were deleted.</td></tr>
+  <tr><td><code>CN_CLOSE_SESSION</code></td><td>The session with the HSM was closed. Any session keys or quorum tokens from this session were deleted.</td></tr>
+  <tr><th colspan="2"><b>User Management</b>: These events include the user name and user type</th></tr>
+  <tr><td><code>CN_CREATE_USER (0x3)</code></td><td><a href="cloudhsm_mgmt_util-createUser.md">Create a crypto user (CU)</a></td></tr>
+  <tr><td><code>CN_CREATE_CO</code></td><td><a href="cloudhsm_mgmt_util-createUser.md">Create a crypto officer (CO)</a></td></tr>
+  <tr><td><code>CN_DELETE_USER</code></td><td><a href="cloudhsm_mgmt_util-deleteUser.md">Delete a user</a></td></tr>
+  <tr><td><code>CN_CHANGE_PSWD</code></td><td><a href="cloudhsm_mgmt_util-changePswd.md">Change a user password</a></td></tr>
+  <tr><td><code>CN_SET_M_VALUE</code></td><td>Set <a href="quorum-auth-chsm-cli.md">quorum authentication</a> (M of N) for a user action</td></tr>
+  <tr><td><code>CN_APPROVE_TOKEN</code></td><td>Approve a <a href="quorum-auth-chsm-cli.md">quorum authentication</a> token for a user action</td></tr>
+  <tr><td><code>CN_DELETE_TOKEN</code></td><td>Delete one or more <a href="quorum-auth-chsm-cli.md">quorum tokens</a></td></tr>
+  <tr><td><code>CN_GET_TOKEN</code></td><td>Request a signing token to initiate a <a href="quorum-auth-chsm-cli.md">quorum operation</a></td></tr>
+  <tr><th colspan="2"><b>Key Management</b>: These events include the key handle</th></tr>
+  <tr><td><code>CN_GENERATE_KEY</code></td><td><a href="key_mgmt_util-genSymKey.md">Generate a symmetric key</a></td></tr>
+  <tr><td><code>CN_GENERATE_KEY_PAIR (0x19)</code></td><td>Generate an asymmetric key pair</td></tr>
+  <tr><td><code>CN_CREATE_OBJECT</code></td><td>Import a public key (without wrapping)</td></tr>
+  <tr><td><code>CN_MODIFY_OBJECT</code></td><td>Set a key attribute</td></tr>
+  <tr><td><code>CN_DESTROY_OBJECT (0x11)</code></td><td>Deletion of a <a href="https://docs.aws.amazon.com/cloudhsm/latest/userguide/manage-key-sync.html#concepts-key-sync">session key</a></td></tr>
+  <tr><td><code>CN_TOMBSTONE_OBJECT</code></td><td>Deletion of a <a href="https://docs.aws.amazon.com/cloudhsm/latest/userguide/manage-key-sync.html#concepts-key-sync">token key</a></td></tr>
+  <tr><td><code>CN_SHARE_OBJECT</code></td><td><a href="cloudhsm_mgmt_util-shareKey.md">Share or unshare a key</a></td></tr>
+  <tr><td><code>CN_WRAP_KEY</code></td><td>Export an encrypted copy of a key (<a href="key_mgmt_util-wrapKey.md">wrapKey</a>)</td></tr>
+  <tr><td><code>CN_UNWRAP_KEY</code></td><td>Import an encrypted copy of a key (<a href="key_mgmt_util-unwrapKey.md">unwrapKey</a>)</td></tr>
+  <tr><td><code>CN_DERIVE_KEY</code></td><td>Derive a symmetric key from an existing key</td></tr>
+  <tr><td><code>CN_NIST_AES_WRAP</code></td><td>Encrypt or decrypt a key with an AES key</td></tr>
+  <tr><td><code>CN_INSERT_MASKED_OBJECT_USER</code></td><td>Insert an encrypted key with attributes from another HSM in the cluster.</td></tr>
+  <tr><td><code>CN_EXTRACT_MASKED_OBJECT_USER</code></td><td>Wraps/encrypts a key with attributes from the HSM to be sent to another HSM in the cluster.</td></tr>
+  <tr><th colspan="2"><b>Session Management</b></th></tr>
+  <tr><td><code>CN_ENCRYPT_SESSION_V2 (0x107)</code></td><td>Establishes an authenticated end-to-end encrypted session.</td></tr>
+  <tr><td><code>END_MARKER_OPCODE (0xffff)</code></td><td>Inserts an end-marker in the audit logs buffer indicating no more loggable commands are allowed on the HSM</td></tr>
+  <tr><th colspan="2"><b>Back up HSMs</b></th></tr>
+  <tr><td><code>CN_BACKUP_BEGIN</code></td><td>Begin the backup process</td></tr>
+  <tr><td><code>CN_BACKUP_END</code></td><td>Completed the backup process</td></tr>
+  <tr><td><code>CN_RESTORE_BEGIN</code></td><td>Begin restoring from a backup</td></tr>
+  <tr><td><code>CN_RESTORE_END</code></td><td>Completed the restoration process from a backup</td></tr>
+  <tr><th colspan="2"><b>Certificate-Based Authentication</b></th></tr>
+  <tr><td><code>CN_CERT_AUTH_STORE_CERT</code></td><td>Stores the cluster certificate</td></tr>
+  <tr><th colspan="2"><b>HSM Instance Commands</b></th></tr>
+  <tr><td><code>CN_INIT_TOKEN (0x1)</code></td><td>Start the HSM initialization process</td></tr>
+  <tr><td><code>CN_INIT_DONE</code></td><td>The HSM initialization process has finished</td></tr>
+  <tr><td><code>CN_GEN_KEY_ENC_KEY</code></td><td>Generate a key encryption key (KEK)</td></tr>
+  <tr><td><code>CN_GEN_PSWD_ENC_KEY (0x1d)</code></td><td>Generate a password encryption key (PEK)</td></tr>
+  <tr><th colspan="2"><b>HSM crypto commands</b></th></tr>
+  <tr><td><code>CN_FIPS_RAND</code></td><td>Generate a FIPS-compliant random number<sup><a href="#hsm-audit-log-note-1">1</a></sup></td></tr>
+</tbody>
+</table>
+
 
 [1] Only gets logged for hsm1.medium clusters.

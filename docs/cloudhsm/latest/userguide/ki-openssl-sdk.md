@@ -15,7 +15,9 @@ These are the known issues for OpenSSL Dynamic Engine for AWS CloudHSM.
 + [Issue: SSL/TLS offload fails with ECDSA cipher suites in TLS 1.0 and TLS 1.1 starting with SDK 5.16](#ki-openssl-8)
 
 ## Issue: You cannot install AWS CloudHSM OpenSSL Dynamic Engine on RHEL 6 and CentOS6
-<a name="ki-openssl-1"></a><a name="openssl-default-version"></a>
+<a name="ki-openssl-1"></a>
+
+<a name="openssl-default-version"></a>
 + **Impact: **The OpenSSL Dynamic Engine only [supports OpenSSL 1.0.2[f\+]](client-supported-platforms.md). By default, RHEL 6 and CentOS 6 ship with OpenSSL 1.0.1.
 + **Workaround: ** Upgrade the OpenSSL library on RHEL 6 and CentOS 6 to version 1.0.2[f\+].
 

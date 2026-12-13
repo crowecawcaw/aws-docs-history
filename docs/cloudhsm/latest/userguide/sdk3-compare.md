@@ -45,7 +45,9 @@ The JCE provider is a Linux only component that matches Linux base support. For 
 + For Client SDK 3 requires OpenJDK 1.8 
 
 ## OpenSSL Dynamic Engine
-<a name="sdk3-support-openssl"></a><a name="openssl-collapse"></a>
+<a name="sdk3-support-openssl"></a>
+
+<a name="openssl-collapse"></a>
 
 The AWS CloudHSM OpenSSL Dynamic Engine allows you to offload cryptographic operations to your CloudHSM cluster through the OpenSSL API.
 + For Client SDK 3, the OpenSSL Dynamic Engine is Linux only component that does *not* match Linux base support. See the exclusions below. 

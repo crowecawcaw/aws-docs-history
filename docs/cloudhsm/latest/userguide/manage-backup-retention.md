@@ -35,7 +35,9 @@ The following table describes how to set the backup retention.
 
 1. In **Backup retention period (in days)**, type a value between 7 and 379 days.
 
-1. Choose **Change backup retention period**.<a name="exclude-backups-console-proc"></a>
+1. Choose **Change backup retention period**.
+
+<a name="exclude-backups-console-proc"></a>
 
 **To exclude or include a backup from backup retention policy (console)**
 
