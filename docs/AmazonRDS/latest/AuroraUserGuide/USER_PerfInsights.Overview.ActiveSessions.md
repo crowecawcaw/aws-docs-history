@@ -85,6 +85,9 @@ Wait events vary by DB engine:
 + For a list of common wait events for Aurora PostgreSQL, see [Amazon Aurora PostgreSQL wait events](AuroraPostgreSQL.Reference.Waitevents.md). To learn how to tune using these wait events, see [Tuning with wait events for Aurora PostgreSQL](AuroraPostgreSQL.Tuning.md).
 + For information about all PostgreSQL wait events, see [The Statistics Collector > Wait Event tables](https://www.postgresql.org/docs/current/monitoring-stats.html#WAIT-EVENT-TABLE) in the PostgreSQL documentation.
 
+**Note**  
+For Aurora MySQL, Database Insights uses prepared statements to collect monitoring information. If you set the `max_prepared_stmt_count` parameter to `0` or to a very low value, Database Insights might not collect all monitoring information.
+
 ### Top SQL
 <a name="USER_PerfInsights.Overview.ActiveSessions.top-sql"></a>
 

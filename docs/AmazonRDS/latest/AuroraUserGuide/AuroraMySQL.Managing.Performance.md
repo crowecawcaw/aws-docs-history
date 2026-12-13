@@ -13,7 +13,9 @@ You can scale your Aurora MySQL DB cluster by modifying the DB instance class fo
 We recommend using the T DB instance classes only for development and test servers, or other non-production servers. For more details on the T instance classes, see [Using T instance classes for development and testing](AuroraMySQL.BestPractices.Performance.md#AuroraMySQL.BestPractices.T2Medium).
 
 ## Maximum connections to an Aurora MySQL DB instance
-<a name="AuroraMySQL.Managing.MaxConnections"></a><a name="max_connections"></a>
+<a name="AuroraMySQL.Managing.MaxConnections"></a>
+
+<a name="max_connections"></a>
 
 The maximum number of connections allowed to an Aurora MySQL DB instance is determined by the `max_connections` parameter in the instance-level parameter group for the DB instance.
 

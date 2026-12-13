@@ -1,6 +1,7 @@
 
 
 # Cloning a volume for an Amazon Aurora DB cluster
+
 <a name="cloning"></a>
 
 By using Aurora cloning, you can create a new cluster that initially shares the same data pages as the original, but is a separate and independent volume. The process is designed to be fast and cost-effective. The new cluster with its associated data volume is known as a *clone*. Creating a clone is faster and more space-efficient than physically copying the data using other techniques, such as restoring a snapshot.

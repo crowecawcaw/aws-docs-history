@@ -29,6 +29,7 @@ In the following sections, see information about user permissions for Aurora MyS
 **Topics**
 + [Master user privileges with Amazon Aurora MySQL](#AuroraMySQL.Security.MasterUser)
 + [TLS connections to Aurora MySQL DB clusters](#AuroraMySQL.Security.SSL)
++ [Using post-quantum TLS with Aurora MySQL](AuroraMySQL.Security.Post-Quantum-TLS.md)
 + [Reserved users in Aurora MySQL](#AuroraMySQL.Security.ReservedUsers)
 + [Password policies and Password validation in Aurora MySQL](AuroraMySQL.PasswordPolicies.md)
 
@@ -66,6 +67,8 @@ Amazon RDS creates an TLS certificate and installs the certificate on the DB ins
 For information about downloading certificates, see [Using SSL/TLS to encrypt a connection to a DB cluster](UsingWithRDS.SSL.md).
 
 We recommend the AWS JDBC Driver as a client that supports SAN with TLS. For more information about the AWS JDBC Driver and complete instructions for using it, see the [Amazon Web Services (AWS) JDBC Driver GitHub repository](https://github.com/aws/aws-advanced-jdbc-wrapper).
+
+For information about hybrid post-quantum key exchange for TLS 1.3 connections, see [Using post-quantum TLS with Aurora MySQL](AuroraMySQL.Security.Post-Quantum-TLS.md).
 
 **Topics**
 + [Requiring a TLS connection to an Aurora MySQL DB cluster](#AuroraMySQL.Security.SSL.RequireSSL)
@@ -234,7 +237,7 @@ GRANT USAGE ON *.* TO 'encrypted_user'@'%' REQUIRE SSL;
  When you use an RDS Proxy, you connect to the proxy endpoint instead of the usual cluster endpoint. You can make SSL/TLS required or optional for connections to the proxy, in the same way as for connections directly to the Aurora DB cluster. For information about using RDS Proxy, see [Amazon RDS Proxy for Aurora](rds-proxy.md). 
 
 **Note**  
-For more information on TLS connections with MySQL, see the [MySQL documentation](https://dev.mysql.com/doc/refman/5.7/en/using-encrypted-connections.html).
+For more information on TLS connections with MySQL, see the [MySQL documentation](https://dev.mysql.com/doc/refman/8.4/en/using-encrypted-connections.html).
 
 ## Reserved users in Aurora MySQL
 <a name="AuroraMySQL.Security.ReservedUsers"></a>

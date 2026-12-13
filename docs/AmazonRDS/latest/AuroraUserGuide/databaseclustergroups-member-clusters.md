@@ -122,7 +122,9 @@ If the cluster holds data that applications reach through the routing endpoint, 
 + **Keep the data on the cluster.** Point those applications at the cluster's own endpoints, then delete the data mappings that name its member cluster alias. The delete removes the routing entry, not the data. For more information, see [Sending traffic through the routing layer](databaseclustergroups-routing-traffic.md).
 + **Keep the data in the group.** Move the cluster's collocations to other member clusters with data movement. The move drops the source copy when it completes. For more information, see [Moving data between member clusters](databaseclustergroups-data-movement.md).
 
-You can't delete a scaleout table's mapping rows while the scaleout table exists. If the cluster holds member tables of a scaleout table, move those collocations to other member clusters. Before you begin, take a backup, and export the data mappings, member cluster list, and scaleout definitions, as described in [Exporting the mappings before and after a change](databaseclustergroups-changing-mappings.md#databaseclustergroups-export-mappings). Without routing, or if no data mapping names the cluster, go straight to step 6.<a name="databaseclustergroups-gs-removing-a-member-cluster"></a>
+You can't delete a scaleout table's mapping rows while the scaleout table exists. If the cluster holds member tables of a scaleout table, move those collocations to other member clusters. Before you begin, take a backup, and export the data mappings, member cluster list, and scaleout definitions, as described in [Exporting the mappings before and after a change](databaseclustergroups-changing-mappings.md#databaseclustergroups-export-mappings). Without routing, or if no data mapping names the cluster, go straight to step 6.
+
+<a name="databaseclustergroups-gs-removing-a-member-cluster"></a>
 
 **To remove a member cluster**
 

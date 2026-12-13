@@ -1,6 +1,7 @@
 
 
 # Using the Aurora query editor
+
 <a name="query_editor"></a>
 
  The Aurora query editor lets you run SQL statements on your Aurora DB cluster through the AWS Management Console. You can run SQL queries, data manipulation (DML) statements, and data definition (DDL) statements. Using the console interface lets you perform database maintenance, produce reports, and conduct SQL experiments. You can avoid setting up the network configuration to connect to your DB cluster from a separate client system such as an EC2 instance or a laptop computer. 
@@ -15,14 +16,14 @@ The query editor is available for Aurora DB clusters using Aurora MySQL and Auro
 ## Authorizing access to the query editor
 <a name="query-editor.access"></a>
 
-A user must be authorized to run queries in the query editor. You can authorize a user to run queries in the query editor by adding the `AmazonRDSDataFullAccess` policy, a predefined AWS Identity and Access Management (IAM) policy, to that user.
+A user must be authorized to run queries in the query editor. You can authorize a user to run queries in the query editor by adding the `AmazonRDSDataFullAccess` policy, a predefined AWS Identity and Access Management (IAM) policy, to that user. The query editor also calls the `DescribeDBClusters` and `DescribeDBInstances` API operations to list the DB clusters that the user can connect to. The `AmazonRDSDataFullAccess` policy doesn't include these permissions, so also grant `rds:DescribeDBClusters` and `rds:DescribeDBInstances` to the user.
 
 **Note**  
 Make sure to use the same user name and password when you create the IAM user as you did for the database user, such as the administrative user name and password. For more information, see [Creating an IAM user in your AWS account](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_create.html) in the *AWS Identity and Access Management User Guide*.
 
 You can also create an IAM policy that grants access to the query editor. After you create the policy, add it to each user that requires access to the query editor.
 
-The following policy provides the minimum required permissions for a user to access the query editor.
+The following policy provides the minimum required permissions for a user to access the query editor by choosing **Query Editor** in the navigation pane.
 
 ------
 #### [ JSON ]
@@ -67,7 +68,9 @@ The following policy provides the minimum required permissions for a user to acc
                 "rds-data:BeginTransaction",
                 "rds-data:CommitTransaction",
                 "rds-data:ExecuteStatement",
-                "rds-data:RollbackTransaction"
+                "rds-data:RollbackTransaction",
+                "rds:DescribeDBClusters",
+                "rds:DescribeDBInstances"
             ],
             "Resource": "*"
         }
@@ -76,6 +79,8 @@ The following policy provides the minimum required permissions for a user to acc
 ```
 
 ------
+
+A user can also open the query editor from the **Databases** page by choosing **Actions**, **Query**. In that case, the user also needs the read-only permissions that the **Databases** page uses, such as those in the `AmazonRDSReadOnlyAccess` managed policy.
 
 For information about creating an IAM policy, see [Creating IAM policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create.html) in the *AWS Identity and Access Management User Guide*.
 
@@ -92,11 +97,9 @@ You can run SQL statements on an Aurora DB cluster in the query editor. The SQL 
 
 1. In the AWS Management Console, choose the AWS Region in which you created the Aurora DB clusters that you want to query.
 
-1. In the navigation pane, choose **Databases**.
+1. In the navigation pane, choose **Query editor**. If you haven't connected to the database before, the **Connect to database** page opens.
 
-1. Choose the Aurora DB cluster that you want to run SQL queries on.
-
-1. For **Actions**, choose **Query**. If you haven't connected to the database before, the **Connect to database** page opens.  
+   Alternatively, in the navigation pane, choose **Databases**, and then choose the Aurora DB cluster that you want to run SQL queries on. On the **Connectivity & security** tab, choose **Navigate to Query Editor**.  
 ![Query editor Connect to database page.](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/images/query-editor-connect.png)
 
 1. Enter the following information:

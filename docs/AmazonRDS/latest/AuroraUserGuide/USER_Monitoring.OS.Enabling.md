@@ -34,7 +34,9 @@ When you enable Enhanced Monitoring in the RDS console, Amazon RDS can create th
 
 You can create the required role before you enable Enhanced Monitoring. When you enable Enhanced Monitoring, specify your new role's name. You must create this required role if you enable Enhanced Monitoring using the AWS CLI or the RDS API.
 
-The user that enables Enhanced Monitoring must be granted the `PassRole` permission. For more information, see Example 2 in [Granting a user permissions to pass a role to an AWS service](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html) in the *IAM User Guide*.<a name="USER_Monitoring.OS.IAMRole"></a>
+The user that enables Enhanced Monitoring must be granted the `PassRole` permission. For more information, see Example 2 in [Granting a user permissions to pass a role to an AWS service](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html) in the *IAM User Guide*.
+
+<a name="USER_Monitoring.OS.IAMRole"></a>
 
 **To create an IAM role for Amazon RDS enhanced monitoring**
 
@@ -212,11 +214,11 @@ The following example uses the `aws:SourceArn` and `aws:SourceAccount` global co
       },
       "Action": "sts:AssumeRole",
       "Condition": {
-        "StringLike": {
-          "aws:SourceArn": "arn:aws:rds:{{Region}}:{{my-123456789012}}:db:{{dbname}}"
+        "ArnEquals": {
+          "aws:SourceArn": "arn:aws:rds:{{us-east-1}}:{{123456789012}}:db:{{dbname}}"
         },
         "StringEquals": {
-          "aws:SourceAccount": "{{my-123456789012}}"
+          "aws:SourceAccount": "{{123456789012}}"
         }
       }
     }

@@ -1,6 +1,7 @@
 
 
 # Aurora MySQL configuration parameters
+
 <a name="param_groups"></a>
 
 You manage your Amazon Aurora MySQL DB cluster in the same way that you manage other Amazon RDS DB instances, by using parameters in a DB parameter group. Amazon Aurora differs from other DB engines in that you have a DB cluster that contains multiple DB instances. As a result, some of the parameters that you use to manage your Aurora MySQL DB cluster apply to the entire cluster. Other parameters apply only to a particular DB instance in the DB cluster.
@@ -23,7 +24,11 @@ For more information about DB parameter groups, see [Parameter groups for Amazon
 + [MySQL parameters that don't apply to Aurora MySQL](#AuroraMySQL.Reference.Parameters.Inapplicable)
 
 ## Cluster-level parameters
-<a name="AuroraMySQL.Reference.Parameters.Cluster"></a><a name="cluster_params"></a><a name="params"></a>
+<a name="AuroraMySQL.Reference.Parameters.Cluster"></a>
+
+<a name="cluster_params"></a>
+
+<a name="params"></a>
 
 The following table shows all of the parameters that apply to the entire Aurora MySQL DB cluster.
 
@@ -89,7 +94,7 @@ The following table shows all of the parameters that apply to the entire Aurora 
 | `information_schema_stats_expiry` | Yes | The number of seconds after which the MySQL database server fetches data from the storage engine and replaces the data in the cache. The allowed values are `0`–`31536000`.<br />This parameter applies to Aurora MySQL version 3. | 
 |  `init_connect`  |  Yes  | The command to be run by the server for each client that connects. Use double quotes (") for settings to avoid connection failures, for example:<pre>SET optimizer_switch="hash_join=off"</pre><br />In Aurora MySQL version 3, this parameter doesn't apply for users who have the `CONNECTION_ADMIN` privilege. This includes the Aurora master user. For more information, see [Role-based privilege model](AuroraMySQL.Compare-80-v3.md#AuroraMySQL.privilege-model). | 
 | `innodb_adaptive_hash_index` | Yes | You can modify this parameter at the DB cluster level in Aurora MySQL versions 2 and 3.<br />The Adaptive Hash Index isn't supported on reader DB instances. | 
-| `innodb_aurora_instant_alter_column_allowed` | Yes | Controls whether the `INSTANT` algorithm can be used for `ALTER COLUMN` operations at the global level. The allowed values are the following:+  `0` – The `INSTANT` algorithm isn't allowed for `ALTER COLUMN` operations (`OFF`). Reverts to other algorithms. <br />+  `1` – The `INSTANT` algorithm is allowed for `ALTER COLUMN` operations (`ON`). This is the default value. <br />For more information, see [Column Operations](https://dev.mysql.com/doc/refman/8.0/en/innodb-online-ddl-operations.html#online-ddl-column-operations) in the MySQL documentation.<br />This parameter applies to Aurora MySQL version 3.05 and higher. | 
+| `innodb_aurora_instant_alter_column_allowed` | Yes | Controls whether the `INSTANT` algorithm can be used for `ALTER COLUMN` operations at the global level. The allowed values are the following:<br />+  `0` – The `INSTANT` algorithm isn't allowed for `ALTER COLUMN` operations (`OFF`). Reverts to other algorithms. <br />+  `1` – The `INSTANT` algorithm is allowed for `ALTER COLUMN` operations (`ON`). This is the default value. <br />For more information, see [Column Operations](https://dev.mysql.com/doc/refman/8.0/en/innodb-online-ddl-operations.html#online-ddl-column-operations) in the MySQL documentation.<br />This parameter applies to Aurora MySQL version 3.05 and higher. | 
 |  `innodb_autoinc_lock_mode`  |  Yes  | None | 
 |  `innodb_checksums`  |  No  | Removed from Aurora MySQL version 3.  | 
 |  `innodb_cmp_per_index_enabled`  |  Yes  | None | 
@@ -139,7 +144,7 @@ The following table shows all of the parameters that apply to the entire Aurora 
 |  `password_reuse_interval`  |  Yes  | Available in Aurora MySQL version 8.4 and higher. | 
 | `preload_buffer_size` | Yes | The size of the buffer that's allocated when preloading indexes.<br />This parameter applies to Aurora MySQL version 3. | 
 | `query_cache_type` | Yes | Removed from Aurora MySQL version 3. | 
-|  `read_only`  |  Yes  | When this parameter is turned on, the server permits no updates except from those performed by replica threads.<br />For Aurora MySQL version 2, valid values are the following:+  `0` – `OFF` <br />+  `1` – `ON` <br />+  `{TrueIfReplica}` – `ON` for read replicas. This is the default value. <br />+  `{TrueIfClusterReplica}` – `ON` for replica clusters such as cross-Region read replicas, secondary clusters in an Aurora global database, and blue/green deployments. <br />For Aurora MySQL version 3, valid values are the following:+  `0` – `OFF`. This is the default value. <br />+  `1` – `ON` <br />+  `{TrueIfClusterReplica}` – `ON` for replica clusters such as cross-Region read replicas, secondary clusters in an Aurora global database, and blue/green deployments. <br />In Aurora MySQL version 3, this parameter doesn't apply for users who have the `CONNECTION_ADMIN` privilege. This includes the Aurora master user. For more information, see [Role-based privilege model](AuroraMySQL.Compare-80-v3.md#AuroraMySQL.privilege-model). | 
+|  `read_only`  |  Yes  | When this parameter is turned on, the server permits no updates except from those performed by replica threads.<br />For Aurora MySQL version 2, valid values are the following:<br />+  `0` – `OFF` <br />+  `1` – `ON` <br />+  `{TrueIfReplica}` – `ON` for read replicas. This is the default value. <br />+  `{TrueIfClusterReplica}` – `ON` for replica clusters such as cross-Region read replicas, secondary clusters in an Aurora global database, and blue/green deployments. <br />For Aurora MySQL version 3, valid values are the following:<br />+  `0` – `OFF`. This is the default value. <br />+  `1` – `ON` <br />+  `{TrueIfClusterReplica}` – `ON` for replica clusters such as cross-Region read replicas, secondary clusters in an Aurora global database, and blue/green deployments. <br />In Aurora MySQL version 3, this parameter doesn't apply for users who have the `CONNECTION_ADMIN` privilege. This includes the Aurora master user. For more information, see [Role-based privilege model](AuroraMySQL.Compare-80-v3.md#AuroraMySQL.privilege-model). | 
 |  `relay-log-space-limit`  |  Yes  |  This parameter applies to Aurora MySQL version 3. | 
 | `replica_parallel_type` | Yes | This parameter enables parallel execution on the replica of all uncommitted threads already in the prepare phase, without violating consistency. It applies to Aurora MySQL version 3.<br />In Aurora MySQL version 3.03.\* and lower, the default value is DATABASE. In Aurora MySQL version 3.04 and higher, the default value is LOGICAL\_CLOCK. | 
 |  `replica_preserve_commit_order`  |  Yes  |  This parameter applies to Aurora MySQL version 3. | 
@@ -177,7 +182,11 @@ The following table shows all of the parameters that apply to the entire Aurora 
 |  `validate_password.special_char_count`  |  Yes  | Available in Aurora MySQL version 8.4 and higher. | 
 
 ## Instance-level parameters
-<a name="AuroraMySQL.Reference.Parameters.Instance"></a><a name="instance_params"></a><a name="db_params"></a>
+<a name="AuroraMySQL.Reference.Parameters.Instance"></a>
+
+<a name="instance_params"></a>
+
+<a name="db_params"></a>
 
  The following table shows all of the parameters that apply to a specific DB instance in an Aurora MySQL DB cluster.
 
@@ -410,7 +419,7 @@ The following table shows all of the parameters that apply to the entire Aurora 
 |  `performance_schema_session_connect_attrs_size`  |  Yes  | If the **Source** column for the parameter `performance_schema` is set to `Modified`, performance schema is using the parameter `performance_schema_session_connect_attrs_size`. For more information about enabling the Performance Schema, see [Determining whether Database Insights is managing the Performance Schema](USER_PerfInsights.EnableMySQL.determining-status.md). | 
 |  `performance_schema_setup_actors_size`  |  Yes  | If the **Source** column for the parameter `performance_schema` is set to `Modified`, performance schema is using the parameter `performance_schema_setup_actors_size`. For more information about enabling the Performance Schema, see [Determining whether Database Insights is managing the Performance Schema](USER_PerfInsights.EnableMySQL.determining-status.md). | 
 |  `performance_schema_setup_objects_size`  |  Yes  | If the **Source** column for the parameter `performance_schema` is set to `Modified`, performance schema is using the parameter `performance_schema_setup_objects_size`. For more information about enabling the Performance Schema, see [Determining whether Database Insights is managing the Performance Schema](USER_PerfInsights.EnableMySQL.determining-status.md). | 
-| `performance_schema_show_processlist` | Yes | This parameter determines which SHOW PROCESSLIST implementation to use: +  The default implementation iterates across active threads from within the thread manager while holding a global mutex. This can cause slow performance, especially on busy systems. <br />+  The alternative `SHOW PROCESSLIST` implementation is based on the Performance Schema `processlist` table. This implementation queries active thread data from the Performance Schema rather than the thread manager and doesn't require a mutex. This parameter applies to Aurora MySQL version 2.12 and higher, and version 3.<br />If the **Source** column for the parameter `performance_schema` is set to `Modified`, performance schema is using the parameter `performance_schema_show_processlist`. For more information about enabling the Performance Schema, see [Determining whether Database Insights is managing the Performance Schema](USER_PerfInsights.EnableMySQL.determining-status.md). | 
+| `performance_schema_show_processlist` | Yes | This parameter determines which SHOW PROCESSLIST implementation to use: <br />+  The default implementation iterates across active threads from within the thread manager while holding a global mutex. This can cause slow performance, especially on busy systems. <br />+  The alternative `SHOW PROCESSLIST` implementation is based on the Performance Schema `processlist` table. This implementation queries active thread data from the Performance Schema rather than the thread manager and doesn't require a mutex. <br />This parameter applies to Aurora MySQL version 2.12 and higher, and version 3.<br />If the **Source** column for the parameter `performance_schema` is set to `Modified`, performance schema is using the parameter `performance_schema_show_processlist`. For more information about enabling the Performance Schema, see [Determining whether Database Insights is managing the Performance Schema](USER_PerfInsights.EnableMySQL.determining-status.md). | 
 |  `performance_schema_users_size`  |  Yes  | If the **Source** column for the parameter `performance_schema` is set to `Modified`, performance schema is using the parameter `performance_schema_users_size`. For more information about enabling the Performance Schema, see [Determining whether Database Insights is managing the Performance Schema](USER_PerfInsights.EnableMySQL.determining-status.md). | 
 |  `pid_file`  |  No  | None | 
 |  `plugin_dir`  |  No  |  Aurora MySQL uses managed instances where you don't access the file system directly. | 
@@ -426,7 +435,7 @@ The following table shows all of the parameters that apply to the entire Aurora 
 |  `query_prealloc_size`  |  Yes  | None | 
 |  `range_alloc_block_size`  |  Yes  | None | 
 |  `read_buffer_size`  |  Yes  | None | 
-|  `read_only`  |  Yes  | When this parameter is turned on, the server permits no updates except from those performed by replica threads.<br />For Aurora MySQL version 2, valid values are the following:+  `0` – `OFF` <br />+  `1` – `ON` <br />+  `{TrueIfReplica}` – `ON` for read replicas. This is the default value. <br />+  `{TrueIfClusterReplica}` – `ON` for instances in replica clusters such as cross-Region read replicas, secondary clusters in an Aurora global database, and blue/green deployments. <br />We recommend that you use the DB cluster parameter group in Aurora MySQL version 2 to make sure that the `read_only` parameter is applied to new writer instances on failover. Reader instances are always read only, because Aurora MySQL sets `innodb_read_only` to `1` on all readers. Therefore, `read_only` is redundant on reader instances. <br />Removed at the instance level from Aurora MySQL version 3. | 
+|  `read_only`  |  Yes  | When this parameter is turned on, the server permits no updates except from those performed by replica threads.<br />For Aurora MySQL version 2, valid values are the following:<br />+  `0` – `OFF` <br />+  `1` – `ON` <br />+  `{TrueIfReplica}` – `ON` for read replicas. This is the default value. <br />+  `{TrueIfClusterReplica}` – `ON` for instances in replica clusters such as cross-Region read replicas, secondary clusters in an Aurora global database, and blue/green deployments. <br />We recommend that you use the DB cluster parameter group in Aurora MySQL version 2 to make sure that the `read_only` parameter is applied to new writer instances on failover. Reader instances are always read only, because Aurora MySQL sets `innodb_read_only` to `1` on all readers. Therefore, `read_only` is redundant on reader instances. <br />Removed at the instance level from Aurora MySQL version 3. | 
 |  `read_rnd_buffer_size`  |  Yes  | None | 
 |  `relay-log`  |  No  | None | 
 |  `relay_log_info_repository`  |  Yes  |  Removed from Aurora MySQL version 3. | 

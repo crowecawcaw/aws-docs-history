@@ -52,7 +52,11 @@ RDS Proxy endpoints have the following limitations:
 
 When you create a proxy, RDS automatically creates a VPC endpoint for secure communication between applications and the database. The VPC endpoint is visible and can be accessed from the Amazon VPC Console.
 
-Adding a new proxy endpoint provisions an AWS PrivateLink interface endpoint. If you add one or more endpoints to your proxy, you incure additional charges. For more information, see [RDS Proxy Pricing](https://aws.amazon.com/rds/proxy/pricing/).
+Adding a new proxy endpoint provisions an AWS PrivateLink interface endpoint. If you add one or more endpoints to your proxy, you incur additional charges. For more information, see [RDS Proxy Pricing](https://aws.amazon.com/rds/proxy/pricing/).
+
+Each proxy endpoint, including the default endpoint, is an interface VPC endpoint in your VPC. These endpoints count toward the *Interface VPC endpoints per VPC* quota for your AWS account. For more information, see [AWS PrivateLink quotas](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-limits-endpoints.html#vpc-limits-endpoints) in the *AWS PrivateLink Guide*.
+
+If the VPC has reached this quota, a new proxy or proxy endpoint stays in the `insufficient-resource-limits` status and doesn't recover on its own. To resolve this, delete the proxy or proxy endpoint. Then delete interface VPC endpoints that you no longer need, or request a quota increase. After that, create the proxy or proxy endpoint again.
 
 ## Using reader endpoints with Aurora clusters
 <a name="rds-proxy-endpoints-reader"></a>

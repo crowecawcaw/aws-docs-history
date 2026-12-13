@@ -73,7 +73,9 @@ The following examples set replication filters:
 + [Including tables in replication with wildcard characters](#rep-filter-in-tables-wildcards-ams)
 + [Excluding databases from replication](#rep-filter-ex-dbs-ams)
 + [Excluding tables from replication](#rep-filter-ex-tables-ams)
-+ [Excluding tables from replication using wildcard characters](#rep-filter-ex-tables-wildcards-ams)<a name="rep-filter-in-dbs-ams"></a>
++ [Excluding tables from replication using wildcard characters](#rep-filter-ex-tables-wildcards-ams)
+
+<a name="rep-filter-in-dbs-ams"></a>
 
 **Example Including databases in replication**  
 The following example includes the `mydb1` and `mydb2` databases in replication.  
@@ -90,7 +92,9 @@ For Windows:
 aws rds modify-db-cluster-parameter-group ^
   --db-cluster-parameter-group-name myparametergroup ^
   --parameters "ParameterName=replicate-do-db,ParameterValue='mydb1,mydb2',ApplyMethod=immediate"
-```<a name="rep-filter-in-tables-ams"></a>
+```
+
+<a name="rep-filter-in-tables-ams"></a>
 
 **Example Including tables in replication**  
 The following example includes the `table1` and `table2` tables in database `mydb1` in replication.  
@@ -107,7 +111,9 @@ For Windows:
 aws rds modify-db-cluster-parameter-group ^
   --db-cluster-parameter-group-name myparametergroup ^
   --parameters "ParameterName=replicate-do-table,ParameterValue='mydb1.table1,mydb1.table2',ApplyMethod=immediate"
-```<a name="rep-filter-in-tables-wildcards-ams"></a>
+```
+
+<a name="rep-filter-in-tables-wildcards-ams"></a>
 
 **Example Including tables in replication using wildcard characters**  
 The following example includes tables with names that begin with `order` and `return` in database `mydb` in replication.  
@@ -124,7 +130,9 @@ For Windows:
 aws rds modify-db-cluster-parameter-group ^
   --db-cluster-parameter-group-name myparametergroup ^
   --parameters "ParameterName=replicate-wild-do-table,ParameterValue='mydb.order%,mydb.return%',ApplyMethod=immediate"
-```<a name="rep-filter-ex-dbs-ams"></a>
+```
+
+<a name="rep-filter-ex-dbs-ams"></a>
 
 **Example Excluding databases from replication**  
 The following example excludes the `mydb5` and `mydb6` databases from replication.  
@@ -141,7 +149,9 @@ For Windows:
 aws rds modify-db-cluster-parameter-group ^
   --db-cluster-parameter-group-name myparametergroup ^
   --parameters "ParameterName=replicate-ignore-db,ParameterValue='mydb5,mydb6,ApplyMethod=immediate"
-```<a name="rep-filter-ex-tables-ams"></a>
+```
+
+<a name="rep-filter-ex-tables-ams"></a>
 
 **Example Excluding tables from replication**  
 The following example excludes tables `table1` in database `mydb5` and `table2` in database `mydb6` from replication.  
@@ -158,7 +168,9 @@ For Windows:
 aws rds modify-db-cluster-parameter-group ^
   --db-cluster-parameter-group-name myparametergroup ^
   --parameters "ParameterName=replicate-ignore-table,ParameterValue='mydb5.table1,mydb6.table2',ApplyMethod=immediate"
-```<a name="rep-filter-ex-tables-wildcards-ams"></a>
+```
+
+<a name="rep-filter-ex-tables-wildcards-ams"></a>
 
 **Example Excluding tables from replication using wildcard characters**  
 The following example excludes tables with names that begin with `order` and `return` in database `mydb7` from replication.  

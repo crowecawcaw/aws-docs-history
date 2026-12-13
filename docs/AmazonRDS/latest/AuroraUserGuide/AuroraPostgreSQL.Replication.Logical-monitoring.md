@@ -63,3 +63,11 @@ To drop a logical slot, use the `pg_drop_replication_slot` with the name of the 
 ```
 SELECT pg_drop_replication_slot('test_slot');
 ```
+
+In an Aurora global database, a logical replication slot follows the primary cluster role. The behavior of a slot differs between a switchover and a failover.
+
+After a switchover  
+The logical replication slots that existed on the previous primary cluster are available on the new primary cluster. Their replication positions are preserved. A slot shows `active` as `false` until a subscriber connects to the new primary cluster. Your subscribers don't reconnect automatically, because they connect to the DB cluster endpoint of the previous primary cluster, which is now a read-only secondary cluster. To resume logical replication without resynchronizing your data, change each subscription to connect to the writer endpoint of the new primary cluster.
+
+After a failover  
+A logical replication slot might not be available on the new primary cluster. Slot metadata can be incomplete or inconsistent after a failover. Don't rely on the slot being carried over. Be prepared to drop the slot on the new primary cluster, recreate it, and re-establish logical replication to your subscribers.

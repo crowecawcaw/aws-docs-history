@@ -107,7 +107,9 @@ The following table describes the global status variables that Aurora MySQL uses
 | `server_aurora_das_running` | Indicates whether Database Activity Streams (DAS) are enabled or disabled on this DB instance. For more information, see [Monitoring Amazon Aurora with Database Activity Streams](DBActivityStreams.md). | 
 
 ## MySQL status variables that don't apply to Aurora MySQL
-<a name="AuroraMySQL.Reference.StatusVars.Inapplicable"></a><a name="status_vars"></a>
+<a name="AuroraMySQL.Reference.StatusVars.Inapplicable"></a>
+
+<a name="status_vars"></a>
 
  Because of architectural differences between Aurora MySQL and MySQL, some MySQL status variables don't apply to Aurora MySQL.
 

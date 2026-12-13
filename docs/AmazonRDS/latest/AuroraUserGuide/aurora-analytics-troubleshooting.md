@@ -1,8 +1,8 @@
 
 
-# Troubleshooting
+# Troubleshooting analytics workloads
 
-This topic describes specific symptoms, their causes, and how to resolve them. For the metrics, wait events, and diagnostic queries used to watch a workload, see [Monitoring](aurora-analytics-monitoring.md).
+This topic describes specific symptoms, their causes, and how to resolve them. For the metrics, wait events, and diagnostic queries used to watch a workload, see [Monitoring analytics workloads](aurora-analytics-monitoring.md).
 
 ## Setup and configuration issues
 <a name="aurora-analytics-ts-setup"></a>

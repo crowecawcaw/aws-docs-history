@@ -190,3 +190,16 @@ In community MySQL 8.0, the default authentication plugin is `caching_sha2_passw
 mysql> CREATE USER 'testnewsha'@'%' IDENTIFIED WITH caching_sha2_password BY 'aNewShaPassword';
 Query OK, 0 rows affected (0.74 sec)
 ```
+
+### Connecting with newer MySQL client programs
+<a name="AuroraMySQL.mysql80-authentication.newer-clients"></a>
+
+MySQL client programs and `libmysqlclient` 9.0 and higher don't load the `mysql_native_password` client plugin by default. Database users that authenticate with `mysql_native_password` might not be able to sign in from these clients. Drivers that wrap `libmysqlclient` follow that library.
+
+To find the database users that authenticate with `mysql_native_password`, run the following query.
+
+```sql
+SELECT user, host FROM mysql.user WHERE plugin = 'mysql_native_password';
+```
+
+For clients that use these programs, create a separate database user that authenticates with `caching_sha2_password`, as shown in the preceding example. Before you change the authentication plugin of an existing user, make sure that every client of that user supports `caching_sha2_password`.

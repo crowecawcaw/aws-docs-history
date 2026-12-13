@@ -17,7 +17,7 @@ In the table you can find a comparison of query plan explain functions across SQ
 | Uses the SQL Server optimizer | Uses the PostgreSQL optimizer | Uses the PostgreSQL optimizer | 
 | SQL Server input and output format | SQL Server input and PostgreSQL output format | PostgreSQL input and output format | 
 | Set for the session | Set for the session | Apply to a specific statement | 
-| Supports the following:+ SELECT<br />+ INSERT<br />+ UPDATE<br />+ DELETE<br />+ CURSOR<br />+ CREATE<br />+ EXECUTE<br />+ EXEC and functions, including control flow (CASE, WHILE-BREAK-CONTINUE, WAITFOR, BEGIN-END, IF-ELSE, and so on)  | Supports the following:+ SELECT<br />+ INSERT<br />+ UPDATE<br />+ DELETE<br />+ CREATE<br />+ EXECUTE<br />+ EXEC<br />+ RAISEERROR<br />+ THROW<br />+ PRINT<br />+ USE | Supports the following:+ SELECT<br />+ INSERT<br />+ UPDATE<br />+ DELETE<br />+ CURSOR<br />+ CREATE<br />+ EXECUTE | 
+| Supports the following:<br />+ SELECT<br />+ INSERT<br />+ UPDATE<br />+ DELETE<br />+ CURSOR<br />+ CREATE<br />+ EXECUTE<br />+ EXEC and functions, including control flow (CASE, WHILE-BREAK-CONTINUE, WAITFOR, BEGIN-END, IF-ELSE, and so on)  | Supports the following:<br />+ SELECT<br />+ INSERT<br />+ UPDATE<br />+ DELETE<br />+ CREATE<br />+ EXECUTE<br />+ EXEC<br />+ RAISEERROR<br />+ THROW<br />+ PRINT<br />+ USE | Supports the following:<br />+ SELECT<br />+ INSERT<br />+ UPDATE<br />+ DELETE<br />+ CURSOR<br />+ CREATE<br />+ EXECUTE | 
 
 Use the Babelfish functions as follows:
 + SET BABELFISH\_SHOWPLAN\_ALL [ON\|OFF] – Set to ON to generate an estimated query execution plan. This function implements the behavior of the PostgreSQL `EXPLAIN` command. Use this command to obtain the explain plan for given query.

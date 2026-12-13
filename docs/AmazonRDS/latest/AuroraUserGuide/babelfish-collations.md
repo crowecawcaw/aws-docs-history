@@ -22,7 +22,9 @@ Babelfish uses version 153.80 of the International Components for Unicode (ICU) 
 + [Collation limitations and behavior differences](collation.limitations.md)
 
 ## DB cluster parameters that control collation and locale
-<a name="babelfish-collations.parameters"></a><a name="collation-related-parameters"></a>
+<a name="babelfish-collations.parameters"></a>
+
+<a name="collation-related-parameters"></a>
 
 The following parameters affect collation behavior. 
 
@@ -49,11 +51,13 @@ In the table following, you can find some behavior differences between Babelfish
 | Babelfish | PostgreSQL | 
 | --- | --- | 
 | Supports the LIKE clause for CI\_AS collations. | Doesn't support the LIKE clause on nondeterministic collations. | 
-| Supports the LIKE clause only on the following AI collations from Babelfish version 4.2.0:+ bbf\_unicode\_cp1250\_ci\_ai<br />+ bbf\_unicode\_cp1250\_cs\_ai<br />+ bbf\_unicode\_cp1257\_ci\_ai<br />+ bbf\_unicode\_cp1257\_cs\_ai<br />+ bbf\_unicode\_cp1\_ci\_ai<br />+ bbf\_unicode\_cp1\_cs\_ai<br />+ estonian\_ci\_ai<br />+ finnish\_swedish\_ci\_ai<br />+ french\_ci\_ai<br />+ latin1\_general\_ci\_ai<br />+ latin1\_general\_cs\_ai<br />+ modern\_spanish\_ci\_ai<br />+ polish\_ci\_ai<br />+ sql\_latin1\_general\_cp1\_ci\_ai<br />+ sql\_latin1\_general\_cp1\_cs\_ai<br />+ traditional\_spanish\_ci\_ai | Doesn't support the LIKE clause on nondeterministic collations. | 
+| Supports the LIKE clause only on the following AI collations from Babelfish version 4.2.0:<br />+ bbf\_unicode\_cp1250\_ci\_ai<br />+ bbf\_unicode\_cp1250\_cs\_ai<br />+ bbf\_unicode\_cp1257\_ci\_ai<br />+ bbf\_unicode\_cp1257\_cs\_ai<br />+ bbf\_unicode\_cp1\_ci\_ai<br />+ bbf\_unicode\_cp1\_cs\_ai<br />+ estonian\_ci\_ai<br />+ finnish\_swedish\_ci\_ai<br />+ french\_ci\_ai<br />+ latin1\_general\_ci\_ai<br />+ latin1\_general\_cs\_ai<br />+ modern\_spanish\_ci\_ai<br />+ polish\_ci\_ai<br />+ sql\_latin1\_general\_cp1\_ci\_ai<br />+ sql\_latin1\_general\_cp1\_cs\_ai<br />+ traditional\_spanish\_ci\_ai | Doesn't support the LIKE clause on nondeterministic collations. | 
 
 For a list of other limitations and behavior differences for Babelfish compared to SQL Server and PostgreSQL, see [Collation limitations and behavior differences](collation.limitations.md). 
 
-Babelfish and SQL Server follow a naming convention for collations that describe the collation attributes, as shown in the table following.<a name="bfish-collation-attributes-table"></a>
+Babelfish and SQL Server follow a naming convention for collations that describe the collation attributes, as shown in the table following.
+
+<a name="bfish-collation-attributes-table"></a>
 
 
 | Attribute | Description | 
@@ -106,7 +110,9 @@ To use a different collation at the database level, ensure it matches the server
 ## Server and object Collations in Babelfish
 <a name="babelfish-collations.reference-tables-supported-collations"></a>
 
-Use the following collations as a server collation or an object collation.<a name="bfish-collations-table"></a>
+Use the following collations as a server collation or an object collation.
+
+<a name="bfish-collations-table"></a>
 
 
 | Collation ID | Notes | 
@@ -146,7 +152,9 @@ Use the following collations as a server collation or an object collation.<a nam
 | ukrainian\_ci\_as | Nondeterministic collation that supports Ukrainian. | 
 | vietnamese\_ci\_as | Nondeterministic collation that supports Vietnamese. | 
 
-You can use the following collations as object collations.<a name="bfish-icu-collations-table"></a>
+You can use the following collations as object collations.
+
+<a name="bfish-icu-collations-table"></a>
 
 
 | Dialect | Deterministic options | Nondeterministic options | 

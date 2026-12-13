@@ -1,7 +1,12 @@
 
 
 # Loading data into an Amazon Aurora MySQL DB cluster from text files in an Amazon S3 bucket
-<a name="load_from_s3"></a><a name="load_data"></a><a name="load_xml"></a>
+
+<a name="load_from_s3"></a>
+
+<a name="load_data"></a>
+
+<a name="load_xml"></a>
 
 You can use the `LOAD DATA FROM S3` or `LOAD XML FROM S3` statement to load data from files stored in an Amazon S3 bucket. In Aurora MySQL, the files are first stored on the local disk, and then imported to the database. After the imports to the database are done, the local files are deleted.
 
@@ -301,7 +306,7 @@ The following table describes the fields in the `aurora_s3_load_history` table.
 
 | Field | Description | 
 | --- | --- | 
-| `load_prefix` | The URI that was specified in the load statement. This URI can map to any of the following:+  A single data file for a `LOAD DATA FROM S3 FILE` statement<br />+  An Amazon S3 prefix that maps to multiple data files for a `LOAD DATA FROM S3 PREFIX` statement <br />+ A single manifest file that contains the names of files to be loaded for a `LOAD DATA FROM S3 MANIFEST` statement | 
+| `load_prefix` | The URI that was specified in the load statement. This URI can map to any of the following:<br />+  A single data file for a `LOAD DATA FROM S3 FILE` statement<br />+  An Amazon S3 prefix that maps to multiple data files for a `LOAD DATA FROM S3 PREFIX` statement <br />+ A single manifest file that contains the names of files to be loaded for a `LOAD DATA FROM S3 MANIFEST` statement | 
 | `file_name` | The name of a file that was loaded into Aurora from Amazon S3 using the URI identified in the `load_prefix` field. | 
 | `version_number` | The version number of the file identified by the `file_name` field that was loaded, if the Amazon S3 bucket has a version number. | 
 | `bytes_loaded` | The size of the file loaded, in bytes. | 

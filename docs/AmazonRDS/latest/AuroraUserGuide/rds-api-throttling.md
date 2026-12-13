@@ -63,7 +63,7 @@ For more information about quotas on the number of Amazon RDS resources that you
 ## Retries and exponential backoff
 <a name="rds-api-throttling-backoff"></a>
 
-Your application might need to retry an API request. For example:
+Your application might need to retry an API request in the following situations:
 + To check for an update in the status of a resource, such as a DB instance that is being created or modified
 + To enumerate a large number of resources (for example, all your DB snapshots)
 + To retry a request after it fails with a server error (5xx) or a throttling error

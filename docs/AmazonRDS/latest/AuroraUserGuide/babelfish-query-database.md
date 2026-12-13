@@ -49,7 +49,9 @@ These system views provide information from the system catalog (`sys.schemas`). 
 ## SQL Server system catalogs available in Babelfish
 <a name="babelfish-query-database.system-catalogs"></a>
 
-In the following table you can find the SQL Server views currently implemented in Babelfish. For more information about the system catalogs in SQL Server, see [System Catalog Views (Transact-SQL)](https://docs.microsoft.com/en-us/sql/relational-databases/system-catalog-views/catalog-views-transact-sql?view=sql-server-ver16) in Microsoft documentation.<a name="system-catalog-table"></a>
+In the following table you can find the SQL Server views currently implemented in Babelfish. For more information about the system catalogs in SQL Server, see [System Catalog Views (Transact-SQL)](https://docs.microsoft.com/en-us/sql/relational-databases/system-catalog-views/catalog-views-transact-sql?view=sql-server-ver16) in Microsoft documentation.
+
+<a name="system-catalog-table"></a>
 
 
 | View name | Description or Babelfish limitation (if any) | 

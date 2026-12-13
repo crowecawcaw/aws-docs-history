@@ -1,6 +1,7 @@
 
 
 # Amazon Aurora MySQL lab mode
+
 <a name="labmode"></a>
 
 **Important**  

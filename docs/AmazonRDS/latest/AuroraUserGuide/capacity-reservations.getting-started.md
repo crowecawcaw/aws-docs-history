@@ -57,6 +57,7 @@ Keep in mind the following limitations:
 + A reservation reserves the same capacity in each Availability Zone you specify, up to the number of Availability Zones in the Region. Each Aurora DB instance uses one unit of capacity in one Availability Zone. To place the writer and Aurora Replicas of a DB cluster in different Availability Zones, you can use one reservation that includes those Availability Zones, or a separate reservation for each DB instance or Availability Zone.
 + You specify a Capacity Reservation for each DB instance, not for a DB cluster. DB instances in the same DB cluster can use different reservations, and some can use On-Demand capacity.
 + Reserved capacity applies to matching DB instances in the same account.
++ Capacity Reservations support only DB instances in a Amazon VPC whose instance tenancy attribute is `default`. You can't place a DB instance in a Amazon VPC with dedicated instance tenancy into a Capacity Reservation. Before you create a reservation, make sure that the DB instances you plan to place in it are in a Amazon VPC with default instance tenancy.
 + Capacity Reservations don't support Aurora Serverless v2 DB instances (the `db.serverless` DB instance class).
 + Future-dated reservations:
   + Can be scheduled between 5 and 120 days ahead of the current date.

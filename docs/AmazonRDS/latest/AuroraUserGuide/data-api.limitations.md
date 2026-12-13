@@ -8,3 +8,5 @@ RDS Data API has the following limitations:
 + Data API isn't supported on T DB instance classes.
 + For Aurora PostgreSQL version 14 and higher databases, Data API only supports `scram-sha-256` for password encryption.
 + The response size limit is 1 MiB. If the call returns more than 1 MiB of response data, the call is terminated.
++ Data API doesn't support arrays of universally unique identifiers (UUIDs).
++ For Amazon Aurora PostgreSQL, Data API always returns the Aurora PostgreSQL data type `TIMESTAMPTZ` in the UTC time zone.

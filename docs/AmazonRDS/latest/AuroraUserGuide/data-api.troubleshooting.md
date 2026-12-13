@@ -6,7 +6,6 @@ Use the following sections, titled with common error messages, to help troublesh
 
 **Topics**
 + [Transaction <transaction\_ID> isn't found](#data-api.troubleshooting.tran-id-not-found)
-+ [Packet for query is too large](#data-api.troubleshooting.packet-too-large)
 + [Database response exceeded size limit](#data-api.troubleshooting.response-size-too-large)
 + [HttpEndpoint isn't enabled for cluster <cluster\_ID>](#data-api.troubleshooting.http-endpoint-not-enabled)
 + [DatabaseErrorException: Transaction is still running a query](#data-api.troubleshooting.txn-concurrent-requests-rejected)
@@ -32,13 +31,6 @@ In this case, the transaction ID specified in a Data API call wasn't found. The 
   Check whether your previous calls have thrown any exceptions.
 
 For information about running transactions, see [Calling the Amazon RDS Data API](data-api.calling.md).
-
-## Packet for query is too large
-<a name="data-api.troubleshooting.packet-too-large"></a>
-
-In this case, the result set returned for a row was too large. The Data API size limit is 64 KB per row in the result set returned by the database.
-
-To solve this issue, make sure that each row in a result set is 64 KB or less.
 
 ## Database response exceeded size limit
 <a name="data-api.troubleshooting.response-size-too-large"></a>

@@ -39,6 +39,7 @@ Common causes for the `LWLock:BufferIO` event to appear in top waits include the
 + Large or bloated indexes that require the engine to read more pages than necessary into the shared buffer pool
 + Lack of indexes that forces the DB engine to read more pages from the tables than necessary
 + Sudden spikes for database connections trying to perform operations on the same page
++ OID exhaustion in a TOAST table, which can slow `INSERT` and `UPDATE` operations and surface as `LWLock:BufferIO` (together with `LWLock:OidGenLock`) in Database Insights. This is an uncommon cause that affects tables making heavy use of TOAST storage.
 
 ## Actions
 <a name="apg-waits.lwlockbufferio.actions"></a>
@@ -50,3 +51,4 @@ We recommend different actions depending on the causes of your wait event:
 + Avoid indexing columns unnecessarily.
 + Prevent sudden database connection spikes by using a connection pool.
 + Restrict the maximum number of connections to the database as a best practice.
++ If you observe `LWLock:BufferIO` on long-running `INSERT` or `UPDATE` statements against TOAST-heavy tables, investigate TOAST OID contention. For more information, see [Managing TOAST OID contention](Appendix.PostgreSQL.CommonDBATasks.TOAST_OID.md).

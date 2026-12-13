@@ -10,4 +10,4 @@ For information about the Regions and engine versions available for Data API, se
 | Aurora PostgreSQL provisioned and Aurora serverless |  [Data API with Aurora PostgreSQL Aurora serverless and provisioned](Concepts.Aurora_Fea_Regions_DB-eng.Feature.Data_API.md#Concepts.Aurora_Fea_Regions_DB-eng.Feature.Data_API.apg) | 
 | Aurora MySQL provisioned and Aurora serverless |  [Data API with Aurora MySQL Aurora serverless and provisioned](Concepts.Aurora_Fea_Regions_DB-eng.Feature.Data_API.md#Concepts.Aurora_Fea_Regions_DB-eng.Feature.Data_API.ams) | 
 
-If you require cryptographic modules validated by FIPS 140-2 when accessing Data API through a command line interface or an API, use a FIPS endpoint. For more information about the available FIPS endpoints, see [Federal Information Processing Standard (FIPS) 140-2](https://aws.amazon.com/compliance/fips/).
+If you require cryptographic modules validated by FIPS when accessing Data API through a command-line interface or an API, use a FIPS endpoint. For more information about the available FIPS endpoints, see [FIPS Endpoints by Service](https://aws.amazon.com/compliance/fips/).

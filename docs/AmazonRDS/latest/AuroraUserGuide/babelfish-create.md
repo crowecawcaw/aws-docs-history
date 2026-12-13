@@ -107,7 +107,9 @@ When you create an Babelfish for Aurora PostgreSQL; using the AWS CLI, you need 
 Before you can use the AWS CLI to create an Aurora PostgreSQL cluster with Babelfish, do the following:
 + Choose your endpoint URL from the list of services at [Amazon Aurora endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/aurora.html). 
 + Create a parameter group for the cluster. For more information about parameter groups, see [Parameter groups for Amazon Aurora](USER_WorkingWithParamGroups.md).
-+ Modify the parameter group, adding the parameter that turns on Babelfish.<a name="babelfish.CLI.Creating.DBCluster"></a>
++ Modify the parameter group, adding the parameter that turns on Babelfish.
+
+<a name="babelfish.CLI.Creating.DBCluster"></a>
 
 **To create an Aurora PostgreSQL DB cluster with Babelfish using the AWS CLI**
 

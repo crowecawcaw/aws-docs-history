@@ -1,8 +1,8 @@
 
 
-# Monitoring
+# Monitoring analytics workloads
 
-This topic describes the metrics, wait events, and diagnostic queries you use to monitor your analytics workload, and how to build dashboards from them. For specific symptoms, see [Troubleshooting](aurora-analytics-troubleshooting.md).
+This topic describes the metrics, wait events, and diagnostic queries you use to monitor your analytics workload, and how to build dashboards from them. For specific symptoms, see [Troubleshooting analytics workloads](aurora-analytics-troubleshooting.md).
 
 Aurora PostgreSQL reports its analytics activity through four channels. Each channel answers a different question, and most investigations use more than one.
 + **Amazon CloudWatch metrics** – Instance-level time series for memory, cache, spill, Amazon S3 requests, and worker threads, alongside the standard Aurora metrics. Use them for dashboards, alarms, and trends over hours to weeks. This channel is the only one that supports alarms.

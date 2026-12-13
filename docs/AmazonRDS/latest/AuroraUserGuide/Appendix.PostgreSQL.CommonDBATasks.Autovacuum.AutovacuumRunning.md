@@ -36,5 +36,5 @@ GREATEST({DBInstanceClassMemory/63963136*1024},65536)
 ```
 
 Short running autovacuum sessions can also indicate problems:
-+ It can indicate that there aren't enough `autovacuum_max_workers` for your workload. In this case, you need to indicate the number of workers.
++ It can indicate that there aren't enough `autovacuum_max_workers` for your workload. In this case, increase the number of workers.
 + It can indicate that there is an index corruption (autovacuum crashes and restarts on the same relation but makes no progress). In this case, run a manual `vacuum freeze verbose {{table}}` to see the exact cause. 

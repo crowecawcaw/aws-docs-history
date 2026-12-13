@@ -11,7 +11,9 @@ Aurora MySQL version 3 is compatible with the MySQL 8.0 feature called instant D
 + [Fast DDL (Aurora MySQL version 2)](#AuroraMySQL.Managing.FastDDL-v2)
 
 ## Instant DDL (Aurora MySQL version 3 and version 8.4)
-<a name="AuroraMySQL.mysql80-instant-ddl"></a><a name="instant_ddl"></a>
+<a name="AuroraMySQL.mysql80-instant-ddl"></a>
+
+<a name="instant_ddl"></a>
 
  The optimization performed by Aurora MySQL version 3 and version 8.4 to improve the efficiency of some DDL operations is called instant DDL. 
 
@@ -82,7 +84,9 @@ Query OK, 0 rows affected (0.01 sec)
 ## Fast DDL (Aurora MySQL version 2)
 <a name="AuroraMySQL.Managing.FastDDL-v2"></a>
 
- <a name="fast_ddl"></a>
+ 
+
+<a name="fast_ddl"></a>
 
 Fast DDL in Aurora MySQL is an optimization designed to improve the performance of certain schema changes, such as adding or dropping columns, by reducing downtime and resource usage. It allows these operations to be completed more efficiently compared to traditional DDL methods.
 
