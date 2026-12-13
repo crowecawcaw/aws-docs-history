@@ -15,7 +15,9 @@ If you configured CloudFront to serve HTTPS requests by using dedicated IP addre
 ## Rotate SSL/TLS certificates
 <a name="rotate-ssl-tls-certificate"></a>
 
-To rotate your certificates, perform the following procedure. Viewers can continue to access your content while you rotate certificates as well as after the process is complete.<a name="rotate-ssl-tls-certificates-proc"></a>
+To rotate your certificates, perform the following procedure. Viewers can continue to access your content while you rotate certificates as well as after the process is complete.
+
+<a name="rotate-ssl-tls-certificates-proc"></a>
 
 **To rotate SSL/TLS certificates**
 

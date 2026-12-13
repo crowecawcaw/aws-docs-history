@@ -16,7 +16,9 @@ If you want to make sure that the objects that viewers get from CloudFront were 
 ## Require HTTPS for viewers
 <a name="configure-cloudfront-HTTPS-viewers"></a>
 
-To require HTTPS between viewers and CloudFront for one or more cache behaviors, perform the following procedure.<a name="using-https-viewers-to-cloudfront-procedure"></a>
+To require HTTPS between viewers and CloudFront for one or more cache behaviors, perform the following procedure.
+
+<a name="using-https-viewers-to-cloudfront-procedure"></a>
 
 **To configure CloudFront to require HTTPS between viewers and CloudFront**
 

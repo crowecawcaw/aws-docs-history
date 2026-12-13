@@ -43,7 +43,9 @@ If you've just enabled reporting, data for the current month is available for vi
 ## Add, edit, and delete tags
 <a name="tagging-add-edit-delete"></a>
 
-You can use the CloudFront console to manage tags for your CloudFront resources.<a name="tagging-add-edit-delete-procedure"></a>
+You can use the CloudFront console to manage tags for your CloudFront resources.
+
+<a name="tagging-add-edit-delete-procedure"></a>
 
 **To add, edit, or delete tags for a resource**
 

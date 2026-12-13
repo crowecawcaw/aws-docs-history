@@ -20,7 +20,10 @@ Each tag value must contain only ASCII visible characters (33–126), excluding 
 Unlike path invalidations, tag invalidation items do not support the `*` wildcard. Each `#`-prefixed item matches the exact tag value.
 
  **Maximum tags per cached object**   
-CloudFront processes up to 50 tags per cached object. If an origin response contains more than 50 tags in the configured header, the additional tags beyond the limit are not stored and cannot be used for invalidation.
+CloudFront reads up to the first 50 comma-separated entries in the cache tag header value, including empty, invalid, and duplicate entries. CloudFront still caches the object with the full header, but ignores the tags past the first 50 entries for invalidation.
+
+  **Maximum cache tag header length**   
+If the cache tag header value is longer than 8,192 bytes, CloudFront still caches the object, but uses only the tags that end within the first 8,192 bytes, counting commas and spaces. CloudFront ignores a tag that crosses this limit and every tag after it, so invalidating those tags doesn't remove the object. To remove it, use a path invalidation. Because of this limit, 50 tags fit only if they average about 160 characters or less.
 
  **Forwarding cookies, headers, and query strings**   
 When you invalidate by tag, CloudFront invalidates every cached variant of every object that carries the specified tag, regardless of associated cookies, headers, or query string parameters. You can't selectively invalidate some variants and not others.

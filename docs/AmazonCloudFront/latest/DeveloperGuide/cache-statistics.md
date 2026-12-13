@@ -21,7 +21,9 @@ You can display charts for a specified date range in the last 60 days, with data
 ## View CloudFront cache statistics reports in the console
 <a name="cache-statistics-howto"></a>
 
-You can view the CloudFront cache statistics report in the console.<a name="cache-statistics-procedure"></a>
+You can view the CloudFront cache statistics report in the console.
+
+<a name="cache-statistics-procedure"></a>
 
 **To view the CloudFront cache statistics report**
 
@@ -52,7 +54,9 @@ For charts that show data transferred, you can change the vertical scale to giga
 ## Download data in CSV format
 <a name="cache-statistics-csv"></a>
 
-You can download the cache statistics report in CSV format. This section explains how to download the report and describes the values in the report.<a name="cache-statistics-csv-procedure"></a>
+You can download the cache statistics report in CSV format. This section explains how to download the report and describes the values in the report.
+
+<a name="cache-statistics-csv-procedure"></a>
 
 **To download the cache statistics report in CSV format**
 

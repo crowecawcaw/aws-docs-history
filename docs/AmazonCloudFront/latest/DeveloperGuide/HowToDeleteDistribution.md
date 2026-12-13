@@ -14,7 +14,9 @@ You can't delete a distribution that is subscribed to a [CloudFront flat-rate pr
 ------
 #### [ Multi-tenant ]
 
-Before you can delete a multi-tenant distribution, you must first delete all associated distribution tenants from it.<a name="HowToDeleteDistributionProcedure"></a>
+Before you can delete a multi-tenant distribution, you must first delete all associated distribution tenants from it.
+
+<a name="HowToDeleteDistributionProcedure"></a>
 
 **To delete a multi-tenant distribution**
 

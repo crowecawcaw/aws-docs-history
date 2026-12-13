@@ -2,7 +2,9 @@
 
 # Create a distribution
 
-This topic explains how to use the CloudFront console to create a distribution.<a name="create-download-distribution-task-list"></a>
+This topic explains how to use the CloudFront console to create a distribution.
+
+<a name="create-download-distribution-task-list"></a>
 
 **Overview**
 
@@ -44,7 +46,9 @@ You are responsible for making sure the security of your origin server. You must
 When you create a distribution, CloudFront configures your distribution settings for you, based on your content origin type. For more details about the preconfigured settings, see [Preconfigured distribution settings reference](template-preconfigured-origin-settings.md). You can also create multi-tenant distributions with settings that can be reused across multiple distribution tenants. For more information, see [Understand how multi-tenant distributions work](distribution-config-options.md). Alternatively, you can manually configure your own distribution settings.
 
 ------
-#### [ Multi-tenant ]<a name="CreatingDownloadDistributionsConsoleProcedure"></a>
+#### [ Multi-tenant ]
+
+<a name="CreatingDownloadDistributionsConsoleProcedure"></a>
 
 **To create a multi-tenant distribution**
 

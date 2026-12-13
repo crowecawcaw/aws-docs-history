@@ -70,7 +70,9 @@ If you need permission to permanently associate three or more SSL/TLS dedicated 
 
 **Note**  
 This procedure is for using three or more dedicated IP certificates across your CloudFront distributions. The default value is 2. Keep in mind you cannot bind more than one SSL certificate to a distribution.  
-You can only associate a single SSL/TLS certificate to a CloudFront distribution at a time. This number is for the total number of dedicated IP SSL certificates you can use across all of your CloudFront distributions.<a name="cnames-and-https-multiple-certificates-procedure"></a>
+You can only associate a single SSL/TLS certificate to a CloudFront distribution at a time. This number is for the total number of dedicated IP SSL certificates you can use across all of your CloudFront distributions.
+
+<a name="cnames-and-https-multiple-certificates-procedure"></a>
 
 **To request permission to use three or more certificates with a CloudFront distribution**
 

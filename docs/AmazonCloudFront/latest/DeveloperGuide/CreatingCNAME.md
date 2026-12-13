@@ -9,7 +9,9 @@ If you want viewers to use HTTPS with your alternate domain name, see [Use alter
 
 **Before you begin:** Make sure that you do the following before you update your distribution to add an alternate domain name:
 + Register the domain name with Route 53 or another domain registrar.
-+ Get a TLS certificate from an authorized certificate authority (CA) that covers the domain name. Add the certificate to your distribution to validate that you are authorized to use the domain. For more information, see [Requirements for using alternate domain names](CNAMEs.md#alternate-domain-names-requirements).<a name="CreatingCNAMEProcess"></a>
++ Get a TLS certificate from an authorized certificate authority (CA) that covers the domain name. Add the certificate to your distribution to validate that you are authorized to use the domain. For more information, see [Requirements for using alternate domain names](CNAMEs.md#alternate-domain-names-requirements).
+
+<a name="CreatingCNAMEProcess"></a>
 
 **Add an alternate domain name**
 

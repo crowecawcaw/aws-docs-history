@@ -12,7 +12,9 @@ You can configure CloudFront to return a specific object (the default root objec
 ## How to specify a default root object
 <a name="DefaultRootObjectHowToDefine"></a>
 
-To avoid exposing the contents of your distribution or returning an error, specify a default root object for your distribution. You can specify the exact file name or the path to the file. For example, if your root object is an `index.html` file, you can specify that file name. If your `index.html` file is in another folder, specify the path instead such as `{{ exampleFolderName}}/index.html`. If you set a path to the default root object, viewer requests to the root URL of the distribution will return the specified file from that path. You can use a file path to have more flexibility to organize your content at the origin, as your default root object can be in a folder instead of at the root level. <a name="DefaultRootObjectProcedure"></a>
+To avoid exposing the contents of your distribution or returning an error, specify a default root object for your distribution. You can specify the exact file name or the path to the file. For example, if your root object is an `index.html` file, you can specify that file name. If your `index.html` file is in another folder, specify the path instead such as `{{ exampleFolderName}}/index.html`. If you set a path to the default root object, viewer requests to the root URL of the distribution will return the specified file from that path. You can use a file path to have more flexibility to organize your content at the origin, as your default root object can be in a folder instead of at the root level. 
+
+<a name="DefaultRootObjectProcedure"></a>
 
 **To specify a default root object for your distribution**
 

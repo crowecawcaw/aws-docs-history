@@ -42,6 +42,7 @@ Alternatively, you can attach an origin response Lambda@Edge function to your ca
 + Tags are comma-separated in the header value.
 + Leading and trailing spaces around each tag are trimmed.
 + Both `tag1,tag2,tag3` and `tag1, tag2, tag3` are valid and equivalent.
++ CloudFront uses only the first 8,192 bytes of the cache tag header value, including commas and spaces, for invalidation. It ignores a tag that extends past this limit, and every tag after it.
 
  **Individual tag values:** 
 + ASCII visible characters (33–126)
@@ -109,7 +110,7 @@ aws cloudfront get-invalidation \
 ## Important considerations
 <a name="invalidation-by-tags-considerations"></a>
 + **Opt-in required**: Tag invalidation only works on distributions that have `CacheTagConfig` configured. Distributions without this configuration ignore cache tag headers from the origin.
-+ **Tag processing limits**: CloudFront processes up to 50 tags per cached object. If an origin response contains more than 50 tags, the additional tags beyond the limit are not stored.
++ **Tag processing limits**: CloudFront reads at most the first 50 comma-separated entries, including empty, invalid, and duplicate entries, and at most the first 8,192 bytes of the cache tag header value. It ignores the tags past these limits for invalidation. For details, see [Maximum cache tag header length](invalidation-specifying-tags.md#invalidation-specifying-tags-header-length).
 + **Changing the header name**: Tag invalidations are looked up against the current `CacheTagConfig` configuration. If you change the `HeaderName` in the `CacheTagConfig`, invalidations issued to objects cached with tags under the old header name will no longer be evaluated. If you need to change the header name, start returning both the new and the old cache tags headers with your objects, then issue a path invalidation (for example, `/*`) or invalidate existing tags before changing the header name to avoid serving stale content. Once that's done you can stop sending the old cache tags header with your objects.
 + **Removing CacheTagConfig**: When you remove ` CacheTagConfig` from a distribution, CloudFront stops extracting tags from origin responses. Existing cached objects with tags are served normally until they expire or are invalidated by path.
 + **Backward compatibility**: Existing path and wildcard invalidations continue to work unchanged. Tag invalidations are additive — you can use both methods on the same distribution.

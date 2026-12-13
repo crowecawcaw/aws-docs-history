@@ -24,7 +24,9 @@ To track configuration changes to your CloudFront distribution, you must sign in
 There might be a delay in recording resources with AWS Config. AWS Config records resources only after it discovers the resources.
 
 ------
-#### [ Console ]<a name="HowToSetUpAWSConfigProcedure"></a>
+#### [ Console ]
+
+<a name="HowToSetUpAWSConfigProcedure"></a>
 
 **To set up AWS Config with CloudFront**
 

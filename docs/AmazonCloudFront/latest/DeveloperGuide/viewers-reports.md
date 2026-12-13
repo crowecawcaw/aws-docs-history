@@ -21,7 +21,9 @@ You don't need to enable [access logging](AccessLogs.md) to see viewers charts a
 ## View viewers charts and reports in the console
 <a name="viewers-reports-displaying"></a>
 
-You can view CloudFront viewers charts and reports in the console.<a name="viewers-reports-procedure"></a>
+You can view CloudFront viewers charts and reports in the console.
+
+<a name="viewers-reports-procedure"></a>
 
 **To view CloudFront viewers charts and reports**
 
@@ -54,7 +56,9 @@ To view data for a daily or hourly data point within a chart, hover over the dat
 ## Download data in CSV format
 <a name="viewer-csv"></a>
 
-You can download each of the viewer reports in CSV format. This section explains how to download the reports and describes the values in the report.<a name="viewer-csv-procedure"></a>
+You can download each of the viewer reports in CSV format. This section explains how to download the reports and describes the values in the report.
+
+<a name="viewer-csv-procedure"></a>
 
 **To download the viewer reports in CSV format**
 

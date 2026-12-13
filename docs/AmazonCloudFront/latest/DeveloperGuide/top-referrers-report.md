@@ -23,7 +23,9 @@ If a user enters a URL directly into the address line of a browser, there is no 
 ## View CloudFront top referrers reports in the console
 <a name="top-referrers-howto"></a>
 
-You can view the CloudFront top referrers report in the console.<a name="top-referrers-report-procedure"></a>
+You can view the CloudFront top referrers report in the console.
+
+<a name="top-referrers-report-procedure"></a>
 
 **To view top referrers for a CloudFront distribution**
 
@@ -49,7 +51,9 @@ The 25 referrers at the top of the list of 75 referrers might rise and fall with
 ## Download data in CSV format
 <a name="top-referrers-csv"></a>
 
-You can download the top referrers report in CSV format. This section explains how to download the report and describes the values in the report.<a name="top-referrers-csv-procedure"></a>
+You can download the top referrers report in CSV format. This section explains how to download the report and describes the values in the report.
+
+<a name="top-referrers-csv-procedure"></a>
 
 **To download the top referrers report in CSV format**
 

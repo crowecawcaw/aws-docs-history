@@ -194,6 +194,8 @@ When a domain is inactive, CloudFront won't respond to viewer requests to the do
 + You can only have *one pending certificate request* per distribution tenant. Before you can request another certificate for additional domains, you must cancel the existing pending request. Canceling an existing certificate request does not delete the associated ACM certificate. You can delete that by using the ACM API.
 + If you apply a new certificate to your distribution tenant, this will disassociate the previous certificate. You can reuse the certificate to cover the domain for another distribution tenant.
 
+To check the status of each domain and the reason for it, see [Check the status of distribution tenant domains](tenant-domain-status.md).
+
 As with renewals for DNS-validated certificates, you will be notified when the certificate renewal succeeds. However, you don't need to do anything else. CloudFront will manage the certificate renewal for your domain automatically.
 
 **Note**  

@@ -33,7 +33,6 @@ In the private subnet, launch an Application Load Balancer, a Network Load Balan
 
 **Origin restrictions:**
 + Gateway Load Balancers cannot be added as origins
-+ Network Load Balancers with TLS listeners cannot be added as origins
 + To be used as a VPC origin, a Network Load Balancer must have a security group attached to it
 
 ### Security Group Configuration

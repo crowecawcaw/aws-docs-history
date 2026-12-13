@@ -22,7 +22,9 @@ For more information, see [How the usage charts are related to data in the Cloud
 ## View CloudFront usage reports in the console
 <a name="usage-charts-howto"></a>
 
-You can view the CloudFront usage report in the console.<a name="usage-charts-procedure"></a>
+You can view the CloudFront usage report in the console.
+
+<a name="usage-charts-procedure"></a>
 
 **To view CloudFront usage reports**
 
@@ -56,7 +58,9 @@ For charts that show data transferred, note that you can change the vertical sca
 ## Download data in CSV format
 <a name="usage-csv"></a>
 
-You can download the usage report in CSV format. This section explains how to download the report and describes the values in the report.<a name="usage-csv-procedure"></a>
+You can download the usage report in CSV format. This section explains how to download the report and describes the values in the report.
+
+<a name="usage-csv-procedure"></a>
 
 **To download the usage report in CSV format**
 

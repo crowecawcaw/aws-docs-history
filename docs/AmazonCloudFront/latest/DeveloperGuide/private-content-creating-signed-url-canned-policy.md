@@ -2,7 +2,9 @@
 
 # Create a signed URL using a canned policy
 
-To create a signed URL using a canned policy, complete the following steps.<a name="private-content-creating-signed-url-canned-policy-procedure"></a>
+To create a signed URL using a canned policy, complete the following steps.
+
+<a name="private-content-creating-signed-url-canned-policy-procedure"></a>
 
 **To create a signed URL using a canned policy**
 
@@ -63,7 +65,9 @@ To create the signature for a signed URL that uses a canned policy, complete the
 ### Create a policy statement for a signed URL that uses a canned policy
 <a name="private-content-canned-policy-creating-policy-statement"></a>
 
-When you create a signed URL using a canned policy, the `Signature` parameter is a hashed and signed version of a policy statement. For signed URLs that use a canned policy, you don't include the policy statement in the URL, as you do for signed URLs that use a custom policy. To create the policy statement, do the following procedure.<a name="private-content-canned-policy-creating-policy-statement-procedure"></a>
+When you create a signed URL using a canned policy, the `Signature` parameter is a hashed and signed version of a policy statement. For signed URLs that use a canned policy, you don't include the policy statement in the URL, as you do for signed URLs that use a custom policy. To create the policy statement, do the following procedure.
+
+<a name="private-content-canned-policy-creating-policy-statement-procedure"></a>
 
 **To create the policy statement for a signed URL that uses a canned policy**
 
@@ -136,7 +140,9 @@ For additional information and examples of how to hash, sign, and encode the pol
 + [Code examples for creating a signature for a signed URL](PrivateCFSignatureCodeAndExamples.md)
 
 **Note**  
-The linked examples use SHA-1 by default. To use SHA-256 instead, replace `sha1` with `sha256` in the OpenSSL commands and include the `Hash-Algorithm=SHA256` query parameter in the signed URL.<a name="private-content-canned-policy-creating-signature-download-procedure"></a>
+The linked examples use SHA-1 by default. To use SHA-256 instead, replace `sha1` with `sha256` in the OpenSSL commands and include the `Hash-Algorithm=SHA256` query parameter in the signed URL.
+
+<a name="private-content-canned-policy-creating-signature-download-procedure"></a>
 
 **Option 1: To create a signature by using a canned policy**
 

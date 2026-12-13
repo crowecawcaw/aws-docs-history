@@ -2,7 +2,9 @@
 
 # Set signed cookies using a canned policy
 
-To set a signed cookie by using a canned policy, complete the following steps. To create the signature, see [Create a signature for a signed cookie that uses a canned policy](#private-content-canned-policy-signature-cookies).<a name="private-content-setting-signed-cookie-canned-policy-procedure"></a>
+To set a signed cookie by using a canned policy, complete the following steps. To create the signature, see [Create a signature for a signed cookie that uses a canned policy](#private-content-canned-policy-signature-cookies).
+
+<a name="private-content-setting-signed-cookie-canned-policy-procedure"></a>
 
 **To set a signed cookie using a canned policy**
 
@@ -99,7 +101,9 @@ To create the signature for a signed cookie that uses a canned policy, complete 
 ### Create a policy statement for a signed cookie that uses a canned policy
 <a name="private-content-canned-policy-statement-cookies"></a>
 
-When you set a signed cookie that uses a canned policy, the `CloudFront-Signature` attribute is a hashed and signed version of a policy statement. For signed cookies that use a canned policy, you don't include the policy statement in the `Set-Cookie` header, as you do for signed cookies that use a custom policy. To create the policy statement, complete the following steps.<a name="private-content-canned-policy-statement-cookies-procedure"></a>
+When you set a signed cookie that uses a canned policy, the `CloudFront-Signature` attribute is a hashed and signed version of a policy statement. For signed cookies that use a canned policy, you don't include the policy statement in the `Set-Cookie` header, as you do for signed cookies that use a custom policy. To create the policy statement, complete the following steps.
+
+<a name="private-content-canned-policy-statement-cookies-procedure"></a>
 
 **To create a policy statement for a signed cookie that uses a canned policy**
 
@@ -172,7 +176,9 @@ For additional information and examples of how to hash, sign, and encode the pol
 + [Code examples for creating a signature for a signed URL](PrivateCFSignatureCodeAndExamples.md)
 
 **Note**  
-The linked examples use SHA-1 by default. To use SHA-256 instead, replace `sha1` with `sha256` in the OpenSSL commands and include the `CloudFront-Hash-Algorithm` cookie with a value of `SHA256`.<a name="private-content-canned-policy-cookie-creating-signature-procedure"></a>
+The linked examples use SHA-1 by default. To use SHA-256 instead, replace `sha1` with `sha256` in the OpenSSL commands and include the `CloudFront-Hash-Algorithm` cookie with a value of `SHA256`.
+
+<a name="private-content-canned-policy-cookie-creating-signature-procedure"></a>
 
 **To create a signature for a signed cookie using a canned policy**
 

@@ -14,7 +14,9 @@ After you've created your distribution, CloudFront knows where your origin serve
 ## Create links to your objects
 <a name="distribution-create-object-links"></a>
 
-Use the following procedure to create test links for the objects in your CloudFront web distribution.<a name="distribution-web-testing-procedure"></a>
+Use the following procedure to create test links for the objects in your CloudFront web distribution.
+
+<a name="distribution-web-testing-procedure"></a>
 
 **To create links to objects in a web distribution**
 

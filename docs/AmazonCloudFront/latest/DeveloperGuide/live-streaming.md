@@ -61,7 +61,9 @@ To create a CloudFront distribution for MediaPackage manually, follow these step
 ### Step 1: Create and configure a CloudFront distribution
 <a name="live-streaming-with-mediapackage-create-dist"></a>
 
-Complete the following procedure to set up a CloudFront distribution for the live video channel that you created with MediaPackage.<a name="live-streaming-with-mediapackage-create-dist-procedure"></a>
+Complete the following procedure to set up a CloudFront distribution for the live video channel that you created with MediaPackage.
+
+<a name="live-streaming-with-mediapackage-create-dist-procedure"></a>
 
 **To create a distribution for your live video channel**
 
@@ -128,7 +130,9 @@ The wildcard path `*` is required to route somewhere in the CloudFront distribut
 ### Step 2: Add Origins for the domains of your MediaPackage endpoints
 <a name="live-streaming-with-mediapackage-add-endpoints"></a>
 
-Repeat the steps here to add each of your MediaPackage channel endpoints to your distribution, keeping in mind the need to create a "dummy" origin.<a name="live-streaming-with-mediapackage-add-endpoints-procedure"></a>
+Repeat the steps here to add each of your MediaPackage channel endpoints to your distribution, keeping in mind the need to create a "dummy" origin.
+
+<a name="live-streaming-with-mediapackage-add-endpoints-procedure"></a>
 
 **To add other endpoints as origins**
 
@@ -149,7 +153,9 @@ For each endpoint, you must configure cache behaviors to add path patterns that 
 
 You typically set up two cache behaviors for each endpoint:
 + The parent manifest, which is the index to your files.
-+ The segments, which are the files of the video content.<a name="live-streaming-with-mediapackage-create-cache-behavior-procedure"></a>
++ The segments, which are the files of the video content.
+
+<a name="live-streaming-with-mediapackage-create-cache-behavior-procedure"></a>
 
 **To create a cache behavior for an endpoint**
 
@@ -216,7 +222,9 @@ To create a CloudFront distribution for MediaPackage manually, follow these step
 ### Step 1: Create and configure a CloudFront distribution
 <a name="live-streaming-mediapackage-vod-create-dist"></a>
 
-Complete the following procedure to set up a CloudFront distribution for the packaging group that you created with MediaPackage.<a name="live-streaming-with-mediapackage-create-dist-procedure"></a>
+Complete the following procedure to set up a CloudFront distribution for the packaging group that you created with MediaPackage.
+
+<a name="live-streaming-with-mediapackage-create-dist-procedure"></a>
 
 **To create a distribution for your VOD content**
 
@@ -282,7 +290,9 @@ The wildcard path `*` is required to route somewhere in the CloudFront distribut
 ### Step 2: Add Origins for the domains of your MediaPackage packaging groups
 <a name="live-streaming-mediapackage-vod-add-endpoints"></a>
 
-Repeat the steps here to add each of your MediaPackage packaging groups to your distribution, keeping in mind the need to create a "dummy" origin.<a name="live-streaming-mediapackage-vod-add-packaging-groups-procedure"></a>
+Repeat the steps here to add each of your MediaPackage packaging groups to your distribution, keeping in mind the need to create a "dummy" origin.
+
+<a name="live-streaming-mediapackage-vod-add-packaging-groups-procedure"></a>
 
 **To add other packaging groups as origins**
 
@@ -303,7 +313,9 @@ For each packaging configuration, you must configure cache behaviors to add path
 
 You typically set up multiple cache behaviors for each packaging configuration:
 + The parent manifest, which is the index to your files.
-+ The segments, which are the files of the video content. A format might use more than one extension for content, depending on your configuration. A cache behavior is needed for each extension.<a name="live-streaming-mediapackage-vod-create-cache-behavior-procedure"></a>
++ The segments, which are the files of the video content. A format might use more than one extension for content, depending on your configuration. A cache behavior is needed for each extension.
+
+<a name="live-streaming-mediapackage-vod-create-cache-behavior-procedure"></a>
 
 **To create a cache behavior for a packaging configuration**
 

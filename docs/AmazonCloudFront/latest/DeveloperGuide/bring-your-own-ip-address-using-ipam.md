@@ -53,7 +53,9 @@ Requires **three /24 and/or /48** IPv4 CIDR blocks.
 ## Step 1: Request an Anycast static IP list
 <a name="request-anycast-static-ip-list"></a>
 
-Request an Anycast static IP list to use with your CloudFront distribution.<a name="request-anycast-static-ip-list-procedure"></a>
+Request an Anycast static IP list to use with your CloudFront distribution.
+
+<a name="request-anycast-static-ip-list-procedure"></a>
 
 **To request an Anycast static IP list**
 
@@ -72,7 +74,9 @@ Request an Anycast static IP list to use with your CloudFront distribution.<a na
 ## Step 2: Create an Anycast static IP list
 <a name="create-anycast-static-ip-list"></a>
 
-Before you begin, request an Anycast static IP list as explained in the preceding section.<a name="create-anycast-static-ip-list-procedure"></a>
+Before you begin, request an Anycast static IP list as explained in the preceding section.
+
+<a name="create-anycast-static-ip-list-procedure"></a>
 
 **To create an Anycast static IP list**
 

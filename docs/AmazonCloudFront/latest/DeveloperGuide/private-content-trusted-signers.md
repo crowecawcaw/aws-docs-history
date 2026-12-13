@@ -60,7 +60,9 @@ To create a key pair for a trusted key group, perform the following steps:
 
 1. Add the public key to a CloudFront key group.
 
-For more information, see the following procedures.<a name="private-content-uploading-cloudfront-public-key-procedure"></a>
+For more information, see the following procedures.
+
+<a name="private-content-uploading-cloudfront-public-key-procedure"></a>
 
 **To create a key pair**
 **Note**  
@@ -142,7 +144,9 @@ We recommend that you create a public key for a trusted key group instead of fol
 
 You can create a CloudFront key pair in the following ways:
 + Create a key pair in the AWS Management Console and download the private key. See the following procedure.
-+ Create an RSA key pair by using an application such as OpenSSL, and then upload the public key to the AWS Management Console. For more information about creating an RSA key pair, see [Create a key pair for a trusted key group (recommended)](#create-key-pair-and-key-group).<a name="private-content-creating-cloudfront-key-pairs-procedure"></a>
++ Create an RSA key pair by using an application such as OpenSSL, and then upload the public key to the AWS Management Console. For more information about creating an RSA key pair, see [Create a key pair for a trusted key group (recommended)](#create-key-pair-and-key-group).
+
+<a name="private-content-creating-cloudfront-key-pairs-procedure"></a>
 
 **To create CloudFront key pairs in the AWS Management Console**
 
@@ -200,7 +204,9 @@ You can add signers to your distribution using either the CloudFront console or 
 ------
 #### [ Console ]
 
-The following steps show how to add a trusted key group as a signer. You can also add an AWS account as a trusted signer, but it’s not recommended.<a name="private-content-adding-trusted-signers-console-procedure"></a>
+The following steps show how to add a trusted key group as a signer. You can also add an AWS account as a trusted signer, but it’s not recommended.
+
+<a name="private-content-adding-trusted-signers-console-procedure"></a>
 
 **To add a signer to a distribution using the console**
 

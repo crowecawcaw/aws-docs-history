@@ -2,7 +2,9 @@
 
 # Create a signed URL using a custom policy
 
-To create a signed URL using a custom policy, complete the following procedure.<a name="private-content-creating-signed-url-custom-policy-procedure"></a>
+To create a signed URL using a custom policy, complete the following procedure.
+
+<a name="private-content-creating-signed-url-custom-policy-procedure"></a>
 
 **To create a signed URL using a custom policy**
 
@@ -57,7 +59,9 @@ This public key must belong to a key group that is a trusted signer in the distr
 
 Complete the following steps to create a policy statement for a signed URL that uses a custom policy.
 
-For example policy statements that control access to files in a variety of ways, see [Example policy statements for a signed URL that uses a custom policy](#private-content-custom-policy-statement-examples).<a name="private-content-custom-policy-creating-policy-procedure"></a>
+For example policy statements that control access to files in a variety of ways, see [Example policy statements for a signed URL that uses a custom policy](#private-content-custom-policy-statement-examples).
+
+<a name="private-content-custom-policy-creating-policy-procedure"></a>
 
 **To create the policy statement for a signed URL that uses a custom policy**
 
@@ -286,7 +290,9 @@ For additional information and examples of how to hash, sign, and encode the pol
 + [Code examples for creating a signature for a signed URL](PrivateCFSignatureCodeAndExamples.md)
 
 **Note**  
-The linked examples use SHA-1 by default. To use SHA-256 instead, replace `sha1` with `sha256` in the OpenSSL commands and include the `Hash-Algorithm=SHA256` query parameter in the signed URL.<a name="private-content-custom-policy-creating-signature-download-procedure"></a>
+The linked examples use SHA-1 by default. To use SHA-256 instead, replace `sha1` with `sha256` in the OpenSSL commands and include the `Hash-Algorithm=SHA256` query parameter in the signed URL.
+
+<a name="private-content-custom-policy-creating-signature-download-procedure"></a>
 
 **Option 1: To create a signature by using a custom policy**
 

@@ -200,9 +200,9 @@ The origin response timeout, also known as the *origin read timeout* or *origin 
 **Tip**  
 If you want to increase the timeout value because viewers are experiencing HTTP 504 status code errors, consider exploring other ways to eliminate those errors before changing the timeout value. See the troubleshooting suggestions in [HTTP 504 status code (Gateway Timeout)](http-504-gateway-timeout.md).
 
-CloudFront behavior depends on the HTTP method in the viewer request:
-+ `GET` and `HEAD` requests – If the origin doesn’t respond or stops responding within the duration of the response timeout, CloudFront drops the connection. CloudFront tries again to connect according to the value of [Connection attempts](#origin-connection-attempts).
-+ `DELETE`, `OPTIONS`, `PATCH`, `PUT`, and `POST` requests – If the origin doesn’t respond for the duration of the read timeout, CloudFront drops the connection and doesn’t try again to contact the origin. The client can resubmit the request if necessary.
+CloudFront behavior depends on the HTTP method in the viewer request and on whether the request has a body:
++ `GET` and `HEAD` requests, and `DELETE` and `OPTIONS` requests without a body – If the origin doesn't respond or stops responding within the duration of the response timeout, CloudFront drops the connection. CloudFront tries again to connect according to the value of [Connection attempts](#origin-connection-attempts).
++ `DELETE` (with a body), `OPTIONS` (with a body), `PATCH`, `PUT`, and `POST` requests – If the origin doesn't respond for the duration of the read timeout, CloudFront drops the connection and doesn't try again to contact the origin. The client can resubmit the request if necessary.
 
 ## Response completion timeout
 <a name="response-completion-timeout"></a>

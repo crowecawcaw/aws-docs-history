@@ -26,6 +26,7 @@ For information about multi-tenant distribution quotas, see [Quotas on multi-ten
 + [Distribution tenant customizations](tenant-customization.md)
 + [Request certificates for your CloudFront distribution tenant](managed-cloudfront-certificates.md)
 + [Serve distribution tenant domains without a certificate](tenant-domains-without-certificate.md)
++ [Check the status of distribution tenant domains](tenant-domain-status.md)
 + [Create custom connection group (optional)](custom-connection-group.md)
 + [Serve domains on specific IP addresses with address-based selection](address-based-selection.md)
 + [Serve viewers that don't send SNI with a viewer fallback](connection-group-viewer-fallback.md)

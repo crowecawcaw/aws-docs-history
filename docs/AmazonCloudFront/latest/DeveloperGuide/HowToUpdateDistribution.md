@@ -10,7 +10,9 @@ In the CloudFront console, you can see the CloudFront distributions that are ass
 The following procedures show you how to update a CloudFront distribution in the console.
 
 ------
-#### [ Multi-tenant ]<a name="HowToUpdateDistributionProcedure"></a>
+#### [ Multi-tenant ]
+
+<a name="HowToUpdateDistributionProcedure"></a>
 
 **To update a multi-tenant distribution**
 

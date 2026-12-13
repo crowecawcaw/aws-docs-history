@@ -9,7 +9,9 @@ If you configured CloudFront to use HTTPS between viewers and CloudFront, and yo
 ## Revert to default CloudFront certificate
 <a name="revert-default-cloudfront-certificate"></a>
 
-The following procedure shows you how to revert from a custom SSL/TLS certificate to the default CloudFront certificate.<a name="cnames-and-https-revert-to-cf-certificate-proc"></a>
+The following procedure shows you how to revert from a custom SSL/TLS certificate to the default CloudFront certificate.
+
+<a name="cnames-and-https-revert-to-cf-certificate-proc"></a>
 
 **To revert to the default CloudFront certificate**
 

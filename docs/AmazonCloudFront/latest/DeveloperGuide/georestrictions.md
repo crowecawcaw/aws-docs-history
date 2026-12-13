@@ -42,7 +42,9 @@ Geographic restrictions apply to an entire distribution. If you need to apply on
 
 If you enable CloudFront [standard logs](AccessLogs.md) (access logs), you can identify the requests that CloudFront rejected by searching for the log entries in which the value of `sc-status` (the HTTP status code) is `403`. However, using only the standard logs, you can’t distinguish a request that CloudFront rejected based on the location of the user from a request that CloudFront rejected because the user didn’t have permission to access the file for another reason. If you have a third-party geolocation service such as Digital Element or MaxMind, you can identify the location of requests based on the IP address in the `c-ip` (client IP) column in the access logs. For more information about CloudFront standard logs, see [Access logs (standard logs)](AccessLogs.md).
 
-The following procedure explains how to use the CloudFront console to add geographic restrictions to an existing distribution. For information about how to use the console to create a distribution, see [Create a distribution](distribution-web-creating-console.md).<a name="restrictions-geo-procedure"></a>
+The following procedure explains how to use the CloudFront console to add geographic restrictions to an existing distribution. For information about how to use the console to create a distribution, see [Create a distribution](distribution-web-creating-console.md).
+
+<a name="restrictions-geo-procedure"></a>
 
 **To add geographic restrictions to your CloudFront web distribution (console)**
 

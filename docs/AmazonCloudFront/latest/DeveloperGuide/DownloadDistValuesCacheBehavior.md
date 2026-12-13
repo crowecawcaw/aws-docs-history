@@ -199,6 +199,8 @@ If your minimum TTL is greater than 0, CloudFront will cache content for at leas
 
 For more information, see [Manage how long content stays in the cache (expiration)](Expiration.md).
 
+Changing the value of **Minimum TTL** does not change objects that are already in the cache. They keep the TTL they had when CloudFront cached them. To remove them sooner, create an invalidation. For more information, see [Invalidate files to remove content](Invalidation.md).
+
 ## Maximum TTL
 <a name="DownloadDistValuesMaxTTL"></a>
 
@@ -208,6 +210,8 @@ To specify a value for **Maximum TTL**, you must choose the **Customize** option
 
 The default value for **Maximum TTL** is 31536000 seconds (one year). If you change the value of **Minimum TTL** or **Default TTL** to more than 31536000 seconds, then the default value of **Maximum TTL** changes to the value of **Default TTL**. 
 
+Changing the value of **Maximum TTL** does not change objects that are already in the cache. They keep the TTL they had when CloudFront cached them. To remove them sooner, create an invalidation. For more information, see [Invalidate files to remove content](Invalidation.md).
+
 ## Default TTL
 <a name="DownloadDistValuesDefaultTTL"></a>
 
@@ -216,6 +220,8 @@ Specify the default amount of time, in seconds, that you want objects to stay in
 To specify a value for **Default TTL**, you must choose the **Customize** option for the **Object Caching** setting.
 
 The default value for **Default TTL** is 86400 seconds (one day). If you change the value of **Minimum TTL** to more than 86400 seconds, then the default value of **Default TTL** changes to the value of **Minimum TTL**. 
+
+Changing the value of **Default TTL** does not change objects that are already in the cache. They keep the TTL they had when CloudFront cached them. To remove them sooner, create an invalidation. For more information, see [Invalidate files to remove content](Invalidation.md).
 
 ## Forward cookies
 <a name="DownloadDistValuesForwardCookies"></a>

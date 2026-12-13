@@ -2,7 +2,9 @@
 
 # Create a Lambda@Edge function
 
-To set up AWS Lambda to run Lambda functions that are based on CloudFront events, follow this procedure.<a name="lambda-edge-create-function-procedure"></a>
+To set up AWS Lambda to run Lambda functions that are based on CloudFront events, follow this procedure.
+
+<a name="lambda-edge-create-function-procedure"></a>
 
 **To create a Lambda@Edge function**
 

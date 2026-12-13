@@ -26,7 +26,9 @@ If you haven't already done so, sign up for an AWS account. For more information
 
 Before you create the example Lambda@Edge function, you must have a CloudFront environment to work with that includes an origin to serve content from.
 
-For this example, you create a CloudFront distribution that uses an Amazon S3 bucket as the origin for the distribution. If you already have an environment to use, you can skip this step.<a name="lambda-edge-how-it-works-tutorial-cf-proc"></a>
+For this example, you create a CloudFront distribution that uses an Amazon S3 bucket as the origin for the distribution. If you already have an environment to use, you can skip this step.
+
+<a name="lambda-edge-how-it-works-tutorial-cf-proc"></a>
 
 **To create a CloudFront distribution with an Amazon S3 origin**
 
@@ -39,7 +41,9 @@ Make a note of your distribution ID. Later in this tutorial when you add a Cloud
 ## Step 3: Create your function
 <a name="lambda-edge-how-it-works-tutorial-create-function"></a>
 
-In this step, you create a Lambda function from a blueprint template in the Lambda console. The function adds code to update security headers in your CloudFront distribution. <a name="lambda-edge-how-it-works-tutorial-create-function-blueprint-proc"></a>
+In this step, you create a Lambda function from a blueprint template in the Lambda console. The function adds code to update security headers in your CloudFront distribution. 
+
+<a name="lambda-edge-how-it-works-tutorial-create-function-blueprint-proc"></a>
 
 **To create a Lambda function**
 
@@ -99,7 +103,9 @@ Proceed to the next section to add a CloudFront trigger to run the function.
 ## Step 4: Add a CloudFront trigger to run the function
 <a name="lambda-edge-how-it-works-tutorial-add-trigger"></a>
 
-Now that you have a Lambda function to update security headers, configure the CloudFront trigger to run your function to add the headers in any response that CloudFront receives from the origin for your distribution.<a name="lambda-edge-how-it-works-tutorial-add-trigger-proc"></a>
+Now that you have a Lambda function to update security headers, configure the CloudFront trigger to run your function to add the headers in any response that CloudFront receives from the origin for your distribution.
+
+<a name="lambda-edge-how-it-works-tutorial-add-trigger-proc"></a>
 
 **To configure the CloudFront trigger for your function**
 
@@ -125,7 +131,9 @@ Now that you have a Lambda function to update security headers, configure the Cl
 ## Step 5: Verify that the function runs
 <a name="lambda-edge-how-it-works-tutorial-verify"></a>
 
-Now that you've created your Lambda function and configured a trigger to run it for a CloudFront distribution, check to make sure that the function is accomplishing what you expect it to. In this example, you check the HTTP headers that CloudFront returns, to make sure that the security headers are added.<a name="lambda-edge-how-it-works-tutorial-verify-proc"></a>
+Now that you've created your Lambda function and configured a trigger to run it for a CloudFront distribution, check to make sure that the function is accomplishing what you expect it to. In this example, you check the HTTP headers that CloudFront returns, to make sure that the security headers are added.
+
+<a name="lambda-edge-how-it-works-tutorial-verify-proc"></a>
 
 **To verify that your Lambda@Edge function adds security headers**
 
@@ -149,7 +157,9 @@ If the security headers are included in your headers list, great\! You've succes
 
 If CloudFront returns errors or doesn't add the security headers as expected, you can investigate your function's execution by looking at CloudWatch Logs. Be sure to use the logs stored in the AWS location that is closest to the location where the function is executed.
 
-For example, if you view the file from London, try changing the Region in the CloudWatch console to Europe (London).<a name="lambda-edge-how-it-works-tutorial-cloudwatch-proc"></a>
+For example, if you view the file from London, try changing the Region in the CloudWatch console to Europe (London).
+
+<a name="lambda-edge-how-it-works-tutorial-cloudwatch-proc"></a>
 
 **To examine CloudWatch logs for your Lambda@Edge function**
 
@@ -174,7 +184,9 @@ If you created an Amazon S3 bucket and CloudFront distribution just for this tut
 ### Delete the S3 bucket
 <a name="lambda-edge-how-it-works-tutorial-delete-bucket"></a>
 
-Before you delete your Amazon S3 bucket, make sure that logging is disabled for the bucket. Otherwise, AWS continues to write logs to your bucket as you delete it.<a name="lambda-edge-how-it-works-tutorial-delete-bucket-proc"></a>
+Before you delete your Amazon S3 bucket, make sure that logging is disabled for the bucket. Otherwise, AWS continues to write logs to your bucket as you delete it.
+
+<a name="lambda-edge-how-it-works-tutorial-delete-bucket-proc"></a>
 
 **To disable logging for a bucket**
 
@@ -198,7 +210,9 @@ For instructions to delete the Lambda function association and optionally the fu
 ### Delete the CloudFront distribution
 <a name="lambda-edge-how-it-works-tutorial-delete-distribution"></a>
 
-Before you delete a CloudFront distribution, you must disable it. A disabled distribution is no longer functional and does not accrue charges. You can enable a disabled distribution at any time. After you delete a disabled distribution, it's no longer available.<a name="lambda-edge-how-it-works-tutorial-delete-distribution-proc"></a>
+Before you delete a CloudFront distribution, you must disable it. A disabled distribution is no longer functional and does not accrue charges. You can enable a disabled distribution at any time. After you delete a disabled distribution, it's no longer available.
+
+<a name="lambda-edge-how-it-works-tutorial-delete-distribution-proc"></a>
 
 **To disable and delete a CloudFront distribution**
 

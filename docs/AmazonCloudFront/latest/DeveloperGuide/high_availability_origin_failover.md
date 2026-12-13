@@ -40,7 +40,9 @@ The following diagram illustrates how origin failover works.
 + [Use custom error pages with origin failover](#concept_origin_groups.custom-error)
 
 ## Create an origin group
-<a name="concept_origin_groups.creating"></a><a name="create-origin-groups-procedure"></a>
+<a name="concept_origin_groups.creating"></a>
+
+<a name="create-origin-groups-procedure"></a>
 
 **To create an origin group**
 

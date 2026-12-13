@@ -10,6 +10,9 @@ You can get started with Amazon CloudFront by using the solution described in th
 
 This solution is open source on GitHub. To view the code, submit a pull request, or open an issue, go to [https://github.com/aws-samples/amazon-cloudfront-secure-static-site](https://github.com/aws-samples/amazon-cloudfront-secure-static-site).
 
+**Note**  
+For a fully managed experience for hosting static websites, use the new AWS Amplify. For more information, see the [Amplify documentation](https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html).
+
 **Topics**
 + [Solution overview](#cloudformation-website-overview)
 + [Deploy the solution](#deploy-secure-static-website-cloudformation)

@@ -13,7 +13,9 @@ When you use HTTPS with an Amazon S3 bucket that supports HTTPS communication, A
 ## Require HTTPS for an Amazon S3 origin
 <a name="configure-cloudfront-HTTPS-S3-origin"></a>
 
-The following procedure shows you how to configure CloudFront to require HTTPS to your Amazon S3 origin.<a name="using-https-cloudfront-to-s3-origin-procedure"></a>
+The following procedure shows you how to configure CloudFront to require HTTPS to your Amazon S3 origin.
+
+<a name="using-https-cloudfront-to-s3-origin-procedure"></a>
 
 **To configure CloudFront to require HTTPS to your Amazon S3 origin**
 

@@ -22,7 +22,9 @@ Data for these statistics is drawn from the same source as CloudFront access log
 ## View CloudFront popular objects reports in the console
 <a name="popular-objects-howto"></a>
 
-You can view the CloudFront popular objects report in the console.<a name="popular-objects-report-procedure"></a>
+You can view the CloudFront popular objects report in the console.
+
+<a name="popular-objects-report-procedure"></a>
 
 **To view popular objects for a CloudFront distribution**
 
@@ -52,7 +54,9 @@ If the object rises into the top 50 objects later in the day, the estimates of t
 ## Download data in CSV format
 <a name="popular-objects-csv"></a>
 
-You can download the popular objects report in CSV format. This section explains how to download the report and describes the values in the report.<a name="popular-objects-csv-procedure"></a>
+You can download the popular objects report in CSV format. This section explains how to download the report and describes the values in the report.
+
+<a name="popular-objects-csv-procedure"></a>
 
 **To download the popular objects report in CSV format**
 

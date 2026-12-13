@@ -10,7 +10,9 @@ This update to your CloudFront configuration has no effect on viewers that suppo
 ## Switch from a custom certificate to SNI
 <a name="cloudfront-switch-custom-cert-sni"></a>
 
-The following procedure shows you how to switch from a custom SSL/TLS certificate with dedicated IP addresses to SNI.<a name="cnames-and-https-switch-dedicated-to-sni-proc"></a>
+The following procedure shows you how to switch from a custom SSL/TLS certificate with dedicated IP addresses to SNI.
+
+<a name="cnames-and-https-switch-dedicated-to-sni-proc"></a>
 
 **To switch from a custom SSL/TLS certificate with dedicated IP addresses to SNI**
 

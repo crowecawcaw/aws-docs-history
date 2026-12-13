@@ -8,7 +8,9 @@ You can use the AWS Lambda console or Amazon CloudFront console to add a trigger
 You can create triggers only for numbered versions of your function (not the **$LATEST**).
 
 ------
-#### [ Lambda console ]<a name="lambda-edge-add-triggers-procedure"></a>
+#### [ Lambda console ]
+
+<a name="lambda-edge-add-triggers-procedure"></a>
 
 **To add triggers for CloudFront events to a Lambda@Edge function**
 
@@ -51,7 +53,9 @@ If you specify `*` for the cache behavior, the Lambda function deploys to the de
    The function starts to process requests for the specified CloudFront events when the updated CloudFront distribution is deployed. To determine whether a distribution is deployed, choose **Distributions** in the navigation pane. When a distribution is deployed, the value of the **Status** column for the distribution changes from **Deploying** to the date and time of deployment.
 
 ------
-#### [ CloudFront console ]<a name="lambda-create-functions-add-triggers-cloudfront-console-procedure"></a>
+#### [ CloudFront console ]
+
+<a name="lambda-create-functions-add-triggers-cloudfront-console-procedure"></a>
 
 **To add triggers for CloudFront events to a Lambda@Edge function**
 

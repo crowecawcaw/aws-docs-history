@@ -65,7 +65,9 @@ After you create your Amazon S3 bucket, upload the contents of the unzipped `hel
 ## Create a CloudFront distribution that uses an Amazon S3 origin with OAC
 <a name="GettingStartedCreateDistribution"></a>
 
-For this tutorial, you will create a CloudFront distribution that uses an Amazon S3 origin with origin access control (OAC). OAC helps you securely send authenticated requests to your Amazon S3 origin. For more information about OAC, see [Restrict access to an Amazon S3 origin](private-content-restricting-access-to-s3.md).<a name="GettingStartedCreateDistributionProcedure"></a>
+For this tutorial, you will create a CloudFront distribution that uses an Amazon S3 origin with origin access control (OAC). OAC helps you securely send authenticated requests to your Amazon S3 origin. For more information about OAC, see [Restrict access to an Amazon S3 origin](private-content-restricting-access-to-s3.md).
+
+<a name="GettingStartedCreateDistributionProcedure"></a>
 
 **To create a CloudFront distribution with an Amazon S3 origin that uses OAC**
 

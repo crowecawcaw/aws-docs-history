@@ -23,7 +23,8 @@ All ES 5.1 types are supported. This includes boolean values, numbers, strings, 
 
 **Operators**  
 All ES 5.1 operators are supported.  
-The ES 7 exponentiation operator (`**`) is supported.
+The ES 7 exponentiation operator (`**`) is supported.  
+The ES 11 nullish coalescing operator (`??`) is supported.
 
 **Statements**  
 The following ES 5.1 statements are supported:  
@@ -53,7 +54,8 @@ The following ES 8 statements are supported:
 `await` can be used inside `async` functions only. `async` arguments and closures are not supported.
 
 **Literals**  
-ES 6 template literals are supported: multiline strings, expression interpolation, and nesting templates.
+ES 6 template literals are supported: multiline strings, expression interpolation, and nesting templates.  
+ES 6 object literal extensions are supported: shorthand property names (`{ a }`), computed property names (`{ [key]: value }`), and method definitions (`{ m() {} }`).
 
 **Functions**  
 All ES 5.1 function features are supported.  
@@ -88,6 +90,8 @@ The following ES 5.1 methods on objects are supported:
 + `Object.seal()`
 The following ES 6 methods on objects are supported:  
 + `Object.assign()`
++ `Object.is()`
++ `Object.setPrototypeOf()`
 The following ES 8 methods on objects are supported:  
 + `Object.entries()`
 + `Object.values()`
@@ -97,9 +101,6 @@ The following ES 5.1 prototype methods on objects are supported:
 + `Object.prototype.propertyIsEnumerable()`
 + `Object.prototype.toString()`
 + `Object.prototype.valueOf()`
-The following ES 6 prototype methods on objects are supported:  
-+ `Object.prototype.is()`
-+ `Object.prototype.setPrototypeOf()`
 
 **String**  
 The following ES 5.1 methods on strings are supported:  
@@ -108,6 +109,7 @@ The following ES 6 methods on strings are supported:
 + `String.fromCodePoint()`
 The following ES 5.1 prototype methods on strings are supported:  
 + `String.prototype.charAt()`
++ `String.prototype.charCodeAt()`
 + `String.prototype.concat()`
 + `String.prototype.indexOf()`
 + `String.prototype.lastIndexOf()`
@@ -160,6 +162,8 @@ The following ES 5.1 prototype methods on numbers are supported:
 + `Number.prototype.toExponential()`
 + `Number.prototype.toFixed()`
 + `Number.prototype.toPrecision()`
++ `Number.prototype.toString()`
++ `Number.prototype.valueOf()`
 ES 12 numeric separators are supported.  
 ES 12 numeric separators are new in JavaScript runtime 2.0.
 
@@ -243,6 +247,7 @@ The following ES 5.1 prototype methods are supported:
 + `RegExp.prototype.exec()`
 + `RegExp.prototype.test()`
 + `RegExp.prototype.toString()`
+The following ES 6 prototype methods are supported:  
 + `RegExp.prototype[@@replace]()`
 + `RegExp.prototype[@@split]()`
 **Note**  
@@ -260,6 +265,7 @@ The following ES 5.1 methods are supported:
 The following ES 5.1 methods on arrays are supported:  
 + `Array.isArray()`
 The following ES 6 methods on arrays are supported:  
++ `Array.from()` (arrays, strings, array-like objects, and typed arrays)
 + `Array.of()`
 The following ES 5.1 prototype methods are supported:  
 + `Array.prototype.concat()`
@@ -280,6 +286,7 @@ The following ES 5.1 prototype methods are supported:
 + `Array.prototype.some()`
 + `Array.prototype.sort()`
 + `Array.prototype.splice()`
++ `Array.prototype.toString()`
 + `Array.prototype.unshift()`
 The following ES 6 prototype methods are supported  
 + `Array.prototype.copyWithin()`
@@ -329,12 +336,19 @@ The following ES 6 prototype methods are supported:
 + `TypedArray.prototype.toString()`
 **Note**  
 `TypedArray.prototype.every()`, `TypedArray.prototype.fill()`, `TypedArray.prototype.filter()`, `TypedArray.prototype.find()`, `TypedArray.prototype.findIndex()`, `TypedArray.prototype.forEach()`, `TypedArray.prototype.includes()`, `TypedArray.prototype.indexOf()`, `TypedArray.prototype.join()`, `TypedArray.prototype.lastIndexOf()`,`TypedArray.prototype.map()`, `TypedArray.prototype.reduce()`, `TypedArray.prototype.reduceRight()`, `TypedArray.prototype.reverse()`, and `TypedArray.prototype.some()` are new in JavaScript runtime 2.0.
+The following ES 6 prototype accessor properties are supported:  
++ `TypedArray.prototype.buffer`
++ `TypedArray.prototype.byteLength`
++ `TypedArray.prototype.byteOffset`
++ `TypedArray.prototype.length`
 
 **ArrayBuffer**  
 The following ES 6 methods on ArrayBuffer are supported:  
 + `isView()`
 The following ES 6 prototype methods on ArrayBuffer are supported:  
 + `ArrayBuffer.prototype.slice()`
+The following ES 6 prototype accessor properties on ArrayBuffer are supported:  
++ `ArrayBuffer.prototype.byteLength`
 
 **Promise**  
 The following ES 6 methods on promises are supported:  
@@ -371,13 +385,18 @@ The following ES 6 prototype methods are supported:
 + `DataView.prototype.setUint8()`
 **Note**  
 All Dataview ES 6 prototype methods are new in JavaScript runtime 2.0.
+The following ES 6 prototype accessor properties are supported:  
++ `DataView.prototype.buffer`
++ `DataView.prototype.byteLength`
++ `DataView.prototype.byteOffset`
 
 **Symbol**  
 The following ES 6 methods are supported:  
 + `Symbol.for()`
 + `Symbol.keyFor()`
-**Note**  
-All Symbol ES 6 methods are new in JavaScript runtime 2.0.
+The following ES 6 properties are supported:  
++ `Symbol.replace`
++ `Symbol.split`
 
 **Text Decoder**  
 The following prototype methods are supported:  
@@ -391,6 +410,8 @@ The following prototype accessor properties are supported:
 The following prototype methods are supported:  
 + `TextEncoder.prototype.encode()`
 + `TextEncoder.prototype.encodeInto()`
+The following prototype accessor properties are supported:  
++ `TextEncoder.prototype.encoding`
 
 **Console**  
 This is a helper object for debugging. It only supports the `log()` method, to record log messages.  
@@ -400,6 +421,7 @@ CloudFront Functions doesn't support comma syntax, such as `console.log('a', 'b'
 <a name="writing-functions-javascript-features-error-types-20"></a>
 
 The following error objects are supported:
++ `AggregateError`
 + `Error`
 + `EvalError`
 + `InternalError`

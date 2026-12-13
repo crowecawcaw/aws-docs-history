@@ -2,7 +2,9 @@
 
 # Set signed cookies using a custom policy
 
-To set a signed cookie that uses a custom policy, complete the following steps.<a name="private-content-setting-signed-cookie-custom-policy-procedure"></a>
+To set a signed cookie that uses a custom policy, complete the following steps.
+
+<a name="private-content-setting-signed-cookie-custom-policy-procedure"></a>
 
 **To set a signed cookie using a custom policy**
 
@@ -117,7 +119,9 @@ Set-Cookie: CloudFront-Hash-Algorithm=SHA256; Domain=example.org; Path=/; Secure
 ## Create a policy statement for a signed cookie that uses a custom policy
 <a name="private-content-custom-policy-statement-cookies"></a>
 
-To create a policy statement for a custom policy, complete the following steps. For several example policy statements that control access to files in a variety of ways, see [Example policy statements for a signed cookie that uses a custom policy](#private-content-custom-policy-statement-signed-cookies-examples).<a name="private-content-custom-policy-statement-cookies-procedure"></a>
+To create a policy statement for a custom policy, complete the following steps. For several example policy statements that control access to files in a variety of ways, see [Example policy statements for a signed cookie that uses a custom policy](#private-content-custom-policy-statement-signed-cookies-examples).
+
+<a name="private-content-custom-policy-statement-cookies-procedure"></a>
 
 **To create the policy statement for a signed cookie that uses a custom policy**
 
@@ -327,7 +331,9 @@ For additional information and examples of how to hash, sign, and encode the pol
 + [Code examples for creating a signature for a signed URL](PrivateCFSignatureCodeAndExamples.md)
 
 **Note**  
-The linked examples use SHA-1 by default. To use SHA-256 instead, replace `sha1` with `sha256` in the OpenSSL commands and include the `CloudFront-Hash-Algorithm` cookie with a value of `SHA256`.<a name="private-content-custom-policy-signature-cookies-procedure"></a>
+The linked examples use SHA-1 by default. To use SHA-256 instead, replace `sha1` with `sha256` in the OpenSSL commands and include the `CloudFront-Hash-Algorithm` cookie with a value of `SHA256`.
+
+<a name="private-content-custom-policy-signature-cookies-procedure"></a>
 
 **To create a signature for a signed cookie by using a custom policy**
 
