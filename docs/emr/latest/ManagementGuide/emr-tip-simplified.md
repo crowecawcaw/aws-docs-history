@@ -2,7 +2,7 @@
 
 # Simplified trusted identity propagation
 
-Simplified trusted identity propagation is the recommended way to propagate a workforce user's identity through Amazon EMR to downstream AWS services. When a user runs a Spark workload, Amazon EMR carries that user's identity to AWS Lake Formation, Amazon S3 Access Grants, and S3 table grants. Those services then authorize and audit access as the individual user rather than as a shared role.
+Simplified trusted identity propagation is the recommended way to propagate a workforce user's identity through Amazon EMR to downstream AWS services. When a user runs a Spark workload, Amazon EMR carries that user's identity to AWS Lake Formation, Amazon S3 Access Grants, S3 table grants, and Amazon Redshift. Those services then authorize and audit access as the individual user rather than as a shared role.
 
 Simplified trusted identity propagation is available with Amazon EMR on EC2 release 8.2 and higher. Workloads on earlier releases continue to use the earlier version of trusted identity propagation. For the earlier version, see [Integrate Amazon EMR with AWS IAM Identity Center](emr-idc.md).
 
@@ -52,6 +52,7 @@ Downstream services enforce the propagated identity as follows:
 + AWS Lake Formation enforces table, row, column, and cell-level access to AWS Glue Data Catalog tables.
 + Amazon S3 Access Grants enforces prefix-level access to Amazon S3 data.
 + S3 table grants enforces table-level access to Amazon S3 Tables.
++ Amazon Redshift enforces access to Amazon Redshift data.
 
 ## Supported workloads, releases, and entry points
 <a name="emr-tip-simplified-supported"></a>

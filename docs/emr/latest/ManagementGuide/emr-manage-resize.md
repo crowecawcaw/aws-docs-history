@@ -37,7 +37,9 @@ When you make a change to the number of nodes, the **Status** of the instance gr
 
 You can use the AWS CLI to resize a running cluster. You can increase or decrease the number of task nodes, and you can increase the number of core nodes in a running cluster. It is also possible to shut down an instance in the core instance group with the AWS CLI or the API. This should be done with caution. Shutting down an instance in the core instance group risks data loss, and the instance is not automatically replaced.
 
-In addition to resizing the core and task groups, you can also add one or more task instance groups to a running cluster with the AWS CLI. <a name="IncreaseDecreaseNodesawscli"></a>
+In addition to resizing the core and task groups, you can also add one or more task instance groups to a running cluster with the AWS CLI. 
+
+<a name="IncreaseDecreaseNodesawscli"></a>
 
 **To resize a cluster by changing the instance count with the AWS CLI**
 

@@ -20,19 +20,19 @@ The following are use cases of Amazon EMR capacity allocation logic for using op
 In this case, Amazon EMR launches capacity in the lowest-price instance pool with On-Demand Instances. Your available open capacity reservations in that instance pool are used automatically.
 
 
-|  |  | 
-| --- |--- |
-| On-Demand Strategy | lowest-price | 
-| Requested Capacity | 100 | 
-| Instance Type | c5.xlarge | m5.xlarge | r5.xlarge | 
-| Available Open capacity reservations | 150 | 100 | 100 | 
-| On-Demand Price | $ | $$ | $$$ | 
-| Instances Provisioned | 100 | - | - | 
-| --- |--- |--- |--- |
-| Open capacity reservation used | 100 | - | - | 
-| --- |--- |--- |--- |
-| Available Open capacity reservations | 50 | 100 | 100 | 
-| --- |--- |--- |--- |
+<table>
+<tbody>
+  <tr><td>On-Demand Strategy</td><td colspan="3">lowest-price</td></tr>
+  <tr><td>Requested Capacity</td><td colspan="3">100</td></tr>
+  <tr><td>Instance Type</td><td>c5.xlarge</td><td>m5.xlarge</td><td>r5.xlarge</td></tr>
+  <tr><td>Available Open capacity reservations</td><td>150</td><td>100</td><td>100</td></tr>
+  <tr><td>On-Demand Price</td><td>$</td><td>$$</td><td>$$$</td></tr>
+  <tr><th>Instances Provisioned</th><th>100</th><th>-</th><th>-</th></tr>
+  <tr><th>Open capacity reservation used</th><th>100</th><th>-</th><th>-</th></tr>
+  <tr><th>Available Open capacity reservations</th><th>50</th><th>100</th><th>100</th></tr>
+</tbody>
+</table>
+
 
 After the instance fleet is launched, you can run [`describe-capacity-reservations`](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-capacity-reservations.html) to see how many unused capacity reservations remain.
 
@@ -41,19 +41,19 @@ After the instance fleet is launched, you can run [`describe-capacity-reservatio
 In this case, Amazon EMR launches capacity in the lowest-price instance pool with On-Demand Instances. However, your open capacity reservations remain unused.
 
 
-|  |  | 
-| --- |--- |
-| On-Demand Strategy | lowest-price | 
-| Requested Capacity | 100 | 
-| Instance Type | c5.xlarge | m5.xlarge | r5.xlarge | 
-| Available Open capacity reservations | - | - | 100 | 
-| On-Demand Price | $ | $$ | $$$ | 
-| Instances Provisioned | 100 | - | - | 
-| --- |--- |--- |--- |
-| Open capacity reservation used | - | - | - | 
-| --- |--- |--- |--- |
-| Available Open capacity reservations | - | - | 100 | 
-| --- |--- |--- |--- |
+<table>
+<tbody>
+  <tr><td>On-Demand Strategy</td><td colspan="3">lowest-price</td></tr>
+  <tr><td>Requested Capacity</td><td colspan="3">100</td></tr>
+  <tr><td>Instance Type</td><td>c5.xlarge</td><td>m5.xlarge</td><td>r5.xlarge</td></tr>
+  <tr><td>Available Open capacity reservations</td><td>-</td><td>-</td><td>100</td></tr>
+  <tr><td>On-Demand Price</td><td>$</td><td>$$</td><td>$$$</td></tr>
+  <tr><th>Instances Provisioned</th><th>100</th><th>-</th><th>-</th></tr>
+  <tr><th>Open capacity reservation used</th><th>-</th><th>-</th><th>-</th></tr>
+  <tr><th>Available Open capacity reservations</th><th>-</th><th>-</th><th>100</th></tr>
+</tbody>
+</table>
+
 
 **Configure Instance Fleets to use open capacity reservations on best-effort basis**
 
@@ -102,40 +102,40 @@ The following are use cases of Amazon EMR capacity allocation logic for using op
 In this case, Amazon EMR launches capacity in the instance pool with available open capacity reservations regardless of instance pool price. As a result, your open capacity reservations are used whenever possible, until all core nodes are provisioned.
 
 
-|  |  | 
-| --- |--- |
-| On-Demand Strategy | lowest-price | 
-| Requested Capacity | 100 | 
-| Usage Strategy | use-capacity-reservations-first | 
-| Instance Type | c5.xlarge | m5.xlarge | r5.xlarge | 
-| Available Open capacity reservations | - | - | 150 | 
-| On-Demand Price | $ | $$ | $$$ | 
-| Instances Provisioned | - | - | 100 | 
-| --- |--- |--- |--- |
-| Open capacity reservation used | - | - | 100 | 
-| --- |--- |--- |--- |
-| Available Open capacity reservations | - | - | 50 | 
-| --- |--- |--- |--- |
+<table>
+<tbody>
+  <tr><td>On-Demand Strategy</td><td colspan="3">lowest-price</td></tr>
+  <tr><td>Requested Capacity</td><td colspan="3">100</td></tr>
+  <tr><td>Usage Strategy</td><td colspan="3">use-capacity-reservations-first</td></tr>
+  <tr><td>Instance Type</td><td>c5.xlarge</td><td>m5.xlarge</td><td>r5.xlarge</td></tr>
+  <tr><td>Available Open capacity reservations</td><td>-</td><td>-</td><td>150</td></tr>
+  <tr><td>On-Demand Price</td><td>$</td><td>$$</td><td>$$$</td></tr>
+  <tr><th>Instances Provisioned</th><th>-</th><th>-</th><th>100</th></tr>
+  <tr><th>Open capacity reservation used</th><th>-</th><th>-</th><th>100</th></tr>
+  <tr><th>Available Open capacity reservations</th><th>-</th><th>-</th><th>50</th></tr>
+</tbody>
+</table>
+
 
 **Example 2: **Instance pool with available open capacity reservations in launch request does not have sufficient capacity for core nodes****
 
 In this case, Amazon EMR falls back to launching core nodes using lowest-price strategy with a best-effort to use capacity reservations.
 
 
-|  |  | 
-| --- |--- |
-| On-Demand Strategy | lowest-price | 
-| Requested Capacity | 100 | 
-| Usage Strategy | use-capacity-reservations-first | 
-| Instance Type | c5.xlarge | m5.xlarge | r5.xlarge | 
-| Available Open capacity reservations | 10 | 50 | 50 | 
-| On-Demand Price | $ | $$ | $$$ | 
-| Instances Provisioned | 100 | - | - | 
-| --- |--- |--- |--- |
-| Open capacity reservation used | 10 | - | - | 
-| --- |--- |--- |--- |
-| Available open capacity reservations | - | 50 | 50 | 
-| --- |--- |--- |--- |
+<table>
+<tbody>
+  <tr><td>On-Demand Strategy</td><td colspan="3">lowest-price</td></tr>
+  <tr><td>Requested Capacity</td><td colspan="3">100</td></tr>
+  <tr><td>Usage Strategy</td><td colspan="3">use-capacity-reservations-first</td></tr>
+  <tr><td>Instance Type</td><td>c5.xlarge</td><td>m5.xlarge</td><td>r5.xlarge</td></tr>
+  <tr><td>Available Open capacity reservations</td><td>10</td><td>50</td><td>50</td></tr>
+  <tr><td>On-Demand Price</td><td>$</td><td>$$</td><td>$$$</td></tr>
+  <tr><th>Instances Provisioned</th><th>100</th><th>-</th><th>-</th></tr>
+  <tr><th>Open capacity reservation used</th><th>10</th><th>-</th><th>-</th></tr>
+  <tr><th>Available open capacity reservations</th><th>-</th><th>50</th><th>50</th></tr>
+</tbody>
+</table>
+
 
 After the instance fleet is launched, you can run [`describe-capacity-reservations`](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-capacity-reservations.html) to see how many unused capacity reservations remain.
 
@@ -187,38 +187,38 @@ The following are use cases of Amazon EMR capacity allocation logic for using ta
 In this case, Amazon EMR launches capacity in the instance pool with available targeted capacity reservations regardless of instance pool price. As a result, your targeted capacity reservations are used whenever possible until all core nodes are provisioned.
 
 
-|  |  | 
-| --- |--- |
-| On-Demand Strategy | lowest-price | 
-| Usage Strategy | use-capacity-reservations-first | 
-| Requested Capacity | 100 | 
-| Instance Type | c5.xlarge | m5.xlarge | r5.xlarge | 
-| Available targeted capacity reservations | - | - | 150 | 
-| On-Demand Price | $ | $$ | $$$ | 
-| Instances Provisioned | - | - | 100 | 
-| --- |--- |--- |--- |
-| Targeted capacity reservation used | - | - | 100 | 
-| --- |--- |--- |--- |
-| Available targeted capacity reservations | - | - | 50 | 
-| --- |--- |--- |--- |
+<table>
+<tbody>
+  <tr><td>On-Demand Strategy</td><td colspan="3">lowest-price</td></tr>
+  <tr><td>Usage Strategy</td><td colspan="3">use-capacity-reservations-first</td></tr>
+  <tr><td>Requested Capacity</td><td colspan="3">100</td></tr>
+  <tr><td>Instance Type</td><td>c5.xlarge</td><td>m5.xlarge</td><td>r5.xlarge</td></tr>
+  <tr><td>Available targeted capacity reservations</td><td>-</td><td>-</td><td>150</td></tr>
+  <tr><td>On-Demand Price</td><td>$</td><td>$$</td><td>$$$</td></tr>
+  <tr><th>Instances Provisioned</th><th>-</th><th>-</th><th>100</th></tr>
+  <tr><th>Targeted capacity reservation used</th><th>-</th><th>-</th><th>100</th></tr>
+  <tr><th>Available targeted capacity reservations</th><th>-</th><th>-</th><th>50</th></tr>
+</tbody>
+</table>
+
 
 **Example 2: Instance pool with available targeted capacity reservations in launch request does not have sufficient capacity for core nodes**  
 
 
-|  |  | 
-| --- |--- |
-| On-Demand Strategy | lowest-price | 
-| Requested Capacity | 100 | 
-| Usage Strategy | use-capacity-reservations-first | 
-| Instance Type | c5.xlarge | m5.xlarge | r5.xlarge | 
-| Available targeted capacity reservations | 10 | 50 | 50 | 
-| On-Demand Price | $ | $$ | $$$ | 
-| Instances Provisioned | 100 | - | - | 
-| --- |--- |--- |--- |
-| Targeted capacity reservations used | 10 | - | - | 
-| --- |--- |--- |--- |
-| Available targeted capacity reservations | - | 50 | 50 | 
-| --- |--- |--- |--- |
+<table>
+<tbody>
+  <tr><td>On-Demand Strategy</td><td colspan="3">lowest-price</td></tr>
+  <tr><td>Requested Capacity</td><td colspan="3">100</td></tr>
+  <tr><td>Usage Strategy</td><td colspan="3">use-capacity-reservations-first</td></tr>
+  <tr><td>Instance Type</td><td>c5.xlarge</td><td>m5.xlarge</td><td>r5.xlarge</td></tr>
+  <tr><td>Available targeted capacity reservations</td><td>10</td><td>50</td><td>50</td></tr>
+  <tr><td>On-Demand Price</td><td>$</td><td>$$</td><td>$$$</td></tr>
+  <tr><th>Instances Provisioned</th><th>100</th><th>-</th><th>-</th></tr>
+  <tr><th>Targeted capacity reservations used</th><th>10</th><th>-</th><th>-</th></tr>
+  <tr><th>Available targeted capacity reservations</th><th>-</th><th>50</th><th>50</th></tr>
+</tbody>
+</table>
+
 
 After the instance fleet is launched, you can run [`describe-capacity-reservations`](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-capacity-reservations.html) to see how many unused capacity reservations remain.
 

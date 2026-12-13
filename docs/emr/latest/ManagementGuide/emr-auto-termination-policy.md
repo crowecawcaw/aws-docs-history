@@ -10,11 +10,13 @@ Depending on release version, Amazon EMR uses different criteria to mark a clust
 
 | When you use ... | A cluster is considered idle when ... | 
 | --- | --- | 
-| Amazon EMR versions 5.34.0 and later, and 6.4.0 and later |  +  There are no active YARN applications <br />+  HDFS utilization is below 10% <br />+  There are no active EMR notebook or EMR Studio connections <br />+  There are no on-cluster application user interfaces in use <br />+  There are no pending steps   | 
-| Amazon EMR versions 5.30.0 - 5.33.0 and 6.1.0 - 6.3.0 |  +  There are no active YARN applications <br />+  The cluster has no active Spark jobs   Amazon EMR marks a cluster as idle and may automatically terminate the cluster even if you have an active Python3 kernel. This is because executing a Python3 kernel does not submit a Spark job on the cluster. To use auto-termination with a Python3 kernel, we recommend that you use Amazon EMR version 6.4.0 or later.   | 
+| Amazon EMR versions 5.34.0 and later, and 6.4.0 and later |  +  There are no active YARN applications <br />+  HDFS utilization is below 10% <br />+  There are no active EMR notebook or EMR Studio connections <br />+  There are no on-cluster application user interfaces in use   | 
+| Amazon EMR versions 5.30.0 - 5.33.0 and 6.1.0 - 6.3.0 |  +  There are no active YARN applications <br />+  The cluster has no active Spark jobs <br />  Amazon EMR marks a cluster as idle and may automatically terminate the cluster even if you have an active Python3 kernel. This is because executing a Python3 kernel does not submit a Spark job on the cluster. To use auto-termination with a Python3 kernel, we recommend that you use Amazon EMR version 6.4.0 or later.   | 
+
+If your cluster has pending or running steps, it stays running until they complete, even after the idle timeout elapses. However, a step doesn't count as cluster activity by itself. A step that doesn't run YARN applications or update `/emr/metricscollector/isbusy` leaves the cluster idle, so idle time keeps accruing during the step. If the idle timeout elapses during such a step, Amazon EMR terminates the cluster shortly after the step completes, typically within one minute.
 
 **Note**  
-Amazon EMR versions 6.4.0 and later support an on-cluster file for detecting activity on the primary node: `/emr/metricscollector/isbusy`. When you use a cluster to run shell scripts or non-YARN applications, you can periodically touch or update `isbusy` to tell Amazon EMR that the cluster is not idle.
+Amazon EMR versions 6.4.0 and later support an on-cluster file for detecting activity on the primary node: `/emr/metricscollector/isbusy`. When you use a cluster to run shell scripts or non-YARN applications, periodically touch or update `/emr/metricscollector/isbusy` to tell Amazon EMR that the cluster is not idle. Otherwise, idle time accrues while those scripts or applications run.
 
 You can attach an auto-termination policy when you create a cluster, or add a policy to an existing cluster. To change or disable auto-termination, you can update or remove the policy.
 

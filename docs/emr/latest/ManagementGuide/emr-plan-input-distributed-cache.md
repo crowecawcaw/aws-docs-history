@@ -91,10 +91,20 @@ You can use the AWS Management Console and the AWS CLI to create clusters that u
   For more information on using Amazon EMR commands in the AWS CLI, see [https://docs.aws.amazon.com/cli/latest/reference/emr](https://docs.aws.amazon.com/cli/latest/reference/emr).
 
 **Example 1**  
-Type the following command to launch a cluster and submit a Streaming step that uses `-cacheFile` to add one file, `sample_dataset_cached.dat`, to the cache.   
+Type the following command to launch a cluster and submit a Streaming step that uses `-cacheFile` to add one file, `{{sample_dataset_cached.dat}}`, to the cache.   
+In both examples, replace {{myKey}} with the name of your EC2 key pair and {{amzn-s3-demo-bucket}} with your Amazon S3 bucket name. Replace the script names, input and output paths, and dataset filenames with your own values. Replace the names after `#` with the names to use in the local cache.  
+Use commas to separate file URIs in the value for `-files`.  
 
 ```bash
-aws emr create-cluster --name "Test cluster" --release-label emr-7.14.0 --applications Name=Hive Name=Pig --use-default-roles --ec2-attributes KeyName=myKey --instance-type m5.xlarge --instance-count 3 --steps Type=STREAMING,Name="Streaming program",ActionOnFailure=CONTINUE,Args=["--files","s3://amzn-s3-demo-bucket/my_mapper.py s3://amzn-s3-demo-bucket/my_reducer.py","-mapper","my_mapper.py","-reducer","my_reducer.py,"-input","s3://amzn-s3-demo-bucket/my_input","-output","s3://amzn-s3-demo-bucket/my_output", "-cacheFile","s3://amzn-s3-demo-bucket/sample_dataset.dat#sample_dataset_cached.dat"]
+aws emr create-cluster \
+  --name "Test cluster" \
+  --release-label emr-7.14.0 \
+  --applications Name=Hive Name=Pig \
+  --use-default-roles \
+  --ec2-attributes KeyName={{myKey}} \
+  --instance-type m5.xlarge \
+  --instance-count 3 \
+  --steps 'Type=STREAMING,Name="Streaming program",ActionOnFailure=CONTINUE,Args=["-files","s3://{{amzn-s3-demo-bucket}}/{{my_mapper.py}},s3://{{amzn-s3-demo-bucket}}/{{my_reducer.py}}","-mapper","{{my_mapper.py}}","-reducer","{{my_reducer.py}}","-input","s3://{{amzn-s3-demo-bucket}}/{{my_input}}","-output","s3://{{amzn-s3-demo-bucket}}/{{my_output}}","-cacheFile","s3://{{amzn-s3-demo-bucket}}/{{sample_dataset.dat}}#{{sample_dataset_cached.dat}}"]'
 ```
 When you specify the instance count without using the `--instance-groups` parameter, a single primary node is launched, and the remaining instances are launched as core nodes. All nodes will use the instance type specified in the command.  
 If you have not previously created the default EMR service role and EC2 instance profile, type `aws emr create-default-roles` to create them before typing the `create-cluster` subcommand.
@@ -103,7 +113,15 @@ If you have not previously created the default EMR service role and EC2 instance
 The following command shows the creation of a streaming cluster and uses `-cacheArchive` to add an archive of files to the cache.   
 
 ```bash
-aws emr create-cluster --name "Test cluster" --release-label emr-7.14.0 --applications Name=Hive Name=Pig --use-default-roles --ec2-attributes KeyName=myKey --instance-type m5.xlarge --instance-count 3 --steps Type=STREAMING,Name="Streaming program",ActionOnFailure=CONTINUE,Args=["--files","s3://amzn-s3-demo-bucket/my_mapper.py s3://amzn-s3-demo-bucket/my_reducer.py","-mapper","my_mapper.py","-reducer","my_reducer.py,"-input","s3://amzn-s3-demo-bucket/my_input","-output","s3://amzn-s3-demo-bucket/my_output", "-cacheArchive","s3://amzn-s3-demo-bucket/sample_dataset.tgz#sample_dataset_cached"]
+aws emr create-cluster \
+  --name "Test cluster" \
+  --release-label emr-7.14.0 \
+  --applications Name=Hive Name=Pig \
+  --use-default-roles \
+  --ec2-attributes KeyName={{myKey}} \
+  --instance-type m5.xlarge \
+  --instance-count 3 \
+  --steps 'Type=STREAMING,Name="Streaming program",ActionOnFailure=CONTINUE,Args=["-files","s3://{{amzn-s3-demo-bucket}}/{{my_mapper.py}},s3://{{amzn-s3-demo-bucket}}/{{my_reducer.py}}","-mapper","{{my_mapper.py}}","-reducer","{{my_reducer.py}}","-input","s3://{{amzn-s3-demo-bucket}}/{{my_input}}","-output","s3://{{amzn-s3-demo-bucket}}/{{my_output}}","-cacheArchive","s3://{{amzn-s3-demo-bucket}}/{{sample_dataset.tgz}}#{{sample_dataset_cached}}"]'
 ```
 When you specify the instance count without using the `--instance-groups` parameter, a single primary node is launched, and the remaining instances are launched as core nodes. All nodes will use the instance type specified in the command.  
 If you have not previously created the default EMR service role and EC2 instance profile, type `aws emr create-default-roles` to create them before typing the `create-cluster` subcommand.

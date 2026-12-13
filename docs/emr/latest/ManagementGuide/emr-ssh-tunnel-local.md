@@ -7,7 +7,9 @@ To connect to the local web server on the primary node, you create an SSH tunnel
 Setting up an SSH tunnel using local port forwarding requires the public DNS name of the primary node and your key pair private key file. For information about how to locate the master public DNS name, see [Retrieve the public DNS name of the primary node](emr-connect-master-node-ssh.md#emr-connect-master-dns). For more information about accessing your key pair, see [Amazon EC2 key pairs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-key-pairs.html) in the *Amazon EC2 User Guide*. For more information about the sites you might want to view on the primary node, see [View web interfaces hosted on Amazon EMR clusters](emr-web-interfaces.md).
 
 ## Set up an SSH tunnel to the primary node using local port forwarding with OpenSSH
-<a name="ssh-tunnel-local-linux"></a><a name="tunnel-local-linux"></a>
+<a name="ssh-tunnel-local-linux"></a>
+
+<a name="tunnel-local-linux"></a>
 
 **To set up an SSH tunnel using local port forwarding in terminal**
 

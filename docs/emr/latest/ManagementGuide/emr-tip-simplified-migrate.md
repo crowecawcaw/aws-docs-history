@@ -9,7 +9,13 @@ You migrate when you are ready. An administrator opts the IAM Identity Center in
 
 The following keeps working after you migrate:
 + Existing grants to Identity Center users and groups.
++ Existing Amazon Redshift grants to IAM Identity Center users and groups. When you connect with the IAM JDBC URL, Amazon Redshift connects you as the user, so your grants keep working.
 + Security configurations created before launch, on new releases, including EC2 configurations that do not enable runtime roles.
+
+When an administrator opts the IAM Identity Center instance in, work that is already running continues as follows:
++ Steps run without interruption. A step that is running at the switch finishes with the same identity. New steps use the simplified version.
++ An Apache Livy session that you opened before the switch stays open, but it can't run new statements. New statements fail with an access denied error. To continue, start a new session.
++ Spark Connect sessions start and run on the simplified version after the switch.
 
 The following are no longer used with the simplified version:
 + The IAM Identity Center application that Amazon EMR created for the earlier version. The application can stay in place, but Amazon EMR stops using it.

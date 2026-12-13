@@ -30,3 +30,4 @@ The Amazon EMR integration with IAM Identity Center provides the following benef
 + Amazon EMR configures and maintains the supported application security with the Kerberos protocol and no commands or scripts required by you.
 + The ability to enforce Amazon S3 prefix-level authorization with Identity Center identities on S3 Access Grants-managed S3 prefixes.
 + The ability to enforce table-level authorization with Identity Center identities on AWS Lake Formation managed AWS Glue tables. 
++ The ability to enforce authorization with Identity Center identities on Amazon Redshift data.

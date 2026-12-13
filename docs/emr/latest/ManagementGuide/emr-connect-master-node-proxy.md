@@ -25,7 +25,9 @@ Include the following settings when you set up your proxy add-on:
 
 The following example demonstrates a FoxyProxy Standard (version 7.5.1) configuration for Mozilla Firefox.
 
-FoxyProxy provides a set of proxy management tools. It lets you use a proxy server for URLs that match patterns corresponding to domains used by the Amazon EC2 instances in your Amazon EMR cluster.<a name="foxy-proxy"></a>
+FoxyProxy provides a set of proxy management tools. It lets you use a proxy server for URLs that match patterns corresponding to domains used by the Amazon EC2 instances in your Amazon EMR cluster.
+
+<a name="foxy-proxy"></a>
 
 **To install and configure FoxyProxy using Mozilla Firefox**
 

@@ -7,6 +7,7 @@ Amazon EMR, which was previously called Amazon Elastic MapReduce, is a managed c
 If you are a first-time user of Amazon EMR, we recommend that you begin by reading the following, in addition to this section:
 + [Amazon EMR](https://aws.amazon.com/elasticmapreduce/) – This service page provides Amazon EMR highlights, product details, and pricing information.
 + [Tutorial: Getting started with Amazon EMR](emr-gs.md) – This tutorial gets you started using Amazon EMR quickly.
++ [Amazon EMR Blog](https://aws.amazon.com/blogs/big-data/category/analytics/amazon-emr/) – Learn how customers are using Amazon EMR for various use-cases.
 
 **Topics**
 + [Understanding how to create and work with Amazon EMR clusters](emr-overview.md)

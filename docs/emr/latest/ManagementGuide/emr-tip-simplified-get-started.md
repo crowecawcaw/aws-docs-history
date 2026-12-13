@@ -7,7 +7,7 @@ To use simplified trusted identity propagation with Amazon EMR on EC2, enable a 
 ## Before you begin
 <a name="emr-tip-simplified-before-you-begin"></a>
 
-Before you start, enable at least one downstream service that authorizes on identity, such as AWS Lake Formation, Amazon S3 Access Grants, and S3 table grants. That service is what enforces the propagated identity.
+Before you start, enable at least one downstream service that authorizes on identity, such as AWS Lake Formation, Amazon S3 Access Grants, S3 table grants, or Amazon Redshift. That service is what enforces the propagated identity.
 
 In-transit encryption must be enabled in the cluster's security configuration. For more information, see [Encryption in transit](emr-data-encryption-options.md#emr-encryption-intransit).
 

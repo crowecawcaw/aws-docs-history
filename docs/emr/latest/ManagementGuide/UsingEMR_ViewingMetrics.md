@@ -174,7 +174,7 @@ Amazon EMR emits the following metrics at a one-minute granularity when you enab
 | Metric | Description | 
 | --- | --- | 
 | TotalNotebookKernels | The total number of running and idle notebook kernels on the cluster. This metric is only available for Amazon EMR versions 6.4.0 and later. | 
-| AutoTerminationIsClusterIdle | Indicates whether the cluster is in use.A value of **0** indicates that the cluster is in active use by one of the following components:+  A YARN application <br />+  HDFS <br />+  A notebook <br />+  An on-cluster UI, such as the Spark History Server <br />A value of **1** indicates that the cluster is idle. Amazon EMR checks for continuous cluster idleness (`AutoTerminationIsClusterIdle` = 1). When a cluster's idle time equals the `IdleTimeout` value in your auto-termination policy, Amazon EMR terminates the cluster. | 
+| AutoTerminationIsClusterIdle | Indicates whether the cluster is in use.A value of **0** indicates that the cluster is in active use by one of the following components:<br />+  A YARN application <br />+  HDFS <br />+  A notebook <br />+  An on-cluster UI, such as the Spark History Server <br />A value of **1** indicates that the cluster is idle. Amazon EMR checks for continuous cluster idleness (`AutoTerminationIsClusterIdle` = 1). When a cluster's idle time equals the `IdleTimeout` value in your auto-termination policy, Amazon EMR terminates the cluster. | 
 
 ### Dimensions for Amazon EMR metrics
 <a name="emr-metrics-dimensions"></a>

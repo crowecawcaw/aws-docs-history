@@ -30,7 +30,7 @@ aws sso-admin create-instance --name {{MyInstance}}
 ## Create an IAM role for Identity Center
 <a name="emr-idc-start-role"></a>
 
-To integrate Amazon EMR with AWS IAM Identity Center, create an IAM role that authenticates with Identity Center from the EMR cluster. Under the hood, Amazon EMR uses SigV4 credentials to relay the Identity Center identity to downstream services such as AWS Lake Formation. Your role should also have the respective permissions to invoke the downstream services.
+To integrate Amazon EMR with AWS IAM Identity Center, create an IAM role that authenticates with Identity Center from the EMR cluster. Under the hood, Amazon EMR uses SigV4 credentials to relay the Identity Center identity to downstream services such as AWS Lake Formation and Amazon Redshift. Your role should also have the respective permissions to invoke the downstream services.
 
 When you create the role, use the following permissions policy:
 
@@ -101,7 +101,7 @@ If the role doesn't have trusted credentials and accesses a Lake Formation-prote
 ## Add permissions for services not integrated with IAM Identity Center
 <a name="emr-idc-start-securityconfig-nonidc"></a>
 
-AWS credentials that use Trusted Identity Propagation the IAM policies defined in the IAM role for any calls made to services not integrated with IAM Identity Center. This includes, for example, the AWS Key Management Service. Your role should also define any IAM permissions for any such services you would attempt to access example AWS Key Management Service. Currently supported IAM Identity Center integrated services include AWS Lake Formation and Amazon S3 Access Grants.
+AWS credentials that use Trusted Identity Propagation the IAM policies defined in the IAM role for any calls made to services not integrated with IAM Identity Center. This includes, for example, the AWS Key Management Service. Your role should also define any IAM permissions for any such services you would attempt to access example AWS Key Management Service. Currently supported IAM Identity Center integrated services include AWS Lake Formation, Amazon S3 Access Grants, and Amazon Redshift.
 
 To learn more about Trusted Identity Propagation, see [Trusted Identity Propagation across applications](https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation.html).
 
