@@ -59,7 +59,7 @@ The following resource policy lets account `444455556666` create subscribers on 
             "Condition": {
                 "Null": { "events:Metadata/tenant": "false" },
                 "ForAllValues:StringEquals": { "events:Metadata/tenant": "acme" },
-                "StringEquals": { "events:Metadata/tenant/Matcher": "exact" }
+                "ForAnyValue:StringEquals": { "events:Metadata/tenant/Matcher": "exact" }
             }
         }
     ]

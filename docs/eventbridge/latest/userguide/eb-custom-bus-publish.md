@@ -70,6 +70,16 @@ Both operations return one result for each entry, in the same order as the reque
 
 `SuccessCode` is `PUBLISHED` or `DEDUPLICATED`. `DEDUPLICATED` means that EventBridge recognized the entry as a duplicate of an event that it already accepted and did not store a second copy. It is a success, not an error. For more information, see [Ordering and deduplicating events on a Custom Event Bus](eb-custom-bus-ordering.md).
 
+Retry an entry whose code is retryable with backoff. If an entry is not retryable, it fails again unchanged, so correct it first. The following table lists the `ErrorCode` values on a failed entry, what each one means, and whether the failure is retryable.
+
+
+| `ErrorCode` | Meaning | Retryable | 
+| --- | --- | --- | 
+| ValidationError | The entry is not valid, for example a payload that does not match its content type. Correct the entry and resend it. | No | 
+| MalformedDetail | On PutEvents, the Detail field is not a valid JSON object. Correct the Detail field, and then resend it. | No | 
+| Throttling | EventBridge throttled the entry. The other entries in the request still publish. Retry the entry with backoff. For more information about ingestion quotas, see [Custom Event Bus quotas](eb-quota.md#eb-custom-bus-quotas). | Yes | 
+| InternalError | An internal error prevented EventBridge from accepting the entry. Retry the entry with backoff. | Yes | 
+
 **Important**  
 A throttled entry fails on its own and does not fail the request. When an event group is over its ingestion quota, its entries fail individually while the response stays otherwise successful and the rest of the request publishes. A client that checks only the HTTP status code treats the call as a full success and loses those records. Read every result entry and resend the throttled entries with backoff.
 

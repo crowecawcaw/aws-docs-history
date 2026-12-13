@@ -99,10 +99,12 @@ The delivery role trusts the `events.amazonaws.com` service principal and grants
 | --- | --- | --- | 
 | AWS::EventsV2::EventBus | EventBusArn | EventBusArn, State, CreationTime, LastModifiedTime | 
 | AWS::EventsV2::Subscriber | SubscriberArn | SubscriberArn, BusName, CreationTime, LastModifiedTime | 
-| AWS::EventsV2::EventSource | EventSourceArn | EventSourceArn, State, Revoked, CreationTime, LastModifiedTime | 
+| AWS::EventsV2::EventSource | EventSourceArn | EventSourceArn, State, Revoked, CreationTime, LastModifiedTime, Details.WebhookDetails.WebhookUrl, Details.WebhookDetails.SecretArn | 
 | AWS::EventsV2::ResourcePolicy | EventBusArn | RevisionId | 
 
 A subscriber's `State` is a property you set, not an attribute you read. Set it to `STOPPED` to pause delivery and back to `RUNNING` to resume. A bus's `State` is read-only, and its settled value is `ACTIVE`.
+
+The `Details.WebhookDetails` attributes of an event source are returned only for a webhook event source.
 
 ## Properties that replace the resource
 <a name="eb-custom-bus-cloudformation-replacement"></a>
