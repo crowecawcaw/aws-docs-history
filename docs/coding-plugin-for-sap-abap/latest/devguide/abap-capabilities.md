@@ -9,7 +9,7 @@
 
 Coding Plugin works with SAP ABAP objects the way you do in SAP ADT: it finds objects, reads their source, changes and activates them, verifies them, and places them on transports. It uses your existing ADT connection, so every action runs as your SAP user. Coding Plugin also verifies its own work through the self-correcting loop. It activates the object and runs ABAP Unit tests and ABAP Test Cockpit (ATC) checks, then corrects what it finds and repeats (see [The self-correcting loop](abap-development.md#abap-development-self-correcting-loop)).
 
-Every tool call is gated by Kiro Permissions, Kiro’s per-call approval mechanism (see [Kiro Permissions](kiro-permissions.md)), and is bounded by your SAP user’s own authorizations.
+Every tool call is gated by Kiro Permissions, Kiro’s approval mechanism (see [Kiro Permissions](kiro-permissions.md)), and is bounded by your SAP user’s own authorizations.
 
 ## Areas the agent works in
 <a name="abap-capabilities-areas"></a>

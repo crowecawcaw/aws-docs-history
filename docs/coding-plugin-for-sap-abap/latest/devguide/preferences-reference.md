@@ -23,7 +23,7 @@ Open the preferences from **Preferences**, AWS Coding Plugin for SAP ABAP. The p
 
 ### Behavior
 <a name="preferences-reference-behavior"></a>
-+  **Terminal command timeout (seconds)** is how long a command may run before Coding Plugin stops it. The timeout is not a gate on whether a command runs at all: the agent asks you to approve each command first, and does not run it if you decline. See [Kiro Permissions](kiro-permissions.md).
++  **Terminal command timeout (seconds)** is how long a command may run before Coding Plugin stops it. The timeout is not a gate on whether a command runs at all. Whether a command runs is decided by Kiro Permissions. See [Kiro Permissions](kiro-permissions.md).
 +  **Session/prompt timeout (seconds)** is how long a prompt may run before it times out.
 +  **Recent conversations to list** is how many past conversations the chat panel’s recent-conversations selector offers, newest first. Set it to `0` to list every conversation the agent remembers.
 +  **Warning threshold (%)** and **Critical threshold (%)** are percentages of the context window. When usage crosses the warning threshold, Kiro compacts the conversation automatically. Crossing the critical threshold escalates the warning and fires a safety-net compaction if one is not already in progress. For more about the context window, see [Using the chat](using-chat.md).

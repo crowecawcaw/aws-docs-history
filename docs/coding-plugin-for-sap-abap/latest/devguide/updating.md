@@ -45,4 +45,8 @@ Uninstalling removes the plug-in from Eclipse. Your SAP system, your ABAP Develo
 
 1. Follow the prompts to finish, then restart Eclipse when prompted.
 
-After Eclipse restarts, the plug-in’s chat window and editor integration no longer appear. To install the plug-in again, choose **Help**, **Install New Software** and enter the update site `https://downloads.aws.com/sap/aws-coding-plugin-for-sap-abap/current`.
+After Eclipse restarts, the plug-in’s chat window and editor integration no longer appear. To install the plug-in again, choose **Help**, **Install New Software** and enter the following update site URL in **Work with**:
+
+```text
+https://downloads.aws.com/sap/aws-coding-plugin-for-sap-abap/current
+```

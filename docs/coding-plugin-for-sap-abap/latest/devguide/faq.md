@@ -75,7 +75,7 @@ Yes. Your prompts, and the code context the agent gathers, are sent by Kiro CLI 
 
 <a name="faq-limit-agent"></a> **How do I limit what the agent can do in my SAP system?** 
 
-The agent runs as your SAP user, so your SAP authorizations are the real limit, and Kiro Permissions gates every action behind your approval. See [Reaching your SAP system](security.md#security-sap) and [Kiro Permissions](kiro-permissions.md).
+The agent runs as your SAP user, so your SAP authorizations are the real limit, and Kiro Permissions decides which of its actions run. To approve each action yourself, keep the chat on **Ask for approval**. See [Reaching your SAP system](security.md#security-sap) and [Kiro Permissions](kiro-permissions.md).
 
 <a name="faq-third-party-steering"></a> **Can I use third-party steering or MCP servers for SAP ABAP?** 
 

@@ -21,7 +21,7 @@ Coding Plugin provides the following:
 ## How AWS Coding Plugin for SAP ABAP works
 <a name="what-is-how-it-works"></a>
 
-Coding Plugin runs inside Eclipse, alongside SAP ADT. When you send a prompt from the chat panel, the plug-in passes it to Kiro CLI on your machine, which calls Kiro’s cloud services for model inference. The plug-in gives Kiro a set of MCP tools that reach your SAP system through the ADT connection you have already defined, so it can find objects, read and change source, activate, run ABAP Unit tests and ATC checks, and record changes on a transport. These tools are governed by Kiro’s permission model to ask for approvals from the developer.
+Coding Plugin runs inside Eclipse, alongside SAP ADT. When you send a prompt from the chat panel, the plug-in passes it to Kiro CLI on your machine, which calls Kiro’s cloud services for model inference. The plug-in gives Kiro a set of MCP tools that reach your SAP system through the ADT connection you have already defined, so it can find objects, read and change source, activate, run ABAP Unit tests and ATC checks, and record changes on a transport. These tools are governed by Kiro’s permission model.
 
 For more information about the components involved and how they communicate, see [How AWS Coding Plugin for SAP ABAP works](how-it-works.md) and [Architecture](architecture.md).
 
@@ -46,7 +46,7 @@ An MCP server exposes a set of tools to Kiro. The plug-in wires the SAP-specific
 Steering is written guidance that shapes how Kiro works. The plug-in ships ABAP-aware steering out of the box, and you can add your own. See [Customizing AWS Coding Plugin for SAP ABAP](customizing.md).
 
  **Kiro Permissions**   
-Kiro Permissions is Kiro’s approval mechanism. By default, every tool call waits for your approval. See [Kiro Permissions](kiro-permissions.md).
+Kiro Permissions is Kiro’s approval mechanism. By default, each tool call that your rules don’t cover waits for your approval. You can also let Kiro approve routine actions for you. See [Kiro Permissions](kiro-permissions.md).
 
 ## Use cases
 <a name="what-is-use-cases"></a>

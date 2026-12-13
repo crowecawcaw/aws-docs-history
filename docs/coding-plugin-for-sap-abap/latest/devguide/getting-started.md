@@ -28,7 +28,11 @@ Before you start, make sure you have:
 
    1. In Eclipse, choose **Help**, **Install New Software**.
 
-   1. In **Work with**, enter `https://downloads.aws.com/sap/aws-coding-plugin-for-sap-abap/current`.
+   1. In **Work with**, enter the following update site URL:
+
+      ```text
+      https://downloads.aws.com/sap/aws-coding-plugin-for-sap-abap/current
+      ```
 
    1. Select the AWS Coding Plugin for SAP ABAP feature, then choose **Next**.
 
@@ -72,7 +76,7 @@ Before you start, make sure you have:
 
 Coding Plugin opens a new tab and reports progress one task at a time. Your spec is saved under `.kiro/specs/` in the project.
 
-By default, Kiro gates each tool call behind an approval prompt that you accept or decline (Kiro Permissions). For how approvals work, see [Kiro Permissions](kiro-permissions.md).
+By default, Kiro asks you to approve each tool call that your permission rules don’t cover (Kiro Permissions). For how approvals work, and how to let Kiro approve routine actions for you, see [Kiro Permissions](kiro-permissions.md).
 
 ## Troubleshooting installation issues
 <a name="getting-started-troubleshooting"></a>

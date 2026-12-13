@@ -47,11 +47,13 @@ There are three exceptions to the parallelism between tabs:
 ## The selector bar
 <a name="using-chat-selector"></a>
 
-A selector bar at the bottom of the chat panel lets you choose the model and mode Kiro uses for a conversation, and shows how much the conversation costs to run.
+A selector bar at the bottom of the chat panel lets you choose the model, mode, and permissions Kiro uses for a conversation, and shows how much the conversation costs to run.
 
 The model and mode lists are a view onto what your Kiro backend offers, so the available choices come from Kiro, not from the plug-in. For what the models are and how they differ, see [Models](https://kiro.dev/docs/models/) in the Kiro documentation.
 
 Kiro’s models are general-purpose and are not tuned specifically for SAP ABAP, but the larger, more capable models show strong knowledge of SAP ABAP coding practices. SAP ABAP development involves many tool calls across many objects, so prefer a model with a context window of about 1 million tokens. A stronger model can do better on reasoning-heavy work such as authoring a spec. A smaller, lower-cost model is often enough for implementing the spec. This is a fast-moving area, so experiment to find the models that work best for you.
+
+The permissions list, next to the thumbs-up icon, sets how Kiro handles actions that your permission rules don’t cover in that tab: **Ask for approval** shows you a permission prompt, and **Approve for me** lets Kiro approve routine actions for you. For more information, see [Kiro Permissions](kiro-permissions.md).
 
 ## Monitoring credit usage
 <a name="using-chat-credit-usage"></a>
