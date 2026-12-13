@@ -809,6 +809,7 @@ aws configservice put-config-rule \
 +  [AWS Security Hub User Guide](securityhub/latest/userguide/what-is-securityhub.html) 
 +  [AWS East/West Certification Package Overview (JSON)](samples/east-west_cpo.json) 
 +  [AWS GovCloud Certification Package Overview (JSON)](samples/govcloud_cpo.json) 
++  [AWS logo (PNG)](images/aws-logo.png) 
 
  **FedRAMP Resources**:
 +  [FedRAMP Security Controls Baseline](https://www.fedramp.gov/assets/resources/documents/FedRAMP_Security_Controls_Baseline.xlsx) 
