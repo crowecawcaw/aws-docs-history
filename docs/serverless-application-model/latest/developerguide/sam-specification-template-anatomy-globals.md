@@ -57,6 +57,7 @@ AWS SAM supports the following resources and properties.
 Globals:
   Api:
     AccessLogSetting:
+    AlwaysDeploy:
     Auth:
     BinaryMediaTypes:
     CacheClusterEnabled:
@@ -68,6 +69,7 @@ Globals:
     EndpointConfiguration:
     EndpointAccessMode:
     GatewayResponses:
+    MergeDefinitions:
     MethodSettings:
     MinimumCompressionSize:
     Name:

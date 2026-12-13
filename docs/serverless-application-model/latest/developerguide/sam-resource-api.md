@@ -75,6 +75,7 @@ Configures Access Log Setting for a stage.
 
  `AlwaysDeploy`   <a name="sam-api-alwaysdeploy"></a>
 Always deploys the API, even when no changes to the API have been detected.  
+Use this property when a change outside the API definition leaves the API stage pointing at a stale deployment. For example, if you replace a function that the API invokes, the API's deployment hash doesn't change, so the stage can keep invoking the deleted function and return an `Invalid permissions on Lambda function` error. To set `AlwaysDeploy` on the implicit API, use `Globals`. For more information, see [Globals section of the AWS SAM template](sam-specification-template-anatomy-globals.md).  
 *Type*: Boolean  
 *Required*: No  
 *CloudFormation compatibility*: This property is unique to AWS SAM and doesn't have an CloudFormation equivalent.

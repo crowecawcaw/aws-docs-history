@@ -55,6 +55,12 @@ Docker is available on many different operating systems, including most modern L
 
 1. Pick up the new `docker` group permissions by logging out and logging back in again. To do this, close your current SSH terminal window and reconnect to your instance in a new one. Your new SSH session should have the appropriate `docker` group permissions.
 
+   Alternatively, to apply the new group permissions to your current terminal session without logging out, run the following command:
+
+   ```
+   $ newgrp docker
+   ```
+
 1. Verify that the `ec2-user` can run Docker commands without using **sudo**.
 
    ```
