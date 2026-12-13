@@ -55,6 +55,40 @@ The AWS AppSync console allows you to create an AWS AppSync GraphQL API from you
 
 <table>
 <tbody>
+  <tr><th>Data type</th><th>Field type</th></tr>
+  <tr><td>VARCHAR</td><td>String</td></tr>
+  <tr><td>CHAR</td><td>String</td></tr>
+  <tr><td>BINARY</td><td>String</td></tr>
+  <tr><td>VARBINARY</td><td>String</td></tr>
+  <tr><td>TINYBLOB</td><td>String</td></tr>
+  <tr><td>TINYTEXT</td><td>String</td></tr>
+  <tr><td>TEXT</td><td>String</td></tr>
+  <tr><td>BLOB</td><td>String</td></tr>
+  <tr><td>MEDIUMTEXT</td><td>String</td></tr>
+  <tr><td>MEDIUMBLOB</td><td>String</td></tr>
+  <tr><td>LONGTEXT</td><td>String</td></tr>
+  <tr><td>LONGBLOB</td><td>String</td></tr>
+  <tr><td>BOOL</td><td>Boolean</td></tr>
+  <tr><td>BOOLEAN</td><td>Boolean</td></tr>
+  <tr><td>BIT</td><td>Int</td></tr>
+  <tr><td>TINYINT</td><td>Int</td></tr>
+  <tr><td>SMALLINT</td><td>Int</td></tr>
+  <tr><td>MEDIUMINT</td><td>Int</td></tr>
+  <tr><td>INT</td><td>Int</td></tr>
+  <tr><td>INTEGER</td><td>Int</td></tr>
+  <tr><td>BIGINT</td><td>Int</td></tr>
+  <tr><td>YEAR</td><td>Int</td></tr>
+  <tr><td>FLOAT</td><td>Float</td></tr>
+  <tr><td>DOUBLE</td><td>Float</td></tr>
+  <tr><td>DECIMAL</td><td>Float</td></tr>
+  <tr><td>DEC</td><td>Float</td></tr>
+  <tr><td>NUMERIC</td><td>Float</td></tr>
+  <tr><td>DATE</td><td>AWSDate</td></tr>
+  <tr><td>TIMESTAMP</td><td>String</td></tr>
+  <tr><td>DATETIME</td><td>String</td></tr>
+  <tr><td>TIME</td><td>AWSTime</td></tr>
+  <tr><td>JSON</td><td>AWSJson</td></tr>
+  <tr><td>ENUM</td><td>ENUM</td></tr>
 </tbody>
 </table>
 
