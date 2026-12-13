@@ -35,7 +35,6 @@ The following Local Zones are available in North America:
 
 | Local Zone Group Long Name | Local Zone Name | Local Zone ID | Network Border Group | Parent Region Name | Parent Zone ID | Geography | 
 | --- | --- | --- | --- | --- | --- | --- | 
-| México (Querétaro) | us-east-1-qro-1a | use1-qro1-az1 | us-east-1-qro-1 | us-east-1 | use1-az1 | Mexico | 
 | US East (Atlanta) 2 | us-east-1-atl-2a | use1-atl2-az1 | us-east-1-atl-2 | us-east-1 | use1-az5 | Georgia, United States of America | 
 | US East (Atlanta) 2 | us-east-1-atl-2b | use1-atl2-az2 | us-east-1-atl-2 | us-east-1 | use1-az2 | Georgia, United States of America | 
 | US East (Atlanta)\* | us-east-1-atl-1a | use1-atl1-az1 | us-east-1-atl-1 | us-east-1 | use1-az4 | Georgia, United States of America | 
@@ -103,7 +102,6 @@ The following Local Zones are available in Asia Pacific:
 | New Zealand (Auckland)\* | ap-southeast-2-akl-1a | apse2-akl1-az1 | ap-southeast-2-akl-1 | ap-southeast-2 | apse2-az2 | New Zealand | 
 | Philippines (Manila) | ap-southeast-1-mnl-1a | apse1-mnl1-az1 | ap-southeast-1-mnl-1 | ap-southeast-1 | apse1-az1 | Philippines | 
 | Taiwan (Taipei)\* | ap-northeast-1-tpe-1a | apne1-tpe1-az1 | ap-northeast-1-tpe-1 | ap-northeast-1 | apne1-az2 | Taiwan | 
-| Thailand (Bangkok) | ap-southeast-1-bkk-1a | apse1-bkk1-az1 | ap-southeast-1-bkk-1 | ap-southeast-1 | apse1-az1 | Thailand | 
 | Vietnam (Hanoi) | ap-southeast-1-han-1a | apse1-han-az1 | ap-southeast-1-han-1 | ap-southeast-1 | apse1-az3 | Vietnam | 
 
 ### Europe
