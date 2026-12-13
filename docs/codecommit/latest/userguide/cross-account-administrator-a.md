@@ -18,7 +18,9 @@ The following sections provide steps and examples.
 
 You can create a policy in AccountA that grants access to the repository in AccountA to users in AccountB. Depending on the level of access you want to allow, do one of the following:
 + Configure the policy to allow AccountB users access to a specific repository, but do not allow them to view a list of all repositories in AccountA.
-+ Configure additional access to allow AccountB users to choose the repository from a list of all repositories in AccountA.<a name="cross-account-create-policy-a-procedure"></a>
++ Configure additional access to allow AccountB users to choose the repository from a list of all repositories in AccountA.
+
+<a name="cross-account-create-policy-a-procedure"></a>
 
 **To create a policy for repository access**
 
@@ -122,7 +124,9 @@ You can create a policy in AccountA that grants access to the repository in Acco
 ## Step 2: Create a role for repository access in AccountA
 <a name="cross-account-create-role-a"></a>
 
-After you have configured a policy, create a role that IAM users and groups in AccountB can assume, and attach the policy to that role.<a name="cross-account-create-role-a-procedure"></a>
+After you have configured a policy, create a role that IAM users and groups in AccountB can assume, and attach the policy to that role.
+
+<a name="cross-account-create-role-a-procedure"></a>
 
 **To create a role for repository access**
 

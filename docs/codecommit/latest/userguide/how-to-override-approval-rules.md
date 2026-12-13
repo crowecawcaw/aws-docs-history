@@ -26,7 +26,9 @@ You can override the requirements of approval rules on a pull request in the con
 ## Override approval rules (AWS CLI)
 <a name="how-to-override-approval-rules-cli"></a>
 
-You can use the AWS CLI to override approval rule requirements. You can also use it to view the override status for a pull request.<a name="override-approval-rules"></a>
+You can use the AWS CLI to override approval rule requirements. You can also use it to view the override status for a pull request.
+
+<a name="override-approval-rules"></a>
 
 ## To override approval rule requirements on a pull request
 <a name="override-approval-rules"></a>
@@ -48,7 +50,9 @@ You can use the AWS CLI to override approval rule requirements. You can also use
 
    ```
    aws codecommit override-pull-request-approval-rules --pull-request-id {{34}} --revision-id {{927df8d8dEXAMPLE}} --override-status REVOKE
-   ```<a name="get-override-status"></a>
+   ```
+
+<a name="get-override-status"></a>
 
 ## To get information about the override status of a pull request
 <a name="get-override-status"></a>

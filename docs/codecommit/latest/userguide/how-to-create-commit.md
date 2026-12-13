@@ -18,7 +18,9 @@ As a best practice, we recommend that you use the latest supported versions of t
 You can use the AWS CLI and the `put-file` command to create your first commit for a repository. Using **put-file** creates a first commit that adds a file to your empty repository, and it creates a branch with the name you specify. It designates the new branch as the default branch for your repository. 
 
 **Note**  
-To use AWS CLI commands with CodeCommit, install the AWS CLI. For more information, see [Command line reference](cmd-ref.md). <a name="create-first-commit"></a>
+To use AWS CLI commands with CodeCommit, install the AWS CLI. For more information, see [Command line reference](cmd-ref.md). 
+
+<a name="create-first-commit"></a>
 
 ## To create the first commit for a repository using the AWS CLI
 
@@ -169,7 +171,9 @@ For more options, see your Git documentation.
 You can use the AWS CLI and the `create-commit` command to create a commit for a repository on the tip of a specified branch. You can also create an unreferenced merge commit to represent the results of merging two commit specifiers. For more information, see [Create an unreferenced commit](how-to-resolve-conflict-pull-request.md#create-unreferenced-merge-commit).
 
 **Note**  
-To use AWS CLI commands with CodeCommit, install the AWS CLI. For more information, see [Command line reference](cmd-ref.md). <a name="create-commit"></a>
+To use AWS CLI commands with CodeCommit, install the AWS CLI. For more information, see [Command line reference](cmd-ref.md). 
+
+<a name="create-commit"></a>
 
 **To create a commit**
 

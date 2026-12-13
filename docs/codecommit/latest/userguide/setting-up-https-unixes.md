@@ -122,7 +122,9 @@ To install Git, we recommend websites such as [Git Downloads](http://git-scm.com
 Git is an evolving, regularly updated platform. Occasionally, a feature change might affect the way it works with CodeCommit. If you encounter issues with a specific version of Git and CodeCommit, review the information in [Troubleshooting](troubleshooting.md).
 
 ## Step 3: Set up the credential helper
-<a name="setting-up-https-unixes-credential-helper"></a><a name="setting-up-https-unixes-ch-config"></a>
+<a name="setting-up-https-unixes-credential-helper"></a>
+
+<a name="setting-up-https-unixes-ch-config"></a>
 
 1. From the terminal, use Git to run **git config**, specifying the use of the Git credential helper with the AWS credential profile, and enabling the Git credential helper to send the path to repositories:
 

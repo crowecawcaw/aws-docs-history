@@ -15,7 +15,9 @@ To complete some of the procedures in this topic, you must sign in with an admin
 ## Configure an IAM policy to limit pushes and merges to a branch
 <a name="how-to-conditional-branch-create-policy"></a>
 
-You can create a policy in IAM that prevents users from updating a branch, including pushing commits to a branch and merging pull requests to a branch. To do this, your policy uses a conditional statement, so that the effect of the `Deny` statement applies only if the condition is met. The APIs you include in the `Deny` statement determine which actions are not allowed. You can configure this policy to apply to only one branch in a repository, a number of branches in a repository, or to all branches that match the criteria across all repositories in an Amazon Web Services account. <a name="how-to-conditional-branch-create-policy-procedure"></a>
+You can create a policy in IAM that prevents users from updating a branch, including pushing commits to a branch and merging pull requests to a branch. To do this, your policy uses a conditional statement, so that the effect of the `Deny` statement applies only if the condition is met. The APIs you include in the `Deny` statement determine which actions are not allowed. You can configure this policy to apply to only one branch in a repository, a number of branches in a repository, or to all branches that match the criteria across all repositories in an Amazon Web Services account. 
+
+<a name="how-to-conditional-branch-create-policy-procedure"></a>
 
 **To create a conditional policy for branches**
 
@@ -83,7 +85,9 @@ To create a policy that applies to all branches named main in all repositories i
 ## Apply the IAM policy to an IAM group or role
 <a name="how-to-conditional-branch-apply-policy"></a>
 
-You've created a policy that limits pushes and merges to a branch, but the policy has no effect until you apply it to an IAM user, group, or role. As a best practice, consider applying the policy to an IAM group or role. Applying policies to individual IAM users does not scale well.<a name="how-to-conditional-branch-apply-policy-procedure"></a>
+You've created a policy that limits pushes and merges to a branch, but the policy has no effect until you apply it to an IAM user, group, or role. As a best practice, consider applying the policy to an IAM group or role. Applying policies to individual IAM users does not scale well.
+
+<a name="how-to-conditional-branch-apply-policy-procedure"></a>
 
 **To apply the conditional policy to a group or role**
 

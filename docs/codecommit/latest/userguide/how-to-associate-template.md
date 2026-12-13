@@ -15,7 +15,9 @@ For more information about managed policies and permissions for approval rule te
 ## Associate an approval rule template (console)
 <a name="how-to-associate-template-console"></a>
 
-You might have associated repositories with an approval rule template when you created it. (That step is optional.) You can add or remove associations by editing the template.<a name="associate-template-console"></a>
+You might have associated repositories with an approval rule template when you created it. (That step is optional.) You can add or remove associations by editing the template.
+
+<a name="associate-template-console"></a>
 
 ## To associate an approval rule template with repositories
 <a name="associate-template-console"></a>
@@ -31,7 +33,9 @@ You might have associated repositories with an approval rule template when you c
 ## Associate an approval rule template (AWS CLI)
 <a name="how-to-associate-template-cli"></a>
 
-You can use the AWS CLI to associate an approval rule template with one or more repositories. <a name="associate-template-repository"></a>
+You can use the AWS CLI to associate an approval rule template with one or more repositories. 
+
+<a name="associate-template-repository"></a>
 
 ## To associate a template with a single repository
 <a name="associate-template-repository"></a>
@@ -46,7 +50,9 @@ You can use the AWS CLI to associate an approval rule template with one or more 
    aws codecommit associate-approval-rule-template-with-repository --repository-name {{MyDemoRepo}} --approval-rule-template-name {{2-approver-rule-for-main}}
    ```
 
-1. If successful, this command returns nothing.<a name="batch-associate-template-repositories"></a>
+1. If successful, this command returns nothing.
+
+<a name="batch-associate-template-repositories"></a>
 
 ## To associate a template with multiple repositories
 <a name="batch-associate-template-repositories"></a>

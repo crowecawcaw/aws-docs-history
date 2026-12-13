@@ -13,7 +13,9 @@ To access the repository in AccountA, users in the AccountB group must configure
 
 You cannot use SSH keys or Git credentials to access repositories in another Amazon Web Services account. AccountB users must configure their computers to use either **git-remote-codecommit** (recommended) or the credential helper to access the shared CodeCommit repository in AccountA. However, you can continue to use SSH keys or Git credentials when accessing repositories in AccountB.
 
-Follow these steps to configure access using **git-remote-codecommit**. If you have not already installed **git-remote-codecommit**, download it from [**git-remote-codecommit**](https://pypi.org/project/git-remote-codecommit/)on the Python Package Index website.<a name="cross-account-configure-cli-git"></a>
+Follow these steps to configure access using **git-remote-codecommit**. If you have not already installed **git-remote-codecommit**, download it from [**git-remote-codecommit**](https://pypi.org/project/git-remote-codecommit/)on the Python Package Index website.
+
+<a name="cross-account-configure-cli-git"></a>
 
 **To configure the AWS CLI and Git for cross-account access**
 
@@ -118,7 +120,9 @@ Depending on how the IAM role was configured, you might be able to view reposito
 
 ```
 https://console.aws.amazon.com/codecommit/home?region={{us-east-2}}#/repository/{{MySharedDemoRepo}}/browse/HEAD/--/
-```<a name="cross-account-clone-cross-account-repo"></a>
+```
+
+<a name="cross-account-clone-cross-account-repo"></a>
 
 **To clone the cross-account repository to your local computer**
 
@@ -142,7 +146,9 @@ https://console.aws.amazon.com/codecommit/home?region={{us-east-2}}#/repository/
 
    For more information, see [Getting started with Git and AWS CodeCommit](getting-started.md).
 
-Now that you've added a file, go to the CodeCommit console to view your commit, review other users' changes to the repo, participate in pull requests, and more.<a name="cross-account-console"></a>
+Now that you've added a file, go to the CodeCommit console to view your commit, review other users' changes to the repo, participate in pull requests, and more.
+
+<a name="cross-account-console"></a>
 
 **To access the cross-account repository in the CodeCommit console**
 

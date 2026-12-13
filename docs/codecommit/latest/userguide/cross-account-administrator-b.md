@@ -13,7 +13,9 @@ The following sections provide steps and examples.
 ## Step 1: Create an IAM group for repository access for AccountB users
 <a name="cross-account-create-group-b"></a>
 
-The simplest way to manage which IAM users in AccountB can access the AccountA repository is to create an IAM group in AccountB that has permission to assume the role in AccountA, and then add the IAM users to that group.<a name="cross-account-create-group-b-procedure"></a>
+The simplest way to manage which IAM users in AccountB can access the AccountA repository is to create an IAM group in AccountB that has permission to assume the role in AccountA, and then add the IAM users to that group.
+
+<a name="cross-account-create-group-b-procedure"></a>
 
 **To create a group for cross-account repository access**
 
@@ -32,7 +34,9 @@ The simplest way to manage which IAM users in AccountB can access the AccountA r
 ## Step 2: Create a policy and add users to the IAM group
 <a name="cross-account-create-policy-b"></a>
 
-Now that you have a group, create the policy that allows members of this group to assume the role that gives them access to the repository in AccountA. Then add to the group the IAM users in AccountB that you want to allow access in AccountA.<a name="cross-account-create-policy-for-group"></a>
+Now that you have a group, create the policy that allows members of this group to assume the role that gives them access to the repository in AccountA. Then add to the group the IAM users in AccountB that you want to allow access in AccountA.
+
+<a name="cross-account-create-policy-for-group"></a>
 
 **To create a policy for the group and add users to it**
 

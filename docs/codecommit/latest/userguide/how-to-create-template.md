@@ -13,7 +13,9 @@ You can use the console or AWS CLI to create approval rule templates. For more i
 ## Create an approval rule template (console)
 <a name="how-to-create-template-console"></a>
 
-Approval rule templates are not associated with any repository by default. You can make an association between a template and one or more repositories when you create the template, or you can add the associations at a later time.<a name="create-template-console"></a>
+Approval rule templates are not associated with any repository by default. You can make an association between a template and one or more repositories when you create the template, or you can add the associations at a later time.
+
+<a name="create-template-console"></a>
 
 ## To create an approval rule template (Console)
 <a name="create-template-console"></a>
@@ -56,7 +58,9 @@ You can choose to associate repositories after creating the template. For more i
 ## Create an approval rule template (AWS CLI)
 <a name="how-to-create-template-cli"></a>
 
-You can use the AWS CLI to create approval rule templates. When you use the AWS CLI, you can specify destination references for the template, so that it applies only to pull requests whose destination branches match those in the template.<a name="create-template-cli"></a>
+You can use the AWS CLI to create approval rule templates. When you use the AWS CLI, you can specify destination references for the template, so that it applies only to pull requests whose destination branches match those in the template.
+
+<a name="create-template-cli"></a>
 
 ## To create an approval rule template (AWS CLI)
 <a name="create-template-cli"></a>

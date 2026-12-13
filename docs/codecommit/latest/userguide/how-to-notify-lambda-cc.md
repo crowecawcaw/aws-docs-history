@@ -14,7 +14,9 @@ You can also create a trigger for a Lambda function in a CodeCommit repository. 
 ## Manually configure permissions to allow CodeCommit to run a Lambda function
 <a name="how-to-notify-lam-perm"></a>
 
-If you create a trigger in CodeCommit that invokes a Lambda function, you must manually configure the permissions that allow CodeCommit to run the Lambda function. To avoid this manual configuration, consider creating the trigger for the function in the Lambda console instead.<a name="how-to-notify-lambda-create-function-perm"></a>
+If you create a trigger in CodeCommit that invokes a Lambda function, you must manually configure the permissions that allow CodeCommit to run the Lambda function. To avoid this manual configuration, consider creating the trigger for the function in the Lambda console instead.
+
+<a name="how-to-notify-lambda-create-function-perm"></a>
 
 **To allow CodeCommit to run a Lambda function**
 

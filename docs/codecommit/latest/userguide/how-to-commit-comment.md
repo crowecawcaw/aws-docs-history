@@ -352,7 +352,9 @@ You can only delete the content of a comment if you have the AWSCodeCommitFullAc
 
 1. To reply to a comment in a pull request with an emoji, or to change the value of your emoji reaction, run the **put-comment-reaction** command, specifying:
    + The system-generated ID of the comment to which you want to reply with an emoji.
-   + The value of the reaction you want to add or update. Acceptable values include supported emojis, shortcodes, and Unicode values.<a name="emoji-reaction-table"></a>
+   + The value of the reaction you want to add or update. Acceptable values include supported emojis, shortcodes, and Unicode values.
+
+   <a name="emoji-reaction-table"></a>
 
    The following values are supported for emojis in CodeCommit:
 

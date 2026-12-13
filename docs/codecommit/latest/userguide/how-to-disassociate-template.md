@@ -9,7 +9,9 @@ For more information about managed policies and permissions for approval rule te
 ## Disassociate an approval rule template (console)
 <a name="how-to-disassociate-template-console"></a>
 
-You can use the console to remove the association between a repository and an approval rule template.<a name="disassociate-template-console"></a>
+You can use the console to remove the association between a repository and an approval rule template.
+
+<a name="disassociate-template-console"></a>
 
 ## To disassociate an approval rule template from repositories
 <a name="disassociate-template-console"></a>
@@ -25,7 +27,9 @@ You can use the console to remove the association between a repository and an ap
 ## Disassociate an approval rule template (AWS CLI)
 <a name="how-to-disassociate-template-cli"></a>
 
-You can use the AWS CLI to disassociate one or more repositories from an approval rule template.<a name="disassociate-template"></a>
+You can use the AWS CLI to disassociate one or more repositories from an approval rule template.
+
+<a name="disassociate-template"></a>
 
 ## To disassociate an approval rule template from a repository
 <a name="disassociate-template"></a>
@@ -40,7 +44,9 @@ You can use the AWS CLI to disassociate one or more repositories from an approva
    aws codecommit disassociate-approval-rule-template-from-repository --repository-name {{MyDemoRepo}} --approval-rule-template-name {{1-approver-rule-for-all-pull-requests}}
    ```
 
-1. If successful, this command returns nothing.<a name="batch-disassociate-template"></a>
+1. If successful, this command returns nothing.
+
+<a name="batch-disassociate-template"></a>
 
 ## To disassociate an approval rule template from multiple repositories
 <a name="batch-disassociate-template"></a>

@@ -128,7 +128,9 @@ Git is an evolving, regularly updated platform. Occasionally, a feature change m
 ## Step 3: Set up the credential helper
 <a name="setting-up-https-windows-credential-helper"></a>
 
-The AWS CLI includes a Git credential helper you can use with CodeCommit. The Git credential helper requires an AWS credential profile, which stores a copy of an IAM user's AWS access key ID and AWS secret access key (along with a default AWS Region name and default output format). The Git credential helper uses this information to automatically authenticate with CodeCommit so you don't need to enter this information every time you use Git to interact with CodeCommit. <a name="setting-up-https-windows-ch-config"></a>
+The AWS CLI includes a Git credential helper you can use with CodeCommit. The Git credential helper requires an AWS credential profile, which stores a copy of an IAM user's AWS access key ID and AWS secret access key (along with a default AWS Region name and default output format). The Git credential helper uses this information to automatically authenticate with CodeCommit so you don't need to enter this information every time you use Git to interact with CodeCommit. 
+
+<a name="setting-up-https-windows-ch-config"></a>
 
 1. Open a command prompt and use Git to run **git config**, specifying the use of the Git credential helper with the AWS credential profile, which enables the Git credential helper to send the path to repositories:
 

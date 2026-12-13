@@ -13,7 +13,9 @@ For more information about managed policies and permissions for approval rule te
 ## Delete an approval rule template (console)
 <a name="how-to-delete-template-console"></a>
 
-You can delete an approval rule template if it is no longer relevant to your development work. When you use the console to delete an approval rule template, it is disassociated from any repositories during the deletion process.<a name="delete-template-console"></a>
+You can delete an approval rule template if it is no longer relevant to your development work. When you use the console to delete an approval rule template, it is disassociated from any repositories during the deletion process.
+
+<a name="delete-template-console"></a>
 
 ## To delete an approval rule template
 <a name="delete-template-console"></a>
@@ -25,7 +27,9 @@ You can delete an approval rule template if it is no longer relevant to your dev
 ## Delete an approval rule template (AWS CLI)
 <a name="how-to-delete-template-cli"></a>
 
-You can use the AWS CLI to delete an approval rule if it has been disassociated from all repositories. For more information, see [Disassociate an approval rule template (AWS CLI)](how-to-disassociate-template.md#how-to-disassociate-template-cli).<a name="delete-template"></a>
+You can use the AWS CLI to delete an approval rule if it has been disassociated from all repositories. For more information, see [Disassociate an approval rule template (AWS CLI)](how-to-disassociate-template.md#how-to-disassociate-template-cli).
+
+<a name="delete-template"></a>
 
 ## To delete an approval rule template
 <a name="delete-template"></a>
