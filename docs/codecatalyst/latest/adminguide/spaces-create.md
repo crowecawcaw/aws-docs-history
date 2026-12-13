@@ -15,7 +15,9 @@ Space names must be unique across CodeCatalyst. You cannot reuse names of delete
 To create additional spaces, you must be assigned the Space administrator role.
 
 **Note**  
-When you create an additional space, you are not prompted to create a project. . <a name="space-create-additional"></a>
+When you create an additional space, you are not prompted to create a project. . 
+
+<a name="space-create-additional"></a>
 
 **To create another space**
 

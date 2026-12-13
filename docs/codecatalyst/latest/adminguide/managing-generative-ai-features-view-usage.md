@@ -6,7 +6,9 @@ Amazon CodeCatalyst will no longer be open to new customers starting on November
 
 Although generative AI features are enabled for a space, the individual usage of those features is captured at the individual user level. You can view information about your individual usage of generative AI features by going to your **My settings** page. 
 
-User usage and quotas for using generative AI features in CodeCatalyst is based on that user's subscription to Amazon Q Developer. For more information, see [Amazon Q Developer Pricing](https://aws.amazon.com/q/developer/pricing). <a name="view-generative-ai-feature-usage"></a>
+User usage and quotas for using generative AI features in CodeCatalyst is based on that user's subscription to Amazon Q Developer. For more information, see [Amazon Q Developer Pricing](https://aws.amazon.com/q/developer/pricing). 
+
+<a name="view-generative-ai-feature-usage"></a>
 
 **To view your generative AI feature usage**
 
