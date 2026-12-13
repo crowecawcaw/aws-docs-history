@@ -28,6 +28,8 @@ The security information in this chapter applies to both the AWS Well-Architecte
 ## Data handling and privacy
 <a name="optimization-security-data-handling"></a>
 
+ WA optimization handles your data separately as an AWS Support service and is not subject to the AI services opt-out policy. 
+
 WA optimization analyzes resource telemetry, usage patterns, and configuration data from your AWS environment. It does not access the contents of your data stores such as Amazon S3 objects or database records.
 
 All permissions granted to WA optimization through the managed policy use read-only actions (`Get*`, `List*`, `Describe*`). WA optimization cannot create, modify, or delete resources in your accounts.

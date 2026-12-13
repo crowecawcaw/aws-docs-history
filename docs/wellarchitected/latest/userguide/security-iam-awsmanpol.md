@@ -58,7 +58,7 @@ For more details about this policy, including the full JSON policy document, see
 ## AWS managed policy: AWSWellArchitectedAgentResourceScanningServiceRolePolicy
 <a name="security-iam-awsmanpol-AWSWellArchitectedAgentResourceScanningServiceRolePolicy"></a>
 
-This policy is attached to the `` service-linked role in each account of your organization. Well-Architected optimization uses this role to analyze accounts for organizational profiles. When you enable AWS Organizations integration, AWS Organizations creates this role in your member accounts, and WA optimization creates it in your management account.
+This policy is attached to the `AWSServiceRoleForWellArchitectedAgent_ResourceScanning` service-linked role in each account of your organization. Well-Architected optimization uses this role to analyze accounts for organizational profiles. When you enable AWS Organizations integration, AWS Organizations creates this role in your member accounts, and WA optimization creates it in your management account.
 
 This policy grants WA optimization read-only access to AWS resource configurations, security settings, and operational data to generate optimization recommendations. The policy provides broad read-only access beecause WA optimization must evaluate cross-service configurations holistically. All actions are read-only, such as `Get*`, `Describe*`, `List*`, and `BatchGet*`. No create, update, delete, or invoke actions are included. Each permission is limited to resources in the account that contains the service-linked role.
 
@@ -67,7 +67,7 @@ For more details about this policy, including the full JSON policy document, see
 ## AWS managed policy: AWSWellArchitectedAgentOrganizationsServiceRolePolicy
 <a name="security-iam-awsmanpol-AWSWellArchitectedAgentOrganizationsServiceRolePolicy"></a>
 
-This policy is attached to the `` service-linked role in your organization's management account. Well-Architected optimization creates this role when you enable AWS Organizations integration.
+This policy is attached to the `AWSServiceRoleForWellArchitectedAgent_Organizations` service-linked role in your organization's management account. Well-Architected optimization creates this role when you enable AWS Organizations integration.
 
 This policy grants WA optimization read-only access to your organization structure and delegated administrator information in AWS Organizations. WA optimization uses this access to determine which accounts and organizational units are in scope for organizational profiles and reports. All actions are read-only (`Describe*`, `List*`).
 

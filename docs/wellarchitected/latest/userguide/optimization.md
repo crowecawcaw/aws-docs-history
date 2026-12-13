@@ -13,7 +13,7 @@ WA optimization is intended for both business leadership and technical teams. By
 
 ## Key capabilities
 <a name="optimization-intro-capabilities"></a>
-+ **Automated analysis:** Unlike point-in-time architecture reviews, WA optimization analyzes your environment on an ongoing schedule. Scheduled recommendations are refreshed on a weekly cadence.
++ **Automated analysis:** Unlike point-in-time architecture reviews, WA optimization analyzes your environment on an ongoing schedule. Scheduled recommendations are refreshed automatically 2 weeks after the last successful generation, regardless of whether the last generation was scheduled or triggered manually.
 + **Ready-to-deploy remediation:** Recommendations include prescriptive guidance and ready-to-implement fixes like updated IaC code, not only findings.
 + **Goal-aligned prioritization:** Recommendations are ranked against the business goals you define. For more information, see [Goals and optimization pillars](optimization-concepts.md#optimization-concept-goals).
 + **Cross-pillar impacts:** Every recommendation shows how acting on the recommendation provides positive impact on the other pillars, alongside an impact category.
@@ -32,7 +32,7 @@ WA optimization is intended for both business leadership and technical teams. By
 
 1. You review recommendations and deploy remediations using the provided guidance.
 
-You can also run architecture reviews of IaC templates on demand. For more information, see [Conducting architecture reviews](optimization-architecture-reviews.md).
+You can manually refresh recommendations once every 7 days. You can also run architecture reviews of IaC templates on demand. For more information, see [Conducting architecture reviews](optimization-architecture-reviews.md).
 
 WA optimization analyzes your infrastructure across cost optimization, security, resilience, and performance. For more information, see [Well-Architected optimization concepts and terminology](optimization-concepts.md).
 
@@ -50,4 +50,9 @@ WA optimization analyzes your infrastructure across cost optimization, security,
 **Note**  
  All eligible support plans receive an initial WA optimization basic profile, which is an automatically generated profile based on your existing AWS account with no configuration steps required. This profile is created when you choose **Get started with Well-Architected optimization** from the dashboard in AWS Well-Architected Tool, AWS Support Console, or AWS Trusted Advisor. For more detail, see [Basic profiles](optimization-basic-profile.md). 
 
-**Region availability:** You can host WA optimization profiles in 16 AWS Regions. For the list of supported hosting AWS Regions, see [Well-Architected optimization](https://docs.aws.amazon.com/devopsagent/latest/userguide/specialists-well-architected-optimization.html) in the *AWS Ops Agent User Guide*. Profiles scan resources across all AWS Regions. For more detail, see [Well-Architected optimization quotas and limits](optimization-quotas.md).
+**Region availability:** You can host WA optimization profiles in 16 AWS Regions (for a full list, see [Supported Regions](optimization-quotas.md#optimization-supported-regions)). Profiles scan resources across all AWS Regions. 
+
+**Note**  
+ WA optimization uses Amazon Bedrock cross-Region inference to process its AI-powered analysis. Data remains stored only in the AWS Region of your optimization profile.   
+ However, inference requests for your profile may be processed in a different Region, including one outside the local geography of your optimization profile Region. All data is encrypted in transit across the Amazon secure network.   
+ Customers with data residency or compliance requirements should assess whether global cross-Region inference fits their compliance framework because processing may happen in any commercial AWS Region. 

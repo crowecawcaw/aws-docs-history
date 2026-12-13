@@ -18,12 +18,12 @@ To go beyond resource-level recommendations, you must create a standard optimiza
 ## Console
 <a name="optimization-basic-profile-console"></a>
 
-Upon choosing **Get started with Well-Architected optimization** from the dashboard in either AWS Well-Architected Tool, AWS Support Console, or AWS Trusted Advisor, WA optimization starts a one-time scan of the account and shows a notification that recommendations are on the way.
+When you choose **Get started with Well-Architected optimization** from the dashboard in either AWS Well-Architected Tool, AWS Support Console, or AWS Trusted Advisor, WA optimization starts a one-time scan of the account and shows a notification that recommendations are on the way.
 
 In the console, a basic profile provides a simplified version of the dashboard with resource-level recommendations only. Your basic profile is filtered out of the profile list and the profile switcher at all times, so you see recommendations only for the current account.
 
 **Note**  
-The scan runs once when the basic profile is first created. There is no recurring or scheduled scan. A refresh action is available to run the scan again on demand.
+The scan runs once when the basic profile is first created, and there is no scheduled or automatic recurring scan. A refresh action is available to run the scan again once per 24 hours after the last successful scan.
 
 ## API
 <a name="optimization-basic-profile-api"></a>

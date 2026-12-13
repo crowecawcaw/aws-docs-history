@@ -4,12 +4,12 @@
 
 Architecture reviews analyze your infrastructure as code (IaC) templates against the AWS Well-Architected Framework and return deployment-ready updated templates with best-practice fixes applied. Unlike resource and application recommendations, architecture reviews target templates before deployment, enabling you to identify and resolve issues before they reach production.
 
-Unlike Resource and Application recommendations, WA optimization Architecture type recommendations are not automatically generated. You must manually conduct an architecture review to generate them.
+Unlike resource and application recommendations, WA optimization architecture recommendations are not generated on a schedule. You must manually conduct an architecture review to generate them.
 
 ## Supported input formats
 <a name="optimization-review-supported-inputs"></a>
 
-You provide an Amazon S3 URI containing your infrastructure as code (IaC) templates for an architecture review. AWS CDK and Terraform projects are supported. The following input types are accepted:
+You provide an Amazon S3 URI containing your infrastructure as code (IaC) templates for an architecture review. AWS CloudFormation, AWS CDK, Terraform projects are supported. The following input types are accepted:
 + **.zip file:** A compressed archive of your IaC project files, up to 25 MB.
 + **Amazon S3 folder:** A folder in Amazon S3 containing your IaC project files, up to 100 MB total, with each file up to 1 MB.
 
@@ -42,7 +42,7 @@ WA optimization validates submitted files and rejects requests that contain mali
 ### CLI
 <a name="optimization-conduct-review-cli"></a>
 
-Use the `StartAgentRecommendationGeneration` API to start an architecture review. Only the `ARCHITECTURE` recommendation type is supported for on-demand generation. Resource and application recommendations are generated exclusively through the scheduled refresh cycle and can't be triggered on demand.
+Use the `StartAgentRecommendationGeneration` API to start an architecture review.
 
 The following parameters control the review request:
 
@@ -50,7 +50,7 @@ The following parameters control the review request:
 The name of the architecture review. The name can be 1 to 128 characters and must contain only letters, numbers, hyphens (-), and underscores (\_). Spaces and special characters are not permitted.
 
 `--types` (required)  
-The recommendation types to generate. Specify `ARCHITECTURE`.
+The recommendation types to generate.
 
 `--scope` (required)  
 A JSON object that defines what the review covers. Required for architecture reviews.    
@@ -95,7 +95,7 @@ aws wellarchitected list-agent-recommendation-generations \
 ## Architecture review limits
 <a name="optimization-review-limits"></a>
 
-Architecture reviews are limited to 5 reviews per day per profile. You can run reviews consecutively while daily quota remains. Architecture reviews aren't subject to the weekly scheduled recommendation generation cycle.
+Architecture reviews are limited to 5 reviews per day per profile. You can run reviews consecutively while daily quota remains. Architecture reviews aren't subject to the manual or scheduled generation cooldowns.
 
 ## Viewing review results
 <a name="optimization-review-results"></a>

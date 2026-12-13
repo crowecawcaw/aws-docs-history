@@ -83,7 +83,7 @@ Check that your profile is valid and eligible for recommendation generation.
        --query '{eligible: eligibleForScheduledGeneration, errors: fieldErrors}'
    ```
 
-1. If `eligibleForScheduledGeneration` is `true`, your profile is properly configured. Scheduled recommendations will begin generating within 48 hours.
+1. If `eligibleForScheduledGeneration` is `true`, your profile is properly configured. Scheduled recommendations will begin generating within 24 hours.
 
 1. If `eligibleForScheduledGeneration` is `false`, check the `fieldErrors` map for specific issues. For common resolutions, see [Troubleshooting Well-Architected optimization](optimization-troubleshooting.md).
 

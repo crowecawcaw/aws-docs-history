@@ -2,12 +2,16 @@
 
 # Recommendation refresh and data freshness
 
-WA optimization keeps recommendations current through scheduled refresh cycles:
-+ **Scheduled refresh:** Resource and application recommendations are refreshed automatically every two weeks after the initial set of recommendations is generated. You do not need to trigger this manually.
-+ **Cooldown periods:** Scheduled recommendation generation runs on a bi-weekly cycle for the same profile. You can trigger an on-demand refresh of WA optimization recommendations once per week. 
+There are two ways to keep WA optimization recommendations current: scheduled refresh and manual refresh.
 
-**Note**  
-Architecture recommendations are not part of the scheduled refresh cycle. They are generated on demand through architecture reviews. For more information, see [Conducting architecture reviews](optimization-architecture-reviews.md).
+ **Scheduled refresh:** Resource and application recommendations are refreshed automatically 2 weeks after the last successful generation, regardless of whether the last generation was scheduled or triggered manually. Architecture recommendations are not a part of the scheduled refresh cycle. 
+
+ **Manual refresh:** Resource and application recommendations can be refreshed manually 7 days after the last successful manual refresh. Additionally, you can manually generate architecture recommendations on demand without the 7 day cooldown (subject to the [5 review per day limit](optimization-quotas.md#optimization-quotas-limits)). For more information, see [Conducting architecture reviews](optimization-architecture-reviews.md). 
+
+**Important**  
+ You cannot initiate a manual refresh while another generation is in progress. The 7 day manual refresh cooldown period is separate from the 2 week scheduled refresh cooldown. 
+
+**Basic profile refresh:** [Basic profiles](optimization-basic-profile.md) are subject to their own refresh cooldown of 24 hours after the last successful scan.
 
 **Staleness detection:** Recommendation timestamps are updated during each refresh cycle, even when the recommendation content does not change. A recommendation without a recent timestamp update may no longer be relevant to your current environment.
 

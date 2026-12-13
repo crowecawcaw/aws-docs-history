@@ -5,7 +5,7 @@
 To use Well-Architected optimization, you create an optimization profile that defines the scope of your infrastructure analysis. You need an optimization profile before you can generate and view application-level recommendations, run architecture reviews, or use any other WA optimization feature. To receive personalized, goal-aligned recommendations with cross-pillar trade-off analysis, complete the following setup steps.
 
 **Tip**  
-You don't have to create a profile to receive resource-level recommendations. The first time you open the optimization profile screen without any profiles, WA optimization automatically creates a basic profile for you and returns resource-level recommendations without any setup. For more information, see [Basic profiles](optimization-basic-profile.md).
+You don't have to create a profile to receive resource-level recommendations. When you choose **Get started with Well-Architected optimization** from the dashboard in either AWS Well-Architected Tool, AWS Support Console, or AWS Trusted Advisor, WA optimization automatically creates a basic profile for you and returns resource-level recommendations without any setup. For more information, see [Basic profiles](optimization-basic-profile.md).
 
 This page describes the console-based setup. To set up WA optimization using the AWS CLI instead, see [API quickstart](optimization-api-quickstart.md).
 

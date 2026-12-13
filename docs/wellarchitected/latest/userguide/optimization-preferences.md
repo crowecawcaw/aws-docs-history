@@ -9,7 +9,7 @@ The **Preferences** page in the WA optimization console contains account-level s
 
 Trusted access with AWS Organizations is a toggle that allows WA optimization to operate across your organization. Enabling trusted access is required to create [organizational profiles](optimization-concepts.md#optimization-concept-profiles) and [organization reports](optimization-org-reports.md).
 
-When you enable trusted access, you enable the organization integration for WA optimization, which creates both WA optimization service-linked roles: the `` role and the `` role. For details about these roles, including how they are created and deleted, see [Using service-linked roles for AWS Well-Architected](using-service-linked-roles.md).
+When you enable trusted access, you enable the organization integration for WA optimization, which creates both WA optimization service-linked roles: the `AWSServiceRoleForWellArchitectedAgent_ResourceScanning` role and the `AWSServiceRoleForWellArchitectedAgent_Organizations` role. For details about these roles, including how they are created and deleted, see [Using service-linked roles for AWS Well-Architected](using-service-linked-roles.md).
 
 **Important**  
 If trusted access was previously enabled, you must deregister all delegated administrators before you can disable trusted access.
