@@ -63,7 +63,7 @@ Use the following steps to generate a pro forma AWS CUR for a billing group.
    + **Daily** if you want the line items in the report to be aggregated by the day.
    + **Monthly** if you want the line items in the report to be aggregated by the month.
 
-1. For **Report versioning**, choose whether you want each version of the report to overwrite the previous version of the report, or to be delivered in addition to the previous versions.
+1. For **File versioning**, choose whether you want each version of the report to overwrite the previous version of the report, or to be delivered in addition to the previous versions.
 
    Overwriting reports can save on Amazon S3 storage costs. Delivering new report versions can improve auditability of billing data over time.
 

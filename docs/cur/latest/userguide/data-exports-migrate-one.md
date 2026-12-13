@@ -14,7 +14,7 @@ You can create an export with an SQL query. The export schema matches what you r
 
    1. All column names in the CUR 2.0 table are in snake case (for example, `line_item_usage_amount`). For your SQL statement, you might need to convert the previous column names to snake case.
 
-   1. For your SQL statement, you need to convert all `resource_tag` and `cost_category` columns, and certain `product` and `discount` columns, to have the dot operator in order to select the nested columns in CUR 2.0. For example, to select the `product_from_location` column in CUR 2.0, write an SQL statement selecting `product.from_location`.
+   1. For your SQL statement, you need to convert all `resource_tags`, `tags`, and `cost_category` columns, and certain `product` and `discount` columns, to have the dot operator in order to select the nested columns in CUR 2.0. For example, to select the `product_from_location` column in CUR 2.0, write an SQL statement selecting `product.from_location`.
 
       Example: `SELECT product.from_location FROM COST_AND_USAGE_REPORT`
 

@@ -8,7 +8,9 @@ Data Exports enables you to create exports of the Cost and Usage Report (CUR) 2.
 You can use the **Cost and Usage Reports** page of the Billing and Cost Management console to create Cost and Usage Reports. You can create up to 10 reports for an individual AWS account.
 
 **Note**  
-It can take up to 24 hours for AWS to start delivering reports to your Amazon S3 bucket. After delivery starts, AWS updates the AWS Cost and Usage Reports files at least once a day.<a name="create-cur-steps"></a>
+It can take up to 24 hours for AWS to start delivering reports to your Amazon S3 bucket. After delivery starts, AWS updates the AWS Cost and Usage Reports files at least once a day.
+
+<a name="create-cur-steps"></a>
 
 **To create Cost and Usage Reports**
 

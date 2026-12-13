@@ -7,7 +7,7 @@ AWS Data Exports allows you to create exports of Cost and Usage Report 2.0 (CUR 
 CUR 2.0 provides the following improvements over CUR:
 + **Consistent schema:** CUR 2.0 contains a fixed set of columns, whereas the columns included for CUR can vary monthly depending on your usage of AWS services, cost categories, and resource tags.
 + **Nested data:** CUR 2.0 reduces data sparsity by collapsing certain columns from CUR into individual columns with key-value pairs of the collapsed columns. Optionally, you can query the nested keys in Data Exports as separate columns to match the original CUR schema and data.
-+ **Additional columns:** CUR 2.0 contains two additional columns: **bill\_payer\_account\_name**, **line\_item\_usage\_account\_name**, **line\_item\_iam\_principal** and **line\_item\_user\_identifier**.
++ **Additional columns:** CUR 2.0 contains additional columns: **bill\_payer\_account\_name**, **line\_item\_usage\_account\_name**, **line\_item\_iam\_principal** and **line\_item\_user\_identifier**.
 
 The following table outlines the differences between CUR 2.0 and legacy CUR in more detail:
 

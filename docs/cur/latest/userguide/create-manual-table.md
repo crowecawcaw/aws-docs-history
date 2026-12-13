@@ -2,7 +2,9 @@
 
 # Creating an Athena table
 
-AWS includes the SQL that you need to run to create this table in your AWS CUR bucket.<a name="create-manual-table-steps"></a>
+AWS includes the SQL that you need to run to create this table in your AWS CUR bucket.
+
+<a name="create-manual-table-steps"></a>
 
 **To create your Athena table**
 

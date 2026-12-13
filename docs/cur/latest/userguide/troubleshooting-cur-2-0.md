@@ -9,7 +9,6 @@
 + [Why can’t I create an export of CUR 2.0 even though I have IAM permissions to use Data Exports and the CUR table?](#dataexports-missing-iam-permissions)
 + [When attempting to create a data export with the same CSV format as the legacy CUR columns, I get an "Invalid QueryStatement" error. How can I resolve this?](#dataexports-invalid-query-statement)
 + [After migrating to Data Exports CUR 2.0, can I have a legacy CUR export and a CUR 2.0 export at the same time?](#dataexports-revert)
-+ [When attempting to create an export of CUR 2.0, I get the error "This account is unable to create an export against this table". Why can't I create a CUR 2.0 export?](#dataexports-pro-forma)
 
 ## Why are some columns that were available in CUR not appearing in CUR 2.0?
 <a name="dataexports-missing-columns"></a>
@@ -51,8 +50,3 @@ Currently, you can't rename your columns to have special characters such as "/" 
 <a name="dataexports-revert"></a>
 
 Yes, you can have up to 10 legacy CUR exports and 5 CUR 2.0 exports at the same time.
-
-## When attempting to create an export of CUR 2.0, I get the error "This account is unable to create an export against this table". Why can't I create a CUR 2.0 export?
-<a name="dataexports-pro-forma"></a>
-
-Unlike legacy CUR, CUR 2.0 does not currently support creating an export of CUR 2.0 with pro forma billing data. If you are part of a billing group in AWS Billing Conductor, you are only allowed to receive pro forma billing data. As a result, you receive this error message when trying to create an export of CUR 2.0. You can still create a legacy CUR export.

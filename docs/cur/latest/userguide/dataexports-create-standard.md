@@ -48,13 +48,13 @@ This option only appears if you are on the discount automation program.
 
       1. For **Time granularity**, choose between hourly, daily, or monthly to have the line items in the export aggregated by that time granularity.
 
-   1. For **FOCUS with AWS columns**, there are no table configurations.
+   1. For **FOCUS 1.0 with AWS columns**, there are no table configurations. For **FOCUS 1.2 with AWS columns**, for **Time granularity**, choose between hourly, daily, or monthly.
 
    1. For **Carbon emissions**, there are no table configurations.
 
    1. For **Cost optimization recommendations**:
 
-      1. Select **Include all recommendations** to remove the lowest savings value recommendation of recommendations that are incompatible with one another.
+      1. Select **Include all recommendations** to keep all recommendations in the export. If you don't select it, only the highest savings value recommendation is kept from any set of recommendations that are incompatible with one another.
 
       1. Add **Recommendation filters** if you want certain types of recommendations to be filtered out before incompatible recommendations are removed.
 **Note**  
@@ -62,8 +62,8 @@ If you specified these settings in the Cost Optimization Hub console, they will 
 
 1. For **Column selection**, select the columns you want to include in your export. If unsure, select all columns by selecting the first check box in the table header. Selecting more columns might increase the file size of your export.
 
-1. Under **Data table delivery options**, for **Data export refresh cadence**: .
-   + For billing and cost management data exports, the only option available is **Daily - export is refreshed up to one time per day**.
+1. Under **Data table delivery options**, for **Data export refresh cadence**:
+   + For billing and cost management data exports, the only option available is **Daily**. The export is refreshed each time the source data updates, at least once a day and up to three times a day.
    + For carbon emissions data exports, the only option available is **Monthly - export is refreshed once per month**. Each update provides the carbon emissions data from the previous month (for example, a February update contains January data).
 
 1. For **File versioning**, choose between the following which determines whether your export is overwritten with each update:

@@ -14,4 +14,4 @@ The following table describes the current quotas and restrictions within Data Ex
 | Number of exports of FOCUS 1.0 table (FOCUS\_1\_0\_AWS) | 2 | 
 | Number of exports of Cost and Usage Dashboard table (COST\_AND\_USAGE\_DASHBOARD) | 2 | 
 | Number of exports of Carbon emissions table (CARBON\_EMISSIONS) | 2 | 
-| Number of exports of legacy AWS CUR for billing transfer accounts | 10 | 
+| Number of exports of legacy AWS CUR per BILLING\_VIEW\_ARN | 10 | 

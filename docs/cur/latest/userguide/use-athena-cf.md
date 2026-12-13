@@ -16,7 +16,9 @@ The Athena integration setup process using CloudFormation removes any Amazon S3 
 Before you can use a CloudFormation template to automate Athena integration, make sure that you do the following:
 + Create a new Amazon S3 bucket for your reports. For more information, see [Creating a bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-bucket-overview.html) in the *Amazon S3 User Guide*. 
 + [Create a new report](cur-create.md) to use with Athena. During the setup process, for **Report data integration**, choose **Athena**.
-+ Wait for the first report to be delivered to your Amazon S3 bucket. It can take up to 24 hours for AWS to deliver your first report.<a name="use-athena-cf-steps"></a>
++ Wait for the first report to be delivered to your Amazon S3 bucket. It can take up to 24 hours for AWS to deliver your first report.
+
+<a name="use-athena-cf-steps"></a>
 
 **To use the Athena CloudFormation template**
 
