@@ -9,4 +9,4 @@ In the following table, each row defines the video resolutions that apply to the
 | --- | --- | --- | --- | --- | --- | 
 | SD | Vertical resolution under 720 | Yes | Yes | Yes | Yes | 
 | HD | Vertical resolution over 720, up to and including 1080 | Yes | Yes | Yes |  | 
-| UHD or 4K | Vertical resolution over 1080, up to and including 2160  |  | Yes | Yes |  | 
+| UHD or 4K | Vertical resolution over 1080, up to and including 2160  | Yes | Yes | Yes |  | 

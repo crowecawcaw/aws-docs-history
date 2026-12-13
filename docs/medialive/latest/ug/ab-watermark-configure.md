@@ -32,7 +32,7 @@ Before you begin, complete the [A/B watermarking prerequisites](feature-ab-water
 </table>
 
 
-   If you chose **Custom** for the profile, complete the following fields.
+   If you chose **Custom** for the profile, complete the following fields. The fields appear in the console in the order shown.
 
 
 **Custom profile fields**  
@@ -44,7 +44,9 @@ Before you begin, complete the [A/B watermarking prerequisites](feature-ab-water
 <tbody>
   <tr><td><b>Custom profile</b></td><td><b>Scene Cut</b></td><td>Enter an integer from -1 through 5. This value is the number of frames after a scene cut during which the watermarker embeds a mark. Higher values increase robustness around scene changes at a potential quality cost. Enter -1 to turn off watermarking triggered by scene cuts.</td></tr>
   <tr><td><b>Custom profile</b></td><td><b>Target PSNR</b></td><td>Enter a value from 32 through 46. This value is the target peak signal-to-noise ratio of the watermarked frame. Higher values produce less-visible watermarks but might reduce detection reliability. Lower values increase detection robustness at a potential quality cost.</td></tr>
-  <tr><td><b>Custom profile</b></td><td><b>Embedding Frequency</b></td><td>Enter the maximum interval, in milliseconds, between watermark embeddings. Enter an integer from 250 through 5000.</td></tr>
+  <tr><td><b>Custom profile</b></td><td><b>Frequency Mode</b></td><td>Optional. Choose <b>Milliseconds</b> (default), <b>Frames</b>, <b>Periodical</b>, or <b>None</b>. This value determines how MediaLive interprets <b>Embedding Frequency</b> and <b>Initial Offset</b>. For details, see <a href="ab-watermark-profiles.md#ab-watermark-frequency-mode">Frequency mode</a>.</td></tr>
+  <tr><td><b>Custom profile</b></td><td><b>Embedding Frequency</b></td><td>Enter an integer. This value controls how often the watermarker embeds a mark. The unit depends on <b>Frequency Mode</b>. We recommend a value that produces at least one watermarked frame in each GOP.</td></tr>
+  <tr><td><b>Custom profile</b></td><td><b>Initial Offset</b></td><td>Optional. Specify this field only when <b>Frequency Mode</b> is <b>Periodical</b> or <b>Frames</b>. Enter the number of frames before the first embedded watermark, from 0 up to the value of <b>Embedding Frequency</b>. Enter -1 if you have no preference.</td></tr>
 </tbody>
 </table>
 
@@ -59,7 +61,7 @@ Before you begin, complete the [A/B watermarking prerequisites](feature-ab-water
   <tr><th>Area</th><th>Field</th><th>Description</th></tr>
 </thead>
 <tbody>
-  <tr><td><b>Vmask profile</b></td><td><b>Frequency Mode</b></td><td>Optional. Choose <b>Milliseconds</b> (default), <b>Frames</b>, <b>Periodical</b>, or <b>None</b>. This value determines how MediaLive interprets <b>Embedding Frequency</b> and <b>Initial Offset</b>. For details, see <a href="ab-watermark-profiles.md#ab-watermark-frequency-mode">Vmask frequency mode</a>.</td></tr>
+  <tr><td><b>Vmask profile</b></td><td><b>Frequency Mode</b></td><td>Optional. Choose <b>Milliseconds</b> (default), <b>Frames</b>, <b>Periodical</b>, or <b>None</b>. This value determines how MediaLive interprets <b>Embedding Frequency</b> and <b>Initial Offset</b>. For details, see <a href="ab-watermark-profiles.md#ab-watermark-frequency-mode">Frequency mode</a>.</td></tr>
   <tr><td><b>Vmask profile</b></td><td><b>Embedding Frequency</b></td><td>Enter an integer. This value controls how often the watermarker embeds a mark. The unit depends on <b>Frequency Mode</b>. We recommend a value that produces at least one watermarked frame in each GOP.</td></tr>
   <tr><td><b>Vmask profile</b></td><td><b>Scene Cut</b></td><td>Enter an integer from -1 through 5. This value is the number of frames after a scene cut during which the watermarker embeds a mark. Enter -1 to turn off watermarking triggered by scene cuts.</td></tr>
   <tr><td><b>Vmask profile</b></td><td><b>Initial Offset</b></td><td>Optional. Specify this field only when <b>Frequency Mode</b> is <b>Periodical</b> or <b>Frames</b>. Enter the number of frames before the first embedded watermark, from 0 up to the value of <b>Embedding Frequency</b>. Enter -1 if you have no preference.</td></tr>

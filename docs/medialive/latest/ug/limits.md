@@ -20,4 +20,6 @@ There is a limit on the number of actions that a channel schedule can contain. T
 ## Quotas for Elemental Inference
 <a name="limit-quota-elemental-inference"></a>
 
-There are quotas, separate from MediaLive quotas, that apply if you use the Elemental Inference features of MediaLive. These quotas are part of the AWS Elemental Inference service. For more information, see [Elemental Inference quotas](elemental-inference.md#elemental-inference-in-eml-quotas).<a name="limit-quota-defaults"></a>
+There are quotas, separate from MediaLive quotas, that apply if you use the Elemental Inference features of MediaLive. These quotas are part of the AWS Elemental Inference service. For more information, see [Elemental Inference quotas](elemental-inference.md#elemental-inference-in-eml-quotas).
+
+<a name="limit-quota-defaults"></a>

@@ -29,3 +29,4 @@ To stop this charge, you must disable the feature [in all outputs in the channel
 + Shared encodes: You might choose not to share encodes in a channel that you set up for smart crop because if you enable smart crop in one of the outputs that shares an encode, MediaLive automatically enables it in the other output that shares the encode. If you are setting up smart crop in an existing channel with shared encodes, see [Sharing a video encode](create-video-share.md) for information about how to uncouple the outputs.
 + You can't enable AFD in any video outputs where smart crop is enabled.
 + You can't insert dynamic image overlays in a channel where smart crop is enabled.
++ You can add a separate motion graphics overlay to one smart crop output. See [Adding a motion graphics overlay to a smart crop output](feature-mgi-smart-crop.md).

@@ -30,6 +30,28 @@
 
 [Minimum MQCS](eml-metrics-quality-score.md#mqcs-min-mqcs)
 
+[MPEG-TS input bitrate](eml-metrics-ts-input-metrics.md#eml-metrics-ts-input-bitrate)
+
+[MPEG-TS input continuity counter errors](eml-metrics-ts-input-metrics.md#eml-metrics-ts-input-continuity-counter-errors)
+
+[MPEG-TS input PAT errors](eml-metrics-ts-input-metrics.md#eml-metrics-ts-input-pat-errors)
+
+[MPEG-TS input PCR errors](eml-metrics-ts-input-metrics.md#eml-metrics-ts-input-pcr-errors)
+
+[MPEG-TS input PCR jitter](eml-metrics-ts-input-metrics.md#eml-metrics-ts-input-pcr-jitter)
+
+[MPEG-TS input PCR offset](eml-metrics-ts-input-metrics.md#eml-metrics-ts-input-pcr-offset)
+
+[MPEG-TS input PID errors](eml-metrics-ts-input-metrics.md#eml-metrics-ts-input-pid-errors)
+
+[MPEG-TS input PMT errors](eml-metrics-ts-input-metrics.md#eml-metrics-ts-input-pmt-errors)
+
+[MPEG-TS input PTS errors](eml-metrics-ts-input-metrics.md#eml-metrics-ts-input-pts-errors)
+
+[MPEG-TS input sync loss](eml-metrics-ts-input-metrics.md#eml-metrics-ts-input-sync-loss)
+
+[MPEG-TS input transport errors](eml-metrics-ts-input-metrics.md#eml-metrics-ts-input-transport-errors)
+
 [MQCS black frame detected](eml-metrics-quality-score.md#mqcs-black-frame)
 
 [MQCS continuity counter errors](eml-metrics-quality-score.md#mqcs-continuity-counter)
@@ -65,5 +87,23 @@
 [RTP packets received](eml-metrics-input-metrics.md#eml-metrics-packets-received)
 
 [RTP packets recovered via FEC](eml-metrics-input-metrics.md#eml-metrics-packets-recovered)
+
+[SRT input ARQ recovered packets](eml-metrics-srt-input-metrics.md#eml-metrics-srt-input-arq-recovered)
+
+[SRT input connected](eml-metrics-srt-input-metrics.md#eml-metrics-srt-input-connected)
+
+[SRT input disconnections](eml-metrics-srt-input-metrics.md#eml-metrics-srt-input-disconnections)
+
+[SRT input dropped packets](eml-metrics-srt-input-metrics.md#eml-metrics-srt-input-dropped)
+
+[SRT input jitter](eml-metrics-srt-input-metrics.md#eml-metrics-srt-input-jitter)
+
+[SRT input not recovered packets](eml-metrics-srt-input-metrics.md#eml-metrics-srt-input-not-recovered)
+
+[SRT input packet loss percentage](eml-metrics-srt-input-metrics.md#eml-metrics-srt-input-packet-loss-percent)
+
+[SRT input received packets](eml-metrics-srt-input-metrics.md#eml-metrics-srt-input-received)
+
+[SRT input round trip time](eml-metrics-srt-input-metrics.md#eml-metrics-srt-input-round-trip-time)
 
 [SVQ time](eml-metrics-output-metrics.md#eml-metrics-svq-time)

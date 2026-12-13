@@ -7,7 +7,9 @@ The following table describes the documentation for this release of AWS Elementa
 
 | Change | Description | Date | 
 | --- |--- |--- |
-| [Vmask profile for A/B forensic video watermarking](feature-ab-watermark.md) | A/B forensic video watermarking now supports the Vmask profile, which reduces watermark visibility by adapting the watermark to the content of each frame. | December 31, 2026 | 
+| [Multiplex program and bitrate limits](mpts-limits.md) | Corrected the maximum number of programs in a multiplex, which depends on the transport stream bitrate (up to 60 programs), and documented the 125 Mbps maximum transport stream bitrate. | December 9, 2026 | 
+| [Vmask profile for A/B forensic video watermarking](feature-ab-watermark.md) | A/B forensic video watermarking now supports the Vmask profile, which reduces watermark visibility by adapting the watermark to the content of each frame. The Custom profile now supports frequency modes, so you can specify embedding frequency in milliseconds or frames. | December 4, 2026 | 
+| [Motion graphics overlays on smart crop outputs](feature-mgi-smart-crop.md) | You can now add a separate motion graphics overlay to a smart crop output. The overlay renders an HTML motion graphic in sync with the cropped video, in addition to the motion graphic on the full-frame outputs. | December 1, 2026 | 
 | [JPEG XS (TR-07) usage types](billing-usage-reports.md) | The usage type components now include the JPEGXS codec and the L500 input bitrate level. | November 18, 2026 | 
 | [JPEG XS (TR-07) input; MediaConnect Router row](inputs-supported-codecs-by-input-type.md) | The table now lists JPEG XS as a video codec for MediaConnect inputs. The table also now includes a row for MediaConnect Router inputs. | November 18, 2026 | 
 | [JPEG XS (TR-07) input specification](input-specification.md) | A new section describes how to complete the input specification for a channel that ingests JPEG XS (TR-07) video from MediaConnect inputs or MediaConnect Router inputs, including the API field `jpegXsInputSpecification`. | November 18, 2026 | 

@@ -24,7 +24,9 @@ The following table lists the output formats and protocols that MediaLive suppor
 | RTMP | Send a stream to a server that supports the RTMP protocol. | RTMP server | Yes | No | 
 | RTMPS | Send a stream to a server that supports the RTMPS protocol. | RTMPS server | Yes | No | 
 | SRT | Send a stream to a downstream system that supports the SRT protocol. MediaLive can act as the SRT caller (initiating connections) or SRT listener (accepting connections). The output is always encrypted. AWS Elemental MediaConnect is an example of a downstream system that can handle encrypted SRT. | SRT | Yes | No | 
-| UDP | Send a transport stream (TS) to a server that supports UDP. | UDP server | Yes | No | <a name="s3-bucket-rule-anchor"></a>
+| UDP | Send a transport stream (TS) to a server that supports UDP. | UDP server | Yes | No | 
+
+<a name="s3-bucket-rule-anchor"></a>
 
 **Amazon S3 bucket names**
 

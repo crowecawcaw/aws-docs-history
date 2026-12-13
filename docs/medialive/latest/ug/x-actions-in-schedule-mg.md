@@ -8,6 +8,8 @@ You can set up an action to insert and remove a motion graphics overlay on the v
 
 For information about preparing the motion graphics asset that the action inserts, see [Working with motion graphics overlays](feature-mgi.md).
 
+If the channel has a motion graphics overlay on a smart crop output, one activate action can activate the full-frame graphic, the overlay graphic, or both. The duration applies only to the full-frame graphic. The deactivate action removes both graphics. For more information, see [Adding a motion graphics overlay to a smart crop output](feature-mgi-smart-crop.md).
+
 **Activate or deactivate with fixed start**  
 When you create the action, you include a start time. The start time for the action must be at least 15 seconds in the future but not more than 14 days in the future. After that cutoff, MediaLive rejects the request to create the action. 
 

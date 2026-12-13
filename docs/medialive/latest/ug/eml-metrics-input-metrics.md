@@ -4,6 +4,8 @@
 
 Input metrics relate to the video and audio input assets that are presented to MediaLive.
 
+For more information about metrics that are specific to SRT and MPEG-TS inputs, see [SRT input metrics](eml-metrics-srt-input-metrics.md) and [MPEG-TS input metrics](eml-metrics-ts-input-metrics.md).
+
 **Topics**
 + [Channel input error seconds](#eml-metrics-input-error-seconds)
 + [FEC row packets received](#eml-metrics-fec-row-received)
@@ -16,6 +18,8 @@ Input metrics relate to the video and audio input assets that are presented to M
 + [RTP packets received](#eml-metrics-packets-received)
 + [RTP packets recovered via FEC](#eml-metrics-packets-recovered)
 + [Input loss seconds](#eml-metrics-udp-input-loss)
++ [SRT input metrics](eml-metrics-srt-input-metrics.md)
++ [MPEG-TS input metrics](eml-metrics-ts-input-metrics.md)
 
 ## Channel input error seconds
 <a name="eml-metrics-input-error-seconds"></a>

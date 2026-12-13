@@ -2,7 +2,7 @@
 
 # Fields for deactivating a motion graphics overlay
 
-This table shows the fields that apply for an action to deactivate a motion graphics overlay. 
+This table shows the fields that apply for an action to deactivate a motion graphics overlay. If the channel has a motion graphics overlay on a smart crop output, the action removes both the full-frame graphic and the overlay graphic.
 
 
 | Field | Description | 

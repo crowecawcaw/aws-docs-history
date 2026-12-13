@@ -104,3 +104,5 @@ You can't directly modify an image overlay (either global or per-outputs) that i
 <a name="schedule-modify-mg"></a>
 
 You can't modify a motion graphic overlay that is running in the channel. But you can achieve the same result in other ways. For example, the authoring system (that produces the motion graphic asset) can modify the content that is being published to the URL associated with the action. For information about preparing and publishing the motion graphics asset, see [Step 1: Prepare the motion graphic asset](mgi-prepare-asset.md).
+
+If the channel has a motion graphics overlay on a smart crop output, you can change the overlay graphic without affecting the full-frame graphic. Create a new activate action that includes only `Overlays`. To remove or rename the overlay in the channel, first delete the activate actions that use it. Otherwise MediaLive rejects the channel update with `409 Conflict`. For more information, see [Changing or removing the overlay](feature-mgi-smart-crop-modify.md).

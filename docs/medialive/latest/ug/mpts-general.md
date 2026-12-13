@@ -4,7 +4,7 @@
 
 A multi-program transport stream (MPTS) is a UDP transport stream (TS) that carries multiple programs. AWS Elemental MediaLive lets you create an MPTS that contains all variable bitrate programs, a mix of variable and constant bitrate programs, or all constant bitrate programs. 
 
-To create an MPTS, you create a MediaLive multiplex. You then add up to 20 MediaLive programs to the multiplex. Finally, you create one MediaLive channel for each program, and associate each channel with its program. 
+To create an MPTS, you create a MediaLive multiplex. You then add MediaLive programs to the multiplex. The maximum number of programs depends on the bitrate of the MPTS. For more information, see [Restrictions for multiplexes](mpts-limits.md). Finally, you create one MediaLive channel for each program, and associate each channel with its program. 
 
 **Channel** 
 
@@ -24,7 +24,7 @@ The program provides information about the bitrate for the video in this program
 
 **Multiplex **
 
-Each program is attached to the multiplex. A multiplex can contain up to 20 programs. 
+You attach each program to the multiplex. A multiplex can contain up to 60 programs, depending on the bitrate of the MPTS. For more information, see [Restrictions for multiplexes](mpts-limits.md).
 
 The MediaLive multiplex provides configuration information for the MPTS, including the bitrate of the entire MPTS. 
 

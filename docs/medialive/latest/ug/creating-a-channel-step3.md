@@ -49,6 +49,8 @@ Global configuration settings. The **Input Loss Behavior** fields control how Me
 
 Optional feature. You can enable the motion graphics overlay feature. For more information, see [Working with motion graphics overlays](feature-mgi.md). 
 
+If the channel has a smart crop output, you can use **Overlays for smart-crop outputs** to add a separate motion graphic to that output. For more information, see [Adding a motion graphics overlay to a smart crop output](feature-mgi-smart-crop.md).
+
 ## Nielsen configuration
 <a name="nielsen-configuration"></a>
 

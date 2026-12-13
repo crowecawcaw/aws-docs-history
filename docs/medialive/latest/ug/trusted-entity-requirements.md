@@ -74,7 +74,7 @@ Each row in the column describes a task or set of related tasks that the MediaLi
 
 - **AWS Systems Manager**
   - **Tasks:** Creating a password parameter on the MediaLive console. / **Type of access required:** MediaLive doesn't need IAM access for this task. Only the users need access. / **Suggested actions or policy:** 
-  - **Tasks:** Using a password parameter in the channel configuration. See [Requirements for AWS Systems Manager password parameters](requirements-for-EC2.md). / **Type of access required:** When the channel is running.MediaLive must have read access to the AWS Systems Manager Parameter Store. / **Suggested actions or policy:** The managed policy AmazonSSMRead OnlyAccess
+  - **Tasks:** Using a password parameter in the channel configuration. See [Requirements for AWS Systems Manager password parameters](requirements-for-EC2.md). / **Type of access required:** When the channel is running.MediaLive must have read access to the AWS Systems Manager Parameter Store. / **Suggested actions or policy:** The managed policy `AmazonSSMReadOnlyAccess`.<br />For the password parameter for motion graphics, you can instead use `GetParameter` on that parameter.<br />With either option, if the parameter is encrypted with a customer managed KMS key, also AWS KMS `Decrypt` on that key.
 
 
 

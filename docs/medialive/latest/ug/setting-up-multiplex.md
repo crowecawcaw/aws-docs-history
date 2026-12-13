@@ -33,7 +33,7 @@ You must create the inputs for the channels that you will create. As with any ch
 ## Create the programs
 <a name="create-multiplex-programs-step.title"></a>
 
-Create the programs to add to the multiplex. For more information, see [Creating a multiplex and program](multiplex-create.md). You can add up to 20 programs per multiplex. The multiplex must already exist.
+Create the programs to add to the multiplex. For more information, see [Creating a multiplex and program](multiplex-create.md). The maximum number of programs depends on the transport stream bitrate. For more information, see [Restrictions for multiplexes](mpts-limits.md). The multiplex must already exist.
 
 ## Create the channels
 <a name="create-multiplex-channels-step"></a>
@@ -81,9 +81,9 @@ The following rules apply to the fields in the video.
 | In Aspect Ratio, the PAR control field | Set a value. This is required. Don't set up to follow the aspect ratio from the source. | 
 | In Rate control, the Rate control mode field | Choose Multiplex. | 
 | In Rate control, the Buffer size field | Keep blank. | 
-| In Frame rate, the Framerate field | Set a value. This is required. Don't set up to follow the frame rate from the source. <br />The numerator and denominator must result in a decimal value in this range:+  Lowest supported rate is 23.97 frames per second (2400/1001). <br />+  Highest supported rate is 60 frames per second.  | 
+| In Frame rate, the Framerate field | Set a value. This is required. Don't set up to follow the frame rate from the source. <br />The numerator and denominator must result in a decimal value in this range:<br />+  Lowest supported rate is 23.97 frames per second (2400/1001). <br />+  Highest supported rate is 60 frames per second.  | 
 | In GOP structure | For **GOP size units**, choose **FRAMES**. Then set **GOP structure** to 6 or greater.<br />Or for **GOP size units**, choose **SECONDS**. Then set **GOP structure** to 0.1 or greater. | 
-| In Codec details, the Profile field | If the codec is H.264, choose one of these profiles:+  **BASELINE** <br />+  **HIGH** <br />+  **MAIN** <br />If the codec is H.265, choose one of these profiles:+  **BASELINE** <br />+  **HIGH** <br />+  **HIGH\_10BIT** <br />+  **MAIN**  | 
+| In Codec details, the Profile field | If the codec is H.264, choose one of these profiles:<br />+  **BASELINE** <br />+  **HIGH** <br />+  **MAIN** <br />If the codec is H.265, choose one of these profiles:<br />+  **BASELINE** <br />+  **HIGH** <br />+  **HIGH\_10BIT** <br />+  **MAIN**  | 
 
 **Features That Are Not Restricted**
 

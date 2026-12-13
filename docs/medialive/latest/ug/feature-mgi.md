@@ -10,6 +10,8 @@ To set up for motion graphics overlay, you must perform work in two areas:
 
 After you have started the channel, you use the [schedule](working-with-schedule.md) feature in MediaLive to insert the motion graphic in the running channel. As soon as the schedule receives the action, MediaLive starts to download and render the content. It continually downloads and renders the content for as long as the motion graphics action is active. At any time, you can deactivate the image by creating a deactivate action in the schedule.
 
+If the channel has a smart crop output, you can also add a separate motion graphic to that output. For more information, see [Adding a motion graphics overlay to a smart crop output](feature-mgi-smart-crop.md).
+
 ## Pricing
 <a name="mgi-pricing"></a>
 
@@ -26,3 +28,4 @@ For information on charges for using this mode, see the MediaLive price list. ht
 + [Step 1: Prepare the motion graphic asset](mgi-prepare-asset.md)
 + [Step 2: Enable the feature](mgi-prepare-channel.md)
 + [Step 3: Insert the overlay](mgi-insert-overlay.md)
++ [Adding a motion graphics overlay to a smart crop output](feature-mgi-smart-crop.md)
