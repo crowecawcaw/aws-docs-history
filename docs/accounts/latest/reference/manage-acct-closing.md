@@ -41,7 +41,9 @@ If you experience any issues during the process of closing your account, see [Tr
 ------
 #### [ Standalone account ]
 
-A standalone account is an individually managed account that is not part of AWS Organizations.<a name="closing-the-account-proc"></a>
+A standalone account is an individually managed account that is not part of AWS Organizations.
+
+<a name="closing-the-account-proc"></a>
 
 **To close a standalone account from the Accounts page**
 

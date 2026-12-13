@@ -20,7 +20,9 @@ Before you reopen your AWS account, note the following:
 Follow these steps to reopen your closed account.
 
 **Note**  
-This task isn't supported in the AWS CLI or by an API operation from one of the AWS SDKs. You can perform this task only by using the AWS Management Console.<a name="reopening-the-account-proc"></a>
+This task isn't supported in the AWS CLI or by an API operation from one of the AWS SDKs. You can perform this task only by using the AWS Management Console.
+
+<a name="reopening-the-account-proc"></a>
 
 **To reopen your account from the Accounts page**
 
