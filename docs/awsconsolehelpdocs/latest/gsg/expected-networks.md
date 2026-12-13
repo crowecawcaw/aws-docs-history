@@ -16,7 +16,9 @@ These policies are complementary and work together. IAM identity-based policies 
 + [Restrict console access using AWS Sign-In policies](#restrict-console-access-by-network)
 
 ## Restrict service access using aws:SourceVpc
-<a name="supported-global-condition-keys"></a><a name="identity-other-policy-types"></a>
+<a name="supported-global-condition-keys"></a>
+
+<a name="identity-other-policy-types"></a>
 
 You can restrict service access by network using the `aws:SourceVpc` condition key. It works in both IAM identity-based policies (attached to users, groups of users, or roles) and resource-based policies (attached to AWS resources such as Amazon S3 buckets or AWS KMS keys). For AWS Management Console Private Access, `aws:SourceVpc` is the recommended condition key for restricting service access by network. The following example shows an identity-based policy that denies access to Amazon Simple Storage Service unless the request originates from your specified VPC.
 

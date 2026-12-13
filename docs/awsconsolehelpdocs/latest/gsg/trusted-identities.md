@@ -1,6 +1,7 @@
 
 
 # Trusted identities
+
 <a name="account-identity"></a>
 
 With AWS Management Console Private Access, you can restrict which AWS accounts and organizational identities can use the AWS Management Console from within your VPC. This prevents access from personal accounts and from accounts outside your organization.
