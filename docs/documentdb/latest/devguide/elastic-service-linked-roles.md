@@ -63,22 +63,22 @@ You must configure permissions to allow an IAM entity (such as a user, group, or
 For more information, see [Service-linked role permissions](https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html#service-linked-role-permissions) in the *IAM User Guide*.
 
 ### Creating a service-linked role for Amazon DocumentDB elastic clusters
-<a name="w2aac55c33c11c19"></a>
+<a name="w2aac55c33c11c17"></a>
 
 You don't need to manually create a service-linked role. When you create a DB instance, Amazon DocumentDB elastic clusters creates the service-linked role for you.
 
 ### Editing a service-linked role for Amazon DocumentDB elastic clusters
-<a name="w2aac55c33c11c21"></a>
+<a name="w2aac55c33c11c19"></a>
 
 Amazon DocumentDB elastic clusters do not allow you to edit the `AWSServiceRoleForDocDB-Elastic` service-linked role. After you create a service-linked role, you cannot change the name of the role because various entities might reference the role. However, you can edit the description of the role using IAM. For more information, see [Editing a service-linked role](https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html#edit-service-linked-role) in the *IAM User Guide*.
 
 #### Deleting a service-linked role for Amazon DocumentDB elastic clusters
-<a name="w2aac55c33c11c21b5b1"></a>
+<a name="w2aac55c33c11c19b5b1"></a>
 
 If you no longer need to use a feature or service that requires a service-linked role, delete that role. That way you don't have an unused entity that is not actively monitored or maintained. However, you must delete all of your clusters before you can delete the service-linked role.
 
 ##### Cleaning up a service-linked role
-<a name="w2aac55c33c11c21b5b1b5"></a>
+<a name="w2aac55c33c11c19b5b1b5"></a>
 
 Before you can use IAM to delete a service-linked role, you must first confirm that the role has no active sessions and remove any resources used by the role.
 
@@ -95,7 +95,7 @@ If you are unsure whether Amazon DocumentDB elastic clusters is using the `AWSSe
 If you want to remove the `AWSServiceRoleForDocDB-Elastic` role, you must first delete all of your clusters.
 
 ##### Deleting all of your clusters
-<a name="w2aac55c33c11c21b5b1b7"></a>
+<a name="w2aac55c33c11c19b5b1b7"></a>
 
 To delete a cluster in the Amazon DocumentDB console:
 
