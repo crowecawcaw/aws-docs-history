@@ -2,11 +2,11 @@
 
 # AWS Infrastructure Composer end of support
 
-After careful consideration, we decided to end support for AWS Infrastructure Composer, effective December 7, 2026. Infrastructure Composer will no longer accept new customers beginning October 29, 2026. As an existing customer with an account signed up for the service before October 29, 2026, you can continue to use Infrastructure Composer features. After December 7, 2026, you will no longer be able to use Infrastructure Composer.
+After careful consideration, we decided to end support for AWS Infrastructure Composer, effective December 21, 2026. Infrastructure Composer will no longer accept new customers beginning October 29, 2026. As an existing customer with an account signed up for the service before October 29, 2026, you can continue to use Infrastructure Composer features. After December 21, 2026, you will no longer be able to use Infrastructure Composer.
 
 ## What continues before the console is shut down
 <a name="infrastructure-composer-end-of-support-continues"></a>
-+ If you are an existing customer, you can continue using the standalone console until December 7, 2026.
++ If you are an existing customer, you can continue using the standalone console until December 21, 2026.
 + The AWS Toolkit for Visual Studio Code retains the full Infrastructure Composer visual authoring experience with no changes.
 
 ## What is not affected
@@ -33,7 +33,7 @@ The Infrastructure Composer visual authoring experience remains available locall
 1. Alternatively, open the context (right-click) menu for a template file and choose **Open with Infrastructure Composer**, or use the Command Palette (Cmd\+Shift\+P / Ctrl\+Shift\+P) and search for **AWS Infrastructure Composer**.
 
 **Note**  
-The standalone Infrastructure Composer console will be shut down on December 7, 2026. Transition before this date.
+The standalone Infrastructure Composer console will be shut down on December 21, 2026. Transition before this date.
 
 If you have additional questions, contact [AWS Support](https://console.aws.amazon.com/support/).
 
@@ -41,13 +41,13 @@ If you have additional questions, contact [AWS Support](https://console.aws.amaz
 <a name="infrastructure-composer-end-of-support-faq"></a>
 
 What is happening to AWS Infrastructure Composer?  
-The standalone AWS Infrastructure Composer console is ending support on December 7, 2026. You can continue using the same visual authoring experience through the Infrastructure Composer integration in the AWS Toolkit for Visual Studio Code.
+The standalone AWS Infrastructure Composer console is ending support on December 21, 2026. You can continue using the same visual authoring experience through the Infrastructure Composer integration in the AWS Toolkit for Visual Studio Code.
 
 Do I need to take any action?  
-If you use Infrastructure Composer through the AWS Toolkit for Visual Studio Code, no action is required. The integration continues to work. If you use the standalone web console, you must transition to the AWS Toolkit for Visual Studio Code before December 7, 2026, when the standalone console will be shut down.
+If you use Infrastructure Composer through the AWS Toolkit for Visual Studio Code, no action is required. The integration continues to work. If you use the standalone web console, you must transition to the AWS Toolkit for Visual Studio Code before December 21, 2026, when the standalone console will be shut down.
 
 What happens to the standalone Infrastructure Composer URL?  
-The standalone URL (`console.aws.amazon.com/composer`) will no longer be accessible after December 7, 2026. Transition to the AWS Toolkit for Visual Studio Code before that date.
+The standalone URL (`console.aws.amazon.com/composer`) will no longer be accessible after December 21, 2026. Transition to the AWS Toolkit for Visual Studio Code before that date.
 
 When will Infrastructure Composer stop accepting new customers?  
 New customer sign-ups will be blocked via allowlist 30 days after the public announcement (target: October 29, 2026). If you are an existing customer, you retain access during the transition period.
