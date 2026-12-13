@@ -2,7 +2,7 @@
 
 # Pricing professional service products in AWS Marketplace
 
-As an AWS Marketplace seller with a Professional Services product, you can choose from three contract pricing options: installment plan, upfront payment, and variable payments. Variable payments allow you to set a total contract amount when creating a private offer. Once buyers accept the contract, you send payment requests, up to the total contract amount, over the duration of the contract.
+As an AWS Marketplace seller with a Professional Services product, you can choose from three contract pricing options: installment plan, upfront payment, and variable payments. Variable payments allow you to set a total contract amount when creating a private offer. Once buyers accept the contract, you send payment requests, up to the total contract amount, over the duration of the contract. With the AWS Marketplace Agreement API, you can also send payment requests for up to 30 days after the contract ends.
 
 ## Creating a private offer with variable payment
 <a name="proserv-variable-create-offer"></a>
@@ -30,7 +30,7 @@ As an AWS Marketplace seller with a Professional Services product, you can choos
 ## Payment requests
 <a name="proserv-payment-requests"></a>
 
-Once your buyer accepts a professional services private offer with variable payments contract pricing, you can send payment requests up to the total contract value, over the duration of the contract.
+Once your buyer accepts a professional services private offer with variable payments contract pricing, you can send payment requests up to the total contract value, over the duration of the contract. With the AWS Marketplace Agreement API, you can also send payment requests for up to 30 days after the contract ends.
 
 ### Creating payment requests
 <a name="proserv-create-payment-request"></a>
@@ -53,11 +53,15 @@ Once your buyer accepts a professional services private offer with variable paym
 
 1. (Optional) Enter a **Description** of the deliverables and an **Invoice memo**.
 
-   The description can have up to 2,000 characters. The invoice memo appears on the AWS invoice PDF that the buyer receives, and can have up to 255 characters.
+   The description can have up to 2,000 characters. The **Invoice memo** field can have up to 255 characters. It sets the invoice description, which appears in the Comments line of the AWS invoice PDF that the buyer receives. In the AWS Marketplace Agreement API, this is the `invoiceDescription` field.
 
 1. Choose **Create**.
 
 The buyer receives an email message to review the payment request. The request appears on the agreement's **Payment requests** tab with a status of **Pending response**.
+
+**Note**  
+You can send payment requests for up to 30 days after the contract ends, so that you can bill the buyer for work that you completed near the end of the contract. To do this, use the `SendAgreementPaymentRequest` operation in the AWS Marketplace Agreement API. The **Request payment** button in AWS Partner Central is available only while the contract is active.  
+For more information, see [Sending payment requests after an agreement ends](https://docs.aws.amazon.com/marketplace/latest/developerguide/work-with-professional-services-products.html#proserv-payment-requests-after-agreement-ends) in the *AWS Marketplace Developer Guide*.
 
 ### Canceling payment requests
 <a name="proserv-cancel-payment-request"></a>

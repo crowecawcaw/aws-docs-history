@@ -108,7 +108,9 @@ If your customer is located in Switzerland, the AWS contracting party facilitati
 
 If you have not informed us of your Swiss VAT registration, then AWS will not add VAT on your sales to Swiss customers. It is your obligation to determine whether or not to collect, report, and remit VAT to the Swiss Federal Tax Administration.
 
-As a non-Switzerland-based seller, you can add a supplemental tax registration for Switzerland so that AWS can collect Swiss value-added tax (VAT) on your sales to buyers in Switzerland when the AWS contracting party facilitating your Transaction is Amazon Web Services EMEA SARL. To add a secondary Swiss VAT ID, use the following procedure. This procedure is optional.<a name="tax-services-switzerland.procedure"></a>
+As a non-Switzerland-based seller, you can add a supplemental tax registration for Switzerland so that AWS can collect Swiss value-added tax (VAT) on your sales to buyers in Switzerland when the AWS contracting party facilitating your Transaction is Amazon Web Services EMEA SARL. To add a secondary Swiss VAT ID, use the following procedure. This procedure is optional.
+
+<a name="tax-services-switzerland.procedure"></a>
 
 **To add a Supplemental Tax Registration (Swiss VAT ID)**
 

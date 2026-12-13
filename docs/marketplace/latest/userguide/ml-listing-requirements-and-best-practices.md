@@ -85,29 +85,32 @@ The following table provides a summary of the requirements and recommendations f
 
 **Summary of requirements and recommendations**  
 
-| Details | For model package listings | For algorithm listings | 
-| --- |--- |--- |
-| **Product descriptions** | 
-| --- |
-| Explain in detail what the product does for supported content types (for example, “detects X in images").  |  Required  |  Required  | 
-| Provide compelling and differentiating information about the product (avoid adjectives like "best" or unsubstantiated claims).  |  Recommended  |  Recommended  | 
-| List most important use case(s) for this product.  |  Required  |  Required  | 
-| Describe the data (source and size) it was trained on and list any known limitations.  |  Required  |  Not applicable | 
-| Describe the core framework that the model was built on.  |  Recommended  |  Recommended  | 
-| Summarize model performance metric on validation data (for example, "XX.YY percent accuracy benchmarked using the Z dataset").  |  Recommended  |  Not applicable | 
-| Summarize model latency and/or throughput metrics on recommended instance type.  |  Recommended  |  Not applicable | 
-| Describe the algorithm category. For example, “This decision forest regression algorithm is based on an ensemble of tree-structured classifiers that are built using the general technique of bootstrap aggregation and a random choice of features.”  |  Not applicable |  Required  | 
-| **Usage information** | 
-| --- |
-| For inference, provide a description of the expected input format for both the real-time endpoint and batch transform job. Include limitations, if applicable. See [Requirements for inputs and outputs](#ml-requirements-for-inputs-and-outputs).  |  Required  |  Required  | 
-| For inference, provide input samples for both the real-time endpoint and batch transform job. Samples must be hosted on GitHub. See [Requirements for inputs and outputs](#ml-requirements-for-inputs-and-outputs).  |  Required  |  Required  | 
-| For inference, provide the name and description of each input parameter. Provide details about the its limitations and specify if it is required or optional. | Recommended | Recommended | 
-| For inference, provide details about the output data your product returns for both the real-time endpoint and batch transform job. Include any limitations, if applicable. See [Requirements for inputs and outputs](#ml-requirements-for-inputs-and-outputs).  |  Required  |  Required  | 
-| For inference, provide output samples for both the real-time endpoint and batch transform job. Samples must be hosted on GitHub. See [Requirements for inputs and outputs](#ml-requirements-for-inputs-and-outputs).  |  Required  |  Required  | 
-| For inference, provide an example of using an endpoint or batch transform job. Include a code example using the AWS Command Line Interface (AWS CLI) commands or using an AWS SDK.  |  Required  |  Required  | 
-| For inference, provide the name and description of each output parameter. Specify if it is always returned.  | Recommended | Recommended | 
-| For training, provide details about necessary information to train the model such as minimum rows of data required. See [Requirements for inputs and outputs](#ml-requirements-for-inputs-and-outputs).  |  Not applicable |  Required  | 
-| For training, provide input samples hosted on GitHub. See [Requirements for inputs and outputs](#ml-requirements-for-inputs-and-outputs).  |  Not applicable |  Required  | 
-| For training, provide an example of performing training jobs. Describe the supported hyperparameters, their ranges, and their overall impact. Specify if the algorithm supports hyperparameter tuning, distributed training, or GPU instances. Include code example such as AWS CLI commands or using an AWS SDK, for example.  |  Not applicable |  Required  | 
-| Provide a Jupyter notebook hosted on GitHub demonstrating complete use of your product. See [Requirements for Jupyter notebook](#ml-requirements-for-jupyter-notebook).  |  Recommended  |  Recommended  | 
-| Provide technical information related to the usage of the product, including user manuals and sample data.  |  Recommended  |  Recommended  | 
+<table>
+<thead>
+  <tr><th>Details</th><th>For model package listings</th><th>For algorithm listings</th></tr>
+</thead>
+<tbody>
+  <tr><th colspan="3"><b>Product descriptions</b></th></tr>
+  <tr><td>Explain in detail what the product does for supported content types (for example, “detects X in images"). </td><td> Required </td><td> Required </td></tr>
+  <tr><td>Provide compelling and differentiating information about the product (avoid adjectives like "best" or unsubstantiated claims). </td><td> Recommended </td><td> Recommended </td></tr>
+  <tr><td>List most important use case(s) for this product. </td><td> Required </td><td> Required </td></tr>
+  <tr><td>Describe the data (source and size) it was trained on and list any known limitations. </td><td> Required </td><td> Not applicable</td></tr>
+  <tr><td>Describe the core framework that the model was built on. </td><td> Recommended </td><td> Recommended </td></tr>
+  <tr><td>Summarize model performance metric on validation data (for example, "XX.YY percent accuracy benchmarked using the Z dataset"). </td><td> Recommended </td><td> Not applicable</td></tr>
+  <tr><td>Summarize model latency and/or throughput metrics on recommended instance type. </td><td> Recommended </td><td> Not applicable</td></tr>
+  <tr><td>Describe the algorithm category. For example, “This decision forest regression algorithm is based on an ensemble of tree-structured classifiers that are built using the general technique of bootstrap aggregation and a random choice of features.” </td><td> Not applicable</td><td> Required </td></tr>
+  <tr><th colspan="3"><b>Usage information</b></th></tr>
+  <tr><td>For inference, provide a description of the expected input format for both the real-time endpoint and batch transform job. Include limitations, if applicable. See <a href="#ml-requirements-for-inputs-and-outputs">Requirements for inputs and outputs</a>. </td><td> Required </td><td> Required </td></tr>
+  <tr><td>For inference, provide input samples for both the real-time endpoint and batch transform job. Samples must be hosted on GitHub. See <a href="#ml-requirements-for-inputs-and-outputs">Requirements for inputs and outputs</a>. </td><td> Required </td><td> Required </td></tr>
+  <tr><td>For inference, provide the name and description of each input parameter. Provide details about the its limitations and specify if it is required or optional.</td><td>Recommended</td><td>Recommended</td></tr>
+  <tr><td>For inference, provide details about the output data your product returns for both the real-time endpoint and batch transform job. Include any limitations, if applicable. See <a href="#ml-requirements-for-inputs-and-outputs">Requirements for inputs and outputs</a>. </td><td> Required </td><td> Required </td></tr>
+  <tr><td>For inference, provide output samples for both the real-time endpoint and batch transform job. Samples must be hosted on GitHub. See <a href="#ml-requirements-for-inputs-and-outputs">Requirements for inputs and outputs</a>. </td><td> Required </td><td> Required </td></tr>
+  <tr><td>For inference, provide an example of using an endpoint or batch transform job. Include a code example using the AWS Command Line Interface (AWS CLI) commands or using an AWS SDK. </td><td> Required </td><td> Required </td></tr>
+  <tr><td>For inference, provide the name and description of each output parameter. Specify if it is always returned. </td><td>Recommended</td><td>Recommended</td></tr>
+  <tr><td>For training, provide details about necessary information to train the model such as minimum rows of data required. See <a href="#ml-requirements-for-inputs-and-outputs">Requirements for inputs and outputs</a>. </td><td> Not applicable</td><td> Required </td></tr>
+  <tr><td>For training, provide input samples hosted on GitHub. See <a href="#ml-requirements-for-inputs-and-outputs">Requirements for inputs and outputs</a>. </td><td> Not applicable</td><td> Required </td></tr>
+  <tr><td>For training, provide an example of performing training jobs. Describe the supported hyperparameters, their ranges, and their overall impact. Specify if the algorithm supports hyperparameter tuning, distributed training, or GPU instances. Include code example such as AWS CLI commands or using an AWS SDK, for example. </td><td> Not applicable</td><td> Required </td></tr>
+  <tr><td>Provide a Jupyter notebook hosted on GitHub demonstrating complete use of your product. See <a href="#ml-requirements-for-jupyter-notebook">Requirements for Jupyter notebook</a>. </td><td> Recommended </td><td> Recommended </td></tr>
+  <tr><td>Provide technical information related to the usage of the product, including user manuals and sample data. </td><td> Recommended </td><td> Recommended </td></tr>
+</tbody>
+</table>

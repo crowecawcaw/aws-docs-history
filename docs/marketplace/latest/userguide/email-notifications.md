@@ -113,7 +113,9 @@ The `Resource ARN` field shows the invalid bank account Amazon Resource Number (
 
 Add bank account details in AWS Partner Central to fix invalid bank account ARN errors in disbursements.
 
-The `Resource ARN` field displays the ARN of the invalid bank account. To fix the issue, add the bank account in AWS Partner Central. The following steps explain how.<a name="resolve-invalid-bank-account-details"></a>
+The `Resource ARN` field displays the ARN of the invalid bank account. To fix the issue, add the bank account in AWS Partner Central. The following steps explain how.
+
+<a name="resolve-invalid-bank-account-details"></a>
 
 **To add bank account details**
 

@@ -376,7 +376,9 @@ Follow the AWS Well-Architected Framework when you create the template. For more
 
 Your change request appears on the product's **Change history** tab. Its status moves from **Preparing** to **Applying**, and then to **Succeeded** or **Failed**. To see why a request failed, choose the request name. While a request is in progress, the actions on the **Delivery** tab are unavailable.
 
-Quick Launch starts with Limited visibility, which only your AWS account can see. To test it, subscribe to your product from your seller account or an allowlisted account, choose **Set up your account**, and use the **Configure and launch** page. To let other accounts test it, add them to **Allowlisted accounts for Quick Launch** when you change Quick Launch visibility.<a name="saas-quick-launch-add-template"></a>
+Quick Launch starts with Limited visibility, which only your AWS account can see. To test it, subscribe to your product from your seller account or an allowlisted account, choose **Set up your account**, and use the **Configure and launch** page. To let other accounts test it, add them to **Allowlisted accounts for Quick Launch** when you change Quick Launch visibility.
+
+<a name="saas-quick-launch-add-template"></a>
 
 **To add a CloudFormation template to Quick Launch**
 
