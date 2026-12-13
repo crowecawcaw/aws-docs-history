@@ -18,7 +18,9 @@ Note the following:
 + The traffic that goes from an instance in Outposts to an instance in the Region has an MTU of 1300 bytes, which is lower than the required MTU of 1500 bytes due to packet overheads.
 
 ## Service link bandwidth recommendations
-<a name="sl-bandwidth-recommendations"></a><a name="region-bw-rec"></a>
+<a name="sl-bandwidth-recommendations"></a>
+
+<a name="region-bw-rec"></a>
 
 For an optimal experience and resiliency, AWS requires that you use redundant connectivity of at least 500 Mbps for each compute rack and a maximum of 175 ms round trip latency for the service link connection to the AWS Region. You can use AWS Direct Connect or an internet connection for the service link. The minimum 500 Mbps and maximum round trip time requirements for the service link connection allows you to launch Amazon EC2 instances, attach Amazon EBS volumes, and access AWS services, such as Amazon EKS, Amazon EMR, and CloudWatch metrics with optimal performance.
 
