@@ -80,7 +80,9 @@ The service Base64 encodes the body if the `content-encoding` header is present 
 If the `content-encoding` header is not present, Base64 encoding depends on the content type. For the content types above, the service sends the body as is, without Base64 encoding.
 
 **Event structure format**  
-When you create or update a target group of type `LAMBDA`, you can specify the version of the event structure that your Lambda function receives. The possible versions are `V1` and `V2`.<a name="event-structure-v2"></a>
+When you create or update a target group of type `LAMBDA`, you can specify the version of the event structure that your Lambda function receives. The possible versions are `V1` and `V2`.
+
+<a name="event-structure-v2"></a>
 
 **Example event: V2**  
 
@@ -151,7 +153,9 @@ The ARN of the service network that delivers the request.
 `targetGroupArn`  
 The ARN of the target group that receives the request.  
 `timeEpoch`  
-The time, in microseconds.<a name="event-structure-v1"></a>
+The time, in microseconds.
+
+<a name="event-structure-v1"></a>
 
 **Example event: V1**  
 
