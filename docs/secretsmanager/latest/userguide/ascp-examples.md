@@ -83,7 +83,7 @@ To prevent character substitution, enter the string `False`.
 + not specified – Use auto endpoint selection, trying IPv4 endpoint first and falling back to IPv6 endpoint if IPv4 fails
 
 **assumeRoleArn**  
-(Optional) The ARN of an IAM role that the ASCP assumes with the Pod's credentials before it retrieves the secrets, for example a role in the account that owns the secrets. Use the form `arn:{{partition}}:iam::{{account-id}}:role/{{role-name}}`, and include the role's path if it has one. The role's trust policy must allow the Pod's role to assume it. For more information, see [Assume an IAM role to retrieve secrets with the ASCP](integrating_ascp_assume_role.md).
+(Optional) The ARN of an IAM role that the ASCP assumes with the Pod's credentials before it retrieves the secrets, for example a role in the account that owns the secrets. Use the form `arn:{{partition}}:iam::{{account-id}}:role/{{role-name}}`, and include the role's path if it has one. The role's trust policy must allow the Pod's role to assume it. For more information, see [Assume an IAM role to retrieve cross-account secrets with the ASCP](integrating_ascp_assume_role.md).
 
 **objects**  
 A string containing a YAML declaration of the secrets to be mounted. We recommend using a YAML multi-line string or pipe (\|) character.    
@@ -235,7 +235,7 @@ spec:
 #### Example: Assume a role in another account
 <a name="assume-role-cross-account"></a>
 
-This example shows how to mount a secret from account {{444455556666}} by assuming the {{SecretsReader}} role in that account. For the trust policy and permissions the two roles need, see [Assume an IAM role to retrieve secrets with the ASCP](integrating_ascp_assume_role.md).
+This example shows how to mount a secret from account {{444455556666}} by assuming the {{SecretsReader}} role in that account. For the trust policy and permissions the two roles need, see [Assume an IAM role to retrieve cross-account secrets with the ASCP](integrating_ascp_assume_role.md).
 
 ```yaml
 apiVersion: secrets-store.csi.x-k8s.io/v1

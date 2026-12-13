@@ -41,6 +41,7 @@ The AWS Workload Credentials Provider returns secret values in the same format a
 + [Understanding the `refreshNow` parameter](#workload-credentials-provider-refresh)
 + [Retrieve secrets across accounts with role chaining](#workload-credentials-provider-role-chaining)
 + [Pre-fetch secrets at startup](#workload-credentials-provider-prefetch)
++ [Retrieve secrets with Region failover](#workload-credentials-provider-failover)
 + [Configure the AWS Workload Credentials Provider](#workload-credentials-provider-config)
 + [Optional features](#workload-credentials-provider-features)
 + [Logging](#workload-credentials-provider-log)
@@ -441,7 +442,7 @@ Invoke the Lambda function to verify that the secret is being correctly fetched.
 ## Retrieve secrets with the AWS Workload Credentials Provider
 <a name="workload-credentials-provider-call"></a>
 
-To retrieve a secret, call the local AWS Workload Credentials Provider endpoint with the secret name or ARN as a query parameter. By default, the AWS Workload Credentials Provider retrieves the `AWSCURRENT` version of the secret. To retrieve a different version, use either the versionStage or versionId parameter.
+To retrieve a secret, call the local AWS Workload Credentials Provider endpoint with the secret name or ARN as a query parameter. By default, the AWS Workload Credentials Provider retrieves the `AWSCURRENT` version of the secret. To retrieve a different version, use either the versionStage or versionId parameter. To retry a request in a second AWS Region when the primary Region is unavailable, use the `failoverRegion` parameter or set failover options in the configuration file. For more information, see [Retrieve secrets with Region failover](#workload-credentials-provider-failover).
 
 **Important**  
 To help protect the AWS Workload Credentials Provider, you must include a SSRF token header as part of each request: `X-Aws-Parameters-Secrets-Token`. The AWS Workload Credentials Provider denies requests that don't have this header or that have an invalid SSRF token. You can customize the SSRF header name in the [Configure the AWS Workload Credentials Provider](#workload-credentials-provider-config).
@@ -737,6 +738,127 @@ filter_tags = [
     { key = "Team", role_arn = "arn:aws:iam::987654321098:role/SecretAccessRole" },
 ]
 ```
+
+## Retrieve secrets with Region failover
+<a name="workload-credentials-provider-failover"></a>
+
+By default, the AWS Workload Credentials Provider reads secrets from a single AWS Region. With Region failover, when Secrets Manager in the primary Region returns a server error, times out, can't be reached, or throttles the request, the AWS Workload Credentials Provider retries the request in a failover Region.
+
+Failover is opt-in. If you don't set failover options in the configuration file and don't use the `failoverRegion` query parameter, the AWS Workload Credentials Provider doesn't fail over.
+
+### Prerequisites
+<a name="provider-failover-prerequisites"></a>
+
+Before you use failover, make sure of the following:
++ The secret exists in the failover Region under the same name, with the same value. Multi-Region secrets keep the replica in sync for you. For more information, see [Replicate AWS Secrets Manager secrets across Regions](replicate-secrets.md). If you replicate secrets yourself, you must keep them in sync. For a request by full ARN, the AWS Workload Credentials Provider requests the same ARN in the failover Region, so the secret there must be a replica. A secret that you create yourself gets a different ARN suffix.
++ The AWS Workload Credentials Provider's credentials, and any role you pass in `roleArn`, have `secretsmanager:GetSecretValue` and `secretsmanager:DescribeSecret` permissions in the failover Region.
++ For credential failover, the same credentials also have the same AWS STS permissions in `default_failover_region` as in the primary Region. For more information, see [Credential failover (AWS STS)](#provider-failover-credentials).
+
+### How failover works
+<a name="provider-failover-behavior"></a>
+
+Each request uses at most one failover Region. The AWS Workload Credentials Provider picks it in this order:
+
+1. The `failoverRegion` query parameter on the request. You can use it without any failover settings in the configuration file.
+
+1. The `secret_to_region_map` entry for the secret.
+
+1. `default_failover_region`.
+
+If none of these is set, the request doesn't fail over.
+
+**Note**  
+`secret_to_region_map` keys are secret ARNs, and they must match the request's `secretId` exactly. A request by friendly name doesn't match an ARN key, so it uses `default_failover_region` instead. To use a map entry, request the secret by its ARN.
+
+The AWS Workload Credentials Provider fails over on server errors (5XX), timeouts, connection failures, and throttling. It doesn't fail over on errors that would fail the same way in every Region, such as `AccessDeniedException` or `ResourceNotFoundException`.
+
+If the failover Region fails too, by default the AWS Workload Credentials Provider returns the cached value if it has one, or the primary Region's error. With `refreshNow=true`, it returns the error.
+
+For requests that have a failover Region, `operation_timeout_ms` sets how long the AWS Workload Credentials Provider waits for the primary Region before it fails over. `operation_timeout_ms` doesn't affect requests without a failover Region.
+
+### Credential failover (AWS STS)
+<a name="provider-failover-credentials"></a>
+
+**Important**  
+Only `default_failover_region` turns on credential failover. With only `secret_to_region_map` or the `failoverRegion` query parameter, requests can fail when the AWS Workload Credentials Provider needs to refresh credentials while AWS STS in the primary Region is down. To avoid this, set `default_failover_region`.
+
+When `default_failover_region` is set and AWS STS in the primary Region is down, the AWS Workload Credentials Provider gets credentials from AWS STS in `default_failover_region` for the following:
++ Roles that you pass in `roleArn`.
++ The AWS Workload Credentials Provider's own credentials, when they come from AWS STS. For example, [IAM Roles for Service Accounts (IRSA)](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html) on Amazon EKS, or an AWS profile that sets `role_arn`.
+
+Other credential sources don't call AWS STS, so they don't fail over. These include Amazon EC2 instance metadata, Amazon ECS and Amazon EKS Pod Identity credentials, access keys, `credential_process`, and IAM Identity Center (SSO). If the AWS Workload Credentials Provider can't load credentials in either Region, the request can fail even when the secret is cached.Credential failover considerations
+
+**Throttling**  
+If a primary AWS STS call is still retrying after throttling when its time limit runs out, the AWS Workload Credentials Provider fails over. The time limit is half of `operation_timeout_ms`, up to 5 seconds. If throttling causes frequent failovers, raise `operation_timeout_ms`.
+
+**Profiles with `role_arn` and a `credential_process` or SSO `source_profile`**  
+The `source_profile` helper must finish within the time for the AWS STS call, which is half of `operation_timeout_ms`, up to 5 seconds. A slower helper, such as an IAM Roles Anywhere `credential_process`, causes a failover on every credential refresh, even when AWS STS is healthy. Raise `operation_timeout_ms` so that the helper fits.
+
+### Configure failover
+<a name="provider-failover-config"></a>
+
+Add a `[capabilities.secrets_manager.failover]` section to your TOML configuration file. Setting `default_failover_region` or `secret_to_region_map` turns on failover for Secrets Manager calls. Only `default_failover_region` also turns on credential failover. The following options are available:Failover options (`[capabilities.secrets_manager.failover]`)
+
+**`default_failover_region`**  
+The AWS Region to fail over to for secrets that don't have a `secret_to_region_map` entry. It can't be empty or equal to `region`. This is the only option that turns on credential failover. There is no default.
+
+**`operation_timeout_ms`**  
+The longest time a primary call can take, in milliseconds, before the AWS Workload Credentials Provider fails over, in the range 2000 to 25000. The default is 3000. Applies only to requests that have a failover Region.
+
+**`secret_to_region_map`**  
+Failover Regions for individual secrets, keyed by secret ARN. An entry replaces `default_failover_region` for that secret. Each Region can't be empty or equal to `region`.
+
+In the following example, the primary Region is `us-east-1`. Requests for `secret-1` by ARN fail over to `eu-west-1`, and requests for `secret-2` by ARN fail over to `ap-northeast-1`. All other requests fail over to `us-west-2`, which is also the Region for credential failover.
+
+**Example Failover configuration with a default Region and per-secret Regions**  
+
+```
+[capabilities.secrets_manager]
+region = "us-east-1"
+
+[capabilities.secrets_manager.failover]
+default_failover_region = "us-west-2"
+operation_timeout_ms = 3000
+
+[capabilities.secrets_manager.failover.secret_to_region_map]
+"arn:aws:secretsmanager:us-east-1:123456789012:secret:secret-1-AbCdEf" = "eu-west-1"
+"arn:aws:secretsmanager:us-east-1:123456789012:secret:secret-2-GhIjKl" = "ap-northeast-1"
+```
+
+### Set the failover Region for a request
+<a name="provider-failover-usage"></a>
+
+To set the failover Region for a single request, include the `failoverRegion` query parameter in a query-based or path-based request. The parameter takes precedence over the configuration. The value must be in the format of a Region code, such as `us-west-2`, or the AWS Workload Credentials Provider returns `400`.
+
+The following curl command retrieves a secret and sets its failover Region. Replace {{YOUR\_SECRET\_ID}} with the name or ARN of your secret, and {{us-west-2}} with your failover Region.
+
+**Example – Set the failover Region using curl**  
+
+```
+curl -v -H \
+    "X-Aws-Parameters-Secrets-Token: $(</var/run/awssmatoken)" \
+    'http://localhost:2773/secretsmanager/get?secretId={{YOUR_SECRET_ID}}&failoverRegion={{us-west-2}}'
+```
+
+### Failover logging
+<a name="provider-failover-logging"></a>
+
+Every failover writes a `WARN` log line that starts with `failover=true`, including throttled AWS STS calls that fail over.
+
+The following example shows a failover log line for a `GetSecretValue` request that succeeded in the failover Region:
+
+**Example Failover log line**  
+
+```
+failover=true operation=GetSecretValue secret_id=MySecret primary_region=us-east-1 primary_error="dispatch failure: io error: ..." failover_region=us-west-2 result=ok version_id=EXAMPLE1-90ab-cdef-fedc-ba987EXAMPLE
+```
+
+### Failover limitations
+<a name="provider-failover-limits"></a>
++ An endpoint that you set with `AWS_ENDPOINT_URL`, `AWS_ENDPOINT_URL_SECRETS_MANAGER`, or `AWS_ENDPOINT_URL_STS` overrides the Region, so failover doesn't reach another Region. `AWS_ENDPOINT_URL_STS` affects only credential failover.
++ Failover doesn't support secrets that have a different name in each Region.
++ Failover applies only to the Secrets Manager capability, not to the Certificate Management capability.
++ On Lambda, a failover can take longer than the default function timeout of 3 seconds. Set the function timeout to more than `operation_timeout_ms` plus a few seconds, for example 10 seconds with the default `operation_timeout_ms`.
 
 ## Configure the AWS Workload Credentials Provider
 <a name="workload-credentials-provider-config"></a>

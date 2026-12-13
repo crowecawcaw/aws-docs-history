@@ -1,10 +1,10 @@
 
 
-# Assume an IAM role to retrieve secrets with the ASCP
+# Assume an IAM role to retrieve cross-account secrets with the ASCP
 
-By default, the ASCP retrieves secrets with the Pod's IAM role, which the Pod gets through IAM Roles for Service Accounts (IRSA) or Amazon EKS Pod Identity.
+To retrieve secrets from another account, or to give `SecretProviderClass` resources different permissions, set `assumeRoleArn` in the `SecretProviderClass`. The ASCP then retrieves the secrets with that IAM role's permissions instead of the Pod's.
 
-If you set `assumeRoleArn` in the `SecretProviderClass`, the ASCP uses the Pod's credentials to call AWS STS `AssumeRole` and retrieves the secrets as the assumed role instead. If that role is in the account that owns the secrets, you don't need a resource policy or cross-account sharing. The containers in the Pod aren't affected and keep the Pod's own credentials.
+By default, the ASCP retrieves secrets with the Pod's own IAM role, which the Pod gets through IAM Roles for Service Accounts (IRSA) or Amazon EKS Pod Identity. When you set `assumeRoleArn`, the ASCP uses the Pod's credentials to call AWS STS `AssumeRole` and retrieves the secrets as the target role. If that role is in the account that owns the secrets, you don't need a resource policy or cross-account sharing. The containers in the Pod keep the Pod's own credentials.
 
 Use `assumeRoleArn` in the following situations:
 + Your secrets are in a different account from the cluster, and you want to grant access with a role in that account instead of a resource policy on each secret and its AWS KMS key. For the resource policy approach, see [Access AWS Secrets Manager secrets from a different account](auth-and-access_examples_cross.md).
