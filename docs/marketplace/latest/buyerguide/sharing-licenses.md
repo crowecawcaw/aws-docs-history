@@ -6,7 +6,7 @@ Only AMI, container, machine learning, data products, Oracle Database@AWS, RTB F
 
 Subscriptions in AWS Marketplace have an **Access level** shown in the product details:
 + Products with an **Agreement** level have a license that you can use and share with other accounts in your organization. 
-+ Products with an **Entitlement** level are licenses that have been shared with your account—you can use these products, but you can't share them.
++ Products with an **Entitlement** level have a license that was shared with your account through a grant. You can use these products. You can distribute the license to other accounts in your organization only if the grant allows it.
 
 AWS Marketplace supports grants, which share the use of a license directly with AWS Organizations, an AWS account, or an organizational unit using AWS License Manager. The grant activation process now includes additional options to replace grants that are activated for the same product sourced from AWS Marketplace. For more information, see [Granted licenses](https://docs.aws.amazon.com/license-manager/latest/userguide/granted-licenses.html) in the *AWS License Manager User Guide*.
 
