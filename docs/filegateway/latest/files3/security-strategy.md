@@ -23,5 +23,9 @@ A higher security strategy level can affect performance of the gateway.
 **Note**  
 For gateways activated before June 20, 2019, the default security level is **Client negotiated**.  
 For gateways activated on June 20, 2019 and later, the default security level is **Enforce encryption**.
+**Note**  
+Each gateway uses exactly one security level at a time. The gateway enforces either signing or encryption, not both simultaneously.  
+When the security level is set to **Enforce encryption** or **Enforce AES256 encryption**, you do not need to configure SMB signing. SMB 3.x encryption uses Authenticated Encryption with Associated Data (AEAD) ciphers, such as AES-CCM or AES-GCM. These ciphers provide message integrity as part of the encryption. Because encryption already provides the integrity guarantees that signing provides, requiring both is redundant.  
+Security scanners that check only the SMB signing flag might report this configuration as a finding. When mandatory encryption is active, treat these findings as expected.
 
 1. Choose **Save**.

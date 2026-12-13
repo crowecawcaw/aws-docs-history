@@ -20,7 +20,9 @@ If you don't want to wait for your data to be completely uploaded, see the **To 
 
 In certain cases, you might not want to wait until all the data written to files on the Network File System (NFS) file share is uploaded before deleting the file share. For example, you might want to intentionally discard data that was written but has not yet been uploaded, or the Amazon S3 bucket that backs the file share might have already been deleted, meaning that uploading the specified data is no longer possible.
 
-In these cases, you can forcibly delete the file share by using the AWS Management Console or the `DeleteFileShare` API operation. This operation stops the data upload process. When it does, the file share enters the FORCE\_DELETING status. To forcibly delete a file share using the Storage Gateway console, see the procedure following.<a name="force-delete"></a>
+In these cases, you can forcibly delete the file share by using the AWS Management Console or the `DeleteFileShare` API operation. This operation stops the data upload process. When it does, the file share enters the FORCE\_DELETING status. To forcibly delete a file share using the Storage Gateway console, see the procedure following.
+
+<a name="force-delete"></a>
 
 **To forcibly delete a file share**
 

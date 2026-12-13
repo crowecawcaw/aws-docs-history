@@ -16,6 +16,7 @@ In the following sections, you can find information that can help you understand
 + [Error: S3AccessDenied](#troubleshoot-logging-errors-s3accessdenied)
 + [Error: DroppedNotifications](#troubleshoot-logging-errors-droppednotifications)
 + [Notification: HardReboot](#troubleshoot-hardreboot-notification)
++ [Notification: LdapsCertificateExpiring](#troubleshoot-ldapscertificateexpiring-notification)
 + [Notification: Reboot](#troubleshoot-reboot-notification)
 + [Troubleshooting: Security scans show open NFS ports](#troubleshoot-open-nfs-ports)
 + [Troubleshooting: Using CloudWatch metrics](#troubleshooting-with-cw-metrics)
@@ -137,6 +138,19 @@ It is not possible to increase the root disk size for the AWS Storage Gateway Ha
 You can get a `HardReboot` notification when the gateway VM is restarted unexpectedly. Such a restart can be due to loss of power, a hardware failure, or another event. For VMware gateways, a reset by vSphere High Availability Application Monitoring can cause this event.
 
 When your gateway runs in such an environment, check for the presence of the `HealthCheckFailure` notification and consult the VMware events log for the VM.
+
+## Notification: LdapsCertificateExpiring
+<a name="troubleshoot-ldapscertificateexpiring-notification"></a>
+
+You receive an `LdapsCertificateExpiring` notification when the gateway uses LDAPS and a certificate in the certificate authority (CA) bundle stored on the gateway expires within 30 days or has already expired. The gateway checks the bundle once a day and sends about one notification a day for each such certificate. The notification names the certificate's common name, its issuer, and when it expires. It's a warning before the certificate expires and an error after.
+
+**To respond to an LdapsCertificateExpiring notification**
+
+1. Get the renewed CA certificate.
+
+1. If the old CA certificate hasn't expired yet, call `UpdateSMBLdapsSettings` with `Transport=LDAPS` and a bundle that contains both the old and the new CA certificates, so that the gateway keeps working during the rotation. If the old certificate has already expired, provide a bundle without it, because `UpdateSMBLdapsSettings` rejects a bundle that contains an expired certificate. The new bundle replaces the stored one.
+
+1. After all your domain controllers use certificates from the new CA, call `UpdateSMBLdapsSettings` again with `Transport=LDAPS` and a bundle that contains only the new CA certificates. For more information about LDAPS, see [Use LDAPS with Active Directory](smb-ldaps.md).
 
 ## Notification: Reboot
 <a name="troubleshoot-reboot-notification"></a>

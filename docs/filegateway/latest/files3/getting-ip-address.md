@@ -17,7 +17,9 @@ When you locate the IP address, take note of it. Then return to the Storage Gate
 
 To get the IP address of the Amazon EC2 instance your gateway is deployed on, log in to the EC2 instance's local console. Then get the IP address from the top of the console page. For instructions, see .
 
-You can also get the IP address from the Amazon EC2 Management Console. We recommend using the public IP address for activation. To get the public IP address, use procedure 1. If you choose to use the elastic IP address instead, see procedure 2. <a name="get-ip-ec2-console"></a>
+You can also get the IP address from the Amazon EC2 Management Console. We recommend using the public IP address for activation. To get the public IP address, use procedure 1. If you choose to use the elastic IP address instead, see procedure 2. 
+
+<a name="get-ip-ec2-console"></a>
 
 **Procedure 1: To connect to your gateway using the public IP address**
 

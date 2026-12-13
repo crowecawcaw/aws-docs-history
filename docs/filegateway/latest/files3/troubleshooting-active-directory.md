@@ -18,6 +18,7 @@ To resolve these errors, perform the following checks and configurations.
    `nping -d {{corp.domain.com}} -p {{389}} -c 1 -t tcp`
 **Note**  
 Replace `corp.domain.com` with your Active Directory domain DNS name and replace `389` with the LDAP port for your environment.  
+If your File Gateway uses LDAPS, test port `636` instead of `389`.  
 Verify that you have opened the required ports within your firewall.
 
 The following is an example of a successful nping test where the gateway was able to reach the domain controller:
