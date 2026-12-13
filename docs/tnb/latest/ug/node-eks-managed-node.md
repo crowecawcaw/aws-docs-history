@@ -44,7 +44,9 @@ tosca.nodes.AWS.Compute.EKSManagedNode:
 ```
 
 ## Capabilities
-<a name="node-eks-managed-node-capabilities"></a><a name="node_eks_managed_node_compute"></a>`compute`
+<a name="node-eks-managed-node-capabilities"></a>
+
+<a name="node_eks_managed_node_compute"></a>`compute`
 
 Properties that define the computing parameters for the Amazon EKS managed node group, such as, Amazon EC2 instance types and Amazon EC2 instance AMIs.
 
@@ -93,7 +95,9 @@ The size of the Amazon Elastic Block Store root volume in GiBs.
 Required: No  
 Default: 20  
 Type: Integer  
-Possible values: 1 to 16,384<a name="node_eks_managed_node_scaling"></a>`scaling`
+Possible values: 1 to 16,384
+
+<a name="node_eks_managed_node_scaling"></a>`scaling`
 
 Properties that define the scaling parameters for the Amazon EKS managed node group, such as, the desired number of Amazon EC2 instances, and minimum and maximum number of Amazon EC2 instances in the node group.
 

@@ -23,7 +23,9 @@ tosca.nodes.AWS.Networking.InternetGateway:
 ```
 
 ## Capabilities
-<a name="node-internet-gateway-capabilities"></a><a name="node_internet_gateway_routing"></a>`routing`
+<a name="node-internet-gateway-capabilities"></a>
+
+<a name="node_internet_gateway_routing"></a>`routing`
 
 Properties that define the routing connection within the VPC. You must include either the `dest_cidr` or `ipv6_dest_cidr` property.
 

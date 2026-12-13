@@ -29,7 +29,9 @@ tosca.nodes.AWS.Compute.EKS:
 ```
 
 ## Capabilities
-<a name="node-eks-capabilities"></a><a name="node_eks_multus"></a>`multus`
+<a name="node-eks-capabilities"></a>
+
+<a name="node_eks_multus"></a>`multus`
 
 Optional. Properties that define the Multus container network interface (CNI) usage. 
 
@@ -43,7 +45,9 @@ Type: Boolean
  `multus_role`    
 The role for Multus network interface management.  
 Required: Yes  
-Type: String<a name="node_eks_ebs_csi"></a>`ebs_csi`
+Type: String
+
+<a name="node_eks_ebs_csi"></a>`ebs_csi`
 
 Properties that define the Amazon EBS Container Storage Interface (CSI) driver installed in the Amazon EKS cluster.
 

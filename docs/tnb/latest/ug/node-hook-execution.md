@@ -19,7 +19,9 @@ tosca.nodes.AWS.HookExecution:
 ```
 
 ## Capabilities
-<a name="node-hook-execution-capabilities"></a><a name="node_hook_execution"></a>`execution`
+<a name="node-hook-execution-capabilities"></a>
+
+<a name="node_hook_execution"></a>`execution`
 
 Properties for the hook execution engine that runs the hook scripts.
 
