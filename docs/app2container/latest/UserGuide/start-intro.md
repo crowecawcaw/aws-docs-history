@@ -633,7 +633,12 @@ Set up a secret in SecretsManager that stores the Domain credentials with the fo
 
 
 <table>
+<thead>
+  <tr><th>Key</th><th>Value</th></tr>
+</thead>
 <tbody>
+  <tr><td>Username</td><td>&lt;DomainNetBIOSName&gt;\&lt;DomainUser&gt;</td></tr>
+  <tr><td>Password</td><td>&lt;DomainUserPassword&gt;</td></tr>
 </tbody>
 </table>
 

@@ -60,18 +60,23 @@ For more information about group managed service accounts (gMSAs), see [Configur
 The following table lists the deployment services that App2Container supports.
 
 
-| Deployment feature |  Linux  |  Windows  | 
-| --- |--- |--- |
-|  |  Amazon ECS (AWS Fargate only)  |  Amazon EKS (Amazon EC2 only)  |  AWS App Runner  |  Amazon ECS (AWS Fargate)  |  Amazon ECS (Amazon EC2)  |  Amazon EKS (Amazon EC2 only)  | 
-| --- |--- |--- |--- |--- |--- |--- |
-| Modify memory usage | Supported | Supported | Not supported | Supported 1 | Supported | Supported | 
-| Modify CPU usage | Supported | Supported | Not supported | Supported | Supported | Supported | 
-| Load balancer types | Application Load Balancer | Application Load Balancer, Network Load Balancer with Nginx | N/A | Application Load Balancer | Application Load Balancer | Application Load Balancer, Network Load Balancer with Nginx | 
-| Reuse VPC ² | Supported | Supported | Not supported | Supported | Supported | Supported | 
-| Reuse cluster previously deployed with App2Container <sup>2</sup> | Supported | Supported | N/A | Supported | Supported | Supported | 
-| FireLens logging | Supported | Not supported | Not supported | Not supported | Not supported | Not supported | 
-| gMSA for connection with Active Directory | Not supported | Not supported | Not supported | Not supported | Supported | Supported | 
-| Deploy complex .NET applications 3 | N/A | N/A | N/A | Supported | Supported | Supported | 
+<table>
+<thead>
+  <tr><th>Deployment feature</th><th colspan="3">Linux</th><th colspan="3">Windows</th></tr>
+</thead>
+<tbody>
+  <tr><th></th><td>Amazon ECS (AWS Fargate only)</td><td>Amazon EKS (Amazon EC2 only)</td><td>AWS App Runner</td><td>Amazon ECS (AWS Fargate)</td><td>Amazon ECS (Amazon EC2)</td><td>Amazon EKS (Amazon EC2 only)</td></tr>
+  <tr><td>Modify memory usage</td><td>Supported</td><td>Supported</td><td>Not supported</td><td>Supported <sup>1</sup></td><td>Supported</td><td>Supported</td></tr>
+  <tr><td>Modify CPU usage</td><td>Supported</td><td>Supported</td><td>Not supported</td><td>Supported</td><td>Supported</td><td>Supported</td></tr>
+  <tr><td>Load balancer types</td><td>Application Load Balancer</td><td>Application Load Balancer, Network Load Balancer with Nginx</td><td>N/A</td><td>Application Load Balancer</td><td>Application Load Balancer</td><td>Application Load Balancer, Network Load Balancer with Nginx</td></tr>
+  <tr><td>Reuse VPC ²</td><td>Supported</td><td>Supported</td><td>Not supported</td><td>Supported</td><td>Supported</td><td>Supported</td></tr>
+  <tr><td>Reuse cluster previously deployed with App2Container <sup>2</sup></td><td>Supported</td><td>Supported</td><td>N/A</td><td>Supported</td><td>Supported</td><td>Supported</td></tr>
+  <tr><td>FireLens logging</td><td>Supported</td><td>Not supported</td><td>Not supported</td><td>Not supported</td><td>Not supported</td><td>Not supported</td></tr>
+  <tr><td>gMSA for connection with Active Directory</td><td>Not supported</td><td>Not supported</td><td>Not supported</td><td>Not supported</td><td>Supported</td><td>Supported</td></tr>
+  <tr><td>Deploy complex .NET applications <sup>3</sup></td><td>N/A</td><td>N/A</td><td>N/A</td><td>Supported</td><td>Supported</td><td>Supported</td></tr>
+</tbody>
+</table>
+
 
 <sup>1</sup> AWS Fargate only supports certain Windows Server operating systems for running Windows containers. Select a Windows Server operating system that both Fargate and App2Container support. For more information, see [Windows platform versions](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/platform-windows-fargate.html) in the *Amazon ECS User Guide for AWS Fargate*.
 
