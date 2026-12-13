@@ -33,7 +33,7 @@ The following table lists the resolved issues in Elemental Live 2.26.
 | 2.26.5 | GLV-4134 | SMPTE 2110 outputs | There was an issue with events configured with motion graphic overlays and SMPTE 2110 outputs. An input switch would cause discontinuities on the SMPTE 2110 outputs. This issue has been fixed. | 
 | 2.26.5 | GLV-4595 | Web interface | On the Devices Settings page, an orange backgrounds appeared on some saved fields. This background no longer appears. | 
 | 2.26.4 | GLV-1826 | Alerts | The output listening alert no longer clears after 30 seconds. The alert clears only when the issue gets resolved. | 
-| 2.26.4 | GLV-4145 | API | The XML format of the devices API (GET /devices.xml) was changed by mistake in Elemental Live 2.26.3. The unintentional changes have been reverted. Starting with Elemental Live 2.26.3, we have also made an intentional change to the API:+ SMPTE 2110 receiver groups have been added to the XML.<br />+ Empty elements have the nil='true' attribute | 
+| 2.26.4 | GLV-4145 | API | The XML format of the devices API (GET /devices.xml) was changed by mistake in Elemental Live 2.26.3. The unintentional changes have been reverted. Starting with Elemental Live 2.26.3, we have also made an intentional change to the API:<br />+ SMPTE 2110 receiver groups have been added to the XML.<br />+ Empty elements have the nil='true' attribute | 
 | 2.26.4 | GLV-4143 | API | Previously, the system\_status.json API returned an error when SDI devices were present on the system. This error no longer gets returned. | 
 | 2.26.4 | GLV-2372 | Audio, Dolby Atmos | Dolby Atmos encoding now uses the latest library. | 
 | 2.26.4 | GLV-1156 | Captions, TTML | Previously, with TTML output captions, a slow memory leak could occur. This problem has been fixed. | 
@@ -44,7 +44,7 @@ The following table lists the resolved issues in Elemental Live 2.26.
 | 2.26.4 | GLV-3959 | Inputs | Fixed a performance regression on 2022-6/2022-7 inputs. | 
 | 2.26.4 | GLV-3914 | Motion graphics | Fixed an issue whereby motion graphics insertion sometimes fell behind for demanding inputs (for example 4K at 60fps). | 
 | 2.26.4 | GLV-3541 | NMOS | Previously, if user authentication was enabled on a node, NMOS wouldn't work. This problem has been fixed. | 
-| 2.26.4 | GLV-241 | Outputs, Zixi | Fixed Zixi stream validation to allow primary and secondary streams to allow same destination IP address and port w/ unique stream ids. You can set up the two streams in one of these ways:+ With the same IP address and port, but different interfaces.<br />+ With different IP addresses, port, and interfaces | 
+| 2.26.4 | GLV-241 | Outputs, Zixi | Fixed Zixi stream validation to allow primary and secondary streams to allow same destination IP address and port w/ unique stream ids. You can set up the two streams in one of these ways:<br />+ With the same IP address and port, but different interfaces.<br />+ With different IP addresses, port, and interfaces | 
 | 2.26.4 | GLV-3915 | SCTE 35 | Fixed an issue that prevented users from creating events with RTMP ad markers. | 
 | 2.26.4 | GLV-3120 | Video quality | We have made improvements of approximately 5% to the video quality of speed 0 HEVC. At the same time, compute speed either remains unchanged or is actually faster. | 
 | 2.26.3 | GLV-2610 | Alerts and logging | We have implemented improvements in the Elemental Log Collector script. | 
