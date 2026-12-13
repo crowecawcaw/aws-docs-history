@@ -9,7 +9,9 @@ The lexicons you use must conform to the Pronunciation Lexicon Specification (PL
 
 To use a pronunciation lexicon, you must first upload it. There are two locations on the console from which you can upload a lexicon, the **Text-to-Speech** tab and the **Lexicons** tab.
 
-The following processes describe how to add lexicons that you can use to customize how words and phrases uncommon to the chosen language are pronounced. <a name="upload-lexicon-lexicons-tab"></a>
+The following processes describe how to add lexicons that you can use to customize how words and phrases uncommon to the chosen language are pronounced. 
+
+<a name="upload-lexicon-lexicons-tab"></a>
 
 **To add a lexicon from the Lexicons tab**
 
@@ -28,7 +30,9 @@ The following processes describe how to add lexicons that you can use to customi
 After you upload a lexicon, you can view and manage its tags on the lexicon details page. To open the page, choose the name of the lexicon on the **Lexicons** tab.
 
 ------
-#### [ Console - TTS tab ]<a name="upload-lexicon-tts-tab"></a>
+#### [ Console - TTS tab ]
+
+<a name="upload-lexicon-tts-tab"></a>
 
 **To add a lexicon from the text-to-Speech tab**
 

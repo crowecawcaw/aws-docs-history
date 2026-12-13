@@ -5,7 +5,9 @@
 The following procedure describes how to filter the lexicons list so that only lexicons of a chosen language are displayed.
 
 ------
-#### [ Console ]<a name="filter-and-choose-lexicons"></a>
+#### [ Console ]
+
+<a name="filter-and-choose-lexicons"></a>
 
 **To filter the lexicons listed by language**
 

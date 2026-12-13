@@ -36,7 +36,9 @@ To list and view custom voices, you must have the `polly:DescribeVoices` and `po
 The `DescribeVoices` operation returns your custom voices in every status, together with the voices that Amazon Polly provides. Your custom voices have `Origin` set to `customer`.
 
 ------
-#### [ Console ]<a name="managing-custom-voices-list-console"></a>
+#### [ Console ]
+
+<a name="managing-custom-voices-list-console"></a>
 
 **To view your custom voices (console)**
 
@@ -73,7 +75,9 @@ To delete a voice, you must have the `polly:DeleteVoice` permission.
 You can delete a voice in `active` or `failed` status. You can't delete a voice in `pending` status. Wait until creation ends.
 
 ------
-#### [ Console - list of voices ]<a name="managing-custom-voices-delete-console"></a>
+#### [ Console - list of voices ]
+
+<a name="managing-custom-voices-delete-console"></a>
 
 **To delete custom voices from the list of voices**
 
@@ -88,7 +92,9 @@ You can delete a voice in `active` or `failed` status. You can't delete a voice 
 1. Enter the confirmation text and then choose **Delete** to delete the voices, or **Cancel** to keep them.
 
 ------
-#### [ Console - voice details page ]<a name="managing-custom-voices-delete-console-details"></a>
+#### [ Console - voice details page ]
+
+<a name="managing-custom-voices-delete-console-details"></a>
 
 **To delete a custom voice from the voice details page**
 

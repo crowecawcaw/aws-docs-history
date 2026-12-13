@@ -9,7 +9,9 @@ To synthesize speech, you must have the permission for the operation that you ca
 In the console, you can synthesize speech on the **Text-to-Speech** tab or on the voice details page. You can also use the AWS CLI.
 
 ------
-#### [ Console - Text-to-Speech tab ]<a name="synthesizing-custom-voices-console"></a>
+#### [ Console - Text-to-Speech tab ]
+
+<a name="synthesizing-custom-voices-console"></a>
 
 **To synthesize speech on the Text-to-Speech tab**
 
@@ -26,7 +28,9 @@ In the console, you can synthesize speech on the **Text-to-Speech** tab or on th
 1. To listen to the speech, choose **Listen**.
 
 ------
-#### [ Console - voice details page ]<a name="synthesizing-custom-voices-console-details"></a>
+#### [ Console - voice details page ]
+
+<a name="synthesizing-custom-voices-console-details"></a>
 
 **To synthesize speech on the voice details page**
 

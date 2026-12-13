@@ -5,7 +5,9 @@
 The following process describes how to delete a lexicon. After deleting the lexicon, you must add it back before you can use it again. You can delete one or more lexicons at the same time by selecting the check boxes next to individual lexicons.
 
 ------
-#### [ Console ]<a name="delete-lexicon"></a>
+#### [ Console ]
+
+<a name="delete-lexicon"></a>
 
 **To delete a lexicon**
 

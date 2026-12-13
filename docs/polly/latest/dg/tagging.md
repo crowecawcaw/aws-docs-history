@@ -67,7 +67,9 @@ Tags consist of the `Key` and `Value` properties on a resource. You can use the 
 ------
 #### [ Console ]
 
-You can add tags when you upload a lexicon. You need a PLS lexicon file (.pls or .xml) and permission for `polly:PutLexicon` and `polly:TagResource`.<a name="tagging-console-upload"></a>
+You can add tags when you upload a lexicon. You need a PLS lexicon file (.pls or .xml) and permission for `polly:PutLexicon` and `polly:TagResource`.
+
+<a name="tagging-console-upload"></a>
 
 **To add tags when you upload a lexicon**
 
@@ -81,7 +83,9 @@ You can add tags when you upload a lexicon. You need a PLS lexicon file (.pls or
 
 1. Choose **Upload lexicon**.
 
-You can view, add, edit, and remove the tags of an existing lexicon on its details page.<a name="tagging-console-manage"></a>
+You can view, add, edit, and remove the tags of an existing lexicon on its details page.
+
+<a name="tagging-console-manage"></a>
 
 **To view and manage the tags of an existing lexicon**
 

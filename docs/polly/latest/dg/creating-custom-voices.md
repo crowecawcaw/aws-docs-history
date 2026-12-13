@@ -52,7 +52,9 @@ Before you create a custom voice, make sure that you have the following:
 During the preview, only approved AWS accounts can create custom voices, and only those accounts see the **Voice Cloning** tab in the Amazon Polly console. To get access, see [Availability, languages, and pricing](custom-voices.md#custom-voices-availability).
 
 ------
-#### [ Console ]<a name="creating-custom-voices-console"></a>
+#### [ Console ]
+
+<a name="creating-custom-voices-console"></a>
 
 **To create a custom voice (console)**
 
@@ -79,7 +81,9 @@ During the preview, only approved AWS accounts can create custom voices, and onl
 1. Choose **Create voice**. The voice appears in `pending` status. When creation ends, the status changes to `active` or `failed`.
 
 ------
-#### [ AWS CLI ]<a name="creating-custom-voices-cli-procedure"></a>
+#### [ AWS CLI ]
+
+<a name="creating-custom-voices-cli-procedure"></a>
 
 **To create a custom voice (AWS CLI)**
 

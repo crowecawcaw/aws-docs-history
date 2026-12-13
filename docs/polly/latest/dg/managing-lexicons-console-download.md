@@ -5,7 +5,9 @@
 The following process describes how to download one or more lexicons. You can add, remove, or modify lexicon entries in the file and then upload it again to keep your lexicon up-to-date. 
 
 ------
-#### [ Console ]<a name="download-lexicon"></a>
+#### [ Console ]
+
+<a name="download-lexicon"></a>
 
 **To download one or more lexicons**
 
