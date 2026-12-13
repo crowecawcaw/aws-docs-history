@@ -17,7 +17,9 @@
 You can't customize the metrics or the graphs used to display them in the CodeBuild console. If you want to customize the display, use the Amazon CloudWatch console to view your build metrics. 
 
 ### Account-level metrics
-<a name="codebuild-console-account-level-metrics"></a><a name="cw-account-metrics-codebuild-console"></a>
+<a name="codebuild-console-account-level-metrics"></a>
+
+<a name="cw-account-metrics-codebuild-console"></a>
 
 **To view AWS account-level metrics**
 
@@ -26,7 +28,9 @@ You can't customize the metrics or the graphs used to display them in the CodeBu
 1.  In the navigation pane, choose **Account metrics**. 
 
 ### Project-level metrics
-<a name="codebuild-console-project-level-metrics"></a><a name="cw-project-codebuild-console"></a>
+<a name="codebuild-console-project-level-metrics"></a>
+
+<a name="cw-project-codebuild-console"></a>
 
 **To view project-level metrics**
 
@@ -44,7 +48,9 @@ You can't customize the metrics or the graphs used to display them in the CodeBu
 You can customize the metrics and the graphs used to display them with the CloudWatch console. 
 
 ### Account-level metrics
-<a name="cloudwatch-console-account-level-metrics"></a><a name="cw-account-cloudwatch-console"></a>
+<a name="cloudwatch-console-account-level-metrics"></a>
+
+<a name="cw-account-cloudwatch-console"></a>
 
 **To view account-level metrics**
 
@@ -60,7 +66,9 @@ You can customize the metrics and the graphs used to display them with the Cloud
 1.  Choose one or more projects and metrics. For each project, you can choose the **SucceededBuilds**, **FailedBuilds**, **Builds**, and **Duration** metrics. All selected project and metric combinations are displayed in the graph on the page. 
 
 ### Project-level metrics
-<a name="cloudwatch-console-project-level-metrics"></a><a name="cw-project-cloudwatch-console"></a>
+<a name="cloudwatch-console-project-level-metrics"></a>
+
+<a name="cw-project-cloudwatch-console"></a>
 
 **To view project-level metrics**
 

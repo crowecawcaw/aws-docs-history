@@ -45,7 +45,9 @@ See [Creating a resource share](https://docs.aws.amazon.com/ram/latest/userguide
 **To share a project that you own (AWS RAM command)**  
 Use the [create-resource-share](https://docs.aws.amazon.com/cli/latest/reference/ram/create-resource-share.html) command.
 
-**To share a project that you own (CodeBuild command)**<a name="codebuild-command"></a>
+**To share a project that you own (CodeBuild command)**
+
+<a name="codebuild-command"></a>
 
 Use the [put-resource-policy](https://docs.aws.amazon.com/cli/latest/reference/codebuild/put-resource-policy.html) command:
 

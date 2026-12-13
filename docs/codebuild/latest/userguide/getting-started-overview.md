@@ -276,7 +276,9 @@ If you want to use a different name for your build spec file, or you want to ref
 
 In this step, you create a build project that AWS CodeBuild uses to run the build. A *build project* includes information about how to run a build, including where to get the source code, which build environment to use, which build commands to run, and where to store the build output. A *build environment* represents a combination of operating system, programming language runtime, and tools that CodeBuild uses to run a build. The build environment is expressed as a Docker image. For more information, see [Docker overview](https://docs.docker.com/get-started/overview/) on the Docker Docs website. 
 
-For this build environment, you instruct CodeBuild to use a Docker image that contains a version of the Java Development Kit (JDK) and Apache Maven.<a name="getting-started-create-build-project-console-procedure"></a>
+For this build environment, you instruct CodeBuild to use a Docker image that contains a version of the Java Development Kit (JDK) and Apache Maven.
+
+<a name="getting-started-create-build-project-console-procedure"></a>
 
 **To create the build project**
 
@@ -324,7 +326,9 @@ Both options include administrator permissions that allow you to create a build 
 
 (Previous step: [Step 5: Create the build project](#getting-started-create-build-project-console))
 
-In this step, you instruct AWS CodeBuild to run the build with the settings in the build project.<a name="getting-started-run-build-console-console-procedure"></a>
+In this step, you instruct AWS CodeBuild to run the build with the settings in the build project.
+
+<a name="getting-started-run-build-console-console-procedure"></a>
 
 **To run the build**
 
@@ -342,7 +346,9 @@ In this step, you instruct AWS CodeBuild to run the build with the settings in t
 In this step, you view summarized information about the status of your build.
 
 #### To view summarized build information
-<a name="getting-started-monitor-build-console-title"></a><a name="getting-started-run-build-console-procedure"></a>
+<a name="getting-started-monitor-build-console-title"></a>
+
+<a name="getting-started-run-build-console-procedure"></a>
 
 1. If the **codebuild-demo-project:{{<build-ID>}}** page is not displayed, in the navigation bar, choose **Build history**. Next, in the list of build projects, for **Project**, choose the **Build run** link for **codebuild-demo-project**. There should be only one matching link. (If you have completed this tutorial before, choose the link with the most recent value in the **Completed** column.)
 
@@ -376,7 +382,9 @@ In this step, you view detailed information about your build in CloudWatch Logs.
  To protect sensitive information, the following are hidden in CodeBuild logs:   
  AWS access key IDs. For more information, see [Managing Access Keys for IAM Users](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html) in the *AWS Identity and Access Management User Guide*. 
  Strings specified using the Parameter Store. For more information, see [Systems Manager Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-paramstore.html) and [Systems Manager Parameter Store Console Walkthrough](https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-paramstore-walk.html#sysman-paramstore-console) in the *Amazon EC2 Systems Manager User Guide*. 
- Strings specified using AWS Secrets Manager. For more information, see [Key management](security-key-management.md). <a name="getting-started-build-log-console-procedure"></a>
+ Strings specified using AWS Secrets Manager. For more information, see [Key management](security-key-management.md). 
+
+<a name="getting-started-build-log-console-procedure"></a>
 
 **To view detailed build information**
 
@@ -721,7 +729,9 @@ If you want to use a different name for your build spec file, or you want to ref
 
 In this step, you create a build project that AWS CodeBuild uses to run the build. A *build project* includes information about how to run a build, including where to get the source code, which build environment to use, which build commands to run, and where to store the build output. A *build environment* represents a combination of operating system, programming language runtime, and tools that CodeBuild uses to run a build. The build environment is expressed as a Docker image. For more information, see [Docker overview](https://docs.docker.com/get-started/overview/) on the Docker Docs website. 
 
-For this build environment, you instruct CodeBuild to use a Docker image that contains a version of the Java Development Kit (JDK) and Apache Maven.<a name="getting-started-cli-create-build-project-cli"></a>
+For this build environment, you instruct CodeBuild to use a Docker image that contains a version of the Java Development Kit (JDK) and Apache Maven.
+
+<a name="getting-started-cli-create-build-project-cli"></a>
 
 **To create the build project**
 
@@ -829,7 +839,9 @@ A user in your AWS account with the `AWSCodeBuildAdminAccess`, `AmazonS3ReadOnly
 
 (Previous step: [Step 5: Create the build project](#getting-started-cli-create-build-project))
 
-In this step, you instruct AWS CodeBuild to run the build with the settings in the build project.<a name="getting-started-run-build-cli"></a>
+In this step, you instruct AWS CodeBuild to run the build with the settings in the build project.
+
+<a name="getting-started-run-build-cli"></a>
 
 **To run the build**
 
@@ -889,7 +901,9 @@ In this step, you instruct AWS CodeBuild to run the build with the settings in t
 
 (Previous step: [Step 6: Run the build](#getting-started-cli-run-build))
 
-In this step, you view summarized information about the status of your build.<a name="getting-started-cli-monitor-build-cli"></a>
+In this step, you view summarized information about the status of your build.
+
+<a name="getting-started-cli-monitor-build-cli"></a>
 
 **To view summarized build information**
 + Use the AWS CLI to run the **batch-get-builds** command.
@@ -978,7 +992,9 @@ In this step, you view detailed information about your build in CloudWatch Logs.
  To protect sensitive information, the following are hidden in CodeBuild logs:   
  AWS access key IDs. For more information, see [Managing Access Keys for IAM Users](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_access-keys.html) in the *AWS Identity and Access Management User Guide*. 
  Strings specified using the Parameter Store. For more information, see [Systems Manager Parameter Store](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-paramstore.html) and [Systems Manager Parameter Store Console Walkthrough](https://docs.aws.amazon.com/systems-manager/latest/userguide/sysman-paramstore-walk.html#sysman-paramstore-console) in the *Amazon EC2 Systems Manager User Guide*. 
- Strings specified using AWS Secrets Manager. For more information, see [Key management](security-key-management.md). <a name="getting-started-cli-build-log-cli"></a>
+ Strings specified using AWS Secrets Manager. For more information, see [Key management](security-key-management.md). 
+
+<a name="getting-started-cli-build-log-cli"></a>
 
 **To view detailed build information**
 

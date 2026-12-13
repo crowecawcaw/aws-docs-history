@@ -12,7 +12,9 @@ You specify an ARN, with or without a wildcard character (\*), as the resource v
 
 ```
 arn:aws:codebuild:us-east-2:123456789012:project/my*
-```<a name="actions-related-to-objects-table"></a>CodeBuild API operations and required permissions for actions
+```
+
+<a name="actions-related-to-objects-table"></a>CodeBuild API operations and required permissions for actions
 
 BatchDeleteBuilds  
  **Action:** `codebuild:BatchDeleteBuilds`   

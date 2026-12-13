@@ -14,7 +14,9 @@ If you do not plan to use these consoles, this section describes how to create a
 
 **Important**  
 CodeBuild uses the service role for all operations that are performed on your behalf. If the role includes permissions that the user shouldn't have, you can unintentionally escalate a user's permissions. Ensure that the role grants [least privilege](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-least-privilege).  
-The service role described on this page contains a policy that grants the minimum permissions required to use CodeBuild. You may need to add additional permissions, depending on your use case.<a name="setting-up-service-role-console"></a>
+The service role described on this page contains a policy that grants the minimum permissions required to use CodeBuild. You may need to add additional permissions, depending on your use case.
+
+<a name="setting-up-service-role-console"></a>
 
 **To create a CodeBuild service role (console)**
 
@@ -141,7 +143,9 @@ If you use a different name, be sure to use it throughout this procedure.
 
 1. On the **Attach permissions policies** page, select **CodeBuildServiceRolePolicy**, and then choose **Next: Review**.
 
-1. On the **Create role and review** page, for **Role name**, enter a name for the role (for example, **CodeBuildServiceRole**), and then choose **Create role**.<a name="setting-up-service-role-cli"></a>
+1. On the **Create role and review** page, for **Role name**, enter a name for the role (for example, **CodeBuildServiceRole**), and then choose **Create role**.
+
+<a name="setting-up-service-role-cli"></a>
 
 **To create a CodeBuild service role (AWS CLI)**
 

@@ -101,7 +101,7 @@ The sample covers the four high-level steps required to use Amazon EFS with AWS 
 
 1. From **Runtime(s)**, choose **Standard**. 
 
-1.  From **Image**, choose **aws/codebuild/amazonlinux-x86\_64-standard:4.0**. 
+1.  From **Image**, choose **aws/codebuild/amazonlinux-x86\_64-standard:6.0**. 
 
 1.  From **Environment type**, choose **Linux**. 
 

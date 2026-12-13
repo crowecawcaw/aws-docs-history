@@ -23,7 +23,7 @@ You only need to set up the build image the first time you run the agent, or whe
 1. If you want to use a curated Amazon Linux 2 image, you can pull it from the CodeBuild public Amazon ECR repository at [https://gallery.ecr.aws/codebuild/amazonlinux-x86\_64-standard](https://gallery.ecr.aws/codebuild/amazonlinux-x86_64-standard) with the following command:
 
    ```
-   $ docker pull public.ecr.aws/codebuild/amazonlinux-x86_64-standard:4.0
+   $ docker pull public.ecr.aws/codebuild/amazonlinux-x86_64-standard:6.0
    ```
 
    Alternatively, if you want to use another Linux image, perform the following steps:
@@ -34,16 +34,16 @@ You only need to set up the build image the first time you run the agent, or whe
       $ git clone https://github.com/aws/aws-codebuild-docker-images.git
       ```
 
-   1. Change to the image directory. For this example, use the `aws/codebuild/standard:5.0` image:
+   1. Change to the image directory. For this example, use the `aws/codebuild/standard:8.0` image:
 
       ```
-      $ cd aws-codebuild-docker-images/ubuntu/standard/5.0
+      $ cd aws-codebuild-docker-images/ubuntu/standard/8.0
       ```
 
    1. Build the image. This will take several minutes. 
 
       ```
-      $ docker build -t aws/codebuild/standard:5.0 .
+      $ docker build -t aws/codebuild/standard:8.0 .
       ```
 
 1. Download the CodeBuild agent.
@@ -108,7 +108,7 @@ You only need to set up the build image the first time you run the agent, or whe
    $ ./codebuild_build.sh -i {{<container-image>}} -a {{<output directory>}} -l public.ecr.aws/codebuild/local-builds:aarch64
    ```
 
-   Replace {{<container-image>}} with the name of the container image, such as `aws/codebuild/standard:5.0` or `public.ecr.aws/codebuild/amazonlinux-x86_64-standard:4.0`.
+   Replace {{<container-image>}} with the name of the container image, such as `aws/codebuild/standard:8.0` or `public.ecr.aws/codebuild/amazonlinux-x86_64-standard:6.0`.
 
    The script launches the build image and runs the build on the project in the current directory. To specify the location of the build project, add the `-s {{<build project directory>}}` option to the script command.
 

@@ -7,6 +7,7 @@ The following table describes the important changes to the documentation since t
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [Updated content: [Deprecated CodeBuild images](deprecated-images.md)](build-env-ref-available.md) | Deprecated the Ubuntu 20.04 standard:5.0, Amazon Linux 2 x86\_64 standard:4.0 and Amazon Linux 2 AArch64 standard:2.0 images. | November 30, 2026 | 
 | [Updated content: Windows image runtimes](available-runtimes.md) | Updated the Windows runtime versions, added the Windows Server Core 2022 standard:1.0 image, and marked default versions. | November 12, 2026 | 
 | [Updated content: Runtime versions](runtime-versions.md) | Added golang 1.27, nodejs 26, python 3.15, and rust 1.99. Removed versions that are no longer available on the current Ubuntu and Amazon Linux standard images. | November 12, 2026 | 
 | [Updated content: [EC2 compute images](ec2-compute-images.md)](build-env-ref-available.md) | Added the Amazon Linux 2023 AArch64 standard:4.0 compute image. | November 12, 2026 | 

@@ -96,7 +96,7 @@ If you are using an S3 input bucket, be sure to create a ZIP file that contains 
 
    1.  For **Runtime**, choose **Standard**. 
 
-   1.  For **Image**, choose **aws/codebuild/standard:5.0**. 
+   1.  For **Image**, choose **aws/codebuild/standard:8.0**. 
 
    1.  Add the following environment variables: 
       +  AWS\_DEFAULT\_REGION with a value of {{region-ID}} 
@@ -118,7 +118,7 @@ If you are using an S3 input bucket, be sure to create a ZIP file that contains 
      },
      "environment": {
        "type": "LINUX_CONTAINER",
-       "image": "aws/codebuild/standard:5.0",
+       "image": "aws/codebuild/standard:8.0",
        "computeType": "BUILD_GENERAL1_SMALL",
        "environmentVariables": [
          {

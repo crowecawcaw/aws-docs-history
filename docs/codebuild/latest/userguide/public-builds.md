@@ -2,7 +2,9 @@
 
 # Get public build project URLs
 
-AWS CodeBuild allows you to make the build results, logs, and artifacts for your build projects available to the general public. This allows contributors to your source repositories to view the results and download the artifacts of a build, without requiring them to have access to an AWS account.<a name="public-builds.warning"></a>
+AWS CodeBuild allows you to make the build results, logs, and artifacts for your build projects available to the general public. This allows contributors to your source repositories to view the results and download the artifacts of a build, without requiring them to have access to an AWS account.
+
+<a name="public-builds.warning"></a>
 
 When you make your project's builds available to the public, all of a project's build results, logs, and artifacts, including builds that were run when the project was private, are made available to the public. Likewise, when you make a public build project private, the build results for that project are no longer available to the public.
 
@@ -20,7 +22,9 @@ To obtain the public URL for your build project, use the following procedure.
 
 1. Choose the link for the build project you want to obtain the public URL for. 
 
-1. The public URL is displayed in the **Public project URL** field in the **Configuration** section. You can choose the link to open the URL, or copy the URL with the copy button.<a name="public-build-warning"></a>
+1. The public URL is displayed in the **Public project URL** field in the **Configuration** section. You can choose the link to open the URL, or copy the URL with the copy button.
+
+<a name="public-build-warning"></a>
 
 **Warning**  
 The following should be kept in mind when making your project's build results public:  

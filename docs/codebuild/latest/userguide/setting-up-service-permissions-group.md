@@ -8,7 +8,9 @@ To allow an IAM user or group to interact with AWS CodeBuild, you must give them
 
 If you will access CodeBuild with your AWS root account (not recommended) or an administrator user in your AWS account, then you do not need to follow these instructions.
 
-For information about AWS root accounts and administrator users, see [The AWS account root user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html) and [Creating Your First AWS account root user and Group](https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started_create-admin-group.html) in the *user Guide*.<a name="setting-up-service-permissions-group-console"></a>
+For information about AWS root accounts and administrator users, see [The AWS account root user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-user.html) and [Creating Your First AWS account root user and Group](https://docs.aws.amazon.com/IAM/latest/UserGuide/getting-started_create-admin-group.html) in the *user Guide*.
+
+<a name="setting-up-service-permissions-group-console"></a>
 
 **To add CodeBuild access permissions to an IAM group or user (console)**
 
@@ -123,7 +125,9 @@ This policy allows access to all CodeBuild actions and to a potentially large nu
 
 1. For a group, on the **Attach Policy** page, select **CodeBuildAccessPolicy**, and then choose **Attach Policy**.
 
-   For a user, on the **Add permissions** page, choose **Attach existing policies directly**. Select **CodeBuildAccessPolicy**, choose **Next: Review**, and then choose **Add permissions**.<a name="setting-up-service-permissions-group-cli"></a>
+   For a user, on the **Add permissions** page, choose **Attach existing policies directly**. Select **CodeBuildAccessPolicy**, choose **Next: Review**, and then choose **Add permissions**.
+
+<a name="setting-up-service-permissions-group-cli"></a>
 
 **To add CodeBuild access permissions to an IAM group or user (AWS CLI)**
 

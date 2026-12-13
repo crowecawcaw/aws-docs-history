@@ -324,7 +324,9 @@ Required if `build` is specified. Contains a sequence of scalars, where each sca
 phases/**post\_build**  <a name="build-spec.phases.post_build"></a>
 Optional sequence. Represents the commands, if any, that CodeBuild runs after the build. For example, you might use Maven to package the build artifacts into a JAR or WAR file, or you might push a Docker image into Amazon ECR. Then you might send a build notification through Amazon SNS.    
 phases/post\_build/**commands**  
-Required if `post_build` is specified. Contains a sequence of scalars, where each scalar represents a single command that CodeBuild runs after the build. CodeBuild runs each command, one at a time, in the order listed, from beginning to end.<a name="reports-buildspec-file"></a>
+Required if `post_build` is specified. Contains a sequence of scalars, where each scalar represents a single command that CodeBuild runs after the build. CodeBuild runs each command, one at a time, in the order listed, from beginning to end.
+
+<a name="reports-buildspec-file"></a>
 
 ### reports
 <a name="build-spec.reports"></a>
@@ -370,7 +372,9 @@ reports/<report-group>/**base-directory**  <a name="build-spec.reports.base-dire
 Optional mapping. Represents one or more top-level directories, relative to the original build location, that CodeBuild uses to determine where to find the raw test files.
 
 reports/<report-group>/**discard-paths**  <a name="build-spec.reports.discard-paths"></a>
-Optional. Specifies if the report file directories are flattened in the output. If this is not specified, or contains `no`, report files are output with their directory structure intact. If this contains `yes`, all of the test files are placed in the same output directory. For example, if a path to a test result is `com/myapp/mytests/TestResult.xml`, specifying `yes` will place this file in `/TestResult.xml`. <a name="artifacts-build-spec"></a>
+Optional. Specifies if the report file directories are flattened in the output. If this is not specified, or contains `no`, report files are output with their directory structure intact. If this contains `yes`, all of the test files are placed in the same output directory. For example, if a path to a test result is `com/myapp/mytests/TestResult.xml`, specifying `yes` will place this file in `/TestResult.xml`. 
+
+<a name="artifacts-build-spec"></a>
 
 ### artifacts
 <a name="build-spec.artifacts"></a>

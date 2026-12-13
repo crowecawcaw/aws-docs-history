@@ -7,14 +7,8 @@ In the label you configured in [Tutorial: Configure a CodeBuild-hosted GitLab ru
 <a name="build-env-ref.supported-images"></a>
 
 - **`linux`**
-  - **Image identifier:** `4.0`
-  - **Instance size:** `small`<br />`medium`<br />`large`<br />`xlarge`<br />`2xlarge`<br />`gpu_small`<br />`gpu_large`
-  - **Platform:** Amazon Linux 2
-  - **Image:** aws/codebuild/amazonlinux-x86\_64-standard:4.0
-  - **Definition:** [al/standard/4.0](https://github.com/aws/aws-codebuild-docker-images/tree/master/al/x86_64/standard/4.0)
-
-- **`linux`**
   - **Image identifier:** `5.0`
+  - **Instance size:** `small`<br />`medium`<br />`large`<br />`xlarge`<br />`2xlarge`<br />`gpu_small`<br />`gpu_large`
   - **Platform:** Amazon Linux 2023
   - **Image:** aws/codebuild/amazonlinux-x86\_64-standard:5.0
   - **Definition:** [al/standard/5.0](https://github.com/aws/aws-codebuild-docker-images/tree/master/al/x86_64/standard/5.0)
@@ -27,14 +21,8 @@ In the label you configured in [Tutorial: Configure a CodeBuild-hosted GitLab ru
   - **Definition:**  None 
 
 - **`arm`**
-  - **Image identifier:** `2.0`
-  - **Instance size:** `small`<br />`medium`<br />`large`<br />`xlarge`<br />`2xlarge`
-  - **Platform:** Amazon Linux 2
-  - **Image:** aws/codebuild/amazonlinux-aarch64-standard:2.0
-  - **Definition:** [al/aarch64/standard/2.0](https://github.com/aws/aws-codebuild-docker-images/tree/master/al/aarch64/standard/2.0)
-
-- **`arm`**
   - **Image identifier:** `3.0`
+  - **Instance size:** `small`<br />`medium`<br />`large`<br />`xlarge`<br />`2xlarge`
   - **Platform:** Amazon Linux 2023
   - **Image:** aws/codebuild/amazonlinux-aarch64-standard:3.0
   - **Definition:** [al/aarch64/standard/3.0](https://github.com/aws/aws-codebuild-docker-images/tree/master/al/aarch64/standard/3.0)
@@ -47,14 +35,8 @@ In the label you configured in [Tutorial: Configure a CodeBuild-hosted GitLab ru
   - **Definition:**  None 
 
 - **`ubuntu`**
-  - **Image identifier:** `5.0`
-  - **Instance size:** `small`<br />`medium`<br />`large`<br />`xlarge`<br />`2xlarge`<br />`gpu_small`<br />`gpu_large`
-  - **Platform:** Ubuntu 20.04
-  - **Image:** aws/codebuild/standard:5.0
-  - **Definition:** [ubuntu/standard/5.0](https://github.com/aws/aws-codebuild-docker-images/tree/master/ubuntu/standard/5.0)
-
-- **`ubuntu`**
   - **Image identifier:** `6.0`
+  - **Instance size:** `small`<br />`medium`<br />`large`<br />`xlarge`<br />`2xlarge`<br />`gpu_small`<br />`gpu_large`
   - **Platform:** Ubuntu 22.04
   - **Image:** aws/codebuild/standard:6.0
   - **Definition:** [ubuntu/standard/6.0](https://github.com/aws/aws-codebuild-docker-images/tree/master/ubuntu/standard/6.0)

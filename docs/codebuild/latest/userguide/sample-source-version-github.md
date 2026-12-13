@@ -17,7 +17,7 @@ You can specify a source version with only a commit ID, such as `123456789012345
      + For **Environment image**, choose **Managed image**.
      + For **Operating system**, choose **Amazon Linux 2**.
      + For **Runtime(s)**, choose **Standard**.
-     + For **Image**, choose **aws/codebuild/amazonlinux-x86\_64-standard:4.0**.
+     + For **Image**, choose **aws/codebuild/amazonlinux-x86\_64-standard:6.0**.
 
 1.  For **Build specifications**, choose **Insert build commands**, and then choose **Switch to editor**. 
 

@@ -20,7 +20,9 @@ For information about setting up Jenkins with the AWS CodeBuild plugin, and to d
 If you already have a Jenkins server set up and would like to only install the AWS CodeBuild plugin, on your Jenkins instance, in the Plugin Manager, search for **CodeBuild Plugin for Jenkins**.
 
 ## Use the plugin
-<a name="plugin-usage"></a><a name="source-available-outside-of-your-vpc"></a>
+<a name="plugin-usage"></a>
+
+<a name="source-available-outside-of-your-vpc"></a>
 
 **To use AWS CodeBuild with sources from outside of a VPC**
 
@@ -108,7 +110,9 @@ If you already have a Jenkins server set up and would like to only install the A
    + Configure your build step.
      + Provide values for **Region**, **Credentials**, and **Project Name**.
      + Choose **Use Jenkins source**.
-     + Save the configuration and run a build from Jenkins.<a name="jenkins-pipeline-plugin"></a>
+     + Save the configuration and run a build from Jenkins.
+
+<a name="jenkins-pipeline-plugin"></a>
 
 **To use the AWS CodeBuild plugin with the Jenkins pipeline plugin**
 + On your Jenkins pipeline project page, use the snippet generator to generate a pipeline script that adds CodeBuild as a step in your pipeline. It should generate a script similar to this:
