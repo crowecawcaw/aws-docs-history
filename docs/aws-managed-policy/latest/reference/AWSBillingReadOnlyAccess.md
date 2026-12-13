@@ -15,13 +15,13 @@ You can attach `AWSBillingReadOnlyAccess` to your users, groups, and roles.
 <a name="AWSBillingReadOnlyAccess-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: August 27, 2020, 20:08 UTC 
-+ **Edited time:** November 20, 2026, 21:37 UTC
++ **Edited time:** December 09, 2026, 01:17 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AWSBillingReadOnlyAccess`
 
 ## Policy version
 <a name="AWSBillingReadOnlyAccess-version"></a>
 
-**Policy version:** v30 (default)
+**Policy version:** v31 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -80,6 +80,7 @@ The policy's default version is the version that defines the permissions for the
         "invoicing:GetInvoicePDF",
         "invoicing:GetInvoiceUnit",
         "invoicing:GetInvoiceCorrection",
+        "invoicing:GetEinvoiceDocument",
         "invoicing:ListInvoiceSummaries",
         "invoicing:ListInvoiceUnits",
         "invoicing:GetProcurementPortalPreference",

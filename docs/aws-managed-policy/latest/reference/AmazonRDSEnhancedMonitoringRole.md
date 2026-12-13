@@ -15,13 +15,13 @@ You can attach `AmazonRDSEnhancedMonitoringRole` to your users, groups, and role
 <a name="AmazonRDSEnhancedMonitoringRole-details"></a>
 + **Type**: Service role policy 
 + **Creation time**: November 11, 2015, 19:58 UTC 
-+ **Edited time:** November 11, 2015, 19:58 UTC
++ **Edited time:** December 07, 2026, 19:17 UTC
 + **ARN**: `arn:aws:iam::aws:policy/service-role/AmazonRDSEnhancedMonitoringRole`
 
 ## Policy version
 <a name="AmazonRDSEnhancedMonitoringRole-version"></a>
 
-**Policy version:** v1 (default)
+**Policy version:** v2 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -37,7 +37,8 @@ The policy's default version is the version that defines the permissions for the
       "Effect" : "Allow",
       "Action" : [
         "logs:CreateLogGroup",
-        "logs:PutRetentionPolicy"
+        "logs:PutRetentionPolicy",
+        "logs:DescribeLogStreams"
       ],
       "Resource" : [
         "arn:aws:logs:*:*:log-group:RDS*"

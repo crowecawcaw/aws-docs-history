@@ -15,13 +15,13 @@ You can attach `CloudWatchEventsFullAccess` to your users, groups, and roles.
 <a name="CloudWatchEventsFullAccess-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: January 14, 2016, 18:37 UTC 
-+ **Edited time:** February 12, 2026, 18:00 UTC
++ **Edited time:** December 08, 2026, 21:17 UTC
 + **ARN**: `arn:aws:iam::aws:policy/CloudWatchEventsFullAccess`
 
 ## Policy version
 <a name="CloudWatchEventsFullAccess-version"></a>
 
-**Policy version:** v5 (default)
+**Policy version:** v6 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -78,10 +78,33 @@ The policy's default version is the version that defines the permissions for the
       "Resource" : "arn:aws:secretsmanager:*:*:secret:events!*"
     },
     {
+      "Sid" : "SecretsManagerAccessForWebhookEvents",
+      "Effect" : "Allow",
+      "Action" : [
+        "secretsmanager:CreateSecret",
+        "secretsmanager:UpdateSecret",
+        "secretsmanager:DeleteSecret",
+        "secretsmanager:GetSecretValue",
+        "secretsmanager:PutSecretValue"
+      ],
+      "Resource" : "arn:aws:secretsmanager:*:*:secret:events-webhook!*"
+    },
+    {
       "Sid" : "IAMPassRoleForCloudWatchEvents",
       "Effect" : "Allow",
       "Action" : "iam:PassRole",
       "Resource" : "arn:aws:iam::*:role/AWS_Events_Invoke_Targets"
+    },
+    {
+      "Sid" : "IAMPassRoleAccessForEventBridge",
+      "Effect" : "Allow",
+      "Action" : "iam:PassRole",
+      "Resource" : "arn:aws:iam::*:role/*",
+      "Condition" : {
+        "StringLike" : {
+          "iam:PassedToService" : "events.amazonaws.com"
+        }
+      }
     },
     {
       "Sid" : "IAMPassRoleAccessForScheduler",
@@ -89,7 +112,7 @@ The policy's default version is the version that defines the permissions for the
       "Action" : "iam:PassRole",
       "Resource" : "arn:aws:iam::*:role/*",
       "Condition" : {
-        "StringEquals" : {
+        "StringLike" : {
           "iam:PassedToService" : "scheduler.amazonaws.com"
         }
       }
@@ -100,7 +123,7 @@ The policy's default version is the version that defines the permissions for the
       "Action" : "iam:PassRole",
       "Resource" : "arn:aws:iam::*:role/*",
       "Condition" : {
-        "StringEquals" : {
+        "StringLike" : {
           "iam:PassedToService" : "pipes.amazonaws.com"
         }
       }

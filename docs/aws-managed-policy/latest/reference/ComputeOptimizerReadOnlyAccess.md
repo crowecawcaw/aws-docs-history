@@ -15,13 +15,13 @@ You can attach `ComputeOptimizerReadOnlyAccess` to your users, groups, and roles
 <a name="ComputeOptimizerReadOnlyAccess-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: March 07, 2020, 00:11 UTC 
-+ **Edited time:** November 20, 2024, 21:08 UTC
++ **Edited time:** December 08, 2026, 22:57 UTC
 + **ARN**: `arn:aws:iam::aws:policy/ComputeOptimizerReadOnlyAccess`
 
 ## Policy version
 <a name="ComputeOptimizerReadOnlyAccess-version"></a>
 
-**Policy version:** v9 (default)
+**Policy version:** v10 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -66,7 +66,28 @@ The policy's default version is the version that defines the permissions for the
         "organizations:DescribeOrganization",
         "organizations:DescribeAccount",
         "rds:DescribeDBInstances",
-        "rds:DescribeDBClusters"
+        "rds:DescribeDBClusters",
+        "aco-automation:GetAutomationEvent",
+        "aco-automation:GetAutomationRule",
+        "aco-automation:GetEnrollmentConfiguration",
+        "aco-automation:ListAccounts",
+        "aco-automation:ListAutomationEventSteps",
+        "aco-automation:ListAutomationEventSummaries",
+        "aco-automation:ListAutomationEvents",
+        "aco-automation:ListAutomationRulePreview",
+        "aco-automation:ListAutomationRulePreviewSummaries",
+        "aco-automation:ListAutomationRules",
+        "aco-automation:ListOrganizationEnrollmentConfigurations",
+        "aco-automation:ListOrganizationalUnits",
+        "aco-automation:ListRecommendedActionSummaries",
+        "aco-automation:ListRecommendedActions",
+        "aco-automation:ListTagsForResource",
+        "organizations:DescribeOrganizationalUnit",
+        "organizations:ListAccountsForParent",
+        "organizations:ListDelegatedAdministrators",
+        "organizations:ListOrganizationalUnitsForParent",
+        "organizations:ListRoots",
+        "pi:GetResourceMetrics"
       ],
       "Resource" : "*"
     }

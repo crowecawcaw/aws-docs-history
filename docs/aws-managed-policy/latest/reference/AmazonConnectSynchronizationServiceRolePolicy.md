@@ -15,13 +15,13 @@ This policy is attached to a service-linked role that allows the service to perf
 <a name="AmazonConnectSynchronizationServiceRolePolicy-details"></a>
 + **Type**: Service-linked role policy 
 + **Creation time**: October 27, 2023, 22:38 UTC 
-+ **Edited time:** November 06, 2026, 19:27 UTC
++ **Edited time:** December 08, 2026, 17:27 UTC
 + **ARN**: `arn:aws:iam::aws:policy/aws-service-role/AmazonConnectSynchronizationServiceRolePolicy`
 
 ## Policy version
 <a name="AmazonConnectSynchronizationServiceRolePolicy-version"></a>
 
-**Policy version:** v8 (default)
+**Policy version:** v9 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -94,7 +94,9 @@ The policy's default version is the version that defines the permissions for the
         "connect:CreateTrafficDistributionGroup",
         "connect:DeleteTrafficDistributionGroup",
         "connect:GetTrafficDistribution",
-        "connect:UpdateTrafficDistribution"
+        "connect:UpdateTrafficDistribution",
+        "connect:AssociateCustomerProfilesDomain",
+        "connect:DisassociateCustomerProfilesDomain"
       ],
       "Resource" : "*"
     },
@@ -429,6 +431,164 @@ The policy's default version is the version that defines the permissions for the
         "StringLike" : {
           "kms:EncryptionContext:aws:wisdom:knowledgeBase:arn" : "arn:aws:wisdom:*:${aws:PrincipalAccount}:knowledge-base/*",
           "kms:ViaService" : "connect.*.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid" : "AllowCustomerProfilesListAccountIntegrations",
+      "Effect" : "Allow",
+      "Action" : "profile:ListAccountIntegrations",
+      "Resource" : "*"
+    },
+    {
+      "Sid" : "AllowCustomerProfilesScopedToDomains",
+      "Effect" : "Allow",
+      "Action" : [
+        "profile:CreateDomain",
+        "profile:GetDomain",
+        "profile:UpdateDomain",
+        "profile:DeleteDomain",
+        "profile:GetDomainReplicaDefinition",
+        "profile:GetIntegration",
+        "profile:PutIntegration",
+        "profile:DeleteIntegration",
+        "profile:GetProfileObjectType",
+        "profile:PutProfileObjectType",
+        "profile:DeleteProfileObjectType",
+        "profile:ListProfileObjectTypes",
+        "profile:GetCalculatedAttributeDefinition",
+        "profile:CreateCalculatedAttributeDefinition",
+        "profile:UpdateCalculatedAttributeDefinition",
+        "profile:DeleteCalculatedAttributeDefinition",
+        "profile:ListCalculatedAttributeDefinitions",
+        "profile:GetDomainLayout",
+        "profile:CreateDomainLayout",
+        "profile:UpdateDomainLayout",
+        "profile:DeleteDomainLayout",
+        "profile:ListDomainLayouts",
+        "profile:ListTagsForResource",
+        "profile:TagResource",
+        "profile:UntagResource"
+      ],
+      "Resource" : [
+        "arn:aws:profile:*:*:domains/*",
+        "arn:aws:profile:*:*:/domains/*"
+      ],
+      "Condition" : {
+        "StringEquals" : {
+          "aws:ResourceAccount" : "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid" : "AllowCustomerProfilesServiceLinkedRoleCreation",
+      "Effect" : "Allow",
+      "Action" : "iam:CreateServiceLinkedRole",
+      "Resource" : "arn:aws:iam::*:role/aws-service-role/profile.amazonaws.com/AWSServiceRoleForProfile_*",
+      "Condition" : {
+        "StringEquals" : {
+          "iam:AWSServiceName" : "profile.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid" : "AllowKmsKeyValidationForCustomerProfilesReplicaResources",
+      "Effect" : "Allow",
+      "Action" : "kms:DescribeKey",
+      "Resource" : "arn:aws:kms:*:*:key/*",
+      "Condition" : {
+        "StringEquals" : {
+          "aws:ResourceAccount" : "${aws:PrincipalAccount}"
+        },
+        "StringLike" : {
+          "kms:ViaService" : "profile.*.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid" : "AllowKmsGrantCreationForCustomerProfilesDomain",
+      "Effect" : "Allow",
+      "Action" : "kms:CreateGrant",
+      "Resource" : "arn:aws:kms:*:*:key/*",
+      "Condition" : {
+        "Bool" : {
+          "kms:GrantIsForAWSResource" : "true"
+        },
+        "ForAllValues:StringEquals" : {
+          "kms:EncryptionContextKeys" : [
+            "aws:profile:domain"
+          ],
+          "kms:GrantOperations" : [
+            "Decrypt",
+            "GenerateDataKey",
+            "RetireGrant"
+          ]
+        },
+        "Null" : {
+          "kms:EncryptionContextKeys" : "false",
+          "kms:GrantOperations" : "false"
+        },
+        "StringEquals" : {
+          "aws:ResourceAccount" : "${aws:PrincipalAccount}",
+          "kms:GrantConstraintType" : "EncryptionContextEquals"
+        },
+        "StringLike" : {
+          "kms:ViaService" : "profile.*.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid" : "AllowKmsGrantCreationForCustomerProfilesAppFlow",
+      "Effect" : "Allow",
+      "Action" : "kms:CreateGrant",
+      "Resource" : "arn:aws:kms:*:*:key/*",
+      "Condition" : {
+        "Bool" : {
+          "kms:GrantIsForAWSResource" : "true"
+        },
+        "ForAllValues:StringEquals" : {
+          "kms:EncryptionContextKeys" : [
+            "aws:profile:domain"
+          ],
+          "kms:GrantOperations" : [
+            "Decrypt"
+          ]
+        },
+        "Null" : {
+          "kms:EncryptionContextKeys" : "false",
+          "kms:GrantOperations" : "false"
+        },
+        "StringEquals" : {
+          "aws:ResourceAccount" : "${aws:PrincipalAccount}",
+          "kms:GrantConstraintType" : "EncryptionContextSubset"
+        },
+        "StringLike" : {
+          "kms:ViaService" : "profile.*.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid" : "AllowKmsCryptoForCustomerProfilesReplicaResources",
+      "Effect" : "Allow",
+      "Action" : [
+        "kms:Decrypt",
+        "kms:GenerateDataKey"
+      ],
+      "Resource" : "arn:aws:kms:*:*:key/*",
+      "Condition" : {
+        "ForAllValues:StringEquals" : {
+          "kms:EncryptionContextKeys" : [
+            "aws:profile:domain"
+          ]
+        },
+        "Null" : {
+          "kms:EncryptionContextKeys" : "false"
+        },
+        "StringEquals" : {
+          "aws:ResourceAccount" : "${aws:PrincipalAccount}"
+        },
+        "StringLike" : {
+          "kms:ViaService" : "profile.*.amazonaws.com"
         }
       }
     }

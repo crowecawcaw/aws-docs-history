@@ -15,13 +15,13 @@ This policy is attached to a service-linked role that allows the service to perf
 <a name="AmazonRDSPreviewServiceRolePolicy-details"></a>
 + **Type**: Service-linked role policy 
 + **Creation time**: May 31, 2018, 18:02 UTC 
-+ **Edited time:** August 07, 2024, 01:02 UTC
++ **Edited time:** December 07, 2026, 21:17 UTC
 + **ARN**: `arn:aws:iam::aws:policy/aws-service-role/AmazonRDSPreviewServiceRolePolicy`
 
 ## Policy version
 <a name="AmazonRDSPreviewServiceRolePolicy-version"></a>
 
-**Policy version:** v9 (default)
+**Policy version:** v10 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -67,8 +67,14 @@ The policy's default version is the version that defines the permissions for the
         "ec2:DescribeVpcs",
         "ec2:DisassociateAddress",
         "ec2:ModifyNetworkInterfaceAttribute",
+        "ec2:ModifyVpcEndpoint",
         "ec2:ReleaseAddress",
-        "ec2:RevokeSecurityGroupIngress"
+        "ec2:RevokeSecurityGroupIngress",
+        "ec2:CreateVpcEndpoint",
+        "ec2:DescribeVpcEndpoints",
+        "ec2:DeleteVpcEndpoints",
+        "ec2:AssignPrivateIpAddresses",
+        "ec2:UnassignPrivateIpAddresses"
       ],
       "Resource" : "*"
     },

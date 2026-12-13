@@ -15,13 +15,13 @@ You can attach `AWSApplicationMigrationFullAccess` to your users, groups, and ro
 <a name="AWSApplicationMigrationFullAccess-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: April 07, 2021, 06:56 UTC 
-+ **Edited time:** November 09, 2026, 08:37 UTC
++ **Edited time:** December 08, 2026, 11:57 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AWSApplicationMigrationFullAccess`
 
 ## Policy version
 <a name="AWSApplicationMigrationFullAccess-version"></a>
 
-**Policy version:** v15 (default)
+**Policy version:** v16 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -327,16 +327,62 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
+      "Sid" : "FSxDescribeFileSystemsViaMgn",
+      "Effect" : "Allow",
+      "Action" : [
+        "fsx:DescribeFileSystems"
+      ],
+      "Resource" : "*",
+      "Condition" : {
+        "ForAnyValue:StringEquals" : {
+          "aws:CalledVia" : [
+            "mgn.amazonaws.com"
+          ]
+        }
+      }
+    },
+    {
       "Sid" : "FSxCreateVolume",
       "Effect" : "Allow",
       "Action" : "fsx:CreateVolume",
       "Resource" : [
-        "arn:aws:fsx:*:*:volume/*/*",
-        "arn:aws:fsx:*:*:storage-virtual-machine/*/*"
+        "arn:aws:fsx:*:*:volume/*/*"
       ],
       "Condition" : {
         "Null" : {
           "aws:RequestTag/AWSApplicationMigrationServiceManaged" : "false"
+        },
+        "ForAnyValue:StringEquals" : {
+          "aws:CalledVia" : [
+            "mgn.amazonaws.com"
+          ]
+        }
+      }
+    },
+    {
+      "Sid" : "FSxCreateVolumeSVM",
+      "Effect" : "Allow",
+      "Action" : "fsx:CreateVolume",
+      "Resource" : "arn:aws:fsx:*:*:storage-virtual-machine/*/*",
+      "Condition" : {
+        "ForAnyValue:StringEquals" : {
+          "aws:CalledVia" : [
+            "mgn.amazonaws.com"
+          ]
+        }
+      }
+    },
+    {
+      "Sid" : "FSxCreateVolumeCloneSource",
+      "Effect" : "Allow",
+      "Action" : "fsx:CreateVolume",
+      "Resource" : [
+        "arn:aws:fsx:*:*:volume/*/*",
+        "arn:aws:fsx:*:*:snapshot/*/*"
+      ],
+      "Condition" : {
+        "Null" : {
+          "aws:ResourceTag/AWSApplicationMigrationServiceManaged" : "false"
         },
         "ForAnyValue:StringEquals" : {
           "aws:CalledVia" : [

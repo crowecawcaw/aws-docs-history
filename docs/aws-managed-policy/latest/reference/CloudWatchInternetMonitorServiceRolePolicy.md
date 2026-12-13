@@ -15,13 +15,13 @@ This policy is attached to a service-linked role that allows the service to perf
 <a name="CloudWatchInternetMonitorServiceRolePolicy-details"></a>
 + **Type**: Service-linked role policy 
 + **Creation time**: November 27, 2022, 17:46 UTC 
-+ **Edited time:** July 20, 2023, 04:46 UTC
++ **Edited time:** December 08, 2026, 21:17 UTC
 + **ARN**: `arn:aws:iam::aws:policy/aws-service-role/CloudWatchInternetMonitorServiceRolePolicy`
 
 ## Policy version
 <a name="CloudWatchInternetMonitorServiceRolePolicy-version"></a>
 
-**Policy version:** v2 (default)
+**Policy version:** v3 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -38,6 +38,7 @@ The policy's default version is the version that defines the permissions for the
         "cloudfront:GetDistribution",
         "ec2:DescribeNetworkInterfaces",
         "ec2:DescribeVpcs",
+        "ec2:DescribeSecondaryNetworks",
         "elasticloadbalancing:DescribeLoadBalancers",
         "workspaces:DescribeWorkspaceDirectories"
       ],

@@ -15,13 +15,13 @@ You can attach `AWSAccountSettingsManagementRole` to your users, groups, and rol
 <a name="AWSAccountSettingsManagementRole-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: December 11, 2025, 17:49 UTC 
-+ **Edited time:** October 29, 2026, 17:37 UTC
++ **Edited time:** December 08, 2026, 21:27 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AWSAccountSettingsManagementRole`
 
 ## Policy version
 <a name="AWSAccountSettingsManagementRole-version"></a>
 
-**Policy version:** v12 (default)
+**Policy version:** v13 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -40,7 +40,8 @@ The policy's default version is the version that defines the permissions for the
         "account:GetAccountInformation",
         "account:CloseAccount",
         "account:SendPhoneNumberVerification",
-        "account:VerifyPhoneNumber"
+        "account:VerifyPhoneNumber",
+        "account:ReopenAccount"
       ],
       "Resource" : "*"
     },

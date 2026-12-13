@@ -15,13 +15,13 @@ You can attach `AWSManagedAccountUserEntitlementAccess` to your users, groups, a
 <a name="AWSManagedAccountUserEntitlementAccess-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: July 17, 2026, 21:42 UTC 
-+ **Edited time:** July 17, 2026, 21:42 UTC
++ **Edited time:** December 08, 2026, 15:07 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AWSManagedAccountUserEntitlementAccess`
 
 ## Policy version
 <a name="AWSManagedAccountUserEntitlementAccess-version"></a>
 
-**Policy version:** v1 (default)
+**Policy version:** v2 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -38,6 +38,7 @@ The policy's default version is the version that defines the permissions for the
       "identitystore:GetGroupId",
       "identitystore:GetUserId",
       "identitystore:CreateGroupMembership",
+      "identitystore:DescribeIdentityStore",
       "sso:ListInstances",
       "sso-directory:ListProvisioningTenants",
       "account-access:ListApplications",

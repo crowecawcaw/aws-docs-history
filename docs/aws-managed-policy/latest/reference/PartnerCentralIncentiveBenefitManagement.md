@@ -15,13 +15,13 @@ You can attach `PartnerCentralIncentiveBenefitManagement` to your users, groups,
 <a name="PartnerCentralIncentiveBenefitManagement-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: February 11, 2026, 16:42 UTC 
-+ **Edited time:** November 20, 2026, 04:37 UTC
++ **Edited time:** December 07, 2026, 18:17 UTC
 + **ARN**: `arn:aws:iam::aws:policy/PartnerCentralIncentiveBenefitManagement`
 
 ## Policy version
 <a name="PartnerCentralIncentiveBenefitManagement-version"></a>
 
-**Policy version:** v6 (default)
+**Policy version:** v7 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -43,6 +43,7 @@ The policy's default version is the version that defines the permissions for the
         "partnercentral:UpdateBenefitApplication",
         "partnercentral:SubmitBenefitApplication",
         "partnercentral:GetBenefitApplication",
+        "partnercentral:GetBenefitQualification",
         "partnercentral:CancelBenefitApplication",
         "partnercentral:RecallBenefitApplication",
         "partnercentral:ListBenefitApplications",

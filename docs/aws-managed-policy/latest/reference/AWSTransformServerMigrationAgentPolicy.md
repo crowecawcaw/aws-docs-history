@@ -15,13 +15,13 @@ You can attach `AWSTransformServerMigrationAgentPolicy` to your users, groups, a
 <a name="AWSTransformServerMigrationAgentPolicy-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: August 06, 2026, 15:27 UTC 
-+ **Edited time:** November 12, 2026, 06:37 UTC
++ **Edited time:** December 09, 2026, 07:57 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AWSTransformServerMigrationAgentPolicy`
 
 ## Policy version
 <a name="AWSTransformServerMigrationAgentPolicy-version"></a>
 
-**Policy version:** v4 (default)
+**Policy version:** v5 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -503,10 +503,7 @@ The policy's default version is the version that defines the permissions for the
       "Sid" : "FsxViaMgnCreateVolume",
       "Effect" : "Allow",
       "Action" : "fsx:CreateVolume",
-      "Resource" : [
-        "arn:aws:fsx:*:*:volume/*/*",
-        "arn:aws:fsx:*:*:storage-virtual-machine/*/*"
-      ],
+      "Resource" : "arn:aws:fsx:*:*:volume/*/*",
       "Condition" : {
         "ForAnyValue:StringEquals" : {
           "aws:CalledVia" : [
@@ -515,6 +512,46 @@ The policy's default version is the version that defines the permissions for the
         },
         "Null" : {
           "aws:RequestTag/AWSApplicationMigrationServiceManaged" : "false"
+        },
+        "StringEquals" : {
+          "aws:RequestedRegion" : "${aws:PrincipalTag/TargetRegion}",
+          "aws:ResourceAccount" : "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid" : "FsxViaMgnCreateVolumeSvm",
+      "Effect" : "Allow",
+      "Action" : "fsx:CreateVolume",
+      "Resource" : "arn:aws:fsx:*:*:storage-virtual-machine/*/*",
+      "Condition" : {
+        "ForAnyValue:StringEquals" : {
+          "aws:CalledVia" : [
+            "mgn.amazonaws.com"
+          ]
+        },
+        "StringEquals" : {
+          "aws:RequestedRegion" : "${aws:PrincipalTag/TargetRegion}",
+          "aws:ResourceAccount" : "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid" : "FsxViaMgnCreateVolumeCloneSource",
+      "Effect" : "Allow",
+      "Action" : "fsx:CreateVolume",
+      "Resource" : [
+        "arn:aws:fsx:*:*:volume/*/*",
+        "arn:aws:fsx:*:*:snapshot/*/*"
+      ],
+      "Condition" : {
+        "ForAnyValue:StringEquals" : {
+          "aws:CalledVia" : [
+            "mgn.amazonaws.com"
+          ]
+        },
+        "Null" : {
+          "aws:ResourceTag/AWSApplicationMigrationServiceManaged" : "false"
         },
         "StringEquals" : {
           "aws:RequestedRegion" : "${aws:PrincipalTag/TargetRegion}",
@@ -1142,6 +1179,39 @@ The policy's default version is the version that defines the permissions for the
         "StringEquals" : {
           "aws:RequestedRegion" : "${aws:PrincipalTag/TargetRegion}",
           "aws:ResourceAccount" : "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid" : "SsmViaAwsServiceImageParameterReadOnly",
+      "Effect" : "Allow",
+      "Action" : [
+        "ssm:GetParameters"
+      ],
+      "Resource" : "arn:aws:ssm:*:*:parameter/*",
+      "Condition" : {
+        "Bool" : {
+          "aws:ViaAWSService" : "true"
+        },
+        "StringEquals" : {
+          "aws:RequestedRegion" : "${aws:PrincipalTag/TargetRegion}",
+          "aws:ResourceAccount" : "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid" : "SsmViaAwsServicePublicImageParameterReadOnly",
+      "Effect" : "Allow",
+      "Action" : [
+        "ssm:GetParameters"
+      ],
+      "Resource" : "arn:aws:ssm:*::parameter/aws/service/*",
+      "Condition" : {
+        "Bool" : {
+          "aws:ViaAWSService" : "true"
+        },
+        "StringEquals" : {
+          "aws:RequestedRegion" : "${aws:PrincipalTag/TargetRegion}"
         }
       }
     },

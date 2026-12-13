@@ -15,13 +15,13 @@ This policy is attached to a service-linked role that allows the service to perf
 <a name="FMSServiceRolePolicy-details"></a>
 + **Type**: Service-linked role policy 
 + **Creation time**: March 28, 2018, 23:01 UTC 
-+ **Edited time:** April 06, 2026, 21:57 UTC
++ **Edited time:** December 08, 2026, 23:57 UTC
 + **ARN**: `arn:aws:iam::aws:policy/aws-service-role/FMSServiceRolePolicy`
 
 ## Policy version
 <a name="FMSServiceRolePolicy-version"></a>
 
-**Policy version:** v37 (default)
+**Policy version:** v38 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -372,14 +372,14 @@ The policy's default version is the version that defines the permissions for the
       "Action" : "ec2:CreateTags",
       "Resource" : "arn:aws:ec2:*:*:route-table/*",
       "Condition" : {
-        "StringEquals" : {
-          "ec2:CreateAction" : "CreateRouteTable"
-        },
         "ForAllValues:StringEquals" : {
           "aws:TagKeys" : [
             "Name",
             "FMManaged"
           ]
+        },
+        "StringEquals" : {
+          "ec2:CreateAction" : "CreateRouteTable"
         }
       }
     },
@@ -407,14 +407,14 @@ The policy's default version is the version that defines the permissions for the
         "arn:aws:ec2:*:*:vpc-endpoint/*"
       ],
       "Condition" : {
-        "StringEquals" : {
-          "ec2:CreateAction" : "CreateVpcEndpoint"
-        },
         "ForAllValues:StringEquals" : {
           "aws:TagKeys" : [
             "Name",
             "FMManaged"
           ]
+        },
+        "StringEquals" : {
+          "ec2:CreateAction" : "CreateVpcEndpoint"
         }
       }
     },
@@ -750,6 +750,44 @@ The policy's default version is the version that defines the permissions for the
         "ec2:CreateNetworkAcl"
       ],
       "Resource" : "*"
+    },
+    {
+      "Sid" : "KmsNetworkFirewallDescribe",
+      "Effect" : "Allow",
+      "Action" : "kms:DescribeKey",
+      "Resource" : "arn:aws:kms:*:*:key/*",
+      "Condition" : {
+        "StringLike" : {
+          "kms:ViaService" : "network-firewall.*.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid" : "KmsNetworkFirewallGrant",
+      "Effect" : "Allow",
+      "Action" : "kms:CreateGrant",
+      "Resource" : "arn:aws:kms:*:*:key/*",
+      "Condition" : {
+        "Bool" : {
+          "kms:GrantIsForAWSResource" : "true"
+        },
+        "ForAllValues:StringEquals" : {
+          "kms:EncryptionContextKeys" : [
+            "aws:network-firewall:resource-id"
+          ],
+          "kms:GrantOperations" : [
+            "Decrypt",
+            "GenerateDataKey",
+            "RetireGrant"
+          ]
+        },
+        "StringEquals" : {
+          "kms:GrantConstraintType" : "EncryptionContextSubset"
+        },
+        "StringLike" : {
+          "kms:ViaService" : "network-firewall.*.amazonaws.com"
+        }
+      }
     }
   ]
 }
