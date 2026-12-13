@@ -2,7 +2,9 @@
 
 # Verifying and troubleshooting the Amazon Business connector
 
-Test the buyer journey after you publish the storefront. If you use single sign-on (SSO), first set up storefront Security Assertion Markup Language (SAML) sign-in. Then activate Amazon Business SSO, and enter the SSO login URL in the connector. For SSO, use a buyer account that's assigned in your identity provider (IdP).
+This topic explains how to verify that the buyer journey for the Amazon Business connector works as expected, and how to troubleshoot common issues. If you use single sign-on (SSO), set up Security Assertion Markup Language (SAML) sign-in before you test. Verifying the journey confirms that buyers can sign in and complete purchases, so they aren't blocked after you publish your storefront. Common problems include SAML sign-in that isn't configured correctly, an incorrect SSO login URL, or a buyer account not assigned in your identity provider (IdP).
+
+Test the buyer journey after you publish the storefront. If you use SSO, first set up storefront SAML sign-in. Then activate Amazon Business SSO, and enter the SSO login URL in the connector. For SSO, use a buyer account that's assigned in your IdP.
 
 ## Verifying the buyer experience
 <a name="connector-amazon-business-verify-buyer"></a>

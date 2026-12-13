@@ -10,7 +10,7 @@ Before you start, make sure you have the following:
 
 Then follow these steps:
 
-1. **Sign up and onboard** – Create your user account and complete onboarding.
+1. **Sign up and onboard** – Create your user account and complete onboarding. If you got an invitation email, see [Setting up your organization from an invitation](getting-started-invitation.md).
 
 1. **Create an organization** – Your organization is your workspace. It holds your team, accounts, and storefronts. Invite people from the **Team** tab, and give each one an organization role. For more information about roles, see [Organization roles and permissions](managing-team-members.md).
 

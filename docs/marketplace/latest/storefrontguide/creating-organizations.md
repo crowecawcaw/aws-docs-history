@@ -4,6 +4,8 @@
 
 An organization is the top-level workspace that holds your cloud accounts, storefronts, and team. The **Organizations** page shows each organization that you belong to as a card with its name and domain. You also create new organizations there. To switch, use the organization selector in the header.
 
+If you got an invitation email, use it to set up your first organization. For the steps, see [Setting up your organization from an invitation](getting-started-invitation.md).
+
 ## To create an organization
 <a name="creating-organizations-create-organization"></a>
 

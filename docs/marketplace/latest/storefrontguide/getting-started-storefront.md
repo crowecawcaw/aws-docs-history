@@ -10,6 +10,7 @@ Before you begin using AWS Marketplace Storefront, make sure that you meet these
 + [Browser requirements](#getting-started-storefront-browser-requirements)
 + [Network requirements](#getting-started-storefront-network-requirements)
 + [Next steps](#getting-started-storefront-next-steps)
++ [Setting up your organization from an invitation](getting-started-invitation.md)
 + [Setting up a storefront to sell](getting-started-journey.md)
 + [Setting up a storefront for your organization's buyers](getting-started-buyers.md)
 
@@ -20,7 +21,7 @@ Some features depend on your AWS Marketplace Storefront subscription. To learn m
 <a name="getting-started-storefront-aws-requirements"></a>
 
 You need the following:
-+ An active AWS account.
++ An AWS account, to sell, resell, or buy in AWS Marketplace. You don't need one to set up your organization from an invitation. For more information, see [Setting up your organization from an invitation](getting-started-invitation.md).
 + (Optional) An AWS Marketplace seller account. You don't need one to create and deploy a storefront. With a seller account, you can add your own products, even ones with limited visibility. You can also make offers from your storefront. For more information about becoming a seller, see [Getting started as an AWS Marketplace seller](https://docs.aws.amazon.com/marketplace/latest/userguide/user-guide-for-sellers.html) in the AWS Marketplace Seller Guide, and [Account setup](marketplace-account-setup.md) in this guide.
 + (Optional, for organizations that buy) An AWS account to connect as a buyer account. Use it to review and accept private offers in AWS Marketplace Storefront. For more information about buyer accounts, see [To connect a buyer account](connecting-your-account.md#connecting-your-account-connect-buyer-account).
 
@@ -50,4 +51,4 @@ Your network must allow the following:
 ## Next steps
 <a name="getting-started-storefront-next-steps"></a>
 
-Follow the end-to-end path in [Setting up a storefront to sell](getting-started-journey.md). It takes you from signing up to a live storefront that buyers can visit. If your organization uses a storefront to buy, follow [Setting up a storefront for your organization's buyers](getting-started-buyers.md) instead.
+If you got an invitation email, start with [Setting up your organization from an invitation](getting-started-invitation.md). Otherwise, follow the end-to-end path in [Setting up a storefront to sell](getting-started-journey.md). It takes you from signing up to a live storefront that buyers can visit. If your organization uses a storefront to buy, follow [Setting up a storefront for your organization's buyers](getting-started-buyers.md) instead.
