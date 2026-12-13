@@ -8,11 +8,11 @@ AWS Certificate Manager exportable public certificates lets you provision, manag
 <a name="acm-exportable-certificates-benefits"></a>
 
 The following outlines benefits of ACM exportable public certificates:
-+ *Simplified Certificate Management*: Centrally manage certificates for all your resources with ACM.
-+ *Faster Certificate Issuance*: Access and use certificates in less time.
-+ *Automated Renewals*: ACM automatically handles certificate renewals and notifies you when new certificates are ready for deployment. For more information, see [Amazon EventBridge support for ACM](supported-events.md).
-+ *Cost Effective*: Pay only for the exportable public certificates you create.
-+ *Flexible Deployment*: Use certificates with any server or application that supports standard [SSL/TLS certificates](acm-concepts.md#concept-sslcert).
++ **Simplified Certificate Management**: Centrally manage certificates for all your resources with ACM.
++ **Faster Certificate Issuance**: Access and use certificates in less time.
++ **Automated Renewals**: ACM automatically handles certificate renewals and notifies you when new certificates are ready for deployment. For more information, see [Amazon EventBridge support for ACM](supported-events.md).
++ **Cost Effective**: Exportable public certificates are available at no additional charge.
++ **Flexible Deployment**: Use certificates with any server or application that supports standard [SSL/TLS certificates](acm-concepts.md#concept-sslcert).
 
 ## How ACM exportable public certificates works
 <a name="acm-exportable-certificates-how-it-works"></a>
@@ -48,7 +48,7 @@ The following are some ACM certificate limitations:
 ## Pricing
 <a name="acm-exportable-certificates-pricing"></a>
 
-You are subject to an additional charge for exportable public SSL/TLS certificates that you create with AWS Certificate Manager. For the latest ACM pricing information, see the [AWS Certificate Manager Service Pricing](https://aws.amazon.com/certificate-manager/pricing/) page on the AWS website.
+Exportable public SSL/TLS certificates that you create with AWS Certificate Manager are available at no additional charge, including when you renew them. For the latest ACM pricing information, see the [AWS Certificate Manager Service Pricing](https://aws.amazon.com/certificate-manager/pricing/) page on the AWS website.
 
 ## Best practices
 <a name="acm-exportable-certificates-best-practices"></a>

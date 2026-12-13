@@ -12,14 +12,14 @@ You can request an Amazon N2 certificate with the [AWS Command Line Interface](h
    aws acm request-certificate \
        --domain-name {{service.example.com}} \
        --validation-method DNS \
-       --key-algorithm EC_prime256v1 \
+       --key-algorithm EC_secp384r1 \
        --root-hierarchy-type N2_AMAZON_MANAGED \
        --certificate-usage CLIENT_AND_SERVER_AUTH
    ```
 
    The command uses the following parameters:
    + `--validation-method DNS`: required. Amazon N2 certificates support DNS validation only.
-   + `--key-algorithm`: `RSA_2048`, `EC_prime256v1`, or `EC_secp384r1`. For more information, see [Key algorithms](acm-amazon-n2-characteristics.md#amazon-n2-algorithms).
+   + `--key-algorithm`: `RSA_2048` or `EC_secp384r1`. For more information, see [Key algorithms](acm-amazon-n2-characteristics.md#amazon-n2-algorithms).
    + `--root-hierarchy-type`: `N2_AMAZON_MANAGED` chains to the Amazon N2 roots. `N2_SFG2_AMAZON_MANAGED` chains to the Starfield Services Root Certificate Authority - G2 (SFG2). To choose, see [Compare the Amazon N2 certificates root hierarchies](acm-amazon-n2-certificates.md#acm-amazon-n2-hierarchy-comparison).
    + `--certificate-usage`: optional. `CLIENT_AND_SERVER_AUTH` is the default. To issue a certificate that authenticates only a client, specify `CLIENT_AUTH_ONLY`, which is available only with `N2_AMAZON_MANAGED`.
 

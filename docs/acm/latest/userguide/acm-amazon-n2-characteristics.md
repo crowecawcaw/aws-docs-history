@@ -17,9 +17,7 @@ Every Amazon N2 certificate can authenticate a client. With `CLIENT_AND_SERVER_A
 **Key algorithms**  <a name="amazon-n2-algorithms-term"></a>
 ACM issues Amazon N2 certificates with the following key algorithms.  
 + RSA 2048 bit (`RSA_2048`)
-+ ECDSA 256 bit (`EC_prime256v1`)
 + ECDSA 384 bit (`EC_secp384r1`)
-[Imported certificates](import-certificate.md) also support RSA 3072 bit, RSA 4096 bit, and ECDSA 521 bit keys. For a comparison of RSA and ECDSA key sizes at equivalent security strengths, see [Key algorithms](acm-certificate-characteristics.md#algorithms).
 
 **Domain validation**  <a name="amazon-n2-validation-term"></a>
 Amazon N2 certificates support DNS validation only. Set `ValidationMethod` to `DNS` and create the CNAME record that ACM provides. For more information, see [AWS Certificate Manager DNS validation](dns-validation.md).  

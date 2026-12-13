@@ -2,7 +2,9 @@
 
 # Responding to an event with a Lambda function
 
-This procedure demonstrates how to use AWS Lambda to listen on Amazon EventBridge, create notifications with Amazon Simple Notification Service (SNS), and publish findings to AWS Security Hub CSPM, providing visibility to administrators and security teams. <a name="lambda-setup"></a>
+This procedure demonstrates how to use AWS Lambda to listen on Amazon EventBridge, create notifications with Amazon Simple Notification Service (SNS), and publish findings to AWS Security Hub CSPM, providing visibility to administrators and security teams. 
+
+<a name="lambda-setup"></a>
 
 **To set up a Lambda function and IAM role**
 

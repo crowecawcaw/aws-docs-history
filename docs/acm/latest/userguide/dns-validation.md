@@ -93,7 +93,9 @@ Validation will fail in this case. Consequently, you should try to determine in 
 ## Setting up DNS validation
 <a name="setting-up-dns-validation"></a>
 
-This section describes how to configure a public certificate to use DNS validation.<a name="dns-validation-console"></a>
+This section describes how to configure a public certificate to use DNS validation.
+
+<a name="dns-validation-console"></a>
 
 **To set up DNS validation in the console**
 **Note**  

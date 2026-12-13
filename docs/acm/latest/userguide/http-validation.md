@@ -66,7 +66,9 @@ You need to configure your web server or CloudFront distribution to redirect req
 ## Setting up HTTP validation
 <a name="setting-up-http-validation"></a>
 
-ACM uses HTTP validation to verify your domain ownership when issuing public SSL/TLS certificates for use with CloudFront. This section describes how to configure a public certificate to use HTTP validation.<a name="http-validation-console"></a>
+ACM uses HTTP validation to verify your domain ownership when issuing public SSL/TLS certificates for use with CloudFront. This section describes how to configure a public certificate to use HTTP validation.
+
+<a name="http-validation-console"></a>
 
 **To set up HTTP validation in the console**
 **Note**  

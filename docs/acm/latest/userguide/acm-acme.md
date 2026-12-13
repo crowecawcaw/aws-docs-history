@@ -4,6 +4,10 @@
 
 AWS Certificate Manager (ACM) supports the Automated Certificate Management Environment (ACME) protocol, an industry-standard method for automating certificate issuance and lifecycle management. With ACME certificate automation, you can issue publicly trusted certificates for workloads running on customer-managed infrastructure such as on-premises servers, Kubernetes clusters, and hybrid environments.
 
+**ECDSA P-256 certificate support is ending**  
+Starting January 6, 2027, ACM ACME rejects all Elliptic Curve Digital Signature Algorithm (ECDSA) P-256 certificate requests, including renewals. Before that date, configure your ACME client to request ECDSA P-384 certificates.  
+For instructions on switching your ACME client to ECDSA P-384, see [Switch your ACME client to ECDSA P-384 certificates](acm-acme-issuance.md#acm-acme-p256-migration).
+
 **Topics**
 + [What is ACME?](#acm-acme-what-is)
 + [How ACME works with ACM](#acm-acme-how-it-works)

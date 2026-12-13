@@ -1,6 +1,7 @@
 
 
 # Migrating a certificate (console or AWS CLI)
+
 <a name="email-to-dns-console-procedure"></a>
 
 **To migrate a certificate from email to DNS validation (console)**
@@ -22,7 +23,9 @@ The exact label of the migration action in the console might vary. Look for the 
 1. Monitor the certificate's domain validation status on the certificate details page. Migration completes after ACM verifies all CNAME records.
 
 **Tip**  
-To migrate multiple certificates at the same time, select more than one certificate from the certificate list and then choose **Migrate to DNS validation**.<a name="email-to-dns-cli-procedure"></a>
+To migrate multiple certificates at the same time, select more than one certificate from the certificate list and then choose **Migrate to DNS validation**.
+
+<a name="email-to-dns-cli-procedure"></a>
 
 **To migrate a certificate from email to DNS validation (AWS CLI)**
 

@@ -136,3 +136,12 @@ Certbot auto-renewal example (typically configured automatically during Certbot 
 ```bash
 certbot renew --quiet
 ```
+
+### Switch your ACME client to ECDSA P-384 certificates
+<a name="acm-acme-p256-migration"></a>
+
+To request ECDSA P-384 certificates, set the key type or curve option in your ACME client. For the option name, see your client's documentation.
+
+For example, the default key type that Certbot requests depends on the version:
++ Certbot 2.0–5.10 requests ECDSA P-256 certificates by default.
++ Certbot 5.11.0 and later requests ECDSA P-384 certificates by default. After you upgrade, renewals switch to ECDSA P-384 automatically, unless you pinned ECDSA P-256 with the `--elliptic-curve secp256r1` or `--reuse-key` option.

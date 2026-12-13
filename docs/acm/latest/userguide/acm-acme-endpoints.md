@@ -29,8 +29,8 @@ By default, an ACME account contains no identifying information. The contact fie
 `PublicCertificateAuthority`: Opts the endpoint in to issuing publicly trusted (WebPKI) certificates from Amazon Trust Services. You do not specify a particular CA; this field declares that the endpoint is associated with public certificate issuance.
 
 `AllowedKeyAlgorithms`  
-`RSA_2048`, `EC_prime256v1`, `EC_secp384r1`: Adds an enforcement layer to the endpoint. If a certificate request contains an embedded public key whose algorithm does not match one of the allowed algorithms, the endpoint rejects the request. When you don't set `AllowedKeyAlgorithms`, the endpoint applies no key algorithm enforcement.  
-In the console, these algorithms appear as **Certificate key types**: `EC_prime256v1` is **ECDSA P-256**, `RSA_2048` is **RSA 2048**, and `EC_secp384r1` is **ECDSA P-384**.
+`RSA_2048`, `EC_secp384r1`: Adds an enforcement layer to the endpoint. If a certificate request contains an embedded public key whose algorithm does not match one of the allowed algorithms, the endpoint rejects the request. When you don't set `AllowedKeyAlgorithms`, the endpoint applies no key algorithm enforcement.  
+In the console, these algorithms appear as **Certificate key types**: `RSA_2048` is **RSA 2048**, and `EC_secp384r1` is **ECDSA P-384**.
 
 `CertificateTags`  
 Tags that ACM automatically attaches to every certificate issued through this endpoint. Use certificate tags to organize certificates, track costs, or control access to certificates issued through ACME. In the console, these appear as **Certificate tags**, separate from the **Tags** applied to the endpoint resource itself.
@@ -71,7 +71,7 @@ You can create an ACME endpoint by using the ACM console or the AWS CLI.
 
 1. Note that **Certificate type** is **Public**. The endpoint issues publicly trusted certificates from Amazon Trust Services.
 
-1. For **Certificate key types**, select at least one key algorithm: **ECDSA P-256** (default), **RSA 2048**, or **ECDSA P-384**.
+1. For **Certificate key types**, select at least one key algorithm: **RSA 2048** or **ECDSA P-384**.
 
 1. (Optional) Under **Domains**, add one or more domains to validate for this endpoint. You can also add domains later from the endpoint details page. For more information, see [ACME domain validation](acm-acme-domain-validation.md).
 
@@ -94,7 +94,7 @@ aws acm create-acme-endpoint \
     --contact REQUIRED \
     --certificate-authority '{
         "PublicCertificateAuthority": {
-            "AllowedKeyAlgorithms": ["RSA_2048", "EC_prime256v1", "EC_secp384r1"]
+            "AllowedKeyAlgorithms": ["RSA_2048", "EC_secp384r1"]
         }
     }'
 ```
@@ -128,7 +128,6 @@ The following shows an example response. The `EndpointUrl` is the ACME directory
             "PublicCertificateAuthority": {
                 "AllowedKeyAlgorithms": [
                     "RSA_2048",
-                    "EC_prime256v1",
                     "EC_secp384r1"
                 ]
             }

@@ -209,33 +209,15 @@ In certificate inventory, a certificate series is the set of certificates that o
 ## Certificate Transparency Logging
 <a name="concept-transparency"></a>
 
-To guard against SSL/TLS certificates that are issued by mistake or by a compromised CA, some browsers require that public certificates issued for your domain be recorded in a certificate transparency log. The domain name is recorded. The private key is not. Certificates that are not logged typically generate an error in the browser. 
+To guard against SSL/TLS certificates that are issued by mistake or by a compromised CA, some browsers require that public certificates issued for your domain be recorded in a certificate transparency log. The domain name is recorded and publicly searchable. Do not include sensitive information in ACM-issued public certificates. Certificates that are not logged typically generate an error in the browser. 
 
-You can monitor the logs to make sure that only certificates you have authorized have been issued for your domain. You can use a service such as [Certificate Search](https://crt.sh/) to check the logs. 
+You can monitor the logs to make sure that only certificates you have authorized have been issued for your domain. You can use a public service such as [Certificate Search](https://crt.sh/) to check the logs. 
 
-Before the Amazon CA issues a publicly trusted SSL/TLS certificate for your domain, it submits the certificate to at least three certificate transparency log servers. These servers add the certificate to their public databases and return a signed certificate timestamp (SCT) to the Amazon CA. The CA then embeds the SCT in the certificate, signs the certificate, and issues it to you. The timestamps are included with other X.509 extensions. 
+Before the Amazon CA issues a publicly trusted SSL/TLS certificate for your domain, it submits the certificate to certificate transparency log servers as required. These servers add the certificate to their public databases and return a signed certificate timestamp (SCT) to the Amazon CA. The CA then embeds the SCT in the certificate, signs the certificate, and issues it to you. 
 
-```
- X509v3 extensions:
+All ACM public certificates are automatically recorded in certificate transparency logs. Per browser policy requirements, you cannot opt out of certificate transparency logging for public certificates. 
 
-   CT Precertificate SCTs:
-     Signed Certificate Timestamp:
-       Version   : v1(0)
-         Log ID    : {{BB:D9:DF:...8E:1E:D1:85}}
-         Timestamp : Apr 24 23:43:15.598 2018 GMT
-         Extensions: none
-         Signature : ecdsa-with-SHA256
-                     {{30:45:02:...18:CB:79:2F}}
-     Signed Certificate Timestamp:
-       Version   : v1(0)
-         Log ID    : {{87:75:BF:...A0:83:0F}}
-         Timestamp : Apr 24 23:43:15.565 2018 GMT
-         Extensions: none
-         Signature : ecdsa-with-SHA256
-                     {{30:45:02:...29:8F:6C}}
-```
-
-All ACM public certificates are automatically recorded in certificate transparency logs. Per browser policy requirements, you cannot opt out of certificate transparency logging. ACM does not record Amazon N2 certificates in certificate transparency logs. For more information, see [Certificate transparency logging](acm-amazon-n2-characteristics.md#amazon-n2-transparency). 
+ACM does not record Amazon N2 certificates in certificate transparency logs. For more information, see [Amazon N2 certificate transparency](acm-amazon-n2-characteristics.md#amazon-n2-transparency). 
 
 ## Delegated Administrator
 <a name="concept-delegated-administrator"></a>
