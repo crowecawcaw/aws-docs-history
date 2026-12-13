@@ -12,6 +12,8 @@
 
 The ASCP retrieves the Amazon EKS Pod Identity and exchanges it for an IAM role. You set permissions in an IAM policy for that IAM role. When the ASCP assumes the IAM role, it gets access to the parameters you authorized. Other containers can't access the parameters unless you also associate them with the IAM role. 
 
+If the parameters belong to another account, the ASCP can assume a role in that account instead of using the service account's role directly. For more information, see [Assume an IAM role to retrieve cross-account parameters with the ASCP](integrating_ascp_assume_role.md).
+
 **To grant your Amazon EKS Pod access to parameters in Parameter Store**
 
 1. Create a permissions policy that grants `ssm:GetParameters` and `ssm:DescribeParameters` permission to the parameters that the Pod needs to access. 

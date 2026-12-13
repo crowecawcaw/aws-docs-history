@@ -8,6 +8,8 @@ With the ASCP, you can store and manage your parameter in Parameter Store and th
 
 The ASCP offers two methods of authentication with Amazon EKS The first approach uses IAM Roles for Service Accounts (IRSA). The second approach uses Pod Identities. Each approach has its benefits and use cases.
 
+With either method, you can also have the ASCP assume another IAM role, such as a role in the account that owns the parameters, before it retrieves them. For more information, see [Assume an IAM role to retrieve cross-account parameters with the ASCP](integrating_ascp_assume_role.md).
+
 ## ASCP with IAM Roles for Service Accounts (IRSA)
 <a name="csi_driver_overview"></a>
 

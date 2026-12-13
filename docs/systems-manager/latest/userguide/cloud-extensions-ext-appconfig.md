@@ -32,7 +32,7 @@ The AWS AppConfig extension provides the following features:
 + **Resilience** – If a poll fails, the extension keeps serving the last configuration that it retrieved.
 + **Two read operations** – `GetConfiguration` returns the deployed configuration. `GetFlag` returns one feature flag, evaluated against a context that you send.
 + **Feature flag evaluation in the extension** – The extension evaluates variant rules and returns typed attribute values. Your application doesn't need to parse flag data.
-+ **Prefetch** – The extension can retrieve a list of configurations when it starts. The extension then answers the first request for each one from memory.
++ **Prefetch** – The extension can retrieve a list of configurations in the background after it starts. A request that arrives after the retrieval gets its answer from memory. A request that arrives before the retrieval finishes waits for it.
 
 ## Use cases
 <a name="cloud-extensions-ext-appconfig-use-cases"></a>

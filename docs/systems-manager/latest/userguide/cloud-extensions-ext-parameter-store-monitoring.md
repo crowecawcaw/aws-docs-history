@@ -2,7 +2,7 @@
 
 # Monitoring the Parameter Store extension in AWS Systems Manager Cloud Extensions
 
-The extension sends the standard Cloud Extensions metrics to CloudWatch. For the list of metrics and the steps to view them, see [CloudWatch metrics](cloud-extensions-monitoring.md#cloud-extensions-monitoring-cloudwatch-metrics). After you add the extension to a profile, check the logs of the extension in CloudWatch Logs after your next invocation.
+The extension sends its metrics to CloudWatch. For how to query the metrics and alarm on them, see [CloudWatch metrics](cloud-extensions-monitoring.md#cloud-extensions-monitoring-cloudwatch-metrics). After you add the extension to a profile, check the logs of the extension in CloudWatch Logs after your next invocation.
 
 **Topics**
 + [Cache metrics](#cloud-extensions-ext-parameter-store-monitoring-cache-metrics)
@@ -10,7 +10,7 @@ The extension sends the standard Cloud Extensions metrics to CloudWatch. For the
 ## Cache metrics
 <a name="cloud-extensions-ext-parameter-store-monitoring-cache-metrics"></a>
 
-The extension also sends the following metrics about its cache:
+The extension sends the following metrics about its cache. The metrics have the scope `cloudwatch.aws/parameterstore/cloudextensions` and the attributes `extension.name` and `extension.version`:
 
 
 | Metric | Type | Unit | Description | 

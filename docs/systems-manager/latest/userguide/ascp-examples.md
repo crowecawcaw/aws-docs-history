@@ -81,6 +81,9 @@ To prevent character substitution, enter the string `False`.
 + `"ipv6"`, `"IPv6"`, or `"IPV6"` – Force the use of Pod Identity Agent IPv6 endpoint
 + not specified – Use auto endpoint selection, trying IPv4 endpoint first and falling back to IPv6 endpoint if IPv4 fails
 
+**assumeRoleArn**  
+(Optional) The ARN of an IAM role that the ASCP assumes with the Pod's credentials before it retrieves the parameters, for example a role in the account that owns the parameters. Use the form `arn:aws:iam::{{account-id}}:role/{{role-name}}`, where {{account-id}} is the ID of the account that owns the role and {{role-name}} is the name of the role. Include the role's path if it has one. The role's trust policy must allow the Pod's role to assume it. For more information, see [Assume an IAM role to retrieve cross-account parameters with the ASCP](integrating_ascp_assume_role.md).
+
 **objects**  
 A string containing a YAML declaration of the secrets to be mounted. We recommend using a YAML multi-line string or pipe (\|) character.    
 **objectName**  
@@ -209,6 +212,25 @@ spec:
               objectAlias: dbusername
             - path: password
               objectAlias: dbpassword
+```
+
+#### Example: Assume a role in another account
+<a name="assume-role-cross-account"></a>
+
+This example shows how to mount the parameter {{MyParameter}} from account {{444455556666}} by assuming the {{ParameterReader}} role in that account. For the trust policy and permissions the two roles need, see [Assume an IAM role to retrieve cross-account parameters with the ASCP](integrating_ascp_assume_role.md).
+
+```yaml
+apiVersion: secrets-store.csi.x-k8s.io/v1
+kind: SecretProviderClass
+metadata:
+  name: {{aws-parameters-cross-account}}
+spec:
+  provider: aws
+  parameters:
+    region: us-east-2
+    assumeRoleArn: "arn:aws:iam::{{444455556666}}:role/{{ParameterReader}}"
+    objects: |
+      - objectName: "arn:aws:ssm:us-east-2:{{444455556666}}:parameter/{{MyParameter}}"
 ```
 
 #### Example: Failover configuration examples

@@ -12,7 +12,7 @@ Use the following practices to get fast, current parameter values from the Param
 
 1. **Encrypt SecureString parameters with your own key** – Use a customer managed AWS Key Management Service (AWS KMS) key for SecureString parameters. Store secrets in AWS Secrets Manager, not in Parameter Store.
 
-1. **Approve only the capabilities that you need** – Review the capabilities, and clear the capabilities that you don't need.
+1. **Scope the IAM execution role** – The extension requires its one capability, `parameterStoreRead`, so you can't clear it. Limit what the extension reads with the policy of the IAM execution role instead. Allow only the parameter paths and AWS KMS keys that your application reads.
 
 1. **Use parameter tags** – Tag parameters for organization and cost allocation.
 

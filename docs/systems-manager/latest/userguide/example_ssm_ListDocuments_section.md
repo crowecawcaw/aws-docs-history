@@ -1,8 +1,11 @@
 
 
-# Use `ListDocuments` with a CLI
+# Use `ListDocuments` with an AWS SDK or CLI
 
 The following code examples show how to use `ListDocuments`.
+
+Action examples are code excerpts from larger programs and must be run in context. You can see this action in context in the following code example: 
++  [Share documents with organizations](example_ssm_ShareDocuments_Scenario_section.md) 
 
 ------
 #### [ CLI ]
@@ -179,6 +182,45 @@ TargetType      :
 VersionName     :
 ```
 +  For API details, see [ListDocuments](https://docs.aws.amazon.com/powershell/v5/reference) in *AWS Tools for PowerShell Cmdlet Reference (V5)*. 
+
+------
+#### [ Python ]
+
+**SDK for Python (Boto3)**  
+ There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/python/example_code/ssm/scenarios/ssm_document_sharing#code-examples). 
+
+```python
+    def list_documents(
+        self,
+        filters: Optional[List[Dict[str, Any]]] = None,
+    ) -> List[Dict[str, Any]]:
+        """
+        Lists SSM documents in the current account and Region using pagination.
+
+        :param filters: Optional list of DocumentKeyValuesFilter objects.
+        :return: A list of document identifiers.
+        """
+        if filters is None:
+            filters = list()
+        try:
+            documents = list()
+            params = dict()
+            if filters:
+                params["Filters"] = filters
+            paginator = self.ssm_client.get_paginator("list_documents")
+            for page in paginator.paginate(**params):
+                documents.extend(page.get("DocumentIdentifiers", list()))
+            logger.info("Listed %d SSM document(s).", len(documents))
+            return documents
+        except ClientError as err:
+            if err.response["Error"]["Code"] == "InvalidFilterKey":
+                logger.error(
+                    "Invalid filter key. Supported keys: Owner, Name, "
+                    "PlatformTypes, DocumentType, TargetType."
+                )
+            raise
+```
++  For API details, see [ListDocuments](https://docs.aws.amazon.com/goto/boto3/ssm-2014-11-06/ListDocuments) in *AWS SDK for Python (Boto3) API Reference*. 
 
 ------
 

@@ -63,7 +63,7 @@ You can set up Cloud Extensions on the Systems Manager console, with the AWS CLI
 
 The setup has the following steps:
 
-1. **Install the runtime** – Add the runtime to your Lambda functions as a layer, or pull the container image for your containerized applications.
+1. **Install the runtime** – Add the runtime to your Lambda functions as a layer, or pull the container image for your containerized applications. For more information, see [Installing the AWS Systems Manager Cloud Extensions runtime](cloud-extensions-runtime.md).
 
 1. **Choose an extension** – Find the extension in the Extension catalog, or list the available extensions with the AWS CLI. Review the settings, capabilities, and interfaces that the extension declares.
 

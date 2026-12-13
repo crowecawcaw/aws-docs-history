@@ -60,7 +60,7 @@ The extension calls AWS AppConfig only to retrieve a configuration that isn't ca
 | `environment` | string | Yes | 1 to 64 characters | The name or ID of the environment. | 
 | `configuration` | string | Yes | 1 to 128 characters | The name or ID of a configuration profile of type `AWS.AppConfig.FeatureFlags`. | 
 | `flag` | string | Yes | 1 to 64 characters; matches `^[a-z][a-zA-Z\d_-]{0,63}$` | The key of the flag. | 
-| `context` | map of string to string | No | Up to 100 entries; keys and values up to 1,024 characters | The values that the variant rules of the flag are evaluated against, such as `{"country":"UK","tier":"gold"}`. Every value is a string. | 
+| `context` | map of string to string | No | Up to 100 entries; values up to 1,024 characters | The values that the variant rules of the flag are evaluated against, such as `{"country":"UK","tier":"gold"}`. Every value is a string. | 
 
 ## Response shapes
 <a name="cloud-extensions-ext-appconfig-using-response-shapes"></a>

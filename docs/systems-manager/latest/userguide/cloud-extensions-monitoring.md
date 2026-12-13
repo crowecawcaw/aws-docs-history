@@ -32,7 +32,7 @@ aws cloudextensions get-profile-entry \
   --identifier {{profile-entry-id}}
 ```
 
-The `effectiveSettings` field shows the setting values that the extension uses, including default values. The `approved` field shows the capabilities that you approved. The `inherited` field shows the profile defaults that apply to the entry.
+The `effectiveSettings` field shows the setting values that the extension uses, including default values. The `approvedCapabilities` field shows the capabilities that you approved. The `inherited` field shows the profile defaults that apply to the entry.
 
 ## Runtime logs
 <a name="cloud-extensions-monitoring-runtime-logs"></a>
@@ -48,8 +48,6 @@ At startup, the runtime logs the profile that it retrieved and the extensions th
 <a name="cloud-extensions-monitoring-where-to-find-the-logs"></a>
 + **Lambda** – The runtime writes its logs to the CloudWatch Logs log group of your function, `/aws/lambda/{{function-name}}`. The logs are JSON, with one event on each line.
 + **Containers** – The runtime writes its logs to the standard output of the container, as plain text. Use `docker logs`, or the log driver of your container platform.
-
-A log line that comes from an extension, instead of from the runtime, has `"source": "extension"`.
 
 To read the logs of a Lambda function, run the following command:
 
@@ -164,7 +162,7 @@ A steady rise in memory use can mean that a cache setting is too large for your 
 
 ## Troubleshooting with monitoring data
 <a name="cloud-extensions-monitoring-troubleshooting-with-monitoring-data"></a>
-+ **An extension doesn't start** – Check the runtime logs for `ERROR failed to load extension` messages, and check the `approved` and `effectiveSettings` fields of the profile entry.
++ **An extension doesn't start** – Check the runtime logs for errors about loading the extension, and check the `approvedCapabilities` and `effectiveSettings` fields of the profile entry.
 + **Slow responses** – Check the logs of the extension in CloudWatch Logs after your next invocation. Then check the cache metrics. A low hit ratio means that more requests reach the AWS service.
 + **High memory use** – Review the cache settings of the extension.
 

@@ -184,7 +184,7 @@ The following procedure describes how to use the Systems Manager console to crea
 
    For more information, see [Applying JSON attributes to targets when running a recipe](#apply-custom-json-attributes).
 
-1. For **Chef client version**, specify a Chef version. Valid values are `11` through `18`, or `None`. If you specify a number between `11` `18` (inclusive), Systems Manager installs the correct Chef client version on your target nodes. If you specify `None`, Systems Manager doesn't install the Chef client on target nodes before running the document's recipes.
+1. For **Chef client version**, specify a Chef version. Valid values are `11` through `18`, or `None`. If you specify a number between `12` and `18` (inclusive), Systems Manager installs the correct Chef client version on your target nodes. If you specify `None`, Systems Manager doesn't install the Chef client on target nodes before running the document's recipes. Installing Chef 11 isn't supported. If you specify `11`, Systems Manager uses the Chef client that's already installed on the node, the same as `None`.
 
 1. (Optional) For **Chef client arguments**, specify additional arguments that are supported for the version of Chef you're using. To learn more about supported arguments, run `chef-client -h` on a node that is running the Chef client.
 

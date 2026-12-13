@@ -266,7 +266,7 @@ On AlmaLinux, Red Hat Enterprise Linux, and Rocky Linux managed nodes, the patch
 
 1. If multiple versions of a patch are approved, the latest version is applied.
 
-1. The YUM update API (on RHEL 7) or the DNF update API (on AlmaLinux 8 and 9, RHEL 8, 9, and 10, and Rocky Linux 8, 9, and 10) is applied to approved patches according to the following rules:
+1. The YUM update API (on RHEL 7) or the DNF update API (on AlmaLinux 8, 9, and 10, RHEL 8, 9, and 10, and Rocky Linux 8, 9, and 10) is applied to approved patches according to the following rules:
 
     
 
@@ -302,7 +302,7 @@ For example, `dnf upgrade-minimal --security` installs the *minimal* versions of
      sudo yum update --security --bugfix -y
      ```
 
-     For AlmaLinux 8 and 9, RHEL 8, 9, and 10, and Rocky Linux 8, 9, and 10, the equivalent dnf command for this workflow is:
+     For AlmaLinux 8, 9, and 10, RHEL 8, 9, and 10, and Rocky Linux 8, 9, and 10, the equivalent dnf command for this workflow is:
 
      ```bash
      sudo dnf update --security --bugfix -y

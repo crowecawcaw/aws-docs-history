@@ -141,7 +141,7 @@ curl -sS -X POST http://localhost:5333/appconfig/ -H 'X-Amz-Target: AppConfig.Ge
 
 **Step 8. Cause error cases**
 
-The following commands need no setup. Each command uses `-i` to show the status and the `X-Amzn-Errortype` header.
+Each command uses `-i` to include the response headers in the output. The output blocks show only the status line, the `X-Amzn-Errortype` header, and the body. The real output also has the `Content-Type`, `x-amzn-RequestId`, `Date`, and `Content-Length` headers.
 
 A configuration profile that doesn't exist:
 
@@ -149,10 +149,20 @@ A configuration profile that doesn't exist:
 curl -sS -i -X POST http://localhost:5333/appconfig/ -H 'X-Amz-Target: AppConfig.GetConfiguration' -H 'Content-Type: application/x-amz-json-1.1' -d '{"application":"test-demo-app","environment":"demo","configuration":"no-such-profile"}'
 ```
 
+The following output appears when the IAM execution role allows every configuration profile in the environment, for example with `configuration/*` at the end of the resource ARN:
+
 ```
 HTTP/1.1 400 Bad Request
 X-Amzn-Errortype: ValidationException
 {"__type":"ValidationException","errors":[{"semanticError":{"problem":"RESOURCE_NOT_FOUND","item":"ConfigurationProfile"}}],"message":"ConfigurationProfile not found","reason":"FIELD_VALIDATION_FAILED"}
+```
+
+If the policy of the role names each configuration, as in [Required IAM permissions](cloud-extensions-ext-appconfig-prerequisites.md#cloud-extensions-ext-appconfig-prerequisites-required-iam-permissions), the output looks like the following instead:
+
+```
+HTTP/1.1 403 Forbidden
+X-Amzn-Errortype: AccessDeniedException
+{"__type":"AccessDeniedException","message":"User: arn:aws:sts::111122223333:assumed-role/AppConfigExtensionRole/{{session-name}} is not authorized to perform: appconfig:StartConfigurationSession on resource: arn:aws:appconfig:us-east-1:111122223333:application/{{application-id}}/environment/{{environment-id}}/configuration/no-such-profile because no identity-based policy allows the appconfig:StartConfigurationSession action","reason":"ACCESS_DENIED_BY_REMOTE"}
 ```
 
 A flag that doesn't exist:
@@ -227,4 +237,4 @@ X-Amzn-Errortype: ValidationException
 {"__type":"ValidationException","message":"No operation matches the request","reason":"UNKNOWN_OPERATION"}
 ```
 
-These examples don't show `AccessDeniedException` and `ThrottlingException`, because they need a restricted role or a throttled account.
+These examples don't show `ThrottlingException`, because it needs a throttled account.

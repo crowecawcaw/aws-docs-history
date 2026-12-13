@@ -49,7 +49,7 @@ Each capability has an ID and a definition. A capability also has a purpose that
 
 **AWS service calls**
 
-A request to call specific operations of specific AWS services. The definition maps each service name to a list of operation names. For example, the required capability of the Parameter Store extension, Call Parameter Store, names the `ssm` service and the `GetParameter` and `GetParameters` operations.
+A request to call specific operations of specific AWS services. The definition maps each service name to a list of operation names. For example, the required capability of the Parameter Store extension, `parameterStoreRead`, names the `ssm` service and the `GetParameter` and `GetParameters` operations.
 
 **File system access**
 
@@ -89,9 +89,9 @@ aws cloudextensions get-extension \
 
 1. Choose the **Capabilities** tab.
 
-The tab lists what the extension can do in your resources. Each capability shows its name, its scope, the settings that relate to it, and whether the extension requires it. For example, the Parameter Store Extension has the required capability Call Parameter Store, with the scope `ssm:GetParameter` and `ssm:GetParameters`. The usage guide on the extension page recommends that you review the capabilities that you approve for the extension.
+The tab lists what the extension can do in your resources. Each capability shows its purpose, its scope, the settings that relate to it, and whether the extension requires it, in the **Requirement** column. For example, the Parameter Store extension has one required capability. It makes HTTPS calls to Parameter Store to read parameter values by name, with the scope `ssm:GetParameter` and `ssm:GetParameters`. The usage guide on the extension page recommends that you review the capabilities that you approve for the extension.
 
-When you edit an extension in a profile, the **Capabilities summary** at the end of the page lists the capabilities that the extension requires. The list also includes the capabilities that your settings add. When you save, the console approves all of these capabilities. You don't approve each capability. The console shows the purpose and the scope of each capability, not its path. Some settings add a capability. For example, when you set **SSRF token source** to **File** for the Secrets Manager extension, the page shows **Adds capability: Read the SSRF token file**.
+When you edit an extension in a profile, the **Capabilities summary** at the end of the page lists the capabilities that the extension requires. The list also includes the capabilities that your settings add. When you save, the console approves all of these capabilities. You don't approve each capability. The console shows the purpose and the scope of each capability, not its path. The **Related settings** column shows the settings that add a capability.
 
 Check that:
 + The purpose of each capability matches the documented purpose of the extension.
@@ -111,7 +111,7 @@ aws cloudextensions update-profile-entry \
   --approve {{capability-path}} {{capability-path}}
 ```
 
-Capabilities that you approved earlier stay approved. To see the capabilities that you approved, run the `get-profile-entry` command and read the `approved` field of the output.
+Capabilities that you approved earlier stay approved. To see the capabilities that you approved, run the `get-profile-entry` command and read the `approvedCapabilities` field of the output.
 
 ### Least privilege
 <a name="cloud-extensions-security-least-privilege"></a>
@@ -173,7 +173,7 @@ On the console, you set the execution role for every extension in a profile on t
 
 1. Choose the **Runtime settings** tab, and then choose **Edit**.
 
-1. For **Execution role**, choose a role from the list. The list has the following items, in this order:
+1. For **Execution role**, choose a role from the list. To find a role, enter text in the search box at the top of the list. The list has the following items, in this order:
    + **Compute resource's role** – The default. Extensions use the role of the compute resource that they run in. For example, an extension in a Lambda function uses the execution role of the function.
    + The current role of the profile, if the role isn't in your account.
    + Every IAM role in your account. The console lists a role whose path Cloud Extensions can't use, but it disables the role and shows the reason.
@@ -192,19 +192,19 @@ Authentication controls how clients identify themselves when they call an extens
 
 You set authentication as an extension default of the profile, in `extensionDefaults.interfaceDefaults.http.authentication`.
 
-A client signs a request for the AWS Region that it runs in, with the signing name of the extension. The signing name is `appconfig` for the AWS AppConfig extension, `ssm` for the Parameter Store extension, and `secretsmanager` for the Secrets Manager extension. The runtime reads the Region and the service name from the credential scope of the request. When the signature doesn't match, the error names the expected service name.
+A client signs a request for the AWS Region that it runs in, with the signing name of the extension. The signing name is `appconfig` for the AWS AppConfig extension, `ssm` for the Parameter Store extension, and `secretsmanager` for the Secrets Manager extension. When a request is signed for another service and the signature doesn't match, the error message names the signing name that the extension expects.
 
 ### Default authentication
 <a name="cloud-extensions-security-default-authentication"></a>
 
-When you create a profile without specifying authentication, the profile uses `runtimeCredentials`. Cloud Extensions doesn't generate a key. A Lambda function or a container signs requests with the credentials that it already has, so you don't create, store, or hand out a key. Use runtime credentials unless the callers can't use the credentials of the runtime. To set runtime credentials, send `{"runtimeCredentials": {}}`. To turn authentication off, send `{"none": true}`. To reset the profile to runtime credentials, send an empty `authentication` object.
+When you create a profile without specifying authentication, the profile uses `runtimeCredentials`. Cloud Extensions doesn't generate a key. A Lambda function or a container signs requests with the credentials that it already has, so you don't create, store, or hand out a key. Use runtime credentials unless the callers can't use the credentials of the runtime. The application and the runtime must get the same credentials from their environment. The runtime can't verify credentials that are issued to each process separately, such as credentials from an assumed role or from an IAM Identity Center profile. To set runtime credentials, send `{"runtimeCredentials": {}}`. To turn authentication off, send `{"none": true}`.
 
 ### Using an extension key
 <a name="cloud-extensions-security-using-an-extension-key"></a>
 
 To use an extension key, set `extensionKey` as the authentication. An extension key has an access key ID and a secret key.
 
-The access key ID starts with `CXEK`, followed by 16 uppercase letters and numbers. Cloud Extensions generates the access key ID and ignores any value that you send for it. The access key ID stays the same when you update the profile.
+The access key ID starts with `CXEK`, followed by 16 uppercase letters and numbers. Cloud Extensions generates the access key ID and ignores any value that you send for it. The access key ID stays the same while the profile uses an extension key. When you switch a profile to an extension key from another kind of authentication, Cloud Extensions generates a new access key ID.
 
 If you set `extensionKey` without a secret key, Cloud Extensions generates the secret key. Cloud Extensions returns the secret key once, in the response of the `CreateProfile` or `UpdateProfile` call that sets the key. After that, `GetProfile` returns the access key ID, and it returns `************` in place of the secret key. If the secret key is a reference to a Secrets Manager secret, `GetProfile` returns the ARN of the secret.
 
@@ -229,17 +229,15 @@ aws cloudextensions update-profile \
   }'
 ```
 
-Don't send an empty `authentication` object to rotate the key. An empty `authentication` object resets the profile to runtime credentials.
-
 ### Changing the authentication settings on the console
 <a name="cloud-extensions-security-changing-the-authentication-settings-on-the-console"></a>
 
 On the **Runtime settings** tab of a profile, the console shows the authentication and the execution role. The authentication applies to every extension in the profile. You set authentication only for the profile. When you add or edit an extension, the console has no authentication field.
 
 The **Authentication** list has the following options:
-+ **IAM credentials** – The default. Callers sign requests with the credentials of the compute resource. This option sets runtime credentials.
-+ **Cloud Extensions access key** – Callers sign requests with an access key ID and a secret key for the profile. This option sets an extension key. Cloud Extensions generates the access key ID, and the access key ID stays the same when the secret changes.
-+ **None** – The extensions accept requests without authentication.
++ **IAM credentials** – The default. Callers sign requests with the credentials of the compute resource. This option sets runtime credentials. The application and the runtime must get the same credentials from their environment. The runtime can't verify credentials that are issued to each process separately, such as credentials from an assumed role or from an IAM Identity Center profile.
++ **Cloud Extensions access key** – Callers sign requests with an access key ID and a secret key for the profile. This option sets an extension key. Cloud Extensions generates the access key ID, and the access key ID stays the same when the secret changes. Use this option when your application and the runtime don't share credentials. For example, one runtime serves applications that have different IAM roles.
++ **None** – The extensions accept requests without authentication. Use this option only when untrusted code can't reach the runtime.
 
 **To change the authentication**
 
@@ -253,7 +251,7 @@ The **Authentication** list has the following options:
 
 1. For **Authentication**, choose **IAM credentials**, **Cloud Extensions access key**, or **None**.
 
-1. If you choose **Cloud Extensions access key**, choose a **Secret key** option:
+1. If you choose **Cloud Extensions access key**, choose a **Secret key** option. For a new access key, **Access key ID** shows **Generated when you save**.
    + **Generate secret** – The default for a new access key. Cloud Extensions generates a secret and shows it once, after you save.
    + **Use Secrets Manager secret** – Extensions read the secret from Secrets Manager. In the **Secret** list, choose a secret in your account and Region. The extensions need permission to read the secret. This is the recommended option.
    + **Enter secret** – Enter your own secret in **Secret value**. The value has 16 to 36 characters. Valid characters are a-z, A-Z, 0-9, and hyphens.
@@ -330,7 +328,6 @@ The IAM service prefix for the Cloud Extensions API is `cloudextensions`. The na
         "cloudextensions:GetProfile",
         "cloudextensions:UpdateProfile",
         "cloudextensions:DeleteProfile",
-        "cloudextensions:ListProfiles",
         "cloudextensions:CreateProfileEntry",
         "cloudextensions:GetProfileEntry",
         "cloudextensions:UpdateProfileEntry",
@@ -346,20 +343,25 @@ The IAM service prefix for the Cloud Extensions API is `cloudextensions`. The na
       "Effect": "Allow",
       "Action": [
         "cloudextensions:GetExtension",
-        "cloudextensions:ListExtensionVersions"
+        "cloudextensions:ListExtensionVersions",
+        "cloudextensions:CreateProfileEntry",
+        "cloudextensions:UpdateProfileEntry"
       ],
       "Resource": "arn:aws:cloudextensions::aws:extensions/*"
     },
     {
       "Effect": "Allow",
-      "Action": "cloudextensions:ListExtensions",
+      "Action": [
+        "cloudextensions:ListProfiles",
+        "cloudextensions:ListExtensions"
+      ],
       "Resource": "*"
     }
   ]
 }
 ```
 
-An extension ARN has no Region, and it has `aws` where an account ID is. For example, the ARN of the Secrets Manager extension is `arn:aws:cloudextensions::aws:extensions/aws:secretsmanager`. An extension version has no ARN of its own, so `ListExtensionVersions` uses the ARN of the extension. `ListExtensions` doesn't apply to one extension, so it uses `*`.
+An extension ARN has no Region, and it has `aws` where an account ID is. For example, the ARN of the Secrets Manager extension is `arn:aws:cloudextensions::aws:extensions/aws:secretsmanager`. An extension version has no ARN of its own, so `ListExtensionVersions` uses the ARN of the extension. `CreateProfileEntry` and `UpdateProfileEntry` apply to the profile entry and to the extension of the entry, so the policy allows them on both ARNs. `ListProfiles` and `ListExtensions` don't apply to one resource, so they use `*`.
 
 The `TagResource`, `UntagResource`, and `ListTagsForResource` operations manage tags on profiles and profile entries.
 
@@ -400,7 +402,7 @@ For the actions, resources, and condition keys of AWS services, see [Actions, re
 
 A profile entry controls which code runs in your environment and which capabilities that code can use. Use IAM policies to limit who can create, update, and delete profile entries.
 
-If a resource doesn't exist or you don't have permission to access the resource, the API returns the same `ResourceNotFoundException` error.
+If a resource doesn't exist, the API returns `ResourceNotFoundException`. If you don't have permission, the API returns `AccessDeniedException`. For a profile name that doesn't exist, IAM evaluates the request on the resource `*`, so a policy that allows only profile ARNs returns `AccessDeniedException`.
 
 ## Integrity checks of extensions
 <a name="cloud-extensions-security-integrity-checks-of-extensions"></a>

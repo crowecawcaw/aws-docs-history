@@ -2,75 +2,75 @@
 
 # Installing the AWS Systems Manager Cloud Extensions runtime
 
-The Cloud Extensions runtime manages extension lifecycle, permissions, updates, and telemetry. AWS Systems Manager Cloud Extensions supports two installation methods: as an AWS Lambda extension, and as a container image from Amazon ECR. The Systems Manager console doesn't install the runtime. You install the runtime yourself, in each Lambda function or container that uses Cloud Extensions.
+The AWS Systems Manager Cloud Extensions runtime (aws-cloudx-rt) manages extension lifecycle, permissions, updates, and telemetry. Cloud Extensions supports two installation methods: as an AWS Lambda layer, and as a container image from Amazon ECR. The Systems Manager console doesn't install the runtime. You install the runtime yourself, in each Lambda function or container that uses Cloud Extensions.
 
 **Topics**
-+ [Install for Lambda functions](#cloud-extensions-runtime-install-for-lambda-functions)
-+ [Install for containers](#cloud-extensions-runtime-install-for-containers)
-+ [Configuration options](#cloud-extensions-runtime-configuration-options)
++ [Installing for Lambda functions](#cloud-extensions-runtime-installing-for-lambda-functions)
++ [Installing for containers](#cloud-extensions-runtime-installing-for-containers)
++ [Permissions for the runtime](#cloud-extensions-runtime-permissions-for-the-runtime)
++ [Configuring the runtime in Lambda](#cloud-extensions-runtime-configuring-the-runtime-in-lambda)
 + [Runtime behavior](#cloud-extensions-runtime-runtime-behavior)
 + [Next steps](#cloud-extensions-runtime-next-steps)
 
-## Install for Lambda functions
-<a name="cloud-extensions-runtime-install-for-lambda-functions"></a>
+## Installing for Lambda functions
+<a name="cloud-extensions-runtime-installing-for-lambda-functions"></a>
 
-AWS Systems Manager Cloud Extensions publishes its Lambda extension ARNs as public parameters in AWS Systems Manager Parameter Store. Use the ARN for your Lambda function's architecture.
+Cloud Extensions publishes the ARNs of its Lambda layers as public parameters in AWS Systems Manager Parameter Store. Use the ARN for the architecture of your Lambda function.
 
-### Step 1: Get the extension ARN
-<a name="cloud-extensions-runtime-step-1-get-the-extension-arn"></a>
+### Step 1: Getting the layer ARN
+<a name="cloud-extensions-runtime-step-1-getting-the-layer-arn"></a>
 
-For x86\_64 functions:
+For x86\_64 functions, run the following command:
 
 ```bash
 aws ssm get-parameter \
-  --name /aws/service/aws-cloudextensions/lambda-extension/amd64/latest \
+  --name /aws/service/aws-cloudextensions/lambda-layer-x86_64 \
   --query 'Parameter.Value' \
   --output text
 ```
 
-For arm64 functions:
+For arm64 functions, run the following command:
 
 ```bash
 aws ssm get-parameter \
-  --name /aws/service/aws-cloudextensions/lambda-extension/arm64/latest \
+  --name /aws/service/aws-cloudextensions/lambda-layer-arm64 \
   --query 'Parameter.Value' \
   --output text
 ```
 
-### Step 2: Add the extension to your function
-<a name="cloud-extensions-runtime-step-2-add-the-extension-to-your-function"></a>
+The parameter holds the ARN of the layer in the AWS Region that you query.
+
+### Step 2: Adding the layer to your function
+<a name="cloud-extensions-runtime-step-2-adding-the-layer-to-your-function"></a>
 
 Add the ARN as a layer on your Lambda function:
 
 ```bash
 aws lambda update-function-configuration \
   --function-name my-function \
-  --layers {{extension-arn}}
+  --layers {{layer-arn}}
 ```
 
-To add it at function creation:
+To add the layer when you create the function, run the following command:
 
 ```bash
 aws lambda create-function \
   --function-name my-function \
   --runtime python3.12 \
-  --role arn:aws:iam::123456789012:role/my-function-role \
+  --role arn:aws:iam::111122223333:role/my-function-role \
   --handler index.handler \
   --zip-file fileb://function.zip \
-  --layers {{extension-arn}}
+  --layers {{layer-arn}}
 ```
 
-### Step 3: Verify the extension is running
-<a name="cloud-extensions-runtime-step-3-verify-the-extension-is-running"></a>
+To choose the profile that the runtime loads, set the `AWS_CLOUDEXTENSIONS_PROFILE` environment variable of the function. For more information, see [Connecting profiles to your resources](cloud-extensions-profiles.md#cloud-extensions-profiles-connecting-profiles-to-your-resources).
 
-After your Lambda function invokes, check the logs for startup messages from the runtime:
+### Step 3: Verifying that the runtime is running
+<a name="cloud-extensions-runtime-step-3-verifying-that-the-runtime-is-running"></a>
 
-```
-INFO starting version=1.0.430
-INFO serving http addr=localhost:5333
-INFO retrieved profile from service profile=my-application profileId=3jzf0v5xs4m
-INFO profile loaded extensions=1
-```
+The layer installs the runtime in your function at `/opt/extensions/aws-cloudx-rt`. Lambda starts the runtime as an extension when it starts an execution environment.
+
+After you invoke your Lambda function, check the logs of the function. The line `EXTENSION Name: aws-cloudx-rt` shows that Lambda started the runtime. The startup messages from the runtime show that it retrieved the profile and loaded the extensions.
 
 ### Infrastructure as code
 <a name="cloud-extensions-runtime-infrastructure-as-code"></a>
@@ -92,8 +92,28 @@ Resources:
             return {"statusCode": 200}
       Layers:
         - !Sub
-          - "{{resolve:ssm:/aws/service/aws-cloudextensions/lambda-extension/amd64/latest}}"
+          - "{{resolve:ssm:/aws/service/aws-cloudextensions/lambda-layer-x86_64}}"
           - {}
+  MyFunctionRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: "2012-10-17"
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      ManagedPolicyArns:
+        - arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole
+      Policies:
+        - PolicyName: CloudExtensionsSyncState
+          PolicyDocument:
+            Version: "2012-10-17"
+            Statement:
+              - Effect: Allow
+                Action: cloudextensions:SyncState
+                Resource: "*"
 ```
 
 **AWS Cloud Development Kit (AWS CDK):**
@@ -101,174 +121,85 @@ Resources:
 ```typescript
 import * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as ssm from 'aws-cdk-lib/aws-ssm';
-const extensionArn = ssm.StringParameter.valueForStringParameter(
+const layerArn = ssm.StringParameter.valueForStringParameter(
   this,
-  '/aws/service/aws-cloudextensions/lambda-extension/amd64/latest'
+  '/aws/service/aws-cloudextensions/lambda-layer-x86_64'
 );
 const fn = new lambda.Function(this, 'MyFunction', {
   runtime: lambda.Runtime.PYTHON_3_12,
   handler: 'index.handler',
   code: lambda.Code.fromAsset('lambda'),
   layers: [
-    lambda.LayerVersion.fromLayerVersionArn(this, 'CloudExtensionsLayer', extensionArn)
+    lambda.LayerVersion.fromLayerVersionArn(this, 'CloudExtensionsLayer', layerArn)
   ],
 });
 ```
 
-## Install for containers
-<a name="cloud-extensions-runtime-install-for-containers"></a>
+## Installing for containers
+<a name="cloud-extensions-runtime-installing-for-containers"></a>
 
-For containerized applications, pull the Cloud Extensions runtime image from Amazon ECR and use it as a base image or sidecar.
+For containerized applications, pull the Cloud Extensions runtime image from Amazon ECR, and run it as a sidecar container.
 
-### Pull the runtime image
-<a name="cloud-extensions-runtime-pull-the-runtime-image"></a>
+### Pulling the runtime image
+<a name="cloud-extensions-runtime-pulling-the-runtime-image"></a>
 
 ```bash
-docker pull public.ecr.aws/aws-cloudextensions/runtime:1.x
+docker pull public.ecr.aws/aws-cloudextensions/cloudextensions-runtime:latest
 ```
 
-The image includes the Cloud Extensions runtime.
+The image includes the Cloud Extensions runtime (aws-cloudx-rt). The entrypoint of the image is the runtime. To pass options to the runtime, such as `--profile`, add them to the command of the container.
 
-### Use as a base image
-<a name="cloud-extensions-runtime-use-as-a-base-image"></a>
+### Using a sidecar container
+<a name="cloud-extensions-runtime-using-a-sidecar-container"></a>
 
-Add Cloud Extensions to your existing container by using it as a base image:
-
-```
-FROM public.ecr.aws/aws-cloudextensions/runtime:1.x AS runtime
-FROM your-base-image:latest
-# Copy the runtime binary from the Cloud Extensions image
-COPY --from=runtime {{runtime-binary-path}} {{runtime-binary-path}}
-# Start both the runtime and your application
-CMD aws-cloudx-rt run & exec /app/start.sh
-```
-
-### Use as a sidecar container
-<a name="cloud-extensions-runtime-use-as-a-sidecar-container"></a>
-
-For orchestrators that support sidecar containers, run the runtime alongside your application container:
-
-**Docker Compose example:**
+For orchestrators that support sidecar containers, run the runtime alongside your application container. The following Docker Compose example runs the runtime next to an application and loads the profile `my-application`:
 
 ```yaml
 services:
   app:
     image: my-app:latest
-    depends_on:
-      - cloud-extensions-runtime
-    environment:
-      - CLOUD_EXTENSIONS_ENDPOINT=http://localhost:5333
   cloud-extensions-runtime:
-    image: public.ecr.aws/aws-cloudextensions/runtime:1.x
+    image: public.ecr.aws/aws-cloudextensions/cloudextensions-runtime:latest
     network_mode: "service:app"
-    environment:
-      - AWS_REGION=us-east-1
+    command: ["--profile", "my-application"]
 ```
 
-## Configuration options
-<a name="cloud-extensions-runtime-configuration-options"></a>
+## Permissions for the runtime
+<a name="cloud-extensions-runtime-permissions-for-the-runtime"></a>
 
-The runtime accepts configuration through command-line flags or environment variables.
+The runtime retrieves the state of its profile with the credentials that it uses for AWS calls. Those credentials need the `cloudextensions:SyncState` action. For the policy, see [Permissions for the runtime](cloud-extensions-security.md#cloud-extensions-security-permissions-for-the-runtime).
 
-### HTTP endpoint
-<a name="cloud-extensions-runtime-http-endpoint"></a>
+## Configuring the runtime in Lambda
+<a name="cloud-extensions-runtime-configuring-the-runtime-in-lambda"></a>
 
-Host and port where extensions listen for requests:
-
-```bash
-aws-cloudx-rt run --http-host localhost --http-port 5333
-```
-
-**Default:** `localhost:5333`. To disable the HTTP endpoint, set `--http-port 0`.
-
-### Profile name
-<a name="cloud-extensions-runtime-profile-name"></a>
-
-Name of the Cloud Extensions profile to load:
-
-```bash
-aws-cloudx-rt run --profile my-profile
-```
-
-**Default:** `$default`
-
-### Poll interval
-<a name="cloud-extensions-runtime-poll-interval"></a>
-
-How often the runtime checks for profile updates:
-
-```bash
-aws-cloudx-rt run --poll-interval 45000ms
-```
-
-**Default:** `45000ms` (45 seconds)
-
-### Log level
-<a name="cloud-extensions-runtime-log-level"></a>
-
-Verbosity of runtime logs:
-
-```bash
-aws-cloudx-rt run --log-level info
-```
-
-**Values:** `debug`, `info`, `warn`, `error`, `none`. **Default:** `info`
-
-### Service region
-<a name="cloud-extensions-runtime-service-region"></a>
-
-AWS region for service calls:
-
-```bash
-aws-cloudx-rt run --service-region us-west-2
-```
-
-**Default:** Determined from instance metadata or AWS configuration.
-
-### Proxy configuration
-<a name="cloud-extensions-runtime-proxy-configuration"></a>
-
-Configure an HTTP or HTTPS proxy:
-
-```bash
-aws-cloudx-rt run --proxy-url https://proxy.example.com:8080
-```
-
-### Request timeout
-<a name="cloud-extensions-runtime-request-timeout"></a>
-
-Duration the runtime waits for AWS service responses:
-
-```bash
-aws-cloudx-rt run --request-timeout 15000ms
-```
-
-**Default:** `15000ms` (15 seconds)
+In Lambda, you configure the runtime with environment variables of the function. The following variables are the ones that most customers need:
++ `AWS_CLOUDEXTENSIONS_PROFILE` - The name or ID of the profile to load.
++ `AWS_CLOUDEXTENSIONS_LOG_LEVEL` - The verbosity of the runtime logs. The valid values are `debug`, `info`, `warn`, `error`, and `none`. The default is `info`.
 
 ## Runtime behavior
 <a name="cloud-extensions-runtime-runtime-behavior"></a>
 
-When the runtime starts:
+When the runtime starts, it takes the following actions:
 
-1. **Profile retrieval** – The runtime retrieves the configured profile from the Cloud Extensions service
+1. **Profile retrieval** – The runtime retrieves the configured profile from the Cloud Extensions service.
 
-1. **Extension loading** – The runtime loads each extension that you configured in the profile
+1. **Extension loading** – The runtime loads each extension that you configured in the profile.
 
-1. **HTTP routes** – The runtime registers HTTP routes for each extension at `localhost:5333/{{extension-path}}`
+1. **HTTP routes** – The runtime registers HTTP routes for each extension. In Lambda, the routes are at `localhost:5333/{{extension-path}}`.
 
-1. **Polling** – The runtime polls for profile changes every 45 seconds
+1. **Polling** – The runtime polls for profile changes every 45 seconds.
 
-1. **Automatic updates** – When you add, remove, or update extensions in the profile, the runtime applies the changes automatically
+1. **Automatic updates** – When you add, remove, or update extensions in the profile, the runtime applies the changes automatically.
 
 ### Profile synchronization
 <a name="cloud-extensions-runtime-profile-synchronization"></a>
 
-The runtime checks for profile updates every 45 seconds. When you add or remove an extension from the profile, or update extension configuration, the runtime applies those changes within one poll cycle without restarting.
+The runtime checks for profile updates every 45 seconds. When you add or remove an extension from the profile, or update extension configuration, the runtime applies those changes without restarting. In a container, a change applies within about 45 seconds. In Lambda, a change applies in the first invocation after the 45 seconds pass.
 
 ### Extension hash verification
 <a name="cloud-extensions-runtime-extension-hash-verification"></a>
 
-When loading extensions, the runtime verifies the extension hash. If a hash mismatch occurs, the runtime logs a warning, refetches the correct version from the service, and loads the updated extension.
+When the runtime loads an extension, it compares the SHA-256 hash of the extension with the hash in the profile state. If the hashes don't match, the runtime logs a warning, downloads the extension again, and loads the extension that matches. If the hash still doesn't match, the runtime doesn't load that version. For more information, see [Integrity checks of extensions](cloud-extensions-security.md#cloud-extensions-security-integrity-checks-of-extensions).
 
 ## Next steps
 <a name="cloud-extensions-runtime-next-steps"></a>

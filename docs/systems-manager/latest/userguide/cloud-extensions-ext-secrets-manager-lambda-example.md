@@ -2,12 +2,12 @@
 
 # Lambda function example for the Secrets Manager extension in AWS Systems Manager Cloud Extensions
 
-This example reads secrets from inside an AWS Lambda function. A Python function calls the query route and the path route on `localhost:5333`, signs each request with SigV4, and uses `refreshNow` and `versionStage`. It also shows the error responses for a request that isn't signed, a request with an `X-Forwarded-For` header, and a secret that doesn't exist.
+This example reads secrets from inside an AWS Lambda function. A Python function sends query requests and path requests to `localhost:5333`, signs each request with SigV4, and uses `refreshNow` and `versionStage`. It also shows the error responses for a request that isn't signed, a request with an `X-Forwarded-For` header, and a secret that doesn't exist.
 
 The function uses `urllib` for HTTP and `botocore` for signing. The Python runtime of Lambda includes `botocore`, so the function needs no layer other than the Cloud Extensions runtime.
 
 Before you begin, complete the following tasks:
-+ Install the Cloud Extensions runtime as a layer of your function. To choose the profile that the runtime loads, set the `AWS_CLOUDEXTENSIONS_PROFILE` environment variable of the function to the profile name or ID.
++ Install the Cloud Extensions runtime as a layer of your function. For the steps, see [Installing for Lambda functions](cloud-extensions-runtime.md#cloud-extensions-runtime-installing-for-lambda-functions). To choose the profile that the runtime loads, set the `AWS_CLOUDEXTENSIONS_PROFILE` environment variable of the function to the profile name or ID.
 + Add the Secrets Manager extension to that profile, and approve the `secretsmanager` capability. Because every caller signs with SigV4, set the **SSRF token header check** to off. For the steps, see [Adding the extension with the AWS CLI](cloud-extensions-ext-secrets-manager-add-to-profile.md#cloud-extensions-ext-secrets-manager-add-to-profile-adding-the-extension-with-the-aws-cli).
 + Use the `extensionKey` authentication for the profile, because this example signs requests with the access key ID and the secret key of the profile. Keep the secret key of the profile in a Secrets Manager secret. Note the ARN of the secret and the access key ID of the profile. For more information, see [Authentication](cloud-extensions-security.md#cloud-extensions-security-authentication).
 + Make sure that the IAM execution role of the extension allows `secretsmanager:GetSecretValue` and `secretsmanager:DescribeSecret` on `test-demo/*`. The role also needs `secretsmanager:GetSecretValue` on the secret that holds the secret key of the profile, because the role of the profile reads that secret. For the policy, see [Required IAM permissions](cloud-extensions-ext-secrets-manager-prerequisites.md#cloud-extensions-ext-secrets-manager-prerequisites-required-iam-permissions).
@@ -41,9 +41,9 @@ import boto3
 from botocore.auth import SigV4Auth
 from botocore.awsrequest import AWSRequest
 from botocore.credentials import Credentials
-# Use localhost, not 127.0.0.1. The runtime routes by host name.
-BASE_URL = "http://localhost:5333/secretsmanager"
-# The runtime verifies the Region and the service in the credential scope of the request.
+QUERY_URL = "http://localhost:5333/secretsmanager/get"
+PATH_URL = "http://localhost:5333/v1/"
+# Sign for the Region where the runtime runs, with the signing name of the extension.
 REGION = os.environ["AWS_REGION"]
 ACCESS_KEY_ID = os.environ["EXTENSION_ACCESS_KEY_ID"]
 SECRET_KEY_SECRET_ID = os.environ["EXTENSION_SECRET_KEY_SECRET_ID"]
@@ -61,9 +61,8 @@ class ExtensionError(Exception):
         super().__init__(f"{status} {error_type}: {body}")
         self.status = status
         self.error_type = error_type
-def call(path, params=None, sign=True, headers=None):
+def call(url, params=None, sign=True, headers=None):
     """Send a GET request to the extension, signed with SigV4, and return the response body."""
-    url = BASE_URL + path
     if params:
         url += "?" + urllib.parse.urlencode(params, quote_via=urllib.parse.quote)
     request = AWSRequest(method="GET", url=url, headers=dict(headers or {}))
@@ -80,11 +79,11 @@ def call(path, params=None, sign=True, headers=None):
             error.read().decode("utf-8"),
         ) from error
 def get_secret(secret_id, **options):
-    """Query route: GET /get?secretId=ID"""
-    return json.loads(call("/get", {"secretId": secret_id, **options}))
+    """Query request: GET /secretsmanager/get?secretId=ID"""
+    return json.loads(call(QUERY_URL, {"secretId": secret_id, **options}))
 def get_secret_by_path(secret_id, **options):
-    """Path route: GET /ID"""
-    return json.loads(call("/" + secret_id, options))
+    """Path request: GET /v1/ID"""
+    return json.loads(call(PATH_URL + secret_id, options))
 def summarize(secret):
     """Return the metadata and the user name. Never return or log a secret value."""
     value = json.loads(secret["SecretString"])
@@ -105,10 +104,10 @@ def step_refresh():
     return summarize(get_secret(SECRET_ID, refreshNow="true"))
 def step_errors():
     cases = {
-        "doesNotExist": lambda: call("/get", {"secretId": "test-demo/does-not-exist"}),
-        "missingSecretId": lambda: call("/get"),
-        "notSigned": lambda: call("/get", {"secretId": SECRET_ID}, sign=False),
-        "xForwardedFor": lambda: call("/get", {"secretId": SECRET_ID}, headers={"X-Forwarded-For": "203.0.113.10"}),
+        "doesNotExist": lambda: call(QUERY_URL, {"secretId": "test-demo/does-not-exist"}),
+        "missingSecretId": lambda: call(QUERY_URL),
+        "notSigned": lambda: call(QUERY_URL, {"secretId": SECRET_ID}, sign=False),
+        "xForwardedFor": lambda: call(QUERY_URL, {"secretId": SECRET_ID}, headers={"X-Forwarded-For": "203.0.113.10"}),
     }
     results = {}
     for label, run in cases.items():
@@ -140,7 +139,8 @@ def lambda_handler(event, context):
 The code works as follows:
 + `get_credentials` reads the secret key from Secrets Manager and combines it with the access key ID. The function reads both values from the environment variables `EXTENSION_SECRET_KEY_SECRET_ID` and `EXTENSION_ACCESS_KEY_ID`.
 + `call` builds the request, adds the SigV4 `Authorization` and `X-Amz-Date` headers with `SigV4Auth`, and sends the request with `urllib`. The request time must be within 5 seconds of the clock of the runtime.
-+ `get_secret` uses the query route, `GET /get?secretId=ID`. `get_secret_by_path` uses the path route, `GET /ID`. Both routes use the same cache.
++ `get_secret` sends a query request, `GET /secretsmanager/get?secretId=ID`, to the `workloadProvider` interface. `get_secret_by_path` sends a path request, `GET /v1/ID`, to the `vault` interface. Both kinds of request use the same cache.
++ `call` encodes the query parameters with `urllib.parse.quote`, which encodes `/` as `%2F`. When `botocore` signs the request, it encodes the query string the same way, so the URL matches the signature.
 + When the extension or the runtime returns an error, `call` raises an `ExtensionError` that holds the HTTP status and the `X-Amzn-Errortype` header. The handler reports the error and continues with the next step.
 + `summarize` returns the name, the version stages, the user name, and the length of the password. The function never returns or logs a secret value. Do the same in your own functions.
 
@@ -176,7 +176,7 @@ Description: Lambda function that reads secrets through the Cloud Extensions Sec
 Parameters:
   ExtensionLayerArn:
     Type: AWS::SSM::Parameter::Value<String>
-    Default: /aws/service/aws-cloudextensions/lambda-extension/amd64/latest
+    Default: /aws/service/aws-cloudextensions/lambda-layer-x86_64
     Description: Public parameter that holds the ARN of the Cloud Extensions Lambda extension for x86_64
   ExtensionAccessKeyId:
     Type: String
@@ -291,7 +291,7 @@ aws lambda invoke \
 cat response.json | jq
 ```
 
-The output of `jq` has one key for each step. The `query` and `path` steps return the same name, the user name `demo-user`, the stage `AWSCURRENT`, and the password length of the second version. The `previous` step returns the stage `AWSPREVIOUS` and the password length of the first version. The `errors` step holds the HTTP status and the error name of each case. The [Errors that the Secrets Manager extension in AWS Systems Manager Cloud Extensions returns](cloud-extensions-ext-secrets-manager-errors.md) lists the expected results. `notSigned` returns `401 MissingAuthenticationToken`, `xForwardedFor` and `missingSecretId` return `400 BadRequestException`, and `doesNotExist` returns the `ResourceNotFoundException` of Secrets Manager.
+The output of `jq` has one key for each step. The `query` and `path` steps return the same name, the user name `demo-user`, the stage `AWSCURRENT`, and the password length of the second version. The `previous` step returns the stage `AWSPREVIOUS` and the password length of the first version. The `errors` step holds the HTTP status and the error name of each case. The [Errors that the Secrets Manager extension in AWS Systems Manager Cloud Extensions returns](cloud-extensions-ext-secrets-manager-errors.md) lists the expected results. `notSigned` returns `403 AccessDeniedException`, `xForwardedFor` and `missingSecretId` return `400 BadRequestException`, and `doesNotExist` returns the `ResourceNotFoundException` of Secrets Manager.
 
 If the runtime isn't running in the function, the invocation fails with a `URLError` and the message `Connection refused`. Check that you attached the layer and that the runtime started.
 

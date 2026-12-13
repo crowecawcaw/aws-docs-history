@@ -71,7 +71,7 @@ A selector doesn't accept values such as `latest`.
 ### Setting the version policy
 <a name="cloud-extensions-updates-setting-the-version-policy"></a>
 
-To set the version policy when you add an extension to a profile, use the `--version-policy` option of the `create-profile-entry` command:
+The version numbers in the examples on this page show the format. To see the versions that you can use, run `list-extension-versions`. To set the version policy when you add an extension to a profile, use the `--version-policy` option of the `create-profile-entry` command:
 
 ```bash
 aws cloudextensions create-profile-entry \
@@ -200,7 +200,7 @@ The version policy applies to extensions. The runtime has its own update process
 
   ```bash
   aws ssm get-parameter \
-    --name /aws/service/aws-cloudextensions/lambda-extension/amd64/latest \
+    --name /aws/service/aws-cloudextensions/lambda-layer-x86_64 \
     --query 'Parameter.Value' \
     --output text
   aws lambda update-function-configuration \
@@ -240,7 +240,7 @@ Check the following causes:
 
 1. **The strategy is MANUAL** – A profile entry with the `MANUAL` strategy never moves to a new version on its own. Change the version selector.
 
-1. **The selector excludes the version** – A selector such as `1.2.x` doesn't match version `1.3.0`. List the versions that match the selector:
+1. **The selector excludes the version** – A selector such as `1.2.x` doesn't match version `1.3.0`. If no released version matches a selector, `list-extension-versions` returns `ResourceNotFoundException`. To list the versions that match the selector, run the following command:
 
    ```bash
    aws cloudextensions list-extension-versions \

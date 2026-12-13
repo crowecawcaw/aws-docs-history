@@ -31,11 +31,11 @@ Confirm that you used the ARN for the architecture of your function:
 ```bash
 # For x86_64 functions
 aws ssm get-parameter \
-  --name /aws/service/aws-cloudextensions/lambda-extension/amd64/latest \
+  --name /aws/service/aws-cloudextensions/lambda-layer-x86_64 \
   --query 'Parameter.Value' --output text
 # For arm64 functions
 aws ssm get-parameter \
-  --name /aws/service/aws-cloudextensions/lambda-extension/arm64/latest \
+  --name /aws/service/aws-cloudextensions/lambda-layer-arm64 \
   --query 'Parameter.Value' --output text
 ```
 
@@ -141,7 +141,7 @@ The request conflicts with the current state of a resource. The `conflict` field
 
 **HTTP status:** 402
 
-The request exceeds a quota for your account. The error includes the resource type, the resource ID, a service code, and a quota code. Use the service code and the quota code to look up the quota in Service Quotas. By default, an account can have 25 profiles. This quota isn't adjustable.
+The request exceeds a quota for your account. The error includes the resource type and the resource ID. For the quotas, see [Quotas for AWS Systems Manager Cloud Extensions](cloud-extensions-quotas.md). By default, an account can have 25 profiles. This quota isn't adjustable.
 
 ### ThrottlingException
 <a name="cloud-extensions-troubleshooting-throttlingexception"></a>
@@ -219,7 +219,7 @@ aws cloudextensions get-profile-entry \
   --identifier {{profile-entry-id}}
 ```
 
-Check the `versionPolicy`, `effectiveSettings`, and `approved` fields.
+Check the `versionPolicy`, `effectiveSettings`, and `approvedCapabilities` fields.
 
 ## Extension issues
 <a name="cloud-extensions-troubleshooting-extension-issues"></a>
@@ -242,7 +242,7 @@ Look in the runtime logs for messages that show that the runtime loaded the exte
    ```bash
    aws cloudextensions list-profile-entries \
      --profile-identifier my-application \
-     --extension-name parameterstore
+     --query "items[?extensionId=='aws:parameterstore']"
    ```
 
 1. **You didn't approve a capability**
@@ -256,7 +256,7 @@ Look in the runtime logs for messages that show that the runtime loaded the exte
    aws cloudextensions get-profile-entry \
      --profile-identifier my-application \
      --identifier {{profile-entry-id}} \
-     --query 'approved'
+     --query 'approvedCapabilities'
    ```
 
    Approve the missing capabilities:
@@ -288,7 +288,7 @@ Look in the runtime logs for messages that show that the runtime loaded the exte
 
 1. **The hash of an extension doesn't match**
 
-   The runtime checks the SHA-256 hash of each extension artifact against the hash in the profile state. When the hashes don't match, the runtime logs `cached extension hash mismatch; refetching` and downloads the extension again. If the hash still doesn't match, the runtime doesn't load that version. A running earlier version keeps running. If no earlier version runs, the extension stays unloaded, and calls to the extension fail. The runtime tries again at its later profile checks. Repeated mismatches indicate one of the following causes:
+   The runtime checks the SHA-256 hash of each extension artifact against the hash in the profile state. When the hashes don't match, the runtime logs a warning about the mismatch and downloads the extension again. If the hash still doesn't match, the runtime doesn't load that version. A running earlier version keeps running. If no earlier version runs, the extension stays unloaded, and calls to the extension fail. The runtime tries again at its later profile checks. Repeated mismatches indicate one of the following causes:
    + A corrupted extension download. Restart the runtime to retry.
    + Network tampering. Check the network path to AWS.
 
@@ -308,7 +308,7 @@ An extension call succeeds only when all of the following are true:
 aws cloudextensions get-profile-entry \
   --profile-identifier my-application \
   --identifier {{profile-entry-id}} \
-  --query 'approved'
+  --query 'approvedCapabilities'
 ```
 
 **Check the execution role:**
@@ -352,10 +352,13 @@ If authentication is off, test with `curl`:
 
 ```bash
 # Parameter Store extension
-curl "http://localhost:5333/parameterstore/parameter/value?name=/myapp/config/setting"
+curl -s http://localhost:5333/parameterstore \
+  -H "X-Amz-Target: AmazonSSM.GetParameter" \
+  -H "Content-Type: application/x-amz-json-1.1" \
+  -d '{"Name": "/myapp/config/setting"}'
 ```
 
-An unknown path returns an error response from the runtime, which confirms that the runtime is listening.
+An unknown path returns an error response from the runtime, which confirms that the runtime is listening. If the runtime has no profile to serve, the response is `502 BadGatewayException` with the reason `PROFILE_NOT_CONFIGURED` or `PROFILE_NOT_FOUND`. For the fix, see [Profile not loading](#cloud-extensions-troubleshooting-profile-not-loading).
 
 **Common causes:**
 

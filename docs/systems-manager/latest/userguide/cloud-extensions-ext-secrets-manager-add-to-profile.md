@@ -35,7 +35,7 @@ The page shows an overview of the extension, a usage guide, and tabs for the set
 
 1. On the **Extension catalog** tab, select **AWS Secrets Manager**, and then choose **Add to profile**.
 
-1. On the **Choose a profile** page, choose **Existing profile** and then choose the profile in **Profile**, or choose **New profile**. Choose **Next**.
+1. On the **Choose a profile** page, choose **Existing profile** and then choose the profile in **Profile**, or choose **New profile** and enter a **Name**, an optional **Description**, and optional tags. Choose **Next**. For a new profile, the wizard also has a **Set runtime settings** page after **Configure extension**, and its last page is **Review and create**.
 
 1. On the **Configure extension** page, under **Update method**, choose **Latest (recommended)** or **Specific version**.
 
@@ -77,12 +77,13 @@ For more information about the **Configure extension** page, see [Configuring an
    ```json
    {
      "security": {
+       "ssrfHeadersEnabled": true,
        "ssrfToken": "YOUR_SSRF_TOKEN"
      }
    }
    ```
 
-   For all options, see [Configuration options for the Secrets Manager extension in AWS Systems Manager Cloud Extensions](cloud-extensions-ext-secrets-manager-configuration.md).
+   When you update a profile entry, Cloud Extensions merges the settings that you send into the current settings. A key that you leave out keeps its value. To turn the check back on after you turned it off, send `"ssrfHeadersEnabled": true`, as in the preceding example. For all options, see [Configuration options for the Secrets Manager extension in AWS Systems Manager Cloud Extensions](cloud-extensions-ext-secrets-manager-configuration.md).
 
 1. Create a profile entry. You must approve the `secretsmanager` capability:
 
@@ -99,9 +100,9 @@ For more information about the **Configure extension** page, see [Configuring an
 
 1. Configure caller authentication. Use signed requests for all callers where you can. The default, `runtimeCredentials`, has callers sign requests with the credentials of the runtime. You can instead use an extension key, which has an access key ID and a secret key in the extension defaults of the profile. Use a Secrets Manager reference for the secret key of an extension key. For more information, see [Authentication](cloud-extensions-security.md#cloud-extensions-security-authentication).
 
-   The SSRF token check is for callers that send a token header instead of signing. If your callers can't sign, set caller authentication to `none` and keep the SSRF token check on.
+   The SSRF token check is for callers that send a token header instead of signing. If your callers can't sign, set caller authentication to `none` and keep the SSRF token check on. The SSRF token check applies only to query and path requests. With `none`, the runtime accepts requests to the `serviceSdk` interface without a signature or a token, so any process that can reach the runtime can read secrets through that interface.
 
-The runtime picks up profile changes within its poll interval, which is 45 seconds by default.
+The runtime checks for profile changes every 45 seconds. In Lambda, the runtime runs only during invocations, so a change applies in the first invocation after the 45 seconds pass. A new execution environment loads the current profile when it starts.
 
 ### Approving capabilities
 <a name="cloud-extensions-ext-secrets-manager-add-to-profile-approving-capabilities"></a>

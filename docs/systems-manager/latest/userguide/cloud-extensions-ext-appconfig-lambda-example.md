@@ -5,7 +5,7 @@
 The following example in Python reads a configuration and a feature flag through the extension in an AWS Lambda function. The function sends the same kinds of requests to `localhost:5333` as the examples in [HTTP client examples for the AWS AppConfig extension in AWS Systems Manager Cloud Extensions](cloud-extensions-ext-appconfig-http-examples.md). It uses only the Python standard library, so it needs no layer other than the Cloud Extensions runtime.
 
 Before you begin, complete the following tasks:
-+ Install the Cloud Extensions runtime as a layer of your function. To choose the profile that the runtime loads, set the `AWS_CLOUDEXTENSIONS_PROFILE` environment variable of the function to the profile name or ID.
++ Install the Cloud Extensions runtime as a layer of your function. For the steps, see [Installing for Lambda functions](cloud-extensions-runtime.md#cloud-extensions-runtime-installing-for-lambda-functions). To choose the profile that the runtime loads, set the `AWS_CLOUDEXTENSIONS_PROFILE` environment variable of the function to the profile name or ID.
 + Add the AWS AppConfig extension to that profile, with the extension identifier `aws:appconfig`, and approve the `appconfigdata` capability. For the steps, see [Adding the extension to a profile](cloud-extensions-ext-appconfig-add-to-profile.md#cloud-extensions-ext-appconfig-add-to-profile-adding-the-extension-to-a-profile).
 + Set the authentication of the profile to `none`, because the function sends no credentials. For the steps, see [Turning authentication off](cloud-extensions-security.md#cloud-extensions-security-turning-authentication-off).
 + Make sure that the IAM execution role of the extension allows `appconfig:StartConfigurationSession` and `appconfig:GetLatestConfiguration` on the configurations that the function reads. For the policy, see [Required IAM permissions](cloud-extensions-ext-appconfig-prerequisites.md#cloud-extensions-ext-appconfig-prerequisites-required-iam-permissions).
@@ -76,7 +76,7 @@ The code works as follows:
 
 **Create the function and its data with AWS CloudFormation**
 
-The following template creates the AWS AppConfig data that the function reads and the function with the runtime layer. The template also creates the IAM role of the function, which includes the permission to retrieve the profile. The template also creates a managed policy with the permissions that the extension needs. The data has an application named `appconfig-extension-lambda-demo` and an environment named `demo`. The data also has a freeform configuration profile named `service-settings`, a feature flag profile named `simple-flags`, and a deployment strategy that deploys at once. The `ExtensionLayerArn` parameter reads the public parameter that holds the ARN of the Lambda extension, so a stack update picks up the latest ARN. The `ProfileName` parameter sets the `AWS_CLOUDEXTENSIONS_PROFILE` environment variable of the function. The template uses the x86\_64 architecture. For arm64, set `Architectures` to `arm64` and use the `arm64` public parameter.
+The following template creates the AWS AppConfig data that the function reads and the function with the runtime layer. The template also creates the IAM role of the function, which includes the permission to retrieve the profile. The template also creates a managed policy with the permissions that the extension needs. The data has an application named `appconfig-extension-lambda-demo` and an environment named `demo`. The data also has a freeform configuration profile named `service-settings`, a feature flag profile named `simple-flags`, and a deployment strategy that deploys at once. The `ExtensionLayerArn` parameter reads the public parameter that holds the ARN of the Lambda extension, so a stack update picks up the latest ARN. The `ProfileName` parameter sets the `AWS_CLOUDEXTENSIONS_PROFILE` environment variable of the function. The template uses the x86\_64 architecture. For arm64, set `Architectures` to `arm64`, and set the default of `ExtensionLayerArn` to `/aws/service/aws-cloudextensions/lambda-layer-arm64`.
 
 Save the following template as `template.yaml`, and put `lambda_function.py` in a folder named `function` next to it:
 
@@ -86,7 +86,7 @@ Description: Lambda function that reads configuration through the Cloud Extensio
 Parameters:
   ExtensionLayerArn:
     Type: AWS::SSM::Parameter::Value<String>
-    Default: /aws/service/aws-cloudextensions/lambda-extension/amd64/latest
+    Default: /aws/service/aws-cloudextensions/lambda-layer-x86_64
     Description: Public parameter that holds the ARN of the Cloud Extensions Lambda extension for x86_64
   ProfileName:
     Type: String
@@ -266,7 +266,7 @@ The output looks like the following. The value of `revision` depends on the cont
 }
 ```
 
-The first request for a configuration waits for the extension to retrieve the configuration from AWS AppConfig. To retrieve the configurations when the extension starts, add them to the **Prefetch list**.
+The first request for a configuration waits for the extension to retrieve the configuration from AWS AppConfig. If you add the configurations to the **Prefetch list**, the extension retrieves them in the background after it starts. At a cold start, the first request of the first invocation can still wait. For more information, see [Polls in Lambda functions](cloud-extensions-ext-appconfig-how-it-works.md#cloud-extensions-ext-appconfig-how-it-works-polls-in-lambda-functions).
 
 If the runtime isn't running in the function, the invocation fails with a `URLError` and the message `Connection refused`. Check that you attached the layer and that the runtime started.
 

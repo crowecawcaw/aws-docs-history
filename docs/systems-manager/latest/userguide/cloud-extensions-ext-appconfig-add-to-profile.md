@@ -42,13 +42,13 @@ The usage guide recommends the following actions after you add the extension to 
 
 1. On the **Extension catalog** tab, select **AWS AppConfig**, and then choose **Add to profile**.
 
-1. On the **Choose a profile** page, choose **Existing profile** and then choose the profile in **Profile**, or choose **New profile**. Choose **Next**.
+1. On the **Choose a profile** page, choose **Existing profile** and then choose the profile in **Profile**, or choose **New profile** and enter a **Name**, an optional **Description**, and optional tags. Choose **Next**. For a new profile, the wizard also has a **Set runtime settings** page after **Configure extension**, and its last page is **Review and create**.
 
 1. On the **Configure extension** page, under **Update method**, choose **Latest (recommended)** or **Specific version**.
 
-1. Under **Settings**, enter the **Poll interval**, the **AWS region**, and the **Prefetch list**, or keep the default values.
+1. Under **Settings**, enter the **Poll interval (seconds)**, the **AWS region**, and the **Prefetch list**, or keep the default values.
 
-1. Review the **Capabilities summary**. The summary lists the capability that retrieves configuration data from AWS AppConfig. The console approves the capability when you add the extension. Choose **Next**.
+1. Review the **Capabilities summary**. The summary lists one capability, which retrieves deployed configuration data from AWS AppConfig, with the scope `appconfigdata:StartConfigurationSession` and `appconfigdata:GetLatestConfiguration`. The console approves the capability when you add the extension. Choose **Next**.
 
 1. On the **Review and add** page, choose **Add to profile**.
 
@@ -81,12 +81,8 @@ aws cloudextensions get-extension \
   --query 'configuration.capabilities'
 ```
 
-The extension declares one AWS service capability, `appconfigdata`. To use this extension, you must approve the capability on the profile entry. To approve the capability, pass its ID to the `--approve` option, as the `create-profile-entry` command in [Adding the extension with the AWS CLI](#cloud-extensions-ext-appconfig-add-to-profile-adding-the-extension-with-the-aws-cli) shows. The capability allows the AWS AppConfig Data operations `StartConfigurationSession` and `GetLatestConfiguration`. The extension uses the capability to make HTTPS calls to AWS AppConfig and retrieve deployed configurations.
+The extension declares one AWS service capability, `appconfigdata`. On the **Configure extension** page, the console shows the purpose of the capability: "Retrieve deployed configuration data from AWS AppConfig." The capability allows the AWS AppConfig Data operations `StartConfigurationSession` and `GetLatestConfiguration`. The extension uses the capability to make HTTPS calls to AWS AppConfig and retrieve deployed configurations.
 
-If you don't approve the capability, the extension can't call AWS AppConfig. Every request for a configuration that isn't cached returns the same error that the extension returns when it can't reach AWS AppConfig. The error looks like the following:
-
-```json
-{"__type":"InternalServerException","message":"Unable to call AWS AppConfig"}
-```
+The extension requires the capability, so you approve it when you add the extension to a profile. To approve the capability, pass its ID to the `--approve` option, as the `create-profile-entry` command in [Adding the extension with the AWS CLI](#cloud-extensions-ext-appconfig-add-to-profile-adding-the-extension-with-the-aws-cli) shows. If you leave out `--approve appconfigdata`, `create-profile-entry` fails with a `ValidationException`. The error has the reason `FIELD_VALIDATION_FAILED` and the problem `REQUIRED_CAPABILITY_REQUIRES_APPROVAL`. `update-profile-entry` fails with the same error if you try to remove the approval.
 
 For more information, see [Approving capabilities](cloud-extensions-profiles.md#cloud-extensions-profiles-approving-capabilities).

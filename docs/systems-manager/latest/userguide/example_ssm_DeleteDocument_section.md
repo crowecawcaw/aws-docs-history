@@ -4,6 +4,9 @@
 
 The following code examples show how to use `DeleteDocument`.
 
+Action examples are code excerpts from larger programs and must be run in context. You can see this action in context in the following code example: 
++  [Share documents with organizations](example_ssm_ShareDocuments_Scenario_section.md) 
+
 ------
 #### [ CLI ]
 

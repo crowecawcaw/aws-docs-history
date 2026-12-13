@@ -42,4 +42,6 @@ The AWS AppConfig extension needs an execution role with the following IAM permi
 
 The role needs both actions on each configuration that your application reads, in the AWS Region that the extension uses. Scope `Resource` to the configurations that the extension reads. Use `"*"` only for testing.
 
+With a policy that names each configuration, a request for a name that doesn't exist returns `AccessDeniedException` instead of `RESOURCE_NOT_FOUND`. For more information, see [A configuration isn't found](cloud-extensions-ext-appconfig-troubleshooting.md#cloud-extensions-ext-appconfig-troubleshooting-a-configuration-isnt-found).
+
 These permissions apply to the role that the extension uses. That role is the execution role of the profile entry. If the entry has no execution role, the extension uses the execution role of the profile. If neither has an execution role, the extension uses the credentials of the runtime.

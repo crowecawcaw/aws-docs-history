@@ -4,7 +4,7 @@
 
 Use the following practices to get secure, current secrets from the Secrets Manager extension.
 
-1. **Use signed requests for all callers where you can** – Signing with SigV4 is the main protection of the extension. The default authentication, runtime credentials, uses signed requests. Turn off the server-side request forgery (SSRF) token header check only if every caller signs. Keep the check on if the authentication of the profile is `none`.
+1. **Use signed requests for all callers where you can** – Signing with SigV4 is the main protection of the extension. The default authentication, runtime credentials, uses signed requests. Turn off the server-side request forgery (SSRF) token header check only if every caller signs. Keep the check on if the authentication of the profile is `none`. The check applies only to query and path requests. With `none`, the runtime accepts requests to the `serviceSdk` interface without a signature or a token.
 
 1. **Choose the cache TTL deliberately** – A longer time to live (TTL) makes fewer calls to Secrets Manager, and a shorter TTL returns changes sooner. Use `refreshNow` for a single read that must be current.
 

@@ -2,7 +2,7 @@
 
 # Configuration options for the Secrets Manager extension in AWS Systems Manager Cloud Extensions
 
-Configure the cache, security, and prefetch settings of the Secrets Manager extension in its profile entry. You set the settings as JSON with the `--settings` option of `create-profile-entry` or `update-profile-entry`. Cloud Extensions fills in default values. If a value is outside its range, the Cloud Extensions API rejects it when you create or update the profile entry. The extension refuses it when it starts or updates. The extension rejects unknown keys. On create, an extension with an unknown key doesn't load. On update, the extension keeps its previous settings. Valid changes apply without a restart.
+Configure the cache, security, and prefetch settings of the Secrets Manager extension in its profile entry. You set the settings as JSON with the `--settings` option of `create-profile-entry` or `update-profile-entry`. Cloud Extensions fills in default values. When you update a profile entry, Cloud Extensions merges the settings that you send into the current settings. A key that you leave out keeps its value. A key with the value `null` loses its value, so the default value applies again. If a value is outside its range, or if a key is unknown, the Cloud Extensions API rejects the request when you create or update the profile entry. The API checks the values of the **Security** group only while the SSRF token header check is on. Valid changes apply without a restart.
 
 Changing the `cache`, `region`, or `ignoreTransientErrors` settings clears the whole cache.
 
@@ -32,12 +32,12 @@ The console shows the general settings first, and then the **Security**, **Cache
 ## Security
 <a name="cloud-extensions-ext-secrets-manager-configuration-security"></a>
 
-The extension requires the **Security** group (`security`). It controls the server-side request forgery (SSRF) token check. The check applies to query and path requests, which use the `workloadProvider` and `vault` interfaces, whatever the authentication of the profile. The `serviceSdk` interface has no SSRF check. While the SSRF token header check is on, every query and path request needs the SSRF token in one of the SSRF token headers.
+The extension requires the **Security** group (`security`). It controls the server-side request forgery (SSRF) token check. The check applies to query and path requests, which use the `workloadProvider` and `vault` interfaces, whatever the authentication of the profile. The `serviceSdk` interface has no SSRF check. With the authentication `none`, the runtime accepts requests to the `serviceSdk` interface without a signature or a token. While the SSRF token header check is on, every query and path request needs the SSRF token in one of the SSRF token headers.
 
 **SSRF token header check** (`ssrfHeadersEnabled`)
 + Type: On or off
 + Default: On
-+ Description: Requires the SSRF token in one of the SSRF token headers on query and path requests. Keep the setting on if the authentication of the profile is `none`. Turn the setting off if every caller signs with SigV4. The other settings in the **Security** group apply only while this setting is on. The extension refuses requests that carry an `X-Forwarded-For` header whether this setting is on or off.
++ Description: Requires the SSRF token in one of the SSRF token headers on query and path requests. Keep the setting on if the authentication of the profile is `none`. Turn the setting off if every caller signs with SigV4. The other settings in the **Security** group apply only while this setting is on. The API checks their constraints only while this setting is on, so a request that turns the check on fails if one of the other values is outside its constraints. The extension refuses requests that carry an `X-Forwarded-For` header whether this setting is on or off.
 
 **SSRF token headers** (`ssrfHeaders`)
 + Type: List of text values. This setting is optional.
@@ -116,4 +116,4 @@ aws cloudextensions update-profile-entry \
   --settings file://secrets-manager-settings.json
 ```
 
-The runtime validates the values against the setting definitions of the extension. To see the values that the extension uses, including default values, read the `effectiveSettings` field of the profile entry.
+The runtime validates the values against the setting definitions of the extension. To see the values that the extension uses, including default values, read the `effectiveSettings` field of the profile entry. If you don't set **SSRF token headers**, `effectiveSettings` doesn't list them, and the extension uses the default headers.

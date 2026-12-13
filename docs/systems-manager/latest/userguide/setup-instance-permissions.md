@@ -96,7 +96,9 @@ Note the following details about creating an IAM instance profile:
 + If you're configuring non-EC2 machines in a [hybrid and multicloud](operating-systems-and-machine-types.md#supported-machine-types) environment for Systems Manager, you don't need to create an instance profile for them. Instead, configure your servers and VMs to use an IAM service role. For more information, see [Create the IAM service role required for Systems Manager in hybrid and multicloud environments](hybrid-multicloud-service-role.md).
 + If you change the IAM instance profile, it might take some time for the instance credentials to refresh. SSM Agent won't process requests until this happens. To speed up the refresh process, you can restart SSM Agent or restart the instance.
 
-Depending on whether you're creating a new role for your instance profile or adding the necessary permissions to an existing role, use one of the following procedures.<a name="setup-instance-profile-managed-policy"></a>
+Depending on whether you're creating a new role for your instance profile or adding the necessary permissions to an existing role, use one of the following procedures.
+
+<a name="setup-instance-profile-managed-policy"></a>
 
 **To create an instance profile for Systems Manager managed instances (console)**
 
@@ -125,7 +127,9 @@ Make a note of the role name. Choose this role when you create new instances tha
 
 1. (Optional) For **Description**, update the description for this instance profile.
 
-1. (Optional) For **Tags**, add one or more tag-key value pairs to organize, track, or control access for this role, and then choose **Create role**. The system returns you to the **Roles** page.<a name="setup-instance-profile-custom-policy"></a>
+1. (Optional) For **Tags**, add one or more tag-key value pairs to organize, track, or control access for this role, and then choose **Create role**. The system returns you to the **Roles** page.
+
+<a name="setup-instance-profile-custom-policy"></a>
 
 **To add instance profile permissions for Systems Manager to an existing role (console)**
 

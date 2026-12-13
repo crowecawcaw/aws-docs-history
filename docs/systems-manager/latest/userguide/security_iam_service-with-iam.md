@@ -142,7 +142,7 @@ Quick Setup uses the prefix `ssm-quicksetup:` before actions.
 | Managed node | arn:aws:ssm:{{region}}:{{account-id}}:managed-instance/{{managed-node-id}} | 
 | Managed node inventory | arn:aws:ssm:{{region}}:{{account-id}}:managed-instance-inventory/{{managed-node-id}} | 
 | OpsItem | arn:aws:ssm:{{region}}:{{account-id}}:opsitem/{{OpsItem-id}} | 
-| Parameter | A one-level parameter:+  arn:aws:ssm:{{region}}:{{account-id}}:parameter/{{parameter-name}}/ <br />A parameter named with a hierarchical construction:+  arn:aws:ssm:{{region}}:{{account-id}}:parameter/{{parameter-name-root}}/{{level-2}}/{{level-3}}/{{level-4}}/{{level-5}} **<sup>2</sup>**  | 
+| Parameter | A one-level parameter:<br />+  arn:aws:ssm:{{region}}:{{account-id}}:parameter/{{parameter-name}}/ <br />A parameter named with a hierarchical construction:<br />+  arn:aws:ssm:{{region}}:{{account-id}}:parameter/{{parameter-name-root}}/{{level-2}}/{{level-3}}/{{level-4}}/{{level-5}} **<sup>2</sup>**  | 
 | Patch baseline | arn:aws:ssm:{{region}}:{{account-id}}:patchbaseline/{{patch-baseline-id}}  | 
 | Response plan | arn:aws:ssm-incidents:{{region}}:{{account-id}}:response-plan/{{response-plan-name}} | 
 | Session | arn:aws:ssm:{{region}}:{{account-id}}:session/{{session-id}} **<sup>3</sup>** | 
@@ -170,7 +170,9 @@ arn:aws:us-east-2:111122223333:session/session-1a2b3c4sEXAMPLE
 
 For more information about the format of ARNs, see [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) in the *Amazon Web Services General Reference*.
 
-For a list of Systems Manager resource types and their ARNs, see [Resources Defined by AWS Systems Manager](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awssystemsmanager.html#awssystemsmanager-resources-for-iam-policies) in the *Service Authorization Reference*. To learn with which actions you can specify the ARN of each resource, see [Actions Defined by AWS Systems Manager](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awssystemsmanager.html#awssystemsmanager-actions-as-permissions).<a name="policy-conditions"></a>
+For a list of Systems Manager resource types and their ARNs, see [Resources Defined by AWS Systems Manager](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awssystemsmanager.html#awssystemsmanager-resources-for-iam-policies) in the *Service Authorization Reference*. To learn with which actions you can specify the ARN of each resource, see [Actions Defined by AWS Systems Manager](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awssystemsmanager.html#awssystemsmanager-actions-as-permissions).
+
+<a name="policy-conditions"></a>
 
 ### Condition keys for Systems Manager
 <a name="security_iam_service-with-iam-id-based-policies-conditionkeys"></a>

@@ -18,6 +18,8 @@ The examples send no credentials. These examples work only when the authenticati
 
 The examples use the resources from the [Examples with curl for the AWS AppConfig extension in AWS Systems Manager Cloud Extensions](cloud-extensions-ext-appconfig-curl-examples.md): the application `test-demo-app`, the environment `demo`, and the configuration profiles `service-settings` (freeform JSON) and `checkout-flags` (feature flags).
 
+The output of the first case in each errors example assumes that the IAM execution role allows every configuration profile in the environment. If the policy of the role names each configuration, the first case returns `403 AccessDeniedException` with the reason `ACCESS_DENIED_BY_REMOTE` instead. For more information, see step 8 of the [Examples with curl for the AWS AppConfig extension in AWS Systems Manager Cloud Extensions](cloud-extensions-ext-appconfig-curl-examples.md).
+
 **Topics**
 + [Python examples](#cloud-extensions-ext-appconfig-http-examples-python-examples)
 + [Java examples](#cloud-extensions-ext-appconfig-http-examples-java-examples)
@@ -25,7 +27,7 @@ The examples use the resources from the [Examples with curl for the AWS AppConfi
 ## Python examples
 <a name="cloud-extensions-ext-appconfig-http-examples-python-examples"></a>
 
-The Python examples use only the Python standard library, a Python version that the AWS SDK for Python (Boto3) supports.
+The Python examples use only the Python standard library. Use a Python version that the AWS SDK for Python (Boto3) supports.
 
 ### Helper
 <a name="cloud-extensions-ext-appconfig-http-examples-helper"></a>

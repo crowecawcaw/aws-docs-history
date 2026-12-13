@@ -64,17 +64,17 @@ The Cloud Extensions runtime polls for profile changes every 45 seconds and appl
 
 The page has two tabs:
 + **Extension catalog** – Lists the extensions that you can add to a profile. To search the list, enter text in the **Find extensions** box. To add an extension, select it and choose **Add to profile**.
-+ **Profiles** – Lists your profiles. For each profile, the tab shows the name, the number of extensions, and the time of the last update. The **Extensions** column shows a count, and a popover lists the extensions.
++ **Profiles** – Lists your profiles. For each profile, the tab shows the name, the number of extensions, and the time of the last update. The **Extensions** column shows a count, and a popover lists the extensions. To search the list, enter text in the **Find profiles** box. The tab also has the **Actions**, **Add extension**, and **Create profile** buttons.
 
 The **Get started** section at the top of the page has three steps:
 
-1. **Create a profile** – Choose **Create profile**.
+1. **Choose an extension** – Choose **Choose extension**. You choose an extension from the catalog, and you can configure its settings.
 
-1. **Add extensions to the profile** – Choose **Add extension**. You choose extensions from the catalog and configure their settings.
+1. **Save it to a new or existing profile** – You save the extension to a profile. You can set up different profiles for different workloads.
 
-1. **Connect the profile to your resources** – Your resources must point to the profile that you want them to use. To learn how, choose **Learn how to connect your compute resources**. The link opens [Configuring Lambda extensions](https://docs.aws.amazon.com/lambda/latest/dg/extensions-configuration.html) in the *AWS Lambda Developer Guide*.
+1. **Connect the profile to your compute resources** – Your compute resources must point to the profile that you want them to use. To learn how, choose **Learn how to connect compute resources**. The link opens [Installing the AWS Systems Manager Cloud Extensions runtime](cloud-extensions-runtime.md).
 
-You can also give the setup prompt to your own AI agent, or ask the AWS assistant for help. Choose **Get setup prompt** or **Ask AWS assistant** in the **Or let your agent set it up** section. For more information, see [Setting up Cloud Extensions with an AI agent](cloud-extensions-getting-started.md#cloud-extensions-getting-started-setting-up-cloud-extensions-with-an-ai-agent).
+You can also give the setup prompt to your own AI agent, or ask the AWS assistant for help. Choose **Get setup prompt** or **Ask AWS assistant** in the **Or let your AI agent set it up** section. For more information, see [Setting up Cloud Extensions with an AI agent](cloud-extensions-getting-started.md#cloud-extensions-getting-started-setting-up-cloud-extensions-with-an-ai-agent).
 
 ### Creating a profile on the console
 <a name="cloud-extensions-profiles-creating-a-profile-on-the-console"></a>
@@ -83,7 +83,7 @@ You can also give the setup prompt to your own AI agent, or ask the AWS assistan
 
 1. Open the **Cloud Extensions** page, as the previous procedure shows.
 
-1. Choose **Create profile**.
+1. Choose the **Profiles** tab, and then choose **Create profile**.
 
 1. On the **Add profile details** page, enter a **Name**. A name has 2 to 32 characters. Use lowercase letters, numbers, underscores, and hyphens. Start with a letter, and put each underscore or hyphen between letters or numbers. You can also enter a **Description** and add tags. Choose **Next**.
 
@@ -121,8 +121,8 @@ The name and the description of the profile appear at the top of the page, with 
 <a name="cloud-extensions-profiles-finishing-the-setup-of-a-profile-on-the-console"></a>
 
 The **Finish setup** section of a profile has the following steps:
-+ **Step 1: Connect to your compute resources** – Add Cloud Extensions to your compute resources, and name this profile in each one. To learn how, choose **Learn how to connect your compute resources**, or choose **View connection instructions**.
-+ **Step 2: Check permissions** – Check the IAM permissions that your compute resources need to use the extensions of the profile. Choose **Learn about the permissions extensions need**.
++ **Step 1: Connect to your compute resources** – Add Cloud Extensions to your compute resources, and name this profile in each one. To learn how, choose **Learn how to connect your compute resources**, which opens [Installing the AWS Systems Manager Cloud Extensions runtime](cloud-extensions-runtime.md). To get a command, a CloudFormation snippet, or console steps for a Lambda function, choose **View connection instructions**. For more information, see [Getting connection instructions on the Cloud Extensions console](cloud-extensions-lambda.md#cloud-extensions-lambda-getting-connection-instructions-on-the-cloud-extensions-console).
++ **Step 2: Check permissions** – Check the IAM permissions that your compute resources need to use the extensions of the profile. **Learn about the permissions extensions need** opens the page about execution roles in the *AWS Lambda Developer Guide*. For the `cloudextensions:SyncState` permission that the runtime needs, see [Permissions for the runtime](cloud-extensions-security.md#cloud-extensions-security-permissions-for-the-runtime).
 + **Step 3: Finish extension setup** – Some extensions need more setup, such as a change in your code. Check the documentation of each extension.
 
 ### Adding an extension to a profile on the console
@@ -132,13 +132,15 @@ The **Finish setup** section of a profile has the following steps:
 
 1. Open the **Cloud Extensions** page.
 
-1. On the **Extension catalog** tab, select the extension, and then choose **Add to profile**. You can also choose the name of an extension to open its page, and then choose **Add to profile**. Alternatively, open the profile, and then choose **Add extension**.
+1. On the **Extension catalog** tab, select the extension, and then choose **Add to profile**. You can also choose the name of an extension to open its page, and then choose **Add to profile**. Alternatively, open the profile, and then choose **Add extension**. You can also choose **Choose extension** in the **Get started** section. The wizard then starts with the **Choose an extension** page. Select the extension, and then choose **Next**.
 
-1. On the **Choose a profile** page, choose **Existing profile** and then choose the profile in **Profile**, or choose **New profile**. When you choose a profile, the page lists the extensions that the profile contains. Choose **Next**.
+1. On the **Choose a profile** page, choose **Existing profile** and then choose the profile in **Profile**, or choose **New profile** and enter a **Name**, an optional **Description**, and optional tags. When you choose a profile, the page lists the extensions that the profile contains. Choose **Next**.
 
 1. On the **Configure extension** page, configure the extension. For the steps, see [Configuring an extension on the console](#cloud-extensions-profiles-configuring-an-extension-on-the-console). Choose **Next**.
 
-1. On the **Review and add** page, review the profile, the settings, and the capabilities. The page also lists what to do next. Choose **Add to profile**.
+1. For a new profile, the **Set runtime settings** page comes next. Choose the **Authentication** and the **Execution role**, and then choose **Next**. For the options, see [Changing the authentication settings on the console](cloud-extensions-security.md#cloud-extensions-security-changing-the-authentication-settings-on-the-console).
+
+1. On the **Review and add** page, review the profile, the settings, and the capabilities. The page also lists what to do next. Choose **Add to profile**. For a new profile, the page is **Review and create**.
 
 To read about an extension before you add it, open its page in the catalog. The page shows an overview, a usage guide, and the **Settings**, **Capabilities**, and **Versions** tabs. The **Versions** tab lists each version with its release time and release notes.
 
@@ -153,7 +155,7 @@ The **Configure extension** page appears when you add an extension. The **Edit e
 
 1. Some settings are groups, such as **Security** or **Cache**. The heading of a group shows a summary of the current values of its settings. Expand the group to change the settings.
 
-1. Some settings add a capability. For example, the message **Adds capability: Save backups** appears next to a setting that makes the extension write files. Review each capability that your settings add.
+1. A setting can add a capability. The **Capabilities summary** lists such a capability with the setting in its **Related settings** column. Review each capability that your settings add.
 
 1. Review the **Capabilities summary** at the end of the page. The table lists the capabilities that the extension requires or that your settings add. For each capability, the table shows the purpose, the scope, and the related settings. When you save, the console approves all of the capabilities in the summary. You don't approve each capability. The console doesn't show the path of a capability. To find the path for the CLI, run the `get-extension` command.
 
@@ -265,7 +267,7 @@ aws cloudextensions update-profile \
   }'
 ```
 
-The `update-profile` command merges the extension defaults that you provide with the current defaults. A value that you leave out stays the same. A new `executionRole` replaces the current role, and an empty string removes the role. For authentication, a value of the same kind merges into the current setting. For example, an `extensionKey` value with only a secret key changes the secret key. A value of a different kind switches the profile to that kind. An empty `authentication` object resets the profile to runtime credentials.
+The `update-profile` command merges the extension defaults that you provide with the current defaults. A value that you leave out stays the same. A new `executionRole` replaces the current role, and an empty string removes the role. For authentication, a value of the same kind merges into the current setting. For example, an `extensionKey` value with only a secret key changes the secret key. A value of a different kind switches the profile to that kind. To return the profile to runtime credentials, send `{"runtimeCredentials": {}}`. When the profile switches to an extension key from another kind of authentication, Cloud Extensions generates a new access key ID.
 
 ## Connecting profiles to your resources
 <a name="cloud-extensions-profiles-connecting-profiles-to-your-resources"></a>
@@ -291,7 +293,7 @@ To list the released extensions, run the following command:
 aws cloudextensions list-extensions
 ```
 
-The command returns the latest version of each extension. Each item includes the extension ID, name, ARN, version, description, documentation link, release notes, and release time. To filter by name, use the `--name` option.
+The command returns the latest version of each extension. Each item includes the extension ID, name, ARN, version, description, documentation link, release notes, and release time.
 
 To see the settings, capabilities, and interfaces that an extension declares, run the following command:
 
@@ -325,7 +327,7 @@ aws cloudextensions create-profile-entry \
 
 Use the ID of an extension that exists, such as `aws:parameterstore`. You can add an extension to a profile only once. Otherwise, the command fails with an error. The command returns the profile entry, including these fields:
 + **effectiveSettings** – The setting values that the extension uses, including default values that you didn't set.
-+ **approved** – The capabilities that you approved.
++ **approvedCapabilities** – The capabilities that you approved.
 + **inherited** – The profile defaults that apply to the entry.
 
 Cloud Extensions validates the settings that you provide against the setting definitions that the extension declares.
@@ -338,20 +340,21 @@ A profile entry can use values that differ from the extension defaults of the pr
 ```bash
 aws cloudextensions create-profile-entry \
   --profile-identifier my-application \
-  --extension-identifier aws:secretsmanager \
-  --execution-role arn:aws:iam::111122223333:role/SecretsExtensionRole
+  --extension-identifier aws:parameterstore \
+  --execution-role arn:aws:iam::111122223333:role/ParameterStoreExtensionRole \
+  --approve parameterStoreRead
 ```
 
 ### Interfaces of the extensions
 <a name="cloud-extensions-profiles-interfaces-of-the-extensions"></a>
 
-An extension declares the interfaces that it serves. Each interface has an ID and a base path. You can't change the base path of an interface. If you set a base path, the request fails with a `ValidationException`, and the error has the problem `BASE_PATH_LOCKED`. The following table lists the interfaces of the extensions in this guide:
+An extension declares the interfaces that it serves. Each interface has an ID, and the `interfaces` field of the profile entry shows its base path. You can't change the base path of an interface. If you set a base path, the request fails with a `ValidationException`, and the error has the problem `BASE_PATH_LOCKED`. The following table lists the interfaces of the extensions in this guide:
 
 
 | Extension | Interface ID | Base path | What the interface serves | 
 | --- | --- | --- | --- | 
 | AWS AppConfig | `extensionSdk` | `/appconfig` | The operations of the AWS AppConfig extension | 
-| Parameter Store | `extensionSdk` | `/parameterstore` | The operations of the Parameter Store extension | 
+| Parameter Store | `serviceSdk` | `/parameterstore` | The Parameter Store `GetParameter` and `GetParameters` operations of the Systems Manager API | 
 | Secrets Manager | `workloadProvider` | `/secretsmanager` | The `get?secretId=` query API of the AWS Secrets Manager Agent | 
 | Secrets Manager | `vault` | `/v1` | Path-style requests, `/{secretId}`, that are compatible with the Vault-style path of the agent and the `X-Vault-Token` header | 
 | Secrets Manager | `serviceSdk` | `/secretsmanager` | The Secrets Manager `GetSecretValue` operation | 
@@ -400,7 +403,7 @@ A capability path identifies one capability instance that the extension declares
 
 If you don't approve a required capability, the request fails with a `ValidationException`. The error has the problem `REQUIRED_CAPABILITY_REQUIRES_APPROVAL`, and it names the path. A path that the extension doesn't declare fails with the problem `UNKNOWN_CAPABILITY`. If you change a setting that an approved capability depends on, approve the capability again. Otherwise, the request fails with the problem `CHANGED_SETTING_REQUIRES_REAPPROVAL`.
 
-To see the capabilities that you approved, run the `get-profile-entry` command and read the `approved` field.
+To see the capabilities that you approved, run the `get-profile-entry` command and read the `approvedCapabilities` field.
 
 ## Updating profile entries
 <a name="cloud-extensions-profiles-updating-profile-entries"></a>
@@ -414,6 +417,8 @@ aws cloudextensions update-profile-entry \
   --settings file://settings.json
 ```
 
+The `--settings` option changes only the settings that the file names. The other settings keep their current values.
+
 The runtime detects the change during its next poll, which occurs every 45 seconds by default.
 
 To find the ID of a profile entry, list the entries of the profile:
@@ -422,7 +427,7 @@ To find the ID of a profile entry, list the entries of the profile:
 aws cloudextensions list-profile-entries --profile-identifier my-application
 ```
 
-To list only the entry for one extension, use the `--extension-name` option.
+To list only the entry for one extension, filter the output with the `--query` option, such as `--query "items[?extensionId=='aws:parameterstore']"`.
 
 To view the details of one entry, run the following command:
 
@@ -499,7 +504,7 @@ Deleting a profile also deletes its profile entries.
 
 1. Remove the runtime:
    + **Lambda** – Remove the Cloud Extensions layer and the `AWS_CLOUDEXTENSIONS_` environment variables from the function.
-   + **Containers** – Remove the container of the runtime from your container definition. If you used the runtime image as a base image, build your image from a different base image.
+   + **Containers** – Remove the container of the runtime from your container definition.
 
 1. Delete the profiles that you no longer need. For the steps, see the preceding section.
 

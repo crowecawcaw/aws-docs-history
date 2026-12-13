@@ -68,12 +68,54 @@ After you create the content of your CloudFormation template in JSON or YAML, yo
 **Before you begin**  
 Install and configure the AWS CLI or the AWS Tools for PowerShell if you have not already. For information, see [Installing or updating the latest version of the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) and [Installing the AWS Tools for PowerShell](https://docs.aws.amazon.com/powershell/latest/userguide/pstools-getting-set-up.html).
 
+An SSM document of type `CloudFormation` isn't the same as a CloudFormation template. The document contains your template in a `templateBody` element. The document also requires a `schemaVersion` of `1.0`, and it can include an optional `description`.
+
+The following example shows the structure of an SSM document of type `CloudFormation`.
+
+------
+#### [ YAML ]
+
+```yaml
+schemaVersion: '1.0'
+description: {{a_description_of_the_template}}
+templateBody:
+  {{your_cloudformation_template}}
+```
+
+------
+#### [ JSON ]
+
+```json
+{
+  "schemaVersion": "1.0",
+  "description": "{{a_description_of_the_template}}",
+  "templateBody": {
+    {{your_cloudformation_template}}
+  }
+}
+```
+
+------
+
+The document contains the following elements.
+
+`schemaVersion`  
+(Required) The schema version of the document. The only supported value is `1.0`.
+
+`description`  
+(Optional) A description of your template.
+
+`templateBody`  
+(Required) The content of your CloudFormation template, such as `AWSTemplateFormatVersion`, `Parameters`, and `Resources`.
+
+Save the document from the previous example to a JSON or YAML file. Then run the following command, and specify that file for the document content.
+
 ------
 #### [ Linux & macOS ]
 
 ```sh
 aws ssm create-document \
-    --content file://{{path}}/{{to}}/{{template_in_json_or_yaml}} \
+    --content file://{{path}}/{{to}}/{{document_in_json_or_yaml}} \
     --name "{{a_name_for_the_template}}" \
     --document-type "CloudFormation" \
     --document-format "{{JSON_or_YAML}}" \
@@ -85,7 +127,7 @@ aws ssm create-document \
 
 ```sh
 aws ssm create-document ^
-    --content file://C:\{{path}}\{{to}}\{{template_in_json_or_yaml}} ^
+    --content file://C:\{{path}}\{{to}}\{{document_in_json_or_yaml}} ^
     --name "{{a_name_for_the_template}}" ^
     --document-type "CloudFormation" ^
     --document-format "{{JSON_or_YAML}}" ^
@@ -96,7 +138,7 @@ aws ssm create-document ^
 #### [ PowerShell ]
 
 ```ps
-$json = Get-Content -Path "C:\{{path}}\{{to}}\{{template_in_json_or_yaml}} | Out-String
+$json = Get-Content -Path "C:\{{path}}\{{to}}\{{document_in_json_or_yaml}} | Out-String
 New-SSMDocument `
     -Content $json `
     -Name "{{a_name_for_the_template}}" `

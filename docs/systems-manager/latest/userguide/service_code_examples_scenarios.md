@@ -10,3 +10,4 @@ Scenarios target an intermediate level of experience to help you understand serv
 + [Creating a container service for virtual machine instances](example_ecs_GettingStarted_018_section.md)
 + [Getting started with virtual machines](example_ec2_GettingStarted_013_section.md)
 + [Setting up systems management](example_iam_GettingStarted_046_section.md)
++ [Share documents with organizations](example_ssm_ShareDocuments_Scenario_section.md)

@@ -15,7 +15,7 @@ Before you use the Secrets Manager extension:
 
 1. Create secrets in Secrets Manager.
 
-1. Install the Cloud Extensions runtime in your Lambda function or container.
+1. Install the Cloud Extensions runtime in your Lambda function or container. For the steps, see [Installing the AWS Systems Manager Cloud Extensions runtime](cloud-extensions-runtime.md).
 
 1. Create an IAM execution role that has permissions to read the secrets. For the permissions, see [Required IAM permissions](#cloud-extensions-ext-secrets-manager-prerequisites-required-iam-permissions).
 

@@ -44,6 +44,7 @@ Select an OS platform to see the supported major and minor versions.
 | --- | --- | --- | --- | 
 | 8.3–8.10 |  | ✓ | ✓ | 
 | 9.x |  | ✓ | ✓ | 
+| 10.x |  | ✓ | ✓ | 
 
 
 **Amazon Linux 2**  
@@ -72,6 +73,7 @@ Select an OS platform to see the supported major and minor versions.
 | Versions | x86 | x86\_64 | ARM64 | 
 | --- | --- | --- | --- | 
 | 9 |  | ✓ | ✓ | 
+| 10 |  | ✓ | ✓ | 
 
 
 **Debian Server**  
@@ -90,6 +92,7 @@ Select an OS platform to see the supported major and minor versions.
 | 7.5–7.8 |  | ✓ |  | 
 | 8.x |  | ✓ |  | 
 | 9.x |  | ✓ |  | 
+| 10.x |  | ✓ |  | 
 
 
 **Red Hat Enterprise Linux (RHEL)**  
@@ -141,6 +144,7 @@ Select an OS platform to see the supported major and minor versions.
 | 14.x (Sonoma) |  | ✓ | ✓ | 
 | 15.x (Sequoia) |  | ✓ | ✓ | 
 | 26.x (Tahoe) |  |  | ✓ | 
+| 27.x (Golden Gate) |  |  | ✓ | 
 
 **Note**  
 macOS is not supported in all AWS Regions. For more information about Amazon EC2 support for macOS, see [Amazon EC2 Mac instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-mac-instances.html) in the *Amazon EC2 User Guide*.

@@ -13,8 +13,16 @@ The AWS AppConfig extension caches each configuration in memory and refreshes th
 1. **Eviction** – If AWS AppConfig stops serving a deployment, for example because you deleted the configuration, the extension removes the configuration from the cache.
 
 **Topics**
++ [Polls in Lambda functions](#cloud-extensions-ext-appconfig-how-it-works-polls-in-lambda-functions)
 + [Feature flag evaluation](#cloud-extensions-ext-appconfig-how-it-works-feature-flag-evaluation)
 + [How the extension reacts to errors](#cloud-extensions-ext-appconfig-how-it-works-how-the-extension-reacts-to-errors)
+
+## Polls in Lambda functions
+<a name="cloud-extensions-ext-appconfig-how-it-works-polls-in-lambda-functions"></a>
+
+Lambda freezes the execution environment of a function between invocations, so the extension polls and retries only while the function runs an invocation. A poll that falls due while the environment is frozen runs at the start of the next invocation. A request at the start of that invocation can still get the previous configuration. The requests after the poll get the new configuration.
+
+The same timing applies to a prefetch. The extension starts the prefetch in the background after it loads. At a cold start, the first request of the first invocation can arrive before the prefetch finishes. That request then waits for the retrieval from AWS AppConfig.
 
 ## Feature flag evaluation
 <a name="cloud-extensions-ext-appconfig-how-it-works-feature-flag-evaluation"></a>
@@ -41,9 +49,9 @@ When the cache holds the configuration, every failed poll has the same result. T
 | The extension can't reach AWS AppConfig, or it has no credentials | `InternalServerException`, with the message `Unable to call AWS AppConfig` | After 1 second | 
 | Internal error of AWS AppConfig | `InternalServerException` | After 10 seconds | 
 
-The longer retry interval is 60 seconds, or the **Poll interval** if that's longer.
-
 This behavior has the following results:
 + **Outages don't break your application** – After the extension caches a configuration, your application keeps getting it even if AWS AppConfig becomes unreachable.
 + **A missing configuration keeps retrying** – The extension keeps trying to retrieve a configuration that you asked for, even if it doesn't exist yet. When you create and deploy it, the extension picks it up.
 + **A deployment can end** – If AWS AppConfig stops serving a deployment, the extension removes the deployment from the cache and stops serving it.
+
+AWS AppConfig checks the permissions of the IAM execution role before it reports that a name doesn't exist. Your request for a name that doesn't exist returns `RESOURCE_NOT_FOUND` only if the policy of the role allows that name, for example with `configuration/*` in the resource ARN. With a policy that names each configuration, the request returns `AccessDeniedException` with the reason `ACCESS_DENIED_BY_REMOTE`. The error message contains the resource ARN with the name that doesn't exist. For an example, see [A configuration isn't found](cloud-extensions-ext-appconfig-troubleshooting.md#cloud-extensions-ext-appconfig-troubleshooting-a-configuration-isnt-found).

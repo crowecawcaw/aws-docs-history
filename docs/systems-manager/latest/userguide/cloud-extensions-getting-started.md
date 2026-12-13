@@ -21,11 +21,11 @@ The **Cloud Extensions** page of the Systems Manager console guides you through 
 
 The **Get started** section of the page shows the following steps:
 
-1. **Create a profile** – A profile stores extensions and their settings so that your resources can share them. Choose **Create profile**.
+1. **Choose an extension** – Choose an extension from the catalog. You can also configure its settings. Choose **Choose extension**.
 
-1. **Add extensions to the profile** – Choose extensions from the catalog, and configure their settings. Choose **Add extension**.
+1. **Save it to a new or existing profile** – A profile is a collection of extensions and their settings for your compute resources. You can set up different profiles for different workloads.
 
-1. **Connect the profile to your resources** – To use your extensions, your resources must point to the profile that you want them to use. To learn how, choose **Learn how to connect your compute resources**.
+1. **Connect the profile to your compute resources** – To use your extensions, your compute resources must point to the profile that you want them to use. You might also need to adjust the permissions for your extensions. To learn how, choose **Learn how to connect compute resources**, which opens [Installing the AWS Systems Manager Cloud Extensions runtime](cloud-extensions-runtime.md).
 
 ### Browsing the Extension catalog
 <a name="cloud-extensions-getting-started-browsing-the-extension-catalog"></a>
@@ -51,13 +51,13 @@ The **Profiles** tab lists your profiles.
 
 1. On the **Extension catalog** tab, select **AWS Systems Manager Parameter Store**, and then choose **Add to profile**.
 
-1. On the **Choose a profile** page, choose **Existing profile** and then choose the profile in **Profile**, or choose **New profile**. Choose **Next**.
+1. On the **Choose a profile** page, choose **Existing profile** and then choose the profile in **Profile**, or choose **New profile** and enter a **Name**, an optional **Description**, and optional tags. Choose **Next**. For a new profile, the wizard also has a **Set runtime settings** page after **Configure extension**, and its last page is **Review and create**.
 
 1. On the **Configure extension** page, under **Update method**, choose **Latest (recommended)**.
 
-1. Under **Settings**, keep the default values of **Cache TTL** and **Cache size**, or enter your own values.
+1. Under **Settings**, keep the default values of **Cache TTL (seconds)** and **Cache size (entries)**, or enter your own values.
 
-1. Review the **Capabilities summary**. The summary lists the **Call Parameter Store** capability. Choose **Next**.
+1. Review the **Capabilities summary**. The summary lists one capability, which makes HTTPS calls to Parameter Store to read parameter values by name, with the scope `ssm:GetParameter` and `ssm:GetParameters`. Choose **Next**.
 
 1. On the **Review and add** page, choose **Add to profile**.
 
@@ -74,8 +74,8 @@ To change the settings, the runtime settings, or the update method on the consol
 ## Setting up Cloud Extensions with an AI agent
 <a name="cloud-extensions-getting-started-setting-up-cloud-extensions-with-an-ai-agent"></a>
 
-The **Or let your agent set it up** section of the **Cloud Extensions** page has two options:
-+ **Get setup prompt** – Shows a prompt that you paste into your own AI agent. The prompt has the agent suggest and confirm a profile name, and help you choose extensions. Then, for each function or container that you name, the agent adds the matching Lambda layer or container image and sets `AWS_CLOUDEXTENSIONS_PROFILE`. The prompt tells the agent to ask before it changes anything.
+The **Or let your AI agent set it up** section of the **Cloud Extensions** page has two options:
++ **Get setup prompt** – Copies a prompt that you paste into your own AI agent, and shows the prompt. The prompt has the agent suggest and confirm a profile name, and help you choose extensions. Then, for each function or container that you name, the agent adds the matching Lambda layer or container image, sets `AWS_CLOUDEXTENSIONS_PROFILE`, and attaches the pull policy of the profile to the role of the function or container. The prompt tells the agent to ask before it changes anything, and to follow [Installing the AWS Systems Manager Cloud Extensions runtime](cloud-extensions-runtime.md).
 + **Ask AWS assistant** – Opens the AWS assistant of the console with the same prompt.
 
 ## Getting started with the AWS CLI
@@ -87,6 +87,7 @@ The rest of this topic shows the same steps with the AWS CLI.
 <a name="cloud-extensions-getting-started-prerequisites"></a>
 
 Before you begin, verify that:
++ Cloud Extensions is available in the AWS Region that you use. For the list of Regions, see [Regions and endpoints for AWS Systems Manager Cloud Extensions](cloud-extensions-regions-endpoints.md).
 + You have an AWS Lambda function or a container environment where you want to use Cloud Extensions.
 + You have AWS credentials configured for the AWS CLI or SDK, with permission to call the Cloud Extensions API.
 + You can create an IAM role in your account.
@@ -94,7 +95,7 @@ Before you begin, verify that:
 ### Step 1: Installing the Cloud Extensions runtime
 <a name="cloud-extensions-getting-started-step-1-installing-the-cloud-extensions-runtime"></a>
 
-Choose the installation method for your environment.
+Choose the installation method for your environment. For more information about each method, see [Installing the AWS Systems Manager Cloud Extensions runtime](cloud-extensions-runtime.md).
 
 **For AWS Lambda functions:**
 
@@ -102,12 +103,12 @@ Cloud Extensions publishes the ARN of its Lambda layer as a public parameter in 
 
 ```bash
 aws ssm get-parameter \
-  --name /aws/service/aws-cloudextensions/lambda-extension/amd64/latest \
+  --name /aws/service/aws-cloudextensions/lambda-layer-x86_64 \
   --query 'Parameter.Value' \
   --output text
 ```
 
-For arm64 functions, use `/aws/service/aws-cloudextensions/lambda-extension/arm64/latest`.
+For arm64 functions, use `/aws/service/aws-cloudextensions/lambda-layer-arm64`.
 
 Add the ARN to your Lambda function as a layer. For the console steps, see [Configuring Lambda extensions](https://docs.aws.amazon.com/lambda/latest/dg/extensions-configuration.html) in the *AWS Lambda Developer Guide*. To use the AWS CLI, run the following command:
 
@@ -168,7 +169,7 @@ aws cloudextensions get-extension --identifier aws:parameterstore
 In the output, review the following fields of the `configuration` object:
 + **settings** – The settings that you can configure, with the type, default value, and constraints of each setting.
 + **capabilities** – The operations that the extension requests permission to perform in your environment. Each capability includes a purpose and a flag that shows whether the extension requires the capability.
-+ **interfaces** – The interfaces that the extension serves. Each interface has an ID and a base path.
++ **interfaces** – The IDs of the interfaces that the extension serves. The profile entry shows the base path of each interface.
 
 ### Step 4: Creating an IAM execution role
 <a name="cloud-extensions-getting-started-step-4-creating-an-iam-execution-role"></a>
@@ -220,7 +221,7 @@ This command makes the following choices:
 
 The command returns the profile entry, including the following fields:
 + **effectiveSettings** – The setting values that the extension uses, including default values.
-+ **approved** – The capabilities that you approved.
++ **approvedCapabilities** – The capabilities that you approved.
 + **inherited** – The profile defaults that apply to the entry, such as the execution role.
 
 To override a default setting value, add the `--settings` option. For example, `--settings file://settings.json`.
@@ -251,13 +252,13 @@ On the console, you change the authentication on the **Runtime settings** tab of
 
 **Option 1: Use runtime credentials (default, recommended)**
 
-You don't need to run a command. To return a profile to runtime credentials after you use another option, send an empty `authentication` object:
+You don't need to run a command. To return a profile to runtime credentials after you use another option, run the following command:
 
 ```bash
 aws cloudextensions update-profile \
   --identifier my-application \
   --extension-defaults '{
-    "interfaceDefaults": { "http": { "authentication": {} } }
+    "interfaceDefaults": { "http": { "authentication": { "runtimeCredentials": {} } } }
   }'
 ```
 
@@ -334,38 +335,33 @@ The runtime checks for profile changes every 45 seconds. In Lambda, a change app
 
 If authentication is on, which is the default, sign requests with SigV4. The next step shows how. A request that you don't sign fails.
 
-To test the extension endpoint with `curl`, turn authentication off for the profile first. For the steps, see Option 3 in Step 7. Then run the following command:
+To test the extension endpoint with `curl`, turn authentication off for the profile first. For the steps, see Option 3 in Step 7. Then run the following command on the compute where the runtime runs:
 
 ```bash
-curl "http://localhost:5333/parameterstore/parameter/value?name=/myapp/config/setting"
+curl -s http://localhost:5333/parameterstore \
+  -H "X-Amz-Target: AmazonSSM.GetParameter" \
+  -H "Content-Type: application/x-amz-json-1.1" \
+  -d '{"Name": "/myapp/config/setting"}'
 ```
+
+The Parameter Store extension serves the Systems Manager API in the AWS JSON 1.1 protocol. The `X-Amz-Target` header names the operation, and the body is the input of the operation. The response is the `GetParameter` response of Parameter Store, with the value in `Parameter.Value`.
 
 ### Step 9: Calling the extension from your application code
 <a name="cloud-extensions-getting-started-step-9-calling-the-extension-from-your-application-code"></a>
 
-Call the extension with HTTP requests to the local endpoint of the runtime. The following Python example reads a parameter value from the Parameter Store extension. The example signs the request with SigV4, using the credentials of the Lambda function or the container, which are the runtime credentials. The example uses `botocore` for signing and the Python standard library for the HTTP request:
+The Parameter Store extension serves the Systems Manager API, so the SSM client of an AWS SDK can call it when you set the endpoint of the client. The following Python example reads a parameter with the SSM client of the AWS SDK for Python (Boto3). The client signs the request with SigV4, using its default credentials. In a Lambda function or a container, those credentials are the credentials of the function or the container, which are the runtime credentials:
 
 ```python
-import urllib.request
-import botocore.session
-from botocore.auth import SigV4Auth
-from botocore.awsrequest import AWSRequest
-REGION = "us-east-1"
-# Use localhost, not 127.0.0.1. The runtime routes by host name.
-URL = "http://localhost:5333/parameterstore/parameter/value?name=/myapp/database/connection-string"
-def get_parameter_value():
-    # Sign the request with the credentials of the function or the container
-    credentials = botocore.session.Session().get_credentials().get_frozen_credentials()
-    request = AWSRequest(method="GET", url=URL)
-    SigV4Auth(credentials, "ssm", REGION).add_auth(request)
-    # Send the signed request to the extension, which serves the value from its cache
-    http_request = urllib.request.Request(URL, headers=dict(request.headers), method="GET")
-    with urllib.request.urlopen(http_request) as response:
-        return response.read().decode("utf-8")
-print(get_parameter_value())
+import boto3
+# The SSM client signs the request with the credentials of the function or the container.
+ssm = boto3.client("ssm", endpoint_url="http://localhost:5333/parameterstore")
+response = ssm.get_parameter(Name="/myapp/database/connection-string")
+print(response["Parameter"]["Value"])
 ```
 
-If you use an extension key, sign with the access key ID and the secret key of the profile instead. Replace the `credentials` line of `get_parameter_value` with `credentials = Credentials("{{access-key-id}}", "{{secret-key}}")`, and import `Credentials` from `botocore.credentials`. If authentication is off, send the request without a signature.
+The client signs for the AWS Region in its configuration. In Lambda, that Region comes from the `AWS_REGION` environment variable. Use the Region where the runtime runs. The extension reads the parameter in that Region.
+
+If you use an extension key, pass the access key ID and the secret key of the profile to the client with the `aws_access_key_id` and `aws_secret_access_key` arguments of `boto3.client`. To keep the secret key in Secrets Manager, see [Using an extension key](cloud-extensions-ext-parameter-store-lambda-example.md#cloud-extensions-ext-parameter-store-lambda-example-using-an-extension-key). If authentication is off, the example works without changes.
 
 For the routes, the parameters, and the responses of each extension, see the topic for the extension:
 + [Using the AWS AppConfig extension in AWS Systems Manager Cloud Extensions](cloud-extensions-ext-appconfig-using.md)

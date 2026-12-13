@@ -10,6 +10,7 @@ Use the following information to help you troubleshoot problems with maintenance
 + [Task fails with task invocation status: "The provided role does not contain the correct SSM permissions."](#incorrect-ssm-permissions)
 + [Task fails with error message: "Step fails when it is validating and resolving the step inputs"](#step-fails)
 + [Error messages: "Maintenance window tasks without targets don't support MaxConcurrency values" and "Maintenance window tasks without targets don't support MaxErrors values"](#maxconcurrency-maxerrors-not-supported)
++ [Automation task runs on no more than 20 targets at the same time](#mw-automation-concurrency-limit)
 
 ## Edit task error: On the page for editing a maintenance window task, the IAM role list returns an error message: "We couldn't find the IAM maintenance window role specified for this task. It might have been deleted, or it might not have been created yet."
 <a name="maintenance-window-role-troubleshooting"></a>
@@ -104,3 +105,18 @@ You can wait for the next scheduled maintenance window time to run tasks on the 
 **Solution**: If you receive either of these errors, remove the values for concurrency and error threshold before continuing to register or update the maintenance window task.
 
 For more information about running tasks that don't specify targets, see [Registering maintenance window tasks without targets](maintenance-windows-targetless-tasks.md) in the *AWS Systems Manager User Guide*.
+
+## Automation task runs on no more than 20 targets at the same time
+<a name="mw-automation-concurrency-limit"></a>
+
+Use this information to understand and work with the maintenance window limitation of 20 concurrent automation executions.
+
+**Problem:** A maintenance window runs an Automation task on no more than 20 targets at the same time, even though the task's `MaxConcurrency` value is higher than 20. For example, a patching task that targets 95 nodes runs on 20 nodes at a time.
+
+**Cause:** Each maintenance window can run a maximum of 20 concurrent automation executions. This limitation applies in addition to the `MaxConcurrency` value of the task. If the task's `MaxConcurrency` value is higher than 20, the limitation of 20 takes precedence.
+
+This limitation is separate from the account-level Automation quotas. Increasing the concurrent automation quota or the rate control automation quota doesn't change this limitation. Turning on adaptive concurrency also doesn't change this limitation.
+
+For information about the account-level Automation quotas, see [What is an automation?](systems-manager-automation.md#what-is-an-automation) and [Allowing Automation to adapt to your concurrency needs](adaptive-concurrency.md).
+
+**Solution:** To run an Automation task on more than 20 targets at the same time, split the targets across more than one maintenance window.
