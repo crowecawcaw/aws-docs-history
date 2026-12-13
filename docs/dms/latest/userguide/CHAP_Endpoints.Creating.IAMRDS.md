@@ -164,4 +164,6 @@ When using IAM authentication, the replication instance provided in test-connect
 ## Limitations
 <a name="CHAP_Endpoints.Creating.IAMRDS.Limitations"></a>
 
+The server name of the AWS DMS endpoint (the **Server name** field in the console, the `ServerName` parameter in the API, or the `--server-name` option in the AWS CLI) must be the DB instance endpoint name that Amazon RDS assigns. AWS DMS generates the authentication token as a Signature Version 4 signature over the host name and port. Authentication fails if `ServerName` is a custom Domain Name System (DNS) name, such as a Route 53 record or an AWS PrivateLink endpoint name. Transport Layer Security (TLS) verification with `verify-full` also fails for such names, because the Amazon RDS server certificate carries the DB instance endpoint name.
+
 For more information about IAM database authentication limitations for Amazon RDS databases, see [Limitations for IAM database authentication](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAMDBAuth.html#UsingWithRDS.IAMDBAuth.Limitations) in the *Amazon Relational Database Service User Guide*.

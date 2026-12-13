@@ -27,7 +27,31 @@ The following limitations apply when using a SQL Server database as a target for
 
   As a workaround, do the following:
   + Precreate the table with a `VARCHAR(1)` data type for the column (or let AWS DMS create the table). Then have downstream processing treat an "F" as False and a "T" as True.
-  + To avoid having to change downstream processing, add a transformation rule to the task to change the "F" values to "0" and "T" values to 1, and store them as the SQL server bit datatype.
+  + To avoid having to change downstream processing, add a transformation rule to the task to change the "F" values to "0" and "T" values to 1, and store them as the SQL Server `bit` data type. For example, you can use the following JSON transformation rule, which uses `add-column` to create a target column from the `boolean` source column. AWS DMS passes the source value to the expression as the string `true` or `false`, so the rule maps `false` to 0 and `true` to 1, and keeps NULL values as NULL. In the following rule, replace {{schema\_name}} and {{table\_name}} with the source schema and table, {{source\_column\_name}} with the `boolean` column, and {{target\_column\_name}} with the name of the new column:
+
+    ```json
+    {
+        "rule-type": "transformation",
+        "rule-id": "1",
+        "rule-name": "1",
+        "rule-target": "column",
+        "object-locator": {
+            "schema-name": "{{schema_name}}",
+            "table-name": "{{table_name}}"
+        },
+        "rule-action": "add-column",
+        "value": "{{target_column_name}}",
+        "expression": "CASE WHEN ${{source_column_name}}='false' THEN 0 WHEN ${{source_column_name}}='true' THEN 1 END",
+        "old-value": null,
+        "data-type": {
+            "type": "string",
+            "length": "1",
+            "scale": ""
+        }
+    }
+    ```
+
+    Use a target column name that differs from the source column name. Don't pair the `add-column` rule with a `remove-column` rule for the same column name. That combination fails with error 20014, `Calculated column has a cycle in its expression`.
 + AWS DMS doesn't support change processing to set column nullability (using the `ALTER COLUMN [SET|DROP] NOT NULL` clause with `ALTER TABLE` statements).
 + Windows Authentication isn't supported.
 
@@ -73,7 +97,7 @@ The following table shows the Microsoft SQL Server target data types that are su
 | NUMERIC | NUMERIC (p,s) | 
 | REAL4 | REAL | 
 | REAL8 | FLOAT | 
-| STRING | If the column is a date or time column, then do the following: +  For SQL Server 2008 and higher, use DATETIME2. <br />+  For earlier versions, if the scale is 3 or less use DATETIME. In all other cases, use VARCHAR (37). <br />If the column is not a date or time column, use VARCHAR (length). | 
+| STRING | If the column is a date or time column, then do the following: <br />+  For SQL Server 2008 and higher, use DATETIME2. <br />+  For earlier versions, if the scale is 3 or less use DATETIME. In all other cases, use VARCHAR (37). <br />If the column is not a date or time column, use VARCHAR (length). | 
 | UINT1 | TINYINT | 
 | UINT2 | SMALLINT | 
 | UINT4 | INT | 

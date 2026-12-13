@@ -212,6 +212,8 @@ GRANT SELECT ON V_$DATAGUARD_STATS TO {{dms_user}}; -- Required if the source da
 GRANT SELECT ON V_$DATABASE_INCARNATION TO {{dms_user}};
 ```
 
+If the Oracle profile of the AWS DMS user account limits `SESSIONS_PER_USER`, see [Error: ORA-02391: exceeded simultaneous SESSIONS\_PER\_USER limit](CHAP_Troubleshooting.md#CHAP_Troubleshooting.Oracle.ORA02391).
+
 Grant the additional following privilege for each replicated table when you are using a specific table list.
 
 ```
@@ -665,6 +667,8 @@ exec rdsadmin.rdsadmin_util.grant_sys_object('DBA_TAB_SUBPARTITIONS', '{{dms_use
 exec rdsadmin.rdsadmin_util.grant_sys_object('DBA_EXTENTS', '{{dms_user}}', 'SELECT');
 ```
 
+If the Oracle profile of the AWS DMS user account limits `SESSIONS_PER_USER`, see [Error: ORA-02391: exceeded simultaneous SESSIONS\_PER\_USER limit](CHAP_Troubleshooting.md#CHAP_Troubleshooting.Oracle.ORA02391).
+
 For more information on using Amazon RDS Active Dataguard Standby (ADG) with AWS DMS see [Using an Amazon RDS Oracle Standby (read replica) as a source with Binary Reader for CDC in AWS DMS](#CHAP_Source.Oracle.Amazon-Managed.StandBy).
 
 For more information on using Oracle TDE with AWS DMS, see [Supported encryption methods for using Oracle as a source for AWS DMS](#CHAP_Source.Oracle.Encryption).
@@ -911,7 +915,7 @@ The 30-byte limit is measured in bytes, not characters. Identifiers that use mul
   + **[Not checked by PMA]** SHRINK SPACE operations aren't supported.
 + **[Not checked by PMA]** When you use Binary Reader, AWS DMS has these limitations:
   + **[Not checked by PMA]** It does not support table clusters.
-  + **[Not checked by PMA]** It supports only table-level `SHRINK SPACE` operations. This level includes the full table, partitions, and sub-partitions.
+  + **[Not checked by PMA]** It supports only table-level `SHRINK SPACE` operations. This level includes the full table, partitions, and sub-partitions. It does not support the `SHRINK SPACE CHECK` clause. AWS DMS captures a `SHRINK SPACE CHECK` operation as DDL and forwards it to the target, where it can fail.
   + **[Not checked by PMA]** It does not support changes to index-organized tables with key compression.
   + **[Not checked by PMA]** It does not support implementing online redo logs on raw devices.
   + **[Not checked by PMA]** Binary Reader supports TDE only for self-managed Oracle databases since RDS for Oracle does not support wallet password retrieval for TDE encryption keys.
@@ -1400,7 +1404,7 @@ AWS DMS supports Oracle TDE when using Binary Reader, on both the column level a
      securityDbEncryptionName=ORACLE.SECURITY.DB.ENCRYPTION.AWGDC9glSk8Xv+3bVveiVSgAAAAAAAAAAAAAAAAAAAAAAAAAAAAA
      ```
 
-     Then provide the associated TDE password as part of the Oracle source's **Password** value. Use the following order to format the comma-separated password values, ended by the TDE password value:
+     Then, in the AWS DMS console, enter the TDE password in the **Password** field of your Oracle source endpoint. Enter the password values as a comma-separated list in the following order:
 
      ```
      {{Oracle_db_password}},{{ASM_Password}},{{TDE_password}}
@@ -1556,7 +1560,7 @@ The following table shows the endpoint settings that you can use with Oracle as 
 | --- | --- | 
 | AccessAlternateDirectly | Set this attribute to false in order to use the Binary Reader to capture change data for an Amazon RDS for Oracle as the source. This tells the DMS instance to not access redo logs through any specified path prefix replacement using direct file access. For more information, see [Configuring a CDC task to use Binary Reader with an RDS for Oracle source for AWS DMS](#CHAP_Source.Oracle.Amazon-Managed.CDC).<br />Default value: true <br />Valid values: true/false<br />Example: `--oracle-settings '{"AccessAlternateDirectly": false}'` | 
 | `AdditionalArchivedLogDestId` | Set this attribute with `ArchivedLogDestId` in a primary-Standby setup. This attribute is useful in a switchover when Oracle Data Guard database is used as a source. In this case, AWS DMS needs to know which destination to get archive redo logs from to read changes. This is because the previous primary is now a Standby instance after switchover.<br />Although AWS DMS supports the use of the Oracle `RESETLOGS` option to open the database, never use `RESETLOGS` unless necessary. For additional information about `RESETLOGS`, see [RMAN Data Repair Concepts](https://docs.oracle.com/en/database/oracle/oracle-database/19/bradv/rman-data-repair-concepts.html#GUID-1805CCF7-4AF2-482D-B65A-998192F89C2B) in the *Oracle® Database Backup and Recovery User's Guide*.<br />Valid values : Archive destination Ids<br />Example: `--oracle-settings '{"AdditionalArchivedLogDestId": 2}'` | 
-| `AddSupplementalLogging` | Set this attribute to set up table-level supplemental logging for the Oracle database. This attribute enables one of the following on all tables selected for a migration task, depending on table metadata:+ PRIMARY KEY COLUMNS supplemental logging<br />+ UNIQUE KEY COLUMNS supplemental logging<br />+ ALL COLUMNS supplemental logging<br />Default value: false <br />Valid values: true/false <br />Example: `--oracle-settings '{"AddSupplementalLogging": false}'` If you use this option, you still need to enable database-level supplemental logging as discussed previously.   | 
+| `AddSupplementalLogging` | Set this attribute to set up table-level supplemental logging for the Oracle database. This attribute enables one of the following on all tables selected for a migration task, depending on table metadata:<br />+ PRIMARY KEY COLUMNS supplemental logging<br />+ UNIQUE KEY COLUMNS supplemental logging<br />+ ALL COLUMNS supplemental logging<br />Default value: false <br />Valid values: true/false <br />Example: `--oracle-settings '{"AddSupplementalLogging": false}'` If you use this option, you still need to enable database-level supplemental logging as discussed previously.   | 
 | `AllowSelectNestedTables` | Set this attribute to true to enable replication of Oracle tables containing columns that are nested tables or defined types. For more information, see [Replicating nested tables using Oracle as a source for AWS DMS](#CHAP_Source.Oracle.NestedTables).<br />Default value: false <br />Valid values: true/false<br />Example: `--oracle-settings '{"AllowSelectNestedTables": true}'` | 
 | `ArchivedLogDestId` | Specifies the ID of the destination for the archived redo logs. This value should be the same as a number in the dest\_id column of the v$archived\_log view. If you work with an additional redo log destination, we recommend that you use the `AdditionalArchivedLogDestId` attribute to specify the additional destination ID. Doing this improves performance by ensuring that the correct logs are accessed from the outset. <br />Default value: 1<br />Valid values: Number <br />Example: `--oracle-settings '{"ArchivedLogDestId": 1}'` | 
 | `ArchivedLogsOnly` | When this field is set to Y, AWS DMS only accesses the archived redo logs. If the archived redo logs are stored on Oracle ASM only, the AWS DMS user account needs to be granted ASM privileges. <br />Default value: N <br />Valid values: Y/N <br />Example: `--oracle-settings '{"ArchivedLogsOnly": Y}'` | 
@@ -1605,7 +1609,7 @@ For additional information about AWS DMS data types, see [Data types for AWS Dat
 | BINARY\_DOUBLE | REAL8 | 
 | BINARY | BYTES | 
 | FLOAT (P) | If precision is less than or equal to 24, use REAL4.<br />If precision is greater than 24, use REAL8. | 
-| NUMBER (P,S) | When scale is greater than 0, use NUMERIC.<br />When scale is 0:+  And precision is less than or equal to 2, use INT1. <br />+  And precision is greater than 2 and less than or equal to 4, use INT2. <br />+  And precision is greater than 4 and less than or equal to 9, use INT4. <br />+  And precision is greater than 9, use NUMERIC. <br />+  And precision is greater than or equal to scale, use NUMERIC. <br />When scale is less than 0, use REAL8. | 
+| NUMBER (P,S) | When scale is greater than 0, use NUMERIC.<br />When scale is 0:<br />+  And precision is less than or equal to 2, use INT1. <br />+  And precision is greater than 2 and less than or equal to 4, use INT2. <br />+  And precision is greater than 4 and less than or equal to 9, use INT4. <br />+  And precision is greater than 9, use NUMERIC. <br />+  And precision is greater than or equal to scale, use NUMERIC. <br />When scale is less than 0, use REAL8. | 
 | DATE | DATETIME | 
 | INTERVAL\_YEAR TO MONTH | STRING (with interval year\_to\_month indication) | 
 | INTERVAL\_DAY TO SECOND | STRING (with interval day\_to\_second indication) | 

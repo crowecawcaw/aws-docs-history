@@ -142,9 +142,15 @@ The following table shows the extra connection attributes that you can use with 
 | Name | Description | 
 | --- | --- | 
 | `Initstmt=SET FOREIGN_KEY_CHECKS=0;` | Disables foreign key checks.<br />Example: `--extra-connection-attributes "Initstmt=SET FOREIGN_KEY_CHECKS=0;"` | 
-| `Initstmt=SET time_zone` | Specifies the time zone for the target MySQL-compatible database. <br />Default value: UTC <br />Valid values: The time zone names available in the target MySQL database.<br />Example: `--extra-connection-attributes "Initstmt=SET time_zone={{US/Pacific}};"` | 
+| `Initstmt=SET time_zone` | Specifies the time zone for the AWS DMS session on the target MySQL-compatible database.<br />Default value: None. If you don't specify this attribute, AWS DMS doesn't issue a `SET time_zone` statement, and the session inherits the `time_zone` value of the target server. On Amazon RDS and Aurora, that value comes from the `time_zone` parameter in the DB parameter group, which is UTC unless you change it. On self-managed MySQL or MariaDB, it is the server's own `time_zone` setting.<br />Valid values: The time zone names available in the target MySQL database, or an offset such as `+00:00`.<br />Example: `--extra-connection-attributes "Initstmt=SET time_zone={{US/Pacific}};"` | 
+
+**Note**  
+In an extra connection attribute string, you can specify only one statement for `Initstmt`. If you specify `Initstmt` more than once, AWS DMS applies only the last value.
 
 Alternatively, you can use the `AfterConnectScript` parameter of the `--my-sql-settings` command to disable foreign key checks and specify the time zone for your database.
+
+**Note**  
+If you set `AfterConnectScript` as an extra connection attribute instead of in `--my-sql-settings`, its value can contain only one statement. Semicolons separate extra connection attributes, so a value with more than one statement fails with the error `Unsupported value '{{statement}}' for extra connection attributes`.
 
 ## Target data types for MySQL
 <a name="CHAP_Target.MySQL.DataTypes"></a>

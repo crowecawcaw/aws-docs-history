@@ -32,7 +32,7 @@ For tasks using ongoing replication (CDC), check the following settings:
 ## Permissions for using S3 target validation
 <a name="CHAP_Validating_S3_permissions"></a>
 
-To set up access for using S3 target validation, ensure that the role assigned to the user account that was used to create the migration task has the following set of permissions. Replace the sample values with your values.
+To set up access for S3 target validation, add the following IAM permissions to the Amazon S3 service access role that you specify in your Amazon S3 target endpoint. Replace the sample values with your values.
 
 ------
 #### [ JSON ]

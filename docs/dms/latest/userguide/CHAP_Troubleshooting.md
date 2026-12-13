@@ -218,6 +218,7 @@ Following, you can learn about troubleshooting issues specific to using AWS DMS 
 + [Automatically add supplemental logging to an Oracle source endpoint](#CHAP_Troubleshooting.Oracle.AutoSupplLogging)
 + [LOB changes aren't being captured](#CHAP_Troubleshooting.Oracle.LOBChanges)
 + [Error: ORA-12899: Value too large for column {{column-name}}](#CHAP_Troubleshooting.Oracle.ORA12899)
++ [Error: ORA-02391: exceeded simultaneous SESSIONS\_PER\_USER limit](#CHAP_Troubleshooting.Oracle.ORA02391)
 + [NUMBER data type being misinterpreted](#CHAP_Troubleshooting.Oracle.Numbers)
 + [Records missing during full load](#CHAP_Troubleshooting.Oracle.RecordsMissing)
 + [Table Error](#CHAP_Troubleshooting.Oracle.TableError)
@@ -314,6 +315,25 @@ The error "ORA-12899: value too large for column {{column-name}}" is often cause
 In one of these issues, there's a mismatch in the character sets used by the source and target databases. 
 
 In another of these issues, national language support (NLS) settings differ between the two databases. A common cause of this error is when the source database NLS\_LENGTH\_SEMANTICS parameter is set to CHAR and the target database NLS\_LENGTH\_SEMANTICS parameter is set to BYTE.
+
+### Error: ORA-02391: exceeded simultaneous SESSIONS\_PER\_USER limit
+<a name="CHAP_Troubleshooting.Oracle.ORA02391"></a>
+
+AWS DMS opens more than one concurrent session with the database user account for each task. Each additional task that uses the same account opens its own concurrent sessions. If the Oracle profile of the account sets `SESSIONS_PER_USER` too low, Oracle rejects the sessions beyond the limit with the following error message:
+
+```
+ORA-02391: exceeded simultaneous SESSIONS_PER_USER limit
+```
+
+This can happen on an Oracle source or target endpoint. To resolve it, assign the AWS DMS user account a profile that sets `SESSIONS_PER_USER` to `UNLIMITED`. The built-in `DEFAULT` profile sets `SESSIONS_PER_USER` to `UNLIMITED`.
+
+To use a fixed limit, set it higher than the number of sessions that all the tasks that use the account open at the same time. To find that number, run those tasks, and while they all run at their busiest, count the sessions of the account several times as a user that can read `V$SESSION`:
+
+```sql
+SELECT COUNT(*) FROM V$SESSION WHERE USERNAME = '{{DMS_USER}}';
+```
+
+Set the limit above the highest count, with room for tasks that you add later. If the tasks already fail with this error, the count doesn't include the sessions that Oracle rejects, so raise the limit or use `UNLIMITED` before you measure.
 
 ### NUMBER data type being misinterpreted
 <a name="CHAP_Troubleshooting.Oracle.Numbers"></a>
@@ -819,6 +839,7 @@ Following, you can learn about troubleshooting issues specific to using AWS DMS 
 **Topics**
 + [Ongoing replication fails after RDS for SQL Server fails over to secondary](#CHAP_Troubleshooting.SQLServer.RepFailover)
 + [Errors capturing changes for SQL server database](#CHAP_Troubleshooting.SQLServer.CDCErrors)
++ [SQL Server error 7139](#CHAP_Troubleshooting.SQLServer.MaxTextReplSize)
 + [Missing identity columns](#CHAP_Troubleshooting.SQLServer.IdentityColumns)
 + [Error: SQL Server doesn't support publications](#CHAP_Troubleshooting.SQLServer.Publications)
 + [Changes do not appear in your target](#CHAP_Troubleshooting.SQLServer.NoChanges)
@@ -852,6 +873,21 @@ To enable all changes to be captured, you must perform a full database backup.
 ```
 
 Review the prerequisites listed for using SQL Server as a source in [Using a Microsoft SQL Server database as a source for AWS DMS](CHAP_Source.SQLServer.md).
+
+### SQL Server error 7139
+<a name="CHAP_Troubleshooting.SQLServer.MaxTextReplSize"></a>
+
+If SQL Server returns error 7139 and your migration includes large object (LOB) columns, an `INSERT` or `UPDATE` that writes a LOB value larger than the `max text repl size` server configuration option fails on the source. The limit applies to tables published with SQL Server replication or enabled for change data capture (CDC), which AWS DMS ongoing replication uses. Other statements on the table aren't affected, and the task continues. For more information about this option, see [Configure the max text repl size server configuration option](https://learn.microsoft.com/en-us/sql/database-engine/configure-windows/configure-the-max-text-repl-size-server-configuration-option) on the Microsoft Learn website.
+
+To resolve this issue, raise `max text repl size` to accommodate your largest LOB values, or set it to `-1` for no limit:
++ On Amazon RDS for SQL Server, set the `max text repl size (b)` parameter in a custom DB parameter group and reboot the DB instance. On Amazon RDS, you can't change this option with `sp_configure`.
++ On self-managed SQL Server, run the following SQL command:
+
+  ```sql
+  EXEC sp_configure 'max text repl size', {{max-bytes}}; RECONFIGURE;
+  ```
+
+  Replace {{max-bytes}} with the maximum LOB size, in bytes, or with `-1` for no limit.
 
 ### Missing identity columns
 <a name="CHAP_Troubleshooting.SQLServer.IdentityColumns"></a>

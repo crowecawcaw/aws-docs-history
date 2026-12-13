@@ -22,6 +22,17 @@ The following diagram shows the state transitions for an AWS DMS Serverless repl
 + A replication that you stop enters the **Stopped** state. A replication can go into a stopped state for full-load only replication tasks that are successfully completed. After a serverless replication has been started, you must resume it by using `resume-processing` as the start type. You cannot restart it fresh. The `start-replication` API is used only for the initial start; use the `start-replication` action with `start-replication-type` set to `resume-processing` for subsequent starts. Note the following when resuming replications in the stopped or failed state:
   + You cannot resume a replication that has not started in 48 hours as AWS DMS deprovisions the resources.
 
+Starting a serverless replication takes several minutes. Each start provisions new compute that is sized to your workload. Of the states listed, **Provisioning Capacity** usually takes the longest. AWS DMS reports a configuration or connection error when the replication moves to the **Failed** state, after the preceding states have run.
+
+**Note**  
+To avoid a failed start, test your endpoint connections and review your replication settings before you start the replication.
+
+AWS DMS Serverless deprovisions AWS DMS capacity units (DCUs) differently depending on the replication type. This affects how long you are billed after a replication ends:
++ For a full-load replication, AWS DMS deprovisions the DCUs as soon as the replication completes successfully. If the replication fails, or if tables fail to load, AWS DMS deprovisions the DCUs 48 hours after the failure so that you can troubleshoot and resume.
++ For a full-load and CDC replication or a CDC-only replication, AWS DMS deprovisions the DCUs 48 hours after the replication stops or fails.
+
+During the 48-hour period, AWS DMS Serverless scales the DCUs down to the minimum to reduce cost. You are billed for the replication while it runs and for the scaled-down capacity during the 48-hour period. To stop billing immediately, delete the replication after it stops or fails. Deleting a replication deprovisions its DCUs and also deletes its statistics and detailed logs. The next start of a replication whose DCUs were deprovisioned provisions new capacity and goes through the start states again.
+
 **Topics**
 + [Supported Endpoints](#CHAP_Serverless.SupportedVersions)
 + [Creating a serverless replication](#CHAP_Serverless.create)
@@ -35,6 +46,18 @@ The following diagram shows the state transitions for an AWS DMS Serverless repl
 For AWS DMS Serverless, the left-hand navigation panel of the AWS DMS console has a new option, **Serverless replications**. For **Serverless Replications**, you specify *Replications* instead of replication instance types or tasks to define a replication. In addition, you specify the maximum and minimum DMS capacity units (DCUs) that you want DMS to provision for the replication. A DCU is 2GB of RAM. AWS DMS bills your account for each DCU that your replication is currently using. For information about AWS DMS pricing, see [AWS Database Migration Service pricing](https://aws.amazon.com/dms/pricing/).
 
 AWS DMS then automatically provisions replication resources based on your table mappings and the predicted size of your workload. This capacity unit is a value in the range of the minimum and maximum capacity unit values that you specify.
+
+The following table compares replication instances with AWS DMS Serverless. Use it to choose the option that fits how you want to size and manage capacity.
+
+
+| Area | Replication instances | AWS DMS Serverless | 
+| --- | --- | --- | 
+| Instance creation | You create a replication instance of the size that you choose. | AWS DMS provisions capacity sized to your source workload. | 
+| Instance management | You monitor the instance and stop or delete it when the replication completes. | AWS DMS stops and deprovisions capacity when the replication completes. | 
+| Workload analysis | You analyze the workload to choose an instance class and size. | AWS DMS analyzes the workload to choose the capacity. | 
+| CDC spikes | Change volume beyond the provisioned capacity can increase latency. | AWS DMS scales capacity up and down with the change volume. | 
+| Scaling during replication | You scale the instance up or down manually. | AWS DMS scales capacity between the minimum and maximum that you set. | 
+| Cost | Over-provisioning or under-provisioning increases cost or latency. | You pay for the capacity provisioned while the replication runs. | 
 
 ## Supported Endpoints
 <a name="CHAP_Serverless.SupportedVersions"></a>
@@ -218,7 +241,7 @@ Serverless replication monitoring includes Amazon CloudWatch metrics for the fol
 | CapacityUtilization | Percent | The percentage of memory used by the serverless replication | 
 | CDCIncomingChanges | Percent | The total number of change events at a point-in-time that are waiting to be applied to the target. Note that this is not the same as a measure of the transaction change rate of the source endpoint. A large number for this metric usually indicates AWS DMS is unable to apply captured changes in a timely manner, thus causing high target latency. | 
 | CDCLatencySource | Seconds | The gap, in seconds, between the last event captured from the source endpoint and current system time stamp of the AWS DMS instance. CDCLatencySource represents the latency between source and replication instance. High CDCLatencySource means the process of capturing changes from source is delayed. To identify latency in an ongoing replication, you can view this metric together with CDCLatencyTarget. If both CDCLatencySource and CDCLatencyTarget are high, investigate CDCLatencySource first.<br />CDCLatencySource can be 0 when there is no replication lag between the source and the replication. CDCLatencySource can also become zero when the replication attempts to read the next event in the source's transaction log and there are no new events compared to the last time it read from the source. When this happens, the replication resets the CDCLatencySource to 0. | 
-| CDCLatencyTarget | Seconds | The gap, in seconds, between the first event timestamp waiting to commit on the target and the current timestamp of the AWS DMS instance. Target latency is the difference between the replication instance server time and the oldest unconfirmed event id forwarded to a target component. In other words, target latency is the timestamp difference between the replication instance and the oldest event applied but unconfirmed by TRG endpoint (99%). When CDCLatencyTarget is high, it indicates the process of applying change events to the target is delayed. To identify latency in an ongoing replication, you can view this metric together with CDCLatencySource. If CDCLatencyTarget is high but CDCLatencySource isn’t high, investigate if:+  No primary keys or indexes are in the target <br />+  Resource bottlenecks occur in the target or replication instance <br />+  Network issues reside between replication and target  | 
+| CDCLatencyTarget | Seconds | The gap, in seconds, between the first event timestamp waiting to commit on the target and the current timestamp of the AWS DMS instance. Target latency is the difference between the replication instance server time and the oldest unconfirmed event id forwarded to a target component. In other words, target latency is the timestamp difference between the replication instance and the oldest event applied but unconfirmed by TRG endpoint (99%). When CDCLatencyTarget is high, it indicates the process of applying change events to the target is delayed. To identify latency in an ongoing replication, you can view this metric together with CDCLatencySource. If CDCLatencyTarget is high but CDCLatencySource isn’t high, investigate if:<br />+  No primary keys or indexes are in the target <br />+  Resource bottlenecks occur in the target or replication instance <br />+  Network issues reside between replication and target  | 
 | CDCThroughputBandwidthTarget | KB/ second | Outgoing data transmitted for the target in KB per second. CDCThroughputBandwidth records outgoing data transmitted on sampling points. If no network traffic is found, the value is zero. Because CDC does not issue long-running transactions, network traffic may not be recorded. | 
 | CDCThroughputRowsSource | Rows/ second | Incoming changes from the source in rows per second. | 
 | CDCThroughputRowsTarget | Rows/ second | Outgoing changes for the target in rows per second. | 

@@ -52,6 +52,7 @@ The SSL Mode option on the DMS console or API doesn’t apply to some data strea
 <a name="CHAP_Security.SSL.Limitations"></a>
 
 Following are limitations on using SSL with AWS DMS:
++ AWS DMS version 3.5.4 doesn't support Amazon S3 target buckets whose bucket policy requires TLS 1.3, for example, a `Deny` statement with the condition `s3:TlsVersion` less than `1.3`. With such a policy, a 3.5.4 task fails with an access denied (HTTP 403) error when it writes to the bucket. AWS DMS version 3.6.1 and later support TLS 1.3 connections to Amazon S3 target buckets.
 + SSL connections to Amazon Redshift target endpoints are not supported. AWS DMS uses an Amazon S3 bucket to transfer data to the Amazon Redshift database. This transmission is encrypted by Amazon Redshift by default. 
 + SQL timeouts can occur when performing change data capture (CDC) tasks with SSL-enabled Oracle endpoints. If you have an issue where CDC counters don't reflect the expected numbers, set the `MinimumTransactionSize` parameter from the `ChangeProcessingTuning` section of the task settings to a lower value. You can start with a value as low as 100. For more information about the `MinimumTransactionSize` parameter, see [Change processing tuning settings](CHAP_Tasks.CustomizingTasks.TaskSettings.ChangeProcessingTuning.md).
 + You can import certificates only in the .pem and .sso (Oracle wallet) formats.

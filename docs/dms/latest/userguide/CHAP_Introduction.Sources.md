@@ -17,7 +17,7 @@ You can use the following data stores as source endpoints for data migration usi
 
 **On-premises and EC2 instance databases**
 + Oracle versions 10.2 and higher (for versions 10.x), 11g and up to 12.2, 18c, and 19c for the Enterprise, Standard, Standard One, and Standard Two editions
-+ Microsoft SQL Server versions 2008 (supported in DMS v3.5.4), 2008R2(supported in DMS v3.5.4), 2012, 2014, 2016, 2017, 2019, and 2022. 
++ Microsoft SQL Server versions 2008 (supported in DMS v3.5.4), 2008R2 (supported in DMS v3.5.4), 2012, 2014, 2016, 2017, 2019, 2022, and 2025 (2025 is supported in AWS DMS version 3.6.1 revisions released on or after January 7, 2027). 
   + The Enterprise, Standard, Workgroup, Developer, and Web editions support full-load replication.
   + The Enterprise, Standard (version 2016 and higher), and Developer editions support CDC (ongoing) replication in addition to full-load.
   + The Express edition isn't supported.
@@ -53,6 +53,9 @@ AWS DMS only supports PostgreSQL version 17.x and 18.x in versions 3.5.4 (see [l
   + Version 10.5, all fix packs except for Fix Pack 5
   + Version 11.1, all fix packs
   + Version 11.5, Mods (0-8) with only Fix Pack Zero
+  + Version 12.1, Mods (0-5) with only Fix Pack Zero
+**Note**  
+AWS DMS supports Db2 LUW version 12.1 as a source in AWS DMS version 3.6.1 and higher.
 + IBM Db2 for z/OS version 12
 
 **Third-party managed database services:**
@@ -65,7 +68,7 @@ AWS DMS only supports PostgreSQL version 17.x and 18.x in versions 3.5.4 (see [l
 
 **Amazon RDS instance databases, and Amazon Simple Storage Service (Amazon S3)**
 + Oracle versions 11g (versions 11.2.0.4 and higher) and up to 12.2, 18c, and 19c for the Enterprise, Standard, Standard One, and Standard Two editions.
-+ Microsoft SQL Server versions 2016, 2017, 2019, and 2022 for the Enterprise, Standard, Workgroup, and Developer editions. For more information, see [Amazon RDS for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_SQLServer.html) in the *Amazon RDS user guide*.
++ Microsoft SQL Server versions 2016, 2017, 2019, 2022, and 2025 (2025 is supported in AWS DMS version 3.6.1 revisions released on or after January 7, 2027) for the Enterprise, Standard, Workgroup, and Developer editions. For more information, see [Amazon RDS for Microsoft SQL Server](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_SQLServer.html) in the *Amazon RDS user guide*.
 **Note**  
 AWS DMS does not support SQL Server Express. The Web edition is only supported for full-load only replication.
 + MySQL versions 5.5, 5.6, 5.7, 8.0, and 8.4.

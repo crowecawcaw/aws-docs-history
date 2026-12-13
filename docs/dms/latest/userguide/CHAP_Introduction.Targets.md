@@ -17,7 +17,7 @@ You can use the following data stores as target endpoints for data migration usi
 
 **On-premises and Amazon EC2 instance databases**
 + Oracle versions 10g, 11g, 12c, 18c, and 19c for the Enterprise, Standard, Standard One, and Standard Two editions
-+ Microsoft SQL Server versions 2005, 2008, 2008R2, 2012, 2014, 2016, 2017, 2019, and 2022 for the Enterprise, Standard, Workgroup, and Developer editions
++ Microsoft SQL Server versions 2005, 2008, 2008R2, 2012, 2014, 2016, 2017, 2019, 2022, and 2025 (2025 is supported in AWS DMS version 3.6.1 revisions released on or after January 7, 2027) for the Enterprise, Standard, Workgroup, and Developer editions
 **Note**  
 AWS DMS doesn't support SQL Server Web and Express editions.
 + MySQL versions 5.5, 5.6, 5.7, 8.0, and 8.4
@@ -33,7 +33,7 @@ AWS DMS only supports PostgreSQL version 17.x and 18.x in versions 3.5.4 and hig
 
 **Amazon RDS instance databases, Amazon Redshift, Amazon Redshift Serverless, Amazon DynamoDB, Amazon S3, Amazon OpenSearch Service, Amazon ElastiCache (Redis OSS), Amazon Kinesis Data Streams, Amazon DocumentDB, Amazon Neptune, and Apache Kafka**
 + Oracle versions 11g (versions 11.2.0.3.v1 and higher), 12c, 18c, and 19c for the Enterprise, Standard, Standard One, and Standard Two editions
-+ Microsoft SQL Server versions 2012, 2014, 2016, 2017, 2019, and 2022 for the Enterprise, Standard, Workgroup, and Developer editions
++ Microsoft SQL Server versions 2012, 2014, 2016, 2017, 2019, 2022, and 2025 (2025 is supported in AWS DMS version 3.6.1 revisions released on or after January 7, 2027) for the Enterprise, Standard, Workgroup, and Developer editions
 **Note**  
 AWS DMS doesn't support SQL Server Web and Express editions.
 + MySQL versions 5.5, 5.6, 5.7, 8.0, and 8.4.
@@ -44,7 +44,9 @@ Support for MariaDB as a target is available in all AWS DMS versions where MySQL
 **Note**  
 AWS DMS only supports PostgreSQL version 10.x, 11.x, 12.x, 13.x, 14.x, 15.x, and 16.x in versions 3.5.3 and higher.
 AWS DMS only supports PostgreSQL version 17.x and 18.x in versions 3.5.4 and higher.
-+ IBM Db2 LUW versions 11.1 and 11.5
++ IBM Db2 LUW versions 11.1, 11.5, and 12.1
+**Note**  
+AWS DMS supports Db2 LUW version 12.1 as a target in AWS DMS version 3.6.1 and higher.
 + Amazon Aurora MySQL-Compatible Edition
 + Amazon Aurora PostgreSQL-Compatible Edition
 + Amazon Aurora PostgreSQL Limitless

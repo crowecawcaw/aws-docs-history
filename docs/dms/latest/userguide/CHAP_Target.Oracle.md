@@ -115,6 +115,7 @@ For the following requirements, grant these additional privileges:
 + To use a specific table list, grant SELECT on any replicated table and also ALTER on any replicated table.
 + To allow a user to create a table in a default tablespace, grant the privilege GRANT UNLIMITED TABLESPACE.
 + For logon, grant the privilege CREATE SESSION.
++ If the Oracle profile of the AWS DMS user account limits `SESSIONS_PER_USER`, see [Error: ORA-02391: exceeded simultaneous SESSIONS\_PER\_USER limit](CHAP_Troubleshooting.md#CHAP_Troubleshooting.Oracle.ORA02391).
 + If you are using a direct path (which is the default for full load), `GRANT LOCK ANY TABLE to {{dms_user}};`.
 + If schema is different when using “DROP and CREATE” table prep mode, `GRANT CREATE ANY INDEX to {{dms_user}};`.
 + For some full load scenarios, you might choose the "DROP and CREATE table" or "TRUNCATE before loading" option where a target table schema is different from the DMS user's. In this case, grant DROP ANY TABLE.
