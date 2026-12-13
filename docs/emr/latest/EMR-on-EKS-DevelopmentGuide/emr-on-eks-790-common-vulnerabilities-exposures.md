@@ -4,14 +4,14 @@
 
 The following table lists all CVEs that don't impact EMR on EKS job runs that run on recommended configurations of emr-7.9.0. Amazon EMR is dependent on upstream open-source for availability of fixes and will provide the latest stable version as part of the Core Engine components within 90 days of Amazon EMR verifying the fixes.
 
-This table was updated on October 9, 2026.
+This table was updated on December 7, 2026.
 
 
 | CVE ID | Severity | CVE details URL | 
 | --- | --- | --- | 
+| CVE-2019-10202 | CRITICAL | [https://nvd.nist.gov/vuln/detail/CVE-2019-10202](https://nvd.nist.gov/vuln/detail/CVE-2019-10202) | 
 | CVE-2019-20478 | CRITICAL | [https://nvd.nist.gov/vuln/detail/CVE-2019-20478](https://nvd.nist.gov/vuln/detail/CVE-2019-20478) | 
 | CVE-2023-0687 | CRITICAL | [https://nvd.nist.gov/vuln/detail/CVE-2023-0687](https://nvd.nist.gov/vuln/detail/CVE-2023-0687) | 
-| CVE-2023-47100 | CRITICAL | [https://nvd.nist.gov/vuln/detail/CVE-2023-47100](https://nvd.nist.gov/vuln/detail/CVE-2023-47100) | 
 | CVE-2024-51504 | CRITICAL | [https://nvd.nist.gov/vuln/detail/CVE-2024-51504](https://nvd.nist.gov/vuln/detail/CVE-2024-51504) | 
 | CVE-2025-30065 | CRITICAL | [https://nvd.nist.gov/vuln/detail/CVE-2025-30065](https://nvd.nist.gov/vuln/detail/CVE-2025-30065) | 
 | CVE-2025-46762 | CRITICAL | [https://nvd.nist.gov/vuln/detail/CVE-2025-46762](https://nvd.nist.gov/vuln/detail/CVE-2025-46762) | 
@@ -22,49 +22,38 @@ This table was updated on October 9, 2026.
 | CVE-2021-33503 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2021-33503](https://nvd.nist.gov/vuln/detail/CVE-2021-33503) | 
 | CVE-2021-38604 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2021-38604](https://nvd.nist.gov/vuln/detail/CVE-2021-38604) | 
 | CVE-2021-3998 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2021-3998](https://nvd.nist.gov/vuln/detail/CVE-2021-3998) | 
-| CVE-2021-43396 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2021-43396](https://nvd.nist.gov/vuln/detail/CVE-2021-43396) | 
 | CVE-2022-46751 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2022-46751](https://nvd.nist.gov/vuln/detail/CVE-2022-46751) | 
 | CVE-2023-0286 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2023-0286](https://nvd.nist.gov/vuln/detail/CVE-2023-0286) | 
-| CVE-2023-29483 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2023-29483](https://nvd.nist.gov/vuln/detail/CVE-2023-29483) | 
 | CVE-2023-2976 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2023-2976](https://nvd.nist.gov/vuln/detail/CVE-2023-2976) | 
 | CVE-2023-31484 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2023-31484](https://nvd.nist.gov/vuln/detail/CVE-2023-31484) | 
 | CVE-2023-31486 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2023-31486](https://nvd.nist.gov/vuln/detail/CVE-2023-31486) | 
 | CVE-2023-43804 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2023-43804](https://nvd.nist.gov/vuln/detail/CVE-2023-43804) | 
 | CVE-2023-47038 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2023-47038](https://nvd.nist.gov/vuln/detail/CVE-2023-47038) | 
 | CVE-2023-49083 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2023-49083](https://nvd.nist.gov/vuln/detail/CVE-2023-49083) | 
-| CVE-2023-4911 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2023-4911](https://nvd.nist.gov/vuln/detail/CVE-2023-4911) | 
-| CVE-2023-5072 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2023-5072](https://nvd.nist.gov/vuln/detail/CVE-2023-5072) | 
 | CVE-2023-50782 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2023-50782](https://nvd.nist.gov/vuln/detail/CVE-2023-50782) | 
-| CVE-2023-5156 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2023-5156](https://nvd.nist.gov/vuln/detail/CVE-2023-5156) | 
 | CVE-2024-13009 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2024-13009](https://nvd.nist.gov/vuln/detail/CVE-2024-13009) | 
 | CVE-2024-21634 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2024-21634](https://nvd.nist.gov/vuln/detail/CVE-2024-21634) | 
-| CVE-2024-2398 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2024-2398](https://nvd.nist.gov/vuln/detail/CVE-2024-2398) | 
 | CVE-2024-26130 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2024-26130](https://nvd.nist.gov/vuln/detail/CVE-2024-26130) | 
 | CVE-2024-29857 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2024-29857](https://nvd.nist.gov/vuln/detail/CVE-2024-29857) | 
-| CVE-2024-33599 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2024-33599](https://nvd.nist.gov/vuln/detail/CVE-2024-33599) | 
-| CVE-2024-33601 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2024-33601](https://nvd.nist.gov/vuln/detail/CVE-2024-33601) | 
-| CVE-2024-33602 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2024-33602](https://nvd.nist.gov/vuln/detail/CVE-2024-33602) | 
 | CVE-2024-36114 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2024-36114](https://nvd.nist.gov/vuln/detail/CVE-2024-36114) | 
 | CVE-2024-3651 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2024-3651](https://nvd.nist.gov/vuln/detail/CVE-2024-3651) | 
-| CVE-2024-53899 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2024-53899](https://nvd.nist.gov/vuln/detail/CVE-2024-53899) | 
-| CVE-2024-6119 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2024-6119](https://nvd.nist.gov/vuln/detail/CVE-2024-6119) | 
-| CVE-2024-6345 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2024-6345](https://nvd.nist.gov/vuln/detail/CVE-2024-6345) | 
 | CVE-2024-6365 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2024-6365](https://nvd.nist.gov/vuln/detail/CVE-2024-6365) | 
 | CVE-2024-7254 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2024-7254](https://nvd.nist.gov/vuln/detail/CVE-2024-7254) | 
 | CVE-2024-9823 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2024-9823](https://nvd.nist.gov/vuln/detail/CVE-2024-9823) | 
-| CVE-2025-24294 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2025-24294](https://nvd.nist.gov/vuln/detail/CVE-2025-24294) | 
 | CVE-2025-24970 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2025-24970](https://nvd.nist.gov/vuln/detail/CVE-2025-24970) | 
 | CVE-2025-27820 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2025-27820](https://nvd.nist.gov/vuln/detail/CVE-2025-27820) | 
-| CVE-2025-30749 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2025-30749](https://nvd.nist.gov/vuln/detail/CVE-2025-30749) | 
-| CVE-2025-47273 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2025-47273](https://nvd.nist.gov/vuln/detail/CVE-2025-47273) | 
-| CVE-2025-4802 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2025-4802](https://nvd.nist.gov/vuln/detail/CVE-2025-4802) | 
 | CVE-2025-48734 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2025-48734](https://nvd.nist.gov/vuln/detail/CVE-2025-48734) | 
-| CVE-2025-50059 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2025-50059](https://nvd.nist.gov/vuln/detail/CVE-2025-50059) | 
-| CVE-2025-50106 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2025-50106](https://nvd.nist.gov/vuln/detail/CVE-2025-50106) | 
+| CVE-2026-108106 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2026-108106](https://nvd.nist.gov/vuln/detail/CVE-2026-108106) | 
+| CVE-2026-119084 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2026-119084](https://nvd.nist.gov/vuln/detail/CVE-2026-119084) | 
 | CVE-2026-34479 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2026-34479](https://nvd.nist.gov/vuln/detail/CVE-2026-34479) | 
 | CVE-2026-34480 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2026-34480](https://nvd.nist.gov/vuln/detail/CVE-2026-34480) | 
 | CVE-2026-34481 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2026-34481](https://nvd.nist.gov/vuln/detail/CVE-2026-34481) | 
-| CVE-2026-40467 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2026-40467](https://nvd.nist.gov/vuln/detail/CVE-2026-40467) | 
+| CVE-2026-73334 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2026-73334](https://nvd.nist.gov/vuln/detail/CVE-2026-73334) | 
+| CVE-2026-87795 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2026-87795](https://nvd.nist.gov/vuln/detail/CVE-2026-87795) | 
+| CVE-2026-87823 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2026-87823](https://nvd.nist.gov/vuln/detail/CVE-2026-87823) | 
+| CVE-2026-90559 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2026-90559](https://nvd.nist.gov/vuln/detail/CVE-2026-90559) | 
+| CVE-2026-93452 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2026-93452](https://nvd.nist.gov/vuln/detail/CVE-2026-93452) | 
+| CVE-2026-94651 | HIGH | [https://nvd.nist.gov/vuln/detail/CVE-2026-94651](https://nvd.nist.gov/vuln/detail/CVE-2026-94651) | 
 | CVE-2023-0833 | MEDIUM | [https://nvd.nist.gov/vuln/detail/CVE-2023-0833](https://nvd.nist.gov/vuln/detail/CVE-2023-0833) | 
 | CVE-2023-33201 | MEDIUM | [https://nvd.nist.gov/vuln/detail/CVE-2023-33201](https://nvd.nist.gov/vuln/detail/CVE-2023-33201) | 
 | CVE-2023-33202 | MEDIUM | [https://nvd.nist.gov/vuln/detail/CVE-2023-33202](https://nvd.nist.gov/vuln/detail/CVE-2023-33202) | 
@@ -73,15 +62,23 @@ This table was updated on October 9, 2026.
 | CVE-2024-8184 | MEDIUM | [https://nvd.nist.gov/vuln/detail/CVE-2024-8184](https://nvd.nist.gov/vuln/detail/CVE-2024-8184) | 
 | CVE-2025-68161 | MEDIUM | [https://nvd.nist.gov/vuln/detail/CVE-2025-68161](https://nvd.nist.gov/vuln/detail/CVE-2025-68161) | 
 | CVE-2025-8885 | MEDIUM | [https://nvd.nist.gov/vuln/detail/CVE-2025-8885](https://nvd.nist.gov/vuln/detail/CVE-2025-8885) | 
+| CVE-2026-108104 | MEDIUM | [https://nvd.nist.gov/vuln/detail/CVE-2026-108104](https://nvd.nist.gov/vuln/detail/CVE-2026-108104) | 
+| CVE-2026-116590 | MEDIUM | [https://nvd.nist.gov/vuln/detail/CVE-2026-116590](https://nvd.nist.gov/vuln/detail/CVE-2026-116590) | 
+| CVE-2026-15432 | MEDIUM | [https://nvd.nist.gov/vuln/detail/CVE-2026-15432](https://nvd.nist.gov/vuln/detail/CVE-2026-15432) | 
 | CVE-2026-34477 | MEDIUM | [https://nvd.nist.gov/vuln/detail/CVE-2026-34477](https://nvd.nist.gov/vuln/detail/CVE-2026-34477) | 
-| CVE-2026-40468 | MEDIUM | [https://nvd.nist.gov/vuln/detail/CVE-2026-40468](https://nvd.nist.gov/vuln/detail/CVE-2026-40468) | 
 | CVE-2026-49844 | MEDIUM | [https://nvd.nist.gov/vuln/detail/CVE-2026-49844](https://nvd.nist.gov/vuln/detail/CVE-2026-49844) | 
 | CVE-2026-54515 | MEDIUM | [https://nvd.nist.gov/vuln/detail/CVE-2026-54515](https://nvd.nist.gov/vuln/detail/CVE-2026-54515) | 
 | CVE-2026-54518 | MEDIUM | [https://nvd.nist.gov/vuln/detail/CVE-2026-54518](https://nvd.nist.gov/vuln/detail/CVE-2026-54518) | 
 | CVE-2026-59889 | MEDIUM | [https://nvd.nist.gov/vuln/detail/CVE-2026-59889](https://nvd.nist.gov/vuln/detail/CVE-2026-59889) | 
+| CVE-2026-93451 | MEDIUM | [https://nvd.nist.gov/vuln/detail/CVE-2026-93451](https://nvd.nist.gov/vuln/detail/CVE-2026-93451) | 
+| CVE-2026-93561 | MEDIUM | [https://nvd.nist.gov/vuln/detail/CVE-2026-93561](https://nvd.nist.gov/vuln/detail/CVE-2026-93561) | 
 | CVE-2017-7525 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2017-7525](https://nvd.nist.gov/vuln/detail/CVE-2017-7525) | 
+| CVE-2018-14040 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2018-14040](https://nvd.nist.gov/vuln/detail/CVE-2018-14040) | 
+| CVE-2019-8331 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2019-8331](https://nvd.nist.gov/vuln/detail/CVE-2019-8331) | 
 | CVE-2021-0341 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2021-0341](https://nvd.nist.gov/vuln/detail/CVE-2021-0341) | 
 | CVE-2024-22201 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2024-22201](https://nvd.nist.gov/vuln/detail/CVE-2024-22201) | 
+| CVE-2024-23953 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2024-23953](https://nvd.nist.gov/vuln/detail/CVE-2024-23953) | 
+| CVE-2024-29869 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2024-29869](https://nvd.nist.gov/vuln/detail/CVE-2024-29869) | 
 | CVE-2024-56128 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2024-56128](https://nvd.nist.gov/vuln/detail/CVE-2024-56128) | 
 | CVE-2025-11143 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2025-11143](https://nvd.nist.gov/vuln/detail/CVE-2025-11143) | 
 | CVE-2025-27817 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2025-27817](https://nvd.nist.gov/vuln/detail/CVE-2025-27817) | 
@@ -90,7 +87,12 @@ This table was updated on October 9, 2026.
 | CVE-2025-58457 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2025-58457](https://nvd.nist.gov/vuln/detail/CVE-2025-58457) | 
 | CVE-2025-67721 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2025-67721](https://nvd.nist.gov/vuln/detail/CVE-2025-67721) | 
 | CVE-2026-10050 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-10050](https://nvd.nist.gov/vuln/detail/CVE-2026-10050) | 
+| CVE-2026-102554 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-102554](https://nvd.nist.gov/vuln/detail/CVE-2026-102554) | 
+| CVE-2026-106451 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-106451](https://nvd.nist.gov/vuln/detail/CVE-2026-106451) | 
 | CVE-2026-12611 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-12611](https://nvd.nist.gov/vuln/detail/CVE-2026-12611) | 
+| CVE-2026-18401 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-18401](https://nvd.nist.gov/vuln/detail/CVE-2026-18401) | 
+| CVE-2026-18659 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-18659](https://nvd.nist.gov/vuln/detail/CVE-2026-18659) | 
+| CVE-2026-18662 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-18662](https://nvd.nist.gov/vuln/detail/CVE-2026-18662) | 
 | CVE-2026-19203 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-19203](https://nvd.nist.gov/vuln/detail/CVE-2026-19203) | 
 | CVE-2026-2332 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-2332](https://nvd.nist.gov/vuln/detail/CVE-2026-2332) | 
 | CVE-2026-24281 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-24281](https://nvd.nist.gov/vuln/detail/CVE-2026-24281) | 
@@ -98,6 +100,18 @@ This table was updated on October 9, 2026.
 | CVE-2026-49845 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-49845](https://nvd.nist.gov/vuln/detail/CVE-2026-49845) | 
 | CVE-2026-5795 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-5795](https://nvd.nist.gov/vuln/detail/CVE-2026-5795) | 
 | CVE-2026-59969 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-59969](https://nvd.nist.gov/vuln/detail/CVE-2026-59969) | 
+| CVE-2026-61373 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-61373](https://nvd.nist.gov/vuln/detail/CVE-2026-61373) | 
+| CVE-2026-61374 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-61374](https://nvd.nist.gov/vuln/detail/CVE-2026-61374) | 
+| CVE-2026-66054 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-66054](https://nvd.nist.gov/vuln/detail/CVE-2026-66054) | 
+| CVE-2026-66055 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-66055](https://nvd.nist.gov/vuln/detail/CVE-2026-66055) | 
 | CVE-2026-6790 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-6790](https://nvd.nist.gov/vuln/detail/CVE-2026-6790) | 
 | CVE-2026-79993 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-79993](https://nvd.nist.gov/vuln/detail/CVE-2026-79993) | 
+| CVE-2026-82458 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-82458](https://nvd.nist.gov/vuln/detail/CVE-2026-82458) | 
 | CVE-2026-84439 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-84439](https://nvd.nist.gov/vuln/detail/CVE-2026-84439) | 
+| CVE-2026-85476 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-85476](https://nvd.nist.gov/vuln/detail/CVE-2026-85476) | 
+| CVE-2026-85483 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-85483](https://nvd.nist.gov/vuln/detail/CVE-2026-85483) | 
+| CVE-2026-92877 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-92877](https://nvd.nist.gov/vuln/detail/CVE-2026-92877) | 
+| CVE-2026-94639 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-94639](https://nvd.nist.gov/vuln/detail/CVE-2026-94639) | 
+| CVE-2026-94657 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-94657](https://nvd.nist.gov/vuln/detail/CVE-2026-94657) | 
+| CVE-2026-96286 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-96286](https://nvd.nist.gov/vuln/detail/CVE-2026-96286) | 
+| CVE-2026-96292 | UNTRIAGED | [https://nvd.nist.gov/vuln/detail/CVE-2026-96292](https://nvd.nist.gov/vuln/detail/CVE-2026-96292) | 

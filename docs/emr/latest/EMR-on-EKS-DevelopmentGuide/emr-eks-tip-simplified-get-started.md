@@ -11,6 +11,7 @@ Before you start, enable at least one downstream service that authorizes on iden
 + AWS Lake Formation, for table, row, column, and cell-level access to AWS Glue Data Catalog tables.
 + Amazon S3 Access Grants, for prefix-level access to Amazon S3 data.
 + S3 table grants, for table-level access to Amazon S3 Tables.
++ Amazon Redshift, for access to Amazon Redshift data.
 
 ## Choose a path
 <a name="emr-eks-tip-simplified-choose-path"></a>
@@ -130,7 +131,7 @@ aws emr-containers create-security-configuration \
     }'
 ```
 
-An Amazon EMR managed component in the system namespace vends the credentials that carry the propagated identity to the job pods. If you set both a system role and a query engine role (`queryEngineRoleArn`), Amazon EMR on EKS uses the system role.
+An Amazon EMR managed component in the system namespace issues the credentials that carry the propagated identity to the job pods. If you set both a system role and a query engine role (`queryEngineRoleArn`), Amazon EMR on EKS uses the system role.
 
 **Note**  
 Creating a virtual cluster with a security configuration that includes a system role is asynchronous. Your automation should wait for the virtual cluster to reach the `RUNNING` state before it submits work. For more information, see [Virtual cluster states](virtual-cluster.md#virtual-cluster-states).

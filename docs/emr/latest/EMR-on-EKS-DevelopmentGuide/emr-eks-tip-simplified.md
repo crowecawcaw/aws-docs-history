@@ -2,7 +2,7 @@
 
 # Simplified trusted identity propagation
 
-Simplified trusted identity propagation is the recommended way to propagate a workforce user's identity through Amazon EMR on EKS to downstream AWS services. When a user runs a Spark workload, Amazon EMR on EKS carries that user's identity to AWS Lake Formation, Amazon S3 Access Grants, and S3 table grants. Those services then authorize and audit access as the individual user rather than as a shared role.
+Simplified trusted identity propagation is the recommended way to propagate a workforce user's identity through Amazon EMR on EKS to downstream AWS services. When a user runs a Spark workload, Amazon EMR on EKS carries that user's identity to AWS Lake Formation, Amazon S3 Access Grants, S3 table grants, and Amazon Redshift. Those services then authorize and audit access as the individual user rather than as a shared role.
 
 This topic describes simplified trusted identity propagation for Amazon EMR on EKS. For the other deployment options, see the Amazon EMR on EC2 and Amazon EMR Serverless documentation.
 
