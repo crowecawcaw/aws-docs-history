@@ -172,7 +172,7 @@ This tutorial requires JavaMail version 1.5 or later. These procedures were test
 1. In **AmazonSESSample.java**, replace the following email addresses with your own values:
 **Important**  
 The email addresses are case-sensitive. Make sure that the addresses are exactly the same as the ones you verified.
-   + {{sender@example.com}} – Replace with your "From" email address. You must verify this address before you run this program. For more information, see [Verified identities in Amazon SES](verify-addresses-and-domains.md).
+   + {{sender@example.com}} – Replace with your "From" email address. You must verify this address before you run this program. For more information, see [Domain and email identities in Amazon SES](verify-addresses-and-domains.md).
    + {{recipient@example.com}} – Replace with your "To" email address. If your account is still in the sandbox, you must verify this address before you use it. For more information, see [Request production access (Moving out of the Amazon SES sandbox)](request-production-access.md).
 
 1. In **AmazonSESSample.java** replace the following with your own values:
@@ -181,7 +181,7 @@ The email addresses are case-sensitive. Make sure that the addresses are exactly
 
 1. Replace {{smtp\_endpoint}} with the endpoint from your SMTP credentials.
 
-1. (Optional) To use a configuration set, set `CONFIGURATION_SET` to its name. For more information, see [Specifying a configuration set when you send email](using-configuration-sets-in-email.md).
+1. (Optional) To use a configuration set, set `CONFIGURATION_SET` to its name. For more information, see [Specifying a configuration set when you send email](using-configuration-sets.md#using-configuration-sets-in-email).
 
 1. Save **AmazonSESSample.java**.
 
@@ -303,12 +303,12 @@ Before you perform the following procedure you must complete the tasks in [Getti
    ```
 
 1. In **amazon-ses-smtp-sample.php**, replace the following with your own values:
-   + {{sender@example.com}} – Replace with an email address that you have verified with Amazon SES. For more information, see [Verified identities](verify-addresses-and-domains.md). Email addresses in Amazon SES are case-sensitive. Make sure that the address you enter is exactly the same as the one you verified.
+   + {{sender@example.com}} – Replace with an email address that you have verified with Amazon SES. For more information, see [Domain and Email Identities](verify-addresses-and-domains.md). Email addresses in Amazon SES are case-sensitive. Make sure that the address you enter is exactly the same as the one you verified.
    + {{recipient@example.com}} – Replace with the address of the recipient. If your account is still in the sandbox, you must verify this address before you use it. For more information, see [Request production access (Moving out of the Amazon SES sandbox)](request-production-access.md). Make sure that the address you enter is exactly the same as the one you verified.
    + {{smtp\_username}} – Replace with the user name from your SMTP credentials.
    + {{smtp\_password}} – Implement ``fetchSMTPPasswordFromSecureStorage`` to fetch the password.
    + {{smtp\_endpoint}} – Replace with the endpoint from your SMTP credentials.
-   + (Optional) {{configurationSet}} – To use a configuration set, set this value to its name. For more information, see [Specifying a configuration set when you send email](using-configuration-sets-in-email.md).
+   + (Optional) {{configurationSet}} – To use a configuration set, set this value to its name. For more information, see [Specifying a configuration set when you send email](using-configuration-sets.md#using-configuration-sets-in-email).
 
 1. Save **amazon-ses-smtp-sample.php**.
 

@@ -6,8 +6,8 @@ This topic provides an overview of the sending authorization process and then ex
 
 This section uses the following terms:
 + **Identity** – An email address or domain that Amazon SES users use to send email.
-+ **Identity owner** – An Amazon SES user who has verified ownership of an email address or domain by using the procedures described in [Verified identities](verify-addresses-and-domains.md). 
-+ **Delegate sender** – An AWS account, an AWS Identity and Access Management (IAM) user, or an AWS service that's been authorized through an authorization policy to send email on behalf of the identity owner. 
++ **Identity owner** – An Amazon SES user who has verified ownership of an email address or domain by using the procedures described in [Domain and Email Identities](verify-addresses-and-domains.md). 
++ **Delegate sender** – An AWS account, an AWS Identity and Access Management (IAM) role, an IAM user, or an AWS service that's been authorized through an authorization policy to send email on behalf of the identity owner. 
 + **Sending authorization policy** – A document that you attach to an identity to specify who may send for that identity and under which conditions.
 + **Amazon Resource Name (ARN)** – A standardized way to uniquely identify an AWS resource across all AWS services. For sending authorization, the resource is the identity that the identity owner has authorized the delegate sender to use. An example of an ARN is *arn:aws:ses:us-east-1:123456789012:identity/example.com*. 
 
@@ -25,11 +25,11 @@ The following diagram shows the high-level relationship between sending authoriz
 
 The sending authorization process consists of the following steps:
 
-1. The identity owner selects a verified identity for the delegate sender to use. (If you haven't verified an identity, see [Verified identities](verify-addresses-and-domains.md).)
+1. The identity owner selects a verified identity for the delegate sender to use. (If you haven't verified an identity, see [Domain and Email Identities](verify-addresses-and-domains.md).)
 **Note**  
 If the verified identity you choose for your delegate sender has a [default configuration set](managing-configuration-sets.md#default-config-sets) assigned to it, Amazon SES doesn't apply that configuration set to email sent by the delegate sender. To apply a configuration set to that email, the delegate sender must specify its own configuration set in the send request.
 
-1. The delegate sender lets the identity owner know which AWS account ID or IAM user ARN they want to use for sending.
+1. The delegate sender lets the identity owner know which AWS account ID, IAM role ARN, or IAM user ARN they want to use for sending.
 
 1. If the identity owner agrees to allow the delegate sender to send from one of the owner's accounts, the owner creates a sending authorization policy and attaches the policy to the chosen identity by using the Amazon SES console or the Amazon SES API.
 
@@ -55,7 +55,7 @@ It's important to understand the role of the delegate sender and the identity ow
 + **Bounces and complaints** – Bounce and complaint events are recorded against the delegate sender's Amazon SES account, and can therefore impact the delegate sender's reputation.
 + **DKIM signing** – If the identity owner has enabled Easy DKIM signing for an identity, all email sent from that identity will be DKIM-signed, including email sent by the delegate sender. Only the identity owner can control whether the emails are DKIM-signed.
 + **Notifications** – Both the identity owner and the delegate sender can set up notifications for bounces and complaints. The email identity owner can also enable email feedback forwarding. For information about setting up notifications, see [Monitoring your Amazon SES sending activity](monitor-sending-activity.md).
-+ **Verification** – Identity owners are responsible for following the procedure in [Verified identities](verify-addresses-and-domains.md) to verify that they own the email addresses and domains that they're authorizing delegate senders to use. Delegate senders don't need to verify any email addresses or domains specifically for sending authorization.
++ **Verification** – Identity owners are responsible for following the procedure in [Domain and Email Identities](verify-addresses-and-domains.md) to verify that they own the email addresses and domains that they're authorizing delegate senders to use. Delegate senders don't need to verify any email addresses or domains specifically for sending authorization.
 **Important**  
 The AWS account of the delegate sender has to be removed from the sandbox before it can be used to send email to non-verified addresses.
 + **AWS Regions** – The delegate sender must send the emails from the AWS Region in which the identity owner's identity is verified. The sending authorization policy that gives permission to the delegate sender must be attached to the identity in that Region.

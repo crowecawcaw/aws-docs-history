@@ -9,7 +9,7 @@ You can use the Amazon SES API v2 `SendEmail` operation with the content type sp
 
 Simple Mail Transfer Protocol (SMTP) specifies how email messages are to be sent by defining the mail envelope and some of its parameters, but it does not concern itself with the content of the message. Instead, the Internet Message Format ([RFC 5322](https://www.ietf.org/rfc/rfc5322.txt)) defines how the message is to be constructed.
 
-With the Internet Message Format specification, every email message consists of a header and a body. The header consists of message metadata, and the body contains the message itself. For more information about email headers and bodies, see [Email format in Amazon SES](send-email-concepts-email-format.md).
+With the Internet Message Format specification, every email message consists of a header and a body. The header consists of message metadata, and the body contains the message itself. For more information about email headers and bodies, see [Email format in Amazon SES](header-fields.md#send-email-concepts-email-format).
 
 ## Using raw email MIME message construction
 <a name="send-email-raw-mime"></a>
@@ -158,7 +158,7 @@ To attach a file to an email, you have to encode the attachment using base64 enc
 + **Content-Transfer-Encoding** – The scheme that was used to encode the attachment. For file attachments, this value is almost always `base64`.
 + **The encoded attachment** – You must encode the actual attachment and include it in the body below the attachment headers as [shown in the example](#send-email-raw-mime).
 
-Amazon SES accepts most common file types. For a list of file types that Amazon SES doesn't accept, see [SES unsupported attachment types](attachments.md#mime-types).
+Amazon SES accepts most common file types. For a list of file types that Amazon SES doesn't accept, see [SES unsupported attachment types](header-fields.md#mime-types).
 
 ## Sending raw email using the Amazon SES API v2
 <a name="send-email-raw-api"></a>

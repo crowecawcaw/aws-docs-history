@@ -23,4 +23,4 @@ Key factors regarding the global suppression list:
 + Suppression list bounces count towards your account's bounce rate. If your bounce rate gets too high, your account might be placed under review or your account's ability to send email could be paused.
 
 **Note**  
-It's important to understand how the SES suppression lists are interrelated and their hierarchy, see [Overview of suppression lists and suppression override mechanism](lists-and-subscriptions.md#3-suppression-overview).
+It's important to understand how the SES suppression lists are interrelated and their hierarchy, see [Overview of suppression lists and suppression override mechanism](suppression-lists.md#3-suppression-overview).

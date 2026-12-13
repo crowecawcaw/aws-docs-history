@@ -19,7 +19,7 @@ Global deliverability includes the following features:
 Global deliverability is sold as a single subscription package that includes monitored domains, dedicated IP monitoring, and inbox placement tests. For pricing details, see [Amazon SES Pricing](https://aws.amazon.com/ses/pricing/).
 
 **Getting started**  
-To start using global deliverability, enable it from the Virtual Deliverability Manager Settings page in the Amazon SES console. See [Getting started with global deliverability](vdm-gd-get-started.md).
+To start using global deliverability, enable it from the Virtual Deliverability Manager Settings page in the Amazon SES console. For more information about requirements and when data appears, see [Requirements and when data appears](vdm-gd-get-started.md#vdm-gd-get-started-requirements).
 
 **Topics**
 + [Getting started with global deliverability](vdm-gd-get-started.md)

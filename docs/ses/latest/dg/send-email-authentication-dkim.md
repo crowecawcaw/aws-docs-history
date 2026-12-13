@@ -8,7 +8,7 @@ DKIM signatures are optional. You might decide to sign your email using a DKIM s
 + **Easy DKIM**: SES generates a public-private key pair and automatically adds a DKIM signature to every message that you send from that identity, see [Easy DKIM in Amazon SES](send-email-authentication-dkim-easy.md).
 + **Deterministic Easy DKIM (DEED)**: Enables you to maintain consistent DKIM signing across multiple AWS Regions by creating replica identities that automatically inherit the DKIM signing attributes as a parent identity that is using Easy DKIM, see [Using Deterministic Easy DKIM (DEED) in Amazon SES](send-email-authentication-dkim-deed.md).
 + **BYODKIM (Bring Your Own DKIM)**: You provide your own public-private key pair and SES adds a DKIM signature to every message that you send from that identity, see [Provide your own DKIM authentication token (BYODKIM) in Amazon SES](send-email-authentication-dkim-bring-your-own.md).
-+ **Manually add DKIM signature**: You add your own DKIM signature to email that you send using the `SendRawEmail` API, see [Manual DKIM signing in Amazon SES](send-email-authentication-dkim-manual.md).
++ **Manually add DKIM signature**: You add your own DKIM signature to email that you send using the SES API v2 `SendEmail` operation with `Raw` content, see [Manual DKIM signing in Amazon SES](send-email-authentication-dkim-manual.md).
 
 ## DKIM signing key length
 <a name="send-email-authentication-dkim-1024-2048"></a>

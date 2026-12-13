@@ -40,10 +40,15 @@ The following table lists the rule-set and SMTP relay metrics.
 | --- | --- | --- | --- | 
 | ActionSuccessful | RuleSetId | Records 1 when action processing completes without an immediate error. Records 0 when an action reports a handled customer configuration error. For a remote action, 1 can represent successful initiation rather than its final outcome. | Sum | 
 | ExecutionSuccessful | RuleSetId | Records 1 when a rule-set execution completes successfully. This metric does not confirm that every action succeeded. | Sum | 
+| ReplySent | RuleSetId, or no dimension | Records a Reply action that sent a response. | Sum | 
+| ReplySkipped | RuleSetId, optional Reason, or no dimension | Records a Reply action that sent no response and did not fail. Reasons include UnauthenticatedSender, AutoSubmitted, EngineNoReply, EngineStop, and EngineCloseConversation. | Sum | 
+| ReplyFailed | RuleSetId, optional Reason, or no dimension | Records a Reply action that failed. Reasons include SESRejected, EngineFailure, and InvalidPayload. | Sum | 
 | Delivered | RelayId | Records the number of recipients with a successful final delivery outcome for an SMTP relay action. | Sum | 
 | Rejected | RelayId | Records the number of recipients whose final SMTP relay outcome was not successful. This includes bounced recipients and recipients that the destination rejected. | Sum | 
 
-`ActionSuccessful` can record successful initiation before a remote action has its final outcome. For an SMTP relay action, use `Delivered` and `Rejected` to monitor final recipient outcomes.
+`ActionSuccessful` can record successful initiation before a remote action has its final outcome. For an SMTP relay action, use `Delivered` and `Rejected` to monitor final recipient outcomes. For a Reply action, use `ReplySent`, `ReplySkipped`, and `ReplyFailed` to monitor the final outcome.
+
+The Reply outcome metrics are published as an account-level total without dimensions and as a rule-set total with `RuleSetId`. A skipped or failed outcome also publishes a series with `RuleSetId` and `Reason`.
 
 **Rule-set metric example**  
 The following values select successful action activity for one rule set.
@@ -53,6 +58,18 @@ Namespace: AWS/SES/MailManager
 Metric name: ActionSuccessful
 Dimension name: RuleSetId
 Dimension value: rs-0123456789
+Unit: Count
+Statistic: Sum
+```
+
+**Reply metric example**  
+The following values select Reply actions skipped because the engine returned `NO_REPLY`.
+
+```
+Namespace: AWS/SES/MailManager
+Metric name: ReplySkipped
+Dimension names: RuleSetId, Reason
+Dimension values: rs-0123456789, EngineNoReply
 Unit: Count
 Statistic: Sum
 ```
@@ -141,6 +158,27 @@ The `action_metadata` object changes for each action. Each example assumes that 
   "action_name": "ARCHIVE",
   "action_index": 1,
   "action_status": "SUCCESS"
+}
+```
+
+[Reply](eb-rules-actions.md#eb-rules-actions-reply)  
+A sent reply records a successful Reply action with no `action_failure`.  
+
+```json
+{
+  "action_name": "REPLY",
+  "action_index": 1,
+  "action_status": "SUCCESS"
+}
+```
+A skipped reply also records `SUCCESS`, with the reason in `action_failure`.  
+
+```json
+{
+  "action_name": "REPLY",
+  "action_index": 1,
+  "action_status": "SUCCESS",
+  "action_failure": "Reply not sent: the reply engine returned STOP."
 }
 ```
 
@@ -234,6 +272,15 @@ After every selected recipient has a final outcome, a successful relay records t
 }
 ```
 
+When a rule runs Reply before Archive, the logs contain one record for each action in `action_index` order.
+
+```
+Action 1: REPLY   SUCCESS
+Action 2: ARCHIVE SUCCESS
+```
+
+The Reply log status alone does not confirm that a response was sent, because skipped replies also use `SUCCESS`. Check `action_failure`, the Reply outcome metrics, or the receiving mailbox.
+
 A failed action uses `FAILURE` and can include `action_failure`. For example:
 
 ```json
@@ -289,6 +336,25 @@ Every `Conditions` entry must match for a recipient to remain selected. A match 
 + `DROP` records the failure and stops further rule-set processing for the selected recipients.
 
 If the action omits `ActionFailurePolicy`, processing uses `CONTINUE`. Service faults and action timeouts use a separate retry or failure path. For details, see [Handling an action failure](eb-rules-actions.md#eb-rules-actions-failure-policy).
+
+### A Reply action sent no response
+<a name="eb-rules-monitoring-reply-not-sent"></a>
+
+1. Query the rule-set logs by `message_id`.
+
+1. Find the record with `action_name=REPLY`.
+
+1. If `action_status=FAILURE`, read `action_failure` and check `ReplyFailed` with its `Reason` dimension.
+
+1. If `action_status=SUCCESS` and `action_failure` explains why no reply was sent, check `ReplySkipped` with its `Reason` dimension.
+
+1. If the Reply record is successful and has no failure text, check `ReplySent` and the receiving mailbox.
+
+1. If the reply engine expected `previousReplies`, confirm that the Reply action uses a configuration set with `ArchivingOptions` that reference an active archive.
+
+1. Confirm that Reply appears before Archive in the rule.
+
+A skipped Reply is a successful rule action because later actions and rules can continue. Use the Reply outcome metrics to distinguish a sent response from a skip. For Reply configuration and failure behavior, see [Reply](eb-rules-actions.md#eb-rules-actions-reply).
 
 ### Unexpected recipients were processed
 <a name="eb-rules-monitoring-unexpected-recipients"></a>

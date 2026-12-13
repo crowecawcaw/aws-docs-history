@@ -1,6 +1,6 @@
 
 
-# Verified identities in Amazon SES
+# Domain and email identities in Amazon SES
 
 In Amazon SES, a *verified identity* is a domain or email address that you use to send or receive email. Before you can send an email using Amazon SES, you must create and verify each identity that you're going to use as a "From", "Source", "Sender", or "Return-Path" address. Verifying an identity with Amazon SES confirms that you own it and helps prevent unauthorized use.
 
@@ -14,5 +14,6 @@ If you're a first time user of SES, you can use the [Get started wizard](getting
 **Topics**
 + [Creating and verifying identities in Amazon SES](creating-identities.md)
 + [Managing identities in Amazon SES](managing-identities.md)
-+ [Configuring identities in Amazon SES](configure-identities.md)
-+ [Sending test emails in Amazon SES with the simulator](send-an-email-from-console.md)
++ [Email authentication methods](email-authentication-methods.md)
++ [Using identity authorization in Amazon SES](identity-authorization-policies.md)
++ [Using sending authorization with Amazon SES](sending-authorization.md)

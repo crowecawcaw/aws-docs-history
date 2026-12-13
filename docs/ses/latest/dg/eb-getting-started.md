@@ -1,12 +1,12 @@
 
 
-# Getting started with Mail Manager
+# How Mail Manager works
 
 Amazon SES is a managed email service, and Mail Manager provides its managed email gateway capabilities. With Mail Manager, you can control email that enters or leaves your organization through Simple Mail Transfer Protocol (SMTP). You can use managed SMTP ingress points, traffic filtering, ordered processing rules, security integrations, delivery to existing mail systems or the internet, and searchable archiving.
 
 Organizations often build separate gateways and integrations to filter unwanted email, route messages between systems, apply security checks, retain compliance copies, and process application email. With Mail Manager, you can combine these controls into reusable resources for separate email flows without operating the SMTP infrastructure.
 
-You can configure an email flow in the SES console without writing code.
+To create your first email flow step by step, with the AWS CLI or the SES console, see [Getting started with receiving and routing email](getting-started-mail-manager.md).
 
 ## How email flows through Mail Manager
 <a name="eb-getting-started-email-flow"></a>
@@ -55,66 +55,3 @@ The following AWS Messaging Blog posts show how Mail Manager resources work toge
 + For outbound filtering, security scanning, archiving, and delivery, see [Streamlining outbound emails with Amazon SES Mail Manager](https://aws.amazon.com/blogs/messaging-and-targeting/streamlining-outbound-emails-with-amazon-ses-mail-manager/) on the AWS Messaging Blog.
 + For email security patterns, see [How Amazon SES Mail Manager Elevates Email Security and Efficiency](https://aws.amazon.com/blogs/messaging-and-targeting/how-amazon-ses-mail-manager-elevates-email-security-and-efficiency/) on the AWS Messaging Blog.
 + For a multi-tenant document-intake application, see [Build an AI email pipeline with Amazon Bedrock and SES Mail Manager](https://aws.amazon.com/blogs/messaging-and-targeting/build-an-ai-email-pipeline-with-amazon-bedrock-and-ses-mail-manager/) on the AWS Messaging Blog.
-
-## Getting started with Mail Manager using the SES console
-<a name="eb-get-started-console"></a>
-
-A complete flow uses a traffic policy to control which SMTP connections and envelope recipients to accept, a rule set to process accepted email, and an ingress point to receive the connection and apply both resources. The following procedure creates these resources in the order required by the console workflow.
-
-### Meeting Mail Manager prerequisites
-<a name="eb-get-started-console-prerequisites"></a>
-
-Before you begin, make sure that you meet the following prerequisites.
-+ You need an AWS account.
-+ The AWS Identity and Access Management (IAM) user or role that you use must have permission to create and manage Mail Manager traffic policies, rule sets, and ingress points. For more information about access to SES, see [Identity and access management in Amazon SES](control-user-access.md).
-
-### Creating an Mail Manager flow
-<a name="eb-get-started-console-create-flow"></a>
-
-**To get started with Mail Manager using the Amazon SES console**
-
-1. Sign in to the AWS Management Console and open the Amazon SES console at [https://console.aws.amazon.com/ses/](https://console.aws.amazon.com/ses/).
-
-1. In the left navigation panel, choose **Mail Manager** and choose any of the **Get started with Mail Manager** buttons on the **Mail Manager overview** page.
-
-1. On the **Get set up** page, choose **Create traffic policy** on the **Create a traffic policy** card.
-
-   1. Complete the workflow on the **Create a traffic policy** page. For more information about creating a traffic policy, see [Creating traffic policies and policy statements in the SES console](eb-filters.md#eb-filters-create-console).
-
-   1. After creating your first traffic policy and policy statements, use your browser's back button to return to the **Get set up** page or choose **Get set up** under **Mail Manager** in the left navigation panel.
-
-1. On the **Get set up** page, choose **Create rule set** on the **Create a rule set** card.
-
-   1. Complete the workflow on the **Create a rule set** page. For more information about creating a rule set, see [Create and manage rule sets in the SES console](eb-rules-setup.md#eb-rules-create-console).
-
-   1. After creating your first rule set and rules, use your browser's back button to return to the **Get set up** page or choose **Get set up** under **Mail Manager** in the left navigation panel.
-
-1. After you create the traffic policy and rule set, return to the **Get set up** page. Choose **Create ingress endpoint** on the **Create an ingress endpoint** card.
-
-   1. On the **Email ingress endpoint** page, assign the traffic policy and rule set that you created. For more information about creating an ingress point, see [Creating and managing ingress points](eb-ingress.md#eb-ingress-create-console).
-
-After the ingress point becomes active, the flow can receive email subject to its assigned traffic policy and rule set. For more information about provisioning status and endpoint configuration, see [Creating and managing ingress points](eb-ingress.md#eb-ingress-create-console). To verify the flow, send an email from the configured source to an accepted recipient. Then confirm that the expected rule actions completed by checking the configured destination, archive, application, or logs.
-
-Create additional ingress points when inbound or outbound flows need different sources, authentication requirements, accepted recipients, processing actions, destinations, or operational owners.
-
-### Cleaning up Mail Manager resources
-<a name="eb-get-started-console-clean-up"></a>
-
-**Important**  
-Processing email with Mail Manager can incur charges. To avoid unintended email processing and related charges, delete the resources that you created when you no longer need the flow. For current pricing, see [Amazon SES pricing](https://aws.amazon.com/ses/pricing/) on the AWS website.
-
-**To delete the resources created in this tutorial**
-
-1. Delete the ingress point first. For instructions on deleting an ingress point, see [Creating and managing ingress points](eb-ingress.md#eb-ingress-create-console).
-
-1. Delete the traffic policy if no other ingress point uses it. For instructions on deleting a traffic policy, see [Creating traffic policies and policy statements in the SES console](eb-filters.md#eb-filters-create-console).
-
-1. Delete the rule set if no other ingress point uses it. For instructions on deleting a rule set, see [Create and manage rule sets in the SES console](eb-rules-setup.md#eb-rules-create-console).
-
-### Next steps
-<a name="eb-get-started-console-next-steps"></a>
-
-Use the following topics to extend the flow for your requirements.
-+ For more information about common flow patterns and their detailed guidance, see [Choosing a Mail Manager use case](#eb-getting-started-use-cases).
-+ For more information about adding sender-reputation and content-security checks, see [Email Add Ons](eb-addons.md).
-+ For more information about retaining and searching email, see [Email archiving](eb-archiving.md).

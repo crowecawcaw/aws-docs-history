@@ -36,6 +36,10 @@ You can monitor email sending events in several ways. The method you choose depe
 The metrics measured by email sending events may not align perfectly with your sending quotas. This discrepancy can be caused by email bounces and rejections, or by using the SES inbox simulator. To find out how close you are to your sending quotas, see [Monitoring your sending quotas](manage-sending-quotas-monitor.md).
 
 **Topics**
++ [Setting up event notifications for Amazon SES](monitor-sending-activity-using-notifications.md)
++ [Monitor email sending using Amazon SES event publishing](monitor-using-event-publishing.md)
++ [Monitoring SES events using Amazon EventBridge](monitoring-eventbridge.md)
 + [Monitoring your sending statistics using the Amazon SES console](monitor-sending-activity-console.md)
 + [Monitoring your usage statistics using the Amazon SES API](monitor-sending-activity-api.md)
-+ [Monitor email sending using Amazon SES event publishing](monitor-using-event-publishing.md)
++ [Creating Amazon SES event destinations](event-destinations-manage.md)
++ [Configuring custom domains to handle open and click tracking](configure-custom-open-click-domains.md)

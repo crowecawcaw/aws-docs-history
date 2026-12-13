@@ -132,13 +132,23 @@ If an attempt to publish to your Amazon SNS topic fails because the topic has be
 ## Configuring notifications using the Amazon SES API
 <a name="configure-feedback-notifications-api"></a>
 
-You can also configure bounce, complaint, and delivery notifications by using the Amazon SES API. Use the following operations to configure notifications:
+You can also configure email feedback forwarding and bounce, complaint, and delivery notifications by using the Amazon SES API.
+
+To turn email feedback forwarding on or off for an identity, use the SES API v2 [PutEmailIdentityFeedbackAttributes](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_PutEmailIdentityFeedbackAttributes.html) operation. To check the current setting, use the SES API v2 [GetEmailIdentity](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_GetEmailIdentity.html) operation, which returns it as `FeedbackForwardingStatus`.
+
+Turning off forwarding stops the feedback emails only if you receive both bounce and complaint notifications another way, such as Amazon SNS notification topics or a configuration set event destination. Otherwise, Amazon SES continues to send them by email even when forwarding is turned off.
+
+With the SES API v2, you receive bounce, complaint, and delivery notifications in Amazon SNS by publishing events to an Amazon SNS topic through a configuration set event destination. Unlike identity notifications, an event destination only receives events for email that is sent with its configuration set, so specify the configuration set when you send, or make it the default configuration set of the identity. For more information, see [Set up an Amazon SNS event destination for event publishing](event-publishing-add-event-destination-sns.md).
+
+To manage identity notification topics that you already have, use the following SES API v1 operations:
 + [SetIdentityNotificationTopic](https://docs.aws.amazon.com/ses/latest/APIReference/API_SetIdentityNotificationTopic.html)
-+ [SetIdentityFeedbackForwardingEnabled](https://docs.aws.amazon.com/ses/latest/APIReference/API_SetIdentityFeedbackForwardingEnabled.html)
 + [GetIdentityNotificationAttributes](https://docs.aws.amazon.com/ses/latest/APIReference/API_GetIdentityNotificationAttributes.html)
 + [SetIdentityHeadersInNotificationsEnabled](https://docs.aws.amazon.com/ses/latest/APIReference/API_SetIdentityHeadersInNotificationsEnabled.html)
 
-You can use these API actions to write a customized front-end application for notifications. For a complete description of the API actions related to notifications, see the [Amazon Simple Email Service API Reference](https://docs.aws.amazon.com/ses/latest/APIReference/).
+**Note**  
+The `SetIdentityNotificationTopic`, `GetIdentityNotificationAttributes`, and `SetIdentityHeadersInNotificationsEnabled` operations are available only in version 1 of the Amazon SES API (the `aws ses` CLI commands and the SES v1 SDK clients). The Amazon SES API v2 has no equivalent operations, so this section lists the v1 operations.
+
+For a complete description of these SES API v1 operations, see the [Amazon Simple Email Service API Reference](https://docs.aws.amazon.com/ses/latest/APIReference/).
 
 ## Troubleshooting feedback notifications
 <a name="configure-feedback-notifications-troubleshooting"></a>

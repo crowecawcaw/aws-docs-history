@@ -4,6 +4,8 @@
 
 *Dedicated IP addresses (managed)* is an Amazon SES feature that automatically sets up and manages dedicated IP addresses on your behalf to provide a quick and easy way to start using dedicated IP addresses that are managed by SES. This helps to ensure that your dedicated IP addresses are used efficiently and optimally for how you send email. 
 
+For answers to common questions about managed dedicated IP addresses (Managed DIPS), see [Dedicated IP addresses (managed) FAQs](faqs-managed-dips.md).
+
 To enable dedicated IPs (managed) in your account, you just create a managed IP pool and SES does all the rest. SES will determine how many dedicated IPs you require based on your sending patterns, create them for you, and then manage how they scale based on your sending requirements.
 
 Once enabled, you can utilize dedicated IPs (managed) in your email sending by associating the managed IP pool with a [configuration set](using-configuration-sets.md), and then specifying that configuration set when sending email. The configuration set can also be applied to a sending identity by using a [default configuration set](managing-configuration-sets.md#default-config-sets). 

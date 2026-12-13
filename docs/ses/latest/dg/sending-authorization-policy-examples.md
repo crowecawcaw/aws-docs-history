@@ -56,7 +56,7 @@ For more information about how to specify conditions, see [IAM JSON Policy Eleme
 ## Specifying the delegate sender
 <a name="sending-authorization-policy-example-sender"></a>
 
-The *principal*, which is the entity to which you are granting permission, can be an AWS account, an AWS Identity and Access Management (IAM) user, or an AWS service.
+The *principal*, which is the entity to which you are granting permission, can be an AWS account, an AWS Identity and Access Management (IAM) role, an IAM user, or an AWS service.
 
 The following example shows a simple policy that allows AWS ID *123456789012* to send email from the verified identity *example.com* (which is owned by AWS account *888888888888*). The `Condition` statement in this policy only allows the delegate (that is, AWS ID *123456789012*) to send email from the address *marketing\+.\*@example.com*, where *\** is any string that the sender wants to add after *marketing\+.*.
 

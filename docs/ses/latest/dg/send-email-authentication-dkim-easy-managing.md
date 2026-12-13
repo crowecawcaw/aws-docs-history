@@ -94,16 +94,16 @@ You can quickly disable DKIM authentication for an identity by using the Amazon 
 
 1. In **Advanced DKIM settings**, clear the **Enabled** box in the **DKIM signatures** field.
 
-You can also disable DKIM for an identity by using the Amazon SES API. A common method of interacting with the API is to use the AWS CLI.
+You can also disable DKIM for a domain identity by using the Amazon SES API. A common method of interacting with the API is to use the AWS CLI.
 
-**To disable DKIM for an identity by using the AWS CLI**
+**To disable DKIM for a domain identity by using the AWS CLI**
 + At the command line, type the following command:
 
   ```
-  aws ses set-identity-dkim-enabled --identity {{example.com}} --no-dkim-enabled
+  aws sesv2 put-email-identity-dkim-attributes --email-identity {{example.com}} --no-signing-enabled
   ```
 
-  In the preceding example, replace {{example.com}} with the identity that you want to disable DKIM for. You can specify either an email address or a domain.
+  In the preceding example, replace {{example.com}} with the domain that you want to disable DKIM for. To instead disable DKIM signing for a single email address on a domain that has DKIM signing enabled, see [Overriding DKIM signing on an email address identity (AWS CLI)](#override-dkim-email-cli-mng).
 
 ## Enabling Easy DKIM for an identity
 <a name="send-email-authentication-dkim-easy-managing-enabling"></a>
@@ -122,16 +122,16 @@ If you previously disabled DKIM for an identity, you can enable it again by usin
 
 1. In **Advanced DKIM settings**, check the **Enabled** box in the **DKIM signatures** field.
 
-You can also enable DKIM for an identity by using the Amazon SES API. A common method of interacting with the API is to use the AWS CLI.
+You can also enable DKIM for a domain identity by using the Amazon SES API. A common method of interacting with the API is to use the AWS CLI.
 
-**To enable DKIM for an identity by using the AWS CLI**
+**To enable DKIM for a domain identity by using the AWS CLI**
 + At the command line, type the following command:
 
   ```
-  aws ses set-identity-dkim-enabled --identity {{example.com}} --dkim-enabled
+  aws sesv2 put-email-identity-dkim-attributes --email-identity {{example.com}} --signing-enabled
   ```
 
-  In the preceding example, replace {{example.com}} with the identity that you want to enable DKIM for. You can specify either an email address or a domain.
+  In the preceding example, replace {{example.com}} with the domain that you want to enable DKIM for. To instead re-enable DKIM signing for a single email address on a domain that has DKIM signing enabled, see [Overriding DKIM signing on an email address identity (AWS CLI)](#override-dkim-email-cli-mng).
 
 ## Overriding inherited DKIM signing on an email address identity
 <a name="send-email-authentication-dkim-easy-setup-email"></a>

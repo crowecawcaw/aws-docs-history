@@ -40,66 +40,67 @@ The following is an example of a `Bounce` event record that Amazon SES publishes
 13.     ],
 14.     "timestamp":"2017-08-05T00:41:02.669Z",
 15.     "feedbackId":"01000157c44f053b-61b59c11-9236-11e6-8f96-7be8aexample-000000",
-16.     "reportingMTA":"dsn; mta.example.com"
-17.   },
-18.   "mail":{
-19.     "timestamp":"2017-08-05T00:40:02.012Z",
-20.     "source":"Sender Name <sender@example.com>",
-21.     "sourceArn":"arn:aws:ses:us-east-1:123456789012:identity/sender@example.com",
-22.     "sendingAccountId":"123456789012",
-23.     "messageId":"EXAMPLE7c191be45-e9aedb9a-02f9-4d12-a87d-dd0099a07f8a-000000",
-24.     "destination":[
-25.       "recipient@example.com"
-26.     ],
-27.     "headersTruncated":false,
-28.     "headers":[
-29.       {
-30.         "name":"From",
-31.         "value":"Sender Name <sender@example.com>"
-32.       },
-33.       {
-34.         "name":"To",
-35.         "value":"recipient@example.com"
-36.       },
-37.       {
-38.         "name":"Subject",
-39.         "value":"Message sent from Amazon SES"
-40.       },
-41.       {
-42.         "name":"MIME-Version",
-43.         "value":"1.0"
-44.       },
-45.       {
-46.         "name":"Content-Type",
-47.         "value":"multipart/alternative; boundary=\"----=_Part_7307378_1629847660.1516840721503\""
-48.       }
-49.     ],
-50.     "commonHeaders":{
-51.       "from":[
-52.         "Sender Name <sender@example.com>"
-53.       ],
-54.       "to":[
-55.         "recipient@example.com"
-56.       ],
-57.       "messageId":"EXAMPLE7c191be45-e9aedb9a-02f9-4d12-a87d-dd0099a07f8a-000000",
-58.       "subject":"Message sent from Amazon SES"
-59.     },
-60.     "tags":{
-61.       "ses:configuration-set":[
-62.         "ConfigSet"
-63.       ],
-64.       "ses:source-ip":[
-65.         "192.0.2.0"
-66.       ],
-67.       "ses:from-domain":[
-68.         "example.com"
-69.       ],
-70.       "ses:caller-identity":[
-71.         "ses_user"
-72.       ]
-73.     }
-74.   }
-75. }
+16.     "remoteMtaIp":"192.0.2.1",
+17.     "reportingMTA":"dsn; mta.example.com"
+18.   },
+19.   "mail":{
+20.     "timestamp":"2017-08-05T00:40:02.012Z",
+21.     "source":"Sender Name <sender@example.com>",
+22.     "sourceArn":"arn:aws:ses:us-east-1:123456789012:identity/sender@example.com",
+23.     "sendingAccountId":"123456789012",
+24.     "messageId":"EXAMPLE7c191be45-e9aedb9a-02f9-4d12-a87d-dd0099a07f8a-000000",
+25.     "destination":[
+26.       "recipient@example.com"
+27.     ],
+28.     "headersTruncated":false,
+29.     "headers":[
+30.       {
+31.         "name":"From",
+32.         "value":"Sender Name <sender@example.com>"
+33.       },
+34.       {
+35.         "name":"To",
+36.         "value":"recipient@example.com"
+37.       },
+38.       {
+39.         "name":"Subject",
+40.         "value":"Message sent from Amazon SES"
+41.       },
+42.       {
+43.         "name":"MIME-Version",
+44.         "value":"1.0"
+45.       },
+46.       {
+47.         "name":"Content-Type",
+48.         "value":"multipart/alternative; boundary=\"----=_Part_7307378_1629847660.1516840721503\""
+49.       }
+50.     ],
+51.     "commonHeaders":{
+52.       "from":[
+53.         "Sender Name <sender@example.com>"
+54.       ],
+55.       "to":[
+56.         "recipient@example.com"
+57.       ],
+58.       "messageId":"EXAMPLE7c191be45-e9aedb9a-02f9-4d12-a87d-dd0099a07f8a-000000",
+59.       "subject":"Message sent from Amazon SES"
+60.     },
+61.     "tags":{
+62.       "ses:configuration-set":[
+63.         "ConfigSet"
+64.       ],
+65.       "ses:source-ip":[
+66.         "192.0.2.0"
+67.       ],
+68.       "ses:from-domain":[
+69.         "example.com"
+70.       ],
+71.       "ses:caller-identity":[
+72.         "ses_user"
+73.       ]
+74.     }
+75.   }
+76. }
 ```
 
 ## Complaint record

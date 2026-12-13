@@ -4,6 +4,8 @@
 
 After creating a configuration set, you can manage it with the view, edit, and delete options using the SES console, the Amazon SES API v2, and the Amazon SES CLI v2. Configuration sets can also be assigned to a verified identity as its default configuration set that is applied every time email is sent from the identity.
 
+To add event destinations, assign IP pools, or use your own domain for open and click tracking with a configuration set, see [Creating Amazon SES event destinations](event-destinations-manage.md), [Assigning IP pools in Amazon SES](managing-ip-pools.md), and [Configuring custom domains to handle open and click tracking](configure-custom-open-click-domains.md).
+
 **Topics**
 + [View, edit, & delete configuration set (console)](#console-detail-configuration-sets)
 + [List configuration sets (AWS CLI)](#cli-list-configuration-sets)
@@ -11,12 +13,11 @@ After creating a configuration set, you can manage it with the view, edit, and d
 + [Delete a configuration set (AWS CLI)](#cli-delete-configuration-set)
 + [Stop sending email from a configuration set (AWS CLI)](#cli-configuration-set-stop-sending)
 + [Understanding default configuration sets](#default-config-sets)
-+ [Creating Amazon SES event destinations](event-destinations-manage.md)
-+ [Assigning IP pools in Amazon SES](managing-ip-pools.md)
-+ [Configuring custom domains to handle open and click tracking](configure-custom-open-click-domains.md)
 
 ## View, edit, & delete configuration set (console)
-<a name="console-detail-configuration-sets"></a><a name="proc-access-exist-config-set"></a>
+<a name="console-detail-configuration-sets"></a>
+
+<a name="proc-access-exist-config-set"></a>
 
 **Access an existing configuration set's detail page**
 

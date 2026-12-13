@@ -10,6 +10,16 @@ Mail Manager offers logging for the following resources:
 
 Mail Manager delivers logs using the Amazon CloudWatch Logs service and the logs can be delivered to any of the following destinations: *CloudWatch Logs*, *Amazon S3*, or *Amazon Data Firehose*.
 
+You can use the logs to gain additional insight into the flow of your received messages as Mail Manager processes them.
+
+The following sections describe the fields of the logs for each resource and log type.
+
+**Topics**
++ [Setting up Mail Manager log delivery](#setting-up-log-delivery)
++ [Ingress endpoint logs – `APPLICATION_LOGS`](#ingress-endpoint-logs-app)
++ [Ingress endpoint logs – `TRAFFIC_POLICY_DEBUG_LOGS`](#ingress-endpoint-logs-traffic)
++ [Rule set logs – `APPLICATION_LOGS`](#rule-set-logs)
+
 ## Setting up Mail Manager log delivery
 <a name="setting-up-log-delivery"></a>
 
@@ -99,19 +109,7 @@ When creating a DeliverySource, the [`resourceArn`](https://docs.aws.amazon.com/
 **Ingress endpoint ARN** – `APPLICATION_LOGS` or `TRAFFIC_POLICY_DEBUG_LOGS`
 **Rule set ARN** – `APPLICATION_LOGS`
 
-## Interpreting the logs
-<a name="interpreting-logs"></a>
-
-The logs can be used to gain additional insight into the flow of your received messages as they are processed by Mail Manager.
-
-The following examples detail the different fields of the logs for each resource and log type:
-
-**Topics**
-+ [Ingress endpoint logs – `APPLICATION_LOGS`](#ingress-endpoint-logs-app)
-+ [Ingress endpoint logs – `TRAFFIC_POLICY_DEBUG_LOGS`](#ingress-endpoint-logs-traffic)
-+ [Rule set logs – `APPLICATION_LOGS`](#rule-set-logs)
-
-### Ingress endpoint logs – `APPLICATION_LOGS`
+## Ingress endpoint logs – `APPLICATION_LOGS`
 <a name="ingress-endpoint-logs-app"></a>
 
 The logs are generated per message.
@@ -172,7 +170,7 @@ Logs are created only for messages that are accepted by the ingress endpoint. An
 **Note**  
 The `trust_store_monitoring` lists (`ca_invalid_or_near_expiry` and `crl_invalid_or_near_expiry`) each return a maximum of 10 entries. “Near expiry” means the certificate or CRL expires within 90 days.
 
-#### Example CloudWatch Logs Insights queries
+### Example CloudWatch Logs Insights queries
 <a name="ingress-endpoint-app-queries"></a>
 
 Query messages from sender@domain.com:
@@ -193,7 +191,7 @@ fields @timestamp, @message, @logStream, @log
 | limit 10000
 ```
 
-### Ingress endpoint logs – `TRAFFIC_POLICY_DEBUG_LOGS`
+## Ingress endpoint logs – `TRAFFIC_POLICY_DEBUG_LOGS`
 <a name="ingress-endpoint-logs-traffic"></a>
 
 The logs are generated per recipient.
@@ -252,7 +250,7 @@ Logs are created for all messages that are evaluated by the traffic policy at th
 All recipient traffic policy evaluations belonging to the same message (within the same SMTP conversation) share a common `ingress_point_session_id`. This ID serves as a correlation identifier since the `message_id` isn't available until after message acceptance.
 The `traffic_policy_evaluation` content varies based on your configuration and may terminate early once a verdict is determined.
 
-#### Example CloudWatch Logs Insights queries
+### Example CloudWatch Logs Insights queries
 <a name="ingress-endpoint-traffic-queries"></a>
 
 Query messages from sender@domain.com:
@@ -282,7 +280,7 @@ fields @timestamp, @message, @logStream, @log
 | limit 10000
 ```
 
-### Rule set logs – `APPLICATION_LOGS`
+## Rule set logs – `APPLICATION_LOGS`
 <a name="rule-set-logs"></a>
 
 The logs are generated per message per action. This means that a log record is generated each time a message is processed by an action in a rule in the rule set:
@@ -295,7 +293,7 @@ The logs are generated per message per action. This means that a log record is g
    "rule_set_name": "MyRuleSet",
    "rule_name": "MyRule",
    "rule_index": 1,
-   "recipients_matched": ["recipient1@domain.com", "recipient2@domain.com"],
+   "recipients_matched": "[\"recipient1@domain.com\",\"recipient2@domain.com\"]",
    "action_metadata": {
        "action_name": "WRITE_TO_S3" | "DROP" | "RELAY" | "DELIVER_TO_MAILBOX" | etc.,
        "action_index": 2,
@@ -304,11 +302,12 @@ The logs are generated per message per action. This means that a log record is g
    }
 }
 ```
-+ `recipients_matched` – The recipients that were matched by the conditions of the rule for which the action is being performed.
++ `recipients_matched` – The recipients that were matched by the conditions of the rule for which the action is being performed. The value is a JSON-formatted string that contains an array of recipient addresses.
 + `rule_index` – The rule's order within the rule set.
 + `action_index` – The action's order within the rule.
 + `action_status` – Indicates the outcome of performing the action on the given message.
 + `action_failure` – Indicates the failure details of the action (only applies when an action fails). For instance, if the provided role does not have enough permissions to perform the action.
++ `action_context` – Additional structured details about the action. The keys vary by action type. For example, an SMTP relay action includes `relay_id` (the identifier of the relay that ran), and a write to Amazon S3 action includes `s3_bucket` and `s3_object_key` (the bucket and object key where the message was written).
 
 In addition, if the rule conditions did not match for a message, that is, the message is not processed by the rule, a single log is published to indicated that the message has been processed by the rule set, but did not have any actions performed on it:
 
@@ -320,11 +319,163 @@ In addition, if the rule conditions did not match for a message, that is, the me
    "rule_set_name": "MyRuleSet",
    "rule_name": "MyRule",
    "rule_index": 1,
-   "recipients_matched": []
+   "recipients_matched": "[]"
 }
 ```
 
-#### Example CloudWatch Logs Insights queries
+The `action_metadata` object differs by action. The following examples show two actions in a rule.
+
+```json
+{
+  "resource_arn": "arn:aws:ses:us-east-1:123456789012:mailmanager-rule-set/rs-xxxx",
+  "event_timestamp": 1732298258254,
+  "message_id": "0000llcki1jmushh817gr586f963a5inhkvnh81",
+  "rule_set_name": "MyRuleSet",
+  "rule_name": "MyRule",
+  "rule_index": 1,
+  "recipients_matched": "[\"recipient@example.com\"]",
+  "action_metadata": {
+      "action_name": "ADD_HEADER",
+      "action_index": 1,
+      "action_status": "SUCCESS"
+  }
+}
+```
+
+```json
+{
+  "resource_arn": "arn:aws:ses:us-east-1:123456789012:mailmanager-rule-set/rs-xxxx",
+  "event_timestamp": 1732298258254,
+  "message_id": "0000llcki1jmushh817gr586f963a5inhkvnh81",
+  "rule_set_name": "MyRuleSet",
+  "rule_name": "MyRule",
+  "rule_index": 1,
+  "recipients_matched": "[\"recipient@example.com\"]",
+  "action_metadata": {
+      "action_name": "WRITE_TO_S3",
+      "action_index": 2,
+      "action_status": "SUCCESS",
+      "action_context": {
+          "s3_bucket": "amzn-s3-demo-bucket",
+          "s3_object_key": "my-prefix/0000llcki1jmushh817gr586f963a5inhkvnh81"
+      }
+  }
+}
+```
+
+### SMTP relay action logs
+<a name="rule-set-logs-relay"></a>
+
+Most actions finish as soon as they run.
+
+When Amazon SES accepts a Simple Mail Transfer Protocol (SMTP) relay send, Mail Manager writes an `IN_PROGRESS` record and pauses the rule. It waits for a final destination response for every selected recipient. It then writes a final `SUCCESS` or `FAILURE` record and resumes the rule.
+
+If the send fails before Amazon SES accepts it, Mail Manager writes only one `FAILURE` record. There is no `IN_PROGRESS` record.
+
+This can occur in the following cases:
++ The relay does not exist.
++ The recipient domain is unverified for an unauthenticated relay.
++ The message is malformed.
+
+In this record, `action_failure` is plain text that states the error.
+
+The final record after `IN_PROGRESS` shows one of these results:
++ `SUCCESS` – The destination accepted every recipient.
++ `FAILURE` – The destination rejected one or more recipients. `action_failure` is a JSON-formatted string that maps each rejected recipient to its SMTP response.
+
+The final delivery record includes `relay_id` in `action_context`.
+
+The following examples show the possible SMTP relay action log states:
+
+Failed before sending  
+Amazon SES rejected the message before it started sending, so no `IN_PROGRESS` record was written.  
+
+```json
+{
+  "resource_arn": "arn:aws:ses:us-east-1:123456789012:mailmanager-rule-set/rs-xxxx",
+  "event_timestamp": 1732298258254,
+  "message_id": "0000llcki1jmushh817gr586f963a5inhkvnh81",
+  "rule_set_name": "MyRuleSet",
+  "rule_name": "MyRule",
+  "rule_index": 1,
+  "recipients_matched": "[\"recipient1@example.com\",\"recipient2@example.com\"]",
+  "action_metadata": {
+      "action_name": "RELAY",
+      "action_index": 1,
+      "action_status": "FAILURE",
+      "action_failure": "Relay rejects for malformed message"
+  }
+}
+```
+
+In progress  
+Mail Manager has sent the message and is waiting for the responses from the destination.  
+
+```json
+{
+  "resource_arn": "arn:aws:ses:us-east-1:123456789012:mailmanager-rule-set/rs-xxxx",
+  "event_timestamp": 1732298258254,
+  "message_id": "0000llcki1jmushh817gr586f963a5inhkvnh81",
+  "rule_set_name": "MyRuleSet",
+  "rule_name": "MyRule",
+  "rule_index": 1,
+  "recipients_matched": "[\"recipient1@example.com\",\"recipient2@example.com\"]",
+  "action_metadata": {
+      "action_name": "RELAY",
+      "action_index": 1,
+      "action_status": "IN_PROGRESS"
+  }
+}
+```
+
+Successful  
+The destination accepted both recipients, `recipient1@example.com` and `recipient2@example.com`.  
+
+```json
+{
+  "resource_arn": "arn:aws:ses:us-east-1:123456789012:mailmanager-rule-set/rs-xxxx",
+  "event_timestamp": 1732298259000,
+  "message_id": "0000llcki1jmushh817gr586f963a5inhkvnh81",
+  "rule_set_name": "MyRuleSet",
+  "rule_name": "MyRule",
+  "rule_index": 1,
+  "recipients_matched": "[\"recipient1@example.com\",\"recipient2@example.com\"]",
+  "action_metadata": {
+      "action_name": "RELAY",
+      "action_index": 1,
+      "action_status": "SUCCESS",
+      "action_context": {
+          "relay_id": "rl-xxxx"
+      }
+  }
+}
+```
+
+Failed  
+The destination rejected `recipient2@example.com`. `action_failure` is a JSON-formatted string that maps the rejected recipient to the SMTP response. `recipient1@example.com` is not listed in `action_failure`, so it was delivered.  
+
+```json
+{
+  "resource_arn": "arn:aws:ses:us-east-1:123456789012:mailmanager-rule-set/rs-xxxx",
+  "event_timestamp": 1732298259000,
+  "message_id": "0000llcki1jmushh817gr586f963a5inhkvnh81",
+  "rule_set_name": "MyRuleSet",
+  "rule_name": "MyRule",
+  "rule_index": 1,
+  "recipients_matched": "[\"recipient1@example.com\",\"recipient2@example.com\"]",
+  "action_metadata": {
+      "action_name": "RELAY",
+      "action_index": 1,
+      "action_status": "FAILURE",
+      "action_failure": "{\"recipient2@example.com\":\"smtp; 550 5.1.1 user unknown\"}",
+      "action_context": {
+          "relay_id": "rl-xxxx"
+      }
+  }
+}
+```
+
+### Example CloudWatch Logs Insights queries
 <a name="rule-set-queries"></a>
 
 Query for a specific message-id (shows the message flow through the rule set):
@@ -354,4 +505,22 @@ fields @timestamp, @message, @logStream, @log
     and rule_index = 2
 | sort @timestamp desc
 | limit 10000
+```
+
+Query for failed SMTP relay actions, with the rejected recipients and their SMTP responses:
+
+```
+fields @timestamp, message_id, rule_set_name, action_metadata.action_failure, action_metadata.action_context.relay_id
+| filter action_metadata.action_name = 'RELAY'
+    and action_metadata.action_status = 'FAILURE'
+| sort @timestamp desc
+| limit 10000
+```
+
+Query to count failed SMTP relay actions by rule set and hour:
+
+```
+filter action_metadata.action_name = 'RELAY'
+    and action_metadata.action_status = 'FAILURE'
+| stats count(*) as failed_relay_actions by rule_set_name, bin(1h)
 ```

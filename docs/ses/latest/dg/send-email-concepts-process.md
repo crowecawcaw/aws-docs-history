@@ -1,8 +1,8 @@
 
 
-# How email sending works in Amazon SES
+# How Amazon SES works
 
-This topic describes what happens when you send an email with SES, and the various outcomes that can occur after the email is sent. The following figure is a high-level overview of the sending process:
+This topic describes how email sending works in SES: what happens when you send an email, and the various outcomes that can occur after the email is sent. For information about how SES receives email, see [How receiving and routing email works](#send-email-concepts-process-receiving). The following figure is a high-level overview of the sending process:
 
 ![Email flow from sender through SES to receivers, showing bounce and complaint feedback loops.](https://docs.aws.amazon.com/ses/latest/dg/images/arch_overview-diagram.png)
 
@@ -69,3 +69,10 @@ If the sender's request to SES succeeds, then SES sends the email and one of the
   Make sure that your SES-enabled program does not retry sending messages that generate an auto response.
 **Tip**  
 You can use the SES mailbox simulator to test a successful delivery, bounce, complaint, OOTO, or what happens when an address is on the suppression list. For more information, see [Using the mailbox simulator manually](send-an-email-from-console.md#send-email-simulator).
+
+## How receiving and routing email works
+<a name="send-email-concepts-process-receiving"></a>
+
+Besides sending email, you can also use SES to receive and route email. With Mail Manager, you can control email that enters or leaves your organization through Simple Mail Transfer Protocol (SMTP). An ingress point receives the SMTP connection, a traffic policy accepts or rejects each recipient, and a rule set runs ordered actions on the accepted email, such as archiving, delivering, or relaying it. For more information, see [Receiving and routing email with Mail Manager](eb.md).
+
+For information about SES email receiving, a lightweight option that uses receipt rules and IP address filters, see [Email receiving with Amazon SES](receiving-email.md).

@@ -2,13 +2,16 @@
 
 # Getting started with Amazon Simple Email Service
 
-Amazon Simple Email Service (Amazon SES) sends email from your domain. Start with [Sending email](getting-started-sending.md): it takes you from a new AWS account to your first message, with AWS CLI and console instructions. On that page, you do the following:
-+ Verify your domain.
-+ Request production access.
-+ Apply safe defaults.
-+ Send your first email.
+Amazon Simple Email Service (Amazon SES) sends and receives email for your domain. Choose where to start:
 
-To receive email with SES, see [Email receiving with Amazon SES](receiving-email.md). To filter, route, archive, or relay mail, see [Mail Manager for Amazon SES](eb.md).
+[Sending email](getting-started-sending.md)  
+Send email from your application. You verify your domain, request production access, apply safe defaults, and send your first email.
+
+[Receiving and routing email](getting-started-mail-manager.md)  
+Receive email with Mail Manager, and filter, archive, deliver, or relay it. Mail Manager is the recommended way to receive and route email. You create a traffic policy, a rule set, and an ingress endpoint, and find your first received email.
+
+[Email receiving with Amazon SES](receiving-email.md)  
+Receive email for your domain with receipt rules, the earlier way to receive email in SES, which remains available.
 
 **Tip**  
 Using an AI coding agent? Connect it to AWS with the [Agent setup guide](agent-setup-guide.md), and then ask it to set up your domain for Amazon SES.

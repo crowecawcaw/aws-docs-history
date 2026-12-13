@@ -12,7 +12,7 @@ Identity authorization enables you to specify the fine-grained conditions under 
 ## Specifying the principal
 <a name="identity-authorization-policy-example-delegate-user"></a>
 
-The *principal*, which is the entity to which you are granting permission, can be an AWS account, an AWS Identity and Access Management (IAM) user, or an AWS service that belongs to the same account.
+The *principal*, which is the entity to which you are granting permission, can be an AWS account, an AWS Identity and Access Management (IAM) role, an IAM user, or an AWS service that belongs to the same account.
 
 The following example shows a simple policy that allows AWS ID *123456789012* to control the verified identity *example.com* which is also owned by AWS account *123456789012*. 
 

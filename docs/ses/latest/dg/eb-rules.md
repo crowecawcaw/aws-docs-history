@@ -4,7 +4,7 @@
 
 After a traffic policy accepts an email, the ingress endpoint passes the email to its assigned rule set. A rule set is a reusable group of ordered rules that controls how Mail Manager processes accepted email. You can assign the same rule set to multiple ingress endpoints.
 
-Each rule can select email or individual recipients with conditions, skip its actions when an `Unless` condition matches, and run one or more actions. Use rules to route email, retain a compliance copy, isolate suspicious email, invoke an application, or change an email before delivery.
+Each rule can select email or individual recipients with conditions, skip its actions when an `Unless` condition matches, and run one or more actions. Use rules to route email, retain a compliance copy, isolate suspicious email, invoke an application, send an automatic reply, or change an email before delivery.
 
 ## How rule sets process email
 <a name="eb-rules-how-it-works"></a>
@@ -51,6 +51,7 @@ The following table maps common email-processing goals to rule-set patterns.
 | Keep a compliance copy and deliver email | [**Archive and deliver email**](eb-rules-examples.md#eb-rules-examples-archive-deliver) – Archive, then relay or send. | 
 | Isolate suspicious email | [**Isolate suspicious email**](eb-rules-examples.md#eb-rules-examples-isolate-suspicious) – Match a security result, write to Amazon S3, then drop. | 
 | Process application email | [**Process email with Lambda**](eb-rules-examples.md#eb-rules-examples-lambda) – Match a recipient or subject, then invoke a Lambda function. | 
+| Respond automatically to accepted email | [**Send an automatic reply**](eb-rules-actions.md#eb-rules-actions-reply) – Match a recipient, then use an AWS Lambda function or Amazon Bedrock AgentCore Runtime to generate the response. | 
 | Route departments separately | [**Route email by department**](eb-rules-examples.md#eb-rules-examples-department-routing) – Match a department recipient, then relay. | 
 | Mark email for downstream processing | [**Add routing information**](eb-rules-examples.md#eb-rules-examples-add-header) – Add a header before delivery. | 
 | Change a destination during migration | [**Replace recipients during migration**](eb-rules-examples.md#eb-rules-examples-replace-recipient) – Replace the recipient before later actions. | 

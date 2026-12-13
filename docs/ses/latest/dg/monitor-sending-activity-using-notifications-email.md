@@ -72,6 +72,9 @@ You can also disable bounce and complaint notifications through email by using t
 
 When you receive notifications by email, Amazon SES rewrites the `From` header and sends the notification to you. The address to which Amazon SES forwards the notification depends on how you sent the original message.
 
+**Note**  
+When a mailbox provider reports a complaint, the complaint notification that you receive by email contains the provider's feedback report, which uses the Abuse Reporting Format (ARF) defined in [RFC 5965](https://www.rfc-editor.org/rfc/rfc5965). The human-readable part of that report, including any links in it, is written by the mailbox provider, not by Amazon SES. Amazon SES doesn't change this text, except that it removes verification links from complaints about custom verification emails.
+
 If you used the SMTP interface to send the message, then the notifications are delivered according to the following rules:.
 + If you specified a `Return-Path` header in the `SMTP DATA` section, then notifications go to that address.
 + Otherwise, notifications go to the address you specified when you issued the MAIL FROM command.

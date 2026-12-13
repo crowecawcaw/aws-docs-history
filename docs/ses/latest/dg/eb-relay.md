@@ -61,7 +61,11 @@ Choose authentication and a port according to the service exposed by the destina
 | Mail server or inbound gateway | NoAuthentication. Configure the destination to accept the regional Mail Manager SMTP relay IP ranges. | 25 | Relaying email between mail servers, including delivery to Google Workspace and Microsoft 365. | 
 | Authenticated SMTP server | SecretArn. The AWS Secrets Manager secret contains the destination username and password. | 587, when supported | Submitting email to a public SMTP server that requires SMTP credentials. | 
 
-[RFC 6409](https://www.rfc-editor.org/rfc/rfc6409.html) separates message relay from message submission. SMTP relay between mail servers continues to use port 25. Authenticated message submission normally uses port 587. Always use the port documented by the destination provider.<a name="relay-inbound-tab"></a><a name="relay-outbound-tab"></a>
+[RFC 6409](https://www.rfc-editor.org/rfc/rfc6409.html) separates message relay from message submission. SMTP relay between mail servers continues to use port 25. Authenticated message submission normally uses port 587. Always use the port documented by the destination provider.
+
+<a name="relay-inbound-tab"></a>
+
+<a name="relay-outbound-tab"></a>
 
 ## Before you create an SMTP relay
 <a name="eb-relay-before-you-begin"></a>
@@ -178,6 +182,9 @@ For complete examples, see [Rule set examples](eb-rules-examples.md). For a comp
 An SMTP relay action first records delivery as in progress. After the destination reports the outcome for every selected recipient, the action records success or failure. A single action can deliver some recipients and reject others.
 
 Use rule-set application logs to inspect the action status and destination SMTP responses. Use the relay delivery and rejection metrics to monitor outcomes by relay ID. For log fields, metrics, and troubleshooting queries, see [Monitor and troubleshoot rule sets](eb-rules-monitoring.md).
+
+**Note**  
+When an SMTP relay runs as a rule set Relay action, the result of the relay sending is recorded in the rule set action logs. For the relay log record and its fields, see [Rule set logs – `APPLICATION_LOGS`](eb-logging.md#rule-set-logs).
 
 ## Recommendations
 <a name="eb-relay-recommendations"></a>

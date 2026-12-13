@@ -72,7 +72,7 @@ The SES SMTP interface uses SES API version 2 of `ses:SendRawEmail`.
 ### Restricting General API Usage
 <a name="iam-and-ses-restrict-API-usage"></a>
 
-By using AWS-wide keys in conditions, you can restrict access to SES based on aspects such as the date and time that user is permitted access to APIs. SES implements only the following AWS-wide policy keys:
+By using AWS-wide keys in conditions, you can restrict access to SES based on aspects such as the date and time that user is permitted access to APIs. SES supports AWS-wide policy keys that include the following:
 + `aws:CurrentTime`
 + `aws:EpochTime`
 + `aws:SecureTransport`
@@ -81,6 +81,8 @@ By using AWS-wide keys in conditions, you can restrict access to SES based on as
 + `aws:SourceVpce`
 + `aws:UserAgent`
 + `aws:VpcSourceIp`
+
+SES also supports AWS-wide keys that identify the principal that makes the request, such as `aws:PrincipalAccount` and `aws:PrincipalArn`. You can use these keys in VPC endpoint policies. For more information, see [Controlling access with VPC endpoint policies](send-email-set-up-vpc-endpoints.md#send-email-set-up-vpc-endpoints-policy).
 
 For more information about these keys, see the [IAM User Guide](https://docs.aws.amazon.com/IAM/latest/UserGuide/AccessPolicyLanguage_ElementDescriptions.html#Condition).
 

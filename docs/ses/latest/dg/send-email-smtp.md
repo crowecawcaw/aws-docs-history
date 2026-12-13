@@ -23,8 +23,8 @@ Use credentials from an AWS Identity and Access Management (IAM) user. The linke
 
 For either SMTP option, you need the following:
 + Client software that supports Transport Layer Security (TLS).
-+ An email address that you've verified with Amazon SES. For more information, see [Verified identities in Amazon SES](verify-addresses-and-domains.md).
-+ Increased sending quotas, if you want to send large quantities of email. For more information, see [Managing your Amazon SES sending limits](manage-sending-quotas.md).
++ An email address that you've verified with Amazon SES. For more information, see [Domain and email identities in Amazon SES](verify-addresses-and-domains.md).
++ Increased sending quotas, if you want to send large quantities of email. For more information, see [Managing your Amazon SES sending limits](request-production-access.md#manage-sending-quotas).
 
 ## Methods to send email over SMTP
 <a name="send-email-methods"></a>

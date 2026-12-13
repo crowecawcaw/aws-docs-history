@@ -1,8 +1,19 @@
 
 
-# Understanding email deliverability in Amazon SES
+# Managing deliverability and sender reputation in Amazon SES
 
-You want your recipients to read your emails, find them valuable, and not label them as spam. In other words, you want to maximize email *deliverability*—the percentage of your emails that arrive in your recipients' inboxes. This topic reviews email deliverability concepts that you should be familiar with when you use Amazon SES.
+You want your recipients to read your emails, find them valuable, and not label them as spam. In other words, you want to maximize email *deliverability*—the percentage of your emails that arrive in your recipients' inboxes. This topic reviews the email deliverability concepts that you should be familiar with to manage deliverability and sender reputation when you use Amazon SES.
+
+Use the following topics to manage deliverability and sender reputation:
++ [Best practices for sending email using Amazon SES](best-practices.md) – Follow guidance for message content, recipient list quality, and your email sending infrastructure.
++ [Monitoring your Amazon SES sender reputation](monitor-sender-reputation.md) – Monitor your sending activity by tracking your bounce and complaint rates.
++ [Viewing and exporting reputation metrics](configuration-sets-export-metrics.md) – Export reputation metrics (such as bounce or complaint rates) for configuration sets to Amazon CloudWatch.
++ [Virtual Deliverability Manager for Amazon SES](vdm.md) – Get insights into your sending and delivery data, and advice on how to fix issues that are negatively affecting your delivery success rate and reputation.
++ [Dedicated IP addresses for Amazon SES](dedicated-ip.md) – Send from IP addresses that are reserved for your exclusive use.
++ [Assigning IP pools in Amazon SES](managing-ip-pools.md) – Use IP pools to create groups of dedicated IP addresses for sending specific types of email.
++ [Shared IP addresses for Amazon SES](shared-ip.md) – Learn how Amazon SES uses shared IP addresses to send your email.
+
+For more information about suppression lists, see [Suppression lists in Amazon SES](suppression-lists.md).
 
 To maximize email deliverability, you need to understand email delivery issues, proactively take steps to prevent them, stay informed of the status of the emails that you send, and then improve your email-sending program, if necessary, to further increase the likelihood of successful deliveries. The following sections review the concepts behind these steps and how Amazon SES helps you through the process. 
 
@@ -52,7 +63,7 @@ If your account is still in the Amazon SES sandbox, you also need to verify all 
 ### Authentication
 <a name="send-email-concepts-deliverability-authentication"></a>
 
-*Authentication* is another way that you can indicate to email providers that you are who you say you are. When you authenticate an email, you provide evidence that you are the owner of the account and that your emails have not been modified in transit. In some cases, email providers refuse to forward email that is not authenticated. Amazon SES supports two methods of authentication: Sender Policy Framework (SPF) and DomainKeys Identified Mail (DKIM). For more information, see [Configuring identities in Amazon SES](configure-identities.md).
+*Authentication* is another way that you can indicate to email providers that you are who you say you are. When you authenticate an email, you provide evidence that you are the owner of the account and that your emails have not been modified in transit. In some cases, email providers refuse to forward email that is not authenticated. Amazon SES supports two methods of authentication: Sender Policy Framework (SPF) and DomainKeys Identified Mail (DKIM). For more information, see [Email authentication methods](email-authentication-methods.md).
 
 ### Sending quotas
 <a name="send-email-concepts-deliverability-sending-quotas"></a>
@@ -61,7 +72,7 @@ If an email provider detects sudden, unexpected spikes in the volume or rate of 
 
 In most cases, if you're a brand-new user, Amazon SES lets you send a small amount of email each day. If the mail that you send is acceptable to email providers, we automatically increase this quota. Your sending quotas steadily increase over time so that you can send larger quantities of email at faster rates. You can also create an [SES Sending Limits Increase case](https://aws.amazon.com/ses/extendedaccessrequest/) to request additional quota increases.
 
-For more information about sending quotas and how to increase them, see [Managing your Amazon SES sending limits](manage-sending-quotas.md).
+For more information about sending quotas and how to increase them, see [Managing your Amazon SES sending limits](request-production-access.md#manage-sending-quotas).
 
 ### Content filtering
 <a name="send-email-concepts-deliverability-content-filtering"></a>

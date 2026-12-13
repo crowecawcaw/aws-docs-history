@@ -6,8 +6,10 @@ You can view Smart Network Data Services (SNDS) data for leased dedicated IP add
 
 SNDS is an Outlook program that allows IP owners to help prevent spam within their IP space. Amazon SES provides this important data for those who lease dedicated IPs. The SNDS data provides insight into the IP’s mail sending behavior and calls out areas of concern for your sender reputation.
 
+Amazon SES manages registration of its dedicated IP address ranges with SNDS and publishes the data to CloudWatch for you. You don't need to register your dedicated IPs with SNDS, and you can't: Microsoft verifies the owner of an address range from its registration and routing records, which name AWS. Amazon SES doesn't provide access to the SNDS portal itself.
+
 **Note**  
-When referring to Outlook, this covers all the domains they track. For example, this can cover Hotmail.com, Outlook.com, and Live.com.
+When referring to Outlook, this covers all the domains they track. For example, this can cover Hotmail.com, Outlook.com, and Live.com. SNDS reports only on mail to these consumer domains. It doesn't include mail to Microsoft 365 (Exchange Online) work or school accounts.
 
 **To view SNDS data for your dedicated IP addresses**
 
@@ -47,7 +49,7 @@ These metrics represent an activity period that provides updated data once a day
 
 **Q1. Why does data not populate every day? Either of the following scenarios could apply:**
 + SNDS data is dependent on Outlook’s SNDS program.
-+ There is a minimum threshold of emails SNDS needs to receive to calculate a value. Data may not be available at times where email volume on an IP was low.
++ There is a minimum threshold of emails SNDS needs to receive to calculate a value. Data might not be available at times where email volume on an IP was low. Microsoft notes that SNDS might not show data for an IP that sent fewer than 100 messages on a given day. For more information, see the [SNDS FAQ](https://substrate.office.com/ip-domain-management-snds/SNDS/FAQ) on the Microsoft website.
 
 **Q2. Why are the SNDS.SpamRate and SNDS.ComplaintRate metrics changing, and what do I do if the rate changes to a value of 1?**
 
@@ -56,3 +58,17 @@ This is an indicator that something in your sending behavior has triggered a neg
 **Q3. What actions will AWS Support take if my SNDS.SpamRate changes from a value of 0 (or 0.5) to 1?**
 
 AWS does not have any control over SNDS and therefore has no influence over SNDS. All mitigation requests need to filed directly with Outlook via their [New support request form](https://support.microsoft.com/en-us/supportrequestform/8ad563e3-288e-2a61-8122-3ba03d6b8d75).
+
+**Q4. Do I need to register my dedicated IPs with SNDS or with the Outlook Junk Mail Reporting Program (JMRP)?**
+
+No. Amazon SES handles registration with both programs, and you can't register these ranges yourself: Microsoft accepts registrations only from the owner of an address range, and AWS owns the ranges that Amazon SES dedicated IPs come from.
+
+**Q5. How do I receive complaints from Outlook recipients?**
+
+Amazon SES receives Outlook complaints through JMRP, the Outlook feedback loop. Amazon SES forwards them to you in the same way as complaints from other email providers: by email by default. To receive them through Amazon SNS or event publishing instead, see [Setting up event notifications for Amazon SES](monitor-sending-activity-using-notifications.md). For more information about feedback loops, see [SES complaints through feedback loops FAQ](faqs-enforcement.md#cm-feedback-loop).
+
+If an IP sends steadily to Outlook consumer domains and you never receive Outlook complaints, contact AWS Support and include the IP addresses.
+
+**Q6. What if a dedicated IP that sends to Outlook domains every day shows no SNDS data?**
+
+Missing SNDS data doesn't affect the delivery of your email. A common cause is that the IP sent fewer than 100 messages to Outlook domains on that day, which can be too few for SNDS to report data. For more information, see Q1 earlier in this topic. If an IP address sends a steady volume of mail to Outlook consumer domains and still shows no SNDS data after several days, contact AWS Support and include the IP addresses and the dates you expected data for.

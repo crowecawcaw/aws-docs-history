@@ -57,7 +57,7 @@ For best results, maintain a bounce rate below 5%. Higher bounce rates can impac
 ### What you can do to resolve the issue
 <a name="reputationdashboard-bounce-whattodo"></a>
 
-If you haven't done so already, put a process in place to capture and manage bounces and complaints. All Amazon SES accounts are required to have these processes in place. For more information, see [Email program success metrics](success-metrics.md).
+If you haven't done so already, put a process in place to capture and manage bounces and complaints. All Amazon SES accounts are required to have these processes in place. For more information, see [Email program success metrics](best-practices.md#success-metrics).
 
 Next, determine which email addresses are bouncing, and create and implement a plan for reducing or eliminating these bounces. If your account's ability to send email has already been paused, sign into the AWS Management Console and go to AWS Support. Reply to the case we opened on your behalf.
 
@@ -94,7 +94,7 @@ For best results, maintain a complaint rate below 0.1%. Higher complaint rates c
 ### What you can do to resolve the issue
 <a name="reputationdashboard-complaint-whattodo"></a>
 
-If you haven't done so already, put a process in place to capture and manage bounces and complaints. All Amazon SES accounts are required to have these processes in place. For more information, see [Email program success metrics](success-metrics.md).
+If you haven't done so already, put a process in place to capture and manage bounces and complaints. All Amazon SES accounts are required to have these processes in place. For more information, see [Email program success metrics](best-practices.md#success-metrics).
 
 Next, determine which messages you are sending that result in complaints, and implement a plan for reducing these complaints. If your account's ability to send email has already been paused, sign into the AWS Console and go to Support Center. Reply to the case we opened on your behalf
 
@@ -195,7 +195,7 @@ Recipients can complain to Amazon SES when they receive messages that they didn'
 ### What you can do to resolve the issue
 <a name="reputationdashboard-directfeedback-whattodo"></a>
 
-We recommend that you implement a double opt-in strategy, as described in [Building and maintaining your lists](tips-and-best-practices.md#building-and-maintaining-lists), for acquiring new addresses, and that you only send email to addresses that complete the double opt-in process.
+We recommend that you implement a double opt-in strategy, as described in [Building and maintaining your lists](best-practices.md#building-and-maintaining-lists), for acquiring new addresses, and that you only send email to addresses that complete the double opt-in process.
 
 Additionally, you should purge your lists of addresses that haven't interacted with your emails recently. You can use open and click tracking, as described in [Monitoring your Amazon SES sending activity](monitor-sending-activity.md), to determine which users are viewing and interacting with the content you send.
 
@@ -342,7 +342,7 @@ We are unable to provide a list of the specific email addresses that are reporti
 
 To resolve this issue, you need to determine which aspects of your email sending program might be causing your recipients to issue complaints against the email messages they receive from you. After you identify these factors, change your email sending practices to correct them.
 
-To acquire new addresses, we recommend that you implement a double opt-in strategy, as described in [Building and maintaining your lists](tips-and-best-practices.md#building-and-maintaining-lists). We recommend that you only send email to addresses that have completed the double opt-in process.
+To acquire new addresses, we recommend that you implement a double opt-in strategy, as described in [Building and maintaining your lists](best-practices.md#building-and-maintaining-lists). We recommend that you only send email to addresses that have completed the double opt-in process.
 
 Additionally, you should purge your lists of addresses that haven't interacted with your emails recently. You can use open and click tracking, as described in [Monitoring your Amazon SES sending activity](monitor-sending-activity.md), to determine which users are viewing and interacting with the content you send.
 
@@ -394,7 +394,7 @@ A spamtrap is a dormant email address that is used exclusively to lure unsolicit
 
 We can't reveal the email addresses associated with the spamtrap you encountered. These addresses are closely guarded by the organizations that own them, and once the addresses are known, they become worthless.
 
-Sending email to spamtrap addresses typically indicates that there is an issue with how you acquire your customers' email addresses. For example, purchased lists of email addresses can contain spamtrap addresses, which is why sending to purchased or rented lists is prohibited by the Amazon SES terms of service. To acquire new addresses, we recommend that you implement a double opt-in strategy, as described in [Building and maintaining your lists](tips-and-best-practices.md#building-and-maintaining-lists). We recommend that you only send email to addresses that have completed the double opt-in process.
+Sending email to spamtrap addresses typically indicates that there is an issue with how you acquire your customers' email addresses. For example, purchased lists of email addresses can contain spamtrap addresses, which is why sending to purchased or rented lists is prohibited by the Amazon SES terms of service. To acquire new addresses, we recommend that you implement a double opt-in strategy, as described in [Building and maintaining your lists](best-practices.md#building-and-maintaining-lists). We recommend that you only send email to addresses that have completed the double opt-in process.
 
 Additionally, you should purge your lists of addresses that haven't interacted with your emails recently. You can use open and click tracking, as described in [Monitoring your Amazon SES sending activity](monitor-sending-activity.md), to determine which users are viewing and interacting with the content you send.
 

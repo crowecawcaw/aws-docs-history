@@ -41,7 +41,7 @@ The `receipt` object has the following fields.
 | --- | --- | 
 | [`action`](#receiving-email-notifications-contents-action-object) | Object that encapsulates information about the action that was executed. For a list of possible values, see [action object](#receiving-email-notifications-contents-action-object). | 
 | [`dkimVerdict`](#receiving-email-notifications-contents-dkimverdict-object) | Object that indicates whether the DomainKeys Identified Mail (DKIM) check passed. For a list of possible values, see [dkimVerdict object](#receiving-email-notifications-contents-dkimverdict-object). | 
-| dmarcPolicy | Indicates the Domain-based Message Authentication, Reporting & Conformance (DMARC) settings for the sending domain. This field only appears if the message fails DMARC authentication.<br />Possible values for this field are:+  `none`: The owner of the sending domain requests that no specific action be taken on messages that fail DMARC authentication. <br />+  `quarantine`: The owner of the sending domain requests that messages that fail DMARC authentication be treated by receivers as suspicious. <br />+  `reject`: The owner of the sending domain requests that messages that fail DMARC authentication be rejected.  | 
+| dmarcPolicy | Indicates the Domain-based Message Authentication, Reporting & Conformance (DMARC) settings for the sending domain. This field only appears if the message fails DMARC authentication.<br />Possible values for this field are:<br />+  `none`: The owner of the sending domain requests that no specific action be taken on messages that fail DMARC authentication. <br />+  `quarantine`: The owner of the sending domain requests that messages that fail DMARC authentication be treated by receivers as suspicious. <br />+  `reject`: The owner of the sending domain requests that messages that fail DMARC authentication be rejected.  | 
 | [`dmarcVerdict`](#receiving-email-notifications-contents-dmarcverdict-object) | Object that indicates whether the Domain-based Message Authentication, Reporting & Conformance (DMARC) check passed. For a list of possible values, see [dmarcVerdict object](#receiving-email-notifications-contents-dmarcverdict-object). | 
 |  processingTimeMillis  | String that specifies the period, in milliseconds, from the time Amazon SES received the message to the time it triggered the action. | 
 |  recipients  | The recipients (specifically, the envelope RCPT TO addresses) that were matched by the active [receipt rule](receiving-email-receipt-rules-console-walkthrough.md). The addresses listed here may differ from those listed by the `destination` field in the [mail object](#receiving-email-notifications-contents-mail-object). | 
@@ -78,7 +78,7 @@ The `dkimVerdict` object has the following fields.
 
 | Field Name | Description | 
 | --- | --- | 
-|  status  | String that contains the DKIM verdict. Possible values are:+  `PASS`: The message passed DKIM authentication. <br />+  `FAIL`: The message failed DKIM authentication. <br />+  `GRAY`: The message is not DKIM-signed or the from domain and DKIM-signature domain do not match. <br />+  `PROCESSING_FAILED`: There is an issue that prevents Amazon SES from checking the DKIM signature. For example, DNS queries are failing or the DKIM signature header is not formatted properly.  | 
+|  status  | String that contains the DKIM verdict. Possible values are:<br />+  `PASS`: The message passed DKIM authentication. <br />+  `FAIL`: The message failed DKIM authentication. <br />+  `GRAY`: The message is not DKIM-signed or the from domain and DKIM-signature domain do not match. <br />+  `PROCESSING_FAILED`: There is an issue that prevents Amazon SES from checking the DKIM signature. For example, DNS queries are failing or the DKIM signature header is not formatted properly.  | 
 
 ### dmarcVerdict object
 <a name="receiving-email-notifications-contents-dmarcverdict-object"></a>
@@ -88,7 +88,7 @@ The `dmarcVerdict` object has the following fields.
 
 | Field Name | Description | 
 | --- | --- | 
-|  status  | String that contains the DMARC verdict. Possible values are:+  `PASS`: The message passed DMARC authentication. <br />+  `FAIL`: The message failed DMARC authentication. <br />+  `GRAY`: At least one of SPF or DKIM passed authentication, but the sending domain does not have a DMARC policy or uses the `p=none` policy. <br />+  `PROCESSING_FAILED`: There is an issue that prevents Amazon SES from providing a DMARC verdict.  | 
+|  status  | String that contains the DMARC verdict. Possible values are:<br />+  `PASS`: The sending domain publishes a DMARC policy, and SPF or DKIM passed and is aligned with the domain in the From header. This verdict does not depend on the policy that the domain requests. <br />+  `FAIL`: The sending domain publishes a DMARC policy, and neither SPF nor DKIM passed with alignment. This applies to all policies, including `p=none`. The `dmarcPolicy` field contains the policy that the domain requests. <br />+  `GRAY`: Amazon SES did not evaluate DMARC. The sending domain has no usable DMARC record, or Amazon SES could not retrieve or interpret the record. This verdict does not depend on the SPF or DKIM results. For those results, see [spfVerdict object](#receiving-email-notifications-contents-spfverdict-object) and [dkimVerdict object](#receiving-email-notifications-contents-dkimverdict-object). <br />+  `PROCESSING_FAILED`: There is an issue that prevents Amazon SES from providing a DMARC verdict.  | 
 
 ### spamVerdict object
 <a name="receiving-email-notifications-contents-spamverdict-object"></a>
@@ -98,7 +98,7 @@ The `spamVerdict` object has the following fields.
 
 | Field Name | Description | 
 | --- | --- | 
-|  status  | String that contains the result of spam scanning. Possible values are:+  `PASS`: The spam scan determined that the message is unlikely to contain spam. <br />+  `FAIL`: The spam scan determined that the message is likely to contain spam. <br />+  `GRAY`: Amazon SES scanned the email but could not determine with confidence whether it is spam. <br />+  `PROCESSING_FAILED`: Amazon SES was unable to scan the email. For example, the email is not a valid MIME message.  | 
+|  status  | String that contains the result of spam scanning. Possible values are:<br />+  `PASS`: The spam scan determined that the message is unlikely to contain spam. <br />+  `FAIL`: The spam scan determined that the message is likely to contain spam. <br />+  `GRAY`: Amazon SES scanned the email but could not determine with confidence whether it is spam. <br />+  `PROCESSING_FAILED`: Amazon SES was unable to scan the email. For example, the email is not a valid MIME message.  | 
 
 ### spfVerdict object
 <a name="receiving-email-notifications-contents-spfverdict-object"></a>
@@ -108,7 +108,7 @@ The `spfVerdict` object has the following fields.
 
 | Field Name | Description | 
 | --- | --- | 
-|  status  | String that contains the SPF verdict. Possible values are:+  `PASS`: The message passed SPF authentication. <br />+  `FAIL`: The message failed SPF authentication. <br />+  `GRAY`: The SPF result is `none`, `softfail`, or `neutral`. <br />+  `PROCESSING_FAILED`: There is an issue that prevents Amazon SES from checking the SPF record. For example, DNS queries are failing.  | 
+|  status  | String that contains the SPF verdict. Possible values are:<br />+  `PASS`: The message passed SPF authentication. <br />+  `FAIL`: The message failed SPF authentication. <br />+  `GRAY`: The SPF result is `none`, `softfail`, or `neutral`. <br />+  `PROCESSING_FAILED`: There is an issue that prevents Amazon SES from checking the SPF record. For example, DNS queries are failing.  | 
 
 ### virusVerdict object
 <a name="receiving-email-notifications-contents-virusverdict-object"></a>
@@ -118,7 +118,7 @@ The `virusVerdict` object has the following fields.
 
 | Field Name | Description | 
 | --- | --- | 
-|  status  | String that contains the result of virus scanning. Possible values are:+  `PASS`: The message does not contain a virus. <br />+  `FAIL`: The message contains a virus. <br />+  `GRAY`: Amazon SES scanned the email but could not determine with confidence whether it contains a virus. <br />+  `PROCESSING_FAILED`: Amazon SES is unable to scan the content of the email. For example, the email is not a valid MIME message.  | 
+|  status  | String that contains the result of virus scanning. Possible values are:<br />+  `PASS`: The message does not contain a virus. <br />+  `FAIL`: The message contains a virus. <br />+  `GRAY`: Amazon SES scanned the email but could not determine with confidence whether it contains a virus. <br />+  `PROCESSING_FAILED`: Amazon SES is unable to scan the content of the email. For example, the email is not a valid MIME message.  | 
 
 ## mail object
 <a name="receiving-email-notifications-contents-mail-object"></a>

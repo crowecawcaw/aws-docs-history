@@ -506,7 +506,7 @@ aws sesv2 put-account-vdm-attributes --vdm-attributes VdmEnabled=DISABLED
 <a name="getting-started-next-steps"></a>
 + Send from your application: [Sending email through Amazon SES using an AWS SDK](send-an-email-using-sdk-programmatically.md) or [Using SMTP to send email](send-email-smtp.md).
 + Get bounce, complaint, and delivery events: [Step 2: Add an event destination](event-publishing-add-event-destination.md).
-+ Raise your sending quota: [Managing your Amazon SES sending limits](manage-sending-quotas.md).
++ Raise your sending quota: [Managing your Amazon SES sending limits](request-production-access.md#manage-sending-quotas).
 + Receive email for your domain: [Email receiving with Amazon SES](receiving-email.md).
 + Move from another email provider: [Migrating to Amazon SES from another email-sending solution](send-email-getting-started-migrate.md).
 

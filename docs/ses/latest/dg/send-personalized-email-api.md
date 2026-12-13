@@ -19,7 +19,7 @@ The following limit applies when using *inline templates*:
 
 The following applies to both *stored* and *inline templates*:
 + There are no limits to the number of replacement variables that can be used.
-+ You can send email to up to 50 destination objects in each call to the `SendBulkEmail` operation. The [`Destination`](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_Destination.html) object can contain multiple recipients defined in **ToAddresses**, **CcAddresses**, and **BccAddresses**. The number of destinations you can contact in a single call to the v2 API may be limited by your account's maximum sending rate. For more information, see [Managing your Amazon SES sending limits](manage-sending-quotas.md).
++ You can send email to up to 50 destination objects in each call to the `SendBulkEmail` operation. The [`Destination`](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_Destination.html) object can contain multiple recipients defined in **ToAddresses**, **CcAddresses**, and **BccAddresses**. The number of destinations you can contact in a single call to the v2 API may be limited by your account's maximum sending rate. For more information, see [Managing your Amazon SES sending limits](request-production-access.md#manage-sending-quotas).
 
 This chapter includes procedures with examples for using both *stored templates* and *inline templates*.
 

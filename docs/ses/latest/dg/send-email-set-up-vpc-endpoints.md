@@ -107,3 +107,18 @@ When you complete the process of configuring the VPC endpoint, you can test the 
 1. Send a test email. For the SMTP endpoint, use the SES SMTP interface. For the API endpoint, use the SES CLI or API.
 **Note**  
 You have to verify an email address or domain before you can send email through Amazon SES. For more information about verifying identities, see [Creating and verifying identities in Amazon SES](creating-identities.md).
+
+## Controlling access with VPC endpoint policies
+<a name="send-email-set-up-vpc-endpoints-policy"></a>
+
+You can attach an endpoint policy to an interface VPC endpoint for SES. Endpoint policies work with SMTP endpoints (`email-smtp`) and API endpoints (`email`). An endpoint policy controls which principals can use the endpoint to send email. For general information about endpoint policies, see [Control access to VPC endpoints using endpoint policies](https://docs.aws.amazon.com/vpc/latest/privatelink/vpc-endpoints-access.html).
+
+SES evaluates the endpoint policy in addition to IAM policies and sending authorization policies. A request succeeds only when each policy that applies to it allows the request. An endpoint policy cannot give a principal access that another policy denies.
+
+When you send through an SMTP endpoint, the principal is the IAM user that your SMTP credentials belong to. The principal can be in a different AWS account from the account that owns the VPC endpoint.
+
+In an endpoint policy, you can use condition keys that identify the principal, such as `aws:PrincipalAccount` and `aws:PrincipalArn`. For example, an `Allow` statement with a condition on `aws:PrincipalAccount` lets only principals in that AWS account use the endpoint. A condition on `aws:PrincipalArn` lets only the IAM users or roles that you name use the endpoint.
+
+**Note**  
+A change to an endpoint policy can take a few minutes to take effect.
+When an endpoint policy denies a request to an SMTP endpoint, SMTP authentication still succeeds. The request fails when the message is submitted, and SES returns a `554 Access denied` response.

@@ -15,7 +15,7 @@ To help clarify the verification inheritance and email sending capabilities disc
 | --- | --- | --- | --- | 
 | Inheritance level | Subdomains and email addresses inherit verification from the parent domain. | Email address explicitly verified. | +  Subdomains inherit verification from the parent domain. <br />+  Email address explicitly verified.  | 
 | Sending level | Email addresses limited to straightforward email sending. | Email address can be used in advanced sending\*. | Email address can be used in advanced sending\*. | 
-| Displayed status | Console/API status: +  Domain/Subdomains = Verified <br />+  Email address = Unverified.  | Console/API status: +  Email address = Verified  | Console/API status: +  Domain/Subdomains = Verified <br />+  Email address = Verified.  | 
+| Displayed status | Console/API status: <br />+  Domain/Subdomains = Verified <br />+  Email address = Unverified.  | Console/API status: <br />+  Email address = Verified  | Console/API status: <br />+  Domain/Subdomains = Verified <br />+  Email address = Verified.  | 
 
 *<sup>\*</sup>Advanced sending includes using the email address with configuration sets, policy authorizations for delegate sending, and configurations that override the domain settings.*
 
@@ -372,7 +372,7 @@ You can use the AWS SDKs or the AWS CLI to create a custom verification email te
 The following section includes procedures for creating a custom verification email using the AWS CLI. These procedures assume that you have installed and configured the AWS CLI. For more information about installing and configuring the AWS CLI, see the [AWS Command Line Interface User Guide](https://docs.aws.amazon.com/cli/latest/userguide/).
 
 **Note**  
-To complete the procedure in this section, you must use version 1.14.6 or later of the AWS CLI. For best results, upgrade to the latest version of the AWS CLI. For more information about updating the AWS CLI, see [Installing the AWS Command Line Interface](https://docs.aws.amazon.com/cli/latest/userguide/installing.html) in the AWS Command Line Interface User Guide.
+To complete the procedure in this section, use a current version of the AWS CLI. For more information about updating the AWS CLI, see [Installing the AWS Command Line Interface](https://docs.aws.amazon.com/cli/latest/userguide/installing.html) in the AWS Command Line Interface User Guide.
 
 1. In a text editor, create a new file. Paste the following content into the editor:
 
@@ -403,7 +403,7 @@ To make the preceding example easier to read, the `TemplateContent` attribute co
 
    Replace the values of `TemplateName`, `FromEmailAddress`, `TemplateSubject`, `TemplateContent`, `SuccessRedirectionURL`, and `FailureRedirectionURL` with your own values.
 **Note**  
-The email address that you specify for the `FromEmailAddress` parameter has to be verified, or has to be an address on a verified domain. For more information, see [Verified identities in Amazon SES](verify-addresses-and-domains.md).
+The email address that you specify for the `FromEmailAddress` parameter has to be verified, or has to be an address on a verified domain. For more information, see [Domain and email identities in Amazon SES](verify-addresses-and-domains.md).
 
    When you finish, save the file as `customverificationemail.json`.
 
@@ -422,12 +422,18 @@ The email address that you specify for the `FromEmailAddress` parameter has to b
 ### Editing a custom verification email template
 <a name="send-email-verify-address-custom-editing"></a>
 
-You can edit a custom verification email template by using the `UpdateCustomVerificationEmailTemplate` operation. This operation accepts the same inputs as the `CreateCustomVerificationEmailTemplate` operation (that is, the `TemplateName`, `FromEmailAddress`, `TemplateSubject`, `TemplateContent`, `SuccessRedirectionURL`, and `FailureRedirectionURL` attributes). However, with the `UpdateCustomVerificationEmailTemplate` operation, none of these attributes are required. When you pass a value for `TemplateName` that is the same as the name of an existing custom verification email template, the attributes you specify overwrite the attributes that were originally in the template.
+You can edit a custom verification email template by using the `UpdateCustomVerificationEmailTemplate` operation. This operation accepts the same inputs as the `CreateCustomVerificationEmailTemplate` operation (that is, the `TemplateName`, `FromEmailAddress`, `TemplateSubject`, `TemplateContent`, `SuccessRedirectionURL`, and `FailureRedirectionURL` attributes), and all six attributes are required. The `TemplateName` that you pass must be the name of an existing custom verification email template. The other five attributes replace the values that were originally in the template, so include the current value of every attribute that you don't want to change.
+
+For example, to update the template that you created in [Creating a custom verification email template](#send-email-verify-address-custom-creating), edit the values that you want to change in `customverificationemail.json` (keep the `TemplateName` value the same), and then type the following command at the command line:
+
+```
+aws sesv2 update-custom-verification-email-template --cli-input-json file://customverificationemail.json
+```
 
 ### Sending verification emails using custom templates
 <a name="send-email-verify-address-custom-sending"></a>
 
-After you create at least one custom verification email template, you can send it to your customers by calling the [SendCustomVerificationEmail](http://docs.aws.amazon.com/ses/latest/APIReference/API_SendCustomVerificationEmail.html) API operation. You can call the `SendCustomVerificationEmail` operation by using any of the AWS SDKs or the AWS CLI. The `SendCustomVerificationEmail` operation takes the following inputs:
+After you create at least one custom verification email template, you can send it to your customers by calling the [SendCustomVerificationEmail](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_SendCustomVerificationEmail.html) API operation. You can call the `SendCustomVerificationEmail` operation by using any of the AWS SDKs or the AWS CLI. The `SendCustomVerificationEmail` operation takes the following inputs:
 
 
 
@@ -462,7 +468,7 @@ Custom verification emails include the content you specified when you created th
 #### Q3. Can I preview the custom verification email?
 <a name="send-email-verify-address-custom-faq-q3"></a>
 
-To preview a custom verification email, use the `SendCustomVerificationEmail` operation to send a verification email to an address you own. If you don't click the verification link, Amazon SES does not create a new identity. If you do click the verification link, you can optionally delete the newly created identity by using the `DeleteIdentity` operation.
+To preview a custom verification email, use the `SendCustomVerificationEmail` operation to send a verification email to an address you own. If you don't click the verification link, Amazon SES does not create a new identity. If you do click the verification link, you can optionally delete the newly created identity by using the `DeleteEmailIdentity` operation.
 
 #### Q4. Can I include images in my custom verification email templates?
 <a name="send-email-verify-address-custom-faq-q4"></a>
@@ -612,18 +618,9 @@ In order for verification emails to be DKIM-signed, the email address that you s
 #### Q12. Why don't the custom verification email template API operations appear in the SDK or CLI?
 <a name="send-email-verify-address-custom-faq-q12"></a>
 
-If you're unable to use the custom verification email template operations in an SDK or the AWS CLI, you may be using an older version of the SDK or CLI. The custom verification email template operations are available in the following SDKs and CLIs: 
-+ Version 1.14.6 or later of the AWS Command Line Interface
-+ Version 3.3.205.0 or later of the AWS SDK for .NET
-+ Version 1.3.20170531.19 or later of the AWS SDK for C\+\+
-+ Version 1.12.43 or later of the AWS SDK for Go
-+ Version 1.11.245 or later of the AWS SDK for Java
-+ Version 2.166.0 or later of the AWS SDK for JavaScript
-+ Version 3.45.2 or later of the AWS SDK for PHP
-+ Version 1.5.1 or later of the AWS SDK for Python (Boto)
-+ Version 1.5.0 or later of the `aws-sdk-ses` gem in the AWS SDK for Ruby
+If you're unable to use the custom verification email template operations in an SDK or the AWS CLI, you may be using an older version of the SDK or CLI. Upgrade to a current version of the AWS CLI or SDK. The procedures on this page use the SES API v2 operations, for example the `aws sesv2` commands in the AWS CLI.
 
-#### Q13. Why do I receive `ProductionAccessNotGranted` errors when I send custom verification emails?
+#### Q13. Why can't I send custom verification emails from a sandbox account?
 <a name="send-email-verify-address-custom-faq-q13"></a>
 
-The `ProductionAccessNotGranted` error indicates that your account is still in the Amazon SES sandbox. You can only send custom verification emails if your account has been removed from the sandbox. For more information, see [Request production access (Moving out of the Amazon SES sandbox)](request-production-access.md).
+If your account is still in the Amazon SES sandbox, the `SendCustomVerificationEmail` operation returns an error and doesn't send the email. You can only send custom verification emails if your account has been removed from the sandbox. For more information, see [Request production access (Moving out of the Amazon SES sandbox)](request-production-access.md).

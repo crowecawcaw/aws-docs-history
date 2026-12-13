@@ -43,7 +43,7 @@ When you [submit a request to have your account removed from the sandbox](reques
 ## Verification of email addresses and domains
 <a name="region-verification"></a>
 
-Before you can send email using SES, you have to verify that you own the email address or domain that you plan to send from. The verification status of email addresses and domains also differs across AWS Regions. For example, if you verify a domain in the US West (Oregon) region, you can't use that domain to send email in the US East (N. Virginia) region until you complete the verification process again for that region. For more information about verifying email addresses and domains, see [Verified identities in Amazon SES](verify-addresses-and-domains.md).
+Before you can send email using SES, you have to verify that you own the email address or domain that you plan to send from. The verification status of email addresses and domains also differs across AWS Regions. For example, if you verify a domain in the US West (Oregon) region, you can't use that domain to send email in the US East (N. Virginia) region until you complete the verification process again for that region. For more information about verifying email addresses and domains, see [Domain and email identities in Amazon SES](verify-addresses-and-domains.md).
 
 ## Easy DKIM
 <a name="region-dkim"></a>

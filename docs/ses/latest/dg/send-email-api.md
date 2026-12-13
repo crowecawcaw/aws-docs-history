@@ -16,9 +16,25 @@ Regardless of whether you access the Amazon SES API directly or indirectly throu
 + **Raw** – You manually compose and send an email message, including its headers and MIME parts. If you're experienced in formatting your own email, raw content gives you full control over the MIME structure of your message. For more information, see [Sending raw email using the Amazon SES API v2](send-email-raw.md).
 + **Templated** – Amazon SES fills in an email template with the values that you supply for each message, so that you can send personalized email. You can optionally include custom headers and attachments. For more information, see [Using templates to send personalized email with the Amazon SES API](send-personalized-email-api.md).
 
+## Content encodings supported by Amazon SES
+<a name="content-encodings"></a>
+
+The following is provided for reference.
+
+Amazon SES supports the following content encodings:
++ `deflate`
++ `gzip`
++ `identity`
+
+Amazon SES also supports the following Accept-Encoding header format, according to the [RFC 7231](https://tools.ietf.org/html/rfc7231#section-5.3.4) specification:
++ `Accept-Encoding:deflate,gzip`
++ `Accept-Encoding:`
++ `Accept-Encoding:*`
++ `Accept-Encoding:deflate;q=0.5,gzip;q=1.0`
++ `Accept-Encoding:gzip;q=1.0,identity;q=0.5,*;q=0`
+
 **Topics**
++ [Content encodings supported by Amazon SES](#content-encodings)
 + [Sending formatted email using the Amazon SES API](send-email-formatted.md)
 + [Sending raw email using the Amazon SES API v2](send-email-raw.md)
-+ [Using templates to send personalized email with the Amazon SES API](send-personalized-email-api.md)
 + [Sending email through Amazon SES using an AWS SDK](send-an-email-using-sdk-programmatically.md)
-+ [Content encodings supported by Amazon SES](content-encodings.md)
