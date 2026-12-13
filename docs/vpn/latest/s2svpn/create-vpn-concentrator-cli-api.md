@@ -43,7 +43,9 @@ You can create a VPN connection that uses a Site-to-Site VPN Concentrator using 
 Before creating a VPN connection with a Site-to-Site VPN Concentrator using the API, ensure you have:
 + A Site-to-Site VPN Concentrator created and available
 + A customer gateway configured for your remote site
-+ Network configuration allowing IPsec traffic between your site and AWS<a name="create-vpn-concentrator-api-example"></a>
++ Network configuration allowing IPsec traffic between your site and AWS
+
+<a name="create-vpn-concentrator-api-example"></a>
 
 The following example shows how to create a VPN connection using a Site-to-Site VPN Concentrator with the `CreateVpnConnection` API action:
 
@@ -60,7 +62,9 @@ Action=CreateVpnConnection
 &Version=2016-11-15
 ```
 
-This example creates a VPN connection between the specified Site-to-Site VPN Concentrator and customer gateway. The Site-to-Site VPN Concentrator acts as the AWS side endpoint, allowing multiple remote sites to connect through a centralized hub.<a name="create-vpn-concentrator-api-response"></a>
+This example creates a VPN connection between the specified Site-to-Site VPN Concentrator and customer gateway. The Site-to-Site VPN Concentrator acts as the AWS side endpoint, allowing multiple remote sites to connect through a centralized hub.
+
+<a name="create-vpn-concentrator-api-response"></a>
 
 A successful API response returns the VPN connection details with Site-to-Site VPN Concentrator information:
 

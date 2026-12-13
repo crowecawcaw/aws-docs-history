@@ -7,62 +7,60 @@ You must have a static IP address to use as the endpoint for the IPsec tunnels t
 
 **Inbound (from the internet)**  
 
-| 
-| 
-|  Input rule I1  | 
-| --- |
-| Source IP | Tunnel1 Outside IP | 
-| Dest IP | Customer Gateway | 
-| Protocol | UDP | 
-| Source port | 500 | 
-| Destination | 500 | 
-|  Input rule I2  | 
-| --- |
-| Source IP | Tunnel2 Outside IP | 
-| Dest IP | Customer Gateway | 
-| Protocol | UDP | 
-| Source port | 500 | 
-| Destination port | 500 | 
-|  Input rule I3  | 
-| --- |
-| Source IP | Tunnel1 Outside IP | 
-| Dest IP | Customer Gateway | 
-| Protocol | IP 50 (ESP) | 
-|  Input rule I4  | 
-| --- |
-| Source IP | Tunnel2 Outside IP | 
-| Dest IP | Customer Gateway | 
-| Protocol | IP 50 (ESP) | 
+<table>
+<tbody>
+  <tr><th colspan="2">Input rule I1</th></tr>
+  <tr><td>Source IP</td><td>Tunnel1 Outside IP</td></tr>
+  <tr><td>Dest IP</td><td>Customer Gateway</td></tr>
+  <tr><td>Protocol</td><td>UDP</td></tr>
+  <tr><td>Source port</td><td>500</td></tr>
+  <tr><td>Destination</td><td>500</td></tr>
+  <tr><th colspan="2">Input rule I2</th></tr>
+  <tr><td>Source IP</td><td>Tunnel2 Outside IP</td></tr>
+  <tr><td>Dest IP</td><td>Customer Gateway</td></tr>
+  <tr><td>Protocol</td><td>UDP</td></tr>
+  <tr><td>Source port</td><td>500</td></tr>
+  <tr><td>Destination port</td><td>500</td></tr>
+  <tr><th colspan="2">Input rule I3</th></tr>
+  <tr><td>Source IP</td><td>Tunnel1 Outside IP</td></tr>
+  <tr><td>Dest IP</td><td>Customer Gateway</td></tr>
+  <tr><td>Protocol</td><td>IP 50 (ESP)</td></tr>
+  <tr><th colspan="2">Input rule I4</th></tr>
+  <tr><td>Source IP</td><td>Tunnel2 Outside IP</td></tr>
+  <tr><td>Dest IP</td><td>Customer Gateway</td></tr>
+  <tr><td>Protocol</td><td>IP 50 (ESP)</td></tr>
+</tbody>
+</table>
+
 
 
 **Outbound (to the internet)**  
 
-| 
-| 
-|  Output rule O1  | 
-| --- |
-| Source IP | Customer Gateway | 
-| Dest IP | Tunnel1 Outside IP | 
-| Protocol | UDP | 
-| Source port | 500 | 
-| Destination port | 500 | 
-|  Output rule O2  | 
-| --- |
-| Source IP | Customer Gateway | 
-| Dest IP | Tunnel2 Outside IP | 
-| Protocol | UDP | 
-| Source port | 500 | 
-| Destination port | 500 | 
-|  Output rule O3  | 
-| --- |
-| Source IP | Customer Gateway | 
-| Dest IP | Tunnel1 Outside IP | 
-| Protocol | IP 50 (ESP)  | 
-|  Output rule O4  | 
-| --- |
-| Source IP | Customer Gateway | 
-| Dest IP | Tunnel2 Outside IP | 
-| Protocol | IP 50 (ESP) | 
+<table>
+<tbody>
+  <tr><th colspan="2">Output rule O1</th></tr>
+  <tr><td>Source IP</td><td>Customer Gateway</td></tr>
+  <tr><td>Dest IP</td><td>Tunnel1 Outside IP</td></tr>
+  <tr><td>Protocol</td><td>UDP</td></tr>
+  <tr><td>Source port</td><td>500</td></tr>
+  <tr><td>Destination port</td><td>500</td></tr>
+  <tr><th colspan="2">Output rule O2</th></tr>
+  <tr><td>Source IP</td><td>Customer Gateway</td></tr>
+  <tr><td>Dest IP</td><td>Tunnel2 Outside IP</td></tr>
+  <tr><td>Protocol</td><td>UDP</td></tr>
+  <tr><td>Source port</td><td>500</td></tr>
+  <tr><td>Destination port</td><td>500</td></tr>
+  <tr><th colspan="2">Output rule O3</th></tr>
+  <tr><td>Source IP</td><td>Customer Gateway</td></tr>
+  <tr><td>Dest IP</td><td>Tunnel1 Outside IP</td></tr>
+  <tr><td>Protocol</td><td>IP 50 (ESP) </td></tr>
+  <tr><th colspan="2">Output rule O4</th></tr>
+  <tr><td>Source IP</td><td>Customer Gateway</td></tr>
+  <tr><td>Dest IP</td><td>Tunnel2 Outside IP</td></tr>
+  <tr><td>Protocol</td><td>IP 50 (ESP)</td></tr>
+</tbody>
+</table>
+
 
 Rules I1, I2, O1, and O2 enable the transmission of IKE packets. Rules I3, I4, O3, and O4 enable the transmission of IPsec packets that contain the encrypted network traffic.
 

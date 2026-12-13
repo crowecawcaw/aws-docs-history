@@ -48,7 +48,9 @@ You can create a VPN connection using the Amazon EC2 API. This section provides 
 
 Before creating a VPN connection using the API, ensure you have:
 + A transit gateway created and available
-+ A customer gateway configured with your on-premises device details<a name="create-vpn-api-example"></a>
++ A customer gateway configured with your on-premises device details
+
+<a name="create-vpn-api-example"></a>
 
 The following example shows how to create a VPN connection using the `CreateVpnConnection` API action:
 
