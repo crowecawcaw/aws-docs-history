@@ -89,7 +89,7 @@ When you set the monitoring level to `PER_BROKER`, you get the metrics described
 | RequestHandlerAvgIdlePercent | After the cluster gets to the ACTIVE state. | The average percentage of the time the request handler threads are idle. | 
 | RequestThrottleQueueSize | After request throttling is applied. | The number of messages in the throttle queue. | 
 | RequestThrottleTime | After request throttling is applied. | The average request throttle time in milliseconds. | 
-| TcpConnections | After the cluster gets to the ACTIVE state. | Shows number of incoming and outgoing TCP segments with the SYN flag set. | 
+| TCPConnections | After the cluster gets to the ACTIVE state. | Shows number of incoming and outgoing TCP segments with the SYN flag set. | 
 | TrafficBytes | After the cluster gets to the ACTIVE state. | Shows network traffic in overall bytes between clients (producers and consumers) and brokers. Traffic between brokers isn't reported. | 
 
 ## `PER_TOPIC_PER_PARTITION` level monitoring for Express brokers

@@ -14,7 +14,6 @@ Here are some key factors and capabilities to consider when using Express broker
 
 ## Additional information about Express brokers
 <a name="msk-broker-types-express-notes"></a>
-+ Express brokers work with Apache Kafka APIs, but don't yet fully support KStreams API.
 + Express brokers are only available in a 3AZs configuration.
 + Express brokers are only available on select instance sizes. See [Amazon MSK pricing](https://aws.amazon.com/msk/pricing/) for the updated list.
 + Express brokers are supported on the following Apache Kafka versions: 3.6, 3.8, 3.9, and 4.2.

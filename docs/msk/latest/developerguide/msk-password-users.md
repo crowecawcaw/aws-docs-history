@@ -20,3 +20,6 @@ For information about supported credential-rotation patterns, see [Rotating sign
 For information about using an ACL with Amazon MSK, see [Apache Kafka ACLs](msk-acls.md).
 
 For clusters using ZooKeeper mode, we recommend that you restrict access to your ZooKeeper nodes to prevent users from modifying ACLs. For more information, see [Control access to Apache ZooKeeper nodes in your Amazon MSK cluster](zookeeper-security.md).
+
+**Important**  
+Each username must be unique across the secrets associated with a cluster.
