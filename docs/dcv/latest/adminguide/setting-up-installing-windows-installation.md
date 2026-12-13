@@ -49,13 +49,13 @@ Complete this step only if you previously chose to allow the server to start aut
 <a name="setting-up-installing-windows-unattended"></a>
 
 Amazon DCV can install and activate the server software automatically. This is called an "unattended installation". By default, an unattended installation does the following:
-+ Adds a firewall rule to allow communication over port 8443.
++ Adds a firewall rule that allows inbound communication on port 8443, so that existing firewalls don't block Amazon DCV traffic.
 + Enables Amazon DCV server auto-start.
 + Creates an automatic console session.
 + Sets the console session owner to the user who performs the installation.
 
 You can override the default actions by appending the following options to the installation command:
-+ `DISABLE_FIREWALL=1` — Prevents the installer from adding the firewall rule.
++ `DISABLE_FIREWALL` — Controls whether the installer adds a firewall rule that allows inbound Amazon DCV traffic on port 8443, so that existing firewalls don't block it. Set to `1` to add the rule. Set to `0` if you prefer to manage your firewall rules yourself. In that case, the installer doesn't add the rule, and your existing firewall configuration continues to apply to Amazon DCV traffic.
 + `DISABLE_SERVER_AUTOSTART=1` — Prevents the Amazon DCV server from starting automatically after the installation.
 + `DISABLE_AUTOMATIC_SESSION_CREATION=1` — Prevents the installer from starting the automatic console session.
 + `AUTOMATIC_SESSION_OWNER={{owner_name}}` — Specifies a different owner for the automatic console session.

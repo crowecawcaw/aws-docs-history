@@ -47,29 +47,29 @@ The following table compares the features that are supported by the Windows, Lin
 
 | Feature | [Windows Amazon DCV server](setting-up-installing-windows.md) | [Linux Amazon DCV server](setting-up-installing-linux.md) | [macOS Amazon DCV server](setting-up-installing-macos.md) | 
 | --- | --- | --- | --- | 
-| [Console sessions](managing-sessions.md) | ✓ | ✓ | ✓ | 
-| [Virtual sessions](managing-sessions.md) | ✗ | ✓ | ✗ | 
-| [QUIC (UDP) transport protocol](disable-quic.md) | ✓ | ✓ | ✓ | 
-| [Configurable TCP/UDP ports and addresses](manage-port-addr.md) | ✓ | ✓ | ✓ | 
-| [Custom TLS certificates](manage-cert.md) | ✓ | ✓ | ✓ | 
-| [Idle client disconnection](manage-disconnect.md) | ✓ | ✓ | ✓ | 
-| [GPU sharing](manage-gpu.md) | ✗ | ✓ | ✗ | 
-| [USB remotization](manage-usb-remote.md) | ✓ | ✓ | ✗ | 
-| [Smart card support](manage-smart-card.md) | ✓ | ✓ | ✗ | 
-| Webcam support | ✓ (Windows 10 and Server 2016 and later) | ✗ | ✗ | 
-| [Session storage and file transfer](manage-storage.md) | ✓ | ✓ | ✓ | 
-| [Copying and pasting](manage-clipboard.md) | ✓ | ✓ | ✓ | 
-| [Custom HTTP headers](manage-headers.md) | ✓ | ✓ | ✗ | 
-| [Printing from sessions](manage-printer.md) | ✓ | ✓ | ✗ | 
-| [Stereo 2.0 audio playback](manage-audio.md) | ✓ | ✓ | ✓ | 
-| [Surround sound audio playback](manage-audio.md) | ✓ (up to 7.1) | ✓ (up to 5.1) | ✗ | 
-| [Stereo 2.0 audio recording](manage-audio.md) | ✓ | ✓ | ✗ | 
-| [Touchscreen support](enable-stylus.md) | ✓ (Windows 10 and Server 2016 and later) | ✓ | ✗ | 
-| [Stylus support](enable-stylus.md) | ✓ (Windows 10 and Server 2019) | ✓ | ✗ | 
-| [Gamepad support](enable-gamepad.md) | ✓ (Windows 10 and Server 2016 and later) | ✗ | ✗ | 
-| Full screen selected monitors | ✓ | ✗ | ✓ | 
-| Time zone redirection | ✓ | ✓ | ✓ | 
-| WebAuthn redirection | ✓ | ✓ | ✗ | 
-| Extensions SDK | ✓ | ✓ | ✗ | 
+| [Console sessions](managing-sessions.md) | Yes | Yes | Yes | 
+| [Virtual sessions](managing-sessions.md) | No | Yes | No | 
+| [QUIC (UDP) transport protocol](disable-quic.md) | Yes | Yes | Yes | 
+| [Configurable TCP/UDP ports and addresses](manage-port-addr.md) | Yes | Yes | Yes | 
+| [Custom TLS certificates](manage-cert.md) | Yes | Yes | Yes | 
+| [Idle client disconnection](manage-disconnect.md) | Yes | Yes | Yes | 
+| [GPU sharing](manage-gpu.md) | No | Yes | No | 
+| [USB remotization](manage-usb-remote.md) | Yes | Yes | No | 
+| [Smart card support](manage-smart-card.md) | Yes | Yes | No | 
+| Webcam support | Yes (Windows 10, and Windows Server 2016 and later) | No | No | 
+| [Session storage and file transfer](manage-storage.md) | Yes | Yes | Yes | 
+| [Copying and pasting](manage-clipboard.md) | Yes | Yes | Yes | 
+| [Custom HTTP headers](manage-headers.md) | Yes | Yes | No | 
+| [Printing from sessions](manage-printer.md) | Yes | Yes | No | 
+| [Stereo 2.0 audio playback](manage-audio.md) | Yes | Yes | Yes | 
+| [Surround sound audio playback](manage-audio.md) | Yes (up to 7.1) | Yes (up to 5.1) | No | 
+| [Stereo 2.0 audio recording](manage-audio.md) | Yes | Yes | No | 
+| [Touchscreen support](enable-stylus.md) | Yes (Windows 10, and Windows Server 2016 and later) | Yes | No | 
+| [Stylus support](enable-stylus.md) | Yes (Windows 10, and Windows Server 2019 and later) | Yes | No | 
+| [Gamepad support](enable-gamepad.md) | Yes (Windows 10, and Windows Server 2016 and later) | No | No | 
+| Full screen selected monitors | Yes | No | Yes | 
+| Time zone redirection | Yes | Yes | Yes | 
+| WebAuthn redirection | Yes | Yes | No | 
+| Extensions SDK | Yes | Yes | No | 
 
 For more information about the Amazon DCV Client features, see [ Amazon DCV Client features](https://docs.aws.amazon.com/dcv/latest/userguide/client.html#client-features) in the *Amazon DCV User Guide*.

@@ -47,7 +47,7 @@ Installing the NVIDIA GPU drivers on an accelerated computing instance doesn't e
 ## Prerequisites for other instance families
 <a name="setting-up-installing-general"></a>
 
-For instances other than accelerated computing instances, we recommend that you install the Amazon DCV Virtual Display driver if you are on Windows 2016 or are running a Amazon DCV server version before 2023.1. This includes instances in the general purpose, compute-optimized, memory-optimized, and storage-optimized instance families.
+For instances other than accelerated computing instances, we recommend that you install the Amazon DCV Virtual Display driver if you are on Windows Server 2016 or are running a Amazon DCV server version before 2023.1. This includes instances in the general purpose, compute-optimized, memory-optimized, and storage-optimized instance families.
 
 Installing the Amazon DCV Virtual Display driver enables the following:
 + Support for up to four monitors

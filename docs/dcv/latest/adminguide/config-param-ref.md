@@ -5,11 +5,11 @@
 The following table lists the parameters that can be configured to customize the Amazon DCV server.
 
 **Note**  
-The **Reload context** column in each table indicates when the parameter is reloaded. Possible contexts include:  
-`server`—The parameter is loaded once when the server is started. If the parameter value is updated, the new value is loaded when the server is restarted.
-`session`—The parameter is loaded when the session is created. If the parameter value is updated, the new value is loaded for subsequent sessions.
-`connection`—The parameter is loaded when a new client connection is established. If the parameter value is updated, the new value is used for subsequent client connections.
-`custom`—The conditions under which the parameter loads is unique to this parameter. See the parameter description for more information.
+The **Reload context** column in each table indicates when the parameter is reloaded, and therefore what you have to do after you change its value. Possible contexts include:  
+`server`—The parameter is loaded once when the server is started. If the parameter value is updated, the new value is loaded when the server is restarted. Restart the Amazon DCV server to apply the change.
+`session`—The parameter is loaded when the session is created. If the parameter value is updated, the new value is loaded for subsequent sessions. Create a new session to apply the change. Restarting the Amazon DCV server also applies it, because any session created afterwards is a new session. Note that if the session was manually created it won't be created again.
+`connection`—The parameter is loaded when a new client connection is established. If the parameter value is updated, the new value is used for subsequent client connections. Reconnect the client to apply the change.
+`custom`—The conditions under which the parameter loads is unique to this parameter. See the parameter description for more information. Some parameters in this context take effect immediately, with no further action needed.
 
 **Topics**
 + [`audio` Parameters](#audio)

@@ -10,7 +10,7 @@ Amazon DCV supports touchscreen and stylus by using the native operating system 
 Stylus is currently not supported on Linux with Wayland.
 + **Windows servers support**
 
-  Touchscreens are supported on all of the supported Windows operating systems. Styluses are supported on all the supported Windows operating systems starting from Windows 10 and Windows 2019, they are not supported on Windows 2016, Windows 8.1 and older versions. By default, the features are enabled on Windows Amazon DCV servers. No additional configuration is required. 
+  Touchscreens are supported on all of the supported Windows operating systems. Styluses are supported on all the supported Windows operating systems starting from Windows 10 and Windows Server 2019. By default, the features are enabled on Windows Amazon DCV servers. No additional configuration is required. 
 + **Linux servers support**
 
   Touchscreens are supported on all of the supported Linux operating systems. Styluses are supported on Linux with X11 only and are not supported on Linux with Wayland. The features are enabled by default on virtual sessions hosted on Linux Amazon DCV servers. However, some additional configuration is required to enable the features on console sessions hosted on Linux Amazon DCV servers. 
