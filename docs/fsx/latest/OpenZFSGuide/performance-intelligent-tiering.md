@@ -32,29 +32,25 @@ For read access directly from the in-memory ARC cache, performance is primarily 
 ### Multi-AZ (US East (N. Virginia), US East (Ohio), US West (Oregon), Asia Pacific (Tokyo), Asia Pacific (Singapore), Asia Pacific (Sydney), Asia Pacific (Mumbai), Canada (Central), Europe (Frankfurt), Europe (Ireland), US West (N. California), Europe (Stockholm), Asia Pacific (Seoul), Europe (Zurich), Europe (Spain), Asia Pacific (Hyderabad), Europe (London), South America (São Paulo))
 <a name="cache-performance-table-intelligent-tiering"></a>
 
+<a name="intelligent-tiering-cache-table"></a>
+<table>
+<thead>
+  <tr><th>Provisioned throughput capacity (MBps)</th><th>Memory (GB)</th><th colspan="2">Network throughput capacity (MBps)</th><th>Maximum number of client connections</th><th>Maximum network IOPS</th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b></b></th><th><b></b></th></tr>
+  <tr><th>160</th><td>8</td><td>375</td><td>3,125</td><td>8,192</td><td rowspan="2">Tens of thousands of IOPS</td></tr>
+  <tr><th>320</th><td>16</td><td>775</td><td>3,750</td><td>16,384</td></tr>
+  <tr><th>640</th><td>32</td><td>1,550</td><td>5,000</td><td>32,768</td><td rowspan="4">Hundreds of thousands of IOPS</td></tr>
+  <tr><th>1,280</th><td>64</td><td>3,125</td><td>6,250</td><td>32,768</td></tr>
+  <tr><th>2,560</th><td>128</td><td>6,250</td><td> – </td><td>32,768</td></tr>
+  <tr><th>3,840</th><td>192</td><td>9,375</td><td> – </td><td>32,768</td></tr>
+  <tr><th>5,120</th><td>256</td><td>12,500</td><td> – </td><td>32,768</td><td rowspan="3">1+ million IOPS</td></tr>
+  <tr><th>7,680</th><td>384</td><td>18,750</td><td> – </td><td>32,768</td></tr>
+  <tr><th>10,240</th><td>512</td><td>21,000</td><td> – </td><td>32,768</td></tr>
+</tbody>
+</table>
 
-| Provisioned throughput capacity (MBps) | Memory (GB) | Network throughput capacity (MBps) | Maximum number of client connections | Maximum network IOPS | 
-| --- |--- |--- |--- |--- |
-|  ****  |  ****  |  **Baseline**  |  **Burst**  |  ****  |  ****  | 
-| --- |--- |--- |--- |--- |--- |
-| 160 | 8 | 375 | 3,125 | 8,192 |  Tens of thousands of IOPS  | 
-| --- |--- |--- |--- |--- |--- |
-| 320 | 16 | 775 | 3,750 | 16,384 | 
-| --- |--- |--- |--- |--- |
-| 640 | 32 | 1,550 | 5,000 | 32,768 |  Hundreds of thousands of IOPS  | 
-| --- |--- |--- |--- |--- |--- |
-| 1,280 | 64 | 3,125 | 6,250 | 32,768 | 
-| --- |--- |--- |--- |--- |
-| 2,560 | 128 | 6,250 |   –   | 32,768 | 
-| --- |--- |--- |--- |--- |
-| 3,840 | 192 | 9,375 |   –   | 32,768 | 
-| --- |--- |--- |--- |--- |
-| 5,120 | 256 | 12,500 |   –   | 32,768 |  1\+ million IOPS  | 
-| --- |--- |--- |--- |--- |--- |
-| 7,680 | 384 | 18,750 |   –   | 32,768 | 
-| --- |--- |--- |--- |--- |
-| 10,240 | 512 | 21,000 |   –   | 32,768 | 
-| --- |--- |--- |--- |--- |
 
 ## Data access from SSD cache and Intelligent-Tiering
 <a name="data-access-intelligent-tiering-disk"></a>
@@ -64,29 +60,25 @@ For read and write access from the SSD read cache and Intelligent-Tiering, perfo
 ### Multi-AZ (US East (N. Virginia), US East (Ohio), US West (Oregon), Asia Pacific (Tokyo), Asia Pacific (Singapore), Asia Pacific (Sydney), Asia Pacific (Mumbai), Canada (Central), Europe (Frankfurt), Europe (Ireland), US West (N. California), Europe (Stockholm), Asia Pacific (Seoul), Europe (Zurich), Europe (Spain), Asia Pacific (Hyderabad), Europe (London), South America (São Paulo))
 <a name="disk-performance-table-intelligent-tiering"></a>
 
+<a name="performance-table-13"></a>
+<table>
+<thead>
+  <tr><th>Provisioned throughput capacity (MBps)</th><th>Maximum disk throughput capacity (MBps)*</th><th colspan="2">Maximum disk IOPS</th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th></tr>
+  <tr><th>160</th><td>160</td><td>6,250</td><td>100,000</td></tr>
+  <tr><th>320</th><td>320</td><td>12,500</td><td>100,000</td></tr>
+  <tr><th>640</th><td>640</td><td>25,000</td><td>100,000</td></tr>
+  <tr><th>1,280</th><td>1,280</td><td>50,000</td><td>100,000</td></tr>
+  <tr><th>2,560</th><td>2,560</td><td>100,000</td><td> – </td></tr>
+  <tr><th>3,840</th><td>3,840</td><td>150,000</td><td> – </td></tr>
+  <tr><th>5,120</th><td>5,120</td><td>200,000</td><td> – </td></tr>
+  <tr><th>7,680</th><td>7,680</td><td>300,000</td><td> – </td></tr>
+  <tr><th>10,240</th><td>10,240</td><td>400,000</td><td> – </td></tr>
+</tbody>
+</table>
 
-| Provisioned throughput capacity (MBps) | Maximum disk throughput capacity (MBps)\* | Maximum disk IOPS | 
-| --- |--- |--- |
-| **** | **** | **Baseline** | **Burst** | 
-| --- |--- |--- |--- |
-| 160 | 160 | 6,250 | 100,000 | 
-| --- |--- |--- |--- |
-| 320 | 320 | 12,500 | 100,000 | 
-| --- |--- |--- |--- |
-| 640 | 640 | 25,000 | 100,000 | 
-| --- |--- |--- |--- |
-| 1,280 | 1,280 | 50,000 | 100,000 | 
-| --- |--- |--- |--- |
-| 2,560 | 2,560 | 100,000 |  –  | 
-| --- |--- |--- |--- |
-| 3,840 | 3,840 | 150,000 |  –  | 
-| --- |--- |--- |--- |
-| 5,120 | 5,120 | 200,000 |  –  | 
-| --- |--- |--- |--- |
-| 7,680 | 7,680 | 300,000 |  –  | 
-| --- |--- |--- |--- |
-| 10,240 | 10,240 | 400,000 |  –  | 
-| --- |--- |--- |--- |
 
 **Note**  
 \*The maximum disk throughput values above refer to read throughput. Maximum write throughput is around 75% of the maximum read throughput for each throughput capacity level up to 3,840. For throughput capacity levels above 3,840, the maximum write throughput is 3,200 MBps.

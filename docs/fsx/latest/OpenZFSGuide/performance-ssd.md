@@ -29,129 +29,113 @@ Single-AZ 1 (HA) and Single-AZ 2 (HA) file systems are only available in a certa
 ### Single-AZ 1 (Africa (Cape Town), Middle East (UAE))
 <a name="cached-read-table-saz1-1"></a>
 
+<a name="performance-table-1"></a>
+<table>
+<thead>
+  <tr><th>Provisioned throughput capacity (MBps)</th><th>Memory (GB)</th><th colspan="2">Maximum network throughput capacity (MBps)</th><th>Maximum number of client connections</th><th>Maximum network IOPS</th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b></b></th><th><b></b></th></tr>
+  <tr><th>64</th><td>8</td><td>97</td><td>1,562</td><td>4,096</td><td rowspan="3">Tens of thousands of IOPS</td></tr>
+  <tr><th>128</th><td>16</td><td>195</td><td>1,562</td><td>8,192</td></tr>
+  <tr><th>256</th><td>32</td><td>390</td><td>1,562</td><td>16,384</td></tr>
+  <tr><th>512</th><td>64</td><td>781</td><td>1,562</td><td>32,768</td><td rowspan="4">Hundreds of thousands of IOPS</td></tr>
+  <tr><th>1,024</th><td>128</td><td>1,562</td><td> – </td><td>32,768</td></tr>
+  <tr><th>2,048</th><td>256</td><td>3,125</td><td> – </td><td>32,768</td></tr>
+  <tr><th>3,072</th><td>384</td><td>4,687</td><td> – </td><td>32,768</td></tr>
+  <tr><th>4,096</th><td>512</td><td>6,250</td><td> – </td><td>32,768</td><td>Up to 1 million IOPS</td></tr>
+</tbody>
+</table>
 
-| Provisioned throughput capacity (MBps) | Memory (GB) | Maximum network throughput capacity (MBps) | Maximum number of client connections | Maximum network IOPS | 
-| --- |--- |--- |--- |--- |
-|  ****  |  ****  |  **Baseline**  |  **Burst**  |  ****  |  ****  | 
-| --- |--- |--- |--- |--- |--- |
-| 64 | 8 | 97 | 1,562 | 4,096 |  Tens of thousands of IOPS  | 
-| --- |--- |--- |--- |--- |--- |
-| 128 | 16 | 195 | 1,562 | 8,192 | 
-| --- |--- |--- |--- |--- |
-| 256 | 32 | 390 | 1,562 | 16,384 | 
-| --- |--- |--- |--- |--- |
-| 512 | 64 | 781 | 1,562 | 32,768 |  Hundreds of thousands of IOPS  | 
-| --- |--- |--- |--- |--- |--- |
-| 1,024 | 128 | 1,562 |   –   | 32,768 | 
-| --- |--- |--- |--- |--- |
-| 2,048 | 256 | 3,125 |   –   | 32,768 | 
-| --- |--- |--- |--- |--- |
-| 3,072 | 384 | 4,687 |   –   | 32,768 | 
-| --- |--- |--- |--- |--- |
-| 4,096 | 512 | 6,250 |   –   | 32,768 |  Up to 1 million IOPS  | 
-| --- |--- |--- |--- |--- |--- |
 
 ### Single-AZ 1 (All other AWS Regions)
 <a name="cached-read-table-saz1-2"></a>
 
+<a name="performance-table-2"></a>
+<table>
+<thead>
+  <tr><th>Provisioned throughput capacity (MBps)</th><th>Memory (GB)</th><th colspan="2">Maximum network throughput capacity (MBps)</th><th>Maximum number of client connections</th><th>Maximum network IOPS</th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b></b></th><th><b></b></th></tr>
+  <tr><th>64</th><td>2</td><td>200</td><td>3,200</td><td>4,096</td><td rowspan="3">Tens of thousands of IOPS</td></tr>
+  <tr><th>128</th><td>4</td><td>400</td><td>3,200</td><td>8,192</td></tr>
+  <tr><th>256</th><td>8</td><td>800</td><td>3,200</td><td>16,384</td></tr>
+  <tr><th>512</th><td>16</td><td>1,600</td><td>3,200</td><td>32,768</td><td rowspan="4">Hundreds of thousands of IOPS</td></tr>
+  <tr><th>1,024</th><td>32</td><td>3,200</td><td> – </td><td>32,768</td></tr>
+  <tr><th>2,048</th><td>64</td><td>6,400</td><td> – </td><td>32,768</td></tr>
+  <tr><th>3,072</th><td>96</td><td>9,600</td><td> – </td><td>32,768</td></tr>
+  <tr><th>4,096</th><td>128</td><td>12,800</td><td> – </td><td>32,768</td><td>1 million IOPS</td></tr>
+</tbody>
+</table>
 
-| Provisioned throughput capacity (MBps) | Memory (GB) | Maximum network throughput capacity (MBps) | Maximum number of client connections | Maximum network IOPS | 
-| --- |--- |--- |--- |--- |
-|  ****  |  ****  |  **Baseline**  |  **Burst**  |  ****  |  ****  | 
-| --- |--- |--- |--- |--- |--- |
-| 64 | 2 | 200 | 3,200 | 4,096 |  Tens of thousands of IOPS  | 
-| --- |--- |--- |--- |--- |--- |
-| 128 | 4 | 400 | 3,200 | 8,192 | 
-| --- |--- |--- |--- |--- |
-| 256 | 8 | 800 | 3,200 | 16,384 | 
-| --- |--- |--- |--- |--- |
-| 512 | 16 | 1,600 | 3,200 | 32,768 |  Hundreds of thousands of IOPS  | 
-| --- |--- |--- |--- |--- |--- |
-| 1,024 | 32 | 3,200 |   –   | 32,768 | 
-| --- |--- |--- |--- |--- |
-| 2,048 | 64 | 6,400 |   –   | 32,768 | 
-| --- |--- |--- |--- |--- |
-| 3,072 | 96 | 9,600 |   –   | 32,768 | 
-| --- |--- |--- |--- |--- |
-| 4,096 | 128 | 12,800 |   –   | 32,768 |  1 million IOPS  | 
-| --- |--- |--- |--- |--- |--- |
 
 ### Single-AZ 2 (All AWS Regions)
 <a name="cached-read-performace-saz2"></a>
 
+<a name="performance-table-3"></a>
+<table>
+<thead>
+  <tr><th>Provisioned throughput capacity (MBps)</th><th>Memory (GB)</th><th>NVMe L2ARC cache (GB)</th><th colspan="2">Network throughput capacity (MBps)</th><th>Maximum number of client connections</th><th>Maximum network IOPS</th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b></b></th><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b></b></th><th><b></b></th></tr>
+  <tr><th>160</th><td>8</td><td>40</td><td>375</td><td>3,125</td><td>8,192</td><td rowspan="2">Tens of thousands of IOPS</td></tr>
+  <tr><th>320</th><td>16</td><td>80</td><td>775</td><td>3,750</td><td>16,384</td></tr>
+  <tr><th>640</th><td>32</td><td>160</td><td>1,550</td><td>5,000</td><td>32,768</td><td rowspan="4">Hundreds of thousands of IOPS</td></tr>
+  <tr><th>1,280</th><td>64</td><td>320</td><td>3,125</td><td>6,250</td><td>32,768</td></tr>
+  <tr><th>2,560</th><td>128</td><td>640</td><td>6,250</td><td> – </td><td>32,768</td></tr>
+  <tr><th>3,840</th><td>192</td><td>960</td><td>9,375</td><td> – </td><td>32,768</td></tr>
+  <tr><th>5,120</th><td>256</td><td>1,280</td><td>12,500</td><td> – </td><td>32,768</td><td rowspan="3">1+ million IOPS</td></tr>
+  <tr><th>7,680</th><td>384</td><td>1,920</td><td>18,750</td><td> – </td><td>32,768</td></tr>
+  <tr><th>10,240</th><td>512</td><td>2,560</td><td>21,000</td><td> – </td><td>32,768</td></tr>
+</tbody>
+</table>
 
-| Provisioned throughput capacity (MBps) | Memory (GB) | NVMe L2ARC cache (GB) | Network throughput capacity (MBps) | Maximum number of client connections | Maximum network IOPS | 
-| --- |--- |--- |--- |--- |--- |
-|  ****  |  ****  |  ****  |  **Baseline**  |  **Burst**  |  ****  |  ****  | 
-| --- |--- |--- |--- |--- |--- |--- |
-| 160 | 8 | 40 | 375 | 3,125 | 8,192 |  Tens of thousands of IOPS  | 
-| --- |--- |--- |--- |--- |--- |--- |
-| 320 | 16 | 80 | 775 | 3,750 | 16,384 | 
-| --- |--- |--- |--- |--- |--- |
-| 640 | 32 | 160 | 1,550 | 5,000 | 32,768 |  Hundreds of thousands of IOPS  | 
-| --- |--- |--- |--- |--- |--- |--- |
-| 1,280 | 64 | 320 | 3,125 | 6,250 | 32,768 | 
-| --- |--- |--- |--- |--- |--- |
-| 2,560 | 128 | 640 | 6,250 |   –   | 32,768 | 
-| --- |--- |--- |--- |--- |--- |
-| 3,840 | 192 | 960 | 9,375 |   –   | 32,768 | 
-| --- |--- |--- |--- |--- |--- |
-| 5,120 | 256 | 1,280 | 12,500 |   –   | 32,768 |  1\+ million IOPS  | 
-| --- |--- |--- |--- |--- |--- |--- |
-| 7,680 | 384 | 1,920 | 18,750 |   –   | 32,768 | 
-| --- |--- |--- |--- |--- |--- |
-| 10,240 | 512 | 2,560 | 21,000 |   –   | 32,768 | 
-| --- |--- |--- |--- |--- |--- |
 
 ### Multi-AZ (Africa (Cape Town), Middle East (UAE))
 <a name="cached-read-performace-maz-1"></a>
 
+<a name="performance-table-4"></a>
+<table>
+<thead>
+  <tr><th>Provisioned throughput capacity (MBps)</th><th>Memory (GB)</th><th colspan="2">Network throughput capacity (MBps)</th><th>Maximum number of client connections</th><th>Maximum network IOPS</th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b></b></th><th><b></b></th></tr>
+  <tr><th>160</th><td>16</td><td>195</td><td>1,562</td><td>8,192</td><td rowspan="2">Tens of thousands of IOPS</td></tr>
+  <tr><th>320</th><td>32</td><td>390</td><td>1,562</td><td>16,384</td></tr>
+  <tr><th>640</th><td>64</td><td>781</td><td>1,562</td><td>32,768</td><td rowspan="4">Hundreds of thousands of IOPS</td></tr>
+  <tr><th>1,280</th><td>128</td><td>1,562</td><td> – </td><td>32,768</td></tr>
+  <tr><th>2,560</th><td>256</td><td>3,125</td><td> – </td><td>32,768</td></tr>
+  <tr><th>3,840</th><td>384</td><td>4,687</td><td> – </td><td>32,768</td></tr>
+  <tr><th>5,120</th><td>512</td><td>6,250</td><td> – </td><td>32,768</td><td>Up to 1 million IOPS</td></tr>
+</tbody>
+</table>
 
-| Provisioned throughput capacity (MBps) | Memory (GB) | Network throughput capacity (MBps) | Maximum number of client connections | Maximum network IOPS | 
-| --- |--- |--- |--- |--- |
-|  ****  |  ****  |  **Baseline**  |  **Burst**  |  ****  |  ****  | 
-| --- |--- |--- |--- |--- |--- |
-| 160 | 16 | 195 | 1,562 | 8,192 |  Tens of thousands of IOPS  | 
-| --- |--- |--- |--- |--- |--- |
-| 320 | 32 | 390 | 1,562 | 16,384 | 
-| --- |--- |--- |--- |--- |
-| 640 | 64 | 781 | 1,562 | 32,768 |  Hundreds of thousands of IOPS  | 
-| --- |--- |--- |--- |--- |--- |
-| 1,280 | 128 | 1,562 |  –  | 32,768 | 
-| --- |--- |--- |--- |--- |
-| 2,560 | 256 | 3,125 |   –   | 32,768 | 
-| --- |--- |--- |--- |--- |
-| 3,840 | 384 | 4,687 |   –   | 32,768 | 
-| --- |--- |--- |--- |--- |
-| 5,120 | 512 | 6,250 |   –   | 32,768 |  Up to 1 million IOPS  | 
-| --- |--- |--- |--- |--- |--- |
 
 ### Multi-AZ (US East (N. Virginia), US East (Ohio), US West (N. California), US West (Oregon), Europe (Ireland), Europe (Spain), Europe (Frankfurt), Europe (Stockholm), Europe (Zurich), Canada (Central), Asia Pacific (Mumbai), Asia Pacific (Tokyo), Asia Pacific (Seoul), Asia Pacific (Sydney), Asia Pacific (Singapore), AWS GovCloud (US-West))
 <a name="cached-read-performace-maz-2"></a>
 
+<a name="performance-table-5"></a>
+<table>
+<thead>
+  <tr><th>Provisioned throughput capacity (MBps)</th><th>Memory (GB)</th><th colspan="2">Network throughput capacity (MBps)</th><th>Maximum number of client connections</th><th>Maximum network IOPS</th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b></b></th><th><b></b></th></tr>
+  <tr><th>160</th><td>8</td><td>375</td><td>3,125</td><td>8,192</td><td rowspan="2">Tens of thousands of IOPS</td></tr>
+  <tr><th>320</th><td>16</td><td>775</td><td>3,750</td><td>16,384</td></tr>
+  <tr><th>640</th><td>32</td><td>1,550</td><td>5,000</td><td>32,768</td><td rowspan="4">Hundreds of thousands of IOPS</td></tr>
+  <tr><th>1,280</th><td>64</td><td>3,125</td><td>6,250</td><td>32,768</td></tr>
+  <tr><th>2,560</th><td>128</td><td>6,250</td><td> – </td><td>32,768</td></tr>
+  <tr><th>3,840</th><td>192</td><td>9,375</td><td> – </td><td>32,768</td></tr>
+  <tr><th>5,120</th><td>256</td><td>12,500</td><td> – </td><td>32,768</td><td rowspan="3">1+ million IOPS</td></tr>
+  <tr><th>7,680</th><td>384</td><td>18,750</td><td> – </td><td>32,768</td></tr>
+  <tr><th>10,240</th><td>512</td><td>21,000</td><td> – </td><td>32,768</td></tr>
+</tbody>
+</table>
 
-| Provisioned throughput capacity (MBps) | Memory (GB) | Network throughput capacity (MBps) | Maximum number of client connections | Maximum network IOPS | 
-| --- |--- |--- |--- |--- |
-|  ****  |  ****  |  **Baseline**  |  **Burst**  |  ****  |  ****  | 
-| --- |--- |--- |--- |--- |--- |
-| 160 | 8 | 375 | 3,125 | 8,192 |  Tens of thousands of IOPS  | 
-| --- |--- |--- |--- |--- |--- |
-| 320 | 16 | 775 | 3,750 | 16,384 | 
-| --- |--- |--- |--- |--- |
-| 640 | 32 | 1,550 | 5,000 | 32,768 |  Hundreds of thousands of IOPS  | 
-| --- |--- |--- |--- |--- |--- |
-| 1,280 | 64 | 3,125 | 6,250 | 32,768 | 
-| --- |--- |--- |--- |--- |
-| 2,560 | 128 | 6,250 |   –   | 32,768 | 
-| --- |--- |--- |--- |--- |
-| 3,840 | 192 | 9,375 |   –   | 32,768 | 
-| --- |--- |--- |--- |--- |
-| 5,120 | 256 | 12,500 |   –   | 32,768 |  1\+ million IOPS  | 
-| --- |--- |--- |--- |--- |--- |
-| 7,680 | 384 | 18,750 |   –   | 32,768 | 
-| --- |--- |--- |--- |--- |
-| 10,240 | 512 | 21,000 |   –   | 32,768 | 
-| --- |--- |--- |--- |--- |
 
 **Note**  
 For Multi-AZ file systems created in Canada (Central) and Asia Pacific (Mumbai) prior to July 9th, 2024, refer to Table 6 for performance details.
@@ -159,25 +143,23 @@ For Multi-AZ file systems created in Canada (Central) and Asia Pacific (Mumbai) 
 ### Multi-AZ (All other AWS Regions)
 <a name="cached-read-performace-maz-3"></a>
 
+<a name="performance-table-6"></a>
+<table>
+<thead>
+  <tr><th>Provisioned throughput capacity (MBps)</th><th>Memory (GB)</th><th colspan="2">Network throughput capacity (MBps)</th><th>Maximum number of client connections</th><th>Maximum network IOPS</th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b></b></th><th><b></b></th></tr>
+  <tr><th>160</th><td>4</td><td>400</td><td>3,200</td><td>8,192</td><td rowspan="2">Tens of thousands of IOPS</td></tr>
+  <tr><th>320</th><td>8</td><td>800</td><td>3,200</td><td>16,384</td></tr>
+  <tr><th>640</th><td>16</td><td>1,600</td><td>3,400</td><td>32,768</td><td rowspan="4">Hundreds of thousands of IOPS</td></tr>
+  <tr><th>1,280</th><td>32</td><td>3,200</td><td> – </td><td>32,768</td></tr>
+  <tr><th>2,560</th><td>64</td><td>6,400</td><td> – </td><td>32,768</td></tr>
+  <tr><th>3,840</th><td>96</td><td>9,600</td><td> – </td><td>32,768</td></tr>
+  <tr><th>5,120</th><td>128</td><td>12,800</td><td> – </td><td>32,768</td><td>1+ million IOPS</td></tr>
+</tbody>
+</table>
 
-| Provisioned throughput capacity (MBps) | Memory (GB) | Network throughput capacity (MBps) | Maximum number of client connections | Maximum network IOPS | 
-| --- |--- |--- |--- |--- |
-|  ****  |  ****  |  **Baseline**  |  **Burst**  |  ****  |  ****  | 
-| --- |--- |--- |--- |--- |--- |
-| 160 | 4 | 400 | 3,200 | 8,192 |  Tens of thousands of IOPS  | 
-| --- |--- |--- |--- |--- |--- |
-| 320 | 8 | 800 | 3,200 | 16,384 | 
-| --- |--- |--- |--- |--- |
-| 640 | 16 | 1,600 | 3,400 | 32,768 |  Hundreds of thousands of IOPS  | 
-| --- |--- |--- |--- |--- |--- |
-| 1,280 | 32 | 3,200 |  –  | 32,768 | 
-| --- |--- |--- |--- |--- |
-| 2,560 | 64 | 6,400 |   –   | 32,768 | 
-| --- |--- |--- |--- |--- |
-| 3,840 | 96 | 9,600 |   –   | 32,768 | 
-| --- |--- |--- |--- |--- |
-| 5,120 | 128 | 12,800 |   –   | 32,768 |  1\+ million IOPS  | 
-| --- |--- |--- |--- |--- |--- |
 
 ## Data access from disk
 <a name="data-access-disk"></a>
@@ -187,77 +169,68 @@ For read and write access from the disks attached to the file server, performanc
 ### Single-AZ 1 (All AWS Regions)
 <a name="disk-performance-table-saz1"></a>
 
+<a name="performance-table-7"></a>
+<table>
+<thead>
+  <tr><th>Provisioned throughput capacity (MBps)</th><th colspan="2">Maximum disk throughput capacity (MBps)</th><th colspan="2">Maximum disk IOPS</th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b>Baseline</b></th><th><b>Burst</b></th></tr>
+  <tr><th>64</th><td>64</td><td>1,024</td><td>2,500</td><td>40,000</td></tr>
+  <tr><th>128</th><td>128</td><td>1,024</td><td>5,000</td><td>40,000</td></tr>
+  <tr><th>256</th><td>256</td><td>1,024</td><td>10,000</td><td>40,000</td></tr>
+  <tr><th>512</th><td>512</td><td>1,024</td><td>20,000</td><td>40,000</td></tr>
+  <tr><th>1,024</th><td>1,024</td><td> – </td><td>40,000</td><td> – </td></tr>
+  <tr><th>2,048</th><td>2,048</td><td> – </td><td>80,000</td><td> – </td></tr>
+  <tr><th>3,072</th><td>3,072</td><td> – </td><td>120,000</td><td> – </td></tr>
+  <tr><th>4,096</th><td>4,096</td><td> – </td><td>160,000</td><td> – </td></tr>
+</tbody>
+</table>
 
-| Provisioned throughput capacity (MBps) | Maximum disk throughput capacity (MBps) | Maximum disk IOPS | 
-| --- |--- |--- |
-| **** | **Baseline** | **Burst** | **Baseline** | **Burst** | 
-| --- |--- |--- |--- |--- |
-| 64 | 64 | 1,024 | 2,500 | 40,000 | 
-| --- |--- |--- |--- |--- |
-| 128 | 128 | 1,024 | 5,000 | 40,000 | 
-| --- |--- |--- |--- |--- |
-| 256 | 256 | 1,024 | 10,000 | 40,000 | 
-| --- |--- |--- |--- |--- |
-| 512 | 512 | 1,024 | 20,000 | 40,000 | 
-| --- |--- |--- |--- |--- |
-| 1,024 | 1,024 |  –  | 40,000 |  –  | 
-| --- |--- |--- |--- |--- |
-| 2,048 | 2,048 |  –  | 80,000 |  –  | 
-| --- |--- |--- |--- |--- |
-| 3,072 | 3,072 |  –  | 120,000 |  –  | 
-| --- |--- |--- |--- |--- |
-| 4,096 | 4,096 |  –  | 160,000 |  –  | 
-| --- |--- |--- |--- |--- |
 
 ### Single-AZ 2 (All AWS Regions)
 <a name="disk-performance-table-saz2"></a>
 
+<a name="performance-table-8"></a>
+<table>
+<thead>
+  <tr><th>Provisioned throughput capacity (MBps)</th><th colspan="2">Maximum disk throughput capacity (MBps)</th><th colspan="2">Maximum disk IOPS</th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b>Baseline</b></th><th><b>Burst</b></th></tr>
+  <tr><th>160</th><td>160</td><td>3,125</td><td>6,250</td><td>100,000</td></tr>
+  <tr><th>320</th><td>320</td><td>3,125</td><td>12,500</td><td>100,000</td></tr>
+  <tr><th>640</th><td>640</td><td>3,125</td><td>25,000</td><td>100,000</td></tr>
+  <tr><th>1,280</th><td>1,280</td><td>3,125</td><td>50,000</td><td>100,000</td></tr>
+  <tr><th>2,560</th><td>2,560</td><td> – </td><td>100,000</td><td> – </td></tr>
+  <tr><th>3,840</th><td>3,840</td><td> – </td><td>150,000</td><td> – </td></tr>
+  <tr><th>5,120</th><td>5,120</td><td> – </td><td>200,000</td><td> – </td></tr>
+  <tr><th>7,680</th><td>7,680</td><td> – </td><td>300,000</td><td> – </td></tr>
+  <tr><th>10,240</th><td>10,240*</td><td> – </td><td>400,000</td><td> – </td></tr>
+</tbody>
+</table>
 
-| Provisioned throughput capacity (MBps) | Maximum disk throughput capacity (MBps) | Maximum disk IOPS | 
-| --- |--- |--- |
-| **** | **Baseline** | **Burst** | **Baseline** | **Burst** | 
-| --- |--- |--- |--- |--- |
-| 160 | 160 | 3,125 | 6,250 | 100,000 | 
-| --- |--- |--- |--- |--- |
-| 320 | 320 | 3,125 | 12,500 | 100,000 | 
-| --- |--- |--- |--- |--- |
-| 640 | 640 | 3,125 | 25,000 | 100,000 | 
-| --- |--- |--- |--- |--- |
-| 1,280 | 1,280 | 3,125 | 50,000 | 100,000 | 
-| --- |--- |--- |--- |--- |
-| 2,560 | 2,560 |  –  | 100,000 |  –  | 
-| --- |--- |--- |--- |--- |
-| 3,840 | 3,840 |  –  | 150,000 |  –  | 
-| --- |--- |--- |--- |--- |
-| 5,120 | 5,120 |  –  | 200,000 |  –  | 
-| --- |--- |--- |--- |--- |
-| 7,680 | 7,680 |  –  | 300,000 |  –  | 
-| --- |--- |--- |--- |--- |
-| 10,240 | 10,240\* |  –  | 400,000 |  –  | 
-| --- |--- |--- |--- |--- |
 
 ### Multi-AZ (Africa (Cape Town), Middle East (UAE))
 <a name="disk-performance-table-maz-1"></a>
 
+<a name="performance-table-9"></a>
+<table>
+<thead>
+  <tr><th>Provisioned throughput capacity (MBps)</th><th colspan="2">Maximum disk throughput capacity (MBps)*</th><th colspan="2">Maximum disk IOPS</th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b>Baseline</b></th><th><b>Burst</b></th></tr>
+  <tr><th>160</th><td>160</td><td>1,250</td><td>6,000</td><td>40,000</td></tr>
+  <tr><th>320</th><td>320</td><td>1,250</td><td>12,000</td><td>40,000</td></tr>
+  <tr><th>640</th><td>640</td><td>1,250</td><td>20,000</td><td>40,000</td></tr>
+  <tr><th>1,280</th><td>1,280</td><td> – </td><td>40,000</td><td> – </td></tr>
+  <tr><th>2,560</th><td>2,560</td><td> – </td><td>80,000</td><td> – </td></tr>
+  <tr><th>3,840</th><td>3,840</td><td> – </td><td>120,000</td><td> – </td></tr>
+  <tr><th>5,120</th><td>5,120</td><td> – </td><td>160,000</td><td> – </td></tr>
+</tbody>
+</table>
 
-| Provisioned throughput capacity (MBps) | Maximum disk throughput capacity (MBps)\* | Maximum disk IOPS | 
-| --- |--- |--- |
-| **** | **Baseline** | **Burst** | **Baseline** | **Burst** | 
-| --- |--- |--- |--- |--- |
-| 160 | 160 | 1,250 | 6,000 | 40,000 | 
-| --- |--- |--- |--- |--- |
-| 320 | 320 | 1,250 | 12,000 | 40,000 | 
-| --- |--- |--- |--- |--- |
-| 640 | 640 | 1,250 | 20,000 | 40,000 | 
-| --- |--- |--- |--- |--- |
-| 1,280 | 1,280 |  –  | 40,000 |  –  | 
-| --- |--- |--- |--- |--- |
-| 2,560 | 2,560 |  –  | 80,000 |  –  | 
-| --- |--- |--- |--- |--- |
-| 3,840 | 3,840 |  –  | 120,000 |  –  | 
-| --- |--- |--- |--- |--- |
-| 5,120 | 5,120 |  –  | 160,000 |  –  | 
-| --- |--- |--- |--- |--- |
 
 **Note**  
 \*Deployment hardware differences in these regions may cause disk throughput capacity to vary by up to 5% from the values shown in this table.
@@ -265,29 +238,25 @@ For read and write access from the disks attached to the file server, performanc
 ### Multi-AZ (US East (N. Virginia), US East (Ohio), US West (N. California), US West (Oregon), Europe (Ireland), Europe (Spain), Europe (Frankfurt), Europe (Stockholm), Europe (Zurich), Canada (Central), Asia Pacific (Mumbai), Asia Pacific (Tokyo), Asia Pacific (Seoul), Asia Pacific (Sydney), Asia Pacific (Singapore), AWS GovCloud (US-West))
 <a name="disk-performance-table-maz-2"></a>
 
+<a name="performance-table-10"></a>
+<table>
+<thead>
+  <tr><th>Provisioned throughput capacity (MBps)</th><th colspan="2">Maximum disk throughput capacity (MBps)</th><th colspan="2">Maximum disk IOPS</th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b>Baseline</b></th><th><b>Burst</b></th></tr>
+  <tr><th>160</th><td>160</td><td>3,125</td><td>6,250</td><td>100,000</td></tr>
+  <tr><th>320</th><td>320</td><td>3,125</td><td>12,500</td><td>100,000</td></tr>
+  <tr><th>640</th><td>640</td><td>3,125</td><td>25,000</td><td>100,000</td></tr>
+  <tr><th>1,280</th><td>1,280</td><td>3,125</td><td>50,000</td><td>100,000</td></tr>
+  <tr><th>2,560</th><td>2,560</td><td> – </td><td>100,000</td><td> – </td></tr>
+  <tr><th>3,840</th><td>3,840</td><td> – </td><td>150,000</td><td> – </td></tr>
+  <tr><th>5,120</th><td>5,120</td><td> – </td><td>200,000</td><td> – </td></tr>
+  <tr><th>7,680</th><td>7,680</td><td> – </td><td>300,000</td><td> – </td></tr>
+  <tr><th>10,240</th><td>10,240*</td><td> – </td><td>400,000</td><td> – </td></tr>
+</tbody>
+</table>
 
-| Provisioned throughput capacity (MBps) | Maximum disk throughput capacity (MBps) | Maximum disk IOPS | 
-| --- |--- |--- |
-| **** | **Baseline** | **Burst** | **Baseline** | **Burst** | 
-| --- |--- |--- |--- |--- |
-| 160 | 160 | 3,125 | 6,250 | 100,000 | 
-| --- |--- |--- |--- |--- |
-| 320 | 320 | 3,125 | 12,500 | 100,000 | 
-| --- |--- |--- |--- |--- |
-| 640 | 640 | 3,125 | 25,000 | 100,000 | 
-| --- |--- |--- |--- |--- |
-| 1,280 | 1,280 | 3,125 | 50,000 | 100,000 | 
-| --- |--- |--- |--- |--- |
-| 2,560 | 2,560 |  –  | 100,000 |  –  | 
-| --- |--- |--- |--- |--- |
-| 3,840 | 3,840 |  –  | 150,000 |  –  | 
-| --- |--- |--- |--- |--- |
-| 5,120 | 5,120 |  –  | 200,000 |  –  | 
-| --- |--- |--- |--- |--- |
-| 7,680 | 7,680 |  –  | 300,000 |  –  | 
-| --- |--- |--- |--- |--- |
-| 10,240 | 10,240\* |  –  | 400,000 |  –  | 
-| --- |--- |--- |--- |--- |
 
 **Note**  
 \*If you have a Multi-AZ (HA) file system with a throughput capacity of 10,240 MBps, performance will be limited to 7,500 MBps for write traffic only. Otherwise, for read traffic on all Multi-AZ (HA) file systems, read and write traffic on all Single-AZ file systems, and all other throughput capacity levels, your file system will support the performance limits shown in the table.
@@ -298,25 +267,23 @@ For Multi-AZ file systems created in Canada (Central) and Asia Pacific (Mumbai) 
 ### Multi-AZ (All other AWS Regions)
 <a name="disk-performance-table-maz-3"></a>
 
+<a name="performance-table-11"></a>
+<table>
+<thead>
+  <tr><th>Provisioned throughput capacity (MBps)</th><th colspan="2">Maximum disk throughput capacity (MBps)*</th><th colspan="2">Maximum disk IOPS</th></tr>
+</thead>
+<tbody>
+  <tr><th><b></b></th><th><b>Baseline</b></th><th><b>Burst</b></th><th><b>Baseline</b></th><th><b>Burst</b></th></tr>
+  <tr><th>160</th><td>160</td><td>1,187</td><td>5,000</td><td>40,000</td></tr>
+  <tr><th>320</th><td>320</td><td>1,187</td><td>10,000</td><td>40,000</td></tr>
+  <tr><th>640</th><td>640</td><td>1,187</td><td>20,000</td><td>40,000</td></tr>
+  <tr><th>1,280</th><td>1,280</td><td> – </td><td>40,000</td><td> – </td></tr>
+  <tr><th>2,560</th><td>2,560</td><td> – </td><td>80,000</td><td> – </td></tr>
+  <tr><th>3,840</th><td>3,840</td><td> – </td><td>120,000</td><td> – </td></tr>
+  <tr><th>5,120</th><td>5,120</td><td> – </td><td>160,000</td><td> – </td></tr>
+</tbody>
+</table>
 
-| Provisioned throughput capacity (MBps) | Maximum disk throughput capacity (MBps)\* | Maximum disk IOPS | 
-| --- |--- |--- |
-| **** | **Baseline** | **Burst** | **Baseline** | **Burst** | 
-| --- |--- |--- |--- |--- |
-| 160 | 160 | 1,187 | 5,000 | 40,000 | 
-| --- |--- |--- |--- |--- |
-| 320 | 320 | 1,187 | 10,000 | 40,000 | 
-| --- |--- |--- |--- |--- |
-| 640 | 640 | 1,187 | 20,000 | 40,000 | 
-| --- |--- |--- |--- |--- |
-| 1,280 | 1,280 |  –  | 40,000 |  –  | 
-| --- |--- |--- |--- |--- |
-| 2,560 | 2,560 |  –  | 80,000 |  –  | 
-| --- |--- |--- |--- |--- |
-| 3,840 | 3,840 |  –  | 120,000 |  –  | 
-| --- |--- |--- |--- |--- |
-| 5,120 | 5,120 |  –  | 160,000 |  –  | 
-| --- |--- |--- |--- |--- |
 
 **Note**  
 \*Deployment hardware differences in these regions may cause disk throughput capacity to vary by up to 5% from the values shown in this table.
