@@ -27,19 +27,20 @@ The following table outlines performance specifications for file systems using G
 
 
 **Performance specifications for file systems using General Purpose performance mode**  
+<a name="PerformanceSummary"></a>
+<table>
+<thead>
+  <tr><th colspan="2">Storage and throughput configuration</th><th colspan="2">Latency<sup>1</sup></th><th colspan="2">Maximum IOPS</th><th colspan="3">Maximum throughput</th></tr>
+</thead>
+<tbody>
+  <tr><th><b> File system type </b></th><th><b> Throughput mode </b></th><th><b>Read operations</b></th><th><b>Write operations</b></th><th><b>Read operations</b></th><th><b>Write operations</b></th><th><b>Per-file-system read</b><sup>2</sup></th><th><b>Per-file-system write</b><sup>2</sup></th><th><b>Per-client read/write</b></th></tr>
+  <tr><th><b>Regional</b></th><td>Elastic</td><td>~1 millisecond (ms)</td><td>~2.7 milliseconds (ms)</td><td>900,000–2,500,000<sup>3</sup></td><td>500,000<b><sup>3</sup></b></td><td>20–60 gibibytes per second (GiBps)</td><td>1–5 GiBps</td><td>1,500 mebibytes per second (MiBps)<sup>4</sup></td></tr>
+  <tr><th><b>Regional</b></th><td>Provisioned</td><td>~1 ms</td><td>~2.7 ms</td><td>55,000</td><td>25,000</td><td>3–10 GiBps</td><td>1–3.33 GiBps</td><td>500 MiBps</td></tr>
+  <tr><th><b>Regional</b></th><td>Bursting</td><td>~1 ms</td><td>~2.7 ms</td><td>35,000</td><td>7,000</td><td>3–5 GiBps</td><td>1–3 GiBps</td><td>500 MiBps</td></tr>
+  <tr><th><b>One Zone</b></th><td>Elastic, Provisioned, Bursting</td><td>~1 ms</td><td>~1.6 ms</td><td>35,000</td><td>7,000</td><td>3 GiBps<sup>5</sup></td><td>1 GiBps<sup>5</sup></td><td>500 MiBps</td></tr>
+</tbody>
+</table>
 
-| Storage and throughput configuration | Latency<sup>1</sup> | Maximum IOPS | Maximum throughput | 
-| --- |--- |--- |--- |
-|  ** File system type **  |  ** Throughput mode **  |  **Read operations**  |  **Write operations**  |  **Read operations**  |  **Write operations**  |  **Per-file-system read**<sup>2</sup>  |  **Per-file-system write**<sup>2</sup>  |  **Per-client read/write**  | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-|  **Regional**  | Elastic |  \~1 millisecond (ms)  | \~2.7 milliseconds (ms) | 900,000–2,500,000<sup>3</sup> | 500,000**<sup>3</sup>** |  20–60 gibibytes per second (GiBps)  |  1–5 GiBps  |  1,500 mebibytes per second (MiBps)<sup>4</sup>  | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-|  **Regional**  | Provisioned |  \~1 ms  | \~2.7 ms | 55,000 | 25,000 |  3–10 GiBps  |  1–3.33 GiBps  | 500 MiBps | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-|  **Regional**  | Bursting |  \~1 ms  | \~2.7 ms | 35,000 | 7,000 |  3–5 GiBps  |  1–3 GiBps  | 500 MiBps | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
-|  **One Zone**  | Elastic, Provisioned, Bursting |  \~1 ms  |  \~1.6 ms  | 35,000 | 7,000 |  3 GiBps<sup>5</sup>  |  1 GiBps<sup>5</sup>  | 500 MiBps | 
-| --- |--- |--- |--- |--- |--- |--- |--- |--- |
 
 1. Latency values shown represent best-case performance under optimal conditions. Actual results may vary based on network, workload, and system factors.
 

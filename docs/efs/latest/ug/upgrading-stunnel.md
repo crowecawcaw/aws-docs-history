@@ -79,7 +79,9 @@ After installing the EFS mount helper, you can upgrade your system's version of 
 
   ```
   brew upgrade stunnel
-  ```<a name="stunnel-on-sles12"></a>
+  ```
+
+<a name="stunnel-on-sles12"></a>
 
 **Upgrading stunnel for SLES 12**
 + Run the following commands and follow the zypper package manager instructions to upgrade stunnel on your compute instance running SLES12.

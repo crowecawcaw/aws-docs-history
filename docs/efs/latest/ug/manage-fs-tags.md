@@ -64,8 +64,8 @@ You can tag Amazon EFS file system and access point resources that already exist
   <tr><th>CLI command</th><th>Description</th><th>Equivalent API operation</th></tr>
 </thead>
 <tbody>
-  <tr><td><a href="https://docs.aws.amazon.com/cli/latest/reference/efs/tag-resource.html">https://docs.aws.amazon.com/cli/latest/reference/efs/tag-resource.html</a></td><td>Add new tags or update existing tags</td><td><a href="https://docs.aws.amazon.com/efs/latest/APIReference/API_TagResource.html">TagResource</a></td></tr>
-  <tr><td><a href="https://docs.aws.amazon.com/cli/latest/reference/efs/list-tags-for-resource.html">https://docs.aws.amazon.com/cli/latest/reference/efs/list-tags-for-resource.html</a></td><td>Retrieve existing tags</td><td><a href="https://docs.aws.amazon.com/efs/latest/APIReference/API_ListTagsForResource.html">ListTagsForResource</a></td></tr>
-  <tr><td><a href="https://docs.aws.amazon.com/cli/latest/reference/efs/untag-resource.html">https://docs.aws.amazon.com/cli/latest/reference/efs/untag-resource.html</a></td><td>Delete existing tags</td><td><a href="https://docs.aws.amazon.com/efs/latest/APIReference/API_UntagResource.html">UntagResource</a></td></tr>
+  <tr><td><a href="https://docs.aws.amazon.com/cli/latest/reference/efs/tag-resource.html">tag-resource</a></td><td>Add new tags or update existing tags</td><td><a href="https://docs.aws.amazon.com/efs/latest/APIReference/API_TagResource.html">TagResource</a></td></tr>
+  <tr><td><a href="https://docs.aws.amazon.com/cli/latest/reference/efs/list-tags-for-resource.html">list-tags-for-resource</a></td><td>Retrieve existing tags</td><td><a href="https://docs.aws.amazon.com/efs/latest/APIReference/API_ListTagsForResource.html">ListTagsForResource</a></td></tr>
+  <tr><td><a href="https://docs.aws.amazon.com/cli/latest/reference/efs/untag-resource.html">untag-resource</a></td><td>Delete existing tags</td><td><a href="https://docs.aws.amazon.com/efs/latest/APIReference/API_UntagResource.html">UntagResource</a></td></tr>
 </tbody>
 </table>

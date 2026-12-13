@@ -40,6 +40,8 @@ The following table lists general default resource quotas that you can request t
   - Frequently accessed data read: 250,000
   - Write: 50,000
 
+
+
 <a name="ElasticTPLimits"></a>
 
 The following table lists Elastic throughput quotas per file system for all connected clients in each AWS Region.
@@ -50,7 +52,9 @@ The following table lists Elastic throughput quotas per file system for all conn
 | AWS Region | Maximum read throughput  | Maximum write throughput (metered throughput) | 
 | --- | --- | --- | 
 | US East (Ohio) Region<br />US East (N. Virginia) Region<br />US West (Oregon) Region<br />Asia Pacific (Mumbai) Region<br />Asia Pacific (Seoul) Region<br />Asia Pacific (Singapore) Region<br />Asia Pacific (Sydney) Region<br />Asia Pacific (Tokyo) Region<br />Europe (Frankfurt) Region<br />Europe (Ireland) Region <br />Europe (London) Region | 60 gibibytes per second (GiBps) | 5 GiBps | 
-| All other AWS Regions | 20 GiBps | 1 GiBps | <a name="ProvisionedTPLimits"></a>
+| All other AWS Regions | 20 GiBps | 1 GiBps | 
+
+<a name="ProvisionedTPLimits"></a>
 
 The following table lists the Provisioned throughput quotas per file system for all connected clients in each AWS Region.
 
@@ -85,7 +89,9 @@ Quotas for several Amazon EFS resources cannot be changed, including:
 + Elastic and Provisioned throughput quotas per One Zone file system for all connected clients in an AWS Region.
 + Bursting throughput quotas per Regional or One Zone file system for all connected clients in an AWS Region.
 
-The following table lists the general resource quotas that cannot be changed.<a name="ResourceHardLimits"></a>
+The following table lists the general resource quotas that cannot be changed.
+
+<a name="ResourceHardLimits"></a>
 
 
 **General resource quotas that cannot be changed**  

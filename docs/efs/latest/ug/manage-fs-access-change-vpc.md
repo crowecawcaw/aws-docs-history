@@ -10,7 +10,9 @@ You can mount the EFS file system from these targets:
 + On-premises servers by using AWS Direct Connect
 + On-premises servers over an AWS virtual private network (VPN) by using Amazon VPC 
 
-A *VPC peering connection* is a networking connection between two VPCs that enables you to route traffic between them. The connection can use private Internet Protocol version 4 (IPv4) or version 6 (IPv6). For more information on how Amazon EFS works with VPC peering, see [Mounting EFS file systems from another AWS account or VPC](manage-fs-access-vpc-peering.md).<a name="change-vpc-console2"></a>
+A *VPC peering connection* is a networking connection between two VPCs that enables you to route traffic between them. The connection can use private Internet Protocol version 4 (IPv4) or version 6 (IPv6). For more information on how Amazon EFS works with VPC peering, see [Mounting EFS file systems from another AWS account or VPC](manage-fs-access-vpc-peering.md).
+
+<a name="change-vpc-console2"></a>
 
 **To change the VPC for a file system**
 
