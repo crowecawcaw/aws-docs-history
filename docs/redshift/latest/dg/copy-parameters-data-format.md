@@ -19,7 +19,9 @@ In addition to the standard data formats, COPY supports the following columnar d
 + [ORC](#copy-orc) 
 + [PARQUET](#copy-parquet) 
 
-COPY from columnar format is supported with certain restriction. For more information, see [COPY from columnar data formats](copy-usage_notes-copy-from-columnar.md). <a name="copy-data-format-parameters"></a>Data format parameters
+COPY from columnar format is supported with certain restriction. For more information, see [COPY from columnar data formats](copy-usage_notes-copy-from-columnar.md). 
+
+<a name="copy-data-format-parameters"></a>Data format parameters
 
 FORMAT [AS]  <a name="copy-format"></a>
 (Optional) Identifies data format keywords. The FORMAT arguments are described following.

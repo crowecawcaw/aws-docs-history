@@ -57,7 +57,9 @@ When you create a role for Amazon Redshift, choose one of the following approach
 + If you are using Redshift Spectrum with either an Athena Data Catalog or AWS Glue Data Catalog, follow the steps outlined in [To create an IAM role for Amazon Redshift](#spectrum-get-started-create-role). 
 + If you are using Redshift Spectrum with an AWS Glue Data Catalog that is enabled for AWS Lake Formation, follow the steps outlined in these procedures:
   +  [To create an IAM role for Amazon Redshift using an AWS Glue Data Catalog enabled for AWS Lake Formation](#spectrum-get-started-create-role-lake-formation) 
-  +  [To grant SELECT permissions on the table to query in the Lake Formation database](#spectrum-get-started-grant-lake-formation-table) <a name="spectrum-get-started-create-role"></a>
+  +  [To grant SELECT permissions on the table to query in the Lake Formation database](#spectrum-get-started-grant-lake-formation-table) 
+
+<a name="spectrum-get-started-create-role"></a>
 
 **To create an IAM role for Amazon Redshift**
 
@@ -97,7 +99,9 @@ The `AmazonS3ReadOnlyAccess` policy gives your cluster read-only access to all A
 
 1. Review the information, and then choose **Create role**.
 
-1. In the navigation pane, choose **Roles**. Choose the name of your new role to view the summary, and then copy the **Role ARN** to your clipboard. This value is the Amazon Resource Name (ARN) for the role that you just created. You use that value when you create external tables to reference your data files on Amazon S3.<a name="spectrum-get-started-create-role-lake-formation"></a>
+1. In the navigation pane, choose **Roles**. Choose the name of your new role to view the summary, and then copy the **Role ARN** to your clipboard. This value is the Amazon Resource Name (ARN) for the role that you just created. You use that value when you create external tables to reference your data files on Amazon S3.
+
+<a name="spectrum-get-started-create-role-lake-formation"></a>
 
 **To create an IAM role for Amazon Redshift using an AWS Glue Data Catalog enabled for AWS Lake Formation**
 
@@ -152,7 +156,9 @@ To provide access, add permissions to your users, groups, or roles:
   Create a role for identity federation. Follow the instructions in [Create a role for a third-party identity provider (federation)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp.html) in the *IAM User Guide*.
 + IAM users:
   + Create a role that your user can assume. Follow the instructions in [Create a role for an IAM user](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-user.html) in the *IAM User Guide*.
-  + (Not recommended) Attach a policy directly to a user or add a user to a user group. Follow the instructions in [Adding permissions to a user (console)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_change-permissions.html#users_change_permissions-add-console) in the *IAM User Guide*.<a name="spectrum-get-started-grant-lake-formation-table"></a>
+  + (Not recommended) Attach a policy directly to a user or add a user to a user group. Follow the instructions in [Adding permissions to a user (console)](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_change-permissions.html#users_change_permissions-add-console) in the *IAM User Guide*.
+
+<a name="spectrum-get-started-grant-lake-formation-table"></a>
 
 **To grant SELECT permissions on the table to query in the Lake Formation database**
 
@@ -193,7 +199,9 @@ Now you have an IAM role that authorizes Amazon Redshift to access the external 
 ## Step 3: Create an external schema and an external table
 <a name="c-getting-started-using-spectrum-create-external-table"></a>
 
-Create external tables in an external schema. The external schema references a database in the external data catalog and provides the IAM role ARN that authorizes your cluster to access Amazon S3 on your behalf. You can create an external database in an Amazon Athena Data Catalog, AWS Glue Data Catalog, or an Apache Hive metastore, such as Amazon EMR. For this example, you create the external database in an Amazon Athena Data Catalog when you create the external schema Amazon Redshift. For more information, see [External schemas in Amazon Redshift Spectrum](c-spectrum-external-schemas.md). <a name="spectrum-get-started-create-external-table"></a>
+Create external tables in an external schema. The external schema references a database in the external data catalog and provides the IAM role ARN that authorizes your cluster to access Amazon S3 on your behalf. You can create an external database in an Amazon Athena Data Catalog, AWS Glue Data Catalog, or an Apache Hive metastore, such as Amazon EMR. For this example, you create the external database in an Amazon Athena Data Catalog when you create the external schema Amazon Redshift. For more information, see [External schemas in Amazon Redshift Spectrum](c-spectrum-external-schemas.md). 
+
+<a name="spectrum-get-started-create-external-table"></a>
 
 **To create an external schema and an external table**
 
@@ -243,7 +251,9 @@ The output of the Amazon S3 copy command confirms that the file was copied to th
 ## Step 4: Query your data in Amazon S3
 <a name="c-getting-started-using-spectrum-query-s3-data"></a>
 
-After your external tables are created, you can query them using the same SELECT statements that you use to query other Amazon Redshift tables. These SELECT statement queries include joining tables, aggregating data, and filtering on predicates. <a name="spectrum-get-started-query-s3-data"></a>
+After your external tables are created, you can query them using the same SELECT statements that you use to query other Amazon Redshift tables. These SELECT statement queries include joining tables, aggregating data, and filtering on predicates. 
+
+<a name="spectrum-get-started-query-s3-data"></a>
 
 **To query your data in Amazon S3**
 

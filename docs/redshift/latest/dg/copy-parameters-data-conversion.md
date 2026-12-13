@@ -21,7 +21,9 @@ As it loads the table, COPY attempts to implicitly convert the strings in the so
 + [ROUNDEC](#copy-roundec) 
 + [TIMEFORMAT](#copy-timeformat) 
 + [TRIMBLANKS](#copy-trimblanks) 
-+ [TRUNCATECOLUMNS](#copy-truncatecolumns) <a name="copy-data-conversion-parameters"></a>Data conversion parameters
++ [TRUNCATECOLUMNS](#copy-truncatecolumns) 
+
+<a name="copy-data-conversion-parameters"></a>Data conversion parameters
 
 ACCEPTANYDATE   <a name="copy-acceptanydate"></a>
 Allows any date format, including invalid formats such as `00/00/00 00:00:00`, to be loaded without generating an error. This parameter applies only to TIMESTAMP and DATE columns. Always use ACCEPTANYDATE with the DATEFORMAT parameter. If the date format for the data doesn't match the DATEFORMAT specification, Amazon Redshift inserts a NULL value into that field.

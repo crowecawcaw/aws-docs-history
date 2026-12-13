@@ -18,7 +18,9 @@ Amazon Redshift is a fully managed, petabyte-scale data warehouse service in the
 
 This topic describes prerequisites you need to use Amazon Redshift.
 
-Before you use this guide, you should read [Get started with Redshift Serverless data warehouses](https://docs.aws.amazon.com/redshift/latest/gsg/new-user-serverless.html), which goes over how to complete the following tasks.<a name="ul_vpv_yd1_n3"></a>
+Before you use this guide, you should read [Get started with Redshift Serverless data warehouses](https://docs.aws.amazon.com/redshift/latest/gsg/new-user-serverless.html), which goes over how to complete the following tasks.
+
+<a name="ul_vpv_yd1_n3"></a>
 + Create a data warehouse with Amazon Redshift Serverless.
 + Loading in sample data with Amazon Redshift query editor v2
 + Loading in data from Amazon S3.

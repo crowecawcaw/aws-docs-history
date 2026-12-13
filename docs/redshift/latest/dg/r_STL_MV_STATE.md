@@ -21,13 +21,13 @@ Some or all of the data in this table can also be found in the SYS monitoring vi
 | userid  | bigint  | The ID of the user who created the event.  | 
 | starttime  | timestamp  | The start time of the event.  | 
 | xid  | bigint  | The transaction id of the event.  | 
-| event\_desc  | char(500)  | The event that prompted the state change. Some example values include the following: +  Column type was changed  <br />+  Column was dropped <br />+  Column was renamed <br />+  Schema name was changed  <br />+  Small table conversion <br />+  TRUNCATE <br />+  Vacuum Note that there are other possible values for this column. | 
+| event\_desc  | char(500)  | The event that prompted the state change. Some example values include the following: <br />+  Column type was changed  <br />+  Column was dropped <br />+  Column was renamed <br />+  Schema name was changed  <br />+  Small table conversion <br />+  TRUNCATE <br />+  Vacuum <br />Note that there are other possible values for this column. | 
 | db\_name  | char(128)  | The database that contains the materialized view.  | 
 | base\_table\_schema  | char(128)  | The schema of the base table.  | 
 | base\_table\_name  | char(128)  | The name of the base table.  | 
 | mv\_schema  | char(128)  | The schema of the materialized view.  | 
 | mv\_name  | char(128)  | The name of the materialized view.  | 
-| state  | character(32)  | The changed state of the materialized view as follows: + Recompute<br />+ Unrefreshable  | 
+| state  | character(32)  | The changed state of the materialized view as follows: <br />+ Recompute<br />+ Unrefreshable  | 
 
 The following table shows example combinations of `event_desc` and `state`.
 

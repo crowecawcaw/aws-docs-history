@@ -18,6 +18,12 @@ An interleaved sort is more effective with large tables. Sorting is applied on e
  When sorting on a single column, an interleaved sort might give better performance than a compound sort if the column values have a long common prefix. For example, URLs commonly begin with "http://www". Compound sort keys use a limited number of characters from the prefix, which results in a lot of duplication of keys. Interleaved sorts use an internal compression scheme for zone map values that enables them to better discriminate among column values that have a long common prefix.
 
  When migrating Amazon Redshift provisioned clusters to Amazon Redshift Serverless, Redshift converts tables with both interleaved sort keys and DISTSTYLE KEY to compound sort keys. However, tables with only interleaved sort keys remain unchanged. For more information on distribution styles, see [Working with data distribution styles](https://docs.aws.amazon.com/redshift/latest/dg/t_Distributing_data.html). 
+
+**Important**  
+You can't add a table with an interleaved sort key to a datashare, and you can't share views that reference such tables.  
+If you add one of these tables to a datashare by using `ALTER DATASHARE` with `ADD TABLE`, you receive an error.
+If you use `ADD ALL TABLES IN SCHEMA`, you receive a notice, and the datashare doesn't include these tables.
+To share the table, change it to a compound sort key or remove its sort key by using `ALTER TABLE` with `ALTER SORTKEY`. For more information, see [Considerations for data sharing reads and writes in Amazon Redshift](considerations-datashare-reads-writes.md) and [ALTER TABLE](r_ALTER_TABLE.md).
 <a name="t_Sorting_data-interleaved-reindex"></a>
 **VACUUM REINDEX**  
 As you add rows to a sorted table that already contains data, performance might deteriorate over time. This deterioration occurs for both compound and interleaved sorts, but it has a greater effect on interleaved tables. A VACUUM restores the sort order, but the operation can take longer for interleaved tables because merging new interleaved data might involve modifying every data block.

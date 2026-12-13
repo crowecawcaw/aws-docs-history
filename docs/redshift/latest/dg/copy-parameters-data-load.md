@@ -10,7 +10,9 @@ Manage the default behavior of the load operation for troubleshooting or to redu
 + [IGNOREALLERRORS](#copy-ignoreallerrors) 
 + [MAXERROR](#copy-maxerror) 
 + [NOLOAD](#copy-noload) 
-+ [STATUPDATE](#copy-statupdate) <a name="copy-data-load-parameters"></a>Parameters
++ [STATUPDATE](#copy-statupdate) 
+
+<a name="copy-data-load-parameters"></a>Parameters
 
 COMPROWS *numrows*   <a name="copy-comprows"></a>
 Specifies the number of rows to be used as the sample size for compression analysis. The analysis is run on rows from each data slice. For example, if you specify `COMPROWS 1000000` (1,000,000) and the system contains four total slices, no more than 250,000 rows for each slice are read and analyzed.  
