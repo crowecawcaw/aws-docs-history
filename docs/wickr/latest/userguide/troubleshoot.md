@@ -17,6 +17,7 @@ The following topics can help you troubleshoot common issues with AWS Wickr. Wic
 
 **Topics**
 + [Troubleshoot login and registration issues](troubleshoot-enduser.md)
++ [Troubleshoot secure storage errors](troubleshoot-secure-storage.md)
 + [Troubleshoot voice and video call issues](troubleshoot-calls.md)
 + [Troubleshoot message delivery issues](troubleshoot-messages.md)
 + [Troubleshoot network and connectivity issues](troubleshoot-network.md)

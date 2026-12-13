@@ -167,15 +167,4 @@ If you can't reach the menu – for example, if the issue occurs before sign-in 
 ## Desktop keychain or secure store errors
 <a name="troubleshoot-enduser-keychain"></a>
 
-Wickr uses your operating system's secure credential store (Credential Manager on Windows, Keychain on macOS, or Secret Service on Linux) to protect your login credentials. If you see errors related to the keychain, secure store, or saved credentials, try the following steps in order.
-
-1. **Restart the Wickr client.** Close Wickr completely and reopen it. This resolves most one-time keychain access failures, including "SYSTEM SECURITY DELAY" prompts.
-
-1. **Sign out of and back into your operating system.** Log out of your OS user session (not Wickr) and log back in. This resolves issues caused by password changes, OS updates, sleep/wake cycles, or fast user switching.
-
-1. **Restart your device.** A full restart clears transient session state that can prevent Wickr from accessing the secure store.
-
-If the issue persists after all three steps, the problem is with your device's credential store rather than Wickr. Contact your IT team or refer to your platform's documentation.
-
-**Note**  
-If other applications on your device also have trouble accessing saved credentials, the issue is with your operating system's credential store or an enterprise policy — not with Wickr. Contact your IT administrator.
+If the Wickr desktop client shows a secure storage box or an error code that starts with `KS-`, see [Troubleshoot secure storage errors](troubleshoot-secure-storage.md).
