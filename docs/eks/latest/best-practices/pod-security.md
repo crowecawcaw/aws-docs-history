@@ -326,7 +326,15 @@ To enforce the use of the `spec.securityContext`, and its associated elements, w
 ### Never run Docker in Docker or mount the socket in the container
 <a name="_never_run_docker_in_docker_or_mount_the_socket_in_the_container"></a>
 
-While this conveniently lets you to build/run images in Docker containers, you’re basically relinquishing complete control of the node to the process running in the container. If you need to build container images on Kubernetes use [Kaniko](https://github.com/GoogleContainerTools/kaniko), [buildah](https://github.com/containers/buildah), or a build service like [CodeBuild](https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html) instead.
+While this conveniently lets you to build/run images in Docker containers, you’re basically relinquishing complete control of the node to the process running in the container. If you need to build container images, use a build service like [CodeBuild](https://docs.aws.amazon.com/codebuild/latest/userguide/welcome.html) that runs outside your cluster’s nodes. If you must build images inside the cluster on Amazon EC2 nodes, you can use a daemonless builder such as [buildah](https://github.com/containers/buildah).
+
+Avoid [Kaniko](https://github.com/GoogleContainerTools/kaniko). The project is archived and no longer maintained.
+
+**Important**  
+Daemonless image builders have limitations on Fargate, because Fargate doesn’t allow privileged containers or custom seccomp profiles:  
+buildah versions 1.34 and later fail on Fargate before the first Dockerfile step. buildah always overlay-mounts the build context directory, even with `--isolation=chroot` and `--storage-driver=vfs`, and Fargate rejects this mount without privileged mode. For more information, see [containers/buildah\#6910](https://github.com/containers/buildah/issues/6910) on GitHub. buildah works on Fargate only up to version 1.33.x.
+Rootless BuildKit requires a custom seccomp profile, which Fargate doesn’t allow.
+To build container images for workloads that run on Fargate, we recommend using CodeBuild.
 
 **Note**  
 Kubernetes clusters used for CICD processing, such as building container images, should be isolated from clusters running more generalized workloads.
