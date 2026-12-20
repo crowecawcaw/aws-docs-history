@@ -12,8 +12,8 @@ The following table specifies whether each MediaLive input type supports live st
 | MediaLive input type | Live stream supported? | VOD asset supported? | 
 | --- | --- | --- | 
 | CDI | Yes | No | 
-| HLS from an HTTP or HTTPS server, or from MediaStore | YesMediaLive considers an HLS input to be a *live stream* if the **Buffer segments** field has a value from 3 to 10, inclusive. <br />(To display this field in the **Channel** page, in **General input settings** for **Network input settings**, choose **Network input**. For HLS input settings, choose **Hls input**. The **Buffer segments **field appears.) | YesMediaLive considers the input to be a *VOD asset* if the **Buffer segments** field has a value of 11 or more, or is undefined (empty).  | 
-| HLS from Amazon S3 | Yes, as defined in the previous row We don't recommend Amazon S3 as a source for a live stream. | Yes, as defined in the previous row | 
+| HLS from an HTTP or HTTPS server | YesMediaLive considers an HLS input to be a *live stream* if the **Buffer segments** field has a value from 3 to 10, inclusive. <br />(To display this field in the **Channel** page, in **General input settings** for **Network input settings**, choose **Network input**. For HLS input settings, choose **Hls input**. The **Buffer segments **field appears.) | YesMediaLive considers the input to be a *VOD asset* if the **Buffer segments** field has a value of 11 or more, or is undefined (empty).  | 
+| HLS from Amazon S3 | Yes, as defined for HLS from an HTTP or HTTPS server | Yes, as defined for HLS from an HTTP or HTTPS server | 
 | Link | Yes | No | 
 | MediaConnect | Yes | No | 
 | MediaConnect Router | Yes | No | 

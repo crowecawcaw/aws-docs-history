@@ -15,3 +15,4 @@ The following table lists the alerts that MediaLive might generate for a multipl
 | 7003  | Active Encoder Switched for Program  | The multiplex has switched to using a different encoder pipeline for the output of a multiplex program.  | 
 | 7004  | Active Encoder Sent Fill or Slate Frames  | Program ${multiplex\_program\_name} is receiving fill or slate frames from the active encoder.  | 
 | 7005  | MPTS Bitrate Overflow  | The bitrate for the MPTS is over the limit. The MPTS bitrate is the sum of the bitrate for all of the programs. The problem should resolve itself within a few seconds. | 
+| 7009 | Additional PMT Entries Not Applied | MediaLive didn't write the configured additional PMT entries for a program to the PMT. This happens when the entries are rejected when the program starts, when the PMT of the program is suppressed, or when the PMT with the entries doesn't fit in one transport stream packet. The alert clears when MediaLive writes the entries. | 

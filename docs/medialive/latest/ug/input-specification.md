@@ -69,7 +69,8 @@ The JPEG XS input specification has three fields. All three are required, and ea
 | Maximum input bitrate | maximumBitrate | MAX\_500\_MBPS (500 Mbps) | 
 
 **Requirements**
-+ Every input that is attached to the channel must be a MediaConnect input or a MediaConnect Router input.
++ If the channel has any inputs attached, at least one of them must be a MediaConnect input or a MediaConnect Router input. This input can be in any position in the list of input attachments.
++ You can also attach inputs of other types to the channel, such as an MP4 file input or an RTP push input. The exception is a CDI input, which you can't attach because the channel can't have a CDI input specification. Each of those inputs follows the rules for its own input type. MediaLive supports JPEG XS video only in MediaConnect inputs and MediaConnect Router inputs.
 + The channel class can be STANDARD or SINGLE\_PIPELINE.
 + The channel can't be an MediaLive Anywhere channel.
 + The channel can't have a multiplex output destination.
@@ -98,7 +99,7 @@ When you create or update a channel, MediaLive checks the JPEG XS input specific
 | The channel also has a CDI input specification. | jpegXsInputSpecification and cdiInputSpecification cannot both be set. | 
 | The channel is an MediaLive Anywhere channel. | jpegXsInputSpecification is not supported on a MediaLive Anywhere channel. | 
 | The channel has a multiplex output destination. | jpegXsInputSpecification is not supported on a channel with a multiplex output destination. | 
-| An attached input isn't a MediaConnect or MediaConnect Router input. | A channel with jpegXsInputSpecification supports only MEDIACONNECT and MEDIACONNECT\_ROUTER inputs. | 
+| The channel has inputs attached, and none of them is a MediaConnect input or a MediaConnect Router input. | A channel with jpegXsInputSpecification must have at least one MEDIACONNECT or MEDIACONNECT\_ROUTER input. | 
 | The standard input specification uses the JPEGXS codec. | inputSpecification.codec JPEGXS is not supported. Use jpegXsInputSpecification for a JPEG XS channel. | 
 | You switch between the two input specifications when the channel isn't idle. | Cannot switch between inputSpecification and jpegXsInputSpecification while the channel is in {{state}} state. Stop the channel first. | 
 

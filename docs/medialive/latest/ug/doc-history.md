@@ -7,6 +7,9 @@ The following table describes the documentation for this release of AWS Elementa
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [JPEG XS input pricing for other input types](pricing.md) | The running input charge description now covers inputs of other types in a channel that uses the JPEG XS input specification. | December 11, 2026 | 
+| [Attaching other input types to JPEG XS channels](eml-limitations-and-rules.md#limits-inputs) | You can now attach inputs of other types to a channel that uses the JPEG XS input specification. At least one attached input must be a MediaConnect input or a MediaConnect Router input. | December 11, 2026 | 
+| [Attaching other input types to JPEG XS channels](input-specification.md) | You can now attach inputs of other types to a channel that uses the JPEG XS input specification. At least one attached input must be a MediaConnect input or a MediaConnect Router input. The updated requirements and validation error message reflect this change. | December 11, 2026 | 
 | [Multiplex program and bitrate limits](mpts-limits.md) | Corrected the maximum number of programs in a multiplex, which depends on the transport stream bitrate (up to 60 programs), and documented the 125 Mbps maximum transport stream bitrate. | December 9, 2026 | 
 | [Vmask profile for A/B forensic video watermarking](feature-ab-watermark.md) | A/B forensic video watermarking now supports the Vmask profile, which reduces watermark visibility by adapting the watermark to the content of each frame. The Custom profile now supports frequency modes, so you can specify embedding frequency in milliseconds or frames. | December 4, 2026 | 
 | [Motion graphics overlays on smart crop outputs](feature-mgi-smart-crop.md) | You can now add a separate motion graphics overlay to a smart crop output. The overlay renders an HTML motion graphic in sync with the cropped video, in addition to the motion graphic on the full-frame outputs. | December 1, 2026 | 
