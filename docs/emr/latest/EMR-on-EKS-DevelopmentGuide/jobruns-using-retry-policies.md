@@ -125,7 +125,7 @@ aws events put-rule \
 
 The event will return information on the `newDriverPodName`, `newDriverCreatedAt` timestamp, `previousDriverFailureMessage`, and `currentAttemptCount` of the job drivers. These events will not be created if the retry policy is disabled.
 
-For more information on how to monitor your job with CloudWatch events, see [Monitor jobs with Amazon CloudWatch Events](monitoring.md#monitoring-cloudwatch-events).
+For more information on how to monitor your job with CloudWatch events, see [Monitor job runs with Amazon CloudWatch Events](monitoring-cloudwatch-events.md).
 
 ## Finding logs for drivers and executors
 <a name="finding-logs"></a>

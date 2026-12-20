@@ -8,7 +8,7 @@ You will need the following information from the setup steps:
 + Virtual cluster ID for the Amazon EKS cluster and Kubernetes namespace registered with Amazon EMR
 **Important**  
 When creating an EKS cluster, make sure to use m5.xlarge as the instance type, or any other instance type with a higher CPU and memory. Using an instance type with lower CPU or memory than m5.xlarge may lead to job failure due to insufficient resources available in the cluster.
-+ Name of the IAM role used for job execution
++ ARN of the IAM role used for job execution
 + Release label for the Amazon EMR release (for example, `emr-6.4.0-latest`)
 + Destination targets for logging and monitoring:
   + Amazon CloudWatch log group name and log stream prefix
@@ -96,9 +96,13 @@ Take the following steps to run a simple Spark application on Amazon EMR on EKS.
    + The third statement `DescribeAndCreateCloudwatchLogStream` grants the job with permissions to describe and create Amazon CloudWatch Logs.
    + The fourth statement `WriteToCloudwatchLogs` grants permissions to write logs to an Amazon CloudWatch log group named {{`my_log_group_name`}} under a log stream named {{`my_log_stream_prefix`}}.
 
-1. To run a Spark Python application, use the following command. Replace all the replaceable {{red italicized}} values with appropriate values. The {{REGION}} is the Region in which your Amazon EMR on EKS virtual cluster resides, such as {{us-east-1}}.
+1. To run a Spark Python application, use the following AWS CLI command. Replace the placeholder values with values for your job. The `{{REGION}}` is the Region in which your Amazon EMR on EKS virtual cluster resides, such as {{us-east-1}}.
 
-   ```
+   Choose a new, empty output prefix in a bucket that you control. Replace `{{run-id}}` with a unique identifier for each new run.
+**Important**  
+The word-count sample uses Spark's `overwrite` mode. It replaces any existing data at the output path specified in `entryPointArguments`.
+
+   ```bash
    aws emr-containers start-job-run \
    --virtual-cluster-id {{cluster_id}} \
    --name {{sample-job-name}} \
@@ -107,7 +111,7 @@ Take the following steps to run a simple Spark application on Amazon EMR on EKS.
    --job-driver '{
      "sparkSubmitJobDriver": {
        "entryPoint": "s3://{{REGION}}.elasticmapreduce/emr-containers/samples/wordcount/scripts/wordcount.py",
-       "entryPointArguments": ["s3://{{amzn-s3-demo-destination-bucket}}/wordcount_output"],
+       "entryPointArguments": ["s3://{{amzn-s3-demo-destination-bucket}}/wordcount_output/{{run-id}}/"],
        "sparkSubmitParameters": "--conf spark.executor.instances=2 --conf spark.executor.memory=2G --conf spark.executor.cores=2 --conf spark.driver.cores=1"
      }
    }' \
@@ -124,7 +128,7 @@ Take the following steps to run a simple Spark application on Amazon EMR on EKS.
    }'
    ```
 
-   The output data from this job will be available at `s3://{{amzn-s3-demo-destination-bucket}}/wordcount_output`.
+   The output data from this job will be available at `s3://{{amzn-s3-demo-destination-bucket}}/wordcount_output/{{run-id}}/`.
 
    You can also create a JSON file with specified parameters for your job run. Then run the `start-job-run` command with a path to the JSON file. For more information, see [Submit a job run with `StartJobRun`](emr-eks-jobs-submit.md). For more details about configuring job run parameters, see [Options for configuring a job run](emr-eks-jobs-CLI.md#emr-eks-jobs-parameters). 
 

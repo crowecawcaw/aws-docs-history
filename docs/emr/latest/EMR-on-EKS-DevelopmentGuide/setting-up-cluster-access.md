@@ -24,19 +24,33 @@ The Amazon EMR integration with Amazon EKS CAM is supported only for new Amazon 
 <a name="setting-up-cluster-access-cam-integration-setup"></a>
 
 To set up the integration between Amazon EMR and the AccessEntry API operations from Amazon EKS, make sure that you have completed the follow items:
-+ Make sure that `authenticationMode` of your Amazon EKS cluster is set to `API_AND_CONFIG_MAP`.
++ Check the authentication mode of your Amazon EKS cluster. Replace {{eks-cluster-name}} with your cluster name.
 
-  ```bash,sh,zsh
-  aws eks describe-cluster --name {{<eks-cluster-name>}}
+  ```bash
+  aws eks describe-cluster \
+      --name {{eks-cluster-name}} \
+      --query 'cluster.accessConfig.authenticationMode' \
+      --output text
   ```
 
-  If it isn't already, set `authenticationMode` to `API_AND_CONFIG_MAP`.
+  If the output is `API` or `API_AND_CONFIG_MAP`, continue without changing the authentication mode. Both modes support access entries.
 
-  ```bash,sh,zsh
-  aws eks update-cluster-config 
-      --name {{<eks-cluster-name>}} 
+  If the output is `CONFIG_MAP`, run the following command to enable access entries while retaining access through the `aws-auth` ConfigMap.
+
+  ```bash
+  aws eks update-cluster-config \
+      --name {{eks-cluster-name}} \
       --access-config authenticationMode=API_AND_CONFIG_MAP
   ```
+
+  After changing the authentication mode, wait for the cluster to return to `ACTIVE` before continuing.
+
+  ```bash
+  aws eks wait cluster-active \
+      --name {{eks-cluster-name}}
+  ```
+
+  You can't change an `API` cluster back to `API_AND_CONFIG_MAP`. Disabling ConfigMap authentication is permanent.
 
   For more information about authentication modes, see [ Cluster authentication modes](https://docs.aws.amazon.com/eks/latest/userguide/access-entries.html#authentication-modes).
 + Make sure that the [IAM role](https://docs.aws.amazon.com/emr/latest/EMR-on-EKS-DevelopmentGuide/setting-up-iam.html) that you're using to run the `CreateVirtualCluster` and `DeleteVirtualCluster` API operations also has the following permissions:
