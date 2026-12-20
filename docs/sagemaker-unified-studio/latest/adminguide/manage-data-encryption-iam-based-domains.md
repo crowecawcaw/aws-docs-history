@@ -144,6 +144,26 @@ Configure customer-managed encryption:
                }
            },
            {
+               "Sid": "AthenaKms",
+               "Effect": "Allow",
+               "Principal": {
+                   "AWS": "arn:aws:iam::{{111122223333}}:root"
+               },
+               "Action": "kms:GenerateDataKey",
+               "Resource": "*",
+               "Condition": {
+                   "StringEquals": {
+                       "aws:CalledViaLast": "athena.amazonaws.com"
+                   },
+                   "ArnLike": {
+                       "aws:PrincipalArn": [
+                           "arn:aws:iam::{{111122223333}}:role/service-role/AmazonSageMaker*",
+                           "arn:aws:iam::{{111122223333}}:role/{{role_name}}"
+                       ]
+                   }
+               }
+           },
+           {
                "Sid": "SchedulerKms",
                "Effect": "Allow",
                "Principal": {
@@ -405,7 +425,7 @@ The name of the IAM role that requires AWS KMS key access, in addition to the `A
 {{us-east-1}}  
 The AWS Region of your Amazon SageMaker Unified Studio domain.
 
-   Each statement (`Sid`) grants the required AWS KMS permissions to a specific integrated service — for example, Amazon S3 (`S3Kms`), AWS Glue (`GlueKms`), Amazon Bedrock (`BedrockKms`), AWS Secrets Manager (`SecretsKms`), and workflows (`WorkflowsKms`, `WorkflowsCreateGrant`) — scoped to the SageMaker principals in the `aws:PrincipalArn` condition.
+   Each statement (`Sid`) grants the required AWS KMS permissions to a specific integrated service — such as Amazon S3 (`S3Kms`), Amazon Athena (`AthenaKms`), AWS Glue (`GlueKms`), Amazon Bedrock (`BedrockKms`), AWS Secrets Manager (`SecretsKms`), and workflows (`WorkflowsKms`, `WorkflowsCreateGrant`) — scoped to the SageMaker principals in the `aws:PrincipalArn` condition.
 
 1. Replace the resource ARN with your actual KMS key ARN.
 

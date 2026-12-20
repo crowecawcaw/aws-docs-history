@@ -42,9 +42,13 @@ The following parameters are available for the Tooling blueprint:
 + `allowConnectionToUserGovernedEmrClusters` — Allows connection creation to existing user-governed EMR clusters.
 + `enableSpaces` — Enables creation of private compute spaces for development tools.
 + `enableProjectRepositoryAutoSync` — Synchronizes your Git repository code artifacts to your project's S3 bucket at `s3://{bucket}/{domain_id}/{project_id}/sys/code/dev/{repository_id}/{branch}/`. Synchronization is triggered by Git push events.
++ `enableS3AccessGrantsForTools` — Specifies whether Spark sessions in the project use Amazon S3 Access Grants. The default value is `true`. When the value is `true`, Spark sessions request credentials from Amazon S3 Access Grants and fall back to your project role's IAM permissions when no grant covers the request. When the value is `false`, Spark sessions use only your project role's IAM permissions.
 
 **Note**  
 Enabling `maxEbsVolumeSize`, `enableSpaces`, or `enableProjectRepositoryAutoSync` parameters might result in incurring additional costs. For more information, see [Amazon SageMaker pricing](https://aws.amazon.com/sagemaker/pricing/). 
+
+**Note**  
+Enabling `enableS3AccessGrantsForTools` may incur cost for each Amazon S3 Access Grants request, including requests that Amazon S3 Access Grants denies. For more information, see *Billing for Amazon S3 error responses* in the *Amazon S3 User Guide*.
 
 ## Configure IAM permissions boundaries
 <a name="configure-permission-boundaries-tooling"></a>

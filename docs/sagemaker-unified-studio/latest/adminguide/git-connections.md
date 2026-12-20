@@ -2,7 +2,7 @@
 
 # Git connections
 
-Git connections enable project members to use Git repositories for source control in Amazon SageMaker Unified Studio. You can create connections to GitHub, GitHub Enterprise Server, GitLab, GitLab Self-Managed, and Bitbucket through the AWS CodeConnections service.
+Git connections enable project members to use Git repositories for source control in Amazon SageMaker Unified Studio. You can create connections to GitHub, GitHub Enterprise Server, GitHub Enterprise Cloud with data residency, GitLab, GitLab Self-Managed, and Bitbucket through the AWS CodeConnections service.
 
 **Important**  
 Enabling a Git connection grants all users in the account read and write access to all repositories on that connection. For full details on access implications, see [Enabling a connection for project access](#git-connections-enable).
@@ -35,6 +35,7 @@ You can add AWS tags to your Git connections during creation. Tags are key-value
 Amazon SageMaker Unified Studio supports Git connections to the following providers:
 + GitHub
 + GitHub Enterprise Server
++ GitHub Enterprise Cloud with data residency
 + GitLab
 + GitLab Self-Managed
 + Bitbucket
@@ -108,6 +109,47 @@ This takes you to the connection details page with a status of **Pending**. Comp
 1. Select the organization in which you want to install the application.
 
 Select whether you want the app to connect to **All repositories** or **Only select repositories**, and then choose **Install**. The connection status changes to **Available**. You must then enable the connection for project access.
+
+## Creating a GitHub Enterprise Cloud with data residency connection
+<a name="git-connections-githubec"></a>
+
+GitHub Enterprise Cloud with data residency lets your organization keep its data in a specific geographic region. Complete the following procedure to create a Git connection to GitHub Enterprise Cloud with data residency.
+
+**To create a GitHub Enterprise Cloud with data residency connection**
+
+1. Open the Amazon SageMaker Unified Studio console and use the Region selector in the top navigation bar to choose the appropriate AWS Region.
+
+1. Choose **View domains** and then choose the domain where you want to add the connection.
+
+1. On the domain's details page, choose the **Connections** tab.
+
+1. Expand the **Create Git connection** dropdown and then choose **GitHub Enterprise Cloud**.
+
+1. For **Connection name**, enter a name for the connection.
+
+1. For **URL**, enter the URL of your enterprise on GHE.com, in the form `https://{{subdomain}}.ghe.com` (for example, `https://my-enterprise.ghe.com`).
+
+1. Optionally, add any AWS tags you want to associate with the connection. Choose **Connect to GitHub Enterprise Cloud**.
+
+This takes you to the connection details page with a status of **Pending**. Complete the following procedure to activate the pending connection.
+
+**To update a pending GitHub Enterprise Cloud with data residency connection**
+
+1. Open the Amazon SageMaker Unified Studio console and use the Region selector in the top navigation bar to choose the appropriate AWS Region.
+
+1. Choose **View domains** and then choose the domain with the pending connection.
+
+1. On the domain's details page, choose the **Connections** tab and then choose the Git connection that you want to update.
+
+1. Choose **Update pending connection**. The **Connect to GitHub Enterprise Cloud** page opens.
+
+1. For **GitHub Apps**, do one of the following:
+   + If you have an existing AWS application, search for and select that application.
+   + If you do not have an AWS application, choose **Install a new app**. In the popup window, select the account you want to connect, choose whether to connect to **All repositories** or **Only select repositories**, and then choose **Save**.
+
+1. Choose **Connect**.
+
+The connection status changes to **Available**. You must then enable the connection for project access.
 
 ## Creating a GitLab connection
 <a name="git-connections-gitlab"></a>
