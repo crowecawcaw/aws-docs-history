@@ -18,7 +18,7 @@ These steps describe verifying a user pool JSON web token (JWT).
 ## Prerequisites
 <a name="amazon-cognito-user-pools-using-tokens-prerequisites"></a>
 
-Your library, SDK, or software framework might already handle the tasks in this section. AWS SDKs provide tools for Amazon Cognito user pool token handling and management in your app. AWS Amplify includes functions to retrieve and refresh Amazon Cognito tokens.
+Your library, SDK, or software framework might already handle the tasks in this section. AWS SDKs provide tools for Amazon Cognito user pool token handling and management in your app. AWS Amplify includes functions to retrieve and refresh Amazon Cognito tokens. The Amazon Cognito Identity SDK for JavaScript also refreshes tokens, and on a server it can keep them in HttpOnly cookies.
 
 For more information, see the following pages.
 + [Integrating Amazon Cognito authentication and authorization with web and mobile apps](cognito-integrate-apps.md)

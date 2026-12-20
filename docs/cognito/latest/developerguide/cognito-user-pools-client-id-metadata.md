@@ -21,7 +21,7 @@ To use CIMD, you create one app client as the basis for authorization. You then 
 
 Amazon Cognito includes the `client_id_metadata_document_supported` indicator in a user pool's `.well-known` OpenID Connect discovery document only when the user pool has at least one CIMD policy.
 
-**Important**  
+**Note**  
 You can create up to 10 CIMD policies in a user pool.
 
 ## Metadata URL patterns and wildcards

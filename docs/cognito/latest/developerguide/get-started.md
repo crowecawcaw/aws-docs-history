@@ -2,7 +2,7 @@
 
 # Getting started with Amazon Cognito
 
-This chapter gets you started with user pool authentication—creating your first user pool and signing in your first user. Amazon Cognito also offers identity pools, which exchange a user's identity for temporary AWS credentials; if that is what you need, see [Other capabilities](other-capabilities.md). If you are not sure which component you need, see [Which parts of Amazon Cognito do you need?](what-is-amazon-cognito.md#what-is-amazon-cognito-choosing).
+This chapter gets you started with user pool authentication—creating your first user pool and signing in your first user. Amazon Cognito also offers identity pools, which exchange a user's identity for temporary AWS credentials; if that is what you need, see [Other capabilities](other-capabilities.md). If you are not sure which component you need, see [Which parts of Amazon Cognito do you need?](what-is-amazon-cognito.md#what-is-amazon-cognito-choosing)
 
 **Note**  
 You need an AWS account to complete the walkthrough and quickstarts in this chapter. If you don't have one, see [Getting started with AWS](cognito-getting-started-account-iam.md).

@@ -204,21 +204,21 @@ When you use the enhanced flow, the scope-down policies that Amazon Cognito appl
 | --- | --- | 
 | Analytics | Amazon Data Firehose<br />Amazon Managed Service for Apache Flink | 
 | Application Integration | Amazon Simple Queue Service | 
-| AR & VR | Amazon Sumerian¹ | 
+| AR & VR | Amazon Sumerian (subset of actions) | 
 | Business Applications | Amazon Mobile Analytics<br />Amazon Simple Email Service | 
 | Compute | AWS Lambda | 
-| Cryptography & PKI | AWS Key Management Service¹ | 
+| Cryptography & PKI | AWS Key Management Service (subset of actions) | 
 | Database | Amazon DynamoDB<br />Amazon SimpleDB | 
 | Front-end Web & Mobile | AWS AppSync<br />Amazon Location Service<br />Amazon Simple Notification Service<br />Amazon Pinpoint<br />Amazon Location Service | 
 | Game Development | Amazon GameLift Servers | 
 | Internet of Things (IoT) | AWS IoT | 
-| Machine Learning | Amazon CodeWhisperer<br />Amazon Comprehend<br />Amazon Lex<br />Amazon Machine Learning<br />Amazon Personalize<br />Amazon Polly<br />Amazon Rekognition<br />Amazon SageMaker AI¹<br />Amazon Textract¹<br />Amazon Transcribe<br />Amazon Translate | 
+| Machine Learning | Amazon CodeWhisperer<br />Amazon Comprehend<br />Amazon Lex<br />Amazon Machine Learning<br />Amazon Personalize<br />Amazon Polly<br />Amazon Rekognition<br />Amazon SageMaker AI (subset of actions)<br />Amazon Textract (subset of actions)<br />Amazon Transcribe<br />Amazon Translate | 
 | Management & Governance | Amazon CloudWatch<br />Amazon CloudWatch Logs | 
 | Networking & Content Delivery | Amazon API Gateway | 
 | Security, Identity, & Compliance | Amazon Cognito user pools | 
 | Storage | Amazon Simple Storage Service | 
 
-¹ For the AWS services in the following table, the inline policy grants a subset of actions. The table displays the available actions in each.
+For the AWS services noted as granting a subset of actions, the inline policy grants only the actions shown in the following table.
 
 
 | AWS service | Maximum permissions for unauthenticated enhanced flow users | 

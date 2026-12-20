@@ -248,7 +248,7 @@ For custom domains, the DNS record can use Route 53 or any third-party DNS prov
 
 If you use the Amazon Cognito APIs or SDKs, there's no usage of a custom domain and your application is responsible for routing traffic to the Amazon Cognito service regional endpoint to handle authentication and other API calls.
 
-If you only have an application frontend using a public client, such as a single-page application (SPA) or mobile app, your application needs to be dynamic to route the API calls accordingly. Consider a serverless application back end to help determine which Region authentication with Amazon Cognito should begin against.
+If you only have an application frontend using a public client, such as a single-page application (SPA) or mobile app, your application needs to be dynamic to route the API calls accordingly. The Amazon Cognito Identity SDK for JavaScript can route API calls to a replica Region and fail over with its `mrrConfig` option. Consider a serverless application back end to help determine which Region authentication with Amazon Cognito should begin against.
 
 If you have an application with a back end, the logic to determine which user pool to authenticate against can be determined here.
 

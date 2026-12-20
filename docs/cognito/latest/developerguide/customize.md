@@ -6,4 +6,4 @@ Cognito user pools expose extension points so that you can shape the sign-up and
 
 **Topics**
 + [Customizing user pool workflows with Lambda triggers](cognito-user-pools-working-with-lambda-triggers.md)
-+ [Messaging and analytics](user-pools-configure-features.md)
++ [Messaging](user-pools-configure-features.md)

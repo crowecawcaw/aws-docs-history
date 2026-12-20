@@ -117,18 +117,13 @@ After you create a user pool, you can't change this setting.
 
 | Your requirement | Alias attributes | Username attributes | 
 | --- |--- |--- |
-| Users have multiple sign-in attributes | Yes¹ | No² | 
+| Users have multiple sign-in attributes | Yes (username, email address, phone number, and preferred username) | No (users can sign in with an email address or phone number) | 
 | Users must verify email address or phone number before they can sign in with it | Yes | No | 
-| Sign up users with duplicate email addresses or phone numbers and prevent UsernameExistsException errors³ | Yes | No | 
-| Can assign the same email address or phone number attribute value to more than one user | Yes⁴ | No | 
+| Sign up users with duplicate email addresses or phone numbers and prevent UsernameExistsException errors (conditions apply) | Yes | No | 
+| Can assign the same email address or phone number attribute value to more than one user | Yes (only the last user who has verified the attribute can sign in with it) | No | 
 
-¹ Available sign-in attributes are username, email address, phone number, and preferred username.
-
-² Can sign in with email address or phone number.
-
-³ Your user pool doesn't generate `UsernameExistsException` errors when users register with potentially duplicate email addresses or phone numbers, but no username. This behavior is independent of **Prevent username existence errors**, which applies to sign-in, but not sign-up, operations.
-
-⁴ Only the last user who has verified the attribute can sign in with it.
+**Preventing UsernameExistsException errors**  
+Your user pool doesn't generate `UsernameExistsException` errors when users register with potentially duplicate email addresses or phone numbers, but no username. This behavior is independent of **Prevent username existence errors**, which applies to sign-in, but not sign-up, operations.
 
 #### Option 1: Multiple sign-in attributes (alias attributes)
 <a name="user-pool-settings-aliases-settings-option-1"></a>
@@ -306,7 +301,7 @@ You can add up to 50 custom attributes to your user pool. You can specify a mini
 You can't remove or change a custom attribute after you add it to your user pool. You can't delete or rename the attribute. You also can't change its data type, mutability, or length constraints. Plan your custom attribute schema before you add attributes to a production user pool.
 
 **Each custom attribute has the following characteristics:**
-+ You can define it as a string, number, boolean, or `DateTime` object. Amazon Cognito writes custom attribute values to the ID token only as strings.
++ You can define it as a string, number, boolean, or `DateTime` object. Amazon Cognito writes custom attribute values to the ID token only as strings. For more information about the value formats that `DateTime` attributes accept and return, see [DateTime custom attributes](#user-pool-settings-custom-attributes-datetime).
 **Note**  
 In the Amazon Cognito console, you can add custom attributes only of the string and number data types. Additional options like boolean and `DateTime` attribute data types are only available in the `SchemaAttributes` property of [CreateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateUserPool.html) and [UpdateUserPool](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPool.html) API requests.
 **Note**  
@@ -376,6 +371,26 @@ The following table shows examples of accepted and rejected custom attribute nam
 | custom:département | No | Contains a non-ASCII letter. | 
 
 SCIM attribute names are also case insensitive. As a best practice, don't add custom attributes whose names differ only in case, such as `custom:TenantId` and `custom:tenantid`. These names conflict in a SCIM integration even though Amazon Cognito treats them as separate attributes.
+
+### DateTime custom attributes
+<a name="user-pool-settings-custom-attributes-datetime"></a>
+
+When you set the value of a custom attribute with an `AttributeDataType` of `DateTime`, use one of the following formats:
++ `yyyy-MM-dd`, for example `2024-01-15`.
++ `yyyy-MM-dd HH:mm:ss` with a 24-hour time, followed by `UTC` or an offset from UTC in the format `+hhmm` or `-hhmm`. For example, `2024-01-15 12:00:00 +0800`.
+
+Other formats aren't supported. Amazon Cognito returns an `InvalidParameterException` for many of them, and might not interpret others as you expect. For example, don't use time zone abbreviations such as `PST`, or an offset after `UTC` such as `UTC+8`.
+
+Amazon Cognito converts each `DateTime` value to UTC and returns it as `yyyy-MM-dd HH:mm:ss UTC`. A value that you set as a date returns with a time of `00:00:00 UTC`. The following table shows examples.
+
+
+| Value that you set | Value that Amazon Cognito returns | 
+| --- | --- | 
+| 2024-01-15 | 2024-01-15 00:00:00 UTC | 
+| 2024-01-15 12:00:00 UTC | 2024-01-15 12:00:00 UTC | 
+| 2024-01-15 12:00:00 \+0800 | 2024-01-15 04:00:00 UTC | 
+
+Amazon Cognito doesn't keep the original time zone. If your app needs it, store it in a separate `String` custom attribute.
 
 ## Attribute permissions and scopes
 <a name="user-pool-settings-attribute-permissions-and-scopes"></a>

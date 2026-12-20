@@ -151,12 +151,8 @@ To request a higher account-level max limit, use the Service Quotas console or t
 + If the quota isn't available in Service Quotas, use the [Service limit increase form](https://console.aws.amazon.com/support/home#/case/create?issueType=service-limit-increase).
 
 **Note**  
-Only adjustable quotas can be increased.
-
-**Note**  
-Quota increases are regional configurations. A quota increase in one AWS Region doesn't affect your quotas in other Regions. If you require higher API quotas in multiple Regions, you must request a quota increase in each Region separately.
-
-**Note**  
+Only adjustable quotas can be increased.  
+Quota increases are regional configurations. A quota increase in one AWS Region doesn't affect your quotas in other Regions. If you require higher API quotas in multiple Regions, you must request a quota increase in each Region separately.  
 Requesting an account-level max limit increase is only the first step. After your request is approved, you must call `UpdateProvisionedLimit` or use the Amazon Cognito console to set your provisioned limit. For more information, see [Managing provisioned limits](#provisioned-quotas).
 
 ### Managing provisioned limits
@@ -382,7 +378,7 @@ The following quotas describe the maximum number or length of items that you can
 | User pools per Region | 1,000 | Yes | 10,000 | 
 | Identity providers per user pool | 300 | Yes | 1,000 | 
 | Resource servers per user pool | 100 | Yes | 300 | 
-| Users per user pool | 40,000,000 | Yes | Contact your account team. | 
+| Users per user pool | 1,000,000,000 | Yes | Contact your account team. | 
 | Total combined changes in pre token generation Lambda trigger[1](#cognito-resource-quotas-claims-note) | 5,000 | Yes | Contact your account team. | 
 | Managed login branding styles per user pool | 20 | No | N/A | 
 | Managed login terms documents per user pool | 40 | No | N/A | 

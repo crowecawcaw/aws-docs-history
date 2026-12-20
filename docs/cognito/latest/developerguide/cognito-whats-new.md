@@ -23,6 +23,22 @@ Amazon Cognito, or an existing Amazon Cognito feature, is now available in more 
 
 For changes to this guide that don't change the service, see [Document history](cognito-document-history.md). For changes before January 2025, see [What's New with AWS](https://aws.amazon.com/new/) on the AWS website and the Document history.
 
+## December 2026
+<a name="whats-new-2026-12"></a>
+
+### Amazon Pinpoint analytics for user pool app clients
+<a name="whats-new-2026-12-14-pinpoint-analytics"></a>
+
+Deprecated · User pools · December 14, 2026
+
+AWS ended support for Amazon Pinpoint on October 30, 2026. Amazon Cognito no longer sends analytics events or user attribute data to Amazon Pinpoint, and the analytics configuration of your app clients has no effect. Amazon Cognito will remove the **Analytics** settings for app clients from the Amazon Cognito console and the `AnalyticsConfiguration` parameter from the Amazon Cognito API.
+
+Amazon Pinpoint analytics didn't move to AWS End User Messaging. Only the SMS, voice, and mobile push features of Amazon Pinpoint moved to AWS End User Messaging.
+
+**What you need to do:** Remove `AnalyticsConfiguration` from the `CreateUserPoolClient` and `UpdateUserPoolClient` requests in your applications, AWS CloudFormation templates, and other automation. To monitor sign-up and sign-in activity, use [user pool metrics in CloudWatch](metrics-for-cognito-user-pools.md).
+
+See [Using Amazon Pinpoint for user pool analytics](cognito-user-pools-pinpoint-integration.md).
+
 ## November 2026
 <a name="whats-new-2026-11"></a>
 

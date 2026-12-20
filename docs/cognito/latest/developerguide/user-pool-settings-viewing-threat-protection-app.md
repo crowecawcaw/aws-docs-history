@@ -20,6 +20,8 @@ Amplify SDKs support mobile clients that authenticate with Amazon Cognito direct
 
 Amplify applications with JavaScript are an exception. They require the addition of a [JavaScript module](#user-pool-settings-viewing-threat-protection-app-additional-resources-js) that collects user context data.
 
+The same applies to the Amazon Cognito Identity SDK for JavaScript. When the page loads the JavaScript module, the SDK adds the collected data to sign-in, sign-up, and password reset requests.
+
 Typically, an application in this configuration uses unauthenticated API operations like [InitiateAuth](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_InitiateAuth.html) and [RespondToAuthChallenge](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_RespondToAuthChallenge.html). The [UserContextData](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UserContextDataType.html) object helps evaluate risks more accurately for these operations. The Amplify SDKs add device and session information to an `EncodedData`parameter of `UserContextData`.
 
 ## Collecting context data in client-server applications
