@@ -1,6 +1,6 @@
 
 
-# Disconnecting
+# Disconnect and return to your WorkSpace
 
 When you disconnect, your connection to the WorkSpace ends. Your chats stay on the WorkSpace, and the agent keeps working on its current task. You can disconnect, close the tab, or lose your network and still find your chats when you return.
 
@@ -48,14 +48,17 @@ Your WorkSpace is disconnected in the following circumstances:
 + You choose **Disconnect**, or you close the browser tab.
 + Your device shuts down.
 + There's no connection between your device and the WorkSpace for more than 20 minutes.
-+ The service ends the connection. This happens in the following cases: you're idle for longer than your administrator allows; someone connects to the same WorkSpace from another browser or device; your sign-in session expires.
++ The service ends the connection. This happens in the following cases:
+  + You're idle for longer than your administrator allows.
+  + Someone connects to the same WorkSpace from another browser or device.
+  + Your sign-in session expires.
 
 When the service ends the connection, the **Disconnected** page tells you why. To continue, choose **Return to sign in page**. If the problem keeps happening, contact your administrator.
 
-## Get your work back
+## Return to your work
 <a name="agentic-disconnecting-get-work-back"></a>
 
-**To get your work back**
+**To return to your work**
 
 1. On the **Disconnected** page, choose **Return to sign in page**.
 

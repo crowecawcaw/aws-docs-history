@@ -53,11 +53,11 @@ Switching experiences might take a few moments.
 <a name="windows-whats-different"></a>
 
 The new experience includes the following changes and improvements:
-+ **Updated interface** — a redesigned user interface with a cleaner layout, easier-to-find settings and tools, and a modern look-and-feel.
-+ **Simplified connection and sign-in flow** — a revised flow for registering and connecting to a WorkSpace, and additional customization options for managing WorkSpaces you frequently access. For more details, see [Connecting to your WorkSpace](#windows_connecting) and [Managing your sign-in information](#manage-login-info-windows).
-+ **Support for color themes** — choose between light, dark, or follow your system's theme settings. Change this from the **WorkSpaces** menu > **Settings** > **Appearance**.  
++ **Updated interface** – A redesigned user interface with a cleaner layout, easier-to-find settings and tools, and a modern look-and-feel.
++ **Simplified connection and sign-in flow** – A revised flow for registering and connecting to a WorkSpace, and additional customization options for managing WorkSpaces you frequently access. For more details, see [Connecting to your WorkSpace](#windows_connecting) and [Managing your sign-in information](#manage-login-info-windows).
++ **Support for color themes** – Choose between light, dark, or follow your system's theme settings. Change this from the **WorkSpaces** menu > **Settings** > **Appearance**.  
 ![The Appearance settings showing light, dark, and system theme options in the new client experience.](https://docs.aws.amazon.com/workspaces/latest/userguide/images/wsp-windows-newclient-appearance-themes.png)
-+ **New toolbar** — a consolidated toolbar available during your WorkSpace session, providing access to keyboard shortcuts, device controls you can use for your session (camera, microphone, audio, USB devices), file transfer options, and WorkSpaces Advisor (Preview). In addition, the new toolbar includes a set of window actions you can take – minimize, maximize / full screen, and disconnect / close.
++ **New toolbar** – A consolidated toolbar available during your WorkSpace session. It provides access to keyboard shortcuts, device controls you can use for your session (camera, microphone, audio, USB devices), file transfer options, and WorkSpaces Advisor (Preview). In addition, the new toolbar includes a set of window actions you can take – minimize, maximize / full screen, and disconnect / close.
   + When your session is in **windowed mode**, the toolbar appears as part of the window title bar, so it does not block your session view.  
 ![The new client toolbar at the top of the session window in windowed mode.](https://docs.aws.amazon.com/workspaces/latest/userguide/images/wsp-windows-newclient-toolbar-windowed.png)
   + When your session is in **full screen mode**, the toolbar floats near the top of the screen for a few seconds, and then automatically hides away to help you focus.
@@ -67,23 +67,23 @@ The new experience includes the following changes and improvements:
 
       The following screenshot shows the floating toolbar in full screen mode with the **Pin the toolbar** control.  
 ![The floating in-session toolbar in full screen mode with the Pin the toolbar control.](https://docs.aws.amazon.com/workspaces/latest/userguide/images/wsp-windows-newclient-toolbar-pin.png)
-+ **WorkSpaces Advisor (Preview)** — WorkSpaces Advisor monitors your session in the WorkSpaces client: before you connect, while you're connected, and after you disconnect. If anything needs attention, the WorkSpaces Advisor (Preview) icon changes color and shows an alert indicator. Choose the icon to open the panel, where you can view the details.  
++ **WorkSpaces Advisor (Preview)** – WorkSpaces Advisor monitors your session in the WorkSpaces client: before you connect, while you're connected, and after you disconnect. If anything needs attention, the WorkSpaces Advisor (Preview) icon changes color and shows an alert indicator. Choose the icon to open the panel, where you can view the details.  
 ![The WorkSpaces Advisor (Preview) panel in the new client experience, showing session health details.](https://docs.aws.amazon.com/workspaces/latest/userguide/images/wsp-windows-newclient-workspaces-advisor-preview.png)
-+ **Simplified full screen mode and usage of multiple external displays** — For more details, see [Full screen mode and using multiple displays](#full-screen-mode).
-+ **New Devices panel to manage local devices you can use in your WorkSpace session** — including your local speakers, microphone, and camera, in addition to other USB devices that have been enabled by your administrator.  
++ **Simplified full screen mode and usage of multiple external displays** – For more details, see [Full screen mode and using multiple displays](#full-screen-mode).
++ **New Devices panel to manage local devices you can use in your WorkSpace session** – Including your local speakers, microphone, and camera, in addition to other USB devices that have been enabled by your administrator.  
 ![The Devices panel for managing local speakers, microphone, camera, and USB devices.](https://docs.aws.amazon.com/workspaces/latest/userguide/images/wsp-windows-newclient-devices-panel.png)
-+ **New File transfer experience to move files to and from your WorkSpace** — when this feature is enabled by your administrator.
++ **New File transfer experience to move files to and from your WorkSpace** – When this feature is enabled by your administrator.
   + Choose **File transfer** in the toolbar to get started.
   + Choose the **Back**, **Forward**, **Up**, and **Refresh** icons to navigate your WorkSpace storage folders.
   + Choose **Upload here** to select a file from your local device to transfer to your WorkSpace.
   + Select a file on your WorkSpace and choose **Download** to transfer it to your local device.
   + Navigate to your desired location on your WorkSpace storage hierarchy and choose **New folder** to create a new folder in that location.  
 ![The File transfer window with upload, download, and folder navigation controls.](https://docs.aws.amazon.com/workspaces/latest/userguide/images/wsp-windows-newclient-file-transfer.png)
-+ **New My WorkSpace Details panel** — providing key information about your WorkSpace at a glance, with the ability to copy and paste it.  
++ **New My WorkSpace Details panel** – Providing key information about your WorkSpace at a glance, with the ability to copy and paste it.  
 ![The My WorkSpace Details panel showing key information about the WorkSpace.](https://docs.aws.amazon.com/workspaces/latest/userguide/images/wsp-windows-newclient-workspace-details.png)
-+ **Improved error messaging** — connection errors and disconnection events now include descriptions of what happened and, where applicable, steps you can take to resolve the issue.
-+ **Updated diagnostic logging support** — a new option to send logs on demand, with a reference code for AWS Support, in addition to the existing automatic diagnostic logging option. For more details, see [Diagnostic logging](#diagnostic-log-uploads-users).
-+ **A way for you to send feedback to AWS** — available anytime by choosing **Amazon WorkSpaces** > **Help** > **Send feedback to AWS**. Your feedback submission is governed by the [AWS Privacy Notice](https://aws.amazon.com/privacy/).  
++ **Improved error messaging** – Connection errors and disconnection events now include descriptions of what happened and, where applicable, steps you can take to resolve the issue.
++ **Updated diagnostic logging support** – A new option to send logs on demand, with a reference code for AWS Support, in addition to the existing automatic diagnostic logging option. For more details, see [Diagnostic logging](#diagnostic-log-uploads-users).
++ **A way for you to send feedback to AWS** – Available anytime by choosing **Amazon WorkSpaces** > **Help** > **Send feedback to AWS**. Your feedback submission is governed by the [AWS Privacy Notice](https://aws.amazon.com/privacy/).  
 ![The Help menu with the Send feedback to AWS option in the new client experience.](https://docs.aws.amazon.com/workspaces/latest/userguide/images/wsp-windows-newclient-send-feedback.png)  
 ![The feedback form for sending feedback to AWS in the new client experience.](https://docs.aws.amazon.com/workspaces/latest/userguide/images/wsp-windows-newclient-feedback-form.png)
 
@@ -151,7 +151,7 @@ You can choose the language displayed by the WorkSpaces client for Windows.
 
 1. After your session connection is established, your WorkSpace appears.
 
-The next time you open the WorkSpaces client, your WorkSpace appears on the home screen and you can proceed with the sign-in step directly. To enter a different registration code, choose **Change** next to the currently selected WorkSpace, choose from other saved WorkSpaces in the list, or choose **Add a new WorkSpace** to enter your new registration code.
+The next time you open the WorkSpaces client, your WorkSpace appears on the home screen and you can proceed with the sign-in step directly. To enter a different registration code, choose **Change** next to the currently selected WorkSpace. You can also choose from other saved WorkSpaces in the list, or choose **Add a new WorkSpace** to enter your new registration code.
 
 The following screenshots show the registration screen for adding a WorkSpace and the WorkSpace list where you manage your saved WorkSpaces.
 
@@ -177,7 +177,7 @@ The next time you open the WorkSpaces client, the last used registration code is
 **New client experience**
 
 To view and manage your saved WorkSpaces, choose **Change** next to the currently selected WorkSpace. In the WorkSpace list, you can:
-+ Choose **Set as default** (star icon) on a saved WorkSpace to set it as default – this will pre-select this WorkSpace when you start the application, and also sorts it at the top of the list.
++ Choose **Set as default** (star icon) on a saved WorkSpace to set it as default. This will pre-select this WorkSpace when you start the application, and also sorts it at the top of the list.
 + Choose **Rename** (pencil icon) on a saved WorkSpace to rename it.
 + Choose **Change color** (color icon) on a saved WorkSpace to change its color (useful for easy recognition in the list).
 + Choose **Remove** (trash icon) to remove a WorkSpace you no longer need.
@@ -188,7 +188,7 @@ To view and manage your saved WorkSpaces, choose **Change** next to the currentl
 
 **Classic client experience**
 
-To view and manage your saved registration codes, choose **Settings** > **Manage Login Information**. From here, you can view the Region your WorkSpaces are in, add or edit a friendly name for your WorkSpaces, manage the **Keep me logged in** option for your WorkSpaces, and **Remove** any registration codes you no longer need.
+To view and manage your saved registration codes, choose **Settings** > **Manage Login Information**. From here, you can view the Region your WorkSpaces are in, or add or edit a friendly name for your WorkSpaces. You can also manage the **Keep me logged in** option for your WorkSpaces, and **Remove** any registration codes you no longer need.
 
 ## Network connectivity and reconnecting to your WorkSpace
 <a name="windows-network-connectivity"></a>
@@ -287,7 +287,7 @@ To configure your default full screen mode:
 1. Choose **Amazon WorkSpaces** > **Settings** > **Display**.
 
 1. Under **Full screen mode**, choose:
-   + **Maximize window** to maximize your WorkSpace session on your current display, while not going full screen – use this when you want to see your local device taskbar simultaneously with your WorkSpace.
+   + **Maximize window** to maximize your WorkSpace session on your current display, while not going full screen. Use this when you want to see your local device taskbar simultaneously with your WorkSpace.
    + **Full screen on current display** to go full screen on your current (single) display.
    + **Full screen on all displays** to go full screen on all your connected displays.
    + **Full screen on selected displays** to go full screen on a subset of your connected displays. When choosing this option, your connected displays will appear; select the displays you want to extend your session to.
@@ -316,7 +316,7 @@ The following screenshots show the full screen mode options, the monitor selecti
 
 Although you are in windowed mode, you can switch to full screen mode by choosing **View** > **Enter Full Screen**.
 
-Although you are in full screen mode, you can switch back to windowed mode by moving your mouse to the top of the screen, waiting a moment for the menu to reappear, and choosing **View** > **Leave Full Screen**.
+Although you are in full screen mode, you can switch back to windowed mode. Move your mouse to the top of the screen, wait a moment for the menu to reappear, and then choose **View** > **Leave Full Screen**.
 
 **To use multiple displays**
 
@@ -336,10 +336,10 @@ To make changes to your connected displays, display layout, or other display set
 <a name="keyboard-shortcuts"></a>
 
 The following keyboard shortcuts are supported in the WorkSpaces client:
-+ **Ctrl \+ Alt \+ Enter** — Toggle full screen mode to enter or exit full screen mode
-+ **Ctrl \+ Alt \+ Shift \+ ArrowDown** — Minimize the WorkSpaces client window
-+ **Ctrl \+ Alt \+ Shift \+ F11** — Clear keyboard focus
-+ **Ctrl \+ Alt \+ F12** — Disconnect from your WorkSpace session
++ **Ctrl \+ Alt \+ Enter** – Toggle full screen mode to enter or exit full screen mode
++ **Ctrl \+ Alt \+ Shift \+ ArrowDown** – Minimize the WorkSpaces client window
++ **Ctrl \+ Alt \+ Shift \+ F11** – Clear keyboard focus
++ **Ctrl \+ Alt \+ F12** – Disconnect from your WorkSpace session
 
 **New client experience**
 

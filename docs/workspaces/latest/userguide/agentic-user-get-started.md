@@ -20,7 +20,7 @@ After your administrator creates your WorkSpace, you receive an invitation email
 + [Connect to services](agentic-connect-services.md)
 + [Approve agent actions](agentic-approvals.md)
 + [What the agent can and can't access](agentic-what-agent-can-access.md)
-+ [Disconnecting](agentic-disconnecting.md)
++ [Disconnect and return to your WorkSpace](agentic-disconnecting.md)
 
 ## Complete your user profile (if required)
 <a name="agentic-get-started-complete-profile"></a>
@@ -72,14 +72,17 @@ If you're not sure which method to use, ask your administrator.
 ## Take the product tour
 <a name="agentic-get-started-tour"></a>
 
-The first time you open your WorkSpace, **Home** shows **Get to know your WorkSpace**. This short tour is a set of videos that cover chat, terminals, layout, the desktop, and connectors and skills. Choose a topic to watch it. To watch a topic again, choose your name at the bottom of the navigation rail, choose **Settings**, and then choose **Product tour**. The tour isn't available on a mobile device.
+The first time you open your WorkSpace, **Home** shows **Get to know your WorkSpace**. This short tour is a set of videos that cover chat, terminals, layout, the desktop, and connectors and skills. Choose a topic to watch it. To watch a topic again, choose your name at the bottom of the navigation rail, choose **Settings**, and then choose **Product tour**. 
 
-You can work with the agent in three views.
+**Note**  
+The tour isn't available on a mobile device.
+
+You can work with the agent in three views: **Chat**, **Terminal**, and **Desktop**.
 
 
 **Agent views**  
 
-| View | Use it to | 
+| View | Use | 
 | --- | --- | 
 | Chat | Ask the agent questions and give it tasks in plain language. | 
 | Terminal | Work with the agent at a command line. To use PowerShell or other Windows tools yourself, use the Desktop view. | 
@@ -111,9 +114,9 @@ For larger tasks, ask the agent to propose a plan first, so you can review the a
 ## Related topics
 <a name="agentic-get-started-next-steps"></a>
 
-To learn more about working with your agent-ready WorkSpace, see the following topics.
+To learn more about working with your agent-ready WorkSpace, see the following topics:
 + [Work with the agent](agentic-work-with-agent.md)
 + [Connect to services](agentic-connect-services.md)
 + [Approve agent actions](agentic-approvals.md)
 + [What the agent can and can't access](agentic-what-agent-can-access.md)
-+ [Disconnecting](agentic-disconnecting.md)
++ [Disconnect and return to your WorkSpace](agentic-disconnecting.md)

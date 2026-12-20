@@ -54,11 +54,13 @@ While a request is waiting, the agent pauses that chat. Your other chats keep wo
 ## Why the agent doesn't always ask
 <a name="agentic-approvals-why-not-always-ask"></a>
 
-Three things decide whether the agent asks you.
+Three things decide whether the agent asks you:
 
 1. Which actions your administrator allows. Your administrator can approve some actions in advance and block others. A blocked action never runs, and you aren't asked about it, so there's nothing for you to approve. If the agent tells you it can't do something and you were never asked, the action is blocked. Ask your administrator. These rules apply wherever you work with the agent, including in the terminal.
 
 1. How much the agent asks. Your administrator also sets the mode that the agent starts in. In the terminal, you can switch to another mode, but not to **Auto** unless your administrator chose it.
+
+   The following table describes the modes:
 
 
 <table>
@@ -95,6 +97,8 @@ A question isn't an approval. Answering it tells the agent what you want; it doe
 
 ## Next steps
 <a name="agentic-approvals-next-steps"></a>
+
+For more information, see the following topics:
 + [Work with the agent](agentic-work-with-agent.md)
 + [Connect to services](agentic-connect-services.md)
-+ [Disconnecting](agentic-disconnecting.md)
++ [Disconnect and return to your WorkSpace](agentic-disconnecting.md)

@@ -2,10 +2,10 @@
 
 # What the agent can and can't access
 
-The agent on your WorkSpace runs as its own Windows account, separate from yours, with fewer rights than you have. Your administrator's policies decide which of your folders it can read or change and whether it can reach the internet. Windows applies those limits to the agent and to the programs that the agent starts.
-
 **Note**  
 This feature is in public preview. Features and behavior are subject to change.
+
+The agent on your WorkSpace runs as its own Windows account, separate from yours, with fewer rights than you have. Your administrator's policies decide which of your folders it can read or change and whether it can reach the internet. Windows applies those limits to the agent and to the programs that the agent starts.
 
 Because the agent has its own account, some tools behave differently when the agent runs them than when you run them yourself. This page lists what the agent can reach by default, what you might notice, and what to do about it.
 
@@ -168,7 +168,7 @@ What to do: Before you work in a project, review its `.claude` folder and its MC
 ## Languages and build tools
 <a name="agentic-what-agent-can-access-languages"></a>
 
-Rust, Python, .NET, Java, Node.js, and Go builds work for the agent. The following items are what's left.
+Rust, Python, .NET, Java, Node.js, and Go builds work for the agent. The following are the remaining limitations.
 
 **Rust and C/C\+\+ builds need the Visual Studio Build Tools.** Without them, `cargo build`, `cargo test`, and `cargo install` fail with `linker link.exe not found`. With them, Rust builds work, including `build.rs` scripts that compile C. `cl.exe` and `link.exe` aren't on PATH, but Rust and the cc crate find them on their own.
 
@@ -180,7 +180,7 @@ What to do: Ignore the message.
 
 **Uninstalling the Build Tools with winget can stop responding.** `winget uninstall` waited on a hidden prompt for 9 minutes and had to be stopped.
 
-What to do: Ask your administrator to uninstall with the Visual Studio Installer's `setup.exe uninstall --installPath "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools" --quiet --norestart`, and then restart the WorkSpace.
+What to do: Ask your administrator to uninstall with the Visual Studio Installer's `setup.exe uninstall --installPath "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools" --quiet --norestart`. Then restart the WorkSpace.
 
 **MSVC builds with debug information leave mspdbsrv running.** An MSVC build with `cl /Zi /FS`, or a parallel build, starts mspdbsrv, which keeps running after the build. `link.exe` also leaves vctip running for the session.
 
@@ -276,6 +276,8 @@ What to do: Use forward slashes or a plain path in Glob patterns.
 
 ## Related topics
 <a name="agentic-what-agent-can-access-next-steps"></a>
+
+For more information, see the following topics:
 + [Work with the agent](agentic-work-with-agent.md)
 + [Approve agent actions](agentic-approvals.md)
 + [Connect to services](agentic-connect-services.md)

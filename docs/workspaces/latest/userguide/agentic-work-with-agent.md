@@ -2,17 +2,10 @@
 
 # Work with the agent
 
-Your agent-ready WorkSpace comes with an AI agent that runs on your WorkSpace. You describe what you want in plain language, and the agent reads files and runs commands for you. You can work with the agent in three views.
-
 **Note**  
 This feature is in public preview. Features and behavior are subject to change.
 
-
-| View | Use it to | 
-| --- | --- | 
-| Chat | Ask the agent questions and give it tasks in plain language. | 
-| Terminal | Work with the agent at a command line. The agent starts automatically. | 
-| Desktop | Use the full streaming Windows desktop and your own tools. You can show the chat side by side with the desktop. | 
+Your agent-ready WorkSpace comes with an AI agent that runs on your WorkSpace. You describe what you want in plain language, and the agent reads files and runs commands for you. You can work with the agent in three views: [Chat](#agentic-work-with-agent-chat), [Terminal](#agentic-work-with-agent-terminal), and [Desktop](#agentic-work-with-agent-desktop).
 
 Your chats and terminals are saved on the WorkSpace, so you can close the tab and pick up where you left off.
 
@@ -21,6 +14,8 @@ The agent can make mistakes. Review its work before you rely on it or share it.
 
 ## Chat
 <a name="agentic-work-with-agent-chat"></a>
+
+In the **Chat** view, you can ask the agent questions and give it tasks in plain language.
 
 ### Start a chat
 <a name="agentic-work-with-agent-start-chat"></a>
@@ -89,6 +84,8 @@ To end a task before it's done, choose **Stop**. It replaces the send button whi
 ## Terminal
 <a name="agentic-work-with-agent-terminal"></a>
 
+In the **Terminal** view, you can work with the agent at a command line. The agent starts automatically.
+
 ### Start a terminal
 <a name="agentic-work-with-agent-start-terminal"></a>
 
@@ -135,6 +132,8 @@ If the agent in a terminal ends, the terminal's row in the list shows **Shell en
 ## Desktop
 <a name="agentic-work-with-agent-desktop"></a>
 
+In the **Desktop** view, you can use the full streaming Windows desktop and your own tools. You can show the chat side by side with the desktop.
+
 The **Desktop** view shows your WorkSpace's Windows desktop in a tab. Use any app on your WorkSpace, with nothing to install. The agent works on the same WorkSpace, so you see its changes in your files and apps. When the agent needs you to sign in to a service, the sign-in page opens here.
 
 Switching between views doesn't interrupt anything. The desktop stays connected, and the agent keeps working.
@@ -143,6 +142,8 @@ Switching between views doesn't interrupt anything. The desktop stays connected,
 <a name="agentic-work-with-agent-sessions"></a>
 
 Your chats and terminals are sessions. They're saved on the WorkSpace, so you see the same sessions on every device. Chats are listed under **Sessions** in the **Chat** view, and terminals are listed in the **Terminal** view.
+
+You can manage your sessions in the following ways:
 + To open an earlier session, choose it in the list, or choose it under **Recent sessions** on **Home**.
 + To find a chat, enter text in **Search**.
 + To change the order of your chats, choose **Sort sessions**, and then choose an order.
@@ -184,15 +185,15 @@ The agent runs under its own Windows account. As a result:
 + Before you run Git in a repository the agent created, run `git config --global --add safe.directory {{path}}` once for that repository.
 + Tools the agent installs might not be found in a new session. Install tools for all users (requires administrator access), or ask the agent to add the tool's folder to `.claude\settings.local.json`.
 
-## If something goes wrong
+## Troubleshooting the agent
 <a name="agentic-work-with-agent-troubleshoot"></a>
 
 
-| What you see | What to do | 
+| What you see | Recommended action | 
 | --- | --- | 
 | The agent did not finish this turn. | Read the message from the agent for the reason, and then choose **Send** again. | 
 | The agent did not take this prompt. | Choose **Send** again. If the agent is still working on an earlier message, wait for it to finish first. | 
-| Not connected to the workspace agent. | Wait. The connection returns on its own, and messages that you send in the meantime are sent when it does. If the message stays, close and reopen the WorkSpace. For more information, see [Disconnecting](agentic-disconnecting.md). | 
+| Not connected to the workspace agent. | Wait. The connection returns on its own, and messages that you send in the meantime are sent when it does. If the message stays, close and reopen the WorkSpace. For more information, see [Disconnect and return to your WorkSpace](agentic-disconnecting.md). | 
 | Interrupted before the agent finished. | Your connection dropped during the reply. The agent keeps working, and the chat shows the finished reply after you reconnect. | 
 | This message is too large to send. | Shorten the message, or split it into two messages. | 
 | This session was removed by the agent. | Send your message again to start a new chat. Your unsent message is back in the message box. | 
@@ -203,5 +204,5 @@ The agent runs under its own Windows account. As a result:
 <a name="agentic-work-with-agent-next-steps"></a>
 + [Connect to services](agentic-connect-services.md)
 + [Approve agent actions](agentic-approvals.md)
-+ [Disconnecting](agentic-disconnecting.md)
++ [Disconnect and return to your WorkSpace](agentic-disconnecting.md)
 + [Getting started with your agent-ready WorkSpace](agentic-user-get-started.md)

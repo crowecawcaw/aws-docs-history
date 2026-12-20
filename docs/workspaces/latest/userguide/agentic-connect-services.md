@@ -49,6 +49,8 @@ If you have more than one account for the service, check which account you're si
 
 ## After you sign in
 <a name="agentic-connect-services-after"></a>
+
+Keep the following in mind:
 + Your sign-in applies to one service on this WorkSpace. If you use more than one WorkSpace, you sign in on each.
 + Your WorkSpace doesn't store your sign-in. Instead, agent-ready WorkSpaces store it for you and use it only for the agent's requests to that service.
 + The agent might ask for approval. Before the agent uses a service, for example, to create an issue, it might ask you to approve the action. Your administrator's settings decide which actions need approval. For more information, see [Approve agent actions](agentic-approvals.md).
@@ -64,8 +66,10 @@ You usually sign in to a service only once on each WorkSpace. The agent asks you
 ## Troubleshoot sign-in
 <a name="agentic-connect-services-troubleshoot"></a>
 
+The following table lists common sign-in problems and how to fix them:
 
-| Problem | What to do | 
+
+| Problem | Recommended action | 
 | --- | --- | 
 | The sign-in page didn't open. | In the chat, choose **Open on desktop**. | 
 | The chat says that the sign-in expired. | Ask the agent again. You get a new sign-in link. | 
