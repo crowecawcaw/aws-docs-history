@@ -579,7 +579,7 @@ Turn on detailed monitoring for your Amazon EC2 instances to increase the freque
 <a name="amazon-ecs-awslogs-driver-blockingmode"></a>
 
 **Description**  
-Checks for Amazon ECS task definitions that are actively in use by running tasks or are among the 5 most recent revisions per task definition family, configured with the AWSLogs logging driver in blocking mode. A driver configured in the blocking mode risks system availability.  
+Checks for Amazon ECS task definitions that are in use by running tasks or are the latest revision of each task definition family, configured with the AWSLogs logging driver in blocking mode. A driver configured in the blocking mode risks system availability.  
 This check does not consider account-level driver configuration settings.  
 Results for this check are automatically refreshed several times daily, and refresh requests are not allowed. It might take a few hours for changes to appear.  
 For AWS Business Support\+, AWS Enterprise Support, or AWS Unified Operations plan customers, you can use the [BatchUpdateRecommendationResourceExclusion](https://docs.aws.amazon.com/trustedadvisor/latest/APIReference/API_BatchUpdateRecommendationResourceExclusion.html) API to include or exclude one or more resources from your Trusted Advisor results.

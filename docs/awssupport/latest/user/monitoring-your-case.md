@@ -24,7 +24,7 @@ Support cases that have been in the resolved state for more than 14 days can't b
 You can update your case to provide more information for the support agent. For example, you can reply to correspondences, start another live chat, add additional email recipients, and so on.
 
 **Note**  
-If you have a AWS Business Support\+, AWS Enterprise Support, or AWS Unified Operations plan, you can reassign your support case severity level to reflect changes to urgency and business impact. If you don't have one of these support plans, then you can't update the severity of your case. For more information, see [Choosing an initial support case severity level](case-management.md#choosing-severity) and [Changing the severity level of your support case](case-management.md#change-severity-for-support-cases).
+If you have an AWS Enterprise Support or AWS Unified Operations plan, you can reassign your support case severity level to reflect changes to urgency and business impact. If you don't have one of these support plans, then you can't update the severity of your case. For more information, see [Choosing an initial support case severity level](case-management.md#choosing-severity) and [Changing the severity level of your support case](case-management.md#change-severity-for-support-cases).
 
 **To update an existing support case**
 
@@ -135,4 +135,4 @@ In the AWS Management Console, you can also choose the question mark icon (![Que
 ## Case history
 <a name="case-history"></a>
 
-You can view case history information up to 24 months after you create a case.
+You can view case history information up to 5 years after you create a case.

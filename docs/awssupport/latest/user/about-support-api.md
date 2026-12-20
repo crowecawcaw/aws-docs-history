@@ -80,6 +80,19 @@ You can use the following endpoints for the Support API:
 If you call the [CreateCase](https://docs.aws.amazon.com/awssupport/latest/APIReference/API_CreateCase.html) operation to create test support cases, then we recommend that you include a subject line, such as **TEST CASE-Please ignore**. After you're done with your test support case, call the [ResolveCase](https://docs.aws.amazon.com/awssupport/latest/APIReference/API_ResolveCase.html) operation to resolve it.
 To call the AWS Trusted Advisor operations in the AWS Support API, you must use the US East (N. Virginia) endpoint. Currently, the US West (Oregon) and Europe (Ireland) endpoints don't support the Trusted Advisor operations.
 
+You can call the Trusted Advisor operations in the AWS Support API only over the Support endpoints listed previously. The AWS Support service interface VPC endpoint (AWS PrivateLink, `com.amazonaws.us-east-1.support`) doesn't serve the Trusted Advisor operations. If you call the AWS Support API through an interface VPC endpoint that has private DNS enabled, requests to the Trusted Advisor operations return an `UnknownOperationException` error.
+
+To call these operations from a VPC, send them to a Support endpoint listed previously instead of through the interface VPC endpoint. To access Trusted Advisor over AWS PrivateLink, use the [AWS Trusted Advisor API](https://docs.aws.amazon.com/trustedadvisor/latest/APIReference/Welcome.html), which supports interface VPC endpoints (`com.amazonaws.{{region}}.trustedadvisor`).
+
+The AWS Support API provides the following types of endpoints:
++ **IPv4** – Support IPv4 traffic only. For example, `support.us-east-1.amazonaws.com`.
++ **FIPS** – Support IPv4 traffic and comply with the Federal Information Processing Standard (FIPS) 140. For example, `support-fips.us-east-1.amazonaws.com`.
++ **Dual-stack** – Support both IPv4 and IPv6 traffic. For example, `support.us-east-1.api.aws`.
++ **Dual-stack FIPS** – Support both IPv4 and IPv6 traffic and comply with FIPS 140. For example, `support-fips.us-east-1.api.aws`.
+
+**Note**  
+The AWS Support API provides FIPS and dual-stack endpoints in all the same AWS Regions as the IPv4 Support endpoints. For more information about these endpoint types, see [AWS service endpoints](https://docs.aws.amazon.com/general/latest/gr/rande.html) in the *Amazon Web Services General Reference*.
+
 For more information about AWS endpoints, see [AWS Support endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/awssupport.html) in the *Amazon Web Services General Reference*.
 
 ## Support in AWS SDKs

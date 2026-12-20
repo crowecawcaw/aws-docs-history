@@ -34,8 +34,8 @@ You might want to create a support case at the highest severity that your suppor
 The following table lists the severity levels, response times, and example problems. 
 
 **Notes**  
-If you have a AWS Business Support\+, AWS Enterprise Support, or AWS Unified Operations plan, you can reassign your support case severity level to reflect changes to urgency and business impact. For example, you can change your support case from **System impaired** to **Production system impaired**. When you change the case severity, AWS Support receives notification and routes the case according to the new severity level. For more information, see [Changing the severity level of your support case](#change-severity-for-support-cases).
-If you have a Basic Support plan, then you can't change the severity level for a support case after you create it. If your situation changes, work with the Support agent. 
+If you have an AWS Enterprise Support or AWS Unified Operations plan, you can reassign your support case severity level to reflect changes to urgency and business impact. For example, you can change your support case from **System impaired** to **Production system impaired**. When you change the case severity, AWS Support receives notification and routes the case according to the new severity level. For more information, see [Changing the severity level of your support case](#change-severity-for-support-cases).
+If you have a Basic Support or AWS Business Support\+ plan, then you can't change the severity level for a support case after you create it. If your situation changes, work with the Support agent. 
 For more information about the severity level, see the [AWS Support API Reference](https://docs.aws.amazon.com/awssupport/latest/APIReference/API_SeverityLevel.html).
 
 
@@ -72,7 +72,7 @@ If you have a AWS Business Support\+, AWS Enterprise Support, or AWS Unified Ope
 ## Changing the severity level of your support case
 <a name="change-severity-for-support-cases"></a>
 
-If you have a AWS Business Support\+, AWS Enterprise Support, or AWS Unified Operations plan, you can reassign your support case severity level to reflect changes to urgency and business impact. For example, you can change your support case from **System impaired** to **Production system impaired**. When you change the case severity, AWS Support receives notification and attends to the case according to the new severity level.
+If you have an AWS Enterprise Support or AWS Unified Operations plan, you can reassign your support case severity level to reflect changes to urgency and business impact. For example, you can change your support case from **System impaired** to **Production system impaired**. When you change the case severity, AWS Support receives notification and attends to the case according to the new severity level.
 
 **Note**  
 Japanese (JP) account or billing, Service Quota Increase Request (SQIR), and Turkish (TR) account or billing cases created in these languages have a default severity and can't be changed.
