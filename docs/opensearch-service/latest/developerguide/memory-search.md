@@ -33,7 +33,7 @@ aws opensearchmemory search-memories \
     --space-id sp-02864597b164 \
     --actor-id user-123 \
     --memory-strategies '[{"memoryType":"SEMANTIC"},{"memoryType":"CUSTOM","memoryStrategyNames":["support-cases"]}]' \
-    --query '{"match": {"memory_text": "refund"}}'
+    --search-query '{"match": {"memory_text": "refund"}}'
 ```
 
 ## Fields you can query
@@ -141,12 +141,13 @@ A query that uses an unsupported query type, such as `knn`, `fuzzy`, or `wildcar
 | k in a neural query | 100 | 
 | Event IDs in a terms query on event\_ids | 10 | 
 | Size of one response | 5 MiB | 
+| Results per search, across all pages with nextToken | 10,000 | 
 
 When a request fails validation, the `ValidationException` includes a `reason` that identifies the rule, such as `disallowedQueryType` or `nonFilterableField`. For more information, see [Error handling in Amazon OpenSearch Memory](memory-errors.md).
 
 ## Paginating results
 <a name="memory-search-pagination"></a>
 
-A search returns up to `maxResults` results per page, from 1 to 100. The default is 20. If more results are available, the response includes a `nextToken`. Pass it in the next request to get the next page. OpenSearch Memory limits how far you can page through one search's results. A request past that limit fails with `ValidationException` and the reason `invalidNextToken`, and the message states the limit. To find specific results, narrow the query instead of paging deeper.
+A search returns up to `maxResults` results per page, from 1 to 100. The default is 20. If more results are available, the response includes a `nextToken`. Pass it in the next request to get the next page. A search returns at most 10,000 results across all pages. After that, the response has no `nextToken`. To find specific results, narrow the query instead of paging deeper.
 
 If a response would be larger than 5 MiB, the request fails. Lower `maxResults` and try again.

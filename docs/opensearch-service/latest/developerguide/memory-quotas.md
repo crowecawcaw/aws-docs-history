@@ -19,10 +19,10 @@ This topic lists the service endpoints, quotas, and limits for Amazon OpenSearch
 
 | Region name | Region | Control plane endpoint | Data plane endpoint | Protocol | 
 | --- | --- | --- | --- | --- | 
-| US East (N. Virginia) | us-east-1 | osm.us-east-1.api.aws | sp-XXXXXXXXXXXX.osm.us-east-1.on.aws | HTTPS | 
-| US West (Oregon) | us-west-2 | osm.us-west-2.api.aws | sp-XXXXXXXXXXXX.osm.us-west-2.on.aws | HTTPS | 
-| Asia Pacific (Tokyo) | ap-northeast-1 | osm.ap-northeast-1.api.aws | sp-XXXXXXXXXXXX.osm.ap-northeast-1.on.aws | HTTPS | 
-| Europe (Frankfurt) | eu-central-1 | osm.eu-central-1.api.aws | sp-XXXXXXXXXXXX.osm.eu-central-1.on.aws | HTTPS | 
+| US East (N. Virginia) | us-east-1 | osm.us-east-1.api.aws | {{space-id}}.osm.us-east-1.on.aws | HTTPS | 
+| US West (Oregon) | us-west-2 | osm.us-west-2.api.aws | {{space-id}}.osm.us-west-2.on.aws | HTTPS | 
+| Asia Pacific (Tokyo) | ap-northeast-1 | osm.ap-northeast-1.api.aws | {{space-id}}.osm.ap-northeast-1.on.aws | HTTPS | 
+| Europe (Frankfurt) | eu-central-1 | osm.eu-central-1.api.aws | {{space-id}}.osm.eu-central-1.on.aws | HTTPS | 
 
 Space and tagging operations use the control plane endpoint. Event and memory operations use the endpoint of the space. The AWS SDKs and the AWS CLI choose the endpoint for you. OpenSearch Memory doesn't have FIPS endpoints.
 
@@ -34,6 +34,7 @@ Space and tagging operations use the control plane endpoint. Event and memory op
 | --- | --- | --- | 
 | Spaces per account in each AWS Region | 50 | Yes | 
 | Memory strategies per space | 10 | No | 
+| Extraction prompt per CUSTOM strategy | 30,720 characters | No | 
 | Maximum event retention (eventExpiryDays) | 365 days | No | 
 | Maximum memory retention (memoryExpiryDays) | Forever | No | 
 
@@ -44,7 +45,7 @@ Space and tagging operations use the control plane endpoint. Event and memory op
 | Name | Default | Adjustable | 
 | --- | --- | --- | 
 | Messages per conversational event | 100 | No | 
-| Text per event, across all messages | 5 MiB (UTF-8) | No | 
+| Conversational payload per event, across all messages | 5 MiB (UTF-8) | No | 
 | Structured data per event | 1 MiB | No | 
 | Maximum JSON nesting depth of structured data | 10 | No | 
 | Extraction tokens per minute, per account in each AWS Region | 400,000 | Yes | 
@@ -88,6 +89,7 @@ Space and tagging operations use the control plane endpoint. Event and memory op
 | k in a neural query | 100 | No | 
 | Event IDs in a terms query on event\_ids in a [SearchEvents](https://docs.aws.amazon.com/opensearch-service/latest/MemoryAPIReference/API_SearchEvents.html) request | 10 | No | 
 | Results per page (maxResults) | 100 | No | 
+| Results per search, across all pages with nextToken | 10,000 | No | 
 | Response size of a [SearchMemories](https://docs.aws.amazon.com/opensearch-service/latest/MemoryAPIReference/API_SearchMemories.html) request | 5 MiB | No | 
 | Response size of a [SearchEvents](https://docs.aws.amazon.com/opensearch-service/latest/MemoryAPIReference/API_SearchEvents.html) request | 5 MiB | No | 
 

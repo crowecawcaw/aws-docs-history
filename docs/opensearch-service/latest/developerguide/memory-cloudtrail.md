@@ -57,17 +57,15 @@ The content of events and memories is sensitive, so CloudTrail records don't inc
 ## Service events
 <a name="memory-cloudtrail-service"></a>
 
-Service events record work that OpenSearch Memory does in your spaces on its own, after your requests return. CloudTrail logs them by default and delivers them to the account that owns the space. In a service event, `userIdentity.type` is `AWSService` and `userIdentity.invokedBy` is `osm.amazonaws.com`.
+Service events record data that OpenSearch Memory removes from your spaces on its own when a retention period ends. CloudTrail records them as data events on `AWS::Osm::Space`, so you receive them only if your trail or event data store logs data events for your spaces. For more information, see [Data events](#memory-cloudtrail-data). In a service event, `userIdentity.type` is `AWSService` and `userIdentity.invokedBy` is `osm.amazonaws.com`.
 
 
 | Event name | What it records | 
 | --- | --- | 
-| ExtractMemories | A strategy extracted new memories from events in the space. | 
-| ConsolidateMemories | Consolidation updated or replaced existing memories. | 
 | ExpireEvents | Events reached the end of the space's event retention period and were removed. | 
 | ExpireMemories | Memories reached the end of the space's memory retention period and were removed. | 
 
-Service events let you confirm that extraction is running for a space and audit when data was removed by retention rather than by a caller.
+Service events let you audit when data was removed by retention rather than by a caller.
 
 ## Example event
 <a name="memory-cloudtrail-example"></a>

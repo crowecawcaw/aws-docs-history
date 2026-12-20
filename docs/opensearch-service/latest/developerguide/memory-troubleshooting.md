@@ -50,7 +50,7 @@ This topic describes problems that you might encounter when you use Amazon OpenS
 
 1. **The space's customer managed key is unavailable.** Extraction stops while the key is disabled or pending deletion. Check the key's state in AWS KMS.
 
-To confirm that extraction is running, look for `ExtractMemories` service events in CloudTrail. For more information, see [Service events](memory-cloudtrail.md#memory-cloudtrail-service).
+To confirm that extraction is running, check whether the `MemoriesExtracted` metric for the space has data points in CloudWatch. For more information, see [OpenSearch Memory metrics](memory-cloudwatch.md#memory-cloudwatch-metrics).
 
 ## Memories duplicate or contradict each other
 <a name="memory-troubleshooting-duplicates"></a>
@@ -67,7 +67,7 @@ To confirm that extraction is running, look for `ExtractMemories` service events
 **Problem**: Memories that searches used to return no longer appear.
 
 **Cause**: One of the following:
-+ **The memories expired.** The space sets `memoryExpiryDays`, and the memories reached the end of their lifetime. Look for `ExpireMemories` service events in CloudTrail.
++ **The memories expired.** The space sets `memoryExpiryDays`, and the memories reached the end of their lifetime. If your trail logs data events, look for `ExpireMemories` service events in CloudTrail. For more information, see [Service events](memory-cloudtrail.md#memory-cloudtrail-service).
 + **Consolidation replaced them.** When a newer fact supersedes an older memory, `SearchMemories` returns the replacement, which has a new ID, instead of the older memory. `GetMemory` still returns the older memory by its ID. Search again to get current IDs.
 + **The strategy was removed.** Memories of a removed strategy stay in the space but are no longer associated with a declared strategy.
 
@@ -103,7 +103,7 @@ To confirm that extraction is running, look for `ExtractMemories` service events
 | nonFilterableField | Don't refer to the actor or session in the query. Use the actorId parameter, and sessionIds in SearchEvents. | 
 | unknownField | Check the field name. Memory text is memory\_text; event text is text. Field names are snake\_case. | 
 | queryBodyTooLarge | Reduce the query size, the number of clauses or terms values, or maxResults. | 
-| invalidNextToken | Don't modify tokens, and don't page past the limit. Narrow the query instead. | 
+| invalidNextToken | Pass the nextToken value exactly as the previous response returned it, and keep maxResults the same while paging. | 
 
 For the complete list, see [Validation error reasons](memory-errors.md#memory-errors-validation-reasons). For the query rules, see [Searching memories and events in Amazon OpenSearch Memory](memory-search.md).
 

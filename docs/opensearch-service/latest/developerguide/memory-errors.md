@@ -100,14 +100,12 @@ A `ValidationException` includes a `reason` that identifies the rule the request
 | unsupportedParameter | The request includes a parameter that this operation doesn't accept. | 
 | disallowedQueryType | The query uses a query type that isn't supported, such as knn or wildcard. | 
 | unknownField | The query or sort refers to a field that doesn't exist. | 
-| unsupportedField | The query or sort refers to a field that exists but can't be used in that position. | 
 | nonFilterableField | The query or sort refers to the actor or session field. Use the actorId and sessionIds parameters instead. | 
 | fieldIndexMismatch | The field can't be used with that query type, for example a neural query on a text field. | 
-| unboundedPattern | A query pattern isn't bounded and would be too costly to run. | 
 | queryNestingTooDeep | A bool query nests more than 5 levels, or the query has too many clauses. | 
 | queryBodyTooLarge | The query and sort exceed 64 KB together, or exceed a clause, value, or function limit, or the response would exceed 5 MiB. | 
 | malformedQueryBody | The query or sort can't be parsed. | 
-| invalidNextToken | The pagination token isn't valid, or paging went past the limit on results you can page through. | 
+| invalidNextToken | The pagination token isn't valid, or the requested page would go past the 10,000-result limit, for example because you increased maxResults while paging. | 
 | other | Another validation failure, such as an unusable customer managed key. Read the message. | 
 
 ## Error retries and exponential backoff

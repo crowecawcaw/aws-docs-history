@@ -168,7 +168,7 @@ aws opensearchmemory search-events \
     --space-id sp-02864597b164 \
     --actor-id user-123 \
     --session-ids session-001 \
-    --query '{"match": {"text": "order status"}}'
+    --search-query '{"match": {"text": "order status"}}'
 ```
 
 Each result is the passage of an event that matched, in `matchedContent`, with the event's ID, a relevance score, and the event's metadata. A long event can match more than once. To read the whole event, pass its ID to `GetEvent`.
@@ -201,7 +201,7 @@ Metadata tags are key-value pairs that you attach to an event when you create it
 
 The following rules apply to metadata:
 + An event or memory can have up to 15 tags, and a space can use up to 50 distinct keys.
-+ A key has 1 to 128 characters and can contain letters, digits, hyphens, and underscores. Keys that begin with `x-amz-` are reserved for AWS use. A request that uses a reserved key fails with `ValidationException`.
++ A key has 1 to 128 characters and can contain letters, digits, hyphens, and underscores. Keys that begin with `x-amz-` and other keys that the service uses internally are reserved. A request that uses a reserved key fails with `ValidationException`.
 + A value has up to 256 characters and can contain letters, digits, spaces, and the characters `. _ : / = + @ -`.
 
 In a query, refer to a tag as `metadata.key`. For example, the following `SearchMemories` query finds memories about recipes that have the tag `channel` set to `web`.

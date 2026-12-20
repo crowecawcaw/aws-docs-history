@@ -107,7 +107,7 @@ aws opensearchmemory list-memories \
     --max-results 20
 ```
 
-`ListMemories` returns up to `maxResults` memories per page (1 to 100, default 20) and a `nextToken` when there are more. If memories are written or deleted while you page through results, a memory can be skipped or returned twice.
+`ListMemories` returns up to `maxResults` memories per page (1 to 100, default 20) and a `nextToken` when there are more. It returns at most 10,000 memories across all pages. After that, the response has no `nextToken`. If memories are written or deleted while you page through results, a memory can be skipped or returned twice.
 
 ## Searching memories
 <a name="memory-memories-search"></a>
@@ -118,7 +118,7 @@ To find memories by what they say, call `SearchMemories` with the space ID, an `
 aws opensearchmemory search-memories \
     --space-id sp-02864597b164 \
     --actor-id user-123 \
-    --query '{"neural": {"memory_vector": {"query_text": "what does the user like to eat", "k": 10}}}'
+    --search-query '{"neural": {"memory_vector": {"query_text": "what does the user like to eat", "k": 10}}}'
 ```
 
 To search only some strategies, add `memoryStrategies` selectors. To filter by metadata, add a `metadata.key` filter to the query. For the query language, see [Searching memories and events in Amazon OpenSearch Memory](memory-search.md).

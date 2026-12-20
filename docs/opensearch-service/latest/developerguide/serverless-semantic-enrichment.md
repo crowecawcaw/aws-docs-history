@@ -168,7 +168,13 @@ Data ingestion: When you add documents to your index, the system automatically:
 
 This process uses OpenSearch's built-in ML connectors and ingest pipelines, which are created and managed automatically behind the scenes.
 
+**Note**  
+Because ingestion invokes the managed model, the identity that writes documents needs the `aoss:ExecuteMLResource` permission in addition to document write permissions. For more information, see [Configuring permissions for automatic semantic enrichment](#serverless-semantic-enrichment-permissions).
+
 Search: The semantic enrichment data is already indexed, so queries run efficiently without invoking the ML model again. This means you get improved search relevance with no additional search latency overhead.
+
+**Note**  
+Queries such as `match` against a field with semantic enrichment enabled return semantically related results, not only exact keyword matches. If you need to verify that a specific document or exact phrase was indexed, use a query type that isn't semantically expanded, such as `match_phrase` or `term`.
 
 ## Configuring permissions for automatic semantic enrichment
 <a name="serverless-semantic-enrichment-permissions"></a>
@@ -262,15 +268,25 @@ To set up an index for automatic semantic enrichment, you must have appropriate 
             {
                 "ResourceType": "model",
                 "Resource": ["model/{{collection_name}}/*"],
-                "Permission": ["aoss:CreateMLResource"]
+                "Permission": [
+                  "aoss:CreateMLResource",
+                  "aoss:ExecuteMLResource"
+                ]
             }
         ],
         "Principal": [
             "arn:aws:iam::{{account_id}}:role/{{role_name}}"
         ]
-    },
+    }
 ]
 ```
+
+The model permissions serve different purposes:
++ `aoss:CreateMLResource` allows creating the managed model resources when you set up a semantic enrichment index.
++ `aoss:ExecuteMLResource` allows invoking the managed model to generate semantic encodings when documents are ingested.
+
+**Important**  
+Without `aoss:ExecuteMLResource`, writes to an index with semantic enrichment enabled fail with an HTTP 403 (Forbidden) error, because the ingest pipeline can't invoke the model that generates the semantic encodings.
 
 #### Network access permissions
 <a name="serverless-collection-network-access-permissions"></a>
@@ -292,9 +308,34 @@ To allow service APIs to access private collections, you must configure network 
       "AllowFromPublic":false,
       "SourceServices":[
          "aoss.amazonaws.com"
-      ],
+      ]
    }
 ]
+```
+
+To create the network policy with the AWS CLI, pass the policy document to the `create-security-policy` command:
+
+```
+aws opensearchserverless create-security-policy \
+  --name {{policy name}} \
+  --type network \
+  --policy '[
+    {
+      "Description": "Enable automatic semantic enrichment in a private collection",
+      "Rules": [
+        {
+          "ResourceType": "collection",
+          "Resource": [
+            "collection/{{collection_name}}"
+          ]
+        }
+      ],
+      "AllowFromPublic": false,
+      "SourceServices": [
+        "aoss.amazonaws.com"
+      ]
+    }
+  ]'
 ```
 
 **To configure network access permissions for a private collection**

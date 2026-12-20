@@ -28,7 +28,7 @@ The following are the basic OpenSearch Memory components:
   + *Structured data* – A JSON object, such as the result of a deployment that an agent should remember.
 
   OpenSearch Memory stores the event as you sent it and returns it unchanged from [GetEvent](https://docs.aws.amazon.com/opensearch-service/latest/MemoryAPIReference/API_GetEvent.html). A space keeps each event for the number of days in its `eventExpiryDays` setting.
-+ **Memories** – A memory is a piece of text that OpenSearch Memory extracted from one or more events, or that you wrote with [CreateMemory](https://docs.aws.amazon.com/opensearch-service/latest/MemoryAPIReference/API_CreateMemory.html). Each memory has a type that matches the strategy that produced it (`SEMANTIC`, `SUMMARY`, or `CUSTOM`), the IDs of the events it came from, the actor and session it belongs to, timestamps, and any metadata tags you attached. A space keeps each memory for the number of days in its `memoryExpiryDays` setting, or forever if you don't set one.
++ **Memories** – A memory is a piece of text that OpenSearch Memory extracted from one or more events, or that you wrote with [CreateMemory](https://docs.aws.amazon.com/opensearch-service/latest/MemoryAPIReference/API_CreateMemory.html). Each memory has a type that matches the strategy that produced it (`SEMANTIC`, `SUMMARY`, or `CUSTOM`), the actor and session it belongs to, timestamps, and any metadata tags you attached. [SearchMemories](https://docs.aws.amazon.com/opensearch-service/latest/MemoryAPIReference/API_SearchMemories.html) results also include the IDs of the events that each memory came from. A space keeps each memory for the number of days in its `memoryExpiryDays` setting, or forever if you don't set one.
 
 The following example shows a conversational event and two memories that a space with a `SEMANTIC` strategy and a `SUMMARY` strategy might extract from it.
 
@@ -44,14 +44,14 @@ Memory (SEMANTIC, strategy "user-facts")
   content: "The user is vegetarian."
   sourceEventIds: [ev-8f3a2c1d9b7e]
 
-Memory (SUMMARY, strategy "summary_1")
+Memory (SUMMARY, strategy "session-summary")
   content: "The user asked for vegetarian recipes and received three meat-free options for the week."
   sourceEventIds: [ev-8f3a2c1d9b7e]
 ```
 
 Note the following about this example:
 + The event is stored verbatim. The memories are new text that the extraction model wrote.
-+ Each memory records which events it came from, so your application can show its evidence.
++ `SearchMemories` returns the IDs of the events that each memory came from, so your application can show its evidence.
 + The two strategies read the same event and produced different kinds of memory.
 
 ## OpenSearch Memory use cases
@@ -131,7 +131,7 @@ OpenSearch Memory is a Regional service. It stores each space's events and memor
 You can work with OpenSearch Memory using the AWS Management Console, the AWS Command Line Interface (AWS CLI), the AWS SDKs, or the OpenSearch Memory API directly.
 + **Console** – Open the [Amazon OpenSearch Service console](https://console.aws.amazon.com/aos/home) and choose **Memory** in the navigation pane. The console supports creating, viewing, editing, tagging, and deleting spaces.
 + **AWS CLI** – OpenSearch Memory commands are under `aws opensearchmemory`. Each command is the operation name in lowercase words separated by hyphens, for example `aws opensearchmemory create-space`.
-+ **AWS SDKs** – The service is available in every AWS SDK under the service ID `OpenSearchMemory`. The SDKs choose the correct endpoint for each operation, sign requests, and retry transient errors for you.
++ **AWS SDKs** – The service is available in every AWS SDK under the service ID `OpenSearchMemory`. The SDKs choose the correct endpoint for each operation, sign requests, and retry transient errors for you. If you use the AWS SDK for Python (Boto3), use version 1.44.4 or later.
 + **API** – If you call the API directly, sign requests with Signature Version 4 using the service name `osm`. Space and tagging operations use the Regional endpoint `https://osm.{{region}}.api.aws`. Event and memory operations use the space's own endpoint, `https://{{space-id}}.osm.{{region}}.on.aws`. OpenSearch Memory doesn't have FIPS endpoints.
 
 ## Supported AWS Regions

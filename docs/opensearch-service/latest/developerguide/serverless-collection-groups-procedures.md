@@ -44,9 +44,15 @@ To create a Classic collection group instead, choose **Switch to Classic**. Clas
   aws opensearchserverless create-collection-group \
       --name {{my-collection-group}} \
       --description "{{Collection group for production workloads}}" \
+      --generation NEXTGEN \
+      --standby-replicas ENABLED \
       --capacity-limits maxIndexingCapacityInOCU={{20}},maxSearchCapacityInOCU={{20}},minIndexingCapacityInOCU={{2}},minSearchCapacityInOCU={{2}} \
       --tags key={{Environment}},value={{Production}} key={{Team}},value={{DataEngineering}}
   ```
+
+  The `--generation` parameter determines whether the command creates a NextGen (`NEXTGEN`) or Classic (`CLASSIC`) collection group. The `--standby-replicas` parameter is required.
+**Note**  
+NextGen collection groups require standby replicas. Specifying `--standby-replicas DISABLED` together with `--generation NEXTGEN` returns a validation error.
 
   The command returns details about the created collection group, including its unique ID and ARN.
 

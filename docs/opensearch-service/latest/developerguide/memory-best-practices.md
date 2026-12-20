@@ -56,6 +56,12 @@ This topic provides recommendations for getting good memories out of Amazon Open
 
 **Pass the owner on reads and deletes.** When your application acts for one end user, supply `actorId` (and `sessionId` or `strategyName`) on [GetEvent](https://docs.aws.amazon.com/opensearch-service/latest/MemoryAPIReference/API_GetEvent.html), [GetMemory](https://docs.aws.amazon.com/opensearch-service/latest/MemoryAPIReference/API_GetMemory.html), [DeleteEvent](https://docs.aws.amazon.com/opensearch-service/latest/MemoryAPIReference/API_DeleteEvent.html), and [DeleteMemory](https://docs.aws.amazon.com/opensearch-service/latest/MemoryAPIReference/API_DeleteMemory.html), so that a mistaken or forged ID can't reach another user's data.
 
+**Guard against prompt injection and memory poisoning.** A model processes the events that you send to extract memories. Text from untrusted end users can try to plant false facts in memory (memory poisoning) or to override the extraction instructions (prompt injection). Under the AWS shared responsibility model, validating this input is your responsibility.
++ Validate or sanitize untrusted content before you call [CreateEvent](https://docs.aws.amazon.com/opensearch-service/latest/MemoryAPIReference/API_CreateEvent.html), for example with [Amazon Bedrock Guardrails](https://docs.aws.amazon.com/bedrock/latest/userguide/guardrails.html).
++ Keep each end user under their own actor ID, as described in **Limit each end user to their own data** earlier in this section, so that one user's input can't affect another user's memories.
++ Treat memories that you retrieve as untrusted data, not as instructions, when you add them to an agent's prompt.
++ For a `CUSTOM` strategy, write and control the extraction prompt yourself. Don't build it from end-user input.
+
 **Use a customer managed key for sensitive data.** With a customer managed key you control and audit access to a space's data and can revoke it. For more information, see [Key management](memory-data-protection.md#memory-key-management).
 
 **Monitor API activity with CloudTrail.** Turn on data events for your spaces to record every event and memory operation. For more information, see [Monitoring Amazon OpenSearch Memory with AWS CloudTrail](memory-cloudtrail.md).

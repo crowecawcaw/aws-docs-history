@@ -21,7 +21,7 @@ This tutorial creates resources that incur charges to your AWS account. You're c
 
 Before you begin, make sure that you have the following:
 + An AWS account.
-+ The AWS CLI installed and configured with credentials for an IAM identity. For more information, see [Installing the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) in the *AWS Command Line Interface User Guide*.
++ The AWS CLI version 2.40.4 or later, configured with credentials for an IAM identity. AWS CLI version 1 doesn't support OpenSearch Memory. To check your version, run `aws --version`. For more information, see [Installing the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) in the *AWS Command Line Interface User Guide*.
 + Permission to perform the following actions: `osm:CreateSpace`, `osm:GetSpace`, `osm:DeleteSpace`, `osm:CreateEvent`, and `osm:SearchMemories`. For an example policy that grants exactly these permissions, see [Running the getting started tutorial](security-iam-memory.md#security-iam-memory-policy-example-tutorial).
 
 The examples use the Region `us-east-1`. To use another Region, change the `--region` value in each command.
@@ -29,7 +29,7 @@ The examples use the Region `us-east-1`. To use another Region, change the `--re
 ## Step 1: Create a space
 <a name="memory-getting-started-create"></a>
 
-A space stores your events and memories and defines the memory strategies that extract the memories. In this step, you create a space with two strategies: a `SEMANTIC` strategy named `user-facts` that extracts facts, and a `SUMMARY` strategy that summarizes each conversation.
+A space stores your events and memories and defines the memory strategies that extract the memories. In this step, you create a space with two strategies: a `SEMANTIC` strategy named `user-facts` that extracts facts, and a `SUMMARY` strategy named `session-summary` that summarizes each conversation.
 
 Run the following command.
 
@@ -37,7 +37,7 @@ Run the following command.
 aws opensearchmemory create-space \
     --region us-east-1 \
     --name getting-started-space \
-    --memory-strategies '[{"type":"SEMANTIC","name":"user-facts"},{"type":"SUMMARY"}]'
+    --memory-strategies '[{"type":"SEMANTIC","name":"user-facts"},{"type":"SUMMARY","name":"session-summary"}]'
 ```
 
 The response includes the ID of the new space and its status.
@@ -53,8 +53,6 @@ The response includes the ID of the new space and its status.
 ```
 
 Make a note of the `spaceId` value. You use it in every remaining step.
-
-The `SUMMARY` strategy has no name, so OpenSearch Memory generates one for it. You can see the generated name in the [GetSpace](https://docs.aws.amazon.com/opensearch-service/latest/MemoryAPIReference/API_GetSpace.html) response in the next step.
 
 **Note**  
 To create a space from the console instead, open the Amazon OpenSearch Service console, choose **Memory** and then **Spaces** in the navigation pane, choose **Create Space**, keep the **Easy create** method, enter a name, and choose **Create Space**. Easy create gives the space the same two strategies that this step creates.
@@ -78,7 +76,7 @@ aws opensearchmemory get-space \
     --space-id sp-02864597b164
 ```
 
-The response shows the status `ACTIVE` and the two strategies, including the name that OpenSearch Memory generated for the `SUMMARY` strategy.
+The response shows the status `ACTIVE` and the two strategies.
 
 ```json
 {
@@ -89,7 +87,7 @@ The response shows the status `ACTIVE` and the two strategies, including the nam
     "createdAt": "2026-11-14T00:30:12Z",
     "memoryStrategies": [
         { "type": "SEMANTIC", "name": "user-facts" },
-        { "type": "SUMMARY", "name": "summary_1" }
+        { "type": "SUMMARY", "name": "session-summary" }
     ]
 }
 ```
@@ -171,7 +169,7 @@ aws opensearchmemory search-memories \
     --region us-east-1 \
     --space-id sp-02864597b164 \
     --actor-id user-123 \
-    --query '{"match": {"memory_text": "vegetarian"}}'
+    --search-query '{"match": {"memory_text": "vegetarian"}}'
 ```
 
 The response lists the matching memories, most relevant first. The exact text depends on the extraction model and may differ from this example.

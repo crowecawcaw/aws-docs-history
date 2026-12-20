@@ -97,6 +97,49 @@ The permissions depend on whether you run a one-time ingestion job or create an 
 + For a one-time job, the identity that creates the job provides the access to the source bucket and the target index. Configure the permissions described in [Ingestion jobs](serverless-intelligent-ingestion-s3.md#serverless-intelligent-ingestion-s3-jobs).
 + For an ingestion stream, the service assumes a dedicated ingestion role to read from the source and write to the index. Configure the role and permissions described in [Ingestion streams](serverless-intelligent-ingestion-s3.md#serverless-intelligent-ingestion-s3-streams). Streams also require Amazon S3 event notifications on the source bucket.
 
+Because the target index uses semantic enrichment, intelligent ingestion writes the documents through an ingest pipeline that invokes a managed machine learning (ML) model to generate the embeddings. The identity that writes the documents — the caller identity for a one-time job, or the ingestion role for a stream — therefore needs collection and model permissions in the data access policy, in addition to the index permissions.
+
+Add the following rules to the data access policy for that identity. Replace the {{placeholder values}} with your own information:
+
+```json
+[
+  {
+    "Rules": [
+      {
+        "ResourceType": "collection",
+        "Resource": [
+          "collection/{{collection-name}}"
+        ],
+        "Permission": [
+          "aoss:CreateCollectionItems",
+          "aoss:DescribeCollectionItems"
+        ]
+      },
+      {
+        "ResourceType": "model",
+        "Resource": [
+          "model/{{collection-name}}/*"
+        ],
+        "Permission": [
+          "aoss:CreateMLResource",
+          "aoss:ExecuteMLResource"
+        ]
+      }
+    ],
+    "Principal": [
+      "arn:aws:iam::{{111122223333}}:role/{{role-name}}"
+    ]
+  }
+]
+```
+
+The `aoss:CreateMLResource` permission allows creating the managed model resources, and `aoss:ExecuteMLResource` allows invoking the model during ingestion.
+
+**Important**  
+Without the model permissions, ingestion fails silently: the job or stream finishes with every object counted in `objectsFailed`, the failure index isn't created, and no error message is reported. If ingestion into a semantic enrichment index reports failed objects but no failure index exists, check these permissions first.
+
+For more information about automatic semantic enrichment, see [Automatic semantic enrichment for Serverless](serverless-semantic-enrichment.md).
+
 ## Step 4: Ingest the documents
 <a name="serverless-intelligent-ingestion-kb-create"></a>
 
@@ -126,8 +169,6 @@ Intelligent ingestion divides each source document into chunks and indexes each 
 + `headings` – The document headings that apply to the chunk, which preserve the position of the chunk in the document structure.
 + `ingestionSource` – Source metadata that identifies the original Amazon S3 object, including the full object URI (`s3_uri`) and the bucket name (`s3_bucket`). Use this metadata to cite sources in RAG applications.
 
-Intelligent ingestion also sets the document routing value (`_routing`) based on the source bucket and object key, so chunks from the same source object are stored together.
-
 The following example shows an indexed document that intelligent ingestion created from a PDF document. The `text_embedding` field is truncated for readability:
 
 ```json
@@ -154,7 +195,23 @@ The following example shows an indexed document that intelligent ingestion creat
 }
 ```
 
-After ingestion completes, run semantic queries against the enriched `text` field. For query examples, see [Automatic semantic enrichment for Serverless](serverless-semantic-enrichment.md).
+After ingestion completes, you can query the knowledge base the same way as any other OpenSearch Serverless index, using an OpenSearch client or signed HTTP requests. To reach the index, the collection must match a network policy, and your identity needs the `aoss:ReadDocument` permission on the index in the collection's data access policy. For how to connect to a collection, see [Collection endpoints for Amazon OpenSearch Serverless](serverless-collection-endpoints.md) and [Signing HTTP requests with other clients](serverless-clients.md#serverless-signing).
+
+Run semantic queries against the enriched `text` field. The following example request body searches the knowledge base with a natural-language question. Because the field is enriched, the query is semantically expanded, and the results include related content rather than only exact keyword matches:
+
+```json
+GET {{my-index}}/_search
+{
+  "query": {
+    "match": {
+      "text": "{{How do I roll back a failed deployment?}}"
+    }
+  },
+  "_source": ["text", "headings", "ingestionSource"]
+}
+```
+
+The request returns the matching chunks as search hits, each with the same fields as the example document shown earlier in this section, ranked by relevance. Use the `ingestionSource` fields in the results to cite the source documents in your application. For more query examples, see [Automatic semantic enrichment for Serverless](serverless-semantic-enrichment.md).
 
 ## Limitations for document ingestion
 <a name="serverless-intelligent-ingestion-kb-limitations"></a>

@@ -42,7 +42,7 @@ If you plan to ingest documents for a knowledge base, create the target index wi
 
 1. Prepare a supported data source, such as an Amazon S3 bucket, that contains your data or documents.
 
-1. Create or select an OpenSearch Serverless NextGen collection.
+1. Create or select an OpenSearch Serverless NextGen collection. A NextGen collection is a collection that you create inside a NextGen collection group. For the console and AWS CLI procedures, see [Creating collections](serverless-create.md). To query the collection and verify the ingested data later, the collection must also match a network policy. For more information, see [Network access for Amazon OpenSearch Serverless](serverless-network.md).
 
 1. Grant your IAM identity the permissions to create ingestion jobs and to access the source and destination, as described in [Ingestion jobs](serverless-intelligent-ingestion-s3.md#serverless-intelligent-ingestion-s3-jobs). Ingestion streams additionally use a dedicated ingestion role that the service assumes.
 
