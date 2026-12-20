@@ -95,6 +95,11 @@ Because all overrides are combined into a single label, each job's runner regist
   ```
   runs-on: codebuild-{{<project-name>}}-${{ github.run_id }}-${{ github.run_attempt }}-{{<environment-type>}}-{{<image-identifier>}}-{{<instance-size>}}
   ```
++ To override your environment settings for a Lambda MicroVM compute build, use the following syntax, where {{<instance-size>}} is one of the MicroVM instance sizes, for example `microvm-base-1gb`:
+
+  ```
+  runs-on: codebuild-{{<project-name>}}-${{ github.run_id }}-${{ github.run_attempt }}-arm-microvm-{{<image-identifier>}}-{{<instance-size>}}
+  ```
 + To override your fleet settings for Amazon EC2 compute build, use the following syntax:
 
   ```
@@ -110,4 +115,4 @@ Because all overrides are combined into a single label, each job's runner regist
   ```
   runs-on: codebuild-{{<project-name>}}-${{ github.run_id }}-${{ github.run_attempt }}-{{<image>}}-{{<image-version>}}-{{<instance-size>}}-with-buildspec
   ```
-+ Optionally, you can provide an instance size override without overriding the image. For Amazon EC2 builds, you can exclude both environment type and image identifier. For Lambda builds, you can exclude the image identifier.
++ Optionally, you can provide an instance size override without overriding the image. For Amazon EC2 builds, you can exclude both environment type and image identifier. For Lambda and Lambda MicroVM builds, you can exclude the image identifier.

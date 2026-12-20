@@ -12,7 +12,9 @@ In CodeBuild, you can specify the compute and runtime environment image that Cod
 ## About compute
 <a name="compute.types"></a>
 
-CodeBuild offers EC2 and AWS Lambda compute modes. EC2 offers optimized flexibility during your build and AWS Lambda offers optimized start-up speeds. AWS Lambda supports faster builds due to a lower start-up latency. AWS Lambda also automatically scales, so builds aren't waiting in queue to run. For more information, see [Run builds on AWS Lambda compute](lambda.md).
+CodeBuild offers EC2, AWS Lambda, and Lambda MicroVM compute modes. EC2 offers optimized flexibility during your build and AWS Lambda offers optimized start-up speeds. AWS Lambda supports faster builds due to a lower start-up latency. AWS Lambda also automatically scales, so builds aren't waiting in queue to run. For more information, see [Run builds on AWS Lambda compute](lambda.md).
+
+Lambda MicroVM runs each build in its own isolated virtual machine, with fast start-up, Docker support, and build timeouts of up to 8 hours. For more information, see [Run builds on Lambda MicroVM compute](lambda-microvm.md).
 
 With the EC2 compute mode, you can run your builds with on-demand or reserved capacity fleets. For on-demand fleets, you can select pre-defined compute types such as `BUILD_GENERAL1_SMALL` or `BUILD_GENERAL1_LARGE`. For more information, see [About on-demand environment types](#environment.types). For reserved capacity fleets, you can select your compute configurations including vCPU, memory and disk space. After specifying the configurations, CodeBuild will choose a supported compute type that matches your requirements. For more information, see [About reserved capacity environment types](#environment-reserved-capacity.types).
 
@@ -670,6 +672,20 @@ AWS CodeBuild provides build environments with the following available memory a
 | Linux Lambda 8GB | BUILD\_LAMBDA\_8GB | LINUX\_LAMBDA\_CONTAINER | 8 GiB | 10 GB | 
 | Linux Lambda 10GB | BUILD\_LAMBDA\_10GB | LINUX\_LAMBDA\_CONTAINER | 10 GiB | 10 GB | 
 
+AWS CodeBuild provides build environments with the following available memory, vCPUs, and disk space for Lambda MicroVM compute mode. Each build runs at its base size and can scale up to 4 times the base vCPU and memory while it needs them. You pay for the base for the whole build, and for usage above the base only while your build uses it.
+
+
+| Environment computeType value | Environment type value | Base memory | Base vCPUs | Peak memory | Peak vCPUs | Max disk space | 
+| --- | --- | --- | --- | --- | --- | --- | 
+| BUILD\_MICROVM\_BASE\_512MB | ARM\_LAMBDA\_MICROVM | 0.5 GiB | 0.25 | 2 GiB | 1 | 10 GB | 
+| BUILD\_MICROVM\_BASE\_1GB | ARM\_LAMBDA\_MICROVM | 1 GiB | 0.5 | 4 GiB | 2 | 16 GB | 
+| BUILD\_MICROVM\_BASE\_2GB | ARM\_LAMBDA\_MICROVM | 2 GiB | 1 | 8 GiB | 4 | 32 GB | 
+| BUILD\_MICROVM\_BASE\_4GB | ARM\_LAMBDA\_MICROVM | 4 GiB | 2 | 16 GiB | 8 | 64 GB | 
+| BUILD\_MICROVM\_BASE\_8GB | ARM\_LAMBDA\_MICROVM | 8 GiB | 4 | 32 GiB | 16 | 128 GB | 
+
+**Note**  
+The `BUILD_MICROVM_*` compute types name the base memory, not the peak. For example, `BUILD_MICROVM_BASE_2GB` runs at 2 GiB and can scale up to 8 GiB. Lambda MicroVM compute supports only CodeBuild-managed images and a build timeout from 5 to 480 minutes. For more information, see [Run builds on Lambda MicroVM compute](lambda-microvm.md).
+
 When using other environment types, it is recommended that you use a cached image to reduce build times.
 
 The disk space listed for each build environment is available only in the directory specified by the `CODEBUILD_SRC_DIR` environment variable.
@@ -858,6 +874,28 @@ Some environment and compute types have Region availability limitations:
   + Asia Pacific (Tokyo)
   + Europe (Frankfurt)
   + Europe (Ireland)
+  + South America (São Paulo)
++ The compute mode Lambda MicroVM (`ARM_LAMBDA_MICROVM`) is only available in these Regions:
+  + US East (N. Virginia)
+  + US East (Ohio)
+  + US West (N. California)
+  + US West (Oregon)
+  + Asia Pacific (Hong Kong)
+  + Asia Pacific (Malaysia)
+  + Asia Pacific (Mumbai)
+  + Asia Pacific (Osaka)
+  + Asia Pacific (Seoul)
+  + Asia Pacific (Singapore)
+  + Asia Pacific (Sydney)
+  + Asia Pacific (Thailand)
+  + Asia Pacific (Tokyo)
+  + Canada (Central)
+  + Europe (Frankfurt)
+  + Europe (Ireland)
+  + Europe (London)
+  + Europe (Paris)
+  + Europe (Spain)
+  + Europe (Stockholm)
   + South America (São Paulo)
 + The compute mode `MAC_ARM` is only available in these Regions:
   + US East (N. Virginia)

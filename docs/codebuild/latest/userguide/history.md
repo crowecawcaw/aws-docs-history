@@ -7,6 +7,14 @@ The following table describes the important changes to the documentation since t
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [Updated content: CodeBuild agent](use-codebuild-agent.md) | The CodeBuild agent is now a multi-architecture image based on Amazon Linux 2023. The `latest` tag now supports both x86\_64 and ARM. | December 17, 2026 | 
+| [Updated content: Linux image runtimes](available-runtimes.md) | Added the Lambda MicroVM compute image runtimes. | December 16, 2026 | 
+| [Updated content: Lambda MicroVM compute](lambda.md) | Added links to Lambda MicroVM compute, which supports Docker, root access, and builds of up to 8 hours. | December 16, 2026 | 
+| [New content: Lambda MicroVM compute](lambda-microvm.md) | Added content for Lambda MicroVM compute. | December 16, 2026 | 
+| [New content: [Lambda MicroVM compute images](lambda-microvm-compute-images.md)](lambda-microvm-compute-images.md) | Added Lambda MicroVM compute images. | December 16, 2026 | 
+| [New compute mode: Lambda MicroVM](build-env-ref-compute-types.md) | CodeBuild now supports Lambda MicroVM compute. For more information, see [Run builds on Lambda MicroVM compute](https://docs.aws.amazon.com/codebuild/latest/userguide/lambda-microvm.html). | December 16, 2026 | 
+| [New compute mode: Lambda MicroVM](history.md) | CodeBuild now supports Lambda MicroVM compute, which runs each build in its own virtual machine. For more information, see [Run builds on Lambda MicroVM compute](https://docs.aws.amazon.com/codebuild/latest/userguide/lambda-microvm.html). | December 16, 2026 | 
+| [Updated content: [Lambda compute images](lambda-compute-images.md)](lambda-compute-images.md) | Removed deprecated Lambda compute images (.NET 6, .NET 8, Go 1.21, Go 1.24, Go 1.25, Node.js 18, Node.js 20, and Ruby 3.2) and added Go 1.26, Go 1.27, Node.js 26, Python 3.15, Ruby 3.3, and Ruby 4.0. | December 15, 2026 | 
 | [Updated content: [Deprecated CodeBuild images](deprecated-images.md)](build-env-ref-available.md) | Deprecated the Ubuntu 20.04 standard:5.0, Amazon Linux 2 x86\_64 standard:4.0 and Amazon Linux 2 AArch64 standard:2.0 images. | November 30, 2026 | 
 | [Updated content: Windows image runtimes](available-runtimes.md) | Updated the Windows runtime versions, added the Windows Server Core 2022 standard:1.0 image, and marked default versions. | November 12, 2026 | 
 | [Updated content: Runtime versions](runtime-versions.md) | Added golang 1.27, nodejs 26, python 3.15, and rust 1.99. Removed versions that are no longer available on the current Ubuntu and Amazon Linux standard images. | November 12, 2026 | 

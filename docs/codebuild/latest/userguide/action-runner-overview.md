@@ -16,6 +16,9 @@ For a more detailed procedure, see [Tutorial: Configure a CodeBuild-hosted GitHu
 
 This feature allows your GitHub Actions workflow jobs to get native integration with AWS, which provides security and convenience through features like IAM, AWS Secrets Manager integration, AWS CloudTrail, and Amazon VPC. You can access latest instance types, including ARM-based instances.
 
+**Tip**  
+For workflow jobs that run on ARM, consider Lambda MicroVM compute, which runs each job in its own virtual machine with fast start-up and Docker support. For more information about Lambda MicroVM compute, including its sizes and limitations, see [Run builds on Lambda MicroVM compute](lambda-microvm.md). For the labels that select it for a job, see [Compute images supported with the CodeBuild-hosted GitHub Actions runner](sample-github-action-runners-update-yaml.images.md).
+
 **Topics**
 + [About the CodeBuild-hosted GitHub Actions runner](action-runner-questions.md)
 + [Tutorial: Configure a CodeBuild-hosted GitHub Actions runner](action-runner.md)

@@ -277,6 +277,7 @@ CodeBuild overrides the `ENTRYPOINT` for custom Docker images.
 Do one of the following:  
 + To use EC2 compute, choose **EC2**. EC2 compute offers optimized flexibility during action runs.
 + To use Lambda compute, choose **Lambda**. Lambda compute offers optimized start-up speeds for your builds. Lambda supports faster builds due to a lower start-up latency. Lambda also automatically scales, so builds aren't waiting in queue to run. For more information, see [Run builds on AWS Lambda compute](lambda.md).
++ To use Lambda MicroVM compute, choose **Lambda MicroVM**, and then choose an **Instance size**. Each build runs in its own virtual machine, can run Docker, and can run for up to 8 hours. For more information, see [Run builds on Lambda MicroVM compute](lambda-microvm.md).
 
 **Service role**  
 Do one of the following:  

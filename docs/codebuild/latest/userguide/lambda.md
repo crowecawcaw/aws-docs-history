@@ -4,6 +4,8 @@
 
 AWS Lambda compute offers optimized start-up speeds for your builds. AWS Lambda supports faster builds due to a lower start-up latency. AWS Lambda also automatically scales, so builds aren't waiting in queue to run. However, there are some use cases that AWS Lambda does not support, and if they impact you, use the EC2 compute. For more information, see [Limitations of AWS Lambda compute](#lambda.limitations).
 
+To run builds that need Docker, root access, or more than 15 minutes, you can use Lambda MicroVM compute, which runs each build in its own virtual machine. For more information, see [Run builds on Lambda MicroVM compute](lambda-microvm.md).
+
 **Topics**
 + [Which tools and runtimes will be included in the curated runtime environment docker images which run on AWS Lambda?](#lambda.tools)
 + [What if the curated image doesn't include the tools I need?](#lambda.custom)
@@ -69,7 +71,7 @@ In CodeBuild, AWS Lambda compute is supported in the following AWS Regions: US E
 ## Limitations of AWS Lambda compute
 <a name="lambda.limitations"></a>
 
-There are some use-cases which AWS Lambda does not support, and if they impact you, use the EC2 compute:
+The following limitations apply to Lambda container compute (`LINUX_LAMBDA_CONTAINER` and `ARM_LAMBDA_CONTAINER`). They do not apply to Lambda MicroVM compute, which has its own limitations. For more information, see [Limitations of Lambda MicroVM compute](lambda-microvm.md#lambda-microvm.limitations). If a limitation affects you, use EC2 compute or Lambda MicroVM compute:
 + AWS Lambda doesn't support tools that require root permissions. For tools such as `yum` or `rpm`, use the EC2 compute type or other tools that don't require root permissions.
 + AWS Lambda doesn't support Docker builds or runs.
 + AWS Lambda doesn't support writing to files outside `/tmp`. The included package managers are configured to use the `/tmp` directory by default for downloading and referencing packages.

@@ -33,38 +33,84 @@ The following table contains the cached runtimes in each of the standard Linux i
 | Amazon Linux 2 x86\_64 standard:corretto8 | — | — | corretto8 (default) | — | — | — | — | — | 
 | Amazon Linux 2 x86\_64 standard:corretto11 | — | — | corretto11 (default) | — | — | — | — | — | 
 
-The following Amazon Linux 2 and Amazon Linux 2023 Lambda compute images are also available. Each Lambda image provides a single runtime.
+The following Amazon Linux 2 and Amazon Linux 2023 Lambda compute images are also available. Each Lambda image provides a single runtime. The image names in the following table link to their image definitions in the [CodeBuild Docker images](https://github.com/aws/aws-codebuild-docker-images) repository on the GitHub website.
 
 
 **Lambda compute image runtimes**  
 
 
 - **dotnet**
-  - **Version:** 6.0
-  - **Images:** Amazon Linux 2 x86\_64 Lambda standard:dotnet6<br />Amazon Linux 2 AArch64 Lambda standard:dotnet6
+  - **Version:** 10
+  - **Images:** [Amazon Linux 2023 x86\_64 Lambda standard:dotnet10](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/x86_64/dotnet10)<br />[Amazon Linux 2023 AArch64 Lambda standard:dotnet10](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/aarch64/dotnet10)
 
 - **golang**
-  - **Version:** 1.21 / **Images:** Amazon Linux 2 x86\_64 Lambda standard:go1.21<br />Amazon Linux 2 AArch64 Lambda standard:go1.21
-  - **Version:** 1.24 / **Images:** Amazon Linux 2023 x86\_64 Lambda standard:go1.24<br />Amazon Linux 2023 AArch64 Lambda standard:go1.24
+  - **Version:** 1.26 / **Images:** [Amazon Linux 2023 x86\_64 Lambda standard:go1.26](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/x86_64/go1.26)<br />[Amazon Linux 2023 AArch64 Lambda standard:go1.26](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/aarch64/go1.26)
+  - **Version:** 1.27 / **Images:** [Amazon Linux 2023 x86\_64 Lambda standard:go1.27](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/x86_64/go1.27)<br />[Amazon Linux 2023 AArch64 Lambda standard:go1.27](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/aarch64/go1.27)
 
 - **java**
-  - **Version:** corretto11 / **Images:** Amazon Linux 2 x86\_64 Lambda standard:corretto11<br />Amazon Linux 2 AArch64 Lambda standard:corretto11
-  - **Version:** corretto17 / **Images:** Amazon Linux 2 x86\_64 Lambda standard:corretto17<br />Amazon Linux 2 AArch64 Lambda standard:corretto17
-  - **Version:** corretto21 / **Images:** Amazon Linux 2 x86\_64 Lambda standard:corretto21<br />Amazon Linux 2 AArch64 Lambda standard:corretto21
+  - **Version:** corretto11 / **Images:** [Amazon Linux 2 x86\_64 Lambda standard:corretto11](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/x86_64/corretto11)<br />[Amazon Linux 2 AArch64 Lambda standard:corretto11](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/aarch64/corretto11)
+  - **Version:** corretto17 / **Images:** [Amazon Linux 2 x86\_64 Lambda standard:corretto17](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/x86_64/corretto17)<br />[Amazon Linux 2 AArch64 Lambda standard:corretto17](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/aarch64/corretto17)
+  - **Version:** corretto21 / **Images:** [Amazon Linux 2023 x86\_64 Lambda standard:corretto21](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/x86_64/corretto21)<br />[Amazon Linux 2023 AArch64 Lambda standard:corretto21](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/aarch64/corretto21)
+  - **Version:** corretto25 / **Images:** [Amazon Linux 2023 x86\_64 Lambda standard:corretto25](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/x86_64/corretto25)<br />[Amazon Linux 2023 AArch64 Lambda standard:corretto25](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/aarch64/corretto25)
 
 - **nodejs**
-  - **Version:** 18 / **Images:** Amazon Linux 2 x86\_64 Lambda standard:nodejs18<br />Amazon Linux 2 AArch64 Lambda standard:nodejs18
-  - **Version:** 20 / **Images:** Amazon Linux 2 x86\_64 Lambda standard:nodejs20<br />Amazon Linux 2 AArch64 Lambda standard:nodejs20
-  - **Version:** 22 / **Images:** Amazon Linux 2023 x86\_64 Lambda standard:nodejs22<br />Amazon Linux 2023 AArch64 Lambda standard:nodejs22
+  - **Version:** 22 / **Images:** [Amazon Linux 2023 x86\_64 Lambda standard:nodejs22](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/x86_64/nodejs22)<br />[Amazon Linux 2023 AArch64 Lambda standard:nodejs22](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/aarch64/nodejs22)
+  - **Version:** 24 / **Images:** [Amazon Linux 2023 x86\_64 Lambda standard:nodejs24](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/x86_64/nodejs24)<br />[Amazon Linux 2023 AArch64 Lambda standard:nodejs24](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/aarch64/nodejs24)
+  - **Version:** 26 / **Images:** [Amazon Linux 2023 x86\_64 Lambda standard:nodejs26](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/x86_64/nodejs26)<br />[Amazon Linux 2023 AArch64 Lambda standard:nodejs26](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/aarch64/nodejs26)
 
 - **python**
-  - **Version:** 3.11 / **Images:** Amazon Linux 2 x86\_64 Lambda standard:python3.11<br />Amazon Linux 2 AArch64 Lambda standard:python3.11
-  - **Version:** 3.12 / **Images:** Amazon Linux 2 x86\_64 Lambda standard:python3.12<br />Amazon Linux 2 AArch64 Lambda standard:python3.12
-  - **Version:** 3.13 / **Images:** Amazon Linux 2023 x86\_64 Lambda standard:python3.13<br />Amazon Linux 2023 AArch64 Lambda standard:python3.13
+  - **Version:** 3.11 / **Images:** [Amazon Linux 2 x86\_64 Lambda standard:python3.11](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/x86_64/python3.11)<br />[Amazon Linux 2 AArch64 Lambda standard:python3.11](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/aarch64/python3.11)
+  - **Version:** 3.12 / **Images:** [Amazon Linux 2023 x86\_64 Lambda standard:python3.12](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/x86_64/python3.12)<br />[Amazon Linux 2023 AArch64 Lambda standard:python3.12](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/aarch64/python3.12)
+  - **Version:** 3.13 / **Images:** [Amazon Linux 2023 x86\_64 Lambda standard:python3.13](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/x86_64/python3.13)<br />[Amazon Linux 2023 AArch64 Lambda standard:python3.13](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/aarch64/python3.13)
+  - **Version:** 3.14 / **Images:** [Amazon Linux 2023 x86\_64 Lambda standard:python3.14](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/x86_64/python3.14)<br />[Amazon Linux 2023 AArch64 Lambda standard:python3.14](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/aarch64/python3.14)
+  - **Version:** 3.15 / **Images:** [Amazon Linux 2023 x86\_64 Lambda standard:python3.15](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/x86_64/python3.15)<br />[Amazon Linux 2023 AArch64 Lambda standard:python3.15](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/aarch64/python3.15)
 
 - **ruby**
-  - **Version:** 3.2 / **Images:** Amazon Linux 2 x86\_64 Lambda standard:ruby3.2<br />Amazon Linux 2 AArch64 Lambda standard:ruby3.2
-  - **Version:** 3.4 / **Images:** Amazon Linux 2023 x86\_64 Lambda standard:ruby3.4<br />Amazon Linux 2023 AArch64 Lambda standard:ruby3.4
+  - **Version:** 3.3 / **Images:** [Amazon Linux 2023 x86\_64 Lambda standard:ruby3.3](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/x86_64/ruby3.3)<br />[Amazon Linux 2023 AArch64 Lambda standard:ruby3.3](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/aarch64/ruby3.3)
+  - **Version:** 3.4 / **Images:** [Amazon Linux 2023 x86\_64 Lambda standard:ruby3.4](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/x86_64/ruby3.4)<br />[Amazon Linux 2023 AArch64 Lambda standard:ruby3.4](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/aarch64/ruby3.4)
+  - **Version:** 4.0 / **Images:** [Amazon Linux 2023 x86\_64 Lambda standard:ruby4.0](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/x86_64/ruby4.0)<br />[Amazon Linux 2023 AArch64 Lambda standard:ruby4.0](https://github.com/aws/aws-codebuild-docker-images/tree/master/al-lambda/aarch64/ruby4.0)
+
+
+
+The following Amazon Linux 2023 Lambda MicroVM compute images are also available, for `aarch64` only. Each Lambda MicroVM image provides a single runtime.
+
+
+**Lambda MicroVM compute image runtimes**  
+
+
+- **dotnet**
+  - **Version:** 10
+  - **Image:** aws/codebuild/amazonlinux-aarch64-lambda-microvm-standard:dotnet10
+
+- **golang**
+  - **Version:** 1.26 / **Image:** aws/codebuild/amazonlinux-aarch64-lambda-microvm-standard:go1.26
+  - **Version:** 1.27 / **Image:** aws/codebuild/amazonlinux-aarch64-lambda-microvm-standard:go1.27
+
+- **java**
+  - **Version:** corretto11 / **Image:** aws/codebuild/amazonlinux-aarch64-lambda-microvm-standard:corretto11
+  - **Version:** corretto17 / **Image:** aws/codebuild/amazonlinux-aarch64-lambda-microvm-standard:corretto17
+  - **Version:** corretto21 / **Image:** aws/codebuild/amazonlinux-aarch64-lambda-microvm-standard:corretto21
+  - **Version:** corretto25 / **Image:** aws/codebuild/amazonlinux-aarch64-lambda-microvm-standard:corretto25
+
+- **nodejs**
+  - **Version:** 22 / **Image:** aws/codebuild/amazonlinux-aarch64-lambda-microvm-standard:nodejs22
+  - **Version:** 24 / **Image:** aws/codebuild/amazonlinux-aarch64-lambda-microvm-standard:nodejs24
+  - **Version:** 26 / **Image:** aws/codebuild/amazonlinux-aarch64-lambda-microvm-standard:nodejs26
+
+- **python**
+  - **Version:** 3.11 / **Image:** aws/codebuild/amazonlinux-aarch64-lambda-microvm-standard:python3.11
+  - **Version:** 3.12 / **Image:** aws/codebuild/amazonlinux-aarch64-lambda-microvm-standard:python3.12
+  - **Version:** 3.13 / **Image:** aws/codebuild/amazonlinux-aarch64-lambda-microvm-standard:python3.13
+  - **Version:** 3.14 / **Image:** aws/codebuild/amazonlinux-aarch64-lambda-microvm-standard:python3.14
+  - **Version:** 3.15 / **Image:** aws/codebuild/amazonlinux-aarch64-lambda-microvm-standard:python3.15
+
+- **ruby**
+  - **Version:** 3.4 / **Image:** aws/codebuild/amazonlinux-aarch64-lambda-microvm-standard:ruby3.4
+  - **Version:** 4.0 / **Image:** aws/codebuild/amazonlinux-aarch64-lambda-microvm-standard:ruby4.0
+
+- **rust**
+  - **Version:** 1.99
+  - **Image:** aws/codebuild/amazonlinux-aarch64-lambda-microvm-standard:rust1.99
 
 
 

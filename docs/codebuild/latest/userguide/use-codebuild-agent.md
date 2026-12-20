@@ -2,7 +2,7 @@
 
 # Run builds locally with the AWS CodeBuild agent
 
-You can use the AWS CodeBuild agent to run CodeBuild builds on a local machine. There are agents available for x86\_64 and ARM platforms.
+You can use the AWS CodeBuild agent to run CodeBuild builds on a local machine. The agent is a single multi-architecture image based on Amazon Linux 2023 that supports x86\_64 and ARM (arm64) hosts. Docker pulls the variant that matches your machine.
 
 You can also subscribe to receive notifications when new versions of the agent are published. 
 
@@ -48,33 +48,23 @@ You only need to set up the build image the first time you run the agent, or whe
 
 1. Download the CodeBuild agent.
 
-   To download the x86\_64 version of the agent, run the following command:
+   To download the agent for x86\_64 or ARM, run the following Docker command:
 
    ```
    $ docker pull public.ecr.aws/codebuild/local-builds:latest
    ```
 
-   To download the ARM version of the agent, run the following command:
-
-   ```
-   $ docker pull public.ecr.aws/codebuild/local-builds:aarch64
-   ```
+   The `aarch64` tag still points to the ARM image for existing scripts. Use the `latest` tag for both architectures.
 
 1. <a name="codebuild-agent-sha"></a>The CodeBuild agent is available from [https://gallery.ecr.aws/codebuild/local-builds](https://gallery.ecr.aws/codebuild/local-builds). 
 
-   The Secure Hash Algorithm (SHA) signature for the x86\_64 version of the agent is:
+   The multi-architecture `latest` image of the agent has the following Secure Hash Algorithm (SHA-256) signature:
 
    ```
-   sha256:ccb19bdd7af94e4dc761e4c58c267e9455c28ec68d938086b4dc1cf8fe6b0940
+   sha256:3dcbb345498ef39249e0680a41aa72c410c4f0895aa0ded5623664f8fd4d7111
    ```
 
-   The SHA signature for the ARM version of the agent is:
-
-   ```
-   sha256:7d7b5d35d2ac4e062ae7ba8c662ffed15229a52d09bd0d664a7816c439679192
-   ```
-
-   You can use the SHA to identify the version of the agent. To see the agent's SHA signature, run the following command and look for the SHA under `RepoDigests`: 
+   You can use the SHA to identify the version of the agent. To find the SHA, run the following command and look under `RepoDigests`. This value shows the digest of the multi-architecture image index.
 
    ```
    $ docker inspect public.ecr.aws/codebuild/local-builds:latest
@@ -94,21 +84,15 @@ You only need to set up the build image the first time you run the agent, or whe
    $ chmod +x codebuild_build.sh
    ```
 
-1. Run the `codebuild_build.sh` script and specify your container image and the output directory.
+1. Run the `codebuild_build.sh` script and specify your container image and the output directory. The following command works on both x86\_64 and ARM machines.
 
-   To run an x86\_64 build, run the following command:
+   In the following command, replace `{{<container-image>}}` with the name of a container image that matches the architecture of your machine. Replace `{{<output directory>}}` with the path to your output directory:
 
    ```
    $ ./codebuild_build.sh -i {{<container-image>}} -a {{<output directory>}}
    ```
 
-   To run an ARM build, run the following command:
-
-   ```
-   $ ./codebuild_build.sh -i {{<container-image>}} -a {{<output directory>}} -l public.ecr.aws/codebuild/local-builds:aarch64
-   ```
-
-   Replace {{<container-image>}} with the name of the container image, such as `aws/codebuild/standard:8.0` or `public.ecr.aws/codebuild/amazonlinux-x86_64-standard:6.0`.
+   On x86\_64, use an image such as `aws/codebuild/standard:8.0` or `public.ecr.aws/codebuild/amazonlinux-x86_64-standard:6.0`. On ARM, use an image such as `public.ecr.aws/codebuild/amazonlinux-aarch64-standard:3.0`.
 
    The script launches the build image and runs the build on the project in the current directory. To specify the location of the build project, add the `-s {{<build project directory>}}` option to the script command.
 

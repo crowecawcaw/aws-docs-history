@@ -71,7 +71,7 @@ Quotas for the maximum number of concurrent running builds vary, depending on th
 | Length of a build project name | 2 to 150 characters, inclusive | 
 | Maximum length of a build project description | 255 characters | 
 | Maximum number of reports you can add to a project | 5 | 
-| Number of minutes you can specify in a build project for the build timeout of all related builds | 5 to 2160 (36 hours) | 
+| Number of minutes you can specify in a build project for the build timeout of all related builds | 5 to 2160 (36 hours). For Lambda MicroVM compute, 5 to 480 (8 hours). | 
 
 ### Builds
 <a name="limits-builds"></a>
@@ -81,7 +81,7 @@ Quotas for the maximum number of concurrent running builds vary, depending on th
 | Resource | Default | 
 | --- | --- | 
 | Maximum time the history of a build is retained | 1 year | 
-| Number of minutes you can specify for the build timeout of a single build | 5 to 2160 (36 hours) | 
+| Number of minutes you can specify for the build timeout of a single build | 5 to 2160 (36 hours). For Lambda MicroVM compute, 5 to 480 (8 hours). | 
 
 ### Compute fleets
 <a name="fleet-limits"></a>

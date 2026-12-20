@@ -79,13 +79,22 @@ In addition, you can override your Lambda environment settings by using the foll
 <a name="lambda.supported-images"></a>
 <table>
 <thead>
-  <tr><th>Environment type</th><th>Runtime version</th><th>Instance size</th><th></th><th></th><th></th></tr>
+  <tr><th>Environment type</th><th>Runtime version</th><th>Instance size</th></tr>
 </thead>
 <tbody>
-  <tr><td><code>linux-lambda</code></td><td rowspan="2"><code>dotnet6</code><br /><code>go1.21</code><br /><code>corretto11</code><br /><code>corretto17</code><br /><code>corretto21</code><br /><code>nodejs18</code><br /><code>nodejs20</code><br /><code>python3.11</code><br /><code>python3.12</code><br /><code>ruby3.2</code></td><td rowspan="2"><code>1GB</code><br /><code>2GB</code><br /><code>4GB</code><br /><code>8GB</code><br /><code>10GB</code></td><td></td><td></td><td></td></tr>
-  <tr><td><code>arm-lambda</code></td><td></td><td></td><td></td></tr>
+  <tr><td><code>linux-lambda</code></td><td rowspan="2"><code>dotnet10</code><br /><code>go1.26</code><br /><code>go1.27</code><br /><code>corretto11</code><br /><code>corretto17</code><br /><code>corretto21</code><br /><code>corretto25</code><br /><code>nodejs22</code><br /><code>nodejs24</code><br /><code>nodejs26</code><br /><code>python3.11</code><br /><code>python3.12</code><br /><code>python3.13</code><br /><code>python3.14</code><br /><code>python3.15</code><br /><code>ruby3.3</code><br /><code>ruby3.4</code><br /><code>ruby4.0</code></td><td rowspan="2"><code>1GB</code><br /><code>2GB</code><br /><code>4GB</code><br /><code>8GB</code><br /><code>10GB</code></td></tr>
+  <tr><td><code>arm-lambda</code></td></tr>
 </tbody>
 </table>
 
+
+You can also override your Lambda MicroVM environment settings by using the following values. The instance sizes in this table are distinct from the instance sizes in the preceding Lambda table. CodeBuild supports the following Lambda MicroVM compute images:
+
+
+| Environment type | Image identifier | Instance size | Platform | Resolved image | Definition | 
+| --- | --- | --- | --- | --- | --- | 
+| `arm-microvm` | `corretto11`<br />`corretto17`<br />`corretto21`<br />`corretto25`<br />`dotnet10`<br />`go1.26`<br />`go1.27`<br />`nodejs22`<br />`nodejs24`<br />`nodejs26`<br />`python3.11`<br />`python3.12`<br />`python3.13`<br />`python3.14`<br />`python3.15`<br />`ruby3.4`<br />`ruby4.0`<br />`rust1.99` | `microvm-base-512mb`<br />`microvm-base-1gb`<br />`microvm-base-2gb`<br />`microvm-base-4gb`<br />`microvm-base-8gb` | Amazon Linux 2023 | aws/codebuild/amazonlinux-aarch64-lambda-microvm-standard:{{<image-identifier>}} | None | 
+
+Each Lambda MicroVM instance size names the base memory of a compute type, for example `microvm-base-2gb` is `BUILD_MICROVM_BASE_2GB`. For more information, see [Run builds on Lambda MicroVM compute](lambda-microvm.md).
 
 For more information, see [Build environment compute modes and types](build-env-ref-compute-types.md) and [Docker images provided by CodeBuild](build-env-ref-available.md).

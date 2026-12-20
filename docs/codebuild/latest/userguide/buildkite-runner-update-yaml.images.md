@@ -79,11 +79,11 @@ In addition, you can override your Lambda environment settings by using the foll
 
 <table>
 <thead>
-  <tr><th>Environment type</th><th>Image identifier</th><th>Instance size</th><th></th><th></th><th></th></tr>
+  <tr><th>Environment type</th><th>Image identifier</th><th>Instance size</th></tr>
 </thead>
 <tbody>
-  <tr><td> <code>linux-lambda</code> </td><td rowspan="2"> <code>dotnet6</code> <br /> <code>go1.21</code> <br /> <code>corretto11</code> <br /> <code>corretto17</code> <br /> <code>corretto21</code> <br /> <code>nodejs18</code> <br /> <code>nodejs20</code> <br /> <code>python3.11</code> <br /> <code>python3.12</code> <br /> <code>ruby3.2</code> </td><td rowspan="2"> <code>1GB</code> <br /> <code>2GB</code> <br /> <code>4GB</code> <br /> <code>8GB</code> <br /> <code>10GB</code> </td><td></td><td></td><td></td></tr>
-  <tr><td> <code>arm-lambda</code> </td><td></td><td></td><td></td></tr>
+  <tr><td> <code>linux-lambda</code> </td><td rowspan="2"> <code>dotnet10</code> <br /> <code>go1.26</code> <br /> <code>go1.27</code> <br /> <code>corretto11</code> <br /> <code>corretto17</code> <br /> <code>corretto21</code> <br /> <code>corretto25</code> <br /> <code>nodejs22</code> <br /> <code>nodejs24</code> <br /> <code>nodejs26</code> <br /> <code>python3.11</code> <br /> <code>python3.12</code> <br /> <code>python3.13</code> <br /> <code>python3.14</code> <br /> <code>python3.15</code> <br /> <code>ruby3.3</code> <br /> <code>ruby3.4</code> <br /> <code>ruby4.0</code> </td><td rowspan="2"> <code>1GB</code> <br /> <code>2GB</code> <br /> <code>4GB</code> <br /> <code>8GB</code> <br /> <code>10GB</code> </td></tr>
+  <tr><td> <code>arm-lambda</code> </td></tr>
 </tbody>
 </table>
 

@@ -21,6 +21,7 @@ You can perform these tasks when working with builds:
 **Topics**
 + [Run AWS CodeBuild builds manually](run-build.md)
 + [Run builds on AWS Lambda compute](lambda.md)
++ [Run builds on Lambda MicroVM compute](lambda-microvm.md)
 + [Run builds on reserved capacity fleets](fleets.md)
 + [Run builds in batches](batch-build.md)
 + [Execute parallel tests in batch builds](parallel-test.md)
