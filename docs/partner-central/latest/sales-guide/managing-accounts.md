@@ -23,7 +23,7 @@ The **Account Mapping** page has four tabs:
 ## Prerequisites
 <a name="accounts-prerequisites"></a>
 
-Only eligible partners can import accounts and view match results. If your organization isn't eligible, the **Account Mapping** page shows **Not eligible for account mapping**. To check your organization's status, contact your partner development manager.
+Your organization must be ACE eligible to import accounts and view match results. If your organization isn't ACE eligible, the **Account Mapping** page shows **Not eligible for account mapping**. To check your organization's status, contact your partner development manager.
 
 Your AWS Identity and Access Management (IAM) user or role needs permission to use Account Mapping. The `AWSPartnerCentralOpportunityManagement` and `AWSPartnerCentralFullAccess` managed policies grant these permissions.
 

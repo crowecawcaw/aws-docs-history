@@ -459,13 +459,22 @@ These fields accept only values from a fixed list (the second tab of each templa
 ## Required permissions
 <a name="bulk-actions-permissions"></a>
 
-The `AWSPartnerCentralOpportunityManagement` and `AWSPartnerCentralFullAccess` managed policies include the actions that bulk opportunity jobs use. If your IAM users or roles use a custom policy instead, your administrator must add these actions:
+This topic lists the AWS Identity and Access Management (IAM) permissions that you need to start and track bulk jobs and to upload your CSV file. With the `AWSPartnerCentralOpportunityManagement` and `AWSPartnerCentralFullAccess` managed policies, you already have them. If your IAM users or roles use a custom policy instead, your administrator must add the following actions to start and track bulk jobs:
 + `partnercentral:StartOpportunityBulkJob`
 + `partnercentral:ListOpportunityBulkJobs`
 + `partnercentral:ListOpportunityBulkJobResults`
 + `partnercentral:GetOpportunityBulkJobReportUrl`
 
-To add the actions to a custom policy, use Option 1 or Option 2.
+When you submit a bulk file in the console, you upload the file to an AWS Partner Central staging bucket by using your own credentials. To upload the file and create the bulk job, your administrator must also allow the following action on your account's folder in the staging bucket:
++ `s3:PutObject` on `arn:aws:s3:::aws-partner-central-marketplace-ephemeral-writeonly-files/${aws:PrincipalAccount}/*`
+
+Without this action, the upload fails with an `AccessDenied` error and the bulk job isn't created. To resolve an `AccessDenied` error that continues after your administrator adds this permission, take these steps:
+
+1. Verify that the resource ARN matches exactly.
+
+1. Check that no policy, service control policy, or permissions boundary denies `s3:PutObject` on the resource.
+
+To add the permissions to a custom policy, use Option 1 or Option 2.
 
 ### Add the permissions to a policy
 <a name="bulk-actions-add-permissions"></a>
@@ -481,22 +490,30 @@ To add the actions to a custom policy, use Option 1 or Option 2.
    ```json
    {
      "Version": "2012-10-17",
-     "Statement": [{
-       "Sid": "PartnerCentralBulkOpportunities",
-       "Effect": "Allow",
-       "Action": [
-         "partnercentral:StartOpportunityBulkJob",
-         "partnercentral:ListOpportunityBulkJobs",
-         "partnercentral:ListOpportunityBulkJobResults",
-         "partnercentral:GetOpportunityBulkJobReportUrl"
-       ],
-       "Resource": "*",
-       "Condition": {
-         "StringEquals": {
-           "partnercentral:Catalog": ["AWS"]
+     "Statement": [
+       {
+         "Sid": "PartnerCentralBulkOpportunities",
+         "Effect": "Allow",
+         "Action": [
+           "partnercentral:StartOpportunityBulkJob",
+           "partnercentral:ListOpportunityBulkJobs",
+           "partnercentral:ListOpportunityBulkJobResults",
+           "partnercentral:GetOpportunityBulkJobReportUrl"
+         ],
+         "Resource": "*",
+         "Condition": {
+           "StringEquals": {
+             "partnercentral:Catalog": ["AWS"]
+           }
          }
+       },
+       {
+         "Sid": "PartnerCentralBulkFileUpload",
+         "Effect": "Allow",
+         "Action": "s3:PutObject",
+         "Resource": "arn:aws:s3:::aws-partner-central-marketplace-ephemeral-writeonly-files/${aws:PrincipalAccount}/*"
        }
-     }]
+     ]
    }
    ```
 
@@ -518,6 +535,8 @@ To add the actions to a custom policy, use Option 1 or Option 2.
 
 1. Choose **Edit**, then choose the **JSON** tab.
 
-1. Add the four actions to the **Action** list of an **Allow** statement.
+1. Add the four `partnercentral` actions to the **Action** list of an **Allow** statement.
+
+1. Add an **Allow** statement for `s3:PutObject` on `arn:aws:s3:::aws-partner-central-marketplace-ephemeral-writeonly-files/${aws:PrincipalAccount}/*`.
 
 1. Choose **Next**, and then choose **Save changes**.
