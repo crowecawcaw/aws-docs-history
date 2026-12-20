@@ -30,7 +30,7 @@ The following steps describe the architecture:
 
 1. Notify users on confidence level through [Amazon Simple Notification Service](https://docs.aws.amazon.com/sns/latest/dg/) (Amazon SNS). If the minimum confidence threshold is not met, the user provides input to label undetected data.
 
-1. Store final results in Amazon S3 for [Quick](https://docs.aws.amazon.com/quicksight/latest/user/welcome.html) visualization. Write results back to the manufacturing execution system (MES) on the shop floor.
+1. Store final results in Amazon S3 for [Quick](https://docs.aws.amazon.com/quick/latest/userguide/) visualization. Write results back to the manufacturing execution system (MES) on the shop floor.
 
 ## Further reading
 <a name="ipd-further-reading"></a>
