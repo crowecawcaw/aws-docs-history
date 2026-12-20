@@ -9,8 +9,6 @@ Trusted Advisor sends service events directly to EventBridge, as well as via AWS
 
 Trusted Advisor sends the following events directly to EventBridge: 
 + Trusted Advisor Check Item Refresh Notification
-+ Trusted Advisor Pursuit Weekly Digest
-+ Trusted Advisor Pursuit Daily Digest
 
 *Delivery type*: [ Best effort ](event-delivery-level.md) 
 

@@ -209,7 +209,6 @@ The availability of AWS services, and the events each service sends, may differ 
 | [User subscriptions in AWS License Manager](events-ref-license-manager-user-subscriptions.md) | aws.license-manager-user-subscriptions | license-manager-user-subscriptions.amazonaws.com | 
 | [Amazon Lightsail](events-ref-lightsail.md) | aws.lightsail | lightsail.amazonaws.com | 
 | [Amazon Location Service](events-ref-geo.md) | aws.geo | geo.amazonaws.com | 
-| [Amazon Lookout for Equipment](events-ref-lookoutequipment.md) | aws.lookoutequipment | lookoutequipment.amazonaws.com | 
 | [Amazon Lookout for Vision](events-ref-lookoutvision.md) | aws.lookoutvision | lookoutvision.amazonaws.com | 
 | [Amazon MQ](events-ref-amazonmq.md) | aws.amazonmq | amazonmq.amazonaws.com | 
 | [Amazon Machine Learning](events-ref-machinelearning.md) | aws.machinelearning | machinelearning.amazonaws.com | 

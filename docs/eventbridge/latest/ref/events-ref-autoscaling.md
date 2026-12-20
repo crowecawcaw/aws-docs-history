@@ -12,8 +12,6 @@ Auto Scaling sends the following events directly to EventBridge:
 + EC2 Instance Launch Unsuccessful
 + EC2 Instance Terminate Successful
 + EC2 Instance Terminate Unsuccessful
-+ EC2 Instance Detach Successful
-+ EC2 Instance Detach Unsuccessful
 + EC2 Instance-launch Lifecycle Action
 + EC2 Instance-terminate Lifecycle Action
 + EC2 Auto Scaling Instance Refresh Checkpoint Reached
