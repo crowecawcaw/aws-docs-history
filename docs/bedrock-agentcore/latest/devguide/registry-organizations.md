@@ -74,7 +74,7 @@ Sign in to the management account, enable trusted access for auto-detection, and
 
 **Important**  
 The AWS Agent Registry service-linked role (`AWSServiceRoleForAgentRegistry`) must exist in the **management account** before an organization-scoped registry can be created — including when the registry is created by the delegated administrator rather than the management account. Enabling trusted access from the AWS Agent Registry console creates this role for you. If you set up with the AWS CLI or API, create it explicitly with the second command below.  
-If the organization-scoped registry is encrypted with a customer managed key, the service-linked role must *also* exist in the **registry administrator** account (typically the delegated administrator) before `CreateRegistry` is called. The KMS key policy in that account names the service-linked role as a principal, and IAM rejects any key policy that references a principal that does not yet exist. Enabling trusted access provisions the role in the registry administrator account through ASLRP, but propagation can be briefly delayed — until the role lands there, `CreateRegistry` fails against the KMS key policy. To avoid this race, have the registry administrator account create the role directly with `aws iam create-service-linked-role --aws-service-name agent-registry.amazonaws.com`.  
+If the organization-scoped registry is encrypted with a customer managed key, the service-linked role must *also* exist in the **registry administrator** account (typically the delegated administrator) before `CreateRegistry` is called. The KMS key policy in that account names the service-linked role as a principal, and AWS KMS rejects any key policy that references a principal that does not yet exist. Enabling trusted access creates the service-linked role in the registry administrator account, but propagation can be briefly delayed — until the role lands there, `CreateRegistry` fails against the KMS key policy. To avoid this race, have the registry administrator account create the role directly with `aws iam create-service-linked-role --aws-service-name agent-registry.amazonaws.com`.  
 Organization-scoped registries that do not use a customer managed key don’t need this extra step — `CreateRegistry` creates the service-linked role in the registry administrator account if it isn’t already there.
 
  **Console** 
@@ -205,7 +205,9 @@ aws organizations disable-aws-service-access \
   --service-principal agent-registry.amazonaws.com
 ```
 
-Disabling trusted access, or deregistering a delegated administrator that owns the registry, also sets the registry’s `autoDetectionConfiguration.enabled` to `false` and its `autoDetection.status` to `INACTIVE`. The status reason shows "Trusted access was disabled for the organization."
+If you disable trusted access, or deregister a delegated administrator that owns the registry, AWS Agent Registry also sets the registry’s `autoDetection.configuration.enabled` to `false` and its `autoDetection.status` to `INACTIVE`.
+
+The status reason is "Trusted access was disabled for the organization." or "The registry’s delegated administrator account was deregistered."
 
 **Important**  
 If you re-enable trusted access after disabling it, auto-detection does not resume automatically. You must manually update the registry’s auto-detection configuration to set `enabled` back to `true`.

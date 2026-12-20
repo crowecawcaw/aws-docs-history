@@ -8,7 +8,7 @@ AgentCore Runtime supports two categories of file system configurations:
 +  **Managed storage** – Service-managed storage where AgentCore handles all storage operations. There are two managed types, one for each compute type:
   +  **Session storage (Preview)** – Per-session storage on microVM runtimes that persists across stop/resume cycles. Isolated per session. No VPC required.
   +  **Capacity provider volumes** – Amazon EBS volumes on Instances runtimes, defined on the capacity provider and mounted by logical name. Persist across session stop/resume.
-+  **Bring-your-own file system** – Attach your own Amazon S3 Files (S3 Files) or Amazon Elastic File System (Amazon EFS) access points, or mount your own Amazon S3 bucket, directly to your agent runtime. Amazon S3 Files and Amazon EFS access points support VPC mode, or PUBLIC mode (Preview) on platform version V2. Shared across sessions and agents, or scoped to each session with an S3 bucket prefix. Available on microVM runtimes.
++  **Bring-your-own file system** – Attach your own Amazon S3 Files (S3 Files) or Amazon Elastic File System (Amazon EFS) access points, or mount your own Amazon S3 bucket, directly to your agent runtime. Amazon S3 Files and Amazon EFS access points support VPC mode, or PUBLIC mode on platform version V2. Shared across sessions and agents, or scoped to each session with an S3 bucket prefix. Available on microVM runtimes.
 
 The managed type depends on your runtime’s compute type. Use session storage on microVM runtimes and capacity provider volumes on Instances runtimes. On microVM runtimes, you can combine session storage with bring-your-own file systems on a single agent runtime (up to 5 total configurations).
 
@@ -24,8 +24,8 @@ The following table compares the available file system configuration types.
 | --- | --- | --- | --- | --- | --- | --- | 
 | Managed | Session storage (Preview) | Per-session | Survives stop/resume; 14-day idle expiry; resets on version update | microVM only | No | Scratch space, installed packages, code, project files, agent state | 
 | Managed | Capacity provider volume | Per-session | Survives stop/resume; retained until you delete the session | Instances only | Yes (configured on the capacity provider) | Scratch space, workspace files, caches, and checkpoints for long-running Instances sessions | 
-| BYO | Amazon S3 Files | Shared – multiple sessions and agents access the same data | Customer-managed (permanent, syncs to S3 bucket) | microVM | VPC, or PUBLIC on V2 (Preview) | Datasets accessible through both standard file operations and S3 APIs | 
-| BYO | Amazon EFS | Shared – multiple sessions and agents access the same data | Customer-managed (permanent until you delete it) | microVM | VPC, or PUBLIC on V2 (Preview) | Shared tool libraries, model weights, read-write multi-agent collaboration | 
+| BYO | Amazon S3 Files | Shared – multiple sessions and agents access the same data | Customer-managed (permanent, syncs to S3 bucket) | microVM | VPC, or PUBLIC on V2 | Datasets accessible through both standard file operations and S3 APIs | 
+| BYO | Amazon EFS | Shared – multiple sessions and agents access the same data | Customer-managed (permanent until you delete it) | microVM | VPC, or PUBLIC on V2 | Shared tool libraries, model weights, read-write multi-agent collaboration | 
 | BYO | Amazon S3 bucket | Shared, or per-session with a `{runtimeSessionId}` prefix | Customer-managed (objects stay in your bucket) | microVM (platform version V2) | No | Datasets, generated reports and artifacts, per-session working files | 
 
 ## Quick start
@@ -64,12 +64,12 @@ For the full walkthrough, see [Get started with Instances using the AWS CLI](run
 ### Bring-your-own file system
 <a name="_bring_your_own_file_system"></a>
 
-#### Use an EFS or S3 Files access point in PUBLIC mode (Preview)
-<a name="_use_an_efs_or_s3_files_access_point_in_public_mode_preview"></a>
+#### Use an EFS or S3 Files access point in PUBLIC mode
+<a name="_use_an_efs_or_s3_files_access_point_in_public_mode"></a>
 
-Use PUBLIC mode (Preview) on a platform version V2 microVM runtime when you want to mount an EFS or S3 Files access point without configuring customer VPC networking. Create the access point in the same AWS account and Region as the agent runtime. Before the first invoke, verify that the execution role has the EFS or S3 Files endpoint permissions and that any file system resource policy allows endpoint access.
+Use PUBLIC mode on a platform version V2 microVM runtime when you want to mount an EFS or S3 Files access point without configuring customer VPC networking. Create the access point in the same AWS account and Region as the agent runtime. Before the first invoke, verify that the execution role has the EFS or S3 Files endpoint permissions and that any file system resource policy allows endpoint access.
 
-This preview is available through the AWS SDKs in supported commercial AWS Regions. It isn’t available in AWS China Regions.
+This capability is available through the AWS SDKs in supported commercial AWS Regions. It isn’t available in AWS China Regions.
 
 1. Create the access point in the same AWS Region and account as the agent runtime.
 
@@ -122,7 +122,7 @@ PUBLIC mode does not require customer subnets, security groups, mount targets, o
 
 1. Invoke the agent with a `--runtime-session-id`. Files that the session writes to `/mnt/data` are stored under `sessions/<runtimeSessionId>/` in your bucket.
 
-S3 Files and EFS access points use VPC mode or PUBLIC mode (Preview) on platform version V2. An S3 bucket mount works in public or VPC network mode.
+S3 Files and EFS access points use VPC mode or PUBLIC mode on platform version V2. An S3 bucket mount works in public or VPC network mode.
 
 ## How each type works
 <a name="_how_each_type_works"></a>
@@ -185,8 +185,8 @@ When you configure an EFS access point, the following sequence occurs:
 + Close-to-open consistency
 + Max file size: 47.9 TiB; max directory depth: 1,000 levels
 
-#### PUBLIC mount flow (Preview)
-<a name="_public_mount_flow_preview"></a>
+#### PUBLIC mount flow
+<a name="_public_mount_flow"></a>
 
 When you configure an EFS or S3 Files access point on a PUBLIC V2 runtime, AgentCore Runtime mounts the access point through the regional endpoint before it invokes your agent. The mount uses TLS and the execution role. You configure the same access point ARN and mount path as VPC mode.
 
@@ -299,7 +299,7 @@ S3 Files and EFS access points support two connection modes on microVM runtimes.
 | Mode | Use when | Customer setup | 
 | --- | --- | --- | 
 | VPC | Your agent needs private connectivity to the file system. | Configure VPC subnets, security groups, mount targets, Availability Zone alignment, and DNS. | 
-| PUBLIC, platform version V2 (Preview) | You want to mount the file system without configuring customer VPC networking. | Set `platformVersion` to `V2` and `networkMode` to `PUBLIC`. Grant the execution role the EFS or S3 Files endpoint permissions and allow endpoint access in any file system resource policy. | 
+| PUBLIC, platform version V2 | You want to mount the file system without configuring customer VPC networking. | Set `platformVersion` to `V2` and `networkMode` to `PUBLIC`. Grant the execution role the EFS or S3 Files endpoint permissions and allow endpoint access in any file system resource policy. | 
 
 An S3 bucket mount works in public or VPC network mode. For VPC requirements, see [Bring-your-own file system networking in VPC mode](#file-system-mount-networking-requirements).
 
@@ -309,7 +309,7 @@ An S3 bucket mount works in public or VPC network mode. For VPC requirements, se
 Your agent runtime execution role must include permissions to validate and mount the file system.
 
 
-| Service | VPC mode | PUBLIC mode on V2 (Preview) | 
+| Service | VPC mode | PUBLIC mode on V2 | 
 | --- | --- | --- | 
 | S3 Files |  `s3files:GetAccessPoint`, `s3files:ClientMount`, and optional `s3files:ClientWrite`. |  `s3files:GetAccessPoint`, `s3files:CreateMountSession`, `s3files:ClientMount`, and `s3files-endpoint:ClientMount`. For writable mounts, also add `s3files:ClientWrite` and `s3files-endpoint:ClientWrite`. | 
 | Amazon EFS |  `elasticfilesystem:DescribeAccessPoints`, `elasticfilesystem:ClientMount`, and optional `elasticfilesystem:ClientWrite`. |  `elasticfilesystem:DescribeAccessPoints`, `elasticfilesystem:CreateMountSession`, `elasticfilesystem:ClientMount`, and `elasticfilesystem-endpoint:ClientMount`. For writable mounts, also add `elasticfilesystem:ClientWrite` and `elasticfilesystem-endpoint:ClientWrite`. | 
@@ -395,7 +395,7 @@ The following sections show how to configure each file system type.
 ### Configure an Amazon S3 Files access point
 <a name="_configure_an_amazon_s3_files_access_point"></a>
 
-To configure an S3 Files access point, specify the access point ARN and mount path in `filesystemConfigurations`. Use the following VPC configuration for VPC mode. For PUBLIC mode (Preview), use platform version V2 and replace the network configuration with `{"networkMode": "PUBLIC"}`; the access point configuration and mount path do not change.
+To configure an S3 Files access point, specify the access point ARN and mount path in `filesystemConfigurations`. Use the following VPC configuration for VPC mode. For PUBLIC mode, use platform version V2 and replace the network configuration with `{"networkMode": "PUBLIC"}`; the access point configuration and mount path do not change.
 
 **Example**  
 
@@ -458,12 +458,12 @@ To configure an S3 Files access point, specify the access point ARN and mount pa
    )
    ```
 
-For PUBLIC mode (Preview), keep the access point configuration and set `platformVersion="V2"` and `networkConfiguration={"networkMode": "PUBLIC"}`.
+For PUBLIC mode, keep the access point configuration and set `platformVersion="V2"` and `networkConfiguration={"networkMode": "PUBLIC"}`.
 
 ### Configure an Amazon EFS access point
 <a name="_configure_an_amazon_efs_access_point"></a>
 
-To configure an EFS access point, specify the access point ARN and mount path in `filesystemConfigurations`. Use the VPC configuration below for VPC mode. For PUBLIC mode (Preview), use platform version V2 and replace the network configuration with `{"networkMode": "PUBLIC"}`; the access point configuration and mount path do not change.
+To configure an EFS access point, specify the access point ARN and mount path in `filesystemConfigurations`. Use the VPC configuration below for VPC mode. For PUBLIC mode, use platform version V2 and replace the network configuration with `{"networkMode": "PUBLIC"}`; the access point configuration and mount path do not change.
 
 **Example**  
 
@@ -526,7 +526,7 @@ To configure an EFS access point, specify the access point ARN and mount path in
    )
    ```
 
-For PUBLIC mode (Preview), keep the access point configuration and set `platformVersion="V2"` and `networkConfiguration={"networkMode": "PUBLIC"}`.
+For PUBLIC mode, keep the access point configuration and set `platformVersion="V2"` and `networkConfiguration={"networkMode": "PUBLIC"}`.
 
 ### Configure an Amazon S3 bucket mount
 <a name="configure-s3-bucket-mount"></a>
@@ -1134,8 +1134,8 @@ For more information, see [Gateway endpoints for Amazon S3](https://docs.aws.ama
 **Important**  
 Cross-account VPC configurations are not supported. The file system resources (file system, access points, mount targets) and the agent runtime must be in the same AWS account and VPC.
 
-#### PUBLIC mode (Preview)
-<a name="_public_mode_preview"></a>
+#### PUBLIC mode
+<a name="_public_mode"></a>
 
 PUBLIC mode on platform version V2 does not require customer VPC networking. You do not configure subnets, security groups, mount targets, Availability Zone alignment, or mount-target DNS.
 

@@ -14,6 +14,7 @@ Adding an HTTP passthrough target to your gateway is useful when you want to:
 + [Target configuration](#gateway-target-http-passthrough-config)
 + [Creating an HTTP passthrough target](#gateway-target-http-passthrough-create)
 + [Invoking an HTTP passthrough target](#gateway-target-http-passthrough-invoke)
++ [OAuth discovery for MCP clients](#gateway-target-http-passthrough-oauth-discovery)
 + [Supported HTTP methods](#gateway-target-http-passthrough-methods)
 + [Outbound authorization](#gateway-target-http-passthrough-auth)
 
@@ -350,6 +351,30 @@ curl -X POST https://gateway-id.gateway.bedrock-agentcore.us-west-2.amazonaws.co
     -H "Authorization: Bearer <token>" \
     -d '{"jsonrpc": "2.0", "id": 1, "method": "tools/list"}'
 ```
+
+## OAuth discovery for MCP clients
+<a name="gateway-target-http-passthrough-oauth-discovery"></a>
+
+When you connect a Model Context Protocol (MCP) client to a gateway, the client reads the [OAuth Protected Resource Metadata (PRM)](https://datatracker.ietf.org/doc/html/rfc9728) document for the URL to discover how to authenticate. On a gateway with a `CUSTOM_JWT` authorizer, the gateway serves a PRM document for each passthrough path. You can connect your MCP client to `https://{gatewayId}.gateway.bedrock-agentcore.{region}.amazonaws.com/{targetName}/mcp`, complete OAuth discovery, and sign in.
++  **401 response** – When a request to a passthrough target has no valid token, the `WWW-Authenticate` header points `resource_metadata` at the PRM document for the request path. For example, a request to `/slack-mcp/mcp` returns `resource_metadata="https://{gatewayId}.gateway.bedrock-agentcore.{region}.amazonaws.com/.well-known/oauth-protected-resource/slack-mcp/mcp"`.
++  **PRM document** – `GET /.well-known/oauth-protected-resource/{targetName}/{path}` returns `resource` set to `https://{host}/{targetName}/{path}`, with the same `authorization_servers` and scopes as the gateway’s root PRM document. If you configure a domain override, `{host}` is the selected public domain. For more information, see [Advertise a custom domain for gateways behind a proxy](gateway-inbound-auth.md#gateway-inbound-auth-jwt-domain-override).
+
+ **Example: Fetch the PRM document for the slack-mcp target** 
+
+```bash
+curl https://gateway-id.gateway.bedrock-agentcore.us-west-2.amazonaws.com/.well-known/oauth-protected-resource/slack-mcp/mcp
+{
+  "resource": "https://gateway-id.gateway.bedrock-agentcore.us-west-2.amazonaws.com/slack-mcp/mcp",
+  "authorization_servers": ["https://your-idp.example.com"]
+}
+```
+
+The gateway returns the same PRM content for every path, and does not check whether the path matches a target. If no target serves the path, discovery succeeds and the call to the path fails.
+
+Gateways with other authorizer types, such as `AWS_IAM` or `NONE`, don’t serve per-path PRM documents.
+
+**Note**  
+If your MCP client follows the MCP authorization specification, it sends the target URL as its [resource indicator](https://datatracker.ietf.org/doc/html/rfc8707). If your identity provider sets the token audience from the resource indicator and you configure `allowedAudience` on the gateway’s `CUSTOM_JWT` authorizer, include the target URL, for example `https://gateway-id.gateway.bedrock-agentcore.us-west-2.amazonaws.com/slack-mcp/mcp`.
 
 ## Supported HTTP methods
 <a name="gateway-target-http-passthrough-methods"></a>

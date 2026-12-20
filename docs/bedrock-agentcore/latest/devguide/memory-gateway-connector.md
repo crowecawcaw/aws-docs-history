@@ -12,8 +12,7 @@ With an [AgentCore Gateway](gateway.md) in front of AgentCore Memory, you can mo
 Memory’s data plane is SigV4-only. With a gateway configured for OAuth (JWT) inbound authentication, your end users can authenticate with a standard identity provider, and your application does not distribute AWS credentials to them. For more information, see [Authenticate end users to Memory with OAuth](memory-gateway-oauth.md).
 
  **Fine-grained access control**   
-A gateway can evaluate policies that restrict callers to their own actor, their own namespace, or a specific set of Memory operations, including for callers authenticated with OAuth. For more information, see [Fine-grained access control for Memory](memory-gateway-fgac.md).  
-Fine-grained access control is not supported for the Memory batch operations (`BatchCreateMemoryRecords`, `BatchUpdateMemoryRecords`, and `BatchDeleteMemoryRecords`). Each of these operations carries multiple records in a single request, which the policy engine cannot evaluate individually.
+A gateway can evaluate policies that restrict callers to their own actor, their own namespace, or a specific set of Memory operations, including for callers authenticated with OAuth. For more information, see [Fine-grained access control for Memory](memory-gateway-fgac.md).
 
 Both features are built on the AgentCore Memory connector described on this page. Setting up the connector is a prerequisite for either one.
 
@@ -43,8 +42,10 @@ The connector then:
 It determines the correct Memory data-plane endpoint for the target’s Memory resource.
 
  **Makes supported Memory operations available as Cedar actions**   
-The connector makes the following Memory data-plane operations available as Cedar actions, each with the request fields it accepts: `ListEvents`, `CreateEvent`, `GetEvent`, `DeleteEvent`, `ListSessions`, `ListActors`, `RetrieveMemoryRecords`, `ListMemoryRecords`, `GetMemoryRecord`, `DeleteMemoryRecord`, `ListMemoryExtractionJobs`, and `StartMemoryExtractionJob`. This is what lets fine-grained access-control policies allow or deny specific Memory operations and condition on their request attributes. For the action ids and request attributes, see [Fine-grained access control for Memory](memory-gateway-fgac.md).  
-The Memory batch operations (`BatchCreateMemoryRecords`, `BatchUpdateMemoryRecords`, and `BatchDeleteMemoryRecords`) are not supported for fine-grained access control. Each of these operations carries multiple records in a single request, which the policy engine cannot evaluate individually.
+The connector makes the following Memory data-plane operations available as Cedar actions, each with the request fields it accepts: `ListEvents`, `CreateEvent`, `GetEvent`, `DeleteEvent`, `ListSessions`, `ListActors`, `RetrieveMemoryRecords`, `ListMemoryRecords`, `GetMemoryRecord`, `DeleteMemoryRecord`, `ListMemoryExtractionJobs`, `StartMemoryExtractionJob`, `BatchCreateMemoryRecords`, `BatchUpdateMemoryRecords`, and `BatchDeleteMemoryRecords`. With these actions, you can write fine-grained access-control policies that allow or deny specific Memory operations and condition on their request attributes. For the action ids and request attributes, see [Fine-grained access control for Memory](memory-gateway-fgac.md).
+
+ **Projects batch record values into the policy context**   
+The three batch operations carry many records in one request, and a Cedar policy cannot iterate over them. For these operations the connector collects the namespace values from every record in the request and presents them to the policy engine as flat sets, so a policy can authorize all of them in one condition. The request that the connector forwards to Memory is unchanged. For the fields and the policy patterns that use them, see [Policies for the batch operations](memory-gateway-fgac.md#memory-gateway-fgac-batch).
 
  **Forwards requests**   
 It forwards each allowed request to the Memory data plane using the target’s configured outbound credential mode.

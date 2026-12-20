@@ -621,6 +621,7 @@ When working with AgentCore Policy, you need to be aware of the service limits t
 | Temporal policies per policy engine | 20 | No | Temporal policies count toward the 1,000 policies per policy engine quota. Of those 1,000 policies, no more than 20 can be temporal. | 
 | Temporal operators per policy | 3 | No | A single policy can combine at most three temporal operators, such as `formerly within` or `since within`, each of which looks for past events within a given time window. For more information, see [The past operators and their windows](https://dogwood-policy.github.io/dogwood/guide/04-temporal-expressions.html#the-past-operators-and-their-windows) in the Dogwood language guide on the Dogwood Policy website. | 
 | Maximum time window per temporal condition | 24 hours | No | The time window a temporal condition looks back over, such as the `1h` in `formerly within 1h`, can’t exceed 24 hours. | 
+| Maximum entity ID length in a policy | 612 bytes | No | Applies to the principal and resource entity IDs that a policy references, such as the user ID in `principal == AgentCore::OAuthUser::"<id>"`. A policy that references a longer entity ID fails validation. | 
 
 ### Throttling limits
 <a name="policy-throttling-limits"></a>
@@ -644,6 +645,9 @@ The following table describes the rate limits for AgentCore Policy APIs after wh
 | GetPolicyGeneration API rate | 5 TPS | No | Transactions per second per account | 
 | ListPolicyGenerations API rate | 5 TPS | No | Transactions per second per account | 
 | ListPolicyGenerationAssets API rate | 5 TPS | No | Transactions per second per account | 
+| Authorizations without temporal policies | 40 TPS | No | Transactions per second per account. The gateway calls this API to authorize each action. | 
+| Authorizations with temporal policies | 5 TPS | No | Transactions per second per account. The gateway calls this API to authorize each action. | 
+| Listing potentially authorized tools | 40 TPS | No | Transactions per second per account. The gateway calls this API to decide which tools to return when listing tools. Each page of up to 200 tools performs one call. | 
 
 ## AgentCore Resource Based Policies
 <a name="resource-based-policies-quotas"></a>

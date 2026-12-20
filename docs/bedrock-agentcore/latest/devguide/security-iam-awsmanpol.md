@@ -20,6 +20,7 @@ For more information, see [AWS managed policies](https://docs.aws.amazon.com/IAM
 + [AWS managed policy: BedrockAgentCoreRuntimeInstancesInstanceRolePolicy](#security-iam-awsmanpol-BedrockAgentCoreRuntimeInstancesInstanceRolePolicy)
 + [AWS managed policy: AgentRegistryReadOnlyAccess](#security-iam-awsmanpol-AgentRegistryReadOnlyAccess)
 + [AWS managed policy: AgentRegistryFullAccess](#security-iam-awsmanpol-AgentRegistryFullAccess)
++ [AWS managed policy: AWSAgentRegistryServiceRolePolicy](#security-iam-awsmanpol-AWSAgentRegistryServiceRolePolicy)
 + [AgentCore updates to AWS managed policies](#security-iam-awsmanpol-updates)
 
 ## AWS managed policy: BedrockAgentCoreFullAccess
@@ -231,6 +232,30 @@ Note the following about the scope of this policy:
 
 To narrow these permissions, create a custom policy that grants `secretsmanager:GetSecretValue` only on the secrets that your registries use. If your principals don’t need `GetWorkloadAccessTokenForUserId`, attach a policy that explicitly denies it. For more information, see [Get workload access token](get-workload-access-token.md).
 
+## AWS managed policy: AWSAgentRegistryServiceRolePolicy
+<a name="security-iam-awsmanpol-AWSAgentRegistryServiceRolePolicy"></a>
+
+This policy is attached to a service-linked role that allows the service to perform actions on your behalf. You cannot attach this policy to your users, groups, or roles.
+
+This policy grants the permissions that AWS Agent Registry needs for auto-detection. With it, AWS Agent Registry can discover resources and manage the registry records for them. It can also read the metadata that identifies the AWS Identity and Access Management (IAM) workload identity template that each detected agent uses. Finally, it can quarantine the workload that a record describes and publish CloudWatch metrics.
+
+ **Permissions details** 
+
+This policy includes the following permissions:
++  `organizations` (AWS Organizations) – Allows the service to read organization metadata (`DescribeOrganization`, `DescribeAccount`, `ListAccounts`, `ListDelegatedAdministrators`). An organization-scoped registry uses this metadata to detect resources across member accounts.
++  `iam` (AWS Identity and Access Management) – Allows the service to create the AWS Config service-linked role, `AWSServiceRoleForConfig` (`CreateServiceLinkedRole`). The `iam:AWSServiceName` condition must be `config.amazonaws.com`.
++  `config` (AWS Config) – Allows the service to create, update, and delete the service-linked configuration recorder that tracks supported resources for auto-detection (`PutServiceLinkedConfigurationRecorder`, `DeleteServiceLinkedConfigurationRecorder`). These permissions are limited to the `agent-registry.amazonaws.com` service principal. The service can also read that recorder and its status (`DescribeConfigurationRecorders`, `DescribeConfigurationRecorderStatus`) on recorders named `AWSConfigurationRecorderForAgentRegistry*`.
++  `agent-registry` (AWS Agent Registry) – Allows the service to manage the registry records that auto-detection maintains (`CreateRegistryRecord`, `GetRegistryRecord`, `ListRegistryRecords`, `UpdateRegistryRecord`, `DeleteRegistryRecord`). These permissions apply only to registries owned by the same account as the role.
++  `eks` (Amazon Elastic Kubernetes Service) – Allows the service to list the clusters in the account (`ListClusters`). The service can also read the EKS Pod Identity association of a Deployment’s service account (`ListPodIdentityAssociations`, `DescribePodIdentityAssociation`). Auto-detection uses this to keep records for labeled Deployments up to date and to identify the workload identity template that each one uses. The Pod Identity permissions apply only to clusters and associations owned by the same account as the role.
++  `bedrock-agentcore` (Amazon Bedrock AgentCore) – Allows the service to read the workload identity template ARN of a gateway (`GetGateway`). The service can also quarantine an agent runtime, lift its quarantine, and read the runtime to track its quarantine status (`QuarantineAgentRuntime`, `UnquarantineAgentRuntime`, `GetAgentRuntime`). These permissions apply only to gateways and agent runtimes owned by the same account as the role.
++  `cloudwatch` (Amazon CloudWatch) – Allows the service to publish operational metrics (`PutMetricData`) in the `AWS/AgentRegistry` and `AWS/Usage` namespaces.
+
+ **Policy contents** 
+
+You can view the complete policy at [AWSAgentRegistryServiceRolePolicy](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSAgentRegistryServiceRolePolicy.html).
+
+For more information about the service-linked role that uses this policy, and about each permission capability by capability, see [Using service-linked roles for AWS Agent Registry](using-service-linked-role-agent-registry.md).
+
 ## AgentCore updates to AWS managed policies
 <a name="security-iam-awsmanpol-updates"></a>
 
@@ -239,6 +264,7 @@ View details about updates to AWS managed policies for AgentCore since this serv
 
 | Change | Description | Date | 
 | --- | --- | --- | 
+|  [AWSAgentRegistryServiceRolePolicy](#security-iam-awsmanpol-AWSAgentRegistryServiceRolePolicy) – Updated policy | Added Amazon EKS permissions (`eks:ListClusters`, `eks:ListPodIdentityAssociations`, `eks:DescribePodIdentityAssociation`) so that auto-detection can keep records for labeled Amazon EKS Deployments up to date and identify the workload identity template that each one uses. Added the `bedrock-agentcore:GetGateway` permission to read the workload identity template ARN of a detected gateway. Added the `bedrock-agentcore:QuarantineAgentRuntime`, `bedrock-agentcore:UnquarantineAgentRuntime`, and `bedrock-agentcore:GetAgentRuntime` permissions to support workload quarantine. The Pod Identity, gateway, and agent runtime permissions are conditioned on `aws:ResourceAccount` matching the role’s own account. This update doesn’t remove any permissions. | December 1, 2026 | 
 |  [BedrockAgentCoreRuntimeIdentityServiceRolePolicy](#security-iam-awsmanpol-BedrockAgentCoreRuntimeIdentityServiceRolePolicy) – Updated policy | Changed the resource scope of the `GetWorkloadAccessToken` , `GetWorkloadAccessTokenForJWT` , and `GetWorkloadAccessTokenForUserId` permissions from the default workload identity directory to all resources (`*`). | November 20, 2026 | 
 |  [AgentRegistryFullAccess](#security-iam-awsmanpol-AgentRegistryFullAccess) – Updated policy | Added the `agent-discovery:SearchPublicRecords` permission to allow principals to search public records. The permission applies to all resources (`*`). This update doesn’t remove any permissions. | November 20, 2026 | 
 |  [AgentRegistryReadOnlyAccess](#security-iam-awsmanpol-AgentRegistryReadOnlyAccess) – Updated policy | Added the `agent-registry:GetPublisher`, `agent-registry:ListPublishers`, and `agent-registry:ListPublisherAssociations` permissions to allow read-only access to AWS Agent Registry publishers and publisher associations. Added the `agent-discovery:SearchPublicRecords` permission to allow principals to search public records. Moved the `agent-registry:ListRegistries` and `agent-registry:ListTagsForResource` permissions to a separate statement. They now apply to all resources (`*`) instead of only AWS Agent Registry resources. This update doesn’t remove any permissions. | November 20, 2026 | 

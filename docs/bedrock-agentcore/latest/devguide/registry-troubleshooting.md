@@ -296,7 +296,7 @@ To resolve it, do one of the following:
 
 1. Use the existing registry instead of creating another one.
 
-1. Remove the existing registry’s auto-detection configuration. Turn auto-detection off first, because you can’t remove the configuration while `enabled` is `true`. The registry and its records remain.
+1. Remove the existing registry’s auto-detection configuration. The registry and its records remain. See [Removing a registry’s auto-detection configuration](#registry-troubleshooting-auto-detection-remove-configuration).
 
 1. Delete the existing registry.
 
@@ -306,6 +306,13 @@ If you can’t find the registry in this account, see [Locating an existing orga
 <a name="registry-troubleshooting-auto-detection-already-exists-org"></a>
 
 Another account in your organization already owns an organization-scoped registry with active auto-detection, and an organization can have only one at a time. For security reasons, the error message does not name the account that owns the existing registry. To find it and choose how to resolve the conflict, see [Locating an existing organization-scoped registry](#registry-troubleshooting-auto-detection-find-existing).
+
+### "Account *account-id* already has the maximum number of account-scoped auto-detection registries (1)."
+<a name="registry-troubleshooting-auto-detection-account-scope-quota"></a>
+
+ `CreateRegistry` returns this error, as a `ServiceQuotaExceededException`, when another registry in the same account and Region already holds account scope. `UpdateRegistry` returns it when you add an account-scoped configuration to a registry that doesn’t have one. Turning auto-detection off on that registry doesn’t release the scope.
+
+To resolve it, use the existing registry, delete it, or remove its auto-detection configuration. See [Removing a registry’s auto-detection configuration](#registry-troubleshooting-auto-detection-remove-configuration).
 
 ### "Auto-detection is already configured on *registry-name*."
 <a name="registry-troubleshooting-auto-detection-scope-taken"></a>
@@ -324,7 +331,7 @@ Do one of the following:
 
 1. Use the registry that already holds the scope, instead of creating another one.
 
-1. Release the scope on the other registry by removing its auto-detection configuration. Turn auto-detection off first, because you can’t remove the configuration while `enabled` is `true`.
+1. Release the scope on the other registry by removing its auto-detection configuration. See [Removing a registry’s auto-detection configuration](#registry-troubleshooting-auto-detection-remove-configuration).
 
 Switching this registry to the other scope isn’t always an option. Organization scope requires the organization’s management account or a registered delegated administrator, so it isn’t available to every account. Decide which scope you need before you choose: see [Organization scope and account scope](registry-auto-detection.md#registry-auto-detection-scopes).
 
@@ -333,6 +340,66 @@ Turning auto-detection off by itself doesn’t release the scope.
 If both scopes are already in use, the **Auto-detection** section names both registries. The **Enable auto-detection** toggle stays unavailable until you release one of them.
 
 The console detects conflicts only among registries it can list in your own account. An organization-scoped registry owned by another account in your organization isn’t visible to you. That conflict surfaces as an API error when you submit instead. See [the organization-scope conflict error](#registry-troubleshooting-auto-detection-already-exists-org).
+
+### Removing a registry’s auto-detection configuration
+<a name="registry-troubleshooting-auto-detection-remove-configuration"></a>
+
+A registry holds its auto-detection scope for as long as it has an auto-detection configuration, even when auto-detection is turned off. To release the scope for another registry in the same account and Region, remove the configuration. The registry and its records remain.
+
+You can’t remove the configuration in the console. Use the AWS CLI or an AWS SDK.
+
+1. Find the registry’s scope with the following AWS CLI command. The command returns `ACCOUNT` or `ORGANIZATION`. In this and the following commands, replace `<registry-id-or-arn>` with your registry’s ID or Amazon Resource Name (ARN), and `us-west-2` with the registry’s Region.
+
+   ```bash
+   aws agent-registry-control get-registry \
+     --registry-id <registry-id-or-arn> \
+     --query autoDetection.configuration.scope \
+     --region us-west-2
+   ```
+
+1. Turn off auto-detection with the following AWS CLI command. Replace `<scope>` with the value from the previous step, because you can’t change the scope. You can’t remove the configuration while `enabled` is `true`.
+
+   ```bash
+   aws agent-registry-control update-registry \
+     --registry-id <registry-id-or-arn> \
+     --auto-detection-configuration '{"optionalValue":{"scope":"<scope>","enabled":false}}' \
+     --region us-west-2
+   ```
+
+   If the registry has records under an active quarantine, lift the quarantine before you run this command. See [the quarantine error](#registry-troubleshooting-quarantine-keeps-auto-detection).
+
+1. Wait for the registry to return to `READY`.
+
+1. Remove the configuration with the following AWS CLI command, which passes an empty `autoDetectionConfiguration` object.
+
+   ```bash
+   aws agent-registry-control update-registry \
+     --registry-id <registry-id-or-arn> \
+     --auto-detection-configuration '{}' \
+     --region us-west-2
+   ```
+
+   The following AWS SDK for Python (Boto3) example passes an empty dictionary:
+
+   ```python
+   client.update_registry(
+       registryId='<registry-id-or-arn>',
+       autoDetectionConfiguration={}
+   )
+   ```
+
+1. Wait for the registry to return to `READY`, and then confirm with the following AWS CLI command that `autoDetection` no longer appears in the response.
+
+   ```bash
+   aws agent-registry-control get-registry \
+     --registry-id <registry-id-or-arn> \
+     --query autoDetection \
+     --region us-west-2
+   ```
+
+   After you remove the configuration, the command returns `null`, and you can use the scope for another registry in the same account and Region.
+
+If you try to remove the configuration while auto-detection is still on, AWS Agent Registry rejects the update with `ValidationException`: "Auto-detection configuration cannot be removed while it is enabled. Disable auto-detection first."
 
 ### Locating an existing organization-scoped registry
 <a name="registry-troubleshooting-auto-detection-find-existing"></a>
@@ -343,7 +410,7 @@ An organization-scoped registry is normally owned by one of these accounts:
 + The organization’s **management account**.
 + The account currently registered as the **delegated administrator** for AWS Agent Registry.
 
-Ask an administrator with access to those accounts to list registries in the same Region as the failing call, and look for one whose `autoDetectionConfiguration.scope` is `ORGANIZATION`:
+Ask an administrator with access to those accounts to list registries in the same Region as the failing call, and look for one whose `autoDetection.configuration.scope` is `ORGANIZATION`:
 
 ```bash
 aws agent-registry-control list-registries --region us-east-1
@@ -360,7 +427,9 @@ The conflict only applies within the same Region — a registry in `us-east-1` d
 
 Once you locate the existing registry, choose one of the following paths:
 +  **Share and reuse it.** Have the owning account grant your account access using AWS RAM, and manage records in the shared registry instead of creating a new one. See [Sharing a registry across accounts with AWS RAM](registry-cross-account-sharing.md).
-+  **Free the slot without deleting.** The owning account sets `autoDetectionConfiguration.enabled` to `false` on the existing registry; after the update takes effect, retry `CreateRegistry`. See [Turning off auto-detection](registry-auto-detection.md#registry-auto-detection-turning-off).
++  **Free the slot without deleting.** What the owning account does depends on where the existing registry is:
+  +  **In another account in your organization:** turn off auto-detection on the existing registry (set `enabled` to `false`). Only one organization-scoped registry can have active auto-detection, and turning it off frees that slot. After the update takes effect, retry `CreateRegistry`. See [Turning off auto-detection](registry-auto-detection.md#registry-auto-detection-turning-off).
+  +  **In your own account:** turning auto-detection off isn’t enough, because an account can configure only one organization-scoped registry. Turn auto-detection off and then remove the registry’s auto-detection configuration. See [Removing a registry’s auto-detection configuration](#registry-troubleshooting-auto-detection-remove-configuration).
 +  **Delete the existing registry.** If it’s no longer needed, the owning account deletes it. For information about the teardown order, see [Turning off auto-detection](registry-auto-detection.md#registry-auto-detection-turning-off).
 
 ### `CreateRegistry` fails even though trusted access is enabled and the delegated administrator is registered

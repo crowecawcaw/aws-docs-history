@@ -73,7 +73,7 @@ For **IAM Permissions**, choose one of the following options:
 Inbound authorization controls who can access this Payment Manager. In the **Inbound auth** section, choose one of the following options:  
  **To use IAM authorization:**   
 
-1. Choose **Use IAM permissions**. Callers sign requests with their AWS credentials. IAM policies on each caller’s role or user decide which operations it can call.
+1. Choose **Use IAM permissions**. This Payment Manager authenticates and authorizes requests using AWS Signature Version 4 (SigV4). IAM policies on each caller’s role or user determine which operations it can perform.
  **To use JWT authorization with Amazon Cognito:**   
 
 1. Choose **Use JSON Web Tokens (JWT)**.

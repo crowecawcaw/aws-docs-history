@@ -46,7 +46,11 @@ The two scopes are independent. An account in your organization can also own an 
 
 Auto-detection runs in the registry’s Region only. To detect resources in more Regions, create a registry with auto-detection in each Region.
 
-Within your account, a registry holds its scope for as long as it has an auto-detection configuration, whether auto-detection is on or off. Turning auto-detection off doesn’t release that scope for another registry in the account. To release it, remove the registry’s auto-detection configuration — turn auto-detection off first, because you can’t remove the configuration while `enabled` is `true`. The organization-wide limit behaves differently: turning auto-detection off frees the organization’s active slot, so another account’s organization-scoped registry can become active.
+Within your account, a registry holds its scope for as long as it has an auto-detection configuration. This is true whether auto-detection is on or off, so turning auto-detection off doesn’t release the scope for another registry in the account.
+
+To release the scope, remove the registry’s auto-detection configuration. You must turn off auto-detection before you can remove the configuration. For instructions on removing it, see [Removing a registry’s auto-detection configuration](registry-troubleshooting.md#registry-troubleshooting-auto-detection-remove-configuration).
+
+The organization-wide limit behaves differently: turning auto-detection off frees the organization’s active slot, so another account’s organization-scoped registry can become active.
 
  **Console** 
 
@@ -76,7 +80,7 @@ Otherwise, the status is `INACTIVE`, and the status reason explains why. Turning
 ## Turning on auto-detection for your account
 <a name="registry-auto-detection-account"></a>
 
-To detect the supported resources in your own account, create a registry with an account-scoped auto-detection configuration. AWS Agent Registry creates its service-linked role in your account if it doesn’t exist yet. If you encrypt the registry with a customer managed key, the key policy must allow the service-linked role. For more information, see [Policy statement for the service-linked role](registry-kms-key-policy.md#registry-encryption-key-policy-slr).
+To detect the supported resources in your own account, create a registry with an account-scoped auto-detection configuration. AWS Agent Registry creates its service-linked role in your account if it doesn’t exist yet. If you encrypt the registry with a customer managed key, create the service-linked role first and allow it in the key policy before you create the registry. For more information, see [Policy statement for the service-linked role](registry-kms-key-policy.md#registry-encryption-key-policy-slr).
 
 <a name="registry-auto-detection-account-console"></a> **To turn on auto-detection for your account (console)** 
 
@@ -105,7 +109,7 @@ In every other case, both options stay selectable, and AWS Agent Registry valida
 
 To use account scope, make sure no other registry in this account and Region already has an account-scoped auto-detection configuration. If one does, the **Scope** field names that registry and **Create registry** doesn’t submit.
 
-To free the scope, remove the auto-detection configuration from the other registry. Turning auto-detection off on that registry keeps the scope reserved. For more information, see [the scope conflict error](registry-troubleshooting.md#registry-troubleshooting-auto-detection-scope-taken) in [Troubleshooting](registry-troubleshooting.md).
+To free the scope, remove the auto-detection configuration from the other registry. Turning auto-detection off on that registry keeps the scope reserved. You can’t remove the configuration in the console. For instructions, see [Removing a registry’s auto-detection configuration](registry-troubleshooting.md#registry-troubleshooting-auto-detection-remove-configuration). For more information about the conflict, see [the scope conflict error](registry-troubleshooting.md#registry-troubleshooting-auto-detection-scope-taken).
 
 To add auto-detection to a registry that doesn’t have it yet, open the registry and choose **Edit**. Complete steps 4 through 6 of [To turn on auto-detection for your account (console)](#registry-auto-detection-account-console), and then choose **Save changes**. If the registry already has an auto-detection configuration, **Scope** is read-only.
 
@@ -231,6 +235,8 @@ aws agent-registry-control update-registry \
 ```
 
 The update is asynchronous: the registry moves to `UPDATING` and returns to `READY` when the change takes effect.
+
+Turning auto-detection off keeps the registry’s scope. To release the scope for another registry, also remove the configuration. See [Removing a registry’s auto-detection configuration](registry-troubleshooting.md#registry-troubleshooting-auto-detection-remove-configuration).
 
 To delete a registry that has auto-detection, complete these steps in order:
 

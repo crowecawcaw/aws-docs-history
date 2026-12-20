@@ -44,6 +44,9 @@ For a list of optionally supported parameters for `tools/list` , see the `params
 
 The response returns a list of available tools with their names, descriptions, and parameter schemas.
 
+**Note**  
+If an MCP server target in DYNAMIC listing mode fails, the gateway stops listing by default. To skip the failed target and keep listing, see [Skip failed MCP server targets during list operations](gateway-mcp-list-skip-failed-targets.md).
+
 ## Code samples for listing tools
 <a name="gateway-using-mcp-list-examples"></a>
 

@@ -46,6 +46,34 @@ These patterns can potentially be exploited to:
 
 For AWS service integrations, AgentCore Gateway automatically validates region parameters and blocks requests to private IP ranges.
 
+### Control the endpoint override
+<a name="gateway-smithy-endpoint-override"></a>
+
+Every AWS service model, including the built-in models, has an endpoint rule set with an `Endpoint` parameter, which overrides the endpoint used to send a request. AgentCore Gateway adds this parameter as an optional input on each tool generated from the model.
+
+A caller can use `Endpoint` to choose the URL that the gateway sends the request to. The gateway still signs that request with the gateway execution role.
+
+Use the override for callers that need to reach a custom or private endpoint. AgentCore Gateway rejects an `Endpoint` URL that contains a query (`?`), a fragment (`#`), or user info (`user@`).
+
+If your callers don’t need the override, block it with a policy. Before you use the following example, replace these values:
++  *TargetName* – The name of your Smithy target.
++  *arn:aws:bedrock-agentcore:us-west-2:111122223333:gateway/my-gateway-a1b2c3d4e5* – The ARN of your gateway.
+
+Use the following Cedar `forbid` policy to deny every tool call to the target that sets `Endpoint`. It applies no matter which other policies are in effect:
+
+```cedar
+forbid(
+  principal,
+  action in AgentCore::Action::"TargetName",
+  resource == AgentCore::Gateway::"arn:aws:bedrock-agentcore:us-west-2:111122223333:gateway/my-gateway-a1b2c3d4e5"
+)
+when {
+  context.input has Endpoint
+};
+```
+
+A policy that permits a tool based on its inputs, such as a function name, doesn’t control where the request goes when `Endpoint` is set. Pair that policy with the `forbid` policy above. Also, grant the gateway execution role access to only the resources that each target needs. For more information, see [policy engine](policy-getting-started.md).
+
 ### Smithy feature support for AgentCore Gateway
 <a name="gateway-schema-smithy-features"></a>
 

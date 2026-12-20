@@ -372,7 +372,9 @@ The Web Search Tool connector is available in the following AWS Regions:
 + US East (N. Virginia) `us-east-1` 
 + US East (Ohio) `us-east-2` 
 + US West (Oregon) `us-west-2` 
++ Europe (Frankfurt) `eu-central-1` 
 + Europe (Ireland) `eu-west-1` 
++ Asia Pacific (Singapore) `ap-southeast-1` 
 + Asia Pacific (Sydney) `ap-southeast-2` 
 + Asia Pacific (Tokyo) `ap-northeast-1` 
 +  AWS GovCloud (US-West) `us-gov-west-1` 

@@ -206,11 +206,11 @@ Skill packages need no additional key policy statement. Amazon S3 uses your key 
 ### Policy statement for the service-linked role
 <a name="registry-encryption-key-policy-slr"></a>
 
-Grant AWS Agent Registry’s service-linked role permission to use the key at runtime. The service uses this role to encrypt and decrypt record descriptors on your behalf.
+Add this statement if the registry has an auto-detection configuration, even when auto-detection is turned off, or before you turn on auto-detection for an existing registry. The service uses its service-linked role to encrypt and decrypt the records that auto-detection creates. `CreateRegistry` checks that the role can use the key when the request has an auto-detection configuration, and `UpdateRegistry` checks when the request turns on auto-detection. Registries without an auto-detection configuration don’t need this statement.
 
 Adding this statement requires two ordered steps:
 
-1.  **Create the service-linked role in your account first.** AWS Agent Registry does not create the role for you — you must create it yourself before adding the KMS key policy statement. Use the AWS CLI:
+1.  **Create the service-linked role in your account first, if it doesn’t exist yet.** `CreateRegistry` creates the role if it’s missing, but it checks the key policy in the same call, so create the role yourself before you add the KMS key policy statement. Use the AWS CLI:
 
    ```bash
    aws iam create-service-linked-role --aws-service-name agent-registry.amazonaws.com
@@ -218,7 +218,7 @@ Adding this statement requires two ordered steps:
 
    This creates the `AWSServiceRoleForAgentRegistry` role at `arn:aws:iam::<account-id>:role/aws-service-role/agent-registry.amazonaws.com/AWSServiceRoleForAgentRegistry`. You only need to do this once per account.
 
-1.  **Then add the following statement to your KMS key policy.** IAM rejects any key policy that references a principal that does not yet exist, so the role must be present before you paste in a statement that names it.
+1.  **Then add the following statement to your KMS key policy.** AWS KMS rejects any key policy that references a principal that does not yet exist, so the role must be present before you paste in a statement that names it.
 
 Scope the statement to the registries in your account using an encryption context wildcard.
 

@@ -47,6 +47,7 @@ The following topics describe how to invoke your AgentCore gateway:
 + [List available resources in an AgentCore gateway](gateway-using-mcp-resources-list.md)
 + [Read a resource from an AgentCore gateway](gateway-using-mcp-resources-read.md)
 + [List resource templates in an AgentCore gateway](gateway-using-mcp-resources-templates-list.md)
++ [Skip failed MCP server targets during list operations](gateway-mcp-list-skip-failed-targets.md)
 + [Use elicitation with your AgentCore gateway](gateway-mcp-elicitation.md)
 + [Receive progress notifications from your AgentCore gateway](gateway-mcp-progress.md)
 + [Receive logging messages from your AgentCore gateway](gateway-mcp-logging.md)

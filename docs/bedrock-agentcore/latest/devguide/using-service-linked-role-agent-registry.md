@@ -11,6 +11,8 @@
 
 For the complete permissions policy associated with `AWSServiceRoleForAgentRegistry`, see [AWSAgentRegistryServiceRolePolicy](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSAgentRegistryServiceRolePolicy.html) in the * AWS Managed Policy Reference Guide*.
 
+For information about changes to this policy, see [AgentCore updates to AWS managed policies](security-iam-awsmanpol.md#security-iam-awsmanpol-updates).
+
 ## Service-linked role permissions for AWS Agent Registry
 <a name="agent-registry-slr-permissions"></a>
 
@@ -136,9 +138,8 @@ You don’t usually need to manually create the service-linked role. When you cr
 The first time you create a registry, you must be granted the `iam:CreateServiceLinkedRole` permission in an identity-based policy.
 
 **Important**  
-For an **organization-scoped registry encrypted with a customer managed key**, the service-linked role must already exist in the registry administrator account (typically the delegated administrator) before you call `CreateRegistry` — it is not created for you as part of that call. The registry administrator’s KMS key policy names the `AWSServiceRoleForAgentRegistry` role as a principal, and IAM rejects any key policy that references a principal that does not yet exist.  
-Create the role in the registry administrator account first, either by enabling trusted access for auto-detection (which provisions it through ASLRP) or by running `aws iam create-service-linked-role --aws-service-name agent-registry.amazonaws.com`.  
-In all other cases — including non-organization-scoped registries encrypted with a customer managed key — `CreateRegistry` creates the service-linked role for you if it doesn’t already exist.  
+For a **registry encrypted with a customer managed key that has an auto-detection configuration**, the service-linked role must already exist before you call `CreateRegistry`, even if auto-detection is turned off. `CreateRegistry` checks that the `AWSServiceRoleForAgentRegistry` role can use the key, so the key policy must name the role as a principal, and AWS KMS rejects any key policy that references a principal that does not yet exist. For an account-scoped registry, create the role in your account by running `aws iam create-service-linked-role --aws-service-name agent-registry.amazonaws.com`. For an organization-scoped registry, create the role in the registry administrator account (typically the delegated administrator), preferably by running the same command in that account. Enabling trusted access for auto-detection also creates the role there, but it can take a moment to appear.  
+In all other cases — including registries encrypted with a customer managed key that don’t have an auto-detection configuration — `CreateRegistry` creates the service-linked role for you if it doesn’t already exist. Before you turn on auto-detection for such a registry, add the service-linked role statement to the key policy.  
 For related setup steps, see [Policy statement for the service-linked role](registry-kms-key-policy.md#registry-encryption-key-policy-slr) and [Step 1: Enable trusted access and create the service-linked role](registry-organizations.md#registry-organizations-step1).
 
 If you delete this service-linked role and then need to create it again, you can use the same process to recreate the role in your account. When you create a registry in AWS Agent Registry, AWS Agent Registry creates the service-linked role for you again.

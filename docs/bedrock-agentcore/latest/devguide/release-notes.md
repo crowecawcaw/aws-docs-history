@@ -7,6 +7,23 @@ We recommend subscribing to the RSS feed so updates to these notes are delivered
 ## December 2026
 <a name="_december_2026"></a>
 
+### Runtime: PUBLIC mode EFS and S3 Files mounts are generally available
+<a name="_runtime_public_mode_efs_and_s3_files_mounts_are_generally_available_2"></a>
+
+Mounting Amazon Elastic File System (Amazon EFS) and Amazon S3 Files access points from Amazon Bedrock AgentCore Runtime agents in PUBLIC network mode on platform version V2 is now generally available. Your agents can work with data in your file systems without customer VPC networking.
+
+For more information, see [File system configurations for AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-filesystem-configurations.html) in the *Amazon Bedrock AgentCore Developer Guide*.
+
+### Gateway: Web Search Tool now available in Europe (Frankfurt) and Asia Pacific (Singapore)
+<a name="_gateway_web_search_tool_now_available_in_europe_frankfurt_and_asia_pacific_singapore_2"></a>
+
+The Web Search Tool connector on Amazon Bedrock AgentCore Gateway is now available in two new Regions. These Regions are Europe (Frankfurt) `eu-central-1` and Asia Pacific (Singapore) `ap-southeast-1`. Agents in these Regions can invoke the `WebSearch` tool to ground responses in current web knowledge without routing traffic outside their Region. The same Amazon-operated web index and knowledge graph power every Region, served locally within a Region. AWS infrastructure processes all queries with the same privacy guarantees and zero data egress. Existing agents require no changes—create a gateway and add a `web-search` connector target in the new Region to get started. See [Web Search Tool](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-target-connector-web-search-tool.html).
+
+### Gateway: Skip failed MCP server targets when listing
+<a name="_gateway_skip_failed_mcp_server_targets_when_listing_2"></a>
+
+By default, an AgentCore gateway stops listing when an MCP server target in DYNAMIC listing mode fails during a list operation. The client then can’t reach the targets after the failed one. You can now set `listingFailureMode` to `SKIP_FAILED` in the gateway’s MCP configuration. The gateway then skips the failed target, returns a page with a pagination cursor, and lists the skipped target and the reason in `_meta.skippedTargets`. The setting applies to `tools/list`, `prompts/list`, `resources/list`, and `resources/templates/list`. See [Skip failed MCP server targets during list operations](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-mcp-list-skip-failed-targets.html).
+
 ### AgentCore CLI: CPU architecture support for Runtime V2
 <a name="_agentcore_cli_cpu_architecture_support_for_runtime_v2_2"></a>
 
