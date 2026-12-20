@@ -125,8 +125,8 @@ A path that matches one value returns that value, not an array that contains it.
 | eventState.period | Number | The current period, such as the quarter or half. | 
 | eventState.clock | String | The game clock, for example 08:15. | 
 | eventState.phase | String | The phase of the game: PRE\_GAME, IN\_PROGRESS, INTERMISSION, END\_OF\_REGULATION, OVERTIME, or FINAL. | 
-| eventState.sport | String | BASKETBALL or FOOTBALL (American football). | 
-| eventState.league | String | The league: NBA, NCAAMB (NCAA men's basketball), NCAAWB (NCAA women's basketball), NFL, or NCAAFB (NCAA football). | 
+| eventState.sport | String | BASKETBALL, FOOTBALL (American football), or SOCCER. | 
+| eventState.league | String | The league: NBA (National Basketball Association), WNBA (Women's National Basketball Association), NCAAMB (National Collegiate Athletic Association men's basketball), NCAAWB (NCAA women's basketball), NFL (National Football League), or NCAAFB (NCAA football). Not present for soccer. | 
 
 With a sports data source, `events` also reports changes of game phase. The event with keyword `gameStart` marks the first matched play, and an event with keyword `phase:{{PHASE}}` marks each change of `eventState.phase` – for example, `phase:INTERMISSION`. Each change is reported once.
 

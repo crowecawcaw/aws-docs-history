@@ -10,7 +10,7 @@ AWS Elemental Inference is a real-time service that applies machine learning mod
 + **Custom decisions** – Makes your own yes-or-no and multiple-choice decisions about each shot or scene that contextual metadata analyzes. For more information, see [Custom decisions for contextual metadata in Elemental Inference](custom-questions.md).
 + **Functions** – Runs a prompt that you write against an Amazon Bedrock model that you choose, or reshapes the metadata that Elemental Inference has already produced. Elemental Inference invokes the model in your own AWS account and publishes the result with the metadata from the other features. For more information about functions, see [Using functions in Elemental Inference](functions.md).
 
-To preview smart cropping on its own, or together with event clipping, smart subtitles, and contextual metadata, on a recorded video without setting up a live feed, use the Elemental Inference playground. For more information about the playground, see [Using the Elemental Inference playground](playground.md).
+To preview smart cropping, event clipping, smart subtitles, and contextual metadata, alone or together, on a recorded video without setting up a live feed, use the Elemental Inference playground. For more information about the playground, see [Using the Elemental Inference playground](playground.md).
 
 **Topics**
 + [Accessing Elemental Inference](what-is-accessing.md)

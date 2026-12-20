@@ -1,8 +1,8 @@
 
 
-# Previewing all features
+# Previewing features
 
-Before you start an All features preview, make sure that you have the following:
+Before you start a preview, make sure that you have the following:
 + An MP4 video file in Amazon S3, and an Amazon S3 folder for the output.
 + A source video at 60 frames per second (fps) or less.
 + The playground service role, with access to your input and output buckets, and the user permissions for a preview. For more information, see [Permissions](playground-permissions.md).

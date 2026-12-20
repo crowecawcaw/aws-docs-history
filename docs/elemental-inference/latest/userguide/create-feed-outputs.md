@@ -80,8 +80,9 @@ Sports Data supports the following sports and leagues.
 
 | Sport | Leagues | 
 | --- | --- | 
-| Basketball | NBA, WNBA, NCAA Men's Basketball, NCAA Women's Basketball | 
-| American football | NFL, NCAA Men's Football | 
+| Basketball | National Basketball Association (NBA), Women's National Basketball Association (WNBA), National Collegiate Athletic Association (NCAA) Men's Basketball, NCAA Women's Basketball | 
+| American football | National Football League (NFL), NCAA Men's Football | 
+| Soccer | Premier League, Serie C | 
 
 For each sport, Elemental Inference aligns clips to the following events. The tag is the value that identifies the event in the game data.
 
@@ -94,6 +95,10 @@ For each sport, Elemental Inference aligns clips to the following events. The ta
 | Dunk | dunk | 
 | Three-pointer | threepointer | 
 | Two-pointer | twopointer | 
+| Block | block | 
+| Steal | steal | 
+| Coach's challenge timeout | challengetimeout | 
+| Challenge review | challengereview | 
 
 ##### American football events
 <a name="event-clip-sports-leagues-football"></a>
@@ -104,11 +109,25 @@ For each sport, Elemental Inference aligns clips to the following events. The ta
 | Touchdown | touchdown | 
 | Punt return touchdown | puntreturntouchdown | 
 | Kickoff return touchdown | kickoffreturntouchdown | 
+| Field goal | fieldgoal | 
+| Extra point | extrapoint | 
+| Two-point conversion | twopointconversion | 
 | Interception | interception | 
 | Fumble | fumble | 
 | Pick six | picksix | 
+| Sack | sack | 
 | Strip sack | stripsack | 
 | Turnover on downs | turnoverondowns | 
+
+##### Soccer events
+<a name="event-clip-sports-leagues-soccer"></a>
+
+
+| Event | Tag | 
+| --- | --- | 
+| Goal, including an own goal or a penalty goal | goal | 
+| Shot that misses, hits the post, or is blocked | shot | 
+| Save, including a saved penalty | save | 
 
 #### Step 1: Find your game
 <a name="event-clip-find-game"></a>
@@ -167,7 +186,7 @@ aws elementalinference search-fixtures \
 
 | Parameter | Required | Description | 
 | --- | --- | --- | 
-| sport | Yes | Either basketball or american-football. | 
+| sport | Yes | One of basketball, american-football, or soccer. | 
 | startDate | Yes | The first day to search, in YYYY-MM-DD format (UTC). | 
 | endDate | No | The last day to search, in YYYY-MM-DD format (UTC). Defaults to startDate. The window must be 7 days or fewer, inclusive. | 
 | filters | No | Up to 10 filters, with up to 10 values each. See [Filtering by team](#event-clip-filter-team). | 
