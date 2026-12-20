@@ -18,6 +18,7 @@ Consider the following before choosing your sign-up method. You can activate all
 + The new AWS experience makes it easier for you to start building without creating AWS permissions. If you need fine-grained control over your users or role-based permissions, do not use Sign up for AWS (new).
 + If you need account-specific payment configurations set up by AWS, also known as net terms billing, do not use Sign up for AWS (new).
 + If you need access to the full set of AWS services, do not use Sign up for AWS (new). For more information, see [Supported AWS services for Sign up for AWS (new)](supported-services-sign-up-new.md).
++ If you want to create a standalone account that will join an existing AWS organization, do not use Sign up for AWS (new). The new AWS experience creates an AWS organization with an initial project. This initial project cannot be moved to a different AWS organization.
 
 ## Compare features for sign-up options
 <a name="compare-sign-up-options"></a>
@@ -32,18 +33,19 @@ The following table compares AWS wide requirements that are either supported for
 | Enroll in an Enterprise Agreement with AWS | No | Yes | 
 | Purchase an AWS Skill Builder Team subscription | No | Yes | 
 | Work with an AWS Training Partner | No | Yes | 
-| Earn extra credits from AWS Activate | No | Yes | 
 | Use AWS Marketplace | No | Yes | 
 | Designate your AWS account as HIPAA or SEC compliant | No | Yes | 
 | Select a specific AWS Region to create your Regional resources | No. For more information, see [AWS Regions for your projects](project-regions.md). | Yes | 
 | Access an opt-in Region | No | Yes | 
 | [IAM Access Analyzer](https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html) | No | Yes | 
 | Sign-in access policies | No | Yes | 
+| Ability to remove a project or member account from an organization | No | Yes | 
 | Create spend limits for your accounts | Yes | No | 
 | Savings plans | No | Yes | 
 | Automatic opt-in to [Cost Optimization Hub](https://docs.aws.amazon.com/cost-management/latest/userguide/cost-optimization-hub.html) for the Paid Plan | [Yes](https://docs.aws.amazon.com/cost-management/latest/userguide/bcm-lite-coh-savings.html) | No | 
 | Automatic opt-in to [AWS Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html) | Yes | No | 
 | Automatic opt-in to [IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html) | Yes | No | 
+| Automatic opt-in to [IAM Account Access Manager](https://docs.aws.amazon.com/IAM/latest/UserGuide/account-access-manager.html) | Yes | No | 
 | Automatically opt in to [IAM role manager](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_role-manager.html) | Yes | No | 
 | Sign up from the AWS Command Line Interface (AWS CLI) | Yes. For more information, see [Sign up using the AWS CLI](sign-in-new.md#sign-up-cli). | No | 
 | Console account colors | No | Yes | 
@@ -85,7 +87,7 @@ You manage your AWS accounts based on the type of AWS you're using. The followin
 | Create an account | [Create a project in AWS Settings](create-project.md) | [Sign up for AWS (advanced)](getting-started.md) | 
 | Close an account | [Close a project in AWS Settings](close-project.md) | [Close an AWS account](manage-acct-closing.md) | 
 | Update your password | [Update your password in AWS Settings](update-password.md) | [Update root user password](manage-acct-update-root-user-password.md) | 
-| Register MFA devices | [Manage multi-factor authentication (MFA) in AWS Settings](register-mfa-devices.md) | [Step 3: (Recommended) Set up the AWS MCP Server](getting-started.md#getting-started-step3) | 
+| Register MFA devices | [Manage multi-factor authentication (MFA) in AWS Settings](register-mfa-devices.md) | [Enable MFA for an AWS account root user](https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-mfa-for-root.html) | 
 | Change your email | [Change your email address in AWS Settings](change-email.md) | [Update the root user email address](manage-acct-update-root-user-email.md) | 
 | Change your name | [Manage your name or nickname in AWS Settings](change-name.md) | [Update your AWS account name](manage-acct-update-acct-name.md) | 
 | Update contact information | [Edit your contact information in AWS Settings](edit-contact-info.md) | [Update the primary contact for your AWS account](manage-acct-update-contact-primary.md) | 

@@ -145,6 +145,7 @@ The following AWS services are included in the Free Tier of Sign up for AWS (new
   + AWS Shield is not supported.
 + AWS Well-Architected Tool
 + AWS X-Ray
++ DevOps Agent
 + EC2 Image Builder
 + Elastic Load Balancing
 + Service Quotas
@@ -171,15 +172,14 @@ The following services are available for Sign up for AWS (new) if you have a Pai
 + Amazon Textract
 + Amazon Transcribe
 + Amazon Translate
-+ AWS Data Exchange
 + AWS End User Messaging SMS
 + AWS End User Messaging Social
 + AWS Fault Injection Service
 + AWS Firewall Manager
 + AWS Network Firewall
++ AWS Resilience Hub
 + AWS Security Agent
 + AWS Storage Gateway
-+ DevOps Agent
 + S3 Glacier Deep Archive
 
 To see the policy that controls access to the Paid Plan services, see [Service control policies for the Paid Plan for projects](scps-and-rcps-for-projects.md#scps-paid-plan-for-projects).
@@ -189,17 +189,13 @@ To see the policy that controls access to the Paid Plan services, see [Service c
 
 The following AWS services are not supported for our new AWS experience, unless you [Activate advanced AWS features](activate-advanced-features.md). These AWS services aren't necessary for new developers or small teams. Some of these services are automatically turned on for your account and managed by AWS. For more information, see [Compare features for sign-up options](sign-up-for-aws.md#compare-sign-up-options).
 + Amazon Braket
-+ Amazon Chime Features
 + Amazon Chime SDK
-+ Amazon Chime Services
-+ Amazon Chime SMS
-+ Amazon Chime Voice Connector a service sold by AMCS LLC
 + Amazon Comprehend Medical
 + Amazon Connect Customer
 + Amazon Connect Customer Profiles
++ Amazon Connect Decisions
 + Amazon Detective
 + Amazon Elastic VMware Service
-+ Amazon Flexible Fleet
 + Amazon FSx
 + Amazon GameLift Servers
 + Amazon GameLift Streams
@@ -210,7 +206,6 @@ The following AWS services are not supported for our new AWS experience, unless 
 + Amazon Macie
 + Amazon Managed Grafana
 + Amazon Managed Workflows for Apache Airflow
-+ Amazon Mobile Analytics
 + Amazon S3 on Outposts
 + Amazon Security Lake
 + Amazon VPC Lattice
@@ -228,7 +223,6 @@ The following AWS services are not supported for our new AWS experience, unless 
 + AWS Control Tower
 + AWS Database Migration Service
 + AWS Deadline Cloud
-+ AWS DeepRacer
 + AWS Device Farm
 + AWS Direct Connect
 + AWS Elastic Disaster Recovery
@@ -246,19 +240,16 @@ The following AWS services are not supported for our new AWS experience, unless 
 + AWS Identity and Access Management Access Analyzer
   + [Policy validation](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-validation.html) is included in the Free Tier.
 + AWS Interconnect
-+ AWS Modular Data Center
 + AWS Organizations
 + AWS Outposts
 + AWS Parallel Computing Service
 + AWS Partner Network
 + AWS Private Certificate Authority
-+ AWS Resilience Hub
 + AWS RTB Fabric
 + AWS Security Hub
 + AWS Security Incident Response
 + AWS Service Catalog
 + AWS Shield
-+ AWS Supply Chain
 + AWS Telco Network Builder
 + AWS Transfer Family
 + AWS Transform

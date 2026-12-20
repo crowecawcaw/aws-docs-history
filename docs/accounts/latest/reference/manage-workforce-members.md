@@ -49,9 +49,6 @@ After the workforce member accepts their invitation, you configure which AWS acc
 
 You configure custom access in AWS Account Access Manager. For more information, see [Manage access to AWS accounts](https://docs.aws.amazon.com/IAM/latest/UserGuide/aam-manage-access-to-aws-accounts.html).
 
-**Note**  
-If you want to create custom roles and grant access to them from AWS Settings, you must set the session length to 12 hours.
-
 ## To remove workforce members
 <a name="remove-workforce-members"></a>
 

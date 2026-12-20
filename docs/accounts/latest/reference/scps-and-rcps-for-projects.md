@@ -12,6 +12,8 @@ When you use our new AWS experience, AWS manages the organization management pol
 
 The following is a service control policy for all users in a project and cannot be changed:
 
+ManagedAccountSecurityControlPolicy
+
 ```JSON
 {
   "Version" : "2012-10-17",		 	 	 
@@ -61,6 +63,8 @@ After you activate advanced features, this policy stays attached to the root of 
 
 In addition, we apply the following service control policy for all users in a project to restrict certain modifications to your project that are either not supported or must be completed in AWS Settings:
 
+ManagedAccountTransitionalSecurityControlPolicy
+
 ```JSON
 {
   "Version" : "2012-10-17",		 	 	 
@@ -90,12 +94,6 @@ In addition, we apply the following service control policy for all users in a pr
       "Sid" : "DenyBillingOperations",
       "Effect" : "Deny",
       "Action" : "billing:*",
-      "Resource" : "*"
-    },
-    {
-      "Sid" : "DenyNotificationContactsOperations",
-      "Effect" : "Deny",
-      "Action" : "notifications-contacts:*",
       "Resource" : "*"
     },
     {
@@ -161,6 +159,8 @@ Removing this policy doesn't let you update the root user email address of a pro
 
 In addition, we also apply the following service control policy for all users in a project to restrict AWS Regions to allow for support for partitional services, depending on your {{selected-region}}:
 
+RegionRestrictionSecurityControlPolicy
+
 ```JSON
 {
   "Version" : "2012-10-17",		 	 	 
@@ -174,6 +174,7 @@ In addition, we also apply the following service control policy for all users in
         "acm:*",
         "artifact:*",
         "aws-marketplace:*",
+        "bcm-pricing-calculator:*",
         "bedrock-mantle:CallWithBearerToken",
         "bedrock-mantle:CreateInference",
         "bedrock-mantle:GetInference",
@@ -200,6 +201,7 @@ In addition, we also apply the following service control policy for all users in
         "cloudwatch:GenerateQuery",
         "cloudwatch:Get*",
         "cloudwatch:List*",
+        "codewhisperer:*",
         "consoleapp:*",
         "consolidatedbilling:*",
         "cost-optimization-hub:*",
@@ -218,17 +220,20 @@ In addition, we also apply the following service control policy for all users in
         "kms:GenerateDataKey",
         "kms:ListAliases",
         "lightsail:AttachCertificateToDistribution",
+        "lightsail:CheckSubdomainAvailability",
         "lightsail:CreateCertificate",
         "lightsail:CreateContactMethod",
         "lightsail:CreateDistribution",
         "lightsail:CreateDomain",
         "lightsail:CreateDomainEntry",
+        "lightsail:CreateSubdomain",
         "lightsail:DeleteAlarm",
         "lightsail:DeleteCertificate",
         "lightsail:DeleteContactMethod",
         "lightsail:DeleteDistribution",
         "lightsail:DeleteDomain",
         "lightsail:DeleteDomainEntry",
+        "lightsail:DeleteSubdomain",
         "lightsail:DetachCertificateFromDistribution",
         "lightsail:Get*",
         "lightsail:IsVpcPeered",
@@ -242,10 +247,12 @@ In addition, we also apply the following service control policy for all users in
         "lightsail:UpdateDistribution",
         "lightsail:UpdateDistributionBundle",
         "lightsail:UpdateDomainEntry",
+        "lightsail:UpdateSubdomainAssociation",
         "logs:*",
         "managedblockchain-query:*",
         "managedblockchain:*",
         "mapcredits:*",
+        "notifications-contacts:*",
         "notifications:GetManagedNotificationConfiguration",
         "notifications:GetManagedNotificationEvent",
         "notifications:ListManagedNotificationChildEvents",
@@ -253,6 +260,7 @@ In addition, we also apply the following service control policy for all users in
         "notifications:ListManagedNotificationEvents",
         "organizations:*",
         "pricing:*",
+        "pricingplanmanager:*",
         "q:*",
         "route53:*",
         "route53domains:*",
@@ -265,8 +273,10 @@ In addition, we also apply the following service control policy for all users in
         "sso-oauth:*",
         "sso:*",
         "sts:*",
+        "support-console:*",
         "support:*",
         "supportapp:*",
+        "supportplans:*",
         "tax:*",
         "trustedadvisor:*",
         "ts:*",
@@ -365,6 +375,8 @@ In addition, we also apply the following service control policy for all users in
 
 After you activate advanced features, the following service control policy is applied to your account:
 
+AdvancedModeRegionRestrictionSecurityControlPolicy
+
 ```JSON
 {
   "Version" : "2012-10-17",		 	 	 
@@ -382,6 +394,7 @@ After you activate advanced features, the following service control policy is ap
         "aws-marketplace-management:*",
         "aws-marketplace:*",
         "aws-portal:*",
+        "bcm-pricing-calculator:*",
         "bedrock-mantle:CallWithBearerToken",
         "bedrock-mantle:CreateInference",
         "bedrock-mantle:GetInference",
@@ -412,6 +425,7 @@ After you activate advanced features, the following service control policy is ap
         "cloudwatch:GenerateQuery",
         "cloudwatch:Get*",
         "cloudwatch:List*",
+        "codewhisperer:*",
         "compute-optimizer:*",
         "config:*",
         "consoleapp:*",
@@ -439,17 +453,20 @@ After you activate advanced features, the following service control policy is ap
         "kms:*",
         "license-manager:ListReceivedLicenses",
         "lightsail:AttachCertificateToDistribution",
+        "lightsail:CheckSubdomainAvailability",
         "lightsail:CreateCertificate",
         "lightsail:CreateContactMethod",
         "lightsail:CreateDistribution",
         "lightsail:CreateDomain",
         "lightsail:CreateDomainEntry",
+        "lightsail:CreateSubdomain",
         "lightsail:DeleteAlarm",
         "lightsail:DeleteCertificate",
         "lightsail:DeleteContactMethod",
         "lightsail:DeleteDistribution",
         "lightsail:DeleteDomain",
         "lightsail:DeleteDomainEntry",
+        "lightsail:DeleteSubdomain",
         "lightsail:DetachCertificateFromDistribution",
         "lightsail:Get*",
         "lightsail:IsVpcPeered",
@@ -463,6 +480,7 @@ After you activate advanced features, the following service control policy is ap
         "lightsail:UpdateDistribution",
         "lightsail:UpdateDistributionBundle",
         "lightsail:UpdateDomainEntry",
+        "lightsail:UpdateSubdomainAssociation",
         "logs:*",
         "managedblockchain-query:*",
         "managedblockchain:*",
@@ -473,6 +491,7 @@ After you activate advanced features, the following service control policy is ap
         "organizations:*",
         "payments:*",
         "pricing:*",
+        "pricingplanmanager:*",
         "q:*",
         "quicksight:DescribeAccountSubscription",
         "resource-explorer-2:*",
@@ -505,6 +524,7 @@ After you activate advanced features, the following service control policy is ap
         "sso-oauth:*",
         "sso:*",
         "sts:*",
+        "support-console:*",
         "support:*",
         "supportapp:*",
         "supportplans:*",
@@ -513,6 +533,15 @@ After you activate advanced features, the following service control policy is ap
         "tax:*",
         "trustedadvisor:*",
         "ts:*",
+        "user-subscriptions:CancelPurchaseSession",
+        "user-subscriptions:ConfirmPurchaseSession",
+        "user-subscriptions:CreatePurchaseSession",
+        "user-subscriptions:GetCurrentPlanDetails",
+        "user-subscriptions:GetOverageConfig",
+        "user-subscriptions:GetPurchaseSession",
+        "user-subscriptions:ListEntitlements",
+        "user-subscriptions:ListUsagesAndLimits",
+        "user-subscriptions:SetOverageConfig",
         "uxc:*",
         "vendor-insights:ListEntitledSecurityProfiles",
         "waf-regional:*",
@@ -613,13 +642,15 @@ After you activate advanced features, the following service control policy is ap
 
 If you use a spend limit, the following service control policies are applied to your project as it nears the spend limit. For more information about spend limits, see [Create a spend limit in AWS Settings](create-spend-limit.md).
 
+BudgetsSpendLimitDenyBedrockUsage
+
 ```JSON
 {
-  "Version": "2012-10-17",		 	 	 
-  "Statement": {
-    "Sid": "DenyBedrockUsage",
-    "Effect": "Deny",
-    "Action": [
+  "Version" : "2012-10-17",		 	 	 
+  "Statement" : {
+    "Sid" : "DenyBedrockUsage",
+    "Effect" : "Deny",
+    "Action" : [
       "bedrock:ApplyGuardrail",
       "bedrock:CallWithBearerToken",
       "bedrock:InvokeAgent",
@@ -638,53 +669,59 @@ If you use a spend limit, the following service control policies are applied to 
       "bedrock-mantle:CallWithBearerToken",
       "bedrock-mantle:CreateInference"
     ],
-    "Resource": "*"
+    "Resource" : "*"
   }
 }
 ```
 
+BudgetsSpendLimitDenyLambdaUsage
+
 ```JSON
 {
-  "Version": "2012-10-17",		 	 	 
-  "Statement": {
-    "Sid": "DenyLambdaUsage",
-    "Effect": "Deny",
-    "Action": [
+  "Version" : "2012-10-17",		 	 	 
+  "Statement" : {
+    "Sid" : "DenyLambdaUsage",
+    "Effect" : "Deny",
+    "Action" : [
       "lambda:DeleteFunctionConcurrency",
       "lambda:InvokeAsync",
       "lambda:InvokeFunction",
       "lambda:InvokeFunctionUrl",
       "lambda:PutFunctionConcurrency"
     ],
-    "Resource": "*"
+    "Resource" : "*"
   }
 }
 ```
 
+BudgetsSpendLimitDenySageMakerUsage
+
 ```JSON
 {
-  "Version": "2012-10-17",		 	 	 
-  "Statement": {
-    "Sid": "DenySageMakerInference",
-    "Effect": "Deny",
-    "Action": [
+  "Version" : "2012-10-17",		 	 	 
+  "Statement" : {
+    "Sid" : "DenySageMakerInference",
+    "Effect" : "Deny",
+    "Action" : [
       "sagemaker:InvokeEndpoint",
       "sagemaker:InvokeEndpointAsync",
       "sagemaker:InvokeEndpointWithResponseStream"
     ],
-    "Resource": "*"
+    "Resource" : "*"
   }
 }
 ```
 
+BudgetsSpendLimitDenyNewWorkloads
+
 ```JSON
 {
-  "Version": "2012-10-17",		 	 	 
-  "Statement": [
+  "Version" : "2012-10-17",		 	 	 
+  "Statement" : [
     {
-      "Sid": "DenyCompute",
-      "Effect": "Deny",
-      "Action": [
+      "Sid" : "DenyCompute",
+      "Effect" : "Deny",
+      "Action" : [
         "ec2:CreateNatGateway",
         "ec2:CreateVolume",
         "ec2:CreateVpnConnection",
@@ -703,18 +740,18 @@ If you use a spend limit, the following service control policies are applied to 
         "elasticmapreduce:RunJobFlow",
         "appstream:CreateFleet"
       ],
-      "Resource": "*"
+      "Resource" : "*"
     },
     {
-      "Sid": "DenyLambda",
-      "Effect": "Deny",
-      "Action": "lambda:CreateFunction",
-      "Resource": "*"
+      "Sid" : "DenyLambda",
+      "Effect" : "Deny",
+      "Action" : "lambda:CreateFunction",
+      "Resource" : "*"
     },
     {
-      "Sid": "DenyDatabase",
-      "Effect": "Deny",
-      "Action": [
+      "Sid" : "DenyDatabase",
+      "Effect" : "Deny",
+      "Action" : [
         "rds:CreateDBCluster",
         "rds:CreateDBInstance",
         "rds:RestoreDBClusterFromS3",
@@ -739,23 +776,23 @@ If you use a spend limit, the following service control policies are applied to 
         "redshift-serverless:CreateWorkgroup",
         "dsql:CreateCluster"
       ],
-      "Resource": "*"
+      "Resource" : "*"
     },
     {
-      "Sid": "DenyStorage",
-      "Effect": "Deny",
-      "Action": [
+      "Sid" : "DenyStorage",
+      "Effect" : "Deny",
+      "Action" : [
         "elasticfilesystem:CreateFileSystem",
         "datasync:CreateTask",
         "storagegateway:ActivateGateway",
         "glacier:CreateVault"
       ],
-      "Resource": "*"
+      "Resource" : "*"
     },
     {
-      "Sid": "DenySageMaker",
-      "Effect": "Deny",
-      "Action": [
+      "Sid" : "DenySageMaker",
+      "Effect" : "Deny",
+      "Action" : [
         "sagemaker:CreateApp",
         "sagemaker:CreateEndpoint",
         "sagemaker:CreateNotebookInstance",
@@ -764,12 +801,12 @@ If you use a spend limit, the following service control policies are applied to 
         "sagemaker:CreateTransformJob",
         "sagemaker:StartNotebookInstance"
       ],
-      "Resource": "*"
+      "Resource" : "*"
     },
     {
-      "Sid": "DenyBedrock",
-      "Effect": "Deny",
-      "Action": [
+      "Sid" : "DenyBedrock",
+      "Effect" : "Deny",
+      "Action" : [
         "bedrock:CreateCustomModelDeployment",
         "bedrock:CreateDataAutomationProject",
         "bedrock:CreateEvaluationJob",
@@ -782,12 +819,12 @@ If you use a spend limit, the following service control policies are applied to 
         "bedrock-mantle:CreateFineTuningJob",
         "bedrock-mantle:CreateReservation"
       ],
-      "Resource": "*"
+      "Resource" : "*"
     },
     {
-      "Sid": "DenyAIML",
-      "Effect": "Deny",
-      "Action": [
+      "Sid" : "DenyAIML",
+      "Effect" : "Deny",
+      "Action" : [
         "kendra:CreateIndex",
         "personalize:CreateSolution",
         "personalize:CreateCampaign",
@@ -796,31 +833,31 @@ If you use a spend limit, the following service control policies are applied to 
         "rekognition:CreateProject",
         "lex:CreateBot"
       ],
-      "Resource": "*"
+      "Resource" : "*"
     },
     {
-      "Sid": "DenyNetworking",
-      "Effect": "Deny",
-      "Action": [
+      "Sid" : "DenyNetworking",
+      "Effect" : "Deny",
+      "Action" : [
         "cloudfront:CreateDistribution",
         "route53:CreateHostedZone",
         "appmesh:CreateMesh"
       ],
-      "Resource": "*"
+      "Resource" : "*"
     },
     {
-      "Sid": "DenyApiGatewayCreate",
-      "Effect": "Deny",
-      "Action": "apigateway:POST",
-      "Resource": [
+      "Sid" : "DenyApiGatewayCreate",
+      "Effect" : "Deny",
+      "Action" : "apigateway:POST",
+      "Resource" : [
         "arn:aws:apigateway:*::/restapis",
         "arn:aws:apigateway:*::/apis"
       ]
     },
     {
-      "Sid": "DenyMessaging",
-      "Effect": "Deny",
-      "Action": [
+      "Sid" : "DenyMessaging",
+      "Effect" : "Deny",
+      "Action" : [
         "mq:CreateBroker",
         "kafka:CreateCluster",
         "kafka:CreateVpcConnection",
@@ -834,12 +871,12 @@ If you use a spend limit, the following service control policies are applied to 
         "pipes:CreatePipe",
         "scheduler:CreateSchedule"
       ],
-      "Resource": "*"
+      "Resource" : "*"
     },
     {
-      "Sid": "DenyAnalytics",
-      "Effect": "Deny",
-      "Action": [
+      "Sid" : "DenyAnalytics",
+      "Effect" : "Deny",
+      "Action" : [
         "states:CreateStateMachine",
         "glue:CreateJob",
         "glue:CreateCrawler",
@@ -852,12 +889,12 @@ If you use a spend limit, the following service control policies are applied to 
         "datapipeline:CreatePipeline",
         "dataexchange:CreateDataSet"
       ],
-      "Resource": "*"
+      "Resource" : "*"
     },
     {
-      "Sid": "DenyDevTools",
-      "Effect": "Deny",
-      "Action": [
+      "Sid" : "DenyDevTools",
+      "Effect" : "Deny",
+      "Action" : [
         "amplify:CreateApp",
         "amplify:CreateBranch",
         "cloud9:CreateEnvironmentEC2",
@@ -869,12 +906,12 @@ If you use a spend limit, the following service control policies are applied to 
         "codeartifact:CreateRepository",
         "codeartifact:CreateDomain"
       ],
-      "Resource": "*"
+      "Resource" : "*"
     },
     {
-      "Sid": "DenySecurity",
-      "Effect": "Deny",
-      "Action": [
+      "Sid" : "DenySecurity",
+      "Effect" : "Deny",
+      "Action" : [
         "kms:CreateKey",
         "wafv2:CreateWebACL",
         "cloudhsm:CreateCluster",
@@ -888,23 +925,23 @@ If you use a spend limit, the following service control policies are applied to 
         "fms:PutPolicy",
         "payment-cryptography:CreateKey"
       ],
-      "Resource": "*"
+      "Resource" : "*"
     },
     {
-      "Sid": "DenyMedia",
-      "Effect": "Deny",
-      "Action": [
+      "Sid" : "DenyMedia",
+      "Effect" : "Deny",
+      "Action" : [
         "medialive:CreateChannel",
         "mediapackage:CreateChannel",
         "mediaconnect:CreateFlow",
         "mediatailor:CreateChannel"
       ],
-      "Resource": "*"
+      "Resource" : "*"
     },
     {
-      "Sid": "DenyIoT",
-      "Effect": "Deny",
-      "Action": [
+      "Sid" : "DenyIoT",
+      "Effect" : "Deny",
+      "Action" : [
         "iot:CreateThing",
         "iot:CreateTopicRule",
         "iotevents:CreateDetectorModel",
@@ -913,12 +950,12 @@ If you use a spend limit, the following service control policies are applied to 
         "iotsitewise:CreatePortal",
         "iotfleetwise:CreateCampaign"
       ],
-      "Resource": "*"
+      "Resource" : "*"
     },
     {
-      "Sid": "DenyMisc",
-      "Effect": "Deny",
-      "Action": [
+      "Sid" : "DenyMisc",
+      "Effect" : "Deny",
+      "Action" : [
         "ses:CreateConfigurationSet",
         "ecr:CreateRepository",
         "aps:CreateWorkspace",
@@ -938,7 +975,7 @@ If you use a spend limit, the following service control policies are applied to 
         "geo:CreateGeofenceCollection",
         "geo:CreateRouteCalculator"
       ],
-      "Resource": "*"
+      "Resource" : "*"
     }
   ]
 }
@@ -949,6 +986,8 @@ If you use a spend limit, the following service control policies are applied to 
 
 The following service control policy controls access to the AWS services available in the Free Tier of our new AWS experience. This policy cannot be modified. To access additional services, upgrade your account. For more information, see [Upgrade your account in AWS Settings](upgrade-account.md).
 
+FreeTierSCP
+
 ```JSON
 {
   "Version": "2012-10-17",		 	 	 
@@ -957,7 +996,6 @@ The following service control policy controls access to the AWS services availab
       "Sid": "AllowFreeTierServices",
       "Effect": "Deny",
       "NotAction": [
-        "a2c:*",
         "access-analyzer:CheckAccessNotGranted",
         "access-analyzer:CheckNoNewAccess",
         "access-analyzer:CheckNoPublicAccess",
@@ -967,10 +1005,12 @@ The following service control policy controls access to the AWS services availab
         "aco-automation:*",
         "action-recommendations:*",
         "activate:*",
+        "aidevops:*",
         "aiops:*",
         "airflow-serverless:*",
         "amplify:*",
         "amplifybackend:*",
+        "amplifygen3:*",
         "amplifyuibuilder:*",
         "aoss:*",
         "apigateway:*",
@@ -980,9 +1020,7 @@ The following service control policy controls access to the AWS services availab
         "application-autoscaling:*",
         "application-signals-mcp:*",
         "application-signals:*",
-        "application-transformation:*",
         "applicationinsights:*",
-        "appmesh:*",
         "appsync:*",
         "aps:*",
         "artifact:*",
@@ -1005,7 +1043,6 @@ The following service control policy controls access to the AWS services availab
         "budgets:*",
         "ce:*",
         "chatbot:*",
-        "cloud9:*",
         "cloudformation:*",
         "cloudfront-keyvaluestore:*",
         "cloudfront:*",
@@ -1022,6 +1059,7 @@ The following service control policy controls access to the AWS services availab
         "codepipeline:*",
         "codestar-connections:*",
         "codestar-notifications:*",
+        "codewhisperer:GenerateRecommendations",
         "cognito-identity:*",
         "cognito-idp:*",
         "cognito-sync:*",
@@ -1032,7 +1070,6 @@ The following service control policy controls access to the AWS services availab
         "cost-optimization-hub:*",
         "customer-verification:*",
         "databrew:*",
-        "datapipeline:*",
         "datasync:*",
         "datazone:*",
         "dbqms:*",
@@ -1059,7 +1096,6 @@ The following service control policy controls access to the AWS services availab
         "entityresolution:*",
         "es:*",
         "events:*",
-        "evidently:*",
         "execute-api:*",
         "finops-agent:*",
         "freertos:*",
@@ -1069,6 +1105,7 @@ The following service control policy controls access to the AWS services availab
         "geo-routes:*",
         "geo:*",
         "glue:*",
+        "greenlight:*",
         "groundtruthlabeling:*",
         "health:*",
         "iam:*",
@@ -1099,7 +1136,6 @@ The following service control policy controls access to the AWS services availab
         "mgn:*",
         "migrationhub-orchestrator:*",
         "migrationhub-strategy:*",
-        "mpa:*",
         "mq:*",
         "networkflowmonitor:*",
         "networkmanager-chat:*",
@@ -1194,8 +1230,11 @@ The following service control policy controls access to the AWS services availab
         "sso:*",
         "states:*",
         "sts:*",
+        "support-console:*",
         "support:*",
         "supportapp:*",
+        "supportauthz:*",
+        "supportplans:GetSupportPlan",
         "swf:*",
         "synthetics:*",
         "tag:*",
@@ -1214,13 +1253,90 @@ The following service control policy controls access to the AWS services availab
       "Resource": "*"
     },
     {
-      "Sid": "DenyEC2CapacityBlock",
+      "Sid": "DenyRestrictedFeatures",
       "Effect": "Deny",
-      "Action": ["ec2:PurchaseCapacityBlock", "ec2:PurchaseCapacityBlockExtension"],
+      "Action": [
+        "ec2:PurchaseCapacityBlock",
+        "ec2:PurchaseCapacityBlockExtension",
+        "networkmanager:CreateCoreNetwork",
+        "networkmanager:CreateConnectAttachment",
+        "networkmanager:CreateConnectPeer",
+        "networkmanager:CreateVpcAttachment",
+        "networkmanager:CreateSiteToSiteVpnAttachment",
+        "networkmanager:CreateTransitGatewayPeering",
+        "networkmanager:CreateDirectConnectGatewayAttachment",
+        "networkmanager:PutCoreNetworkPolicy",
+        "networkmanager:ExecuteCoreNetworkChangeSet",
+        "ec2:CreateTransitGateway",
+        "ec2:CreateTransitGatewayVpcAttachment",
+        "ec2:CreateTransitGatewayConnect",
+        "ec2:CreateTransitGatewayConnectPeer",
+        "ec2:CreateTransitGatewayMulticastDomain",
+        "ec2:CreateTransitGatewayPeeringAttachment",
+        "ec2:CreateTransitGatewayPolicyTable",
+        "ec2:CreateTransitGatewayPrefixListReference",
+        "ec2:CreateTransitGatewayRoute",
+        "ec2:CreateTransitGatewayRouteTable",
+        "ec2:CreateTransitGatewayRouteTableAnnouncement",
+        "ec2:CreateClientVpnEndpoint",
+        "ec2:CreateClientVpnRoute",
+        "ec2:AuthorizeClientVpnIngress",
+        "ec2:AssociateClientVpnTargetNetwork",
+        "ec2:CreateVpnConnection",
+        "ec2:CreateVpnConnectionRoute",
+        "ec2:CreateVpnGateway",
+        "ec2:CreateCustomerGateway",
+        "sagemaker:CreateLabelingJob",
+        "sagemaker:CreateWorkteam",
+        "sagemaker:CreateWorkforce",
+        "sagemaker:CreateHumanTaskUi",
+        "license-manager:CreateLicenseConfiguration",
+        "iam:*Alias*",
+        "iam:*Organizations*",
+        "iam:*SAML*",
+        "iam:SetSecurityTokenServicePreferences",
+        "iam:*LoginProfile*",
+        "iam:CreateGroup",
+        "iam:AttachGroupPolicy",
+        "iam:AddUserToGroup",
+        "iam:PutGroupPolicy",
+        "iam:UpdateGroup",
+        "iam:UpdateServerCertificate",
+        "iam:UpdateSigningCertificate",
+        "iam:UploadServerCertificate",
+        "iam:UploadSigningCertificate",
+        "iam:TagServerCertificate",
+        "iam:UntagServerCertificate",
+        "sso:CreateInstance",
+        "ec2:RequestSpotInstances",
+        "ec2:RequestSpotFleet",
+        "athena:CreateCapacityReservation",
+        "cloudfront:CreateSavingsPlan",
+        "dynamodb:PurchaseReservedCapacityOfferings",
+        "ec2:AllocateHosts",
+        "ec2:CreateCapacityReservation",
+        "ec2:CreateCapacityReservationBySplitting",
+        "ec2:CreateCapacityReservationCancellationQuote",
+        "ec2:CreateCapacityReservationFleet",
+        "ec2:PurchaseHostReservation",
+        "ec2:PurchaseReservedInstancesOffering",
+        "ec2:PurchaseScheduledInstances",
+        "elasticache:PurchaseReservedCacheNodesOffering",
+        "es:PurchaseReservedElasticsearchInstanceOffering",
+        "es:PurchaseReservedInstanceOffering",
+        "glacier:PurchaseProvisionedCapacity",
+        "memorydb:PurchaseReservedNodesOffering",
+        "rds:PurchaseReservedDBInstancesOffering",
+        "redshift:AcceptReservedNodeExchange",
+        "redshift:PurchaseReservedNodeOffering",
+        "sagemaker:CreateReservedCapacity",
+        "savingsplans:CreateSavingsPlan",
+        "ses:PutDeliverabilityDashboardOption"
+      ],
       "Resource": "*"
     },
     {
-      "Sid": "DenyRestrictedAgreements",
+      "Sid": "DenyAgreements",
       "Effect": "Deny",
       "Action": ["artifact:AcceptAgreement", "artifact:AcceptNdaForAgreement"],
       "Resource": [
@@ -1242,60 +1358,7 @@ The following service control policy controls access to the AWS services availab
       }
     },
     {
-      "Sid": "DenyCloudWAN",
-      "Effect": "Deny",
-      "Action": [
-        "networkmanager:CreateCoreNetwork",
-        "networkmanager:CreateConnectAttachment",
-        "networkmanager:CreateConnectPeer",
-        "networkmanager:CreateVpcAttachment",
-        "networkmanager:CreateSiteToSiteVpnAttachment",
-        "networkmanager:CreateTransitGatewayPeering",
-        "networkmanager:CreateDirectConnectGatewayAttachment",
-        "networkmanager:PutCoreNetworkPolicy",
-        "networkmanager:ExecuteCoreNetworkChangeSet"
-      ],
-      "Resource": "*"
-    },
-    {
-      "Sid": "DenyTransitGatewayAndVPN",
-      "Effect": "Deny",
-      "Action": [
-        "ec2:CreateTransitGateway",
-        "ec2:CreateTransitGatewayVpcAttachment",
-        "ec2:CreateTransitGatewayConnect",
-        "ec2:CreateTransitGatewayConnectPeer",
-        "ec2:CreateTransitGatewayMulticastDomain",
-        "ec2:CreateTransitGatewayPeeringAttachment",
-        "ec2:CreateTransitGatewayPolicyTable",
-        "ec2:CreateTransitGatewayPrefixListReference",
-        "ec2:CreateTransitGatewayRoute",
-        "ec2:CreateTransitGatewayRouteTable",
-        "ec2:CreateTransitGatewayRouteTableAnnouncement",
-        "ec2:CreateClientVpnEndpoint",
-        "ec2:CreateClientVpnRoute",
-        "ec2:AuthorizeClientVpnIngress",
-        "ec2:AssociateClientVpnTargetNetwork",
-        "ec2:CreateVpnConnection",
-        "ec2:CreateVpnConnectionRoute",
-        "ec2:CreateVpnGateway",
-        "ec2:CreateCustomerGateway"
-      ],
-      "Resource": "*"
-    },
-    {
-      "Sid": "DenySageMakerGroundTruth",
-      "Effect": "Deny",
-      "Action": [
-        "sagemaker:CreateLabelingJob",
-        "sagemaker:CreateWorkteam",
-        "sagemaker:CreateWorkforce",
-        "sagemaker:CreateHumanTaskUi"
-      ],
-      "Resource": "*"
-    },
-    {
-      "Sid": "DenyGlacierStorageClasses",
+      "Sid": "DenyGlacier",
       "Effect": "Deny",
       "Action": ["s3:PutObject"],
       "Resource": "*",
@@ -1306,15 +1369,9 @@ The following service control policy controls access to the AWS services availab
       }
     },
     {
-      "Sid": "DenyEC2Fleet",
+      "Sid": "DenyHostTen",
       "Effect": "Deny",
-      "Action": ["ec2:CreateFleet"],
-      "Resource": "*"
-    },
-    {
-      "Sid": "DenyEC2BYOLAndLicenseConfigurations",
-      "Effect": "Deny",
-      "Action": ["ec2:RunInstances", "ec2:StartInstances"],
+      "Action": ["ec2:RunInstances", "ec2:StartInstances", "ec2:CreateFleet"],
       "Resource": "arn:aws:ec2:*:*:instance/*",
       "Condition": {
         "StringEquals": {
@@ -1323,9 +1380,9 @@ The following service control policy controls access to the AWS services availab
       }
     },
     {
-      "Sid": "DenyEC2InstanceStoreRootDevice",
+      "Sid": "DenyInstStoreRoot",
       "Effect": "Deny",
-      "Action": ["ec2:RunInstances"],
+      "Action": ["ec2:RunInstances", "ec2:CreateFleet"],
       "Resource": "arn:aws:ec2:*:*:instance/*",
       "Condition": {
         "StringEquals": {
@@ -1334,48 +1391,18 @@ The following service control policy controls access to the AWS services availab
       }
     },
     {
-      "Sid": "DenyLicenseManagerAssociation",
+      "Sid": "DenyFleetSLRs",
       "Effect": "Deny",
-      "Action": ["license-manager:CreateLicenseConfiguration"],
-      "Resource": "*"
+      "Action": ["iam:CreateServiceLinkedRole"],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "iam:AWSServiceName": ["ec2fleet.amazonaws.com", "spotfleet.amazonaws.com"]
+        }
+      }
     },
     {
-      "Sid": "DenyIAMRestrictedActions",
-      "Effect": "Deny",
-      "Action": [
-        "iam:*Alias*",
-        "iam:*Organizations*",
-        "iam:*Provider*",
-        "iam:SetSecurityTokenServicePreferences",
-        "iam:*LoginProfile*",
-        "iam:CreateGroup",
-        "iam:AttachGroupPolicy",
-        "iam:AddUserToGroup",
-        "iam:PutGroupPolicy",
-        "iam:UpdateGroup",
-        "iam:UpdateServerCertificate",
-        "iam:UpdateSigningCertificate",
-        "iam:UploadServerCertificate",
-        "iam:UploadSigningCertificate",
-        "iam:TagServerCertificate",
-        "iam:UntagServerCertificate"
-      ],
-      "Resource": "*"
-    },
-    {
-      "Sid": "DenySSOCreateInstance",
-      "Effect": "Deny",
-      "Action": ["sso:CreateInstance"],
-      "Resource": "*"
-    },
-    {
-      "Sid": "DenyRequestSpotInstances",
-      "Effect": "Deny",
-      "Action": ["ec2:RequestSpotInstances"],
-      "Resource": "*"
-    },
-    {
-      "Sid": "DenySpotMarketType",
+      "Sid": "DenySpotMarket",
       "Effect": "Deny",
       "Action": ["ec2:RunInstances"],
       "Resource": "*",
@@ -1386,35 +1413,7 @@ The following service control policy controls access to the AWS services availab
       }
     },
     {
-      "Sid": "DenyReservedInstanceAndCapacityPurchases",
-      "Effect": "Deny",
-      "Action": [
-        "athena:CreateCapacityReservation",
-        "cloudfront:CreateSavingsPlan",
-        "dynamodb:PurchaseReservedCapacityOfferings",
-        "ec2:AllocateHosts",
-        "ec2:CreateCapacityReservation",
-        "ec2:CreateCapacityReservationBySplitting",
-        "ec2:CreateCapacityReservationCancellationQuote",
-        "ec2:CreateCapacityReservationFleet",
-        "ec2:PurchaseHostReservation",
-        "ec2:PurchaseReservedInstancesOffering",
-        "ec2:PurchaseScheduledInstances",
-        "elasticache:PurchaseReservedCacheNodesOffering",
-        "es:PurchaseReservedElasticsearchInstanceOffering",
-        "es:PurchaseReservedInstanceOffering",
-        "glacier:PurchaseProvisionedCapacity",
-        "memorydb:PurchaseReservedNodesOffering",
-        "rds:PurchaseReservedDBInstancesOffering",
-        "redshift:AcceptReservedNodeExchange",
-        "redshift:PurchaseReservedNodeOffering",
-        "sagemaker:CreateReservedCapacity",
-        "savingsplans:CreateSavingsPlan"
-      ],
-      "Resource": "*"
-    },
-    {
-      "Sid": "DenyExportableCertificateRequests",
+      "Sid": "DenyExportCerts",
       "Effect": "Deny",
       "Action": ["acm:RequestCertificate"],
       "Resource": "*",
@@ -1423,12 +1422,6 @@ The following service control policy controls access to the AWS services availab
           "acm:AllowExport": "true"
         }
       }
-    },
-    {
-      "Sid": "DenySESGlobalDeliverability",
-      "Effect": "Deny",
-      "Action": ["ses:PutDeliverabilityDashboardOption"],
-      "Resource": "*"
     }
   ]
 }
@@ -1439,6 +1432,8 @@ The following service control policy controls access to the AWS services availab
 
 The following service control policy controls access to the AWS services available in the Paid Plan of our new AWS experience. This policy cannot be modified. To access additional services, activate advanced features. For more information, see [Activate advanced AWS features](activate-advanced-features.md).
 
+PaidTierSCP
+
 ```JSON
 {
   "Version": "2012-10-17",		 	 	 
@@ -1447,7 +1442,6 @@ The following service control policy controls access to the AWS services availab
       "Sid": "AllowPaidTierServices",
       "Effect": "Deny",
       "NotAction": [
-        "a2c:*",
         "access-analyzer:CheckAccessNotGranted",
         "access-analyzer:CheckNoNewAccess",
         "access-analyzer:CheckNoPublicAccess",
@@ -1462,6 +1456,7 @@ The following service control policy controls access to the AWS services availab
         "airflow-serverless:*",
         "amplify:*",
         "amplifybackend:*",
+        "amplifygen3:*",
         "amplifyuibuilder:*",
         "aoss:*",
         "apigateway:*",
@@ -1471,9 +1466,7 @@ The following service control policy controls access to the AWS services availab
         "application-autoscaling:*",
         "application-signals-mcp:*",
         "application-signals:*",
-        "application-transformation:*",
         "applicationinsights:*",
-        "appmesh:*",
         "appsync:*",
         "aps:*",
         "arc-zonal-shift:*",
@@ -1497,7 +1490,6 @@ The following service control policy controls access to the AWS services availab
         "budgets:*",
         "ce:*",
         "chatbot:*",
-        "cloud9:*",
         "cloudformation:*",
         "cloudfront-keyvaluestore:*",
         "cloudfront:*",
@@ -1517,6 +1509,7 @@ The following service control policy controls access to the AWS services availab
         "codepipeline:*",
         "codestar-connections:*",
         "codestar-notifications:*",
+        "codewhisperer:GenerateRecommendations",
         "cognito-identity:*",
         "cognito-idp:*",
         "cognito-sync:*",
@@ -1528,7 +1521,6 @@ The following service control policy controls access to the AWS services availab
         "customer-verification:*",
         "databrew:*",
         "dataexchange:*",
-        "datapipeline:*",
         "datasync:*",
         "datazone:*",
         "dbqms:*",
@@ -1560,21 +1552,19 @@ The following service control policy controls access to the AWS services availab
         "entityresolution:*",
         "es:*",
         "events:*",
-        "evidently:*",
         "execute-api:*",
         "finops-agent:*",
         "firehose:*",
         "fis:*",
         "fms:*",
-        "forecast:*",
         "freertos:*",
         "freetier:*",
         "geo-maps:*",
         "geo-places:*",
         "geo-routes:*",
         "geo:*",
-        "glacier:*",
         "glue:*",
+        "greenlight:*",
         "groundtruthlabeling:*",
         "health:*",
         "iam:*",
@@ -1615,7 +1605,6 @@ The following service control policy controls access to the AWS services availab
         "mgn:*",
         "migrationhub-orchestrator:*",
         "migrationhub-strategy:*",
-        "mpa:*",
         "mq:*",
         "neptune-db:*",
         "neptune-graph:*",
@@ -1663,6 +1652,7 @@ The following service control policy controls access to the AWS services availab
         "redshift-serverless:*",
         "redshift:*",
         "rekognition:*",
+        "resiliencehub:*",
         "resource-explorer-2:*",
         "resource-explorer:*",
         "resource-groups:*",
@@ -1724,8 +1714,11 @@ The following service control policy controls access to the AWS services availab
         "states:*",
         "storagegateway:*",
         "sts:*",
+        "support-console:*",
         "support:*",
         "supportapp:*",
+        "supportauthz:*",
+        "supportplans:GetSupportPlan",
         "swf:*",
         "synthetics:*",
         "tag:*",
@@ -1748,26 +1741,11 @@ The following service control policy controls access to the AWS services availab
       "Resource": "*"
     },
     {
-      "Sid": "DenyEC2CapacityBlock",
-      "Effect": "Deny",
-      "Action": ["ec2:PurchaseCapacityBlock", "ec2:PurchaseCapacityBlockExtension"],
-      "Resource": "*"
-    },
-    {
-      "Sid": "DenyRestrictedAgreements",
-      "Effect": "Deny",
-      "Action": ["artifact:AcceptAgreement", "artifact:AcceptNdaForAgreement"],
-      "Resource": [
-        "arn:aws:artifact:::agreement/agreement-9c1kBcYznTkcpRIm",
-        "arn:aws:artifact:::agreement/agreement-y03aUwMAEorHtqjv",
-        "arn:aws:artifact:::agreement/agreement-bexgr7sjvXAW4Gxu",
-        "arn:aws:artifact:::agreement/agreement-HZTdNwJuqOKLReXC"
-      ]
-    },
-    {
-      "Sid": "DenyCloudWAN",
+      "Sid": "DenyRestrictedFeatures",
       "Effect": "Deny",
       "Action": [
+        "ec2:PurchaseCapacityBlock",
+        "ec2:PurchaseCapacityBlockExtension",
         "networkmanager:CreateCoreNetwork",
         "networkmanager:CreateConnectAttachment",
         "networkmanager:CreateConnectPeer",
@@ -1776,14 +1754,7 @@ The following service control policy controls access to the AWS services availab
         "networkmanager:CreateTransitGatewayPeering",
         "networkmanager:CreateDirectConnectGatewayAttachment",
         "networkmanager:PutCoreNetworkPolicy",
-        "networkmanager:ExecuteCoreNetworkChangeSet"
-      ],
-      "Resource": "*"
-    },
-    {
-      "Sid": "DenyTransitGatewayAndVPN",
-      "Effect": "Deny",
-      "Action": [
+        "networkmanager:ExecuteCoreNetworkChangeSet",
         "ec2:CreateTransitGateway",
         "ec2:CreateTransitGatewayVpcAttachment",
         "ec2:CreateTransitGatewayConnect",
@@ -1802,51 +1773,15 @@ The following service control policy controls access to the AWS services availab
         "ec2:CreateVpnConnection",
         "ec2:CreateVpnConnectionRoute",
         "ec2:CreateVpnGateway",
-        "ec2:CreateCustomerGateway"
-      ],
-      "Resource": "*"
-    },
-    {
-      "Sid": "DenySageMakerGroundTruth",
-      "Effect": "Deny",
-      "Action": [
+        "ec2:CreateCustomerGateway",
         "sagemaker:CreateLabelingJob",
         "sagemaker:CreateWorkteam",
         "sagemaker:CreateWorkforce",
-        "sagemaker:CreateHumanTaskUi"
-      ],
-      "Resource": "*"
-    },
-    {
-      "Sid": "DenyEC2Fleet",
-      "Effect": "Deny",
-      "Action": ["ec2:CreateFleet"],
-      "Resource": "*"
-    },
-    {
-      "Sid": "DenyEC2InstanceStoreRootDevice",
-      "Effect": "Deny",
-      "Action": ["ec2:RunInstances"],
-      "Resource": "arn:aws:ec2:*:*:instance/*",
-      "Condition": {
-        "StringEquals": {
-          "ec2:RootDeviceType": "instance-store"
-        }
-      }
-    },
-    {
-      "Sid": "DenyLicenseManagerAssociation",
-      "Effect": "Deny",
-      "Action": ["license-manager:CreateLicenseConfiguration"],
-      "Resource": "*"
-    },
-    {
-      "Sid": "DenyIAMRestrictedActions",
-      "Effect": "Deny",
-      "Action": [
+        "sagemaker:CreateHumanTaskUi",
+        "license-manager:CreateLicenseConfiguration",
         "iam:*Alias*",
         "iam:*Organizations*",
-        "iam:*Provider*",
+        "iam:*SAML*",
         "iam:SetSecurityTokenServicePreferences",
         "iam:*LoginProfile*",
         "iam:CreateGroup",
@@ -1859,37 +1794,10 @@ The following service control policy controls access to the AWS services availab
         "iam:UploadServerCertificate",
         "iam:UploadSigningCertificate",
         "iam:TagServerCertificate",
-        "iam:UntagServerCertificate"
-      ],
-      "Resource": "*"
-    },
-    {
-      "Sid": "DenySSOCreateInstance",
-      "Effect": "Deny",
-      "Action": ["sso:CreateInstance"],
-      "Resource": "*"
-    },
-    {
-      "Sid": "DenyRequestSpotInstances",
-      "Effect": "Deny",
-      "Action": ["ec2:RequestSpotInstances"],
-      "Resource": "*"
-    },
-    {
-      "Sid": "DenySpotMarketType",
-      "Effect": "Deny",
-      "Action": ["ec2:RunInstances"],
-      "Resource": "*",
-      "Condition": {
-        "StringEquals": {
-          "ec2:InstanceMarketType": "spot"
-        }
-      }
-    },
-    {
-      "Sid": "DenyReservedInstanceAndCapacityPurchases",
-      "Effect": "Deny",
-      "Action": [
+        "iam:UntagServerCertificate",
+        "sso:CreateInstance",
+        "ec2:RequestSpotInstances",
+        "ec2:RequestSpotFleet",
         "athena:CreateCapacityReservation",
         "cloudfront:CreateSavingsPlan",
         "dynamodb:PurchaseReservedCapacityOfferings",
@@ -1910,12 +1818,57 @@ The following service control policy controls access to the AWS services availab
         "redshift:AcceptReservedNodeExchange",
         "redshift:PurchaseReservedNodeOffering",
         "sagemaker:CreateReservedCapacity",
-        "savingsplans:CreateSavingsPlan"
+        "savingsplans:CreateSavingsPlan",
+        "ses:PutDeliverabilityDashboardOption"
       ],
       "Resource": "*"
     },
     {
-      "Sid": "DenyExportableCertificateRequests",
+      "Sid": "DenyAgreements",
+      "Effect": "Deny",
+      "Action": ["artifact:AcceptAgreement", "artifact:AcceptNdaForAgreement"],
+      "Resource": [
+        "arn:aws:artifact:::agreement/agreement-9c1kBcYznTkcpRIm",
+        "arn:aws:artifact:::agreement/agreement-y03aUwMAEorHtqjv",
+        "arn:aws:artifact:::agreement/agreement-bexgr7sjvXAW4Gxu",
+        "arn:aws:artifact:::agreement/agreement-HZTdNwJuqOKLReXC"
+      ]
+    },
+    {
+      "Sid": "DenyInstStoreRoot",
+      "Effect": "Deny",
+      "Action": ["ec2:RunInstances", "ec2:CreateFleet"],
+      "Resource": "arn:aws:ec2:*:*:instance/*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:RootDeviceType": "instance-store"
+        }
+      }
+    },
+    {
+      "Sid": "DenyFleetSLRs",
+      "Effect": "Deny",
+      "Action": ["iam:CreateServiceLinkedRole"],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "iam:AWSServiceName": ["ec2fleet.amazonaws.com", "spotfleet.amazonaws.com"]
+        }
+      }
+    },
+    {
+      "Sid": "DenySpotMarket",
+      "Effect": "Deny",
+      "Action": ["ec2:RunInstances"],
+      "Resource": "*",
+      "Condition": {
+        "StringEquals": {
+          "ec2:InstanceMarketType": "spot"
+        }
+      }
+    },
+    {
+      "Sid": "DenyExportCerts",
       "Effect": "Deny",
       "Action": ["acm:RequestCertificate"],
       "Resource": "*",
@@ -1924,12 +1877,6 @@ The following service control policy controls access to the AWS services availab
           "acm:AllowExport": "true"
         }
       }
-    },
-    {
-      "Sid": "DenySESGlobalDeliverability",
-      "Effect": "Deny",
-      "Action": ["ses:PutDeliverabilityDashboardOption"],
-      "Resource": "*"
     }
   ]
 }
@@ -1939,6 +1886,8 @@ The following service control policy controls access to the AWS services availab
 <a name="rcps-for-projects"></a>
 
 The following is the resource control policy for the [resources in the project](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_rcps.html#rcp-supported-services). This policy cannot be modified:
+
+ManagedAccountResourceControlPolicy
 
 ```JSON
 {
@@ -2032,3 +1981,5 @@ The following is the resource control policy for the [resources in the project](
   ]
 }
 ```
+
+This policy is not removed when you activate advanced features. For more information, see [Activate advanced AWS features](activate-advanced-features.md).
