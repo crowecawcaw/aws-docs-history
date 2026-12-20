@@ -10,6 +10,7 @@ The following items are known issues and limitations for working with Amazon RDS
 + [Non-automatic storage tablespaces during migration](#db2-known-issues-limitations-non-automatic-storage-tablespaces)
 + [Setting the db2\_compatibility\_vector parameter](#db2-known-issues-limitations-db2-compatibility-vector)
 + [Migrating databases that contain INVALID packages](#db2-known-issues-limitations-invalid-packages-migrating)
++ [Monitoring with Database Insights](#db2-known-issues-limitations-database-insights)
 
 ## Authentication limitation
 <a name="db2-known-issues-limitations-authentication-limit"></a>
@@ -73,3 +74,13 @@ db2 "SELECT 'COUNT:' || count(*) FROM SYSCAT.INVALIDOBJECTS"
 ```
 
 Now you are ready to make a backup of your database and restore it to your RDS for Db2 DB instance.
+
+## Monitoring with Database Insights
+<a name="db2-known-issues-limitations-database-insights"></a>
+
+The following limitations apply when you monitor an Amazon RDS for Db2 DB instance with Database Insights:
++ When you turn on Database Insights for an RDS for Db2 DB instance, Database Insights monitors all activated databases on the instance. This includes databases that you create or restore later.
++ For RDS for Db2, Database Insights collects data only while Database Insights is turned on for the DB instance. You can't turn on Database Insights for an individual database unless it's turned on for the DB instance.
++ The slow query log requires Advanced mode. Turn it on for each database with [rdsadmin.enable\_database\_insights](db2-sp-managing-databases.md#db2-sp-enable-database-insights). If the DB instance changes to Standard mode, Amazon RDS turns off the slow query log for all databases. After you change back to Advanced mode, turn it on again for each database.
++ Database Insights collects Db2 counters per database. Instance-level charts on the CloudWatch Database Insights dashboard combine the values from all enabled databases.
++ Top SQL can show SQL statements that Amazon RDS runs to manage the instance.

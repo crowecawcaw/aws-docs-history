@@ -42,6 +42,7 @@ Resources created in Amazon Web Services are each uniquely identified with an Am
 | Mexico (Central) | mx-central-1 |  rds.mx-central-1.amazonaws.com  | HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  rds.me-south-1.amazonaws.com <br /> rds.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  rds.me-central-1.amazonaws.com <br /> rds.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  rds.sa-west-1.amazonaws.com  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  rds.sa-east-1.amazonaws.com <br /> rds.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  rds.us-gov-east-1.amazonaws.com <br /> rds.us-gov-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  rds.us-gov-west-1.amazonaws.com <br /> rds.us-gov-west-1.api.aws  | HTTPS<br />HTTPS | 

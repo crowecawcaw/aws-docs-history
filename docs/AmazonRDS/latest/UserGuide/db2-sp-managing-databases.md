@@ -39,6 +39,8 @@ Refer to the following built-in stored procedures for information about their sy
 + [rdsadmin.fgac\_command](#db2-sp-fgac-command)
 + [rdsadmin.db2support\_command](#db2-sp-db2support-command)
 + [rdsadmin.alter\_stogroup](#db2-sp-alter-stogroup)
++ [rdsadmin.enable\_database\_insights](#db2-sp-enable-database-insights)
++ [rdsadmin.disable\_database\_insights](#db2-sp-disable-database-insights)
 
 ## rdsadmin.create\_database
 <a name="db2-sp-create-database"></a>
@@ -1900,4 +1902,105 @@ db2 "call rdsadmin.alter_stogroup(
     'TESTDB',
     NULL,
     NULL)"
+```
+
+## rdsadmin.enable\_database\_insights
+<a name="db2-sp-enable-database-insights"></a>
+
+Enables Database Insights feature on one single database of an RDS for Db2 instance.
+
+### Syntax
+<a name="db2-sp-enable-database-insights-syntax"></a>
+
+```
+db2 "call rdsadmin.enable_database_insights(
+                ?,
+                '{{database_name}}',
+                '{{slow_query_log}}',
+                '{{long_query_time}}')"
+```
+
+### Parameters
+<a name="db2-sp-enable-database-insights-parameters"></a>
+
+The following output parameters are required:
+
+?  
+A parameter marker that outputs an error message. This parameter only accepts `?`.
+
+{{database\_name}}  
+The name of the database to turn on Database Insights for. The data type is `varchar`.
+
+The following input parameters are optional:
+
+{{slow\_query}}  
+Whether to turn on slow query logging for the database. This is only supported for instance with Database Insights Advanced mode. Valid values: `SLOW_QUERY_ENABLE`, `SLOW_QUERY_DISABLE`. The data type is `varchar`. By default, slow query monitoring is disabled. If you don't specify a value, the current slow query setting for the database doesn't change. 
+
+{{long\_query\_time}}  
+The number of seconds a query must run before it's logged as a slow query. The data type is `integer`. Valid values are `1–86400`. The default is `10`. You can specify this parameter only when `slow_query` is `SLOW_QUERY_ENABLE`.
+
+### Examples
+<a name="db2-sp-enable-database-insights-examples"></a>
+
+**Example 1: Enable Database Insights without slow query monitoring**
+
+The following example enables database insights for a database called `TESTDB`.
+
+```
+db2 "call rdsadmin.enable_database_insights(
+                ?,
+                'TESTDB')"
+```
+
+**Example 2: Enable Database Insights with slow query monitoring**
+
+The following example enables database insights for a database called `TESTDB`, with monitoring slow query that runs longer than `30` seconds. 
+
+```
+db2 "call rdsadmin.enable_database_insights(
+                ?,
+                'TESTDB',
+                'SLOW_QUERY_ENABLE',
+                30)"
+```
+
+## rdsadmin.disable\_database\_insights
+<a name="db2-sp-disable-database-insights"></a>
+
+Disables Database Insights feature on one single database of an RDS for Db2 instance.
+
+### Syntax
+<a name="db2-sp-disable-database-insights-syntax"></a>
+
+```
+db2 "call rdsadmin.disable_database_insights(
+                ?,
+                '{{database_name}}')"
+```
+
+### Parameters
+<a name="db2-sp-disable-database-insights-parameters"></a>
+
+The following output parameters are required:
+
+?  
+A parameter marker that outputs an error message. This parameter only accepts `?`.
+
+{{database\_name}}  
+The name of the database to turn off Database Insights for. The data type is `varchar`.
+
+### Usage notes
+<a name="db2-sp-disable-database-insights-usage-notes"></a>
+
+Turning off Database Insights also turns off slow query monitoring for the database and clears its `long_query_time` threshold.
+
+### Examples
+<a name="db2-sp-disable-database-insights-examples"></a>
+
+The following example disables database insights for a database called `TESTDB`.
+
+```
+db2 "call rdsadmin.disable_database_insights(
+                ?,
+                'TESTDB')"
 ```

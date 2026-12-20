@@ -12,7 +12,8 @@ Before you create an RDS for Db2 replica, review the following information about
 
   Source and replica DB instances must use the same major version. Db2 replicas support minor version upgrades but not major version upgrades. For information about upgrading DB instances, see [Upgrading a DB instance engine version](USER_UpgradeDBInstance.Upgrading.md).
 **Note**  
-When upgrading a source DB instance, all replicas are automatically upgraded to maintain version compatibility.
+When you upgrade a source DB instance to a new minor version, Amazon RDS automatically upgrades all replicas to maintain version compatibility.  
+When you upgrade a source DB instance to a new major version, Amazon RDS doesn't upgrade its read replicas. Delete the read replicas before the upgrade, and then create the read replicas again after the upgrade. For more information about upgrading to a new major version, see [Upgrading a Db2 DB instance to a new major version](Db2.Concepts.VersionMgmt.MajorUpgrade.md).
 + **Valid licensing models and replica modes** – All Db2 editions, Advanced Edition (AE), Community Edition (CE), and Standard Edition (SE), support replicas in read-only or standby mode. Db2 AE and Db2 SE are available under both the Bring Your Own License (BYOL) model and the Db2 license through AWS Marketplace model. CE is available under BYOL only. To obtain your IBM Customer ID and IBM Site ID for CE, see the [IBM website](https://www.ibm.com/account/reg/us-en/signup?formid=urx-54367).
 + **Custom parameter group** – You must specify a custom parameter group for the replica. 
 

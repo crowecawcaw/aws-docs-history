@@ -38,6 +38,7 @@ The following table lists the resources and their quotas per AWS Region.
 | IAM roles per DB cluster | Each supported Region: 5 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/rds/quotas/L-E094F43D)  | The maximum number of IAM roles associated with a DB cluster | 
 | IAM roles per DB instance | Each supported Region: 5 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/rds/quotas/L-DD2301CA)  | The maximum number of IAM roles associated with a DB instance | 
 | Integrations | Each supported Region: 100 | No | The maximum number of integrations allowed in this account in the current AWS Region | 
+| Manual DB cluster group snapshots | Each supported Region: 10 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/rds/quotas/L-FDB1D466)  | The maximum number of manual DB cluster group snapshots | 
 | Manual DB cluster snapshots | Each supported Region: 100 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/rds/quotas/L-9B510759)  | The maximum number of manual DB cluster snapshots | 
 | Manual DB instance snapshots | Each supported Region: 100 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/rds/quotas/L-272F1212)  | The maximum number of manual DB instance snapshots | 
 | Option groups | Each supported Region: 20 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/rds/quotas/L-9FA33840)  | The maximum number of option groups | 
@@ -87,7 +88,7 @@ The naming constraints in Amazon RDS are as follows:
   + The password can contain the following number of printable ASCII characters depending on the DB engine:
     + Db2: 8–255
     + MariaDB and MySQL: 8–41
-    + Oracle: 8–30
+    + Oracle: 8–300 for Oracle Database 26ai, and 8–30 for all other versions
     + SQL Server and PostgreSQL: 8–128
 + DB parameter group:
   + Must contain 1–255 alphanumeric characters.

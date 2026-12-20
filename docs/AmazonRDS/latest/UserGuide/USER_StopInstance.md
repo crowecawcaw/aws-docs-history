@@ -34,7 +34,7 @@ While your DB instance is stopped, you are charged for provisioned storage (incl
 ## Time considerations when stopping your DB instance
 <a name="USER_StopInstance.Time"></a>
 
-The time to stop your DB instance varies depending on factors such as the instance class, network state, DB engine type, database state, and workload. The process can take several minutes or even up to an hour. Even if you don't choose to take a final snapshot, the service must perform internal operations to ensure data consistency. These operations might extend the stop time. They can't be skipped. The DB instance status remains in a stopping state until all operations are complete. These operations include the following actions:
+The time to stop your DB instance varies depending on factors such as the instance class, network state, DB engine type, database state, and workload. The process can take from several minutes to more than an hour. Even if you don't choose to take a final snapshot, the service must perform internal operations to ensure data consistency. These operations might extend the stop time. They can't be skipped. The DB instance status remains in a stopping state until all operations are complete. These operations include the following actions:
 + Shut down database engine processes.
 + Shut down RDS platform processes.
 + Detach the EBS storage volumes associated with your DB instance.

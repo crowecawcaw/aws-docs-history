@@ -48,6 +48,7 @@ Before you create an RDS for PostgreSQL blue/green deployment that uses logical 
   + `max_wal_senders` – At least the number of databases on the DB instance plus one. The default value is 35.
   + `max_logical_replication_workers` – At least the number of databases on the DB instance plus one. The default value is 4, so you must raise this parameter if the DB instance has more than three user databases.
   + `max_worker_processes` – At least `max_logical_replication_workers` plus one. The default value is the greater of 8 and twice the number of vCPUs.
+  + `max_active_replication_origins` (RDS for PostgreSQL version 18 and higher only) – At least the number of databases on the DB instance plus one. The default value is 20. Each subscription in the green environment uses one replication origin.
 
   To count the databases on the DB instance, including the `rdsadmin` database, run the following query:
 
@@ -55,7 +56,7 @@ Before you create an RDS for PostgreSQL blue/green deployment that uses logical 
   SELECT count(*) FROM pg_database WHERE datistemplate = false;
   ```
 
-  For example, if the query returns 7 (five user databases, `postgres`, and `rdsadmin`), set `max_replication_slots`, `max_wal_senders`, and `max_logical_replication_workers` to 8 or higher, and `max_worker_processes` to 9 or higher.
+  For example, if the query returns 7 (five user databases, `postgres`, and `rdsadmin`), set `max_replication_slots`, `max_wal_senders`, and `max_logical_replication_workers` to 8 or higher, and `max_worker_processes` to 9 or higher. For RDS for PostgreSQL version 18 and higher, also set `max_active_replication_origins` to 8 or higher.
 **Important**  
 If you specify a different DB parameter group for the green environment, set the same values in that parameter group too. Amazon RDS checks only the parameter group of the blue DB instance when it creates the blue/green deployment. If `max_logical_replication_workers` in the green environment is lower than the number of databases, some databases don't replicate to the green environment and the green DB instance logs `out of logical replication worker slots`, even though the blue/green deployment shows as available.
 

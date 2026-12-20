@@ -23,8 +23,9 @@ You can restore a DB instance and use a different storage type than the source D
 
 You can use CloudFormation to restore a DB instance from a DB instance snapshot. For more information, see [AWS::RDS::DBInstance](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-rds-dbinstance.html) in the *AWS CloudFormation User Guide*.
 
-**Note**  
-You can't restore a DB instance from a DB snapshot that is both shared and encrypted. Instead, you can make a copy of the DB snapshot and restore the DB instance from the copy. For more information, see [Copying a DB snapshot for Amazon RDS](USER_CopySnapshot.md).
+When you restore a DB instance, you can encrypt it or change its KMS key. For more information, see [Encryption considerations](#USER_RestoreFromSnapshot.Encryption).
+
+You can restore a DB instance directly from an encrypted DB snapshot that another AWS account shared with you. You don't need to copy the DB snapshot first. For more information, see [Restoring from an encrypted DB snapshot shared from another AWS account](#USER_RestoreFromSnapshot.SharedEncrypted).
 
 For information about restoring a DB instance with an RDS Extended Support version, see [Restoring a DB instance or a Multi-AZ DB cluster with Amazon RDS Extended Support](extended-support-restoring-db-instance.md).
 
@@ -54,6 +55,10 @@ You can't reduce the amount of storage when you restore a DB instance. When you 
 1. Specify other settings, such as allocated storage size.
 
    For information about each setting, see [Settings for DB instances](USER_CreateDBInstance.Settings.md).
+
+1. (Optional) To encrypt the restored DB instance or to use a different KMS key, choose **Enable encryption**. Then, for **AWS KMS key**, choose the KMS key.
+
+   If you're restoring an encrypted DB snapshot that another AWS account shared with you, you must choose a KMS key. For more information, see [Restoring from an encrypted DB snapshot shared from another AWS account](#USER_RestoreFromSnapshot.SharedEncrypted).
 
 1. Choose **Restore DB instance**. 
 
@@ -106,6 +111,25 @@ The following example shows restoring a snapshot while adding an additional stor
 9.          }]'
 ```
 
+**Example**  
+The following example restores a DB instance and encrypts it with the specified KMS key. If the DB snapshot is unencrypted, the restored DB instance is encrypted. If the DB snapshot is encrypted with a different KMS key, the restored DB instance uses the KMS key that you specify.  
+For Linux, macOS, or Unix:  
+
+```
+1. aws rds restore-db-instance-from-db-snapshot \
+2.     --db-instance-identifier {{mynewdbinstance}} \
+3.     --db-snapshot-identifier {{mydbsnapshot}} \
+4.     --kms-key-id {{arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab}}
+```
+For Windows:  
+
+```
+1. aws rds restore-db-instance-from-db-snapshot ^
+2.     --db-instance-identifier {{mynewdbinstance}} ^
+3.     --db-snapshot-identifier {{mydbsnapshot}} ^
+4.     --kms-key-id {{arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab}}
+```
+
 ### RDS API
 <a name="USER_RestoreFromSnapshot.API"></a>
 
@@ -113,12 +137,16 @@ To restore a DB instance from a DB snapshot, call the Amazon RDS API function [R
 + `DBInstanceIdentifier` 
 + `DBSnapshotIdentifier` 
 
+To encrypt the restored DB instance or to use a different KMS key, also specify the `KmsKeyId` parameter.
+
 ## Considerations
 <a name="USER_RestoreFromSnapshot.Considerations"></a>
 
 For considerations when restoring to a DB instance from a DB snapshot, see the following topics.
 
 **Topics**
++ [Encryption considerations](#USER_RestoreFromSnapshot.Encryption)
++ [Restoring from an encrypted DB snapshot shared from another AWS account](#USER_RestoreFromSnapshot.SharedEncrypted)
 + [Parameter group considerations](#USER_RestoreFromSnapshot.Parameters)
 + [Security group considerations](#USER_RestoreFromSnapshot.Security)
 + [Option group considerations](#USER_RestoreFromSnapshot.Options)
@@ -127,6 +155,82 @@ For considerations when restoring to a DB instance from a DB snapshot, see the f
 + [Microsoft SQL Server considerations](#USER_RestoreFromSnapshot.MSSQL)
 + [MySQL considerations](#USER_RestoreFromSnapshot.MySQL)
 + [Oracle Database considerations](#USER_RestoreFromSnapshot.Oracle)
+
+### Encryption considerations
+<a name="USER_RestoreFromSnapshot.Encryption"></a>
+
+When you restore a DB instance from a DB snapshot, you can specify a KMS key to change the encryption of the restored DB instance. You can do the following:
++ Restore an unencrypted DB snapshot to an encrypted DB instance.
++ Restore an encrypted DB snapshot to a DB instance that's encrypted with a different KMS key.
+
+The new KMS key can be the AWS managed key (`aws/rds`) or a customer managed key.
+
+To do so, specify the KMS key with the `--kms-key-id` option of the [restore-db-instance-from-db-snapshot](https://docs.aws.amazon.com/cli/latest/reference/rds/restore-db-instance-from-db-snapshot.html) AWS CLI command, or the `KmsKeyId` parameter of the [RestoreDBInstanceFromDBSnapshot](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_RestoreDBInstanceFromDBSnapshot.html) API operation. You can also choose the KMS key on the Amazon RDS console. If you don't specify a KMS key, the restored DB instance uses the same encryption settings as the DB snapshot.
+
+You can use this approach to encrypt an existing unencrypted DB instance or to change its KMS key. Take a snapshot of the DB instance, and then restore the snapshot and specify the KMS key. For other ways to change the encryption of a DB instance, see [Encrypting an unencrypted DB instance or changing its KMS key](Overview.Encryption.md#Overview.Encryption.Changing).
+
+The following considerations apply:
++ You can change encryption when you restore to a Single-AZ or Multi-AZ DB instance deployment. You can't change encryption when you restore to a Multi-AZ DB cluster.
++ The KMS key must be in the same AWS Region as the DB snapshot. The key must be enabled, and you must have permission to use it.
++ You can't restore an encrypted DB snapshot to an unencrypted DB instance.
++ You can change encryption for MariaDB, MySQL, PostgreSQL, Oracle Database, Microsoft SQL Server, and Db2 DB instances.
++ You can also encrypt a DB instance that you restore from an unencrypted DB snapshot that another AWS account shared with you. Specify a KMS key in your AWS account when you restore. Tags from the source DB instance aren't copied to the restored DB instance.
+
+### Restoring from an encrypted DB snapshot shared from another AWS account
+<a name="USER_RestoreFromSnapshot.SharedEncrypted"></a>
+
+You can restore a DB instance directly from an encrypted manual DB snapshot that another AWS account shared with you. You don't need to copy the DB snapshot to your account first, so the restore is faster and you have fewer snapshots to manage.
+
+Before you begin, make sure that the following requirements are met:
++ The owner of the DB snapshot has shared it with your AWS account. For more information, see [Sharing encrypted snapshots for Amazon RDS](share-encrypted-snapshot.md).
++ The DB snapshot is encrypted with a customer managed key, and the owner of the key has given your AWS account access to it. You can't share a DB snapshot that's encrypted with the AWS managed key.
++ The key policy of the KMS key that encrypts the DB snapshot allows your AWS account to perform the following actions. The owner of the DB snapshot sets up this key policy. Your AWS account also needs the same permissions on the KMS key that you choose for the restored DB instance. If your IAM policies already allow these AWS KMS actions on your own keys, no additional setup is needed.
+  + `kms:CreateGrant`
+  + `kms:Decrypt`
+  + `kms:DescribeKey`
+  + `kms:GenerateDataKey`
+  + `kms:GenerateDataKeyWithoutPlaintext`
+  + `kms:ReEncryptFrom`
+  + `kms:ReEncryptTo`
+
+  For an example key policy, see [Create a customer managed key and give access to it](share-encrypted-snapshot.md#share-encrypted-snapshot.cmk).
+
+When you restore the DB snapshot, you must specify a KMS key to encrypt the restored DB instance. You can specify one of the following:
++ A customer managed key in your AWS account.
++ The AWS managed key (`aws/rds`) in your AWS account.
++ The KMS key that encrypts the shared DB snapshot. Specify the key ARN.
+
+On the Amazon RDS console, choose the DB snapshot from the **Shared with me** tab on the **Snapshots** page, and then follow the procedure in [Console](#USER_RestoreFromSnapshot.CON). With the AWS CLI or Amazon RDS API, specify the ARN of the shared DB snapshot and a KMS key. If you don't specify a KMS key, the request fails with an `InvalidParameterCombination` error.
+
+We recommend that you use a KMS key in your own AWS account. If you use the KMS key that encrypts the shared DB snapshot, the restored DB instance depends on a key that another AWS account controls. If that AWS account disables or deletes the key, or removes your access to it, the restored DB instance moves to the `inaccessible-encryption-credentials` state. For more information, see [Overview of encrypting Amazon RDS resources](Overview.Encryption.md#Overview.Encryption.Overview).
+
+**Example**  
+The following example restores a DB instance from an encrypted DB snapshot that's shared from AWS account `111122223333`. The restored DB instance is encrypted with a customer managed key in your AWS account.  
+For Linux, macOS, or Unix:  
+
+```
+1. aws rds restore-db-instance-from-db-snapshot \
+2.     --db-instance-identifier {{mynewdbinstance}} \
+3.     --db-snapshot-identifier {{arn:aws:rds:us-east-1:111122223333:snapshot:mysharedsnapshot}} \
+4.     --kms-key-id {{arn:aws:kms:us-east-1:444455556666:key/1234abcd-12ab-34cd-56ef-1234567890ab}}
+```
+For Windows:  
+
+```
+1. aws rds restore-db-instance-from-db-snapshot ^
+2.     --db-instance-identifier {{mynewdbinstance}} ^
+3.     --db-snapshot-identifier {{arn:aws:rds:us-east-1:111122223333:snapshot:mysharedsnapshot}} ^
+4.     --kms-key-id {{arn:aws:kms:us-east-1:444455556666:key/1234abcd-12ab-34cd-56ef-1234567890ab}}
+```
+
+The following considerations apply:
++ You can restore from a shared encrypted DB snapshot only in the same AWS Region as the DB snapshot. To restore in a different AWS Region, first copy the DB snapshot to that AWS Region. For more information, see [Copying a DB snapshot for Amazon RDS](USER_CopySnapshot.md).
++ You can restore only to a DB instance. You can't restore a Multi-AZ DB cluster from a shared encrypted snapshot, and you can't restore a DB instance from a shared encrypted Multi-AZ DB cluster snapshot.
++ If your AWS account can't access the KMS key that encrypts the DB snapshot, or the KMS key that you specify, the request fails with a `KMSKeyNotAccessibleFault` error. This error also occurs if either key is missing any of the required permissions.
++ If the DB snapshot isn't shared with your AWS account, the request fails with a `DBSnapshotNotFound` error.
++ If either KMS key is disabled or deleted, or its required permissions are removed, while the restore is in progress, the restore doesn't complete.
++ Tags from the source DB instance aren't copied to the restored DB instance.
++ If the owner deletes the shared DB snapshot while your restore is in progress, the restore still completes.
 
 ### Parameter group considerations
 <a name="USER_RestoreFromSnapshot.Parameters"></a>

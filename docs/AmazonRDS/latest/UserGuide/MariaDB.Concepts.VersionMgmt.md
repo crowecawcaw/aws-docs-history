@@ -40,6 +40,7 @@ The following table shows the minor versions of MariaDB 12.3 that Amazon RDS cur
 
 | MariaDB engine version | Community release date | RDS release date | RDS end of standard support date | 
 | --- | --- | --- | --- | 
+| 12.3.4 | 16 November 2026 | 16 December 2026 | December 2027 | 
 | 12.3.3 | 24 August 2026 | 4 September 2026 | September 2027 | 
 | 12.3.2 | 28 May 2026 | 7 August 2026 | August 2027 | 
 
@@ -48,6 +49,7 @@ The following table shows the minor versions of MariaDB 11.8 that Amazon RDS cur
 
 | MariaDB engine version | Community release date | RDS release date | RDS end of standard support date | 
 | --- | --- | --- | --- | 
+| 11.8.10 | 16 November 2026 | 16 December 2026 | December 2027 | 
 | 11.8.9 | 24 August 2026 | 4 September 2026 | September 2027 | 
 | 11.8.8 | 27 May 2026 | 5 June 2026 | June 2027 | 
 | 11.8.6 | 4 February 2026 | 10 February 2026 | February 2027 | 
@@ -59,6 +61,7 @@ The following table shows the minor versions of MariaDB 11.4 that Amazon RDS cur
 
 | MariaDB engine version | Community release date | RDS release date | RDS end of standard support date | 
 | --- | --- | --- | --- | 
+| 11.4.14 | 16 November 2026 | 16 December 2026 | December 2027 | 
 | 11.4.13 | 24 August 2026 | 4 September 2026 | September 2027 | 
 | 11.4.12 | 27 May 2026 | 5 June 2026 | June 2027 | 
 | 11.4.10 | 4 February 2026 | 10 February 2026 | February 2027 | 
@@ -71,6 +74,7 @@ The following table shows the minor versions of MariaDB 10.11 that Amazon RDS cu
 
 | MariaDB engine version | Community release date | RDS release date | RDS end of standard support date | 
 | --- | --- | --- | --- | 
+| 10.11.20 | 16 November 2026 | 16 December 2026 | December 2027 | 
 | 10.11.19 | 24 August 2026 | 4 September 2026 | September 2027 | 
 | 10.11.18 | 27 May 2026 | 5 June 2026 | June 2027 | 
 | 10.11.16 | 4 February 2026 | 10 February 2026 | February 2027 | 
@@ -122,13 +126,16 @@ aws rds describe-db-engine-versions --default-only --engine mariadb --engine-ver
 <a name="MySQL.Concepts.VersionMgmt.Supported.Minor"></a>
 
 **Topics**
++ [MariaDB version 12.3.4](#MariaDB.Concepts.VersionMgmt.Supported.Minor.12.3.4)
 + [MariaDB version 12.3.3](#MariaDB.Concepts.VersionMgmt.Supported.Minor.12.3.3)
 + [MariaDB version 12.3.2](#MariaDB.Concepts.VersionMgmt.Supported.Minor.12.3.2)
++ [MariaDB version 11.8.10](#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.8.10)
 + [MariaDB version 11.8.9](#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.8.9)
 + [MariaDB version 11.8.8](#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.8.8)
 + [MariaDB version 11.8.6](#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.8.6)
 + [MariaDB version 11.8.5](#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.8.5)
 + [MariaDB version 11.8.3](#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.8.3)
++ [MariaDB version 11.4.14](#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.14)
 + [MariaDB version 11.4.13](#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.13)
 + [MariaDB version 11.4.12](#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.12)
 + [MariaDB version 11.4.10](#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.10)
@@ -137,6 +144,7 @@ aws rds describe-db-engine-versions --default-only --engine mariadb --engine-ver
 + [MariaDB version 11.4.7](#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.7)
 + [MariaDB version 11.4.5](#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.5)
 + [MariaDB version 11.4.4](#MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.4)
++ [MariaDB version 10.11.20](#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.11.20)
 + [MariaDB version 10.11.19](#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.11.19)
 + [MariaDB version 10.11.18](#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.11.18)
 + [MariaDB version 10.11.16](#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.11.16)
@@ -157,6 +165,15 @@ aws rds describe-db-engine-versions --default-only --engine mariadb --engine-ver
 + [MariaDB version 10.5.28](#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.5.28)
 + [MariaDB version 10.5.27](#MariaDB.Concepts.VersionMgmt.Supported.Minor.10.5.27)
 
+#### MariaDB version 12.3.4
+<a name="MariaDB.Concepts.VersionMgmt.Supported.Minor.12.3.4"></a>
+
+MariaDB version 12.3.4 is now available on Amazon RDS. This release contains fixes and improvements added by the MariaDB community and Amazon RDS.
+
+**New features and enhancements**
++ Updated the time zone information to base it on `tzdata2026f`.
++ Fixed an issue that caused some SQL statements to not get logged in the audit log when `server_audit_events` includes `QUERY_DDL` or `QUERY_DCL`.
+
 #### MariaDB version 12.3.3
 <a name="MariaDB.Concepts.VersionMgmt.Supported.Minor.12.3.3"></a>
 
@@ -174,6 +191,15 @@ MariaDB version 12.3.2 is now available on Amazon RDS. This release contains fix
 **New features and enhancements**
 + **Reserved user for RDS Proxy** – The `rdsproxyadmin` user is a reserved user. You can't modify or drop this user. For more information, see [MariaDB security on Amazon RDS](MariaDB.Concepts.UsersAndPrivileges.md).
 + **Drop protection for the replication user account** – Starting with RDS for MariaDB version 12.3, drop protection applies to the `rdsrepladmin` account regardless of its host value. Attempting to drop `'rdsrepladmin'@'host'` for any host results in an error. For more information, see [MariaDB security on Amazon RDS](MariaDB.Concepts.UsersAndPrivileges.md).
+
+#### MariaDB version 11.8.10
+<a name="MariaDB.Concepts.VersionMgmt.Supported.Minor.11.8.10"></a>
+
+MariaDB version 11.8.10 is now available on Amazon RDS. This release contains fixes and improvements added by the MariaDB community and Amazon RDS.
+
+**New features and enhancements**
++ Updated the time zone information to base it on `tzdata2026f`.
++ Fixed an issue that caused some SQL statements to not get logged in the audit log when `server_audit_events` includes `QUERY_DDL` or `QUERY_DCL`.
 
 #### MariaDB version 11.8.9
 <a name="MariaDB.Concepts.VersionMgmt.Supported.Minor.11.8.9"></a>
@@ -213,6 +239,15 @@ MariaDB version 11.8.3 is now available on Amazon RDS. This release contains fix
 
 **New features and enhancements**
 + **New default value for parameter** – The default value of `require_secure_transport` parameter changed from `0` to `1`, enforcing secure transport connections by default. For more information, see [Requiring SSL/TLS for all connections to a MariaDB DB instance on Amazon RDS](mariadb-ssl-connections.require-ssl.md). 
+
+#### MariaDB version 11.4.14
+<a name="MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.14"></a>
+
+MariaDB version 11.4.14 is now available on Amazon RDS. This release contains fixes and improvements added by the MariaDB community and Amazon RDS.
+
+**New features and enhancements**
++ Updated the time zone information to base it on `tzdata2026f`.
++ Fixed an issue that caused some SQL statements to not get logged in the audit log when `server_audit_events` includes `QUERY_DDL` or `QUERY_DCL`.
 
 #### MariaDB version 11.4.13
 <a name="MariaDB.Concepts.VersionMgmt.Supported.Minor.11.4.13"></a>
@@ -273,6 +308,15 @@ MariaDB version 11.4.4 is now available on Amazon RDS. This release contains fix
 
 **New features and enhancements**
 + Reverted two MariaDB community changes that cause point-in-time recovery (PITR) to fail. For more information, see [MariaDB Server Jira issue MDEV-35528](https://jira.mariadb.org/browse/MDEV-35528).
+
+#### MariaDB version 10.11.20
+<a name="MariaDB.Concepts.VersionMgmt.Supported.Minor.10.11.20"></a>
+
+MariaDB version 10.11.20 is now available on Amazon RDS. This release contains fixes and improvements added by the MariaDB community and Amazon RDS.
+
+**New features and enhancements**
++ Updated the time zone information to base it on `tzdata2026f`.
++ Fixed an issue that caused some SQL statements to not get logged in the audit log when `server_audit_events` includes `QUERY_DDL` or `QUERY_DCL`.
 
 #### MariaDB version 10.11.19
 <a name="MariaDB.Concepts.VersionMgmt.Supported.Minor.10.11.19"></a>

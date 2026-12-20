@@ -12,6 +12,7 @@ The counter metrics are collected one time each minute. The OS metrics collectio
 + [Detailed Database Metrics for Amazon RDS for Microsoft SQL Server](#USER_PerfInsights_Counters.SQLServer)
 + [Detailed Database Metrics for Amazon RDS for Oracle](#USER_PerfInsights_Counters.Oracle)
 + [Detailed Database Metrics for Amazon RDS for PostgreSQL](#USER_PerfInsights_Counters.PostgreSQL)
++ [Detailed Database Metrics for Amazon RDS for Db2](#USER_PerfInsights_Counters.Db2)
 
 ## Operating system counters
 <a name="USER_PerfInsights_Counters.OS"></a>
@@ -321,3 +322,175 @@ Non-native counter metrics are counters defined by Amazon RDS. A non-native metr
 | max\_connections | Users | Connections | db.User.max\_connections | The maximum number of connections allowed for a DB instance as configured in max\_connections parameter. | Not applicable | 
 | total\_auth\_attempts | Users | Connections per minute | db.User.total\_auth\_attempts | The number of connection attempts to this instance. | Not applicable | 
 | archive\_failed\_count | WAL | Files per minute | db.WAL.archive\_failed\_count | The number of failed attempts for archiving WAL files, in files per minute. | Not applicable | 
+
+## Detailed Database Metrics for Amazon RDS for Db2
+<a name="USER_PerfInsights_Counters.Db2"></a>
+
+The following database counters are available through the Performance Insights API for Amazon RDS for Db2. Amazon RDS collects them for each database that has Database Insights turned on, and Performance Insights reports their total across those databases. Counters marked with an asterisk (\*) describe the host or the Db2 instance, so each database reports the same value; Performance Insights reports that value once instead of adding it up. For `tbsp_max_used_percent` and `max_activity_elapsed_sec`, Performance Insights reports the highest value across the databases.
+
+**Topics**
++ [Native counters for Amazon RDS for Db2](#USER_PerfInsights_Counters.Db2.Native)
++ [Non-native counters for Amazon RDS for Db2](#USER_PerfInsights_Counters.Db2.NonNative)
+
+### Native counters for Amazon RDS for Db2
+<a name="USER_PerfInsights_Counters.Db2.Native"></a>
+
+Native metrics are defined by the database engine and not by Amazon RDS. Amazon RDS reads them from the Db2 monitoring table functions `ENV_GET_SYSTEM_RESOURCES`, `MON_GET_DATABASE`, and `MON_GET_TRANSACTION_LOG`. For definitions of these native metrics, see [Monitor elements](https://www.ibm.com/docs/en/db2/11.5?topic=monitoring-monitor-elements) on the IBM Db2 documentation website. Counters that Db2 reports as a running total are shown as a rate over the collection interval.
+
+
+| Counter | Type | Unit | Metric | 
+| --- | --- | --- | --- | 
+| pool\_col\_p\_reads | BufferPoolRead | Reads per second | db.BufferPoolRead.pool\_col\_p\_reads | 
+| pool\_data\_l\_reads | BufferPoolRead | Reads per second | db.BufferPoolRead.pool\_data\_l\_reads | 
+| pool\_data\_p\_reads | BufferPoolRead | Reads per second | db.BufferPoolRead.pool\_data\_p\_reads | 
+| pool\_index\_l\_reads | BufferPoolRead | Reads per second | db.BufferPoolRead.pool\_index\_l\_reads | 
+| pool\_index\_p\_reads | BufferPoolRead | Reads per second | db.BufferPoolRead.pool\_index\_p\_reads | 
+| pool\_read\_time | BufferPoolRead | Milliseconds per second | db.BufferPoolRead.pool\_read\_time | 
+| pool\_temp\_col\_p\_reads | BufferPoolRead | Reads per second | db.BufferPoolRead.pool\_temp\_col\_p\_reads | 
+| pool\_temp\_data\_p\_reads | BufferPoolRead | Reads per second | db.BufferPoolRead.pool\_temp\_data\_p\_reads | 
+| pool\_temp\_index\_p\_reads | BufferPoolRead | Reads per second | db.BufferPoolRead.pool\_temp\_index\_p\_reads | 
+| pool\_temp\_xda\_p\_reads | BufferPoolRead | Reads per second | db.BufferPoolRead.pool\_temp\_xda\_p\_reads | 
+| pool\_xda\_p\_reads | BufferPoolRead | Reads per second | db.BufferPoolRead.pool\_xda\_p\_reads | 
+| pool\_col\_writes | BufferPoolWrite | Writes per second | db.BufferPoolWrite.pool\_col\_writes | 
+| pool\_data\_writes | BufferPoolWrite | Writes per second | db.BufferPoolWrite.pool\_data\_writes | 
+| pool\_index\_writes | BufferPoolWrite | Writes per second | db.BufferPoolWrite.pool\_index\_writes | 
+| pool\_write\_time | BufferPoolWrite | Milliseconds per second | db.BufferPoolWrite.pool\_write\_time | 
+| pool\_xda\_writes | BufferPoolWrite | Writes per second | db.BufferPoolWrite.pool\_xda\_writes | 
+| appls\_cur\_cons | ClientActivity | Connections | db.ClientActivity.appls\_cur\_cons | 
+| rqsts\_completed\_total | ClientActivity | Requests per second | db.ClientActivity.rqsts\_completed\_total | 
+| total\_connect\_request\_proc\_time | ClientActivity | Milliseconds per second | db.ClientActivity.total\_connect\_request\_proc\_time | 
+| total\_connect\_request\_time | ClientActivity | Milliseconds per second | db.ClientActivity.total\_connect\_request\_time | 
+| deadlocks | Locking | Deadlocks per minute | db.Locking.deadlocks | 
+| lock\_escals | Locking | Escalations per minute | db.Locking.lock\_escals | 
+| lock\_timeouts | Locking | Timeouts per minute | db.Locking.lock\_timeouts | 
+| log\_reads | LogRead | Reads per second | db.LogRead.log\_reads | 
+| log\_buffer\_wait\_time | LogStats | Milliseconds per second | db.LogStats.log\_buffer\_wait\_time | 
+| num\_log\_buffer\_full | LogStats | Events per minute | db.LogStats.num\_log\_buffer\_full | 
+| log\_write\_time | LogWrite | Milliseconds per second | db.LogWrite.log\_write\_time | 
+| log\_writes | LogWrite | Writes per second | db.LogWrite.log\_writes | 
+| num\_log\_write\_io | LogWrite | I/O requests per second | db.LogWrite.num\_log\_write\_io | 
+| pkg\_cache\_inserts | MemoryPool | Inserts per second | db.MemoryPool.pkg\_cache\_inserts | 
+| total\_backup\_time | Processing | Milliseconds per second | db.Processing.total\_backup\_time | 
+| total\_col\_proc\_time | Processing | Milliseconds per second | db.Processing.total\_col\_proc\_time | 
+| total\_col\_synopsis\_time | Processing | Milliseconds per second | db.Processing.total\_col\_synopsis\_time | 
+| total\_col\_time | Processing | Milliseconds per second | db.Processing.total\_col\_time | 
+| total\_commit\_proc\_time | Processing | Milliseconds per second | db.Processing.total\_commit\_proc\_time | 
+| total\_commit\_time | Processing | Milliseconds per second | db.Processing.total\_commit\_time | 
+| total\_compile\_proc\_time | Processing | Milliseconds per second | db.Processing.total\_compile\_proc\_time | 
+| total\_compile\_time | Processing | Milliseconds per second | db.Processing.total\_compile\_time | 
+| total\_cpu\_time | Processing | Microseconds per second | db.Processing.total\_cpu\_time | 
+| total\_index\_build\_time | Processing | Milliseconds per second | db.Processing.total\_index\_build\_time | 
+| total\_load\_time | Processing | Milliseconds per second | db.Processing.total\_load\_time | 
+| total\_reorg\_time | Processing | Milliseconds per second | db.Processing.total\_reorg\_time | 
+| total\_rollback\_proc\_time | Processing | Milliseconds per second | db.Processing.total\_rollback\_proc\_time | 
+| total\_rollback\_time | Processing | Milliseconds per second | db.Processing.total\_rollback\_time | 
+| total\_routine\_user\_code\_proc\_time | Processing | Milliseconds per second | db.Processing.total\_routine\_user\_code\_proc\_time | 
+| total\_routine\_user\_code\_time | Processing | Milliseconds per second | db.Processing.total\_routine\_user\_code\_time | 
+| total\_rqst\_time | Processing | Milliseconds per second | db.Processing.total\_rqst\_time | 
+| total\_runstats\_time | Processing | Milliseconds per second | db.Processing.total\_runstats\_time | 
+| total\_section\_proc\_time | Processing | Milliseconds per second | db.Processing.total\_section\_proc\_time | 
+| total\_section\_time | Processing | Milliseconds per second | db.Processing.total\_section\_time | 
+| hash\_join\_overflows | Sort | Overflows per minute | db.Sort.hash\_join\_overflows | 
+| post\_shrthreshold\_hash\_joins | Sort | Hash joins per second | db.Sort.post\_shrthreshold\_hash\_joins | 
+| post\_threshold\_hash\_joins | Sort | Hash joins per second | db.Sort.post\_threshold\_hash\_joins | 
+| sort\_overflows | Sort | Overflows per minute | db.Sort.sort\_overflows | 
+| sort\_shrheap\_allocated | Sort | Pages | db.Sort.sort\_shrheap\_allocated | 
+| total\_hash\_joins | Sort | Hash joins per second | db.Sort.total\_hash\_joins | 
+| total\_section\_sort\_proc\_time | Sort | Milliseconds per second | db.Sort.total\_section\_sort\_proc\_time | 
+| total\_section\_sort\_time | Sort | Milliseconds per second | db.Sort.total\_section\_sort\_time | 
+| total\_sorts | Sort | Sorts per second | db.Sort.total\_sorts | 
+| cpu\_configured \* | SystemResources | CPUs | db.SystemResources.cpu\_configured | 
+| cpu\_hmt\_degree \* | SystemResources | Threads per core | db.SystemResources.cpu\_hmt\_degree | 
+| cpu\_idle \* | SystemResources | Ticks per second | db.SystemResources.cpu\_idle | 
+| cpu\_iowait \* | SystemResources | Ticks per second | db.SystemResources.cpu\_iowait | 
+| cpu\_load\_long \* | SystemResources | Processes | db.SystemResources.cpu\_load\_long | 
+| cpu\_load\_medium \* | SystemResources | Processes | db.SystemResources.cpu\_load\_medium | 
+| cpu\_load\_short \* | SystemResources | Processes | db.SystemResources.cpu\_load\_short | 
+| cpu\_online \* | SystemResources | CPUs | db.SystemResources.cpu\_online | 
+| cpu\_speed \* | SystemResources | Megahertz | db.SystemResources.cpu\_speed | 
+| cpu\_system \* | SystemResources | Ticks per second | db.SystemResources.cpu\_system | 
+| cpu\_usage\_total \* | SystemResources | Percentage | db.SystemResources.cpu\_usage\_total | 
+| cpu\_user \* | SystemResources | Ticks per second | db.SystemResources.cpu\_user | 
+| memory\_free \* | SystemResources | Megabytes | db.SystemResources.memory\_free | 
+| memory\_total \* | SystemResources | Megabytes | db.SystemResources.memory\_total | 
+| swap\_pages\_in \* | SystemResources | Pages per second | db.SystemResources.swap\_pages\_in | 
+| swap\_pages\_out \* | SystemResources | Pages per second | db.SystemResources.swap\_pages\_out | 
+| act\_completed\_total | Throughput | Activities per second | db.Throughput.act\_completed\_total | 
+| direct\_read\_reqs | Throughput | Requests per second | db.Throughput.direct\_read\_reqs | 
+| direct\_read\_time | Throughput | Milliseconds per second | db.Throughput.direct\_read\_time | 
+| direct\_reads | Throughput | Reads per second | db.Throughput.direct\_reads | 
+| direct\_write\_reqs | Throughput | Requests per second | db.Throughput.direct\_write\_reqs | 
+| direct\_write\_time | Throughput | Milliseconds per second | db.Throughput.direct\_write\_time | 
+| direct\_writes | Throughput | Writes per second | db.Throughput.direct\_writes | 
+| rows\_inserted | Throughput | Rows per second | db.Throughput.rows\_inserted | 
+| rows\_modified | Throughput | Rows per second | db.Throughput.rows\_modified | 
+| rows\_read | Throughput | Rows per second | db.Throughput.rows\_read | 
+| rows\_returned | Throughput | Rows per second | db.Throughput.rows\_returned | 
+| rows\_updated | Throughput | Rows per second | db.Throughput.rows\_updated | 
+| select\_sql\_stmts | Throughput | Statements per second | db.Throughput.select\_sql\_stmts | 
+| total\_app\_commits | Throughput | Commits per second | db.Throughput.total\_app\_commits | 
+| total\_app\_rollbacks | Throughput | Rollbacks per second | db.Throughput.total\_app\_rollbacks | 
+| uid\_sql\_stmts | Throughput | Statements per second | db.Throughput.uid\_sql\_stmts | 
+| client\_idle\_wait\_time | Wait | Milliseconds per second | db.Wait.client\_idle\_wait\_time | 
+| lob\_prefetch\_wait\_time | Wait | Milliseconds per second | db.Wait.lob\_prefetch\_wait\_time | 
+| lock\_wait\_time | Wait | Milliseconds per second | db.Wait.lock\_wait\_time | 
+| lock\_waits | Wait | Waits per minute | db.Wait.lock\_waits | 
+| log\_disk\_wait\_time | Wait | Milliseconds per second | db.Wait.log\_disk\_wait\_time | 
+| prefetch\_wait\_time | Wait | Milliseconds per second | db.Wait.prefetch\_wait\_time | 
+| tcpip\_recv\_wait\_time | Wait | Milliseconds per second | db.Wait.tcpip\_recv\_wait\_time | 
+| tcpip\_send\_wait\_time | Wait | Milliseconds per second | db.Wait.tcpip\_send\_wait\_time | 
+| total\_extended\_latch\_wait\_time | Wait | Milliseconds per second | db.Wait.total\_extended\_latch\_wait\_time | 
+| total\_extended\_latch\_waits | Wait | Waits per second | db.Wait.total\_extended\_latch\_waits | 
+| total\_wait\_time | Wait | Milliseconds per second | db.Wait.total\_wait\_time | 
+
+### Non-native counters for Amazon RDS for Db2
+<a name="USER_PerfInsights_Counters.Db2.NonNative"></a>
+
+Non-native counter metrics are counters defined by Amazon RDS. A non-native metric can be a metric that you get with a specific query, or a derived metric, where two or more native counters are used in calculations for ratios or latencies. Derived metrics are calculated from the change in each counter over the same collection interval.
+
+
+| Counter | Type | Unit | Metric | Description | Definition | 
+| --- | --- | --- | --- | --- | --- | 
+| active\_client\_idle\_wait\_time | ClientActivity | Milliseconds per second | db.ClientActivity.active\_client\_idle\_wait\_time | Time that active connections spent waiting for the client to send the next request. | Sum of the per-connection change in CLIENT\_IDLE\_WAIT\_TIME for active connections | 
+| active\_client\_wait\_ratio | ClientActivity | Ratio | db.ClientActivity.active\_client\_wait\_ratio | Client idle wait time as a ratio of request time for active connections. A high value means the database is mostly waiting for the application. | active\_client\_idle\_wait\_time / active\_rqst\_time | 
+| active\_clients | ClientActivity | Connections | db.ClientActivity.active\_clients | The number of connections that did work during the interval (completed requests or spent request time), using the db2mon active-client rule. | Count of connections from MON\_GET\_CONNECTION whose RQSTS\_COMPLETED\_TOTAL or TOTAL\_RQST\_TIME increased during the interval | 
+| active\_rqst\_time | ClientActivity | Milliseconds per second | db.ClientActivity.active\_rqst\_time | Request time of active connections. | Sum of the per-connection change in TOTAL\_RQST\_TIME for active connections | 
+| active\_rqsts\_completed\_total | ClientActivity | Requests per second | db.ClientActivity.active\_rqsts\_completed\_total | Requests completed by active connections. | Sum of the per-connection change in RQSTS\_COMPLETED\_TOTAL for active connections | 
+| activities\_executing | ClientActivity | Activities | db.ClientActivity.activities\_executing | The number of SQL activities currently executing. | Count of rows from MON\_GET\_ACTIVITY with ACTIVITY\_STATE = 'EXECUTING', excluding the RDS monitoring connection | 
+| long\_running\_activities | ClientActivity | Activities | db.ClientActivity.long\_running\_activities | The number of SQL activities that have been executing for 10 seconds or more. | Count of rows from MON\_GET\_ACTIVITY with ACTIVITY\_STATE = 'EXECUTING' and SECONDS\_BETWEEN(CURRENT TIMESTAMP, LOCAL\_START\_TIME) >= 10 | 
+| max\_activity\_elapsed\_sec | ClientActivity | Seconds | db.ClientActivity.max\_activity\_elapsed\_sec | The longest time, in seconds, that a currently executing SQL activity has been running. | MAX(SECONDS\_BETWEEN(CURRENT TIMESTAMP, LOCAL\_START\_TIME)) over rows from MON\_GET\_ACTIVITY with ACTIVITY\_STATE = 'EXECUTING' | 
+| total\_clients | ClientActivity | Connections | db.ClientActivity.total\_clients | The number of connections present at both the start and the end of the interval. | Count of connections from MON\_GET\_CONNECTION with the same APPLICATION\_HANDLE and CONNECTION\_START\_TIME in both samples | 
+| log\_write\_time\_per\_io | LogWrite | Milliseconds | db.LogWrite.log\_write\_time\_per\_io | The average time per log write I/O request, in milliseconds. | log\_write\_time / num\_log\_write\_io | 
+| memory\_pool\_bp\_used | MemoryPool | Kilobytes | db.MemoryPool.memory\_pool\_bp\_used | Memory used by the buffer pool memory pools of the database, in kilobytes. | SUM(MEMORY\_POOL\_USED) FROM MON\_GET\_MEMORY\_POOL WHERE MEMORY\_POOL\_TYPE = 'BP' | 
+| memory\_pool\_bp\_used\_hwm | MemoryPool | Kilobytes | db.MemoryPool.memory\_pool\_bp\_used\_hwm | High-water mark of memory used by the buffer pool memory pools of the database, in kilobytes. | SUM(MEMORY\_POOL\_USED\_HWM) FROM MON\_GET\_MEMORY\_POOL WHERE MEMORY\_POOL\_TYPE = 'BP' | 
+| memory\_pool\_cat\_cache\_used | MemoryPool | Kilobytes | db.MemoryPool.memory\_pool\_cat\_cache\_used | Memory used by the catalog cache memory pools of the database, in kilobytes. | SUM(MEMORY\_POOL\_USED) FROM MON\_GET\_MEMORY\_POOL WHERE MEMORY\_POOL\_TYPE = 'CAT\_CACHE' | 
+| memory\_pool\_cat\_cache\_used\_hwm | MemoryPool | Kilobytes | db.MemoryPool.memory\_pool\_cat\_cache\_used\_hwm | High-water mark of memory used by the catalog cache memory pools of the database, in kilobytes. | SUM(MEMORY\_POOL\_USED\_HWM) FROM MON\_GET\_MEMORY\_POOL WHERE MEMORY\_POOL\_TYPE = 'CAT\_CACHE' | 
+| memory\_pool\_database\_used | MemoryPool | Kilobytes | db.MemoryPool.memory\_pool\_database\_used | Memory used by the database heap memory pools of the database, in kilobytes. | SUM(MEMORY\_POOL\_USED) FROM MON\_GET\_MEMORY\_POOL WHERE MEMORY\_POOL\_TYPE = 'DATABASE' | 
+| memory\_pool\_database\_used\_hwm | MemoryPool | Kilobytes | db.MemoryPool.memory\_pool\_database\_used\_hwm | High-water mark of memory used by the database heap memory pools of the database, in kilobytes. | SUM(MEMORY\_POOL\_USED\_HWM) FROM MON\_GET\_MEMORY\_POOL WHERE MEMORY\_POOL\_TYPE = 'DATABASE' | 
+| memory\_pool\_lock\_mgr\_used | MemoryPool | Kilobytes | db.MemoryPool.memory\_pool\_lock\_mgr\_used | Memory used by the lock manager memory pools of the database, in kilobytes. | SUM(MEMORY\_POOL\_USED) FROM MON\_GET\_MEMORY\_POOL WHERE MEMORY\_POOL\_TYPE = 'LOCK\_MGR' | 
+| memory\_pool\_lock\_mgr\_used\_hwm | MemoryPool | Kilobytes | db.MemoryPool.memory\_pool\_lock\_mgr\_used\_hwm | High-water mark of memory used by the lock manager memory pools of the database, in kilobytes. | SUM(MEMORY\_POOL\_USED\_HWM) FROM MON\_GET\_MEMORY\_POOL WHERE MEMORY\_POOL\_TYPE = 'LOCK\_MGR' | 
+| memory\_pool\_package\_cache\_used | MemoryPool | Kilobytes | db.MemoryPool.memory\_pool\_package\_cache\_used | Memory used by the package cache memory pools of the database, in kilobytes. | SUM(MEMORY\_POOL\_USED) FROM MON\_GET\_MEMORY\_POOL WHERE MEMORY\_POOL\_TYPE = 'PACKAGE\_CACHE' | 
+| memory\_pool\_package\_cache\_used\_hwm | MemoryPool | Kilobytes | db.MemoryPool.memory\_pool\_package\_cache\_used\_hwm | High-water mark of memory used by the package cache memory pools of the database, in kilobytes. | SUM(MEMORY\_POOL\_USED\_HWM) FROM MON\_GET\_MEMORY\_POOL WHERE MEMORY\_POOL\_TYPE = 'PACKAGE\_CACHE' | 
+| memory\_pool\_shared\_sort\_used | MemoryPool | Kilobytes | db.MemoryPool.memory\_pool\_shared\_sort\_used | Memory used by the shared sort memory pools of the database, in kilobytes. | SUM(MEMORY\_POOL\_USED) FROM MON\_GET\_MEMORY\_POOL WHERE MEMORY\_POOL\_TYPE = 'SHARED\_SORT' | 
+| memory\_pool\_shared\_sort\_used\_hwm | MemoryPool | Kilobytes | db.MemoryPool.memory\_pool\_shared\_sort\_used\_hwm | High-water mark of memory used by the shared sort memory pools of the database, in kilobytes. | SUM(MEMORY\_POOL\_USED\_HWM) FROM MON\_GET\_MEMORY\_POOL WHERE MEMORY\_POOL\_TYPE = 'SHARED\_SORT' | 
+| memory\_pool\_utility\_used | MemoryPool | Kilobytes | db.MemoryPool.memory\_pool\_utility\_used | Memory used by the utility heap memory pools of the database, in kilobytes. | SUM(MEMORY\_POOL\_USED) FROM MON\_GET\_MEMORY\_POOL WHERE MEMORY\_POOL\_TYPE = 'UTILITY' | 
+| memory\_pool\_utility\_used\_hwm | MemoryPool | Kilobytes | db.MemoryPool.memory\_pool\_utility\_used\_hwm | High-water mark of memory used by the utility heap memory pools of the database, in kilobytes. | SUM(MEMORY\_POOL\_USED\_HWM) FROM MON\_GET\_MEMORY\_POOL WHERE MEMORY\_POOL\_TYPE = 'UTILITY' | 
+| memory\_pool\_xmlcache\_used | MemoryPool | Kilobytes | db.MemoryPool.memory\_pool\_xmlcache\_used | Memory used by the XML cache memory pools of the database, in kilobytes. | SUM(MEMORY\_POOL\_USED) FROM MON\_GET\_MEMORY\_POOL WHERE MEMORY\_POOL\_TYPE = 'XMLCACHE' | 
+| memory\_pool\_xmlcache\_used\_hwm | MemoryPool | Kilobytes | db.MemoryPool.memory\_pool\_xmlcache\_used\_hwm | High-water mark of memory used by the XML cache memory pools of the database, in kilobytes. | SUM(MEMORY\_POOL\_USED\_HWM) FROM MON\_GET\_MEMORY\_POOL WHERE MEMORY\_POOL\_TYPE = 'XMLCACHE' | 
+| memory\_set\_application\_used | MemorySet | Kilobytes | db.MemorySet.memory\_set\_application\_used | Memory used by the APPLICATION memory set, in kilobytes. | SUM(MEMORY\_SET\_USED) FROM MON\_GET\_MEMORY\_SET WHERE MEMORY\_SET\_TYPE = 'APPLICATION' | 
+| memory\_set\_application\_used\_hwm | MemorySet | Kilobytes | db.MemorySet.memory\_set\_application\_used\_hwm | High-water mark of memory used by the APPLICATION memory set, in kilobytes. | SUM(MEMORY\_SET\_USED\_HWM) FROM MON\_GET\_MEMORY\_SET WHERE MEMORY\_SET\_TYPE = 'APPLICATION' | 
+| memory\_set\_database\_used | MemorySet | Kilobytes | db.MemorySet.memory\_set\_database\_used | Memory used by the DATABASE memory set, in kilobytes. | SUM(MEMORY\_SET\_USED) FROM MON\_GET\_MEMORY\_SET WHERE MEMORY\_SET\_TYPE = 'DATABASE' | 
+| memory\_set\_database\_used\_hwm | MemorySet | Kilobytes | db.MemorySet.memory\_set\_database\_used\_hwm | High-water mark of memory used by the DATABASE memory set, in kilobytes. | SUM(MEMORY\_SET\_USED\_HWM) FROM MON\_GET\_MEMORY\_SET WHERE MEMORY\_SET\_TYPE = 'DATABASE' | 
+| memory\_set\_dbms\_used \* | MemorySet | Kilobytes | db.MemorySet.memory\_set\_dbms\_used | Memory used by the DBMS memory set, in kilobytes. | SUM(MEMORY\_SET\_USED) FROM MON\_GET\_MEMORY\_SET WHERE MEMORY\_SET\_TYPE = 'DBMS' | 
+| memory\_set\_dbms\_used\_hwm \* | MemorySet | Kilobytes | db.MemorySet.memory\_set\_dbms\_used\_hwm | High-water mark of memory used by the DBMS memory set, in kilobytes. | SUM(MEMORY\_SET\_USED\_HWM) FROM MON\_GET\_MEMORY\_SET WHERE MEMORY\_SET\_TYPE = 'DBMS' | 
+| memory\_set\_fmp\_used \* | MemorySet | Kilobytes | db.MemorySet.memory\_set\_fmp\_used | Memory used by the FMP memory set, in kilobytes. | SUM(MEMORY\_SET\_USED) FROM MON\_GET\_MEMORY\_SET WHERE MEMORY\_SET\_TYPE = 'FMP' | 
+| memory\_set\_fmp\_used\_hwm \* | MemorySet | Kilobytes | db.MemorySet.memory\_set\_fmp\_used\_hwm | High-water mark of memory used by the FMP memory set, in kilobytes. | SUM(MEMORY\_SET\_USED\_HWM) FROM MON\_GET\_MEMORY\_SET WHERE MEMORY\_SET\_TYPE = 'FMP' | 
+| memory\_set\_private\_used \* | MemorySet | Kilobytes | db.MemorySet.memory\_set\_private\_used | Memory used by the PRIVATE memory set, in kilobytes. | SUM(MEMORY\_SET\_USED) FROM MON\_GET\_MEMORY\_SET WHERE MEMORY\_SET\_TYPE = 'PRIVATE' | 
+| memory\_set\_private\_used\_hwm \* | MemorySet | Kilobytes | db.MemorySet.memory\_set\_private\_used\_hwm | High-water mark of memory used by the PRIVATE memory set, in kilobytes. | SUM(MEMORY\_SET\_USED\_HWM) FROM MON\_GET\_MEMORY\_SET WHERE MEMORY\_SET\_TYPE = 'PRIVATE' | 
+| db\_used\_bytes | Size | Bytes | db.Size.db\_used\_bytes | The space used by all table spaces in the database, in bytes. | SUM(TBSP\_USED\_PAGES \* TBSP\_PAGE\_SIZE) from MON\_GET\_TABLESPACE | 
+| tbsp\_max\_used\_percent | TablespaceUsage | Percentage | db.TablespaceUsage.tbsp\_max\_used\_percent | The highest used percentage among DMS table spaces (excluding temporary table spaces) that can't grow automatically. | MAX(TBSP\_USED\_PAGES \* 100.0 / TBSP\_TOTAL\_PAGES) from MON\_GET\_TABLESPACE for DMS table spaces that aren't temporary and have TBSP\_AUTO\_RESIZE\_ENABLED = 0 | 
+| tbsp\_nearly\_full | TablespaceUsage | Table spaces | db.TablespaceUsage.tbsp\_nearly\_full | The number of DMS table spaces (excluding temporary table spaces) that are at least 90 percent full and can't grow automatically. | Count of rows from MON\_GET\_TABLESPACE for DMS table spaces that aren't temporary, have TBSP\_AUTO\_RESIZE\_ENABLED = 0, and have TBSP\_USED\_PAGES >= 0.9 \* TBSP\_TOTAL\_PAGES | 
+| sql\_per\_commit | Throughput | Statements per commit | db.Throughput.sql\_per\_commit | The number of SQL activities completed per commit. | act\_completed\_total / total\_app\_commits | 
+| latch\_time\_per\_wait | Wait | Milliseconds | db.Wait.latch\_time\_per\_wait | The average time per extended latch wait, in milliseconds. | total\_extended\_latch\_wait\_time / total\_extended\_latch\_waits | 
+| latch\_wait\_percent | Wait | Percentage | db.Wait.latch\_wait\_percent | Extended latch wait time as a percentage of total wait time. | 100 \* total\_extended\_latch\_wait\_time / total\_wait\_time | 
+| request\_wait\_percent | Wait | Percentage | db.Wait.request\_wait\_percent | Total wait time as a percentage of total request time. | 100 \* total\_wait\_time / total\_rqst\_time | 

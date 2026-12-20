@@ -86,7 +86,7 @@ Amazon RDS event notifications:
   + When your resource becomes eligible for upgrade based on its upgrade order ([first], [second], or [last])
   + Scheduled upgrade timeline during the maintenance window
   + Individual database upgrade start and completion status
-+ Subscribe to these events through Amazon EventBridge0 for automated monitoring
++ Subscribe to these events through Amazon EventBridge for automated monitoring
 
 ### Considerations
 <a name="RDS.Maintenance.AMVU.UpgradeRollout.Observability.Considerations"></a>

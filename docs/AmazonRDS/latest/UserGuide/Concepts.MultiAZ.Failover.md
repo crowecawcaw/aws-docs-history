@@ -16,6 +16,7 @@ Amazon RDS handles failovers automatically so you can resume database operations
 
 | Failover reason | Description | 
 | --- | --- | 
+| SQL Server detected an issue and automatically failed over. | RDS for SQL Server detected an issue with the database engine on the primary DB instance and failed over.<br />To find the cause, check the SQL Server error log. For more information, see [Amazon RDS for Microsoft SQL Server database log files](USER_LogAccess.Concepts.SQLServer.md). | 
 | The operating system underlying the RDS database instance is being patched in an offline operation. | A failover was triggered during the maintenance window for an OS patch or a security update.<br />For more information, see [Maintaining a DB instance](USER_UpgradeDBInstance.Maintenance.md). | 
 | The primary host of the RDS Multi-AZ instance is unhealthy. | The Multi-AZ DB instance deployment detected an impaired primary DB instance and failed over. | 
 | The primary host of the RDS Multi-AZ instance is unreachable due to loss of network connectivity. | RDS monitoring detected a network reachability failure to the primary DB instance and triggered a failover. | 

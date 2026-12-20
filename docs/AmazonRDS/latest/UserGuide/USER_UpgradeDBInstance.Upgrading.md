@@ -19,6 +19,8 @@ For more information about major and minor version upgrades for a specific DB en
 + [Upgrades of the RDS for MySQL DB engine](USER_UpgradeDBInstance.MySQL.md)
 + [Upgrading the RDS for Oracle DB engine](USER_UpgradeDBInstance.Oracle.md)
 + [Upgrades of the RDS for PostgreSQL DB engine](USER_UpgradeDBInstance.PostgreSQL.md)
++ [Upgrading a Db2 DB instance to a new minor version](Db2.Concepts.VersionMgmt.Supported.md)
++ [Upgrading a Db2 DB instance to a new major version](Db2.Concepts.VersionMgmt.MajorUpgrade.md)
 
 For major version upgrades, you must manually modify the DB engine version through the AWS Management Console, AWS CLI, or RDS API. For minor version upgrades, you can manually modify the engine version, or you can choose to enable the **Auto minor version upgrade** option.
 

@@ -17,8 +17,9 @@ The build number is the fifth part of the version number, for example, sb0000000
 The revision number is the sixth part of the version number, for example, r1 in 11.5.9.0.sb00000000.r1. A revision is an Amazon RDS revision to an existing Db2 release. A revision number change indicates that Amazon RDS automatically applied a new minor version.
 
 **Topics**
-+ [Upgrade management for Amazon RDS Db2 instances](Db2.Concepts.VersionMgmt.Supported.md)
 + [Supported Db2 major versions on Amazon RDS](#Db2.Concepts.VersionMgmt.ReleaseCalendar)
++ [Upgrading a Db2 DB instance to a new major version](Db2.Concepts.VersionMgmt.MajorUpgrade.md)
++ [Upgrading a Db2 DB instance to a new minor version](Db2.Concepts.VersionMgmt.Supported.md)
 
 ## Supported Db2 major versions on Amazon RDS
 <a name="Db2.Concepts.VersionMgmt.ReleaseCalendar"></a>
@@ -37,6 +38,4 @@ You can view the major versions of your Db2 databases by running the [describe-d
 | Db2 11.5 | 27 June 2019 | 27 November 2023 | 30 April 2027 | 30 April 2031 | 
 | Db2 12.1 | 14 November 2024 | 29 May 2026 | TBD | TBD | 
 
-**Note**  
-Major version upgrade through API or console is not currently supported. This capability will be available in a near future release.  
-To manually perform a major version upgrade from RDS Db2 v11.5.9 to RDS Db2 v12.1.4, perform a full OFFLINE backup using the [rdsadmin.backup\_database](db2-sp-managing-databases.md#db2-sp-backup-database) stored procedure, then restore it to an existing RDS for Db2 v12.1.4 instance using the [rdsadmin.restore\_database](db2-sp-managing-databases.md#db2-sp-restore-database) stored procedure.
+To upgrade a DB instance from Db2 `11.5` to Db2 `12.1.5` or later, see [Upgrading a Db2 DB instance to a new major version](Db2.Concepts.VersionMgmt.MajorUpgrade.md).

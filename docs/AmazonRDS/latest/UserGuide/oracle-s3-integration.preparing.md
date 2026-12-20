@@ -146,7 +146,7 @@ aws iam create-policy \
          "Resource": [
            "arn:aws:s3:::{{amzn-s3-demo-bucket}}", 
            "arn:aws:s3:::{{amzn-s3-demo-bucket}}/{{*}}",
-           "arn:aws:kms:::{{your-kms-arn}}"
+           "{{your-kms-arn}}"
          ]
        }
      ]
@@ -202,7 +202,7 @@ aws iam create-policy ^
          "Resource": [
            "arn:aws:s3:::{{amzn-s3-demo-bucket}}", 
            "arn:aws:s3:::{{amzn-s3-demo-bucket}}/{{*}}",
-           "arn:aws:kms:::{{your-kms-arn}}"
+           "{{your-kms-arn}}"
          ]
        }
      ]

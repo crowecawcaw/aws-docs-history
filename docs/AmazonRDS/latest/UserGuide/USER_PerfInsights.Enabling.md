@@ -4,6 +4,8 @@
 
 Detailed per-query and database counter metrics are enabled by default when you select Database Insights Advanced mode. If you select Database Insights Standard mode, you can enable them when you create your DB instance or Multi-AZ DB cluster, and turn them off later by modifying your DB instance from the console. Enabling detailed per-query and database counter metrics doesn't cause downtime, a reboot, or a failover.
 
+After you turn off collection of detailed per-query and database counter metrics for a DB instance or delete the instance, you can no longer use Database Insights to access that instance's detailed performance history, including any lock snapshots. Database Insights runs a daily cleanup to delete this data.
+
 **Note**  
 Performance Schema is an optional performance tool used by Amazon RDS for MariaDB or MySQL. If you turn Performance Schema on or off, you need to reboot. If you enable or disable detailed per-query and database counter metrics, however, you don't need to reboot. For more information, see [Overview of the Performance Schema for Database Insights in Amazon RDS for MariaDB or MySQL](USER_PerfInsights.EnableMySQL.md).
 

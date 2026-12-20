@@ -11,13 +11,17 @@ The following restrictions apply to sharing encrypted snapshots:
 
   For more information about AWS KMS key management for Amazon RDS, see [AWS KMS key management](Overview.Encryption.Keys.md).
 
-To work around the default KMS key issue, perform the following tasks:
+If the owner of a shared snapshot deletes it while another AWS account is restoring a DB instance from it, the restore still completes. The owner continues to be billed for the snapshot storage until the restore finishes.
+
+If a target AWS account restores a DB instance and keeps your KMS key to encrypt it, that DB instance depends on your key. If you disable or delete the key, or remove the target AWS account's access to it, the restored DB instance moves to the `inaccessible-encryption-credentials` state.
+
+To share an encrypted snapshot, perform the following tasks. If the snapshot is already encrypted with a customer managed key, you can give the target AWS account access to that key and share the snapshot without copying it.
 
 1. [Create a customer managed key and give access to it](#share-encrypted-snapshot.cmk).
 
 1. [Copy and share the snapshot from the source account](#share-encrypted-snapshot.share).
 
-1. [Copy the shared snapshot in the target account](#share-encrypted-snapshot.target).
+1. [Restore or copy the shared snapshot in the target account](#share-encrypted-snapshot.target).
 
 ## Create a customer managed key and give access to it
 <a name="share-encrypted-snapshot.cmk"></a>
@@ -77,6 +81,30 @@ You can also use a KMS key from another AWS account when the key policy grants a
 
 1. Review your KMS key, then choose **Finish**.
 
+For the target AWS account to restore a DB instance directly from the shared snapshot, the source AWS account must add a statement to the key policy that allows the following actions. The following example key policy statement gives these permissions to AWS account `444455556666`.
+
+```
+ 1. {
+ 2.     "Sid": "AllowRestoreFromSharedSnapshot",
+ 3.     "Effect": "Allow",
+ 4.     "Principal": {
+ 5.         "AWS": "arn:aws:iam::{{444455556666}}:root"
+ 6.     },
+ 7.     "Action": [
+ 8.         "kms:CreateGrant",
+ 9.         "kms:Decrypt",
+10.         "kms:DescribeKey",
+11.         "kms:GenerateDataKey",
+12.         "kms:GenerateDataKeyWithoutPlaintext",
+13.         "kms:ReEncryptFrom",
+14.         "kms:ReEncryptTo"
+15.     ],
+16.     "Resource": "*"
+17. }
+```
+
+The target AWS account must also allow its IAM users or roles to use the key, and needs the same permissions on the KMS key that it chooses for the restored DB instance. For more information, see [Allowing users in other accounts to use a KMS key](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying-external-accounts.html) in the *AWS Key Management Service Developer Guide*.
+
 ## Copy and share the snapshot from the source account
 <a name="share-encrypted-snapshot.share"></a>
 
@@ -117,10 +145,12 @@ Next you copy the source DB snapshot to a new snapshot using the customer manage
 
    The snapshot is shared.
 
-## Copy the shared snapshot in the target account
+## Restore or copy the shared snapshot in the target account
 <a name="share-encrypted-snapshot.target"></a>
 
-Now you can copy the shared snapshot in the target AWS account.
+In the target AWS account, you can restore a DB instance directly from the shared snapshot. When you restore, specify a KMS key to encrypt the restored DB instance. For more information, see [Restoring from an encrypted DB snapshot shared from another AWS account](USER_RestoreFromSnapshot.md#USER_RestoreFromSnapshot.SharedEncrypted).
+
+You can also copy the shared snapshot to the target AWS account, for example to restore it in a different AWS Region or to keep a copy that you own.
 
 **To copy the shared snapshot**
 

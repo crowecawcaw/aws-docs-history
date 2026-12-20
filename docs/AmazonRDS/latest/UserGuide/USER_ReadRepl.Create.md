@@ -51,7 +51,7 @@ Creating your read replica as a Multi-AZ DB instance is independent of whether t
 
    1. For **AWS KMS key**, choose the AWS KMS key identifier of the KMS key.
 **Note**  
- The source DB instance must be encrypted. To learn more about encrypting the source DB instance, see [Encrypting Amazon RDS resources](Overview.Encryption.md).
+If the source DB instance is unencrypted, the read replica must be in the same AWS Region as the source. If you don't turn on encryption, the read replica is unencrypted, like its source. You can use an encrypted read replica to encrypt an unencrypted DB instance. For more information, see [Encrypting an unencrypted DB instance or changing its KMS key](Overview.Encryption.md#Overview.Encryption.Changing).
 
 1. Choose **Create read replica**.
 

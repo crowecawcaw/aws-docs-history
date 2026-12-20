@@ -4,7 +4,7 @@
 
 Using Amazon RDS, you can share a manual DB snapshot in the following ways:
 + Sharing a manual DB snapshot, whether encrypted or unencrypted, enables authorized AWS accounts to copy the snapshot.
-+ Sharing an unencrypted manual DB snapshot enables authorized AWS accounts to directly restore a DB instance from the snapshot instead of taking a copy of it and restoring from that. However, you can't restore a DB instance from a DB snapshot that is both shared and encrypted. Instead, you can make a copy of the DB snapshot and restore the DB instance from the copy.
++ Sharing a manual DB snapshot, whether encrypted or unencrypted, enables authorized AWS accounts to directly restore a DB instance from the snapshot instead of taking a copy of it and restoring from that. To restore from an encrypted snapshot, the authorized AWS account must also have access to the KMS key that encrypts the snapshot. For more information, see [Restoring from an encrypted DB snapshot shared from another AWS account](USER_RestoreFromSnapshot.md#USER_RestoreFromSnapshot.SharedEncrypted).
 
 **Note**  
 To share an automated DB snapshot, create a manual DB snapshot by copying the automated snapshot, and then share that copy. This process also applies to AWS Backup–generated resources.

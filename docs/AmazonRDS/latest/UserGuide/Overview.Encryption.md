@@ -14,6 +14,7 @@ For encrypted and unencrypted DB instances, data that is in transit between the 
 **Topics**
 + [Overview of encrypting Amazon RDS resources](#Overview.Encryption.Overview)
 + [Encrypting a DB instance](#Overview.Encryption.Enabling)
++ [Encrypting an unencrypted DB instance or changing its KMS key](#Overview.Encryption.Changing)
 + [Determining whether encryption is turned on for a DB instance](#Overview.Encryption.Determining)
 + [Availability of Amazon RDS encryption](#Overview.Encryption.Availability)
 + [Encryption in transit](#Overview.Encryption.InTransit)
@@ -31,13 +32,11 @@ When you create an encrypted DB instance, you can choose a customer managed key 
 To manage the customer managed keys used for encrypting and decrypting your Amazon RDS resources, you use the [AWS Key Management Service (AWS KMS)](https://docs.aws.amazon.com/kms/latest/developerguide/). 
 
 Using AWS KMS, you can create customer managed keys and define the policies that control the use of these customer managed keys. AWS KMS supports CloudTrail, so you can audit KMS key usage to verify that customer managed keys are being used appropriately. You can use your customer managed keys with Amazon Aurora and supported AWS services such as Amazon S3, Amazon EBS, and Amazon Redshift. For a list of services that are integrated with AWS KMS, see [AWS Service Integration](https://aws.amazon.com/kms/features/#AWS_Service_Integration). Some considerations about using KMS keys: 
-+ Once you have created an encrypted DB instance, you can't change the KMS key used by that DB instance. Therefore, be sure to determine your KMS key requirements before you create your encrypted DB instance.
-
-  If you must change the encryption key for your DB instance, create a manual snapshot of your instance and enable encryption while copying the snapshot. For more information, see [ re:Post Knowledge article](https://repost.aws/knowledge-center/update-encryption-key-rds).
-
-  You can also use a blue/green deployment to create a green environment that's encrypted with a different KMS key than the blue environment. Use this deployment to encrypt an unencrypted DB instance or to change the KMS key of an encrypted DB instance. For more information about blue/green deployments, see [Limitations and considerations for Amazon RDS blue/green deployments](blue-green-deployments-considerations.md).
++ You can't change the KMS key of an existing encrypted DB instance by modifying it. To use a different KMS key, or to encrypt an unencrypted DB instance, create a new DB instance with the KMS key that you want. You can do this with a blue/green deployment, a read replica, or a restore. For more information, see [Encrypting an unencrypted DB instance or changing its KMS key](#Overview.Encryption.Changing).
 + If you copy an encrypted snapshot, you can use a different KMS key to encrypt the target snapshot than the one that was used to encrypt the source snapshot. 
 + You can encrypt a read replica of an Amazon RDS encrypted DB instance with the same KMS key as the source DB instance or with a different KMS key. The read replica can be in the same AWS Region as the source or in a different one. To use a different KMS key, specify it with the `KmsKeyId` parameter of the [CreateDBInstanceReadReplica](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBInstanceReadReplica.html) API operation, or the `--kms-key-id` option of the [create-db-instance-read-replica](https://docs.aws.amazon.com/cli/latest/reference/rds/create-db-instance-read-replica.html) AWS CLI command. If you don't specify a KMS key, the read replica uses the same KMS key as the source DB instance.
+
+  You can also create an encrypted read replica of an unencrypted DB instance in the same AWS Region. For more information, see [Encrypting an unencrypted DB instance or changing its KMS key](#Overview.Encryption.Changing).
 + KMS keys are specific to the AWS Region where they're created. For a read replica in a different AWS Region, specify a KMS key in the destination Region.
 + You can't share a snapshot that has been encrypted using the AWS managed key of the AWS account that shared the snapshot.
 + Amazon RDS also supports encrypting an Oracle or SQL Server DB instance with Transparent Data Encryption (TDE). TDE can be used with RDS encryption at rest, although using TDE and RDS encryption at rest simultaneously might slightly affect the performance of your database. You must manage different keys for each encryption method. For more information on TDE, see [Oracle Transparent Data Encryption](Appendix.Oracle.Options.AdvSecurity.md) or [Support for Transparent Data Encryption in SQL Server](Appendix.SQLServer.Options.TDE.md).
@@ -105,6 +104,34 @@ If you use the [create-db-instance](https://docs.aws.amazon.com/cli/latest/refer
 
 
 If you use the AWS CLI `create-db-instance` command to create an encrypted DB instance with a customer managed key, set the `--kms-key-id` parameter to any key identifier for the KMS key. If you use the Amazon RDS API `CreateDBInstance` operation, set the `KmsKeyId` parameter to any key identifier for the KMS key. To use a customer managed key in a different AWS account, specify the key ARN or alias ARN.
+
+## Encrypting an unencrypted DB instance or changing its KMS key
+<a name="Overview.Encryption.Changing"></a>
+
+You can't modify an existing DB instance to turn on encryption or to change its KMS key. Instead, create a new DB instance from the existing one and specify the KMS key that you want. You can do the following:
++ Encrypt an unencrypted DB instance.
++ Change the KMS key of an encrypted DB instance.
+
+The new KMS key can be the AWS managed key (`aws/rds`) or a customer managed key. You can't change an encrypted DB instance to an unencrypted one.
+
+Use one of the following methods:
+
+
+**Methods for changing the encryption of a DB instance**  
+
+| Method | How to specify the KMS key | Notes | 
+| --- | --- | --- | 
+| Blue/green deployment | TargetKmsKeyId in TargetResourceConfigurations of CreateBlueGreenDeployment | Keeps the green environment in sync with the blue environment until switchover, which minimizes downtime. For more information, see [Limitations and considerations for Amazon RDS blue/green deployments](blue-green-deployments-considerations.md). | 
+| Read replica | KmsKeyId of CreateDBInstanceReadReplica (--kms-key-id in the AWS CLI) | To encrypt an unencrypted DB instance, create the read replica in the same AWS Region as the source. After the replica catches up, promote it. For more information, see [Working with DB instance read replicas](USER_ReadRepl.md). | 
+| Restore from a snapshot or to a point in time | KmsKeyId of RestoreDBInstanceFromDBSnapshot or RestoreDBInstanceToPointInTime (--kms-key-id in the AWS CLI) | Applications must switch to the restored DB instance. For more information, see [Encryption considerations](USER_RestoreFromSnapshot.md#USER_RestoreFromSnapshot.Encryption). | 
+
+On the Amazon RDS console, choose **Enable encryption** and then choose the KMS key when you create the read replica or restore the DB instance.
+
+The following considerations apply:
++ These methods apply to Single-AZ and Multi-AZ DB instance deployments. They don't apply to Multi-AZ DB clusters.
++ The KMS key must exist and be enabled, and you must have permission to use it.
++ To create an encrypted read replica of an unencrypted DB instance, the read replica must be in the same AWS Region as the source. If you don't specify a KMS key, the read replica has the same encryption state as the source.
++ You can change encryption for MariaDB, MySQL, PostgreSQL, Oracle Database, Microsoft SQL Server, and Db2 DB instances. For read replicas, the engine must also support read replicas.
 
 ## Determining whether encryption is turned on for a DB instance
 <a name="Overview.Encryption.Determining"></a>
@@ -180,15 +207,12 @@ AWS provides secure and private connectivity between DB instances of all types. 
 <a name="Overview.Encryption.Limitations"></a>
 
 The following limitations exist for Amazon RDS encrypted DB instances:
-+ You can only encrypt an Amazon RDS DB instance when you create it, not after the DB instance is created.
-
-  However, because you can encrypt a copy of an unencrypted snapshot, you can effectively add encryption to an unencrypted DB instance. That is, you can create a snapshot of your DB instance, and then create an encrypted copy of that snapshot. You can then restore a DB instance from the encrypted snapshot, and thus you have an encrypted copy of your original DB instance. For more information, see [Copying a DB snapshot for Amazon RDS](USER_CopySnapshot.md).
++ You can't modify an existing Amazon RDS DB instance to turn on encryption or to change its KMS key. Instead, create a new DB instance that's encrypted with the KMS key that you want by using a blue/green deployment, a read replica, or a restore. For more information, see [Encrypting an unencrypted DB instance or changing its KMS key](#Overview.Encryption.Changing).
 + You can't turn off encryption on an encrypted DB instance.
 + You can't create an encrypted snapshot of an unencrypted DB instance.
 + A snapshot of an encrypted DB instance must be encrypted using the same KMS key as the DB instance.
-+ You can't have an encrypted read replica of an unencrypted DB instance or an unencrypted read replica of an encrypted DB instance.
-+ Encrypted read replicas must be encrypted with the same KMS key as the source DB instance when both are in the same AWS Region.
-+ You can't restore an unencrypted backup or snapshot to an encrypted DB instance.
++ You can't have an unencrypted read replica of an encrypted DB instance. An encrypted read replica of an unencrypted DB instance must be in the same AWS Region as the source.
++ You can't restore an encrypted backup or snapshot to an unencrypted DB instance.
 + To copy an encrypted snapshot from one AWS Region to another, you must specify the KMS key in the destination AWS Region. This is because KMS keys are specific to the AWS Region that they are created in.
 
   The source snapshot remains encrypted throughout the copy process. Amazon RDS uses envelope encryption to protect data during the copy process. For more information about envelope encryption, see [ Envelope encryption](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#enveloping) in the *AWS Key Management Service Developer Guide*.

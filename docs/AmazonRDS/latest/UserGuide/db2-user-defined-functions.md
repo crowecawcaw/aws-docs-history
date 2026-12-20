@@ -258,17 +258,26 @@ UPLOADING : indicates that archive log files are being uploaded to S3.
 CONFIGURATION\_ERROR : indicates that there is a configuration issue requiring your attention.   
 To view detailed error look at RDS Event Messages for you Db Instance. The Event Messages can be viewed at [Viewing Amazon RDS events.](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ListEvents.html)
 
+`DATABASE_INSIGHTS_STATUS`  
+Displays if Database Insights is `ENABLED` or `DISABLED` for the database. For the `RDSADMIN` database, this column shows whether Database Insights is turned on for the DB instance. To turn on Database Insights for a database, call the [rdsadmin.enable\_database\_insights](db2-sp-managing-databases.md#db2-sp-enable-database-insights) stored procedure.
+
+`SLOW_QUERY_LOG_STATUS`  
+Displays if slow query monitoring is `ENABLED` or `DISABLED` for the database.
+
+`LONG_QUERY_TIME`  
+The number of seconds a query must run before it's logged as a slow query. This column is empty when slow query monitoring is disabled.
+
 ### Response examples
 <a name="db2-udf-list-databases-response-examples"></a>
 
-The following response example shows a list of databases and the times when they were created. `rdsadmin` is a database that Amazon RDS manages and always appears in the output.
+The following response example shows a list of databases and the times when they were created. `rdsadmin` is a database that Amazon RDS manages and always appears in the output. In this example, Database Insights is turned on for the DB instance and for the `FOO` database, and `FOO` logs queries that run longer than 20 seconds as slow queries.
 
 ```
-DATABASE_NAME   CREATE_TIME                DATABASE_UNIQUE_ID                                 ARCHIVE_LOG_RETENTION_HOURS ARCHIVE_LOG_COPY ARCHIVE_LOG_LAST_UPLOAD_FILE ARCHIVE_LOG_LAST_UPLOAD_FILE_TIME ARCHIVE_LOG_COPY_STATUS
---------------- -------------------------- -------------------------------------------------- --------------------------- ---------------- ---------------------------- --------------------------------- ------------------------------
-RDSADMIN        2026-01-06-02.03.42.569069 RDSADMIN                                                                     0 DISABLED         -                            -                                 -
-FOO             2026-01-06-02.13.42.885650 F0D81C7E-7213-4565-B376-4F33FCF420E3                                         0 ENABLED          S0006536.LOG                 2026-01-28-19.15.10.000000        UPLOADING
-CODEP           2026-01-14-19.42.42.508476 106EEF95-6E30-4FFF-85AE-B044352DF095                                         0 DISABLED         -                            -                                 -
+DATABASE_NAME   CREATE_TIME                DATABASE_UNIQUE_ID                                 ARCHIVE_LOG_RETENTION_HOURS ARCHIVE_LOG_COPY ARCHIVE_LOG_LAST_UPLOAD_FILE ARCHIVE_LOG_LAST_UPLOAD_FILE_TIME ARCHIVE_LOG_COPY_STATUS        DATABASE_INSIGHTS_STATUS       SLOW_QUERY_LOG_STATUS          LONG_QUERY_TIME
+--------------- -------------------------- -------------------------------------------------- --------------------------- ---------------- ---------------------------- --------------------------------- ------------------------------ ------------------------------ ------------------------------ ---------------
+RDSADMIN        2026-01-06-02.03.42.569069 RDSADMIN                                                                     0 DISABLED         -                            -                                 -                              ENABLED                        DISABLED                                     -
+FOO             2026-01-06-02.13.42.885650 F0D81C7E-7213-4565-B376-4F33FCF420E3                                         0 ENABLED          S0006536.LOG                 2026-01-28-19.15.10.000000        UPLOADING                      ENABLED                        ENABLED                                     20
+CODEP           2026-01-14-19.42.42.508476 106EEF95-6E30-4FFF-85AE-B044352DF095                                         0 DISABLED         -                            -                                 -                              DISABLED                       DISABLED                                     -
 ...
 ```
 

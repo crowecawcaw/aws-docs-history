@@ -27,7 +27,7 @@ The instance class isn't supported for the DB engine.
 {{specific-versions}}  
 The instance class is supported only for the specified database versions of the DB engine.
 
-Amazon RDS periodically deprecates major and minor DB engine versions. Not all AWS Regions might have support for earlier engine versions. For information about current supported versions, see topics for the individual DB engines: [Db2 versions](Db2.Concepts.VersionMgmt.Supported.md), [MariaDB versions](MariaDB.Concepts.VersionMgmt.md#MariaDB.Concepts.VersionMgmt.Supported), [Microsoft SQL Server versions](SQLServer.Concepts.General.VersionSupport.md), [MySQL versions](MySQL.Concepts.VersionMgmt.md), [Oracle versions](Oracle.Concepts.database-versions.md), and [PostgreSQL versions](PostgreSQL.Concepts.General.DBVersions.md).
+Amazon RDS periodically deprecates major and minor DB engine versions. Not all AWS Regions might have support for earlier engine versions. For information about current supported versions, see topics for the individual DB engines: [Db2 versions](Db2.Concepts.VersionMgmt.md), [MariaDB versions](MariaDB.Concepts.VersionMgmt.md#MariaDB.Concepts.VersionMgmt.Supported), [Microsoft SQL Server versions](SQLServer.Concepts.General.VersionSupport.md), [MySQL versions](MySQL.Concepts.VersionMgmt.md), [Oracle versions](Oracle.Concepts.database-versions.md), and [PostgreSQL versions](PostgreSQL.Concepts.General.DBVersions.md).
 
 **Topics**
 + [Supported DB engines for general-purpose instance classes](#gen-purpose-inst-classes)

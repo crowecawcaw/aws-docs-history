@@ -12,6 +12,7 @@ The following table provides Amazon RDS DB engines that support Database Insight
 | Amazon RDS for Microsoft SQL Server | For more information on version and Region availability of Database Insights with RDS for SQL Server, see [Supported Regions and DB engines for Database Insights in Amazon RDS](Concepts.RDS_Fea_Regions_DB-eng.Feature.PerformanceInsights.md). | N/A | 
 | Amazon RDS for PostgreSQL | For more information on version and Region availability of Database Insights with RDS for PostgreSQL, see [Supported Regions and DB engines for Database Insights in Amazon RDS](Concepts.RDS_Fea_Regions_DB-eng.Feature.PerformanceInsights.md). | N/A | 
 | Amazon RDS for Oracle | For more information on version and Region availability of Database Insights with RDS for Oracle, see [Supported Regions and DB engines for Database Insights in Amazon RDS](Concepts.RDS_Fea_Regions_DB-eng.Feature.PerformanceInsights.md). | N/A | 
+| Amazon RDS for Db2 | For more information on version and Region availability of Database Insights with RDS for Db2, see [Supported Regions and DB engines for Database Insights in Amazon RDS](Concepts.RDS_Fea_Regions_DB-eng.Feature.PerformanceInsights.md). | N/A | 
 
 ## Amazon RDS DB engine, Region, and instance class support for Database Insights features
 <a name="database-insights-feature-support"></a>

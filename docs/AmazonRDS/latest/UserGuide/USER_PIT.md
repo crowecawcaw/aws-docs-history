@@ -6,6 +6,8 @@ You can restore a DB instance to a specific point in time, creating a new DB ins
 
 When you restore a DB instance to a point in time, you can choose the default virtual private cloud (VPC) security group. Or you can apply a custom VPC security group to your DB instance.
 
+When you restore a DB instance to a point in time, you can specify a KMS key to encrypt an unencrypted DB instance or to use a different KMS key than the source DB instance. If you don't specify a KMS key, the restored DB instance uses the same encryption settings as the source DB instance. You can also specify a KMS key when you restore from automated backups that are replicated to another AWS Region. In that case, use a KMS key in the destination AWS Region. The same considerations apply as when you restore from a DB snapshot. For more information, see [Encryption considerations](USER_RestoreFromSnapshot.md#USER_RestoreFromSnapshot.Encryption).
+
 After the restore completes and the DB instance becomes available, its volumes continue to load data blocks from Amazon S3 in the background at a rate of up to 4 TiB per hour for volumes that use gp3 or io2 Block Express storage. During this period, the DB instance is fully operational, but performance might not be at its fullest until initialization completes. For more information, see [Storage volume initialization](CHAP_Storage.md#CHAP_Storage.initialization). To monitor initialization progress per volume, use the `StorageOperationStatus` and `StorageOperationPercentProgress` fields in the [DescribeDBInstances](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeDBInstances.html) response. During initialization, `StorageOperationStatus` is set to `Initializing`, and both fields are absent when initialization is complete. For more information, see [Viewing Amazon RDSDB instance status ](accessing-monitoring.md#Overview.DBInstance.Status).
 
 Restored DB instances are automatically associated with the default DB parameter and option groups. However, you can apply a custom parameter group and option group by specifying them during a restore using the AWS CLI or RDS API. If you restore using the console, you can modify the parameter group and option group after the restore completes.
@@ -20,7 +22,8 @@ You can restore to any point in time within your backup retention period. To see
 
 
 **Note**  
-We recommend that you restore to the same or similar DB instance size—and IOPS if using Provisioned IOPS storage—as the source DB instance. You might get an error if, for example, you choose a DB instance size with an incompatible IOPS value.
+We recommend that you restore to the same or similar DB instance size—and IOPS if using Provisioned IOPS storage—as the source DB instance.  
+You can choose a different DB instance class, storage type, allocated storage, or IOPS value for the restored DB instance. If the values that you choose aren't a valid combination, the restore request returns an error. For example, the request returns an error if the ratio of IOPS to allocated storage is outside the range for the storage type. For the valid ranges, see [Amazon RDS DB instance storage](CHAP_Storage.md).
 
 For information about restoring a DB instance with an RDS Extended Support version, see [Restoring a DB instance or a Multi-AZ DB cluster with Amazon RDS Extended Support](extended-support-restoring-db-instance.md).
 
@@ -73,6 +76,8 @@ Times are shown in your local time zone, which is indicated by an offset from Co
 1. Choose other options as needed, such as DB instance class, storage, and whether you want to use storage autoscaling.
 
    For information about each setting, see [Settings for DB instances](USER_CreateDBInstance.Settings.md).
+
+1. (Optional) To encrypt the restored DB instance or to use a different KMS key, choose **Enable encryption**. Then, for **AWS KMS key**, choose the KMS key.
 
 1. Choose **Restore to point in time**.
 
@@ -138,6 +143,27 @@ For Windows:
 10.          }]'
 ```
 
+**Example**  
+The following example restores a DB instance to the latest restorable time and encrypts it with the specified KMS key.  
+For Linux, macOS, or Unix:  
+
+```
+1. aws rds restore-db-instance-to-point-in-time \
+2.     --source-db-instance-identifier {{mysourcedbinstance}} \
+3.     --target-db-instance-identifier {{mytargetdbinstance}} \
+4.     --use-latest-restorable-time \
+5.     --kms-key-id {{arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab}}
+```
+For Windows:  
+
+```
+1. aws rds restore-db-instance-to-point-in-time ^
+2.     --source-db-instance-identifier {{mysourcedbinstance}} ^
+3.     --target-db-instance-identifier {{mytargetdbinstance}} ^
+4.     --use-latest-restorable-time ^
+5.     --kms-key-id {{arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab}}
+```
+
 ## RDS API
 <a name="USER_PIT.API"></a>
 
@@ -145,3 +171,5 @@ To restore a DB instance to a specified time, call the Amazon RDS API [`RestoreD
 + `SourceDBInstanceIdentifier`
 + `TargetDBInstanceIdentifier`
 + `RestoreTime`
+
+To encrypt the restored DB instance or to use a different KMS key, also specify the `KmsKeyId` parameter.

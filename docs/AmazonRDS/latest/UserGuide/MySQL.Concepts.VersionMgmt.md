@@ -143,6 +143,10 @@ You can test a DB instance against a new version before upgrading by creating a 
 
 For the changes that the MySQL community made to the minor versions, see [Critical Patch Updates, Security Alerts and Bulletins](https://www.oracle.com/security-alerts/) on the Oracle website. Under **Critical Patch Update**, choose the month when Oracle released the minor version. And then choose the MySQL minor version under **Affected Products and Versions**.
 
+Some minor versions also have RDS patch versions, for example, 8.4.13.R5. An RDS patch version can include the security fixes from an Oracle Critical Security Patch Update (CSPU). Oracle releases CSPUs in the months between its quarterly Critical Patch Updates. To see the changes in a CSPU, go to the same Oracle page, and under **Critical Security Patch Update**, choose the month listed in the release notes for the RDS patch version. The release notes for each RDS patch version are listed under its minor version. For more information about RDS patch versions, see [MySQL version numbers](USER_UpgradeDBInstance.MySQL.VersionID.md).
+
+When a new RDS patch version is available for the minor version of your DB instance, Amazon RDS adds a `db-upgrade` pending maintenance action to the DB instance. You can apply the action immediately or during your next maintenance window. For more information, see [Applying updates to a DB instance ](USER_UpgradeDBInstance.Maintenance.md#USER_UpgradeDBInstance.OSUpgrades).
+
 **Topics**
 + [MySQL version 9.7.4](#MySQL.Concepts.VersionMgmt.Supported.Minor.9.7.4)
 + [MySQL version 8.4.13](#MySQL.Concepts.VersionMgmt.Supported.Minor.8.4.13)
@@ -171,6 +175,20 @@ MySQL version 9.7.4 is now available on Amazon RDS. This release is the first RD
 
 For information about MySQL 9.7 support on Amazon RDS, see [MySQL 9.7 support on Amazon RDS](MySQL.Concepts.FeatureSupport.md#MySQL.Concepts.FeatureSupport.9-7).
 
+##### MySQL version 9.7.4.R3, 16 December 2026
+<a name="MySQL.Concepts.VersionMgmt.Supported.Minor.9.7.4.R3"></a>
+
+MySQL version 9.7.4.R3 is now available on Amazon RDS. This RDS patch version is based on MySQL 9.7.4.1, which adds the security fixes from the Oracle [Critical Security Patch Update - November 2026](https://www.oracle.com/security-alerts/cspunov2026.html) to MySQL version 9.7.4. For the changes that the MySQL community made, see [Changes in MySQL 9.7.4.1](https://dev.mysql.com/doc/relnotes/mysql/9.7/en/news-9-7-4-1.html). To find the RDS patch version of your DB instance, see [RDS version numbers in RDS for MySQL](USER_UpgradeDBInstance.MySQL.rds.version.md).
+
+**CVEs fixed**
++ [CVE-2026-114952](https://nvd.nist.gov/vuln/detail/CVE-2026-114952)
++ [CVE-2026-92392](https://nvd.nist.gov/vuln/detail/CVE-2026-92392)
++ [CVE-2026-114951](https://nvd.nist.gov/vuln/detail/CVE-2026-114951)
++ [CVE-2026-114950](https://nvd.nist.gov/vuln/detail/CVE-2026-114950)
++ [CVE-2026-114949](https://nvd.nist.gov/vuln/detail/CVE-2026-114949)
++ [CVE-2026-127428](https://nvd.nist.gov/vuln/detail/CVE-2026-127428)
++ [CVE-2026-114953](https://nvd.nist.gov/vuln/detail/CVE-2026-114953)
+
 #### MySQL version 8.4.13
 <a name="MySQL.Concepts.VersionMgmt.Supported.Minor.8.4.13"></a>
 
@@ -178,6 +196,20 @@ MySQL version 8.4.13 is now available on Amazon RDS. This release contains fixes
 
 **New features and enhancements**
 + Updated the time zone information to base it on `tzdata2026f`.
+
+##### MySQL version 8.4.13.R5, 16 December 2026
+<a name="MySQL.Concepts.VersionMgmt.Supported.Minor.8.4.13.R5"></a>
+
+MySQL version 8.4.13.R5 is now available on Amazon RDS. This RDS patch version is based on MySQL 8.4.13.1, which adds the security fixes from the Oracle [Critical Security Patch Update - November 2026](https://www.oracle.com/security-alerts/cspunov2026.html) to MySQL version 8.4.13. For the changes that the MySQL community made, see [Changes in MySQL 8.4.13.1](https://dev.mysql.com/doc/relnotes/mysql/8.4/en/news-8-4-13-1.html). To find the RDS patch version of your DB instance, see [RDS version numbers in RDS for MySQL](USER_UpgradeDBInstance.MySQL.rds.version.md).
+
+**CVEs fixed**
++ [CVE-2026-114952](https://nvd.nist.gov/vuln/detail/CVE-2026-114952)
++ [CVE-2026-92392](https://nvd.nist.gov/vuln/detail/CVE-2026-92392)
++ [CVE-2026-114951](https://nvd.nist.gov/vuln/detail/CVE-2026-114951)
++ [CVE-2026-114950](https://nvd.nist.gov/vuln/detail/CVE-2026-114950)
++ [CVE-2026-114949](https://nvd.nist.gov/vuln/detail/CVE-2026-114949)
++ [CVE-2026-127428](https://nvd.nist.gov/vuln/detail/CVE-2026-127428)
++ [CVE-2026-114953](https://nvd.nist.gov/vuln/detail/CVE-2026-114953)
 
 #### MySQL version 8.4.11
 <a name="MySQL.Concepts.VersionMgmt.Supported.Minor.8.4.11"></a>

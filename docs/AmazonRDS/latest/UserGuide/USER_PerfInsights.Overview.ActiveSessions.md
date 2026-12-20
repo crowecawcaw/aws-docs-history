@@ -85,6 +85,7 @@ Wait events vary by DB engine:
 + For information about all PostgreSQL wait events, see [The Statistics Collector > Wait Event tables](https://www.postgresql.org/docs/current/monitoring-stats.html#WAIT-EVENT-TABLE) in the PostgreSQL documentation.
 + For information about all Oracle wait events, see [ Descriptions of Wait Events](https://docs.oracle.com/database/121/REFRN/GUID-2FDDFAA4-24D0-4B80-A157-A907AF5C68E2.htm#REFRN-GUID-2FDDFAA4-24D0-4B80-A157-A907AF5C68E2) in the Oracle documentation.
 + For information about all SQL Server wait events, see [ Types of Waits](https://docs.microsoft.com/en-us/sql/relational-databases/system-dynamic-management-views/sys-dm-os-wait-stats-transact-sql?view=sql-server-2017#WaitTypes) in the SQL Server documentation.
++ For the wait events that Database Insights reports for RDS for Db2, see [Wait events for Amazon RDS for Db2](#USER_PerfInsights.Overview.ActiveSessions.waits.Db2).
 
 **Note**  
 For MySQL and MariaDB, Database Insights uses prepared statements to collect monitoring information. If you set the `max_prepared_stmt_count` parameter to `0` or to a very low value, Database Insights might not collect all monitoring information.
@@ -92,6 +93,29 @@ For MySQL and MariaDB, Database Insights uses prepared statements to collect mon
 **Note**  
 For Oracle, background processes sometimes do work without an associated SQL statement. In these cases, Database Insights reports the type of background process concatenated with a colon and the wait class associated with that background process. Types of background process include `LGWR`, `ARC0`, `PMON`, and so on.   
 For example, when the archiver is performing I/O, the Database Insights report for it is similar to `ARC1:System I/O`. Occasionally, the background process type is also missing, and Database Insights only reports the wait class, for example `:System I/O`.
+
+#### Wait events for Amazon RDS for Db2
+<a name="USER_PerfInsights.Overview.ActiveSessions.waits.Db2"></a>
+
+For RDS for Db2 instances, Database Insights splits the time that each active connection spends in Db2 into CPU and the following wait events. CPU is request time minus total wait time.
+
+
+**Wait events for RDS for Db2**  
+
+| Wait event | Wait class | Description | Db2 monitor elements | 
+| --- | --- | --- | --- | 
+| CPU | CPU | The connection is running on CPU or waiting for CPU. | TOTAL\_RQST\_TIME minus TOTAL\_WAIT\_TIME | 
+| Buffer pool read | IO | Reading data or index pages from disk into the buffer pool. | POOL\_READ\_TIME | 
+| Buffer pool write | IO | Writing pages from the buffer pool to disk. | POOL\_WRITE\_TIME | 
+| Direct I/O | IO | Reading or writing LOB, LONG, and other data that bypasses the buffer pool. | DIRECT\_READ\_TIME \+ DIRECT\_WRITE\_TIME | 
+| Prefetch wait | IO | Waiting for prefetchers to bring pages into the buffer pool. | PREFETCH\_WAIT\_TIME \+ LOB\_PREFETCH\_WAIT\_TIME | 
+| Log disk write | Log | Waiting for transaction log records to be written to disk. | LOG\_DISK\_WAIT\_TIME | 
+| Log buffer full | Log | Waiting for space in the log buffer. | LOG\_BUFFER\_WAIT\_TIME | 
+| Lock wait | Lock | Waiting for a lock held by another connection. | LOCK\_WAIT\_TIME | 
+| Latch wait | Latch | Waiting for an internal Db2 latch. | TOTAL\_EXTENDED\_LATCH\_WAIT\_TIME | 
+| WLM queue | Queue | Waiting in a workload management queue. | WLM\_QUEUE\_TIME\_TOTAL | 
+| Client network | Network | Sending results to or receiving data from the client. | TCPIP\_RECV\_WAIT\_TIME \+ TCPIP\_SEND\_WAIT\_TIME \+ COMM\_EXIT\_WAIT\_TIME | 
+| Other wait | Other | Wait time that isn't in any of the other wait events. | TOTAL\_WAIT\_TIME minus the other wait events | 
 
 ### Top SQL
 <a name="USER_PerfInsights.Overview.ActiveSessions.top-sql"></a>
