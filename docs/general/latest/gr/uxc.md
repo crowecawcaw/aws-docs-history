@@ -45,7 +45,10 @@ The following are the service endpoints and service quotas for this service.
 | Europe (Zurich) | eu-central-2 |  uxc.eu-central-2.api.aws  | HTTPS | 
 | Israel (Tel Aviv) | il-central-1 |  uxc.il-central-1.api.aws  | HTTPS | 
 | Mexico (Central) | mx-central-1 |  uxc.mx-central-1.api.aws  | HTTPS | 
+| South America (Chile) | sa-west-1 |  uxc.sa-west-1.api.aws  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  uxc.sa-east-1.api.aws  | HTTPS | 
+|  AWS GovCloud (US-East) | us-gov-east-1 |  uxc.us-gov-east-1.api.aws  | HTTPS | 
+|  AWS GovCloud (US-West) | us-gov-west-1 |  uxc.us-gov-west-1.api.aws  | HTTPS | 
 
 ## Service quotas
 <a name="uxc_quotas"></a>

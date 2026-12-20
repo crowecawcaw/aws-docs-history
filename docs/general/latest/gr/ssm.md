@@ -60,6 +60,7 @@ For more information, see [Reference: ec2messages, ssmmessages, and other API op
 | Mexico (Central) | mx-central-1 |  ssm.mx-central-1.amazonaws.com <br /> ssm.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  ssm.me-south-1.amazonaws.com <br /> ssm.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  ssm.me-central-1.amazonaws.com <br /> ssm.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  ssm.sa-west-1.amazonaws.com <br /> ssm.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  ssm.sa-east-1.amazonaws.com <br /> ssm.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  ssm.us-gov-east-1.amazonaws.com <br /> ssm.us-gov-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  ssm.us-gov-west-1.amazonaws.com <br /> ssm.us-gov-west-1.api.aws  | HTTPS<br />HTTPS | 

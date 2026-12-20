@@ -47,6 +47,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  ec2-instance-connect.mx-central-1.amazonaws.com  | HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  ec2-instance-connect.me-south-1.amazonaws.com  | HTTPS | 
 | Middle East (UAE) | me-central-1 |  ec2-instance-connect.me-central-1.amazonaws.com  | HTTPS | 
+| South America (Chile) | sa-west-1 |  ec2-instance-connect.sa-west-1.amazonaws.com  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  ec2-instance-connect.sa-east-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  ec2-instance-connect.us-gov-east-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  ec2-instance-connect.us-gov-west-1.amazonaws.com  | HTTPS | 

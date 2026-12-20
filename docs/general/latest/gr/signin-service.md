@@ -47,6 +47,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  mx-central-1.signin.aws.amazon.com  | HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  me-south-1.signin.aws.amazon.com  | HTTPS | 
 | Middle East (UAE) | me-central-1 |  me-central-1.signin.aws.amazon.com  | HTTPS | 
+| South America (Chile) | sa-west-1 |  sa-west-1.signin.aws.amazon.com  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  sa-east-1.signin.aws.amazon.com  | HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  us-gov-east-1.signin.amazonaws-us-gov.com  | HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  signin.amazonaws-us-gov.com  | HTTPS | 

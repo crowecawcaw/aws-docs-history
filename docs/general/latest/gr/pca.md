@@ -47,6 +47,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  acm-pca.mx-central-1.amazonaws.com <br /> acm-pca.mx-central-1.api.aws  | https<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  acm-pca.me-south-1.amazonaws.com <br /> acm-pca.me-south-1.api.aws  | https<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  acm-pca.me-central-1.amazonaws.com <br /> acm-pca.me-central-1.api.aws  | https<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  acm-pca.sa-west-1.amazonaws.com <br /> acm-pca.sa-west-1.api.aws  | https<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  acm-pca.sa-east-1.amazonaws.com <br /> acm-pca.sa-east-1.api.aws  | https<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  acm-pca.us-gov-east-1.amazonaws.com <br /> acm-pca.us-gov-east-1.api.aws  | https<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  acm-pca.us-gov-west-1.amazonaws.com <br /> acm-pca.us-gov-west-1.api.aws  | https<br />HTTPS | 

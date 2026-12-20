@@ -46,3 +46,5 @@ The following are the service endpoints and service quotas for this service.
 | Israel (Tel Aviv) | il-central-1 |  network-security-manager.il-central-1.api.aws  | HTTPS | 
 | Mexico (Central) | mx-central-1 |  network-security-manager.mx-central-1.api.aws  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  network-security-manager.sa-east-1.api.aws  | HTTPS | 
+|  AWS GovCloud (US-East) | us-gov-east-1 |  network-security-manager.us-gov-east-1.api.aws <br /> network-security-manager-fips.us-gov-east-1.api.aws  | HTTPS<br />HTTPS | 
+|  AWS GovCloud (US-West) | us-gov-west-1 |  network-security-manager.us-gov-west-1.api.aws <br /> network-security-manager-fips.us-gov-west-1.api.aws  | HTTPS<br />HTTPS | 

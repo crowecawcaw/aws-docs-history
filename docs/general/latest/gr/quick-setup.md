@@ -30,6 +30,8 @@ The following are the service endpoints and service quotas for this service.
 | Europe (Paris) | eu-west-3 |  ssm-quicksetup.eu-west-3.amazonaws.com <br /> ssm-quicksetup.eu-west-3.api.aws  | HTTPS<br />HTTPS | 
 | Europe (Stockholm) | eu-north-1 |  ssm-quicksetup.eu-north-1.amazonaws.com <br /> ssm-quicksetup.eu-north-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  ssm-quicksetup.sa-east-1.amazonaws.com <br /> ssm-quicksetup.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
+|  AWS GovCloud (US-East) | us-gov-east-1 |  ssm-quicksetup.us-gov-east-1.amazonaws.com  | HTTPS | 
+|  AWS GovCloud (US-West) | us-gov-west-1 |  ssm-quicksetup.us-gov-west-1.amazonaws.com  | HTTPS | 
 
 ## Service quotas
 <a name="quick-setup_limits"></a>

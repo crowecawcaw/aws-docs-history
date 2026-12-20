@@ -47,6 +47,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  monitoring.mx-central-1.amazonaws.com <br /> monitoring.mx-central-1.api.aws  | HTTP and HTTPS<br />HTTP and HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  monitoring.me-south-1.amazonaws.com <br /> monitoring.me-south-1.api.aws  | HTTP and HTTPS<br />HTTP and HTTPS | 
 | Middle East (UAE) | me-central-1 |  monitoring.me-central-1.amazonaws.com <br /> monitoring.me-central-1.api.aws  | HTTP and HTTPS<br />HTTP and HTTPS | 
+| South America (Chile) | sa-west-1 |  monitoring.sa-west-1.amazonaws.com <br /> monitoring.sa-west-1.api.aws  | HTTP and HTTPS<br />HTTP and HTTPS | 
 | South America (São Paulo) | sa-east-1 |  monitoring.sa-east-1.amazonaws.com <br /> monitoring.sa-east-1.api.aws  | HTTP and HTTPS<br />HTTP and HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  monitoring.us-gov-east-1.amazonaws.com <br /> monitoring.us-gov-east-1.api.aws  | HTTP and HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  monitoring.us-gov-west-1.amazonaws.com <br /> monitoring.us-gov-west-1.api.aws  | HTTP and HTTPS<br />HTTPS | 

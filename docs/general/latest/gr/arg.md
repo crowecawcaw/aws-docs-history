@@ -50,6 +50,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  resource-groups.mx-central-1.amazonaws.com  | HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  resource-groups.me-south-1.amazonaws.com  | HTTPS | 
 | Middle East (UAE) | me-central-1 |  resource-groups.me-central-1.amazonaws.com  | HTTPS | 
+| South America (Chile) | sa-west-1 |  resource-groups.sa-west-1.amazonaws.com <br /> resource-groups.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  resource-groups.sa-east-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  resource-groups.us-gov-east-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  resource-groups.us-gov-west-1.amazonaws.com  | HTTPS | 
@@ -104,6 +105,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  tagging.mx-central-1.amazonaws.com  | HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  tagging.me-south-1.amazonaws.com  | HTTPS | 
 | Middle East (UAE) | me-central-1 |  tagging.me-central-1.amazonaws.com  | HTTPS | 
+| South America (Chile) | sa-west-1 |  tagging.sa-west-1.amazonaws.com  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  tagging.sa-east-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  tagging.us-gov-east-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  tagging.us-gov-west-1.amazonaws.com  | HTTPS | 

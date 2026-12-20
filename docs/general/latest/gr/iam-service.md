@@ -47,6 +47,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  iam.amazonaws.com  | HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  iam.amazonaws.com  | HTTPS | 
 | Middle East (UAE) | me-central-1 |  iam.amazonaws.com  | HTTPS | 
+| South America (Chile) | sa-west-1 |  iam.amazonaws.com  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  iam.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  iam.us-gov.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  iam.us-gov.amazonaws.com  | HTTPS | 

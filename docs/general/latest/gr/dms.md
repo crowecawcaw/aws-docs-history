@@ -47,6 +47,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  dms.mx-central-1.amazonaws.com <br /> dms.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  dms.me-south-1.amazonaws.com <br /> dms.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  dms.me-central-1.amazonaws.com <br /> dms.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  dms.sa-west-1.amazonaws.com <br /> dms.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  dms.sa-east-1.amazonaws.com <br /> dms.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  dms.us-gov-east-1.amazonaws.com <br /> dms.us-gov-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  dms.us-gov-west-1.amazonaws.com <br /> dms.us-gov-west-1.api.aws  | HTTPS<br />HTTPS | 
@@ -61,6 +62,9 @@ The following are the service endpoints and service quotas for this service.
 | Endpoint count | Each supported Region: 1,000 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/dms/quotas/L-E17328E9)  | The maximum number of endpoints allowed in this account in the current Region. | 
 | Endpoints per instance | Each supported Region: 100 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/dms/quotas/L-2146F1FD)  | The maximum number of endpoints allowed per replication instance. | 
 | Event subscriptions | Each supported Region: 60 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/dms/quotas/L-D97343A2)  | The maximum number of AWS DMS events that you can subscribe to. | 
+| Max data migration count | Each supported Region: 600 | No | The maximum number of data migrations allowed for this account in the current Region. | 
+| Max data migrations per project | Each supported Region: 10 | No | The maximum number of data migrations allowed per migration project. | 
+| Max number of running data migrations | Each supported Region: 100 | No | The maximum number of running data migrations allowed on this account per region. | 
 | Number of DMS Fleet Advisor collector instances | Each supported Region: 10 | No | Maximum number of created instances of DMS Fleet Advisor collector | 
 | Number of Data Migrations | Each supported Region: 1,000 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/dms/quotas/L-1AB41EE0)  | Maximum number of data migrations | 
 | Number of Data Migrations per Migration Project | Each supported Region: 10 | No | Maximum number of data migrations allowed per migration project | 

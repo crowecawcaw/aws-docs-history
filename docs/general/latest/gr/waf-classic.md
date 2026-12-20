@@ -19,6 +19,7 @@ This page provides information related to **AWS WAF Classic**. If you created AW
 | Region Name | Region | Endpoint | Protocol | 
 | --- | --- | --- | --- | 
 | US East (N. Virginia) | us-east-1 |  waf.amazonaws.com <br /> waf-fips.amazonaws.com  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  |  | 
 
 AWS WAF Classic for Application Load Balancers and API Gateway APIs has the following endpoints:
 

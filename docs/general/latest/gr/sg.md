@@ -46,6 +46,7 @@ The following are the service endpoints and service quotas for this service. To 
 | Mexico (Central) | mx-central-1 |  storagegateway.mx-central-1.amazonaws.com <br /> storagegateway.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  storagegateway.me-south-1.amazonaws.com <br /> storagegateway.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  storagegateway.me-central-1.amazonaws.com <br /> storagegateway.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  storagegateway.sa-west-1.amazonaws.com <br /> storagegateway.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  storagegateway.sa-east-1.amazonaws.com <br /> storagegateway.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  storagegateway.us-gov-east-1.amazonaws.com <br /> storagegateway-fips.us-gov-east-1.amazonaws.com <br /> storagegateway-fips.us-gov-east-1.api.aws <br /> storagegateway.us-gov-east-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  storagegateway.us-gov-west-1.amazonaws.com <br /> storagegateway-fips.us-gov-west-1.amazonaws.com <br /> storagegateway.us-gov-west-1.api.aws <br /> storagegateway-fips.us-gov-west-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 

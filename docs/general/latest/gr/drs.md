@@ -47,6 +47,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  drs.mx-central-1.amazonaws.com <br /> drs.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  drs.me-south-1.amazonaws.com <br /> drs.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  drs.me-central-1.amazonaws.com <br /> drs.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  drs.sa-west-1.amazonaws.com <br /> drs.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  drs.sa-east-1.amazonaws.com <br /> drs.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  drs.us-gov-east-1.amazonaws.com <br /> drs-fips.us-gov-east-1.amazonaws.com <br /> drs-fips.us-gov-east-1.api.aws <br /> drs.us-gov-east-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  drs.us-gov-west-1.amazonaws.com <br /> drs-fips.us-gov-west-1.amazonaws.com <br /> drs-fips.us-gov-west-1.api.aws <br /> drs.us-gov-west-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 

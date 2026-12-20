@@ -47,6 +47,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  batch.mx-central-1.amazonaws.com <br /> batch.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  batch.me-south-1.amazonaws.com <br /> batch.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  batch.me-central-1.amazonaws.com <br /> batch.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  batch.sa-west-1.amazonaws.com <br /> batch.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  batch.sa-east-1.amazonaws.com <br /> batch.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  batch.us-gov-east-1.amazonaws.com <br /> batch-fips.us-gov-east-1.api.aws <br /> batch.us-gov-east-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  batch.us-gov-west-1.amazonaws.com <br /> batch-fips.us-gov-west-1.api.aws <br /> batch.us-gov-west-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS | 
@@ -57,13 +58,13 @@ The following are the service endpoints and service quotas for this service.
 
 | Name | Default | Adjustable | Description | 
 | --- | --- | --- | --- | 
-| Compute environment limit | Each supported Region: 50 | No | Maximum number of compute environments per account, per region. | 
+| Compute environment limit | Each supported Region: 50 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/batch/quotas/L-144F0CA5)  | Maximum number of compute environments per account, per region. This quota can be increased to a maximum of 100. | 
 | Compute environments per job queue limit. | Each supported Region: 3 | No | Maximum number of compute environments per job queue. | 
 | Job definition size limit | Each supported Region: 24 | No | Maximum job definition size (for RegisterJobDefinition API operations), measured in KiB. | 
-| Job dependencies limit | Each supported Region: 20 | No | Maximum number of job dependencies per job. | 
+| Job dependencies limit | Each supported Region: 20 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/batch/quotas/L-AD075A76)  | Maximum number of job dependencies per job. This quota can be increased to a maximum of 50. | 
 | Job payload size limit | Each supported Region: 30 | No | Maximum job payload size (for SubmitJob API operations), measured in KiB. | 
-| Job queue limit | Each supported Region: 50 | No | Maximum number of job queues per account, per region. | 
-| Maximum array size limit | Each supported Region: 10,000 | No | Maximum array size for array jobs. | 
+| Job queue limit | Each supported Region: 50 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/batch/quotas/L-4CEA37AD)  | Maximum number of job queues per account, per region. This quota can be increased to a maximum of 100. | 
+| Maximum array size limit | Each supported Region: 10,000 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/batch/quotas/L-F9381E33)  | Maximum array size for array jobs. This quota can be increased to a maximum of 100,000. | 
 | Service Job serviceRequestPayload size | Each supported Region: 10 | No | Maximum serviceRequestpayload size (within SubmitServiceJob API operations), measured in KiB. | 
 | Service Job total payload size | Each supported Region: 30 | No | Maximum total job payload size (for SubmitServiceJob API operations), measured in KiB. | 
 | Service environment | Each supported Region: 50 | No | Maximum number of service environments per account, per region. | 

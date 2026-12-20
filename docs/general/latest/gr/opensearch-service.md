@@ -49,6 +49,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  es.mx-central-1.amazonaws.com <br /> aos.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  es.me-south-1.amazonaws.com <br /> aos.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  es.me-central-1.amazonaws.com <br /> aos.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  es.sa-west-1.amazonaws.com <br /> aos.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  es.sa-east-1.amazonaws.com <br /> aos.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  es.us-gov-east-1.amazonaws.com <br /> es-fips.us-gov-east-1.amazonaws.com <br /> aos.us-gov-east-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  es.us-gov-west-1.amazonaws.com <br /> es-fips.us-gov-west-1.amazonaws.com <br /> aos.us-gov-west-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS | 
@@ -110,6 +111,18 @@ The following are the service endpoints and service quotas for this service.
 |  AWS GovCloud (US-West) | us-gov-west-1 |  osis.us-gov-west-1.amazonaws.com  | HTTPS | 
 
 **OpenSearch UI**
+
+**OpenSearch Memory API**
+
+
+| Region Name | Region | Endpoint | Protocol | 
+| --- | --- | --- | --- | 
+| US East (N. Virginia) | us-east-1 | osm.us-east-1.api.aws | HTTPS | 
+| US West (Oregon) | us-west-2 | osm.us-west-2.api.aws | HTTPS | 
+| Asia Pacific (Tokyo) | ap-northeast-1 | osm.ap-northeast-1.api.aws | HTTPS | 
+| Europe (Frankfurt) | eu-central-1 | osm.eu-central-1.api.aws | HTTPS | 
+
+The endpoints in the preceding table are for space and tagging operations. Event and memory operations use the endpoint of each space, `{{space-id}}.osm.{{region}}.on.aws`. OpenSearch Memory doesn't have FIPS endpoints.
 
 ## Service quotas
 <a name="opensearch-limits"></a>
@@ -204,3 +217,49 @@ Your AWS account has the following quotas related to OpenSearch UI. Unless other
 | Name | Default | Adjustable | Notes | 
 | --- | --- | --- | --- | 
 | OpenSearch UI (Dashboards) applications per account | Each supported Region: 30 | Yes | You can request an increase up to 50 applications per account. | 
+
+### OpenSearch Memory quotas
+<a name="opensearch-memory-quotas"></a>
+
+Your AWS account has the following quotas related to OpenSearch Memory resources. Unless otherwise noted, each quota is Region-specific.
+
+
+| Name | Default | Adjustable | Notes | 
+| --- | --- | --- | --- | 
+| Spaces per account | 50 | Yes |  | 
+| Memory strategies per space | 10 | No |  | 
+| Extraction prompt per CUSTOM strategy | 30,720 characters | No |  | 
+| Maximum event retention | 365 days | No |  | 
+| Maximum memory retention | Forever | No | Set memoryExpiryDays to 1–3,650 days. 0 or omitted means memories don't expire. | 
+| Messages per conversational event | 100 | No |  | 
+| Conversational payload per event, across all messages | 5 MiB (UTF-8) | No |  | 
+| Structured data per event | 1 MiB | No |  | 
+| Memory content per CreateMemory or UpdateMemory request | 16,000 characters | No |  | 
+| Extraction tokens per minute | 400,000 | Yes |  | 
+| Distinct metadata keys per space | 50 | Yes |  | 
+
+Your AWS account has the following request rate quotas for OpenSearch Memory in each Region. A request that exceeds the rate fails with `ThrottlingException`.
+
+
+| Name | Default | Adjustable | Notes | 
+| --- | --- | --- | --- | 
+| Rate of CreateSpace requests | 5 per second | Yes |  | 
+| Rate of UpdateSpace requests | 5 per second | Yes |  | 
+| Rate of DeleteSpace requests | 5 per second | Yes |  | 
+| Rate of ListSpaces requests | 10 per second | Yes |  | 
+| Rate of GetSpace requests | 20 per second | Yes |  | 
+| Rate of TagResource requests | 5 per second | No |  | 
+| Rate of UntagResource requests | 5 per second | No |  | 
+| Rate of ListTagsForResource requests | 5 per second | No |  | 
+| Rate of CreateEvent requests | 50 per second | Yes |  | 
+| Rate of GetEvent requests | 100 per second | Yes |  | 
+| Rate of BatchGetEvent requests | 50 per second | Yes |  | 
+| Rate of ListEvents requests | 50 per second | Yes |  | 
+| Rate of SearchEvents requests | 20 per second | Yes |  | 
+| Rate of DeleteEvent requests | 20 per second | Yes |  | 
+| Rate of CreateMemory requests | 10 per second | Yes |  | 
+| Rate of GetMemory requests | 20 per second | Yes |  | 
+| Rate of UpdateMemory requests | 10 per second | Yes |  | 
+| Rate of ListMemories requests | 50 per second | Yes |  | 
+| Rate of SearchMemories requests | 30 per second | Yes |  | 
+| Rate of DeleteMemory requests | 10 per second | Yes |  | 

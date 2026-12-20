@@ -49,6 +49,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  redshift.mx-central-1.amazonaws.com  | HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  redshift.me-south-1.amazonaws.com  | HTTPS | 
 | Middle East (UAE) | me-central-1 |  redshift.me-central-1.amazonaws.com  | HTTPS | 
+| South America (Chile) | sa-west-1 |  redshift.sa-west-1.amazonaws.com  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  redshift.sa-east-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  redshift.us-gov-east-1.amazonaws.com <br /> redshift-fips.us-gov-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  redshift.us-gov-west-1.amazonaws.com <br /> redshift-fips.us-gov-west-1.api.aws  | HTTPS<br />HTTPS | 
@@ -90,6 +91,7 @@ The following are the service endpoints and service quotas for this service.
 | Israel (Tel Aviv) | il-central-1 |  redshift-serverless.il-central-1.amazonaws.com <br /> redshift-serverless.il-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Mexico (Central) | mx-central-1 |  redshift-serverless.mx-central-1.amazonaws.com <br /> redshift-serverless.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  redshift-serverless.me-central-1.amazonaws.com <br /> redshift-serverless.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  redshift-serverless.sa-west-1.amazonaws.com  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  redshift-serverless.sa-east-1.amazonaws.com <br /> redshift-serverless.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  redshift-serverless.us-gov-east-1.amazonaws.com <br /> redshift-serverless-fips.us-gov-east-1.api.aws <br /> redshift-serverless-fips.us-gov-east-1.amazonaws.com <br /> redshift-serverless.us-gov-east-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  redshift-serverless.us-gov-west-1.amazonaws.com <br /> redshift-serverless-fips.us-gov-west-1.api.aws <br /> redshift-serverless-fips.us-gov-west-1.amazonaws.com <br /> redshift-serverless.us-gov-west-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 
@@ -132,6 +134,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  redshift-data.mx-central-1.amazonaws.com <br /> redshift-data.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  redshift-data.me-south-1.amazonaws.com <br /> redshift-data.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  redshift-data.me-central-1.amazonaws.com <br /> redshift-data.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  redshift-data.sa-west-1.amazonaws.com <br /> redshift-data.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  redshift-data.sa-east-1.amazonaws.com <br /> redshift-data.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  redshift-data.us-gov-east-1.amazonaws.com <br /> redshift-data-fips.us-gov-east-1.api.aws <br /> redshift-data.us-gov-east-1.api.aws <br /> redshift-data-fips.us-gov-east-1.amazonaws.com  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  redshift-data.us-gov-west-1.amazonaws.com <br /> redshift-data-fips.us-gov-west-1.api.aws <br /> redshift-data.us-gov-west-1.api.aws <br /> redshift-data-fips.us-gov-west-1.amazonaws.com  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 

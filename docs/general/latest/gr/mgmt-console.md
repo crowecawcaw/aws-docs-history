@@ -51,6 +51,7 @@ The table below lists the name, code, and endpoint of each AWS Region.
 | Mexico (Central) | mx-central-1 |  mx-central-1.console.aws.amazon.com  | HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  me-south-1.console.aws.amazon.com  | HTTPS | 
 | Middle East (UAE) | me-central-1 |  me-central-1.console.aws.amazon.com  | HTTPS | 
+| South America (Chile) | sa-west-1 |  sa-west-1.console.aws.amazon.com  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  sa-east-1.console.aws.amazon.com  | HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  us-gov-east-1.console.amazonaws-us-gov.com  | HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  us-gov-west-1.console.amazonaws-us-gov.com  | HTTPS | 

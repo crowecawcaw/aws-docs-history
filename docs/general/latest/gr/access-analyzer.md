@@ -47,6 +47,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  access-analyzer.mx-central-1.amazonaws.com <br /> access-analyzer.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  access-analyzer.me-south-1.amazonaws.com <br /> access-analyzer.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  access-analyzer.me-central-1.amazonaws.com <br /> access-analyzer.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  access-analyzer.sa-west-1.amazonaws.com <br /> access-analyzer.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  access-analyzer.sa-east-1.amazonaws.com <br /> access-analyzer.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  access-analyzer.us-gov-east-1.amazonaws.com <br /> access-analyzer.us-gov-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  access-analyzer.us-gov-west-1.amazonaws.com <br /> access-analyzer.us-gov-west-1.api.aws  | HTTPS<br />HTTPS | 

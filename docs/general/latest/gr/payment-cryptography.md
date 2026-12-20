@@ -20,6 +20,7 @@ The following are the service endpoints and service quotas for this service.
 | Africa (Cape Town) | af-south-1 |  controlplane.payment-cryptography.af-south-1.amazonaws.com <br /> controlplane.payment-cryptography.af-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Asia Pacific (Hyderabad) | ap-south-2 |  controlplane.payment-cryptography.ap-south-2.amazonaws.com <br /> controlplane.payment-cryptography.ap-south-2.api.aws  | HTTPS<br />HTTPS | 
 | Asia Pacific (Mumbai) | ap-south-1 |  controlplane.payment-cryptography.ap-south-1.amazonaws.com <br /> controlplane.payment-cryptography.ap-south-1.api.aws  | HTTPS<br />HTTPS | 
+| Asia Pacific (New Zealand) | ap-southeast-6 |  controlplane.payment-cryptography.ap-southeast-6.amazonaws.com <br /> controlplane.payment-cryptography.ap-southeast-6.api.aws  | HTTPS<br />HTTPS | 
 | Asia Pacific (Osaka) | ap-northeast-3 |  controlplane.payment-cryptography.ap-northeast-3.amazonaws.com <br /> controlplane.payment-cryptography.ap-northeast-3.api.aws  | HTTPS<br />HTTPS | 
 | Asia Pacific (Singapore) | ap-southeast-1 |  controlplane.payment-cryptography.ap-southeast-1.amazonaws.com <br /> controlplane.payment-cryptography.ap-southeast-1.api.aws  | HTTPS<br />HTTPS | 
 | Asia Pacific (Sydney) | ap-southeast-2 |  controlplane.payment-cryptography.ap-southeast-2.amazonaws.com <br /> controlplane.payment-cryptography.ap-southeast-2.api.aws  | HTTPS<br />HTTPS | 
@@ -43,6 +44,7 @@ The following are the service endpoints and service quotas for this service.
 | Africa (Cape Town) | af-south-1 |  dataplane.payment-cryptography.af-south-1.amazonaws.com <br /> dataplane.payment-cryptography.af-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Asia Pacific (Hyderabad) | ap-south-2 |  dataplane.payment-cryptography.ap-south-2.amazonaws.com <br /> dataplane.payment-cryptography.ap-south-2.api.aws  | HTTPS<br />HTTPS | 
 | Asia Pacific (Mumbai) | ap-south-1 |  dataplane.payment-cryptography.ap-south-1.amazonaws.com <br /> dataplane.payment-cryptography.ap-south-1.api.aws  | HTTPS<br />HTTPS | 
+| Asia Pacific (New Zealand) | ap-southeast-6 |  dataplane.payment-cryptography.ap-southeast-6.amazonaws.com <br /> dataplane.payment-cryptography.ap-southeast-6.api.aws  | HTTPS<br />HTTPS | 
 | Asia Pacific (Osaka) | ap-northeast-3 |  dataplane.payment-cryptography.ap-northeast-3.amazonaws.com <br /> dataplane.payment-cryptography.ap-northeast-3.api.aws  | HTTPS<br />HTTPS | 
 | Asia Pacific (Singapore) | ap-southeast-1 |  dataplane.payment-cryptography.ap-southeast-1.amazonaws.com <br /> dataplane.payment-cryptography.ap-southeast-1.api.aws  | HTTPS<br />HTTPS | 
 | Asia Pacific (Sydney) | ap-southeast-2 |  dataplane.payment-cryptography.ap-southeast-2.amazonaws.com <br /> dataplane.payment-cryptography.ap-southeast-2.api.aws  | HTTPS<br />HTTPS | 

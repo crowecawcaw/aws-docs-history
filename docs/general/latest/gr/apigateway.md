@@ -54,6 +54,7 @@ The Route 53 Hosted Zone ID column shows the Route 53 Hosted Zone IDs for API 
 | Mexico (Central) | mx-central-1 |  apigateway.mx-central-1.amazonaws.com <br /> apigateway.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  apigateway.me-south-1.amazonaws.com <br /> apigateway.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  apigateway.me-central-1.amazonaws.com <br /> apigateway.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  apigateway.sa-west-1.amazonaws.com <br /> apigateway.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  apigateway.sa-east-1.amazonaws.com <br /> apigateway.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  apigateway.us-gov-east-1.amazonaws.com <br /> apigateway-fips.us-gov-east-1.amazonaws.com <br /> apigateway.us-gov-east-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  apigateway.us-gov-west-1.amazonaws.com <br /> apigateway-fips.us-gov-west-1.amazonaws.com <br /> apigateway.us-gov-west-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS | 
@@ -119,7 +120,6 @@ The Route 53 Hosted Zone ID column shows the Route 53 Hosted Zone IDs for API 
 | Maximum API caching TTL | Each supported Region: 3,600 Seconds | No | The maximum API caching TTL you can have in this account in the current region. | 
 | Maximum Authorizers per Portal | Each supported Region: 1 | No | The maximum number of authorizer per portal | 
 | Maximum Cached Response Size | Each supported Region: 1,048,576 Bytes | No | Maximum size of cached response in bytes | 
-| Maximum Combined Header Size | Each supported Region: 10,240 Bytes | No | Maximum combined size of all header values | 
 | Maximum Combined Header Size for HTTP APIs | Each supported Region: 10,240 Bytes | No | Maximum combined size of all header values for HTTP APIs | 
 | Maximum Combined Header Size for REST APIs | Each supported Region: 20,480 Bytes | No | Maximum combined size of all header values for REST APIs | 
 | Maximum Custom Domain Names per Portal | Each supported Region: 1 | No | The maximum number of custom domain names per portal | 

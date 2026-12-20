@@ -47,6 +47,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  eks.mx-central-1.amazonaws.com <br /> eks.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  eks.me-south-1.amazonaws.com <br /> eks.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  eks.me-central-1.amazonaws.com <br /> eks.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  eks.sa-west-1.amazonaws.com  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  eks.sa-east-1.amazonaws.com <br /> eks.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  eks.us-gov-east-1.amazonaws.com <br /> eks.us-gov-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  eks.us-gov-west-1.amazonaws.com <br /> eks.us-gov-west-1.api.aws  | HTTPS<br />HTTPS | 
@@ -56,8 +57,8 @@ Additionally, the EKS API has dual-stack endpoints. The dual-stack endpoint was 
 EKS API public endpoint  
 `eks.{{region}}.api.aws`
 
-IRSA OIDC Issuer URLs  
-`oidc-eks.{{region}}.api.aws`
+OpenID Connect (OIDC) discovery and JSON Web Key Set (JWKS) endpoint  
+`oidc-eks.{{region}}.api.aws`. For IAM roles for service accounts (IRSA), this hostname serves the same discovery document and keys as each cluster's issuer URL, which doesn't change.
 
 The following endpoint provides the Amazon EKS Auth API. The EKS Pod Identity Agent on your nodes connects to this endpoint to get the credentials for each pod.
 
@@ -97,6 +98,7 @@ The following endpoint provides the Amazon EKS Auth API. The EKS Pod Identity Ag
 | Mexico (Central) | mx-central-1 |  eks-auth.mx-central-1.api.aws  | HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  eks-auth.me-south-1.api.aws  | HTTPS | 
 | Middle East (UAE) | me-central-1 |  eks-auth.me-central-1.api.aws  | HTTPS | 
+| South America (Chile) | sa-west-1 |  eks-auth.sa-west-1.api.aws  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  eks-auth.sa-east-1.api.aws  | HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  eks-auth.us-gov-east-1.api.aws  | HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  eks-auth.us-gov-west-1.api.aws  | HTTPS | 

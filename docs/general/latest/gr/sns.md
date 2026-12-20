@@ -49,6 +49,7 @@ Service endpoints allow you to connect to other AWS services. The following endp
 | Mexico (Central) | mx-central-1 |  sns.mx-central-1.amazonaws.com <br /> sns.mx-central-1.api.aws  | HTTP and HTTPS<br />HTTP and HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  sns.me-south-1.amazonaws.com <br /> sns.me-south-1.api.aws  | HTTP and HTTPS<br />HTTP and HTTPS | 
 | Middle East (UAE) | me-central-1 |  sns.me-central-1.amazonaws.com <br /> sns.me-central-1.api.aws  | HTTP and HTTPS<br />HTTP and HTTPS | 
+| South America (Chile) | sa-west-1 |  sns.sa-west-1.amazonaws.com <br /> sns.sa-west-1.api.aws  | HTTP and HTTPS<br />HTTP and HTTPS | 
 | South America (São Paulo) | sa-east-1 |  sns.sa-east-1.amazonaws.com <br /> sns.sa-east-1.api.aws  | HTTP and HTTPS<br />HTTP and HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  sns.us-gov-east-1.amazonaws.com <br /> sns.us-gov-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  sns.us-gov-west-1.amazonaws.com <br /> sns.us-gov-west-1.api.aws  | HTTPS<br />HTTPS | 

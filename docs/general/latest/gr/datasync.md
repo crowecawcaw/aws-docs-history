@@ -53,6 +53,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  datasync.mx-central-1.amazonaws.com <br /> datasync.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  datasync.me-south-1.amazonaws.com <br /> datasync.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  datasync.me-central-1.amazonaws.com <br /> datasync.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  datasync.sa-west-1.amazonaws.com <br /> datasync.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  datasync.sa-east-1.amazonaws.com <br /> datasync.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  datasync.us-gov-east-1.amazonaws.com <br /> datasync.us-gov-east-1.api.aws <br /> datasync-fips.us-gov-east-1.amazonaws.com <br /> datasync-fips.us-gov-east-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  datasync.us-gov-west-1.amazonaws.com <br /> datasync-fips.us-gov-west-1.amazonaws.com <br /> datasync-fips.us-gov-west-1.api.aws <br /> datasync.us-gov-west-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 

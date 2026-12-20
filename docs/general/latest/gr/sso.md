@@ -50,6 +50,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  sso.mx-central-1.amazonaws.com <br /> sso.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  sso.me-south-1.amazonaws.com <br /> sso.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  sso.me-central-1.amazonaws.com <br /> sso.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  sso.sa-west-1.amazonaws.com <br /> sso.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  sso.sa-east-1.amazonaws.com <br /> sso.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  sso.us-gov-east-1.amazonaws.com <br /> sso.us-gov-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  sso.us-gov-west-1.amazonaws.com <br /> sso.us-gov-west-1.api.aws  | HTTPS<br />HTTPS | 
@@ -93,6 +94,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  identitystore.mx-central-1.amazonaws.com <br /> identitystore.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  identitystore.me-south-1.amazonaws.com <br /> identitystore.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  identitystore.me-central-1.amazonaws.com <br /> identitystore.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  identitystore.sa-west-1.amazonaws.com <br /> identitystore.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  identitystore.sa-east-1.amazonaws.com <br /> identitystore.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  identitystore.us-gov-east-1.amazonaws.com <br /> identitystore.us-gov-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  identitystore.us-gov-west-1.amazonaws.com <br /> identitystore.us-gov-west-1.api.aws  | HTTPS<br />HTTPS | 
@@ -136,6 +138,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  oidc.mx-central-1.amazonaws.com <br /> oidc.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  oidc.me-south-1.amazonaws.com <br /> oidc.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  oidc.me-central-1.amazonaws.com <br /> oidc.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  oidc.sa-west-1.amazonaws.com <br /> oidc.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  oidc.sa-east-1.amazonaws.com <br /> oidc.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  oidc.us-gov-east-1.amazonaws.com <br /> oidc.us-gov-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  oidc.us-gov-west-1.amazonaws.com <br /> oidc.us-gov-west-1.api.aws  | HTTPS<br />HTTPS | 

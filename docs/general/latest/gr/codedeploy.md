@@ -47,6 +47,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  codedeploy.mx-central-1.amazonaws.com  | HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  codedeploy.me-south-1.amazonaws.com  | HTTPS | 
 | Middle East (UAE) | me-central-1 |  codedeploy.me-central-1.amazonaws.com  | HTTPS | 
+| South America (Chile) | sa-west-1 |  codedeploy.sa-west-1.amazonaws.com <br /> codedeploy.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  codedeploy.sa-east-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  codedeploy.us-gov-east-1.amazonaws.com <br /> codedeploy-fips.us-gov-east-1.amazonaws.com  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  codedeploy.us-gov-west-1.amazonaws.com <br /> codedeploy-fips.us-gov-west-1.amazonaws.com  | HTTPS<br />HTTPS | 

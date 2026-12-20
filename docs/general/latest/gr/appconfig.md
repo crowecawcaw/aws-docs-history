@@ -60,6 +60,7 @@ The following table contains AWS Region-specific endpoints that AWS AppConfig su
 | Mexico (Central) | mx-central-1 |  appconfig.mx-central-1.amazonaws.com <br /> appconfig.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  appconfig.me-south-1.amazonaws.com <br /> appconfig.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  appconfig.me-central-1.amazonaws.com <br /> appconfig.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  appconfig.sa-west-1.amazonaws.com <br /> appconfig.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  appconfig.sa-east-1.amazonaws.com <br /> appconfig.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  appconfig.us-gov-east-1.amazonaws.com <br /> appconfig-fips.us-gov-east-1.api.aws <br /> appconfig-fips.us-gov-east-1.amazonaws.com <br /> appconfig.us-gov-east-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  appconfig.us-gov-west-1.amazonaws.com <br /> appconfig-fips.us-gov-west-1.api.aws <br /> appconfig-fips.us-gov-west-1.amazonaws.com <br /> appconfig.us-gov-west-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 
@@ -105,6 +106,7 @@ The following table contains AWS Region-specific endpoints that AWS AppConfig Da
 | Mexico (Central) | mx-central-1 |  appconfigdata.mx-central-1.amazonaws.com  | HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  appconfigdata.me-south-1.amazonaws.com <br /> appconfigdata.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  appconfigdata.me-central-1.amazonaws.com <br /> appconfigdata.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  appconfigdata.sa-west-1.amazonaws.com <br /> appconfigdata.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  appconfigdata.sa-east-1.amazonaws.com <br /> appconfigdata.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  appconfigdata.us-gov-east-1.amazonaws.com <br /> appconfigdata.us-gov-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  appconfigdata.us-gov-west-1.amazonaws.com <br /> appconfigdata.us-gov-west-1.api.aws  | HTTPS<br />HTTPS | 

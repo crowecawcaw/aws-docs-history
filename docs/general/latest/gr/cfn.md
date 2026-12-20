@@ -47,6 +47,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  cloudformation.mx-central-1.amazonaws.com  | HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  cloudformation.me-south-1.amazonaws.com  | HTTPS | 
 | Middle East (UAE) | me-central-1 |  cloudformation.me-central-1.amazonaws.com  | HTTPS | 
+| South America (Chile) | sa-west-1 |  cloudformation.sa-west-1.amazonaws.com  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  cloudformation.sa-east-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  cloudformation.us-gov-east-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  cloudformation.us-gov-west-1.amazonaws.com  | HTTPS | 
@@ -70,7 +71,7 @@ The following are the service endpoints and service quotas for this service.
 | Stack instance operations per administrator account | Each supported Region: 10,000 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cloudformation/quotas/L-6A4B2F69)  | Maximum number of stack instances, across all stack sets, that you can run operations on in each Region at the same time, per administrator account. | 
 | Stack instances per stack set | Each supported Region: 100,000 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cloudformation/quotas/L-C8225BA5)  | Maximum number of stack instances you can create per stack set. | 
 | Stack sets per administrator account | Each supported Region: 1,000 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cloudformation/quotas/L-EC62D81A)  | Maximum number of AWS CloudFormation stack sets you can create in your administrator account. | 
-| Stacks | ap-east-2: 2,000<br />Each of the other supported Regions: 300,000 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cloudformation/quotas/L-0485CB21)  | The maximum number of active stacks; an active stack is any stack with a status other than DELETE\_COMPLETE | 
+| Stacks | Each supported Region: 300,000 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cloudformation/quotas/L-0485CB21)  | The maximum number of active stacks; an active stack is any stack with a status other than DELETE\_COMPLETE | 
 | Stacks imported using S3 object per stack set operation | Each supported Region: 200 | No | Maximum number of stacks you can import using S3 object per stack set operation. | 
 | Stacks imported using inline stack ids per stack set operation | Each supported Region: 10 | No | Maximum number of stacks you can import using inline stack ids per stack set operation. | 
 | Template Description Length | Each supported Region: 1,024 Bytes | No | The maximum length of a CloudFormation template description | 

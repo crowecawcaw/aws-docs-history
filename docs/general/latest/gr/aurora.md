@@ -50,6 +50,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  rds.mx-central-1.amazonaws.com  | HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  rds.me-south-1.amazonaws.com  | HTTPS | 
 | Middle East (UAE) | me-central-1 |  rds.me-central-1.amazonaws.com  | HTTPS | 
+| South America (Chile) | sa-west-1 |  rds.sa-west-1.amazonaws.com  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  rds.sa-east-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  rds.us-gov-east-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  rds.us-gov-west-1.amazonaws.com  | HTTPS | 
@@ -93,6 +94,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  rds.mx-central-1.amazonaws.com  | HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  rds.me-south-1.amazonaws.com  | HTTPS | 
 | Middle East (UAE) | me-central-1 |  rds.me-central-1.amazonaws.com  | HTTPS | 
+| South America (Chile) | sa-west-1 |  rds.sa-west-1.amazonaws.com  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  rds.sa-east-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  rds.us-gov-east-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  rds.us-gov-west-1.amazonaws.com  | HTTPS | 
@@ -121,6 +123,7 @@ The following are the service endpoints and service quotas for this service.
 | IAM roles per DB cluster | Each supported Region: 5 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/rds/quotas/L-E094F43D)  | The maximum number of IAM roles associated with a DB cluster | 
 | IAM roles per DB instance | Each supported Region: 5 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/rds/quotas/L-DD2301CA)  | The maximum number of IAM roles associated with a DB instance | 
 | Integrations | Each supported Region: 100 | No | The maximum number of integrations allowed in this account in the current AWS Region | 
+| Manual DB cluster group snapshots | Each supported Region: 10 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/rds/quotas/L-FDB1D466)  | The maximum number of manual DB cluster group snapshots | 
 | Manual DB cluster snapshots | Each supported Region: 100 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/rds/quotas/L-9B510759)  | The maximum number of manual DB cluster snapshots | 
 | Manual DB instance snapshots | Each supported Region: 100 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/rds/quotas/L-272F1212)  | The maximum number of manual DB instance snapshots | 
 | Option groups | Each supported Region: 20 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/rds/quotas/L-9FA33840)  | The maximum number of option groups | 

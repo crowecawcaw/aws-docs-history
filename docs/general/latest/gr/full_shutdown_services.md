@@ -15,6 +15,7 @@ Full shutdown represents the final stage in the lifecycle of a service or featur
 | Amazon Chime | February 20, 2026 | 
 | Amazon Chime SDK – Carrier Voice Focus | June 30, 2026 | 
 | Amazon Chime SDK – Proxy Sessions | April 7, 2026 | 
+| Amazon Chime SDK – Voice Analytics | December 15, 2026 | 
 | CloudEndure DR – GovCloud (CEDR) | October 1, 2025 | 
 | Amazon CloudWatch Evidently | October 17, 2025 | 
 | AWS CodeStar | July 25, 2024 | 

@@ -52,6 +52,7 @@ You can use the endpoints in the following tables to connect to APIs.
 | Mexico (Central) | mx-central-1 |  logs.mx-central-1.amazonaws.com <br /> logs.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  logs.me-south-1.amazonaws.com <br /> logs.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  logs.me-central-1.amazonaws.com <br /> logs.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  logs.sa-west-1.amazonaws.com <br /> logs.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  logs.sa-east-1.amazonaws.com <br /> logs.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  logs.us-gov-east-1.amazonaws.com <br /> logs.us-gov-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  logs.us-gov-west-1.amazonaws.com <br /> logs.us-gov-west-1.api.aws  | HTTPS<br />HTTPS | 

@@ -63,6 +63,7 @@ Use the EBS direct APIs endpoints to directly read the data on your Amazon EBS s
 | Mexico (Central) | mx-central-1 |  ebs.mx-central-1.amazonaws.com <br /> ebs.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  ebs.me-south-1.amazonaws.com <br /> ebs.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  ebs.me-central-1.amazonaws.com <br /> ebs.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  ebs.sa-west-1.amazonaws.com <br /> ebs.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  ebs.sa-east-1.amazonaws.com <br /> ebs.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  ebs.us-gov-east-1.amazonaws.com <br /> ebs.us-gov-east-1.api.aws <br /> ebs-fips.us-gov-east-1.amazonaws.com <br /> ebs-fips.us-gov-east-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  ebs.us-gov-west-1.amazonaws.com <br /> ebs-fips.us-gov-west-1.amazonaws.com <br /> ebs-fips.us-gov-west-1.api.aws <br /> ebs.us-gov-west-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 

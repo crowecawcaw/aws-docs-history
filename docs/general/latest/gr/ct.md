@@ -52,6 +52,7 @@ The following table contains AWS Region-specific endpoints that AWS CloudTrail s
 | Mexico (Central) | mx-central-1 |  cloudtrail.mx-central-1.amazonaws.com <br /> cloudtrail.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  cloudtrail.me-south-1.amazonaws.com <br /> cloudtrail.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  cloudtrail.me-central-1.amazonaws.com <br /> cloudtrail.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  cloudtrail.sa-west-1.amazonaws.com <br /> cloudtrail.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  cloudtrail.sa-east-1.amazonaws.com <br /> cloudtrail.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  cloudtrail.us-gov-east-1.amazonaws.com <br /> cloudtrail.us-gov-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  cloudtrail.us-gov-west-1.amazonaws.com <br /> cloudtrail.us-gov-west-1.api.aws  | HTTPS<br />HTTPS | 

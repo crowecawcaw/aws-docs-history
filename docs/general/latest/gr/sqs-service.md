@@ -50,6 +50,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  sqs.mx-central-1.amazonaws.com <br /> sqs.mx-central-1.api.aws  | HTTP and HTTPS<br />HTTP and HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  sqs.me-south-1.amazonaws.com <br /> sqs.me-south-1.api.aws  | HTTP and HTTPS<br />HTTP and HTTPS | 
 | Middle East (UAE) | me-central-1 |  sqs.me-central-1.amazonaws.com <br /> sqs.me-central-1.api.aws  | HTTP and HTTPS<br />HTTP and HTTPS | 
+| South America (Chile) | sa-west-1 |  sqs.sa-west-1.amazonaws.com <br /> sqs.sa-west-1.api.aws  | HTTP and HTTPS<br />HTTP and HTTPS | 
 | South America (São Paulo) | sa-east-1 |  sqs.sa-east-1.amazonaws.com <br /> sqs.sa-east-1.api.aws  | HTTP and HTTPS<br />HTTP and HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  sqs.us-gov-east-1.amazonaws.com <br /> sqs.us-gov-east-1.api.aws  | HTTP and HTTPS<br />HTTP and HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  sqs.us-gov-west-1.amazonaws.com <br /> sqs.us-gov-west-1.api.aws  | HTTP and HTTPS<br />HTTP and HTTPS | 

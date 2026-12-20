@@ -47,6 +47,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  backup.mx-central-1.amazonaws.com  | HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  backup.me-south-1.amazonaws.com  | HTTPS | 
 | Middle East (UAE) | me-central-1 |  backup.me-central-1.amazonaws.com  | HTTPS | 
+| South America (Chile) | sa-west-1 |  backup.sa-west-1.amazonaws.com  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  backup.sa-east-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  backup.us-gov-east-1.amazonaws.com <br /> backup-fips.us-gov-east-1.amazonaws.com  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  backup.us-gov-west-1.amazonaws.com <br /> backup-fips.us-gov-west-1.amazonaws.com  | HTTPS<br />HTTPS | 

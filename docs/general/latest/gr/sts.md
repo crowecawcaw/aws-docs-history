@@ -52,6 +52,7 @@ Although the global (legacy) AWS STS endpoint `https://sts.amazonaws.com` is hig
 | Mexico (Central) | mx-central-1 |  sts.mx-central-1.amazonaws.com <br /> sts.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  sts.me-south-1.amazonaws.com <br /> sts.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  sts.me-central-1.amazonaws.com <br /> sts.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  sts.sa-west-1.amazonaws.com <br /> sts.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  sts.sa-east-1.amazonaws.com <br /> sts.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  sts.us-gov-east-1.amazonaws.com <br /> sts.us-gov-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  sts.us-gov-west-1.amazonaws.com <br /> sts.us-gov-west-1.api.aws  | HTTPS<br />HTTPS | 

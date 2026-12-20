@@ -47,6 +47,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  kinesis.mx-central-1.amazonaws.com <br /> kinesis.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  kinesis.me-south-1.amazonaws.com <br /> kinesis.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  kinesis.me-central-1.amazonaws.com <br /> kinesis.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  kinesis.sa-west-1.amazonaws.com <br /> kinesis.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  kinesis.sa-east-1.amazonaws.com <br /> kinesis.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  kinesis.us-gov-east-1.amazonaws.com <br /> kinesis.us-gov-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  kinesis.us-gov-west-1.amazonaws.com <br /> kinesis.us-gov-west-1.api.aws  | HTTPS<br />HTTPS | 

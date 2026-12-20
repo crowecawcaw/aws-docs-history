@@ -47,6 +47,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  cloudcontrolapi.mx-central-1.amazonaws.com <br /> cloudcontrolapi.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  cloudcontrolapi.me-south-1.amazonaws.com <br /> cloudcontrolapi.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  cloudcontrolapi.me-central-1.amazonaws.com <br /> cloudcontrolapi.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  cloudcontrolapi.sa-west-1.amazonaws.com <br /> cloudcontrolapi.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  cloudcontrolapi.sa-east-1.amazonaws.com <br /> cloudcontrolapi.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  cloudcontrolapi.us-gov-east-1.amazonaws.com <br /> cloudcontrolapi-fips.us-gov-east-1.api.aws <br /> cloudcontrolapi-fips.us-gov-east-1.amazonaws.com <br /> cloudcontrolapi.us-gov-east-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  cloudcontrolapi.us-gov-west-1.amazonaws.com <br /> cloudcontrolapi-fips.us-gov-west-1.api.aws <br /> cloudcontrolapi-fips.us-gov-west-1.amazonaws.com <br /> cloudcontrolapi.us-gov-west-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 

@@ -47,6 +47,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  imagebuilder.mx-central-1.amazonaws.com <br /> imagebuilder.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  imagebuilder.me-south-1.amazonaws.com <br /> imagebuilder.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  imagebuilder.me-central-1.amazonaws.com <br /> imagebuilder.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  imagebuilder.sa-west-1.amazonaws.com <br /> imagebuilder.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  imagebuilder.sa-east-1.amazonaws.com <br /> imagebuilder.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  imagebuilder.us-gov-east-1.amazonaws.com <br /> imagebuilder.us-gov-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  imagebuilder.us-gov-west-1.amazonaws.com <br /> imagebuilder.us-gov-west-1.api.aws  | HTTPS<br />HTTPS | 

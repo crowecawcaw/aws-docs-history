@@ -101,6 +101,7 @@ AWS Billing and Cost Management includes the AWS Cost Explorer API, the AWS Cost
 | Israel (Tel Aviv) | il-central-1 |  savingsplans.amazonaws.com  | HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  savingsplans.amazonaws.com  | HTTPS | 
 | Middle East (UAE) | me-central-1 |  savingsplans.amazonaws.com  | HTTPS | 
+| South America (Chile) | sa-west-1 |  savingsplans.amazonaws.com  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  savingsplans.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  savingsplans.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  savingsplans.amazonaws.com  | HTTPS | 

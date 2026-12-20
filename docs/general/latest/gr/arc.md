@@ -53,6 +53,7 @@ For the ARC **Zonal Shift API**, including API operations for zonal autoshift in
 | Israel (Tel Aviv) | il-central-1 |  arc-zonal-shift.il-central-1.amazonaws.com <br /> arc-zonal-shift.il-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Mexico (Central) | mx-central-1 |  arc-zonal-shift.mx-central-1.amazonaws.com <br /> arc-zonal-shift.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  arc-zonal-shift.me-central-1.amazonaws.com <br /> arc-zonal-shift.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  arc-zonal-shift.sa-west-1.amazonaws.com <br /> arc-zonal-shift.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  arc-zonal-shift.sa-east-1.amazonaws.com <br /> arc-zonal-shift.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  arc-zonal-shift.us-gov-east-1.amazonaws.com <br /> arc-zonal-shift-fips.us-gov-east-1.api.aws <br /> arc-zonal-shift.us-gov-east-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  arc-zonal-shift.us-gov-west-1.amazonaws.com <br /> arc-zonal-shift-fips.us-gov-west-1.api.aws <br /> arc-zonal-shift.us-gov-west-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS | 
@@ -97,6 +98,7 @@ For the ARC **Region switch API**, use the following endpoints.
 | Israel (Tel Aviv) | il-central-1 |  arc-region-switch.il-central-1.api.aws  | HTTPS | 
 | Mexico (Central) | mx-central-1 |  arc-region-switch.mx-central-1.api.aws  | HTTPS | 
 | Middle East (UAE) | me-central-1 |  arc-region-switch.me-central-1.api.aws  | HTTPS | 
+| South America (Chile) | sa-west-1 |  arc-region-switch.sa-west-1.api.aws  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  arc-region-switch.sa-east-1.api.aws  | HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  arc-region-switch.us-gov-east-1.api.aws <br /> arc-region-switch-fips.us-gov-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  arc-region-switch.us-gov-west-1.api.aws <br /> arc-region-switch-control-plane-fips.us-gov-west-1.api.aws <br /> arc-region-switch-fips.us-gov-west-1.api.aws <br /> arc-region-switch-control-plane.us-gov-west-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 

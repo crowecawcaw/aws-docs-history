@@ -47,6 +47,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  synthetics.mx-central-1.amazonaws.com <br /> synthetics.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  synthetics.me-south-1.amazonaws.com <br /> synthetics.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  synthetics.me-central-1.amazonaws.com <br /> synthetics.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  synthetics.sa-west-1.amazonaws.com <br /> synthetics.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  synthetics.sa-east-1.amazonaws.com <br /> synthetics.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  synthetics.us-gov-east-1.amazonaws.com <br /> synthetics-fips.us-gov-east-1.api.aws <br /> synthetics-fips.us-gov-east-1.amazonaws.com <br /> synthetics.us-gov-east-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  synthetics.us-gov-west-1.amazonaws.com <br /> synthetics-fips.us-gov-west-1.api.aws <br /> synthetics-fips.us-gov-west-1.amazonaws.com <br /> synthetics.us-gov-west-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 

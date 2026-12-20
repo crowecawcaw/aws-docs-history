@@ -47,6 +47,7 @@ The following are the service endpoints and service quotas for this service.
 | Mexico (Central) | mx-central-1 |  autoscaling.mx-central-1.amazonaws.com <br /> autoscaling.mx-central-1.api.aws  | HTTP and HTTPS<br />HTTP and HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  autoscaling.me-south-1.amazonaws.com <br /> autoscaling.me-south-1.api.aws  | HTTP and HTTPS<br />HTTP and HTTPS | 
 | Middle East (UAE) | me-central-1 |  autoscaling.me-central-1.amazonaws.com <br /> autoscaling.me-central-1.api.aws  | HTTP and HTTPS<br />HTTP and HTTPS | 
+| South America (Chile) | sa-west-1 |  autoscaling.sa-west-1.amazonaws.com <br /> autoscaling.sa-west-1.api.aws  | HTTP and HTTPS<br />HTTP and HTTPS | 
 | South America (São Paulo) | sa-east-1 |  autoscaling.sa-east-1.amazonaws.com <br /> autoscaling.sa-east-1.api.aws  | HTTP and HTTPS<br />HTTP and HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  autoscaling.us-gov-east-1.amazonaws.com <br /> autoscaling.us-gov-east-1.api.aws  | HTTP and HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  autoscaling.us-gov-west-1.amazonaws.com <br /> autoscaling.us-gov-west-1.api.aws  | HTTP and HTTPS<br />HTTPS | 
