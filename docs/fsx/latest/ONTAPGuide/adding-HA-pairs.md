@@ -11,6 +11,7 @@ Consider the following points when adding HA pairs to your file system:
 + You can't remove HA pairs after you add them. We recommend scaling the throughput capacity of your file system if you need more performance temporarily (assuming that your file system isn't at the highest throughput capacity). This increases the throughput capacity of your file system's existing HA pairs. 
 + The iSCSI protocol is available on file systems that have six or fewer high-availability pairs (HA pairs). The NVMe/TCP protocol is available on second-generation and third-generation file systems that have six or fewer HA pairs. For more information, see [Accessing your FSx for ONTAP data](supported-fsx-clients.md).
 + When you add new HA pairs to your file system, the NVMe cache is enabled by default for the new file system nodes. We recommend disabling it for throughput-heavy workloads. For more information, see [Managing the NVMe cache](nvme-cache.md).
++ When you add HA pairs to a file system that has one HA pair, Amazon FSx enables the parallel NFS (pNFS) protocol on all of the file system's existing SVMs. Clients that mount volumes with NFS v4.1 or later then use pNFS by default. Adding HA pairs to a file system that already has two or more HA pairs doesn't change the pNFS setting on existing SVMs. For more information about pNFS and how to check whether it's enabled, see [Mounting volumes on Linux clients](attach-linux-client.md).
 
 **To add HA pairs**
 

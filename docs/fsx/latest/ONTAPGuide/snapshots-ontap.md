@@ -30,7 +30,7 @@ By default, every volume is associated with the file system's `default` snapshot
 
 The `default` policy automatically creates snapshots on the following schedule, with the oldest snapshot copies deleted to make room for newer copies:
 + A maximum of six hourly snapshots taken five minutes past the hour.
-+ A maximum of two daily snapshots taken Monday through Saturday at 10 minutes after midnight.
++ A maximum of two daily snapshots taken every day at 10 minutes after midnight.
 + A maximum of two weekly snapshots taken every Sunday at 15 minutes after midnight.
 
 **Note**  

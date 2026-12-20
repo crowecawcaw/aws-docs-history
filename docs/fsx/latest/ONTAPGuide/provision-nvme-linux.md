@@ -32,7 +32,7 @@ Before you begin the process of configuring your file system for NVMe/TCP, you n
 + The Linux host that you will configure for NVMe and use to access the FSx for ONTAP file system are located in the same VPC and AWS account.
 + We recommend that the EC2 instance be in the same availability zone as your file system's preferred subnet.
 
-If your EC2 instance runs a different Linux AMI than RHEL 9.3, some of the utilities used in these procedures and examples might already be installed, and you might use different commands to install required packages. Aside from installing packages, the commands used in this section are valid for other EC2 Linux AMIs.
+If your EC2 instance runs a different Linux AMI than RHEL 9.3, some of the utilities used in these procedures and examples might already be installed, and you might use different commands to install required packages. Aside from installing packages, the commands used in this section are valid for other EC2 Linux AMIs whose kernel is built with native NVMe multipathing (`CONFIG_NVME_MULTIPATH=y`). On kernels without native NVMe multipathing, steps 5 and 7 of the *To discover the target NVMe nodes* procedure later in this topic do not apply, because the `/sys/class/nvme-subsystem/nvme-subsys*/iopolicy` attribute does not exist. For example, the Amazon Linux 2023 kernel is not built with `CONFIG_NVME_MULTIPATH=y`. To check whether your kernel includes this option, run `grep CONFIG_NVME_MULTIPATH /boot/config-$(uname -r)`.
 
 **Note**  
 Automatic failover between your file servers over NVMe/TCP relies on native NVMe multipathing, which is enabled by default on RHEL 9.3. Some other Linux distributions and AMIs do not enable native NVMe multipathing by default, in which case automatic failover between your file servers is not available. Consult your distribution's documentation to confirm support for native NVMe multipathing and the steps to enable it.
@@ -245,7 +245,7 @@ These are covered in the following procedures.
    Y
    ```
 
-1. Use the following commands to verify that the NVMe-oF setting `model` is set to `NetApp ONTAP Controller` and the load balancing `iopolicy` is set to `round-robin` for the respective ONTAP namespaces to distribute the I/O on all available paths
+1. If the previous step returned `Y`, use the following commands to verify that the NVMe over Fabrics (NVMe-oF) setting `model` is set to `NetApp ONTAP Controller` and that the load-balancing `iopolicy` for the ONTAP subsystem is `queue-depth` or `round-robin`. If the previous step returned `N` or the file did not exist, skip this step and step 7, because the `/sys/class/nvme-subsystem/nvme-subsys*/iopolicy` attribute does not exist on kernels without native NVMe multipathing. The expected value depends on the `nvme-cli` version that ships with your Linux distribution: `queue-depth` on RHEL 9.7 and later (`nvme-cli` 2.12 and later), and `round-robin` on earlier releases. In RHEL 9.6, `round-robin` is the default and `queue-depth` is a configurable option. Either value is correct for the ONTAP subsystem; the value you must not see is `numa`.
 
    ```
    ~$ cat /sys/class/nvme-subsystem/nvme-subsys*/model
@@ -253,8 +253,10 @@ These are covered in the following procedures.
    NetApp ONTAP Controller
    ~$ cat /sys/class/nvme-subsystem/nvme-subsys*/iopolicy
    numa
-   round-robin
+   queue-depth
    ```
+
+   Each line of the `iopolicy` output corresponds to the same-numbered line of the `model` output. In this sample, `numa` belongs to the EBS subsystem (`Amazon Elastic Block Store`); the value for the ONTAP subsystem (`NetApp ONTAP Controller`) is on the second line.
 
 1. Use the following command to verify that the namespaces are created and correctly discovered on the host:
 
@@ -274,13 +276,13 @@ These are covered in the following procedures.
    ~$ nvme list-subsys /dev/nvme2n1
    nvme-subsys2 - NQN=nqn.1992-08.com.netapp:sn.656d410a146011efa612d320bd5b74a9:subsystem.rhel
                   hostnqn=nqn.2014-08.org.nvmexpress:uuid:ec2a70bf-3ab2-6cb0-f997-8730057ceb24
-                  iopolicy=round-robin
+                  iopolicy=queue-depth
    \
     +- nvme2 tcp traddr=172.31.26.134,trsvcid=4420,host_traddr=172.31.25.143,src_addr=172.31.25.143 live non-optimized
     +- nvme3 tcp traddr=172.31.16.19,trsvcid=4420,host_traddr=172.31.25.143,src_addr=172.31.25.143 live optimized
    ```
 
-   In this example, the NVMe stack has automatically discovered your file system’s alternate LIF, `iscsi_2`, 172.31.26.134.
+   In this example, the NVMe stack has automatically discovered your file system’s alternate LIF, `iscsi_2`, 172.31.26.134. The sample output shows `iopolicy=queue-depth`; `round-robin` is also expected on older `nvme-cli` versions. For version details, see the preceding step.
 
 1. Verify that the NetApp plug-in displays the correct values for each ONTAP namespace device:
 

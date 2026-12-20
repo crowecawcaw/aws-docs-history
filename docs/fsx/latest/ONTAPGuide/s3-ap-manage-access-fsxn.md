@@ -17,15 +17,15 @@ For an application or user to successfully access data through an access point, 
 ## File system user identity and authorization
 <a name="fsxn-file-system-user-identity"></a>
 
-When you create an S3 access point for an FSx for ONTAP volume, you specify a file system identity that will be used to authorize all file system requests made through that access point. This file system identity determines what level of access is granted to the underlying files and directories based on the file system's permission model. The file system user is a user account on the underlying Amazon FSx file system. If the file system user has *read-only* access, then only read requests made using the access point are authorized, and write requests are blocked. If the file system user has read-write access, then both read and write requests to the attached volume made using the access point are authorized.
+When you create an S3 access point for an FSx for ONTAP volume, you specify a file system identity that will be used to authorize file operations made through that access point. This file system identity determines what level of access is granted to the underlying files and directories based on the file system's permission model. The file system user is a user account on the underlying Amazon FSx file system.
 
 The file system identity can be one of two types:
 + **UNIX identity** – Use a UNIX identity (username) when accessing volumes with UNIX security style
 + **Windows Identity** – Use a Windows identity (domain and username) when accessing volumes with NTFS security style.
 
-When you specify a UNIX or Windows identity, all S3 API operations performed through the access point are authorized using that user's permissions on the file system.
+Requests made using the access point are authorized using the file system identity's permissions, including its group memberships, the same way the file system authorizes NFS and SMB clients. Reading an object's contents is governed by the permissions on the file, and creating, overwriting, or deleting an object is governed by the permissions on the directories in the object's path.
 
-The file system identity you associate with the access point determines the level of access to files and directories. For example, if you associate the access point with the root UNIX identity (UID 0), which typically has full file access permissions on the file system, then all file operations would be authorized. Conversely, if you associate the access point with a restricted user identity, file operations would be limited to what that user can access based on the file system's permission model.
+Use IAM policies to control which S3 actions each principal can perform using the access point, and grant each principal only the actions it needs.
 
 You should use the UNIX file system identity type for volumes with UNIX security style and the Windows identity type for volumes with NTFS security style. This alignment ensures that the authorization model matches the volume's security configuration. 
 

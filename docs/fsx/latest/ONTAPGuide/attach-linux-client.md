@@ -42,8 +42,18 @@ By default, FSx for ONTAP NFS mounts are `hard` mounts. To ensure a smooth failo
    ```
    sudo mount -t nfs 198.51.100.1:/vol1 /fsx
    ```
-**Note**  
-For second-generation and third-generation file systems, the parallel NFS (pNFS) protocol is enabled by default and is used by default for any clients mounting volumes with NFS v4.1 or greater. 
+
+On second-generation and third-generation Single-AZ file systems with two or more HA pairs, Amazon FSx enables the parallel NFS (pNFS) protocol on your SVMs. Clients that mount volumes with NFS v4.1 or later use pNFS by default, which lets them send I/O directly to the HA pair that owns the data. Amazon FSx doesn't enable pNFS on file systems with one HA pair.
+
+Amazon FSx enables pNFS on each SVM that you create while the file system has two or more HA pairs. It also enables pNFS on all existing SVMs when you add HA pairs to a file system that has one HA pair.
+
+To check whether pNFS is enabled on an SVM, run the following ONTAP CLI command. Replace `{{svm-name}}` with the name of your SVM.
+
+```
+::> vserver nfs show -vserver {{svm-name}} -fields v4.1-pnfs
+```
+
+For more information about this command, see [**vserver nfs show**](https://docs.netapp.com/us-en/ontap-cli/vserver-nfs-show.html) on the NetApp documentation website.
 
 ## Using /etc/fstab to mount automatically on instance reboot
 <a name="mount-fs-auto-mount-update-fstab"></a>
