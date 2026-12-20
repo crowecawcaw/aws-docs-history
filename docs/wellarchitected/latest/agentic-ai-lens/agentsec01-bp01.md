@@ -32,15 +32,15 @@
 +  Agent 
 +  Group 
 
- Make cross-partition access the exception you must explicitly grant, not the default you must explicitly prevent. 
+ Block cross-partition access by default, and allow it only where you explicitly grant it. 
 
- [Amazon Bedrock AgentCore Memory](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html) expresses this partitioning through a hierarchical namespace system built on actorId and sessionId identifiers, with dynamic placeholders like {actorId} and {sessionId} that resolve at call time. A namespace template like /support-agent/{actorId}/preferences gives each user an automatically scoped partition without hardcoding identifiers. The invoking session determines which namespace the agent reads from or writes to, and the IAM policy on the agent's role bounds which namespace prefixes it can touch, so even a namespace constructed incorrectly by the agent is denied by the authorization layer. 
+ [Amazon Bedrock AgentCore Memory](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html) implements this partitioning with a hierarchical namespace system built on actorId and sessionId identifiers. Dynamic placeholders such as {actorId} and {sessionId} resolve at call time, so a namespace template like /support-agent/{actorId}/preferences gives each user an automatically scoped partition without hardcoding identifiers. The invoking session determines which namespace the agent reads from or writes to. The IAM policy on the agent's role limits which namespace prefixes the agent can access, so the authorization layer denies the request even when the agent constructs a namespace incorrectly. 
 
- Shared namespaces are not an anti-pattern when they are intentional. A common product knowledge base read by every support agent, a team-scoped working context, or a coordination memory where cooperating agents exchange intermediate results are legitimate shared partitions. Model them as named namespaces (for example, /support-agent/shared/product-knowledge or /team-{teamId}/shared/working-context) and scope each agent role's IAM policy to the specific shared namespaces that agent is authorized to reach. The failure mode to help prevent is sharing by default, not sharing that has been designed and authorized. 
+ Shared namespaces are not an anti-pattern when you design and authorize them. Legitimate shared partitions include a common product knowledge base that every support agent reads, a team-scoped working context, and a coordination memory where cooperating agents exchange intermediate results. Model each one as a named namespace (for example, /support-agent/shared/product-knowledge or /team-{teamId}/shared/working-context), and scope each agent role's IAM policy to the specific shared namespaces that agent is authorized to reach. Sharing by default is the failure mode to avoid. 
 
- Integrity is the other half of the pattern. AgentCore Memory keeps an append-only audit trail where the consolidation process marks outdated records as INVALID rather than deleting them, so the full sequence of changes is recoverable for forensic analysis. That helps protect history, but it doesn't detect whether a specific record was silently modified outside the normal consolidation flow. AWS KMS HMAC signatures layer tamper detection on individual records: sign on write, recompute and compare on read, and treat a mismatch as evidence the record was altered. Pair that with customer-managed AWS KMS keys on the memory resource itself (through the encryptionKeyArn parameter) for sensitive reasoning context, and the built-in memory strategies filter personally identifiable information (PII) from long-term records by default. 
+ Integrity, the other half of the pattern, needs its own controls because AgentCore Memory doesn't keep a readable history of records. When consolidation replaces a record, the old record no longer appears in any read API, and [memory record streaming](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-record-streaming.html) reports it as a deletion that contains only record identifiers. A history you record from the stream is then the only change record, so the history itself must be tamper-evident. Write each version once, and separate signing from write access so that no single role can rewrite an entry and sign it again. AgentCore Memory writes long-term records itself during extraction and consolidation, so you can't sign them on write. Signing each version as you record it gives you a reference to check live records against. For sensitive reasoning context, pair this with customer-managed AWS KMS keys on the memory resource itself (set through the encryptionKeyArn parameter). The built-in memory strategies also filter personally identifiable information (PII) from long-term records by default. 
 
- Monitoring completes the control. Route memory access events to Amazon CloudWatch Logs, alarm on cross-namespace retrieval attempts and high-frequency writes from a single agent, and run red-team exercises that simulate memory poisoning to verify isolation controls hold under pressure. 
+ Monitor memory access as well. Route memory access events to Amazon CloudWatch Logs, alarm on cross-namespace retrieval attempts and on high-frequency writes from a single agent, and run red-team exercises that simulate memory poisoning to verify that isolation controls hold during an attack. 
 
 ### Implementation steps
 <a name="implementation-steps"></a>
@@ -55,11 +55,13 @@
 
 1.  **Enforce namespace-scoped retrieval in agent code:** Call retrieve\_memory\_records and list\_events within the agent's authorized namespaces only, so cross-tenant data is blocked at the application layer as well as the authorization layer. 
 
-1.  **Layer HMAC integrity verification on sensitive records:** For workloads that need tamper detection beyond the built-in audit trail, store a KMS-generated HMAC alongside each memory entry and verify it on read before the content influences agent decisions. 
+1.  **Record memory changes from the stream:** Configure [memory record streaming](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-record-streaming.html) to Amazon Kinesis Data Streams with the content level set to FULL\_CONTENT, and store every created record, keyed by record ID and event time, in Amazon DynamoDB. Write each version with a conditional put so it can't be overwritten, and give the recorder no update or delete permission. Keep the content of records that are later deleted, encrypt the store with a customer-managed AWS KMS key, limit read access to an operator role, and include the store in your erasure process. Alarm on the StreamPublishingFailure and StreamUserError metrics, because each failed publish is a record change that never reaches the history. 
+
+1.  **Layer HMAC integrity verification on sensitive records:** For workloads that need tamper detection on individual records, store a KMS-generated HMAC of each record version in the history you record from the stream, keyed by record ID, and grant kms:GenerateMac only to the signing role, not to roles that can write the history. On read, recompute it over the live record and compare before the content influences agent decisions. A record that was recently changed by consolidation can fail the check until the stream event is recorded. On a mismatch, wait for the history to catch up and check again before treating it as tampering. 
 
 1.  **Alarm on memory access anomalies:** Configure Amazon CloudWatch alarms for cross-namespace retrieval attempts, high-frequency writes from a single agent, and spikes in memory extraction failures, and route alerts through Amazon EventBridge for automated incident response. 
 
-1.  **Audit strategies and run red-team exercises:** Periodically review extraction and consolidation patterns with list\_memories and retrieve\_memory\_records to verify strategies are capturing the right information and that PII filtering is working, and simulate memory poisoning scenarios to validate the isolation controls hold. 
+1.  **Audit strategies and run red-team exercises:** Periodically review extraction and consolidation patterns with list\_memories and retrieve\_memory\_records to verify strategies are capturing the right information and that PII filtering is working, and simulate memory poisoning scenarios to check that your isolation controls are sufficient. 
 
 ## Resources
 <a name="resources"></a>
@@ -71,12 +73,14 @@
 
  **Related documents:** 
 +  [Amazon Bedrock AgentCore Memory documentation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory.html) 
++  [Memory record streaming](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/memory-record-streaming.html) 
 +  [Amazon Bedrock AgentCore Memory: Building context-aware agents](https://aws.amazon.com/blogs/machine-learning/amazon-bedrock-agentcore-memory-building-context-aware-agents/) 
 +  [Building smarter AI agents: AgentCore long-term memory deep dive](https://aws.amazon.com/blogs/machine-learning/building-smarter-ai-agents-agentcore-long-term-memory-deep-dive/) 
 +  [AWS IAM best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) 
 
  **Related services:** 
 +  [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) 
++  [Amazon Kinesis Data Streams](https://aws.amazon.com/kinesis/data-streams/) 
 +  [AWS Key Management Service](https://aws.amazon.com/kms/) 
 +  [AWS Identity and Access Management](https://aws.amazon.com/iam/) 
 +  [Amazon DynamoDB](https://aws.amazon.com/dynamodb/) 
