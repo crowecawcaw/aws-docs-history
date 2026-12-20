@@ -93,12 +93,12 @@ For Windows, no-rescan on reboot is supported only when Fast Startup is turned o
 +  CentOS 7–8, Stream 9, Stream 10 
 +  Oracle 7–8 
 +  RHEL 7–9.8, 10, 10.1, 10.2 
-+  Rocky Linux 8–9.8, 10, 10.1, 10.2 
++  Rocky Linux 8–9.8, 10, 10.1, 10.2, 10.3 
 +  SLES 12 and 15 
 +  Debian 9–13 
 +  Ubuntu 16, 18, 20, 22, and 26 
 +  Amazon Linux 2 and 2023 
-+  AlmaLinux 9.6, 9.7, 9.8, 10, 10.1, 10.2 
++  AlmaLinux 9.6, 9.7, 9.8, 10, 10.1, 10.2, 10.3 
 
 **Note**  
 For Linux, no-rescan on reboot is supported only on environments that use initramfs.

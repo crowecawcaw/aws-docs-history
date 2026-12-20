@@ -3,7 +3,7 @@
 # Agentless replication questions
 
 **Important**  
-Agentless replication is no longer available for new deployments. We recommend agent-based replication for all migrations. To learn more, see [Why we recommend agent-based replication](installing-vcenter-overview-mgn.md#why-agent-based).
+End of support notice: On December 15, 2027, AWS will end support for agentless replication in AWS Transform MGN. After December 15, 2027, you will no longer be able to replicate source servers with agentless replication or use the MGN vCenter Client. For more information, see [AWS Transform MGN agentless replication end of support](mgn-agentless-replication-end-of-support.md).
 
 This section contains answers to questions about agentless replication.
 
@@ -14,11 +14,9 @@ This section contains answers to questions about agentless replication.
 + [Does agentless replication require installing any component in the customer's source data center?](#faq-agentless-component)
 + [Is the agentless feature available in all Regions that MGN service supports?](#faq-agentless-regions)
 + [Does agentless replication support the same source operating systems that are supported by agent-based replication?](#faq-agentless-os)
-+ [Is the agentless feature supported in CloudEndure migration?](#faq-agentless-cloudendure)
 + [Which virtualization environments are supported by the agentless feature?](#faq-agentless-virtualization)
 + [On which operating systems can the MGN vCenter Client be installed?](#faq-agentless-os-client)
 + [Do I need to generate special credentials to install the MGN vCenter Client?](#faq-agentless-credentials)
-+ [What are the agentless replication prerequisites?](#faq-agentless-credentials-prereques)
 + [How do I install the MGN vCenter Client?](#faq-agentless-how-install)
 + [Can a proxy server be used between the source server and the AWS Transform MGN console?](#faq-agentless-proxy)
 
@@ -52,11 +50,6 @@ Yes. Both agent-based and agentless replication is supported in AWS Transform MG
 
 Agentless replication supports all of the [supported Windows operating systems](Supported-Operating-Systems.md#Supported-Operating-Systems-Windows) and [supported Linux operating systems](Supported-Operating-Systems.md#Supported-Operating-Systems-Linux) of agent-based replication.
 
-## Is the agentless feature supported in CloudEndure migration?
-<a name="faq-agentless-cloudendure"></a>
-
-No. This feature is only available on AWS Transform MGN.
-
 ## Which virtualization environments are supported by the agentless feature?
 <a name="faq-agentless-virtualization"></a>
 
@@ -74,11 +67,6 @@ The MGN vCenter Client can be installed on the following 64 bit Linux versions:
 <a name="faq-agentless-credentials"></a>
 
 Yes. To use the MGN vCenter Client, you must first generate the correct IAM credentials. Learn more in the [agentless replication documentation](vcenter-credentials-mgn.md).
-
-## What are the agentless replication prerequisites?
-<a name="faq-agentless-credentials-prereques"></a>
-
-The only prerequisite for agentless replication is to ensure that you have initialized AWS Transform MGN. 
 
 ## How do I install the MGN vCenter Client?
 <a name="faq-agentless-how-install"></a>

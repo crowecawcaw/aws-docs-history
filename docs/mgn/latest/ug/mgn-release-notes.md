@@ -2,6 +2,12 @@
 
 # Release notes
 
+## December 2026
+<a name="release-notes-dec-2026"></a>
++ This release adds support for the following operating systems:
+  + Rocky Linux 10.3
+  + AlmaLinux 10.3
+
 ## November 2026
 <a name="release-notes-nov-2026"></a>
 + Added support for Amazon EBS Adaptive Volumes for test and cutover instances. You can select the General Purpose SSD Adaptive (gp3a) and Provisioned IOPS SSD Adaptive (io2a) volume types in the launch template. For more information, see [Launch template](launch-template.md#default-ec2-launch-template).
@@ -179,7 +185,7 @@ Added support for the following operating systems:
 
 ## September 2023
 <a name="release-notes-september-2023"></a>
-+ Introduced **MGN connector**, a feature that helps automate the agent installation on source servers. [Learn more here.](mgn-connector.md) 
++ Introduced **MGN connector**, a feature that helps automate the agent installation on source servers. For more information, see [MGN Connectors](mgn-connector.md). 
 + Display tags as columns in the source servers, applications and waves table in the console.
 + Added support for Amazon Linux 2023 operating system.
 + Added support for kernel versions up to 6.1.
@@ -253,8 +259,8 @@ Added support for the following operating systems:
 <a name="release-notes-november-2022"></a>
 + Introduced support for Application management. [Learn more about Applications](applications.md). 
 + Introduced support for Wave management. [Learn more about Waves](waves.md). 
-+ Added support for additional launch template options. [Learn more](launch-template.md). 
-+ Added support for post-launch custom actions. [Learn more](post-launch-settings.md#post-launch-settings-custom-actions-add). 
++ Added support for additional launch template options. For more information, see [Launch template](launch-template.md). 
++ Added support for post-launch custom actions. For more information, see [Create a custom post-launch action](post-launch-settings.md#post-launch-settings-custom-actions-add). 
 + Added support for no rescan upon reboot for specific operating systems. [Learn more about the no-rescan feature](Replication-Related-FAQ.md#agent-no-rescan). 
 + The service onboarding process has been simplified. All initial templates: replication template, launch template, and post-launch template are initialized with defaults. The templates can be modified from the Settings page. [Learn more](settings.md). 
 + Added support for SUSE 11 operating system.
@@ -264,7 +270,7 @@ Added support for the following operating systems:
 <a name="release-notes-august-2022"></a>
 +  Added support for migration using [ AWS Local Zones](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-regions-availability-zones.html#concepts-local-zones). 
 + Service launch in the following region: Asia Pacific (Jakarta).
-+ Added additional instance families to the right-sizing mechanism. [Learn more](right-sizing.md). 
++ Added additional instance families to the right-sizing mechanism. For more information, see [Instance type right-sizing](right-sizing.md). 
 
 ## July 2022
 <a name="release-notes-july-2022"></a>

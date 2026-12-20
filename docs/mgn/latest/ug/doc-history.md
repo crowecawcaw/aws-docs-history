@@ -10,6 +10,8 @@ For additional details regarding new features and major updates, [see the MGN re
 
 | Change | Description | Date | 
 | --- | --- | --- | 
+| Added end of support notice for agentless replication | End of support notice: On December 15, 2027, AWS will end support for agentless replication in AWS Transform MGN. After December 15, 2027, you will no longer be able to replicate source servers with agentless replication or use the MGN vCenter Client. For more information, see [AWS Transform MGN agentless replication end of support](mgn-agentless-replication-end-of-support.md). | December 15, 2026 | 
+| Added Rocky Linux and AlmaLinux 10.3 support | Added Rocky Linux 10.3 and AlmaLinux 10.3 to the list of supported Linux operating systems. | December 14, 2026 | 
 | Added support for migrating to AWS Outposts | You can now use AWS Transform MGN to migrate source servers to AWS Outposts. Added the Outposts replication and launch requirements, staging storage options, permissions, and disk limits. For more information, see [Migrating to AWS Outposts](outposts.md). | November 18, 2026 | 
 | Added support for source disks up to 64 TiB | MGN now supports source disks up to 64 TiB. Added the disk size each staging disk type supports and guidance on replicating large disks. Added troubleshooting for a staging disk type that is too small for the disk and for data replication that takes a long time. For more information, see [Disk size by staging disk type](ebs-storage.md#staging-disk-size). | November 12, 2026 | 
 | Terminology glossary added | Added a glossary of core AWS Transform MGN terms, with a short definition and a link to more information for each term. For more information, see [Terminology](what-is-mgn.md#mgn-terminology). | November 10, 2026 | 

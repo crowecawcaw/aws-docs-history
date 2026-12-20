@@ -34,15 +34,23 @@
 
 1.  **`com.amazonaws.{{region}}.ec2messages`** – Systems Manager uses this endpoint to make calls from the SSM Agent to the Systems Manager service. 
 
-1.  **`com.amazonaws.{{region}}.ssmmessages`** – This endpoint is required only if you wish to connect to the MGN connector using Session Manager. 
+1.  **`com.amazonaws.{{region}}.ssmmessages`** – The SSM Agent uses this endpoint to communicate with the Systems Manager service. You must have this endpoint for Run Command, which MGN uses to send commands to the MGN connector. You must also have it to connect to the MGN connector with Session Manager. 
 
 1.  **`com.amazonaws.{{region}}.kms`** – This endpoint is required only if you wish to connect to the MGN connector using Session Manager and using AWS KMS encryption to add an additional layer of encryption to the session. For more information, see [ Turn on KMS key encryption of session data ](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-preferences-enable-encryption.html) in the *Amazon Systems Manager User Guide*. 
+
+1.  **`com.amazonaws.{{region}}.logs`** – The SSM Agent uses this endpoint to send command output to Amazon CloudWatch Logs. This endpoint is required if you select **Send command output to Amazon CloudWatch logs** in the settings of the MGN connector. It is also required if you use AWS Transform, which always sends the output of the commands that it runs on the MGN connector to CloudWatch Logs. 
 
 1.  **`com.amazonaws.{{region}}.s3`** – Systems Manager uses this endpoint to update the SSM Agent and to perform patching operations. The MGN connector installer and the AWS Replication Agent installer download installation assets from this endpoint. 
 
    1.  Note that private DNS names are disabled by default for the S3 endpoint. 
 
    1.  If you wish to also **Enable private DNS only for inbound endpoint**, you must first create an S3 gateway VPC endpoint. For more information, see [ S3 Private DNS ](https://docs.aws.amazon.com/AmazonS3/latest/userguide/privatelink-interface-endpoints.html#private-dns) in the *Amazon Simple Storage Service User Guide*. 
+
+   1.  The MGN connector installer always downloads its files from the public Amazon S3 host names of the Region, for example `{{bucket}}.s3.{{region}}.amazonaws.com`. To let the connector machine reach these host names without access to the internet, do one of the following: 
+      +  Enable private DNS for this interface endpoint, as described above, and forward the DNS queries for the Amazon S3 host names to your Route 53 inbound endpoint. 
+      +  If the connector machine is in a VPC, create an S3 gateway VPC endpoint in that VPC, and associate it with the route table of the subnet of the connector machine. 
+
+       Otherwise, the connector machine must have access to Amazon S3 through the internet. 
 
 1.  **`com.amazonaws.{{region}}.secretsmanager`** – The MGN connector calls this endpoint to retrieve source server credentials. 
 

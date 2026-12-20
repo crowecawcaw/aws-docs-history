@@ -25,4 +25,4 @@ The MGN EC2 launch template panel shows a summary of the key template values. To
 
    This redirects you to **EC2 > Launch templates > Modify template** in a new tab, where you'll be able to make any necessary changes. 
 
-Learn more about EC2 launch template settings and configuration options in [this EC2 article](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html). 
+Learn more about EC2 launch template settings and configuration options in [Launch templates](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-launch-templates.html). 

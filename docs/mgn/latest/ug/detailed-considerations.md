@@ -27,7 +27,7 @@ This section reviews the entire EC2 launch template and identifies which fields 
     +  Provisioned IOPS SSD (io2) : 500 IOPS per GiB of storage 
     +  General Purpose SSD (gp3) : 500 IOPS per GiB of storage 
 
-    AWS Transform MGN automatically provisions the maximum IOPS possible for the volume, based on the above ratio. This is to minimize the impact of the [performance penalty](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSPerformance.html#initialize) when working with EBS volumes created from snapshots. 
+    AWS Transform MGN automatically provisions the maximum IOPS possible for the volume, based on the preceding ratio. This is to minimize the impact of the [performance penalty](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSPerformance.html#initialize) when working with EBS volumes created from snapshots. 
 
     General Purpose SSD Adaptive (gp3a) volumes require a minimum of 1,000 IOPS.
   + **Throughput** – Set the throughput in MiB/s for the volume. This setting applies only to gp3 and gp3a volumes. Refer to the [EBS volume types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volume-types.html) documentation for supported values.

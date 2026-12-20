@@ -49,15 +49,14 @@ To use this option, create the following folder on the source server and place t
 
 **Windows**: C:\\Program Files (x86)\\AWS Replication Agent\\post\_launch\\ (any .exe, .cmd, or .bat files)
 
-Once you put these scripts in the above folders on the source server, the folder is replicated to the test or cutover instance and executed once after the instance boots for the first time.
+Once you put these scripts in the preceding folders on the source server, the folder is replicated to the test or cutover instance and executed once after the instance boots for the first time.
 
-**Note**  
 Post-launch scripts on Windows run under the Local System context. Post-launch scripts on Linux run under the 'root' user.
 
-### Uninstalling VMTools from Windows
+### Uninstalling VMware Tools from Windows
 <a name="mgn-post-launch-uninstall-vmtools"></a>
 
-The following script can be used to uninstall VMTools post migration from Windows. This is a powershell script. It needs to be wrapped by a .CMD file, as powershell scripts are not run automatically by the post\_launch.
+Use the following PowerShell script to uninstall VMware Tools from a Windows server after migration. MGN doesn't run PowerShell scripts in the `post_launch` folder automatically, so call the script from a `.cmd` file in the same folder.
 
 ```
         $regpath = "HKLM:\Software\Microsoft\Windows\CurrentVersion\uninstall"

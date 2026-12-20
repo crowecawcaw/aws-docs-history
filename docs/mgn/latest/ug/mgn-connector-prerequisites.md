@@ -20,7 +20,7 @@ The MGN connector is not supported for IPv6.
 The MGN connector can be installed on servers running the following Linux versions:
 + Ubuntu 18.x\+ (64 bit) - 22.04 (x86\_64)
 + Amazon Linux 2 (x86\_64)
-+ RHEL8.x (x86\_64)
++ Red Hat Enterprise Linux (RHEL) 8.x–9.x (x86\_64)
 
 ## SSM agent installation requirements
 <a name="mgn-connector-ssm"></a>

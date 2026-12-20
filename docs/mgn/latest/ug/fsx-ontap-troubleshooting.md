@@ -14,8 +14,10 @@ This section covers common issues when using FSx for ONTAP as the target storage
 + [Orphaned FSx for ONTAP target volumes (FlexClone) after launch cleanup](#fsx-orphaned-flexclone)
 + [Troubleshooting FSx for ONTAP launch errors](#fsx-ontap-launch-troubleshooting)
 + [Target instance iSCSI connectivity](#fsx-iscsi-troubleshooting)
-+ [Launch blocked by the maintenance window](#fsx-launch-blocked-maintenance-window)
-+ [Launch or cleanup fails during an SSD storage capacity decrease](#fsx-launch-fails-ssd-decrease)
++ [Launch blocked while the file system is busy](#fsx-launch-blocked-busy-file-system)
++ [Troubleshooting FSx for ONTAP terminate errors](#fsx-ontap-terminate-troubleshooting)
++ [Terminate blocked while the file system is busy](#fsx-terminate-blocked-busy-file-system)
++ [FlexClone volume or igroup not deleted after terminate](#fsx-terminate-flexclone-not-deleted)
 
 ## FSx for ONTAP replication errors
 <a name="fsx-storage-timeout-troubleshooting"></a>
@@ -233,20 +235,39 @@ During migration, the file system holds both the replica volumes (used for ongoi
 
 For more information, see [Managing SSD storage capacity and provisioned IOPS](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/managing-storage-capacity.html).
 
-### Launch blocked by the maintenance window
-<a name="fsx-launch-blocked-maintenance-window"></a>
+### Launch blocked while the file system is busy
+<a name="fsx-launch-blocked-busy-file-system"></a>
 
-**Symptom:** StartTest or StartCutover is rejected with the error `Cannot start {{test launch | cutover}} because FSx for ONTAP file system {{fs-id}} is in or near its weekly maintenance window. Retry after {{time}} UTC.`
+**Symptom:** StartTest or StartCutover is rejected with the error `Cannot start {{test launch | cutover}} because FSx for ONTAP file system {{fs-id}} is {{state}}. …`, where {{state}} is one of: in or near its weekly maintenance window; decreasing its SSD storage capacity; changing its throughput capacity.
 
-**Cause:** MGN blocks launches from 1 hour before the maintenance window starts until 2 hours after it starts, because a launch during maintenance can fail partway through. Only source servers on that file system are affected.
+**Cause:** A launch during these operations can fail partway through. During the maintenance window or a throughput change, the file servers fail over. During an SSD decrease, ONTAP moves the volumes to a new storage aggregate one at a time and can't clone a volume until it is moved. MGN blocks launches from 1 hour before the maintenance window starts until 2 hours after it starts, and for the whole SSD decrease or throughput change. Only source servers on that file system are affected.
 
-**Resolution:** Retry after the time shown in the error. To avoid this error, schedule the maintenance window outside your test and cutover times. In the [FSx console](https://console.aws.amazon.com/fsx/home#file-systems), open the file system, and then choose **Administration** → **Weekly maintenance window** → **Update**. For more information, see [Optimizing performance with FSx for ONTAP maintenance windows](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/maintenance-windows.html).
+**Resolution:**
++ **Maintenance window:** Retry after the time shown in the error. To avoid this error, schedule the window outside your test and cutover times: open the file system in the [FSx console](https://console.aws.amazon.com/fsx/home#file-systems), then choose **Administration** → **Weekly maintenance window** → **Update**. For more information, see [Optimizing performance with FSx for ONTAP maintenance windows](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/maintenance-windows.html).
++ **SSD storage capacity decrease:** Wait for it to finish; it can't be cancelled. To follow it, open the **Updates** tab of the file system. Decrease capacity outside your test and cutover times. For more information, see [File system settings for MGN](fsx-ontap.md#fsx-ontap-mgn-filesystem-settings).
++ **Throughput capacity change:** Retry after it completes, which takes up to 2 hours. To follow it, open the **Updates** tab.
 
-### Launch or cleanup fails during an SSD storage capacity decrease
-<a name="fsx-launch-fails-ssd-decrease"></a>
+## Troubleshooting FSx for ONTAP terminate errors
+<a name="fsx-ontap-terminate-troubleshooting"></a>
 
-**Symptom:** While an SSD storage capacity decrease is in progress, test or cutover launches fail for some source servers with the error `aggregate is not in aggr-list of SVM`. Cleanup, such as revert and terminate, fails to delete target volumes with the error `not authorized for that command`.
+Use the information in this section to troubleshoot errors specific to FSx for ONTAP migrations when you terminate launched instances.
 
-**Cause:** A decrease moves the volumes to a new storage aggregate one at a time. Until a volume is moved, ONTAP can't clone it or delete volumes on the old aggregate.
+### Terminate blocked while the file system is busy
+<a name="fsx-terminate-blocked-busy-file-system"></a>
 
-**Resolution:** Wait for the decrease to finish. It can't be cancelled. To follow it, open the **Updates** tab of the file system. For more information, see [Monitoring storage capacity updates](https://docs.aws.amazon.com/fsx/latest/ONTAPGuide/monitoring-storage-capacity-increase.html). Then retry the launch. For source servers that you reverted or terminated, delete the `target_` volumes that the failed operation left behind. To avoid this issue, decrease SSD storage capacity only after cleanup is complete. For more information, see [File system settings for MGN](fsx-ontap.md#fsx-ontap-mgn-filesystem-settings).
+**Symptom:** TerminateTargetInstances is rejected with the error `Cannot terminate the launched instances while FSx for ONTAP file system {{fs-id}} is {{state}}. Deleting FlexClone volumes during this time can fail. …`, where {{state}} is one of: in or near its weekly maintenance window; decreasing its SSD storage capacity; changing its throughput capacity.
+
+**Cause:** Terminating deletes the launched instance's FlexClone volume and igroup, and those deletes can fail during these operations. MGN blocks terminations for the same periods as launches. The launched instances keep running.
+
+**Resolution:** Retry after the time shown in the error, or after the operation completes.
+
+### FlexClone volume or igroup not deleted after terminate
+<a name="fsx-terminate-flexclone-not-deleted"></a>
+
+**Symptom:** The terminate job completes, but its job log shows `Volume {{volume-id}}: Not deleted because FSx for ONTAP file system {{fs-id}} is …` or `Igroup {{target-s-id}}: Not deleted because …`.
+
+**Cause:** The operation started after MGN accepted the request. MGN terminated the launched instance, but left its FlexClone volume and igroup in place.
+
+**Resolution:** After the time shown in the message, or once the operation completes, do one of the following:
++ Relaunch a test or cutover instance for the source server. MGN deletes the orphan FlexClone volume and igroup when the launch starts.
++ Delete them manually: in the [FSx console](https://console.aws.amazon.com/fsx/home#file-systems), delete the volume whose name starts with `target_` and contains the source server ID (for example, `target_s_0123456789abcdef0_20261215_093000`). Then delete the igroup with the ONTAP CLI: `lun igroup delete -vserver {{svm-name}} -igroup target-s-0123456789abcdef0`.

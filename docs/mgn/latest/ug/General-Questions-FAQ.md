@@ -76,7 +76,7 @@ Yes. AWS Transform MGN allows you to [perform an OS upgrade](predefined-post-lau
 ## Can I use AWS Transform MGN to migrate servers from VMware Cloud on AWS (VMC) to Amazon EC2?
 <a name="vmc"></a>
 
- Yes, you can. For migrations of source servers from [VMC](https://aws.amazon.com/vmware/) to EC2 you have two options. You can install the agentless appliance in your VMC environment, and migrate your servers using [agentless replication](agentless-mgn.md), or install the [AWS replication agent](agent-installation.md) on each of your source servers, and use agent-based replication for your migration. 
+ Yes, you can. For migrations of source servers from [VMC](https://aws.amazon.com/vmware/) to EC2, install the [AWS Replication Agent](agent-installation.md) on each of your source servers, and use agent-based replication for your migration. 
 
 ## Can I migrate to AWS Outposts?
 <a name="can-migrate-to-outpost"></a>

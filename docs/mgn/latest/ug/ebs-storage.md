@@ -14,7 +14,7 @@ These settings are configured in the replication template and apply to all sourc
 
 Choose the default **Amazon EBS volume type** that the replication servers use for disks larger than 500 GiB. By default, smaller disks always use Magnetic HDD volumes.
 
-Each disk has minimum and maximum sizes and varying performance metrics and pricing. Learn more about Amazon EBS volume types in [this Amazon EBS article.](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html)
+Each disk has minimum and maximum sizes and varying performance metrics and pricing. Learn more about Amazon EBS volume types in [Amazon EBS volume types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html).
 
 The best practice is to not change the default Amazon EBS volume type, unless there is a business need for doing so.
 
@@ -60,14 +60,14 @@ For both volume types, you pay for IOPS and throughput based on the amount you p
 <a name="ebs-encryption"></a>
 
 Choose whether to use the default or custom Amazon **EBS encryption**. This option will encrypt your replicated data at rest on the Staging Area Subnet disks and the replicated disks.
-+ Default – The default Amazon EBS encryption Volume Encryption Key will be used (which can be an AWS managed key or a customer managed key).
++ Default – The default Amazon EBS encryption Volume Encryption Key is used (which can be an AWS managed key or a customer managed key).
 + Custom – Enter a customer managed key in the regular key ID format.
 
 If you select the **Custom** option, the **EBS encryption key** box appears. Enter the ARN or key ID of a customer managed key from your account or another AWS account. Enter the encryption key (such as a cross-account KMS key) in the regular key ID format (KMS key example: 123abcd-12ab-34cd-56ef-1234567890ab).
 
-To create a new AWS Key Management Service key, choose **Create an AWS KMS key**. You will be redirected to the Key Management Service (KMS) Console where you can create a new key to use.
+To create a new AWS Key Management Service key, choose **Create an AWS KMS key**. You're redirected to the Key Management Service (KMS) console where you can create a new key to use.
 
-Learn more about Amazon EBS Volume Encryption in [this Amazon EBS article](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html).
+Learn more about Amazon EBS Volume Encryption in [Amazon EBS encryption](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSEncryption.html).
 
 **Important**  
 Reversing the encryption option after data replication has started will cause data replication to start from the beginning.

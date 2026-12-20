@@ -9,7 +9,7 @@ You can access the Launch History by choosing **Launch history** on the left-han
 ## Overview
 <a name="tracking-launch"></a>
 
-The Launch History tab shows all of the operations (referred to as "Jobs") performed on your account. Each Job corresponds to a single operation (for example, Launch cutover instance, Launch test instance, etc.) Each Job is composed of one or more servers. The main Launch History view allows you to easily identify all key Job parameters, including:
+The Launch History tab shows all of the operations (referred to as "Jobs") performed on your account. Each Job corresponds to a single operation (for example, Launch cutover instance, Launch test instance, and so on) Each Job is composed of one or more servers. The main Launch History view allows you to easily identify all key Job parameters, including:
 + ** Job ID** – The unique ID of the Job. 
 + **Job type** – The type of Job (Launch, Terminate, or source action execution). [Learn more about source action execution jobs](source-actions-monitor.md#source-actions-monitor-jobs).
 + **Initiated by** – The command or action that initiated the job (for example, Launch cutover instances or Terminate launched instances)

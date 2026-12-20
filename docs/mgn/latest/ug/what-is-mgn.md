@@ -2,6 +2,9 @@
 
 # What Is AWS Transform MGN?
 
+**Important**  
+End of support notice: On December 15, 2027, AWS will end support for agentless replication in AWS Transform MGN. After December 15, 2027, you will no longer be able to replicate source servers with agentless replication or use the MGN vCenter Client. For more information, see [AWS Transform MGN agentless replication end of support](mgn-agentless-replication-end-of-support.md).
+
 AWS Transform MGN (MGN) automates the migration of physical, virtual, and cloud servers to AWS with minimal downtime, typically cutover windows of minutes. MGN performs continuous block-level replication of your source servers and converts them for launch on AWS, allowing you to migrate large numbers of servers without compatibility issues or performance disruption.
 
 MGN works across a broad range of operating systems including Windows Server and various Linux distributions, and supports both IPv4 and IPv6 network configurations. You can migrate into Availability Zones in an AWS Region, AWS Local Zones, and AWS Outposts. For more information, see [Replicating to AWS Local Zones](replication-server-settings.md#local-zone-snapshots) and [Migrating to AWS Outposts](outposts.md).
