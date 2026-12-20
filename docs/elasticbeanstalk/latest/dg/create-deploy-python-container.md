@@ -95,7 +95,7 @@ The Python platform defines options in the `aws:elasticbeanstalk:environment:pro
 
 The following example configuration file specifies configuration option settings to create an environment property named `DJANGO_SETTINGS_MODULE`, choose the Apache proxy server, specify two static files options that map a directory named `statichtml` to the path `/html` and a directory named `staticimages` to the path `/images`, and specify additional settings in the `[aws:elasticbeanstalk:container:python](command-options-specific.md#command-options-python)` namespace. This namespace contains options that let you specify the location of the WSGI script in your source code, and the number of threads and processes to run in WSGI.
 
-```
+```yaml
 option_settings:
   aws:elasticbeanstalk:application:environment:
     DJANGO_SETTINGS_MODULE: production.settings
@@ -116,7 +116,7 @@ In addition, these older platform versions use a different namespace for configu
 
 Configuration files also support several keys to further [modify the software on your environment's instances](customize-containers-ec2.md). This example uses the [packages](customize-containers-ec2.md#linux-packages) key to install Memcached with `yum` and [container commands](customize-containers-ec2.md#linux-container-commands) to run commands that configure the server during deployment:
 
-```
+```yaml
 packages:
   yum:
     libmemcached-devel: '0.31'

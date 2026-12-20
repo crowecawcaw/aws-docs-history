@@ -99,7 +99,7 @@ You can use Elastic Beanstalk [configuration files](ebextensions.md) to set envi
 
 **Example .ebextensions/options.config**  
 
-```
+```yaml
 option_settings:
   aws:elasticbeanstalk:application:environment:
     API_ENDPOINT: www.example.com/api
@@ -113,7 +113,7 @@ The [Multicontainer Docker](create_deploy_docker_ecs.md) platform doesn't use Cl
 
 **Example .Ebextensions/[sns-topic.config](https://github.com/awsdocs/elastic-beanstalk-samples/tree/main/configuration-files/aws-provided/resource-configuration/sns-topic.config)**  
 
-```
+```yaml
 Resources:
   NotificationTopic:
     Type: AWS::SNS::Topic
@@ -127,7 +127,7 @@ You can also use this feature to propagate information from [CloudFormation pseu
 
 **Example .Ebextensions/[env-regionname.config](https://github.com/awsdocs/elastic-beanstalk-samples/tree/main/configuration-files/aws-provided/instance-configuration/env-regionname.config)**  
 
-```
+```yaml
 option_settings:
   aws:elasticbeanstalk:application:environment:
     AWS_REGION: '`{"Ref" : "AWS::Region"}`'
@@ -152,46 +152,46 @@ Elastic Beanstalk provides many configuration options for customizing your envir
 In most cases, you access environment properties in your application code like an environment variable. In general, however, environment properties are passed to the application and, on some platforms, to its dependency installation or build step (see your platform's topic). They can't be viewed by connecting an instance in your environment and running `env`.
 + [Go](go-environment.md#go-options-properties) – `os.Getenv`
 
-  ```
+  ```go
   endpoint := os.Getenv("API_ENDPOINT")
   ```
 + [Java SE](java-se-platform.md#java-se-options-properties) – `System.getenv`
 
-  ```
+  ```java
   String endpoint = System.getenv("API_ENDPOINT");
   ```
 + [Tomcat](java-tomcat-platform.md#java-tomcat-options-properties) – `System.getProperty` and `System.getenv` 
 
   Tomcat platform versions released on or after [March 26, 2025](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/release-2025-03-26-windows.html), can also use `System.getenv` to access plaintext environment variables. You can continue to use `System.getProperty` to access plaintext environment variables. However, [environment variables stored as secrets](AWSHowTo.secrets.env-vars.md) are only available using `System.getenv`.
 
-  ```
+  ```java
   String endpoint = System.getProperty("API_ENDPOINT");
   ```
 
-  ```
+  ```java
   String endpoint = System.getenv("API_ENDPOINT");
   ```
 **Important**  
 The addition of `System.getenv` access for environment variables in Tomcat platform versions released on or after [March 26, 2025](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/release-2025-03-26-windows.html) may cause unexpected behavior in applications that give environment variables precedence over Java system properties or when explicitly switching from `System.getProperty` to `System.getenv`. For more information and recommended actions, see [Using the Elastic Beanstalk Tomcat platform](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/java-tomcat-platform.html).
 + [.NET Core on Linux](dotnet-linux-platform.md#dotnet-linux-options-properties) – `Environment.GetEnvironmentVariable`
 
-  ```
+  ```csharp
   string endpoint = Environment.GetEnvironmentVariable("API_ENDPOINT");
   ```
 + [.NET](create_deploy_NET.container.console.md#dotnet-console-properties) – `appConfig`
 
-  ```
+  ```csharp
   NameValueCollection appConfig = ConfigurationManager.AppSettings;
   string endpoint = appConfig["API_ENDPOINT"];
   ```
 + [Node.js](create_deploy_nodejs.container.md#nodejs-platform-console-envprops) – `process.env`
 
-  ```
+  ```javascript
   var endpoint = process.env.API_ENDPOINT
   ```
 + [PHP](create_deploy_PHP.container.md#php-console-properties) – `$_SERVER`
 
-  ```
+  ```php
   $endpoint = $_SERVER['API_ENDPOINT'];
   ```
 + [Python](create-deploy-python-container.md#create-deploy-python-custom-container-envprop) – `os.environ`
@@ -202,7 +202,7 @@ The addition of `System.getenv` access for environment variables in Tomcat platf
   ```
 + [Ruby](create_deploy_Ruby.container.md#create_deploy_Ruby.env.console.ruby.envprops) – `ENV`
 
-  ```
+  ```ruby
   endpoint = ENV['API_ENDPOINT']
   ```
 

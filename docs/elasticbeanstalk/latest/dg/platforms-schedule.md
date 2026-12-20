@@ -118,7 +118,7 @@ The following tables list Elastic Beanstalk platform branches that are already i
 |  Node.js  |  July 18, 2022  | 
 |  PHP 7.2 - 7.3  |  July 18, 2022  | 
 |  Python 3.6  |  July 18, 2022  | 
-| Ruby 2,4, 2.5, 2.6 with Passenger  |  July 18, 2022  | 
+| Ruby 2.4, 2.5, 2.6 with Passenger  |  July 18, 2022  | 
 |  Ruby 2.4, 2.5, 2.6 with Puma |  July 18, 2022  | 
 | Go 1.3–1.10 | October 31, 2020 | 
 | Java 6 | October 31, 2020 | 

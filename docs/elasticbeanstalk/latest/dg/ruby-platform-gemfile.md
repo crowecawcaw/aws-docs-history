@@ -6,7 +6,7 @@ To use RubyGems to install packages that your application requires, include a `G
 
 **Example Gemfile**  
 
-```
+```ruby
 source "https://rubygems.org"
 gem 'sinatra'
 gem 'json'

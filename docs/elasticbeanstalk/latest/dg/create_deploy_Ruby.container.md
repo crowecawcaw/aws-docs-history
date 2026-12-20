@@ -82,7 +82,7 @@ This environment property isn't defined on Amazon Linux AMI Ruby platform branch
 
 Inside the Ruby environment running in Elastic Beanstalk, environment variables are accessible using the `ENV` object. For example, you could read a property named `API_ENDPOINT` to a variable with the following code:
 
-```
+```ruby
 endpoint = ENV['API_ENDPOINT']
 ```
 
@@ -101,7 +101,7 @@ The following configuration file specifies a static files option that maps a dir
 
 **Example .ebextensions/ruby-settings.config**  
 
-```
+```yaml
 option_settings:
   aws:elasticbeanstalk:environment:proxy:staticfiles:
     /images: staticimages
