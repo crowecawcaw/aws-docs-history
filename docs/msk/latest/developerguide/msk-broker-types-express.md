@@ -16,7 +16,7 @@ Here are some key factors and capabilities to consider when using Express broker
 <a name="msk-broker-types-express-notes"></a>
 + Express brokers are only available in a 3AZs configuration.
 + Express brokers are only available on select instance sizes. See [Amazon MSK pricing](https://aws.amazon.com/msk/pricing/) for the updated list.
-+ Express brokers are supported on the following Apache Kafka versions: 3.6, 3.8, 3.9, and 4.2.
++ Express brokers are supported on the following Apache Kafka versions: 3.8, 3.9, and 4.2.
 + Express brokers can be created with KRaft mode from Apache Kafka version 3.9 onwards.
 + KIP-932: Queues for Kafka is not yet supported on Express brokers.
 + Existing MSK Provisioned clusters running Standard brokers on Apache Kafka version 3.9 with KRaft, deployed across three Availability Zones, can be upgraded to Express brokers in place. For more information, see [Upgrade Standard brokers to Express brokers](msk-upgrade-standard-to-express.md).

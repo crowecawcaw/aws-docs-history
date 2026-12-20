@@ -13,7 +13,7 @@ See the following topics for more details about each offering. The following tab
 | [Supported instances](broker-instance-sizes.md) | T3, M5, M7g, M8g | M7g, M8g | 
 | [Sizing and scaling considerations](bestpractices-intro.md) | Throughput, connections, partitions, storage | Throughput, connections, partitions | 
 | [Broker scaling](msk-update-broker-count.md) | Vertical and horizontal scaling | Vertical and horizontal scaling | 
-| [Kafka versions](kafka-versions.md) | See [Apache Kafka versions](kafka-versions.md) | Starts at version 3.6 | 
+| [Kafka versions](kafka-versions.md) | See [Apache Kafka versions](kafka-versions.md) | Starts at version 3.8 | 
 | [Apache Kafka Configuration](msk-configuration.md) | More configurable | Mostly MSK managed for higher resilience | 
 | [Security](security.md) | Encryption, Private/Public access, Authentication & Authorization - IAM, SASL/SCRAM, mTLS, plaintext, Kafka ACLs | Encryption, Private/Public access, Authentication & Authorization - IAM, SASL/SCRAM, mTLS, plaintext, Kafka ACLs | 
 | [Monitoring](monitoring.md) | CloudWatch, Open Monitoring | CloudWatch, Open Monitoring | 

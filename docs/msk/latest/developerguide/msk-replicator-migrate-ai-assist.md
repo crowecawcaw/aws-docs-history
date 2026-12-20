@@ -54,7 +54,7 @@ You can provide data through any combination of:
 **Phase 2: Assessment**  
 The skill evaluates your cluster profile against MSK Express across five compatibility pillars and produces a target cluster sizing recommendation:
 + **Topology** — Availability zone count, broker count, and coordination mechanism (KRaft vs. ZooKeeper)
-+ **Kafka version** — Whether your Kafka version is supported on Express (3.6, 3.8, 3.9) and client compatibility considerations
++ **Kafka version** — Whether your Kafka version is supported on Express (3.8, 3.9, 4.2) and client compatibility considerations
 + **Broker and topic configs** — Which of your custom configurations carry over, which Express manages internally, and which require adjustment
 + **Authentication** — Whether your authentication mechanism is supported on Express
 + **Quotas** — Whether your workload fits within Express per-broker throughput, partition, and connection limits

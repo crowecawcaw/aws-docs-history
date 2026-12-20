@@ -75,7 +75,7 @@ This sample policy can be attached to a VPC endpoint. It restricts access to a s
       "Principal": "*",
       "Action": "kafka:*",
       "Effect": "Allow",
-      "Resource": "arn:aws:kafka:us-east-1:123456789012:cluster/MyCluster"
+      "Resource": "arn:aws:kafka:us-east-1:123456789012:cluster/MyCluster/*"
     }
   ]
 }

@@ -51,7 +51,8 @@ aws kafka start-topic-reassignment \
 `--topics-to-include` accepts up to 100 patterns. Patterns are regular expressions, so a pattern such as `orders.*` can match many topics. To hold specific topics back, use `--topics-to-exclude`. Amazon MSK applies exclude patterns after include patterns, so a topic that matches both stays where it is.
 
 **Note**  
-To complete the upgrade, all topics must be on Express brokers, including internal topics. After you finish testing your application topics, also move your internal topics to Express brokers.
+To complete the upgrade, all of your topics must be on Express brokers. This includes internal topics such as `__consumer_offsets` and the `__amazon_msk_connect_*` topics that Amazon MSK Connect creates. After you finish testing your application topics, also move these internal topics to Express brokers.  
+You don't need to move the internal topics that Amazon MSK manages, and `StartTopicReassignment` doesn't include them. Amazon MSK moves them when you complete the upgrade. For the list of these topics, see [Complete or roll back the upgrade](msk-upgrade-complete.md).
 
 We recommend the following approach for topic-by-topic migration:
 
@@ -61,7 +62,7 @@ We recommend the following approach for topic-by-topic migration:
 
 1. Gradually migrate higher-traffic and business-critical topics.
 
-1. After all application topics are on Express, move your internal topics as well, then perform a final validation before you complete the upgrade.
+1. After all application topics are on Express, move your internal topics, such as `__consumer_offsets`, as well. Then perform a final validation before you complete the upgrade.
 
 ## Stop a topic reassignment
 <a name="msk-upgrade-stop-reassignment"></a>

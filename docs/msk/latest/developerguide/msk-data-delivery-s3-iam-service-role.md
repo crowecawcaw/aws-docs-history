@@ -57,11 +57,7 @@ Use the `aws:SourceArn` and `aws:SourceAccount` conditions to prevent confused d
             "Sid": "DeliveryBucketWrite",
             "Effect": "Allow",
             "Action": [
-                "s3:UploadPart",
-                "s3:CompleteMultipartUpload",
-                "s3:CreateMultipartUpload",
                 "s3:PutObject",
-                "s3:ListMultipartUploads",
                 "s3:ListMultipartUploadParts"
             ],
             "Resource": [
@@ -95,11 +91,11 @@ Use the `aws:SourceArn` and `aws:SourceAccount` conditions to prevent confused d
                 "kms:GenerateDataKey"
             ],
             "Resource": [
-                "arn:aws:kms:REGION:ACCOUNT_ID:key/KEY_ID"
+                "arn:aws:kms:{{us-east-1}}:{{111122223333}}:key/KEY_ID"
             ],
             "Condition": {
                 "StringEquals": {
-                    "kms:ViaService": "s3.REGION.amazonaws.com"
+                    "kms:ViaService": "s3.{{us-east-1}}.amazonaws.com"
                 },
                 "StringLike": {
                     "kms:EncryptionContext:aws:s3:arn": "arn:aws:s3:::BUCKET_NAME/PREFIX*"

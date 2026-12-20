@@ -7,7 +7,17 @@ After you validate your applications on Express brokers, complete the upgrade by
 For more information, see [Monitor and validate the upgrade](msk-upgrade-monitor-validate.md).
 
 **Important**  
-Completing the upgrade is final. After Amazon MSK decommissions your Standard brokers, you can't move topics back to Standard brokers on this cluster. To return to Standard brokers, you must create a new cluster and migrate to it using [Amazon MSK Replicator](msk-replicator.md). Make sure all topics, including internal topics, are on Express brokers and your applications are performing as expected before you complete the upgrade.
+Completing the upgrade is final. After Amazon MSK decommissions your Standard brokers, you can't move topics back to Standard brokers on this cluster. To return to Standard brokers, you must create a new cluster and migrate to it using [Amazon MSK Replicator](msk-replicator.md). Make sure all of your topics, including internal topics such as `__consumer_offsets`, are on Express brokers. Also confirm that your applications are performing as expected.
+
+**Note**  
+Amazon MSK manages the following internal topics:  
+`__amazon_msk_canary`
+`__amazon_msk_canary_state`
+`__amazon_msk_rebalance_monitoring`
+`__amazon_msk_partition_metric_sample`
+`__amazon_msk_broker_metric_sample`
+You don't need to move these topics, and they can remain on Standard brokers until you complete the upgrade. `StartTopicReassignment` doesn't include them. When you complete the upgrade, Amazon MSK moves them to Express brokers before it decommissions the Standard brokers.  
+Move internal topics that aren't in this list to Express brokers before you complete the upgrade, even when their names start with `__amazon_msk_`. This includes the `__amazon_msk_connect_*` topics that Amazon MSK Connect creates for your connectors.
 
 **Topics**
 + [Complete the upgrade using the AWS Management Console](#msk-upgrade-complete-console)
@@ -23,7 +33,7 @@ Completing the upgrade is final. After Amazon MSK decommissions your Standard br
 
 1. Choose the MSK cluster you are upgrading.
 
-1. On the cluster details page, verify that all topics, including internal topics, have moved to Express brokers.
+1. On the cluster details page, verify that all of your topics, including internal topics such as `__consumer_offsets`, have moved to Express brokers. The internal topics that Amazon MSK manages can still be on Standard brokers.
 
 1. Choose **Complete upgrade**. Amazon MSK decommissions the Standard brokers from the cluster.
 
@@ -42,6 +52,8 @@ aws kafka describe-cluster-v2 \
     --output text
 ```
 
+Before you run the next command, move all of your topics to Express brokers. This includes internal topics such as `__consumer_offsets`. You don't need to move the internal topics that Amazon MSK manages, because Amazon MSK moves them for you.
+
 Then decommission Standard brokers by calling `UpdateBrokerType` specifying only the Express broker instance type.
 
 ```
@@ -51,9 +63,6 @@ aws kafka update-broker-type \
     --current-version {{Current-Cluster-Version}} \
     --target-instance-type express.m7g.large
 ```
-
-**Note**  
-If any topics, including internal topics, remain on Standard brokers, the command fails. Move all topics to Express brokers before you complete the upgrade.
 
 ## Full rollback to Standard brokers
 <a name="msk-upgrade-complete-rollback"></a>
