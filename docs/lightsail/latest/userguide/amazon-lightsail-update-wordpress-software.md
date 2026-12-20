@@ -211,7 +211,31 @@ rm /var/www/html/.maintenance
 ### An update broke your website
 <a name="update-wordpress-troubleshoot-broken-update"></a>
 
-Restore your instance from the snapshot that you created in [Step 1](#update-wordpress-step-1-backup). For more information, see [Create Lightsail instances from snapshots](lightsail-how-to-create-instance-from-snapshot.md). Then identify the incompatible theme or plugin by testing the update on a non-production copy of your instance.
+If your website displays "There has been a critical error on this website" after a plugin or theme update, connect to your instance by using the browser-based SSH client in the Lightsail console, or by using your own SSH client. If the update was for a plugin, run the following command to list the plugins that are active on your instance:
+
+```bash
+wp plugin list --status=active --skip-plugins
+```
+
+Then run the following command to deactivate the plugin that you updated:
+
+```bash
+wp plugin deactivate {{plugin-name}} --skip-plugins
+```
+
+If the update was for a theme, run the following command to list the themes that are installed on your instance:
+
+```bash
+wp theme list --skip-themes
+```
+
+Then run the following command to switch to a different installed theme, such as a default WordPress theme:
+
+```bash
+wp theme activate {{theme-name}} --skip-themes
+```
+
+Alternatively, restore your instance from the snapshot that you created in [Step 1](#update-wordpress-step-1-backup). For more information, see [Create Lightsail instances from snapshots](lightsail-how-to-create-instance-from-snapshot.md). Then identify the incompatible theme or plugin by testing the update on a non-production copy of your instance.
 
 ### Plugin or theme updates fail with "Could not move the old version to the upgrade-temp-backup directory"
 <a name="update-wordpress-troubleshoot-temp-backup"></a>
@@ -229,7 +253,7 @@ The update fails safely: your website continues to run the old plugin or theme v
 ### The one-click update fails with a file permissions error
 <a name="update-wordpress-troubleshoot-permissions"></a>
 
-The dashboard update runs as the web server user, which requires group write access to the WordPress files. This typically happens after you upload plugin, theme, or other files manually over SSH or SFTP, which creates files without group write permission. Connect to your instance by using SSH and restore the ownership and permissions that the blueprint uses:
+The dashboard update runs as the web server user, which requires group write access to the WordPress files. This typically happens after you upload plugin, theme, or other files manually over SSH or SFTP, which creates files without group write permission. Connect to your instance by using SSH. Then, run the following shell commands to set the ownership and permissions for the WordPress blueprint:
 
 ```bash
 sudo chown -R admin:www-data /var/www/html/wp-content
