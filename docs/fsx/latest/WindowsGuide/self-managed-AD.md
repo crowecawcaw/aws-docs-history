@@ -74,8 +74,10 @@ Do not move, disable, or delete the computer objects that Amazon FSx creates in 
 
 You can validate your Active Directory configuration, including testing connectivity of multiple domain controllers, using the [Amazon FSx Active Directory Validation tool](validate-ad-config.md). To limit the number of domain controllers that require connectivity, you can also build a trust relationship between your on-premise domain controllers and AWS Managed Microsoft AD. For more information, see [Using a resource forest isolation model](fsx-aws-managed-ad.md#using-a-rfim).
 
-**Important**  
-Amazon FSx only registers the DNS records for a file system if you are using Microsoft DNS as the default DNS service. If you are using a third-party DNS, you will need to manually set up DNS record entries for your file system after you create it.
+**Important: DNS requirements**  
+Amazon FSx only registers the DNS records for a file system if you are using Microsoft DNS as the default DNS service. If you are using a third-party DNS, you will need to manually set up DNS record entries for your file system after you create it. To find the IP addresses to use, see [Getting the correct file system IP addresses to use for manual DNS entries](file-system-ip-addresses-for-dns.md).  
+Whether you use Microsoft DNS or a third-party DNS, make sure your file system can always reach the DNS servers for your Active Directory domain. The DNS entries for your file system must be A records (or AAAA records for IPv6 addresses) that point to the IP addresses of the file system. These entries must remain in place.  
+If your DNS servers don't respond, or if these entries are missing or incorrect, your file system may become unavailable.
 
 ### Network configurations
 <a name="network-configs"></a>
