@@ -397,6 +397,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   StartAutonomousDatabaseRefresh  **
+  - **IAM action:**  [odb:StartAutonomousDatabaseRefresh](#list_odb-action-StartAutonomousDatabaseRefresh) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   StartDbNode  **
   - **IAM action:**  [odb:StartDbNode](#list_odb-action-StartDbNode) 
   - **Condition key:** 

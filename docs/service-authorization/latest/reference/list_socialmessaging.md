@@ -77,6 +77,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   DeleteWhatsAppUsername  **
+  - **IAM action:**  [social-messaging:DeleteWhatsAppUsername](#list_socialmessaging-action-DeleteWhatsAppUsername) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   DeprecateWhatsAppFlow  **
   - **IAM action:**  [social-messaging:DeprecateWhatsAppFlow](#list_socialmessaging-action-DeprecateWhatsAppFlow) 
   - **Condition key:** 
@@ -173,6 +179,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** List
 
+- **   ListWhatsAppUsernameSuggestions  **
+  - **IAM action:**  [social-messaging:ListWhatsAppUsernameSuggestions](#list_socialmessaging-action-ListWhatsAppUsernameSuggestions) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   PostWhatsAppMessageMedia  **
   - **IAM action:**  [social-messaging:PostWhatsAppMessageMedia](#list_socialmessaging-action-PostWhatsAppMessageMedia) 
   - **Condition key:** 
@@ -249,6 +261,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   UpdateWhatsAppUsername  **
+  - **IAM action:**  [social-messaging:UpdateWhatsAppUsername](#list_socialmessaging-action-UpdateWhatsAppUsername) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 
 
 ## Actions defined by AWS End User Messaging Social
@@ -310,6 +328,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [DeleteWhatsAppMessageTemplate](https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_DeleteWhatsAppMessageTemplate.html)  **
   - **Description:** Grants permission to delete a WhatsApp message template
   - **Resource types (\*required):** [waba\*](#list_socialmessaging-resource-waba)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_socialmessaging-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteWhatsAppUsername](https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_DeleteWhatsAppUsername.html)  **
+  - **Description:** Grants permission to delete the username of a WhatsApp phone number
+  - **Resource types (\*required):** [phone-number-id\*](#list_socialmessaging-resource-phone-number-id)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_socialmessaging-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
@@ -409,6 +433,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_socialmessaging-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
+- **   [ListWhatsAppUsernameSuggestions](https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_ListWhatsAppUsernameSuggestions.html)  **
+  - **Description:** Grants permission to list the usernames suggested for a WhatsApp phone number
+  - **Resource types (\*required):** [phone-number-id\*](#list_socialmessaging-resource-phone-number-id)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_socialmessaging-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
 - **   [PostWhatsAppMessageMedia](https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_PostWhatsAppMessageMedia.html)  **
   - **Description:** Grants permission to upload a media object to WhatsApp
   - **Resource types (\*required):** [phone-number-id\*](#list_socialmessaging-resource-phone-number-id)
@@ -484,6 +514,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [UpdateWhatsAppMessageTemplate](https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_UpdateWhatsAppMessageTemplate.html)  **
   - **Description:** Grants permission to update a WhatsApp message template
   - **Resource types (\*required):** [waba\*](#list_socialmessaging-resource-waba)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_socialmessaging-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [UpdateWhatsAppUsername](https://docs.aws.amazon.com/social-messaging/latest/APIReference/API_UpdateWhatsAppUsername.html)  **
+  - **Description:** Grants permission to set or change the username of a WhatsApp phone number
+  - **Resource types (\*required):** [phone-number-id\*](#list_socialmessaging-resource-phone-number-id)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_socialmessaging-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 

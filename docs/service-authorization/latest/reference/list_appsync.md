@@ -489,14 +489,14 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [CreateApiCache](https://docs.aws.amazon.com/appsync/latest/APIReference/API_CreateApiCache.html)  **
   - **Description:** Grants permission to create an API cache in AppSync
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [CreateApiKey](https://docs.aws.amazon.com/appsync/latest/APIReference/API_CreateApiKey.html)  **
   - **Description:** Grants permission to create a unique key that you can distribute to clients who are executing your API
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [api\*](#list_appsync-resource-api) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [CreateChannelNamespace](https://docs.aws.amazon.com/appsync/latest/APIReference/API_CreateChannelNamespace.html)  **
@@ -507,7 +507,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [CreateDataSource](https://docs.aws.amazon.com/appsync/latest/APIReference/API_CreateDataSource.html)  **
   - **Description:** Grants permission to create a data source
-  - **Resource types (\*required):** 
+  - **Resource types (\*required):** [datasource\*](#list_appsync-resource-datasource)
   - **Condition keys:**  
   - **Access level:** Write
 
@@ -519,7 +519,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [CreateFunction](https://docs.aws.amazon.com/appsync/latest/APIReference/API_CreateFunction.html)  **
   - **Description:** Grants permission to create a new function
-  - **Resource types (\*required):** 
+  - **Resource types (\*required):** [function\*](#list_appsync-resource-function)
   - **Condition keys:**  
   - **Access level:** Write
 
@@ -531,14 +531,14 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [CreateResolver](https://docs.aws.amazon.com/appsync/latest/APIReference/API_CreateResolver.html)  **
   - **Description:** Grants permission to create a resolver. A resolver converts incoming requests into a format that a data source can understand, and converts the data source's responses into GraphQL
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [CreateType](https://docs.aws.amazon.com/appsync/latest/APIReference/API_CreateType.html)  **
   - **Description:** Grants permission to create a type
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [DeleteApi](https://docs.aws.amazon.com/appsync/latest/APIReference/API_DeleteApi.html)  **
@@ -549,14 +549,14 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [DeleteApiCache](https://docs.aws.amazon.com/appsync/latest/APIReference/API_DeleteApiCache.html)  **
   - **Description:** Grants permission to delete an API cache in AppSync
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [DeleteApiKey](https://docs.aws.amazon.com/appsync/latest/APIReference/API_DeleteApiKey.html)  **
   - **Description:** Grants permission to delete an API key
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [api\*](#list_appsync-resource-api) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [DeleteChannelNamespace](https://docs.aws.amazon.com/appsync/latest/APIReference/API_DeleteChannelNamespace.html)  **
@@ -567,7 +567,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [DeleteDataSource](https://docs.aws.amazon.com/appsync/latest/APIReference/API_DeleteDataSource.html)  **
   - **Description:** Grants permission to delete a data source
-  - **Resource types (\*required):** 
+  - **Resource types (\*required):** [datasource\*](#list_appsync-resource-datasource)
   - **Condition keys:**  
   - **Access level:** Write
 
@@ -579,7 +579,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [DeleteFunction](https://docs.aws.amazon.com/appsync/latest/APIReference/API_DeleteFunction.html)  **
   - **Description:** Grants permission to delete a function
-  - **Resource types (\*required):** 
+  - **Resource types (\*required):** [function\*](#list_appsync-resource-function)
   - **Condition keys:**  
   - **Access level:** Write
 
@@ -591,14 +591,14 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [DeleteResolver](https://docs.aws.amazon.com/appsync/latest/APIReference/API_DeleteResolver.html)  **
   - **Description:** Grants permission to delete a resolver
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [DeleteType](https://docs.aws.amazon.com/appsync/latest/APIReference/API_DeleteType.html)  **
   - **Description:** Grants permission to delete a type
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [DisassociateApi](https://docs.aws.amazon.com/appsync/latest/APIReference/API_DisassociateApi.html)  **
@@ -651,8 +651,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [FlushApiCache](https://docs.aws.amazon.com/appsync/latest/APIReference/API_FlushApiCache.html)  **
   - **Description:** Grants permission to flush an API cache in AppSync
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [GetApi](https://docs.aws.amazon.com/appsync/latest/APIReference/API_GetApi.html)  **
@@ -669,8 +669,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [GetApiCache](https://docs.aws.amazon.com/appsync/latest/APIReference/API_GetApiCache.html)  **
   - **Description:** Grants permission to read information about an API cache in AppSync
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [GetChannelNamespace](https://docs.aws.amazon.com/appsync/latest/APIReference/API_GetChannelNamespace.html)  **
@@ -681,7 +681,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [GetDataSource](https://docs.aws.amazon.com/appsync/latest/APIReference/API_GetDataSource.html)  **
   - **Description:** Grants permission to retrieve a data source
-  - **Resource types (\*required):** 
+  - **Resource types (\*required):** [datasource\*](#list_appsync-resource-datasource)
   - **Condition keys:**  
   - **Access level:** Read
 
@@ -699,7 +699,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [GetFunction](https://docs.aws.amazon.com/appsync/latest/APIReference/API_GetFunction.html)  **
   - **Description:** Grants permission to retrieve a function
-  - **Resource types (\*required):** 
+  - **Resource types (\*required):** [function\*](#list_appsync-resource-function)
   - **Condition keys:**  
   - **Access level:** Read
 
@@ -711,26 +711,26 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [GetGraphqlApiEnvironmentVariables](https://docs.aws.amazon.com/appsync/latest/APIReference/API_GetGraphqlApiEnvironmentVariables.html)  **
   - **Description:** Grants permission to retrieve the environment variables for a GraphQL API
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [GetIntrospectionSchema](https://docs.aws.amazon.com/appsync/latest/APIReference/API_GetIntrospectionSchema.html)  **
   - **Description:** Grants permission to retrieve the introspection schema for a GraphQL API
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [GetResolver](https://docs.aws.amazon.com/appsync/latest/APIReference/API_GetResolver.html)  **
   - **Description:** Grants permission to retrieve a resolver
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [GetSchemaCreationStatus](https://docs.aws.amazon.com/appsync/latest/APIReference/API_GetSchemaCreationStatus.html)  **
   - **Description:** Grants permission to retrieve the current status of a schema creation operation
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [GetSourceApiAssociation](https://docs.aws.amazon.com/appsync/latest/APIReference/API_GetSourceApiAssociation.html)  **
@@ -741,14 +741,14 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [GetType](https://docs.aws.amazon.com/appsync/latest/APIReference/API_GetType.html)  **
   - **Description:** Grants permission to retrieve a type
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [ListApiKeys](https://docs.aws.amazon.com/appsync/latest/APIReference/API_ListApiKeys.html)  **
   - **Description:** Grants permission to list the API keys for a given API
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [api\*](#list_appsync-resource-api) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListApis](https://docs.aws.amazon.com/appsync/latest/APIReference/API_ListApis.html)  **
@@ -765,8 +765,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [ListDataSources](https://docs.aws.amazon.com/appsync/latest/APIReference/API_ListDataSources.html)  **
   - **Description:** Grants permission to list the data sources for a given API
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListDomainNames](https://docs.aws.amazon.com/appsync/latest/APIReference/API_ListDomainNames.html)  **
@@ -777,8 +777,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [ListFunctions](https://docs.aws.amazon.com/appsync/latest/APIReference/API_ListFunctions.html)  **
   - **Description:** Grants permission to list the functions for a given API
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListGraphqlApis](https://docs.aws.amazon.com/appsync/latest/APIReference/API_ListGraphqlApis.html)  **
@@ -789,14 +789,14 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [ListResolvers](https://docs.aws.amazon.com/appsync/latest/APIReference/API_ListResolvers.html)  **
   - **Description:** Grants permission to list the resolvers for a given API and type
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListResolversByFunction](https://docs.aws.amazon.com/appsync/latest/APIReference/API_ListResolversByFunction.html)  **
   - **Description:** Grants permission to list the resolvers that are associated with a specific function
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListSourceApiAssociations](https://docs.aws.amazon.com/appsync/latest/APIReference/API_ListSourceApiAssociations.html)  **
@@ -815,8 +815,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [ListTypes](https://docs.aws.amazon.com/appsync/latest/APIReference/API_ListTypes.html)  **
   - **Description:** Grants permission to list the types for a given API
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListTypesByAssociation](https://docs.aws.amazon.com/appsync/latest/APIReference/API_ListTypesByAssociation.html)  **
@@ -827,8 +827,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [PutGraphqlApiEnvironmentVariables](https://docs.aws.amazon.com/appsync/latest/APIReference/API_PutGraphqlApiEnvironmentVariables.html)  **
   - **Description:** Grants permission to update the environment variables for a GraphQL API
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [SetWebACL](https://docs.aws.amazon.com/appsync/latest/devguide/WAF-Integration.html)  **
@@ -845,8 +845,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [StartSchemaCreation](https://docs.aws.amazon.com/appsync/latest/APIReference/API_StartSchemaCreation.html)  **
   - **Description:** Grants permission to add a new schema to your GraphQL API. This operation is asynchronous - GetSchemaCreationStatus can show when it has completed
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [StartSchemaMerge](https://docs.aws.amazon.com/appsync/latest/APIReference/API_StartSchemaMerge.html)  **
@@ -879,14 +879,14 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [UpdateApiCache](https://docs.aws.amazon.com/appsync/latest/APIReference/API_UpdateApiCache.html)  **
   - **Description:** Grants permission to update an API cache in AppSync
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [UpdateApiKey](https://docs.aws.amazon.com/appsync/latest/APIReference/API_UpdateApiKey.html)  **
   - **Description:** Grants permission to update an API key for a given API
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [api\*](#list_appsync-resource-api) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [UpdateChannelNamespace](https://docs.aws.amazon.com/appsync/latest/APIReference/API_UpdateChannelNamespace.html)  **
@@ -897,7 +897,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [UpdateDataSource](https://docs.aws.amazon.com/appsync/latest/APIReference/API_UpdateDataSource.html)  **
   - **Description:** Grants permission to update a data source
-  - **Resource types (\*required):** 
+  - **Resource types (\*required):** [datasource\*](#list_appsync-resource-datasource)
   - **Condition keys:**  
   - **Access level:** Write
 
@@ -909,7 +909,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [UpdateFunction](https://docs.aws.amazon.com/appsync/latest/APIReference/API_UpdateFunction.html)  **
   - **Description:** Grants permission to update an existing function
-  - **Resource types (\*required):** 
+  - **Resource types (\*required):** [function\*](#list_appsync-resource-function)
   - **Condition keys:**  
   - **Access level:** Write
 
@@ -921,8 +921,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [UpdateResolver](https://docs.aws.amazon.com/appsync/latest/APIReference/API_UpdateResolver.html)  **
   - **Description:** Grants permission to update a resolver
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [UpdateSourceApiAssociation](https://docs.aws.amazon.com/appsync/latest/APIReference/API_UpdateSourceApiAssociation.html)  **
@@ -933,8 +933,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [UpdateType](https://docs.aws.amazon.com/appsync/latest/APIReference/API_UpdateType.html)  **
   - **Description:** Grants permission to update a type
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [graphqlapi\*](#list_appsync-resource-graphqlapi)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_appsync-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 

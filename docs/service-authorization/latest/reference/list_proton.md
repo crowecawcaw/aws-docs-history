@@ -89,12 +89,6 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [proton:CreateServiceInstance](#list_proton-action-CreateServiceInstance)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [proton:TagResource](#list_proton-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
-- **   CreateServiceSyncConfig  **
-  - **IAM action:**  [proton:CreateServiceSyncConfig](#list_proton-action-CreateServiceSyncConfig) 
-  - **Condition key:** 
-  - **Possible value(s):** 
-  - **Access level:** Write
-
 - **   CreateServiceTemplate  **
   - **IAM action:**  [proton:CreateServiceTemplate](#list_proton-action-CreateServiceTemplate)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [proton:TagResource](#list_proton-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write

@@ -251,6 +251,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   DeletePipelineExecutionArtifacts  **
+  - **IAM action:**  [iotsitewise:DeletePipelineExecutionArtifacts](#list_iotsitewise-action-DeletePipelineExecutionArtifacts) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   DeletePortal  **
   - **IAM action:**  [iotsitewise:DeletePortal](#list_iotsitewise-action-DeletePortal) 
   - **Condition key:** 
@@ -771,6 +777,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [iotsitewise:PutStorageConfiguration](#list_iotsitewise-action-PutStorageConfiguration)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** iotsitewise.amazonaws.com / **Access level:** Write
 
+- **   RedrivePipelineExecution  **
+  - **IAM action:**  [iotsitewise:RedrivePipelineExecution](#list_iotsitewise-action-RedrivePipelineExecution) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   StartPipelineExecution  **
   - **IAM action:**  [iotsitewise:StartPipelineExecution](#list_iotsitewise-action-StartPipelineExecution) 
   - **Condition key:** 
@@ -1142,6 +1154,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [DeletePipeline](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_DeletePipeline.html)  **
   - **Description:** Grants permission to delete a pipeline definition from a workspace
+  - **Resource types (\*required):** [pipeline\*](#list_iotsitewise-resource-pipeline)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iotsitewise-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeletePipelineExecutionArtifacts](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_DeletePipelineExecutionArtifacts.html)  **
+  - **Description:** Grants permission to delete the retained artifacts of a failed pipeline execution in a workspace
   - **Resource types (\*required):** [pipeline\*](#list_iotsitewise-resource-pipeline)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iotsitewise-aws_ResourceTag___TagKey_)
   - **Access level:** Write
@@ -1680,6 +1698,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to configure storage settings for the AWS account
   - **Resource types (\*required):** 
   - **Condition keys:**  
+  - **Access level:** Write
+
+- **   [RedrivePipelineExecution](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_RedrivePipelineExecution.html)  **
+  - **Description:** Grants permission to re-run the failed compute nodes of a pipeline execution in a workspace
+  - **Resource types (\*required):** [pipeline\*](#list_iotsitewise-resource-pipeline)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_iotsitewise-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [StartPipelineExecution](https://docs.aws.amazon.com/iot-sitewise/latest/APIReference/API_StartPipelineExecution.html)  **

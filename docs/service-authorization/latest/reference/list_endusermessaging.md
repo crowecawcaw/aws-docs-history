@@ -5,9 +5,9 @@
 AWS End User Messaging (service prefix: `end-user-messaging`) provides the following service-specific operations, resources, actions, and condition keys for use in IAM permission policies.
 
 References:
-+ Learn how to [configure this service](https://docs.aws.amazon.com/end-user-messaging/latest/userguide/what-is-service.html).
++ Learn how to [configure this service](https://docs.aws.amazon.com/end-user-messaging/latest/userguide/overview.html).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/Welcome.html).
-+ Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/IAM/end-user-messaging/latest/userguide/security-iam.html) permission policies.
++ Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/end-user-messaging/latest/userguide/security-iam.html) permission policies.
 + View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/end-user-messaging/end-user-messaging.json) for this service.
 
 **Topics**
@@ -22,6 +22,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 
 
+
+- **   [CreateAgreementAcceptance](https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_CreateAgreementAcceptance.html)  **
+  - **Description:** Grants permission to accept an agreement
+  - **Resource types (\*required):** 
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_endusermessaging-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_endusermessaging-aws_TagKeys)
+  - **Access level:** Write
 
 - **   [CreateBrandProfile](https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_CreateBrandProfile.html)  **
   - **Description:** Grants permission to create a brand profile
@@ -53,6 +59,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_endusermessaging-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [DeleteAgreementAcceptance](https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_DeleteAgreementAcceptance.html)  **
+  - **Description:** Grants permission to delete an agreement acceptance
+  - **Resource types (\*required):** [agreement-acceptance\*](#list_endusermessaging-resource-agreement-acceptance)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_endusermessaging-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [DeleteBrandProfile](https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_DeleteBrandProfile.html)  **
   - **Description:** Grants permission to delete a brand profile
   - **Resource types (\*required):** [brand-profile\*](#list_endusermessaging-resource-brand-profile)
@@ -70,6 +82,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [notify-code-configuration\*](#list_endusermessaging-resource-notify-code-configuration)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_endusermessaging-aws_ResourceTag___TagKey_)
   - **Access level:** Write
+
+- **   [GetAgreement](https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_GetAgreement.html)  **
+  - **Description:** Grants permission to get an agreement
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
+
+- **   [GetAgreementAcceptance](https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_GetAgreementAcceptance.html)  **
+  - **Description:** Grants permission to get an agreement acceptance
+  - **Resource types (\*required):** [agreement-acceptance\*](#list_endusermessaging-resource-agreement-acceptance)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_endusermessaging-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
 
 - **   [GetBrandProfile](https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_GetBrandProfile.html)  **
   - **Description:** Grants permission to get a brand profile
@@ -94,6 +118,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [notify-code-configuration\*](#list_endusermessaging-resource-notify-code-configuration)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_endusermessaging-aws_ResourceTag___TagKey_)
   - **Access level:** Read
+
+- **   [ListAgreementAcceptances](https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_ListAgreementAcceptances.html)  **
+  - **Description:** Grants permission to list agreement acceptances
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
+
+- **   [ListAgreements](https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_ListAgreements.html)  **
+  - **Description:** Grants permission to list agreements
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
 
 - **   [ListBrandProfileAttributes](https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_ListBrandProfileAttributes.html)  **
   - **Description:** Grants permission to list the attributes for a brand profile
@@ -127,6 +163,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [ListTagsForResource](https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_ListTagsForResource.html)  **
   - **Description:** Grants permission to list tags for a resource
+  - **Resource types (\*required):** [agreement-acceptance](#list_endusermessaging-resource-agreement-acceptance) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_endusermessaging-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [brand-profile](#list_endusermessaging-resource-brand-profile) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_endusermessaging-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [notify-code-configuration](#list_endusermessaging-resource-notify-code-configuration) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_endusermessaging-aws_ResourceTag___TagKey_)
   - **Access level:** Read
@@ -139,15 +176,23 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [TagResource](https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_TagResource.html)  **
   - **Description:** Grants permission to tag a resource
+  - **Resource types (\*required):** [agreement-acceptance](#list_endusermessaging-resource-agreement-acceptance) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_endusermessaging-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_endusermessaging-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_endusermessaging-aws_TagKeys)
   - **Resource types (\*required):** [brand-profile](#list_endusermessaging-resource-brand-profile) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_endusermessaging-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_endusermessaging-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_endusermessaging-aws_TagKeys)
   - **Resource types (\*required):** [notify-code-configuration](#list_endusermessaging-resource-notify-code-configuration) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_endusermessaging-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_endusermessaging-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_endusermessaging-aws_TagKeys)
   - **Access level:** Tagging, Write
 
 - **   [UntagResource](https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_UntagResource.html)  **
   - **Description:** Grants permission to untag a resource
+  - **Resource types (\*required):** [agreement-acceptance](#list_endusermessaging-resource-agreement-acceptance) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_endusermessaging-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_endusermessaging-aws_TagKeys)
   - **Resource types (\*required):** [brand-profile](#list_endusermessaging-resource-brand-profile) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_endusermessaging-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_endusermessaging-aws_TagKeys)
   - **Resource types (\*required):** [notify-code-configuration](#list_endusermessaging-resource-notify-code-configuration) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_endusermessaging-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_endusermessaging-aws_TagKeys)
   - **Access level:** Tagging, Write
+
+- **   [UpdateAgreementAcceptance](https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_UpdateAgreementAcceptance.html)  **
+  - **Description:** Grants permission to update an agreement acceptance
+  - **Resource types (\*required):** [agreement-acceptance\*](#list_endusermessaging-resource-agreement-acceptance)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_endusermessaging-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
 
 - **   [UpdateBrandProfile](https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_UpdateBrandProfile.html)  **
   - **Description:** Grants permission to update a brand profile
@@ -196,6 +241,7 @@ The following resource types are defined by this service and can be used in the 
 
 | Resource types | ARN | Condition keys | 
 | --- | --- | --- | 
+|  [agreement-acceptance](https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_AgreementAcceptance.html)  | arn:${Partition}:end-user-messaging::${Account}:agreement-acceptance/${ResourceId} | [aws:ResourceTag/${TagKey}](#list_endusermessaging-aws_ResourceTag___TagKey_) | 
 |  [brand-profile](https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_BrandProfileInfo.html)  | arn:${Partition}:end-user-messaging:${Region}:${Account}:brand-profile/${ResourceId} | [aws:ResourceTag/${TagKey}](#list_endusermessaging-aws_ResourceTag___TagKey_) | 
 |  [notify-code-configuration](https://docs.aws.amazon.com/end-user-messaging/latest/APIReference/API_NotifyCodeConfiguration.html)  | arn:${Partition}:end-user-messaging:${Region}:${Account}:notify-code-configuration/${ResourceId} | [aws:ResourceTag/${TagKey}](#list_endusermessaging-aws_ResourceTag___TagKey_) | 
 

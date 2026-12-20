@@ -1451,6 +1451,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   TestRequestAuthorizationPolicies  **
+  - **SDK client:** iam-toolbox
+  - **IAM action:**  [iam:TestRequestAuthorizationPolicies](#list_iam-action-TestRequestAuthorizationPolicies) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 
 
 ## Actions defined by AWS Identity and Access Management (IAM)
@@ -2593,6 +2600,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [workload-identity-template\*](#list_iam-resource-workload-identity-template)
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_iam-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_iam-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_iam-aws_TagKeys)<br />[iam:WorkloadIdentityPathPrefix](#list_iam-iam_WorkloadIdentityPathPrefix)<br />[iam:WorkloadIdentityResourceScope](#list_iam-iam_WorkloadIdentityResourceScope)
   - **Access level:** Tagging, Write
+
+- **   [TestRequestAuthorizationPolicies](https://docs.aws.amazon.com/iam-toolbox/latest/APIReference/API_TestRequestAuthorizationPolicies.html)  **
+  - **Description:** Grants permission to test how replacement policies would affect the authorization outcome of a captured access denied request
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Read
 
 - **   [UntagInstanceProfile](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UntagInstanceProfile.html)  **
   - **Description:** Grants permission to remove the specified tags from the instance profile

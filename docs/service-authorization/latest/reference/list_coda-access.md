@@ -11,9 +11,26 @@ References:
 + View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/coda-access/coda-access.json) for this service.
 
 **Topics**
++ [API operations defined by AWS IAM CODA Access](#list_coda-access-operations)
 + [Actions defined by AWS IAM CODA Access](#list_coda-access-actions-as-permissions)
 + [Resource types defined by AWS IAM CODA Access](#list_coda-access-resources-for-iam-policies)
 + [Condition keys for AWS IAM CODA Access](#list_coda-access-policy-keys)
+
+## API operations defined by AWS IAM CODA Access
+<a name="list_coda-access-operations"></a>
+
+The following table maps API operations to the IAM actions they authorize. Only condition keys that have static values for the given API and action are listed; for the full set of condition keys supported by each action, see the [Actions table](#list_coda-access-actions-as-permissions).
+
+
+
+
+- **   IssueGrantContext  **
+  - **IAM action:**  [coda-access:IssueGrantContext](#list_coda-access-action-IssueGrantContext) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+
 
 ## Actions defined by AWS IAM CODA Access
 <a name="list_coda-access-actions-as-permissions"></a>

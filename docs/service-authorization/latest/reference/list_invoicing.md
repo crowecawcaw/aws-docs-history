@@ -198,7 +198,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [GetInvoicePDF](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_invoicing_GetInvoicePDF.html)  **
   - **Description:** Grants permission to get downloadable Invoice document pre-signed URL with supplemental documents
   - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Condition keys:** [invoicing:ContractId](#list_invoicing-invoicing_ContractId)
   - **Access level:** Read
 
 - **   [GetInvoiceUnit](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_invoicing_GetInvoiceUnit.html)  **
@@ -213,10 +213,16 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** Read
 
+- **   [ListInvoiceLineItems](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_invoicing_ListInvoiceLineItems.html)  **
+  - **Description:** Grants permission to list the line items of an invoice for your account or linked account
+  - **Resource types (\*required):** 
+  - **Condition keys:** [invoicing:ContractId](#list_invoicing-invoicing_ContractId)
+  - **Access level:** Read
+
 - **   [ListInvoiceSummaries](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_invoicing_ListInvoiceSummaries.html)  **
   - **Description:** Grants permission to get Invoice summary information for your account or linked account
   - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Condition keys:** [invoicing:ContractId](#list_invoicing-invoicing_ContractId)
   - **Access level:** Read
 
 - **   [ListInvoiceUnits](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_invoicing_ListInvoiceUnits.html)  **
@@ -332,3 +338,4 @@ AWS Invoicing Service defines the following condition keys that can be used in t
 |   [aws:RequestTag/${TagKey}](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag)  | Filters access by allowed set of values for each of the tags | String | 
 |   [aws:ResourceTag/${TagKey}](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag)  | Filters access by tag-value associated with the resource | String | 
 |   [aws:TagKeys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys)  | Filters access by presence of mandatory tags in the request | ArrayOfString | 
+|   [invoicing:ContractId](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/security_iam_id-based-policy-examples.html#billing-permissions-ref)  | Filters access by the contract ID associated with the request | String | 

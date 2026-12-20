@@ -741,6 +741,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   UpdateSecurityHubV2  **
+  - **IAM action:**  [securityhub:UpdateSecurityHubV2](#list_securityhub-action-UpdateSecurityHubV2) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   UpdateStandardsControl  **
   - **IAM action:**  [securityhub:UpdateStandardsControl](#list_securityhub-action-UpdateStandardsControl) 
   - **Condition key:** 
@@ -907,6 +913,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [CreateProviderDeployment](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_CreateProviderDeployment.html)  **
+  - **Description:** Grants permission to create a provider deployment
+  - **Resource types (\*required):** 
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_securityhub-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_securityhub-aws_TagKeys)
+  - **Access level:** Write
+
+- **   [CreateProviderTenant](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_CreateProviderTenant.html)  **
+  - **Description:** Grants permission to create a provider tenant
+  - **Resource types (\*required):** 
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_securityhub-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_securityhub-aws_TagKeys)
+  - **Access level:** Write
+
 - **   [CreateTicketV2](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_CreateTicketV2.html)  **
   - **Description:** Grants permission to create ticket for a selected OCSF finding
   - **Resource types (\*required):** [connectorv2](#list_securityhub-resource-connectorv2)
@@ -976,6 +994,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [DeleteMembers](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_DeleteMembers.html)  **
   - **Description:** Grants permission to delete Security Hub member accounts
   - **Resource types (\*required):** [hub](#list_securityhub-resource-hub)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteProviderDeployment](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_DeleteProviderDeployment.html)  **
+  - **Description:** Grants permission to delete a provider deployment
+  - **Resource types (\*required):** [provider-deployment\*](#list_securityhub-resource-provider-deployment)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteProviderTenant](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_DeleteProviderTenant.html)  **
+  - **Description:** Grants permission to delete a provider tenant
+  - **Resource types (\*required):** [provider-tenant\*](#list_securityhub-resource-provider-tenant)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
@@ -1219,6 +1249,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
+- **   [GetProviderDeployment](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_GetProviderDeployment.html)  **
+  - **Description:** Grants permission to retrieve details for a provider deployment
+  - **Resource types (\*required):** [provider-deployment\*](#list_securityhub-resource-provider-deployment)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetProviderTenant](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_GetProviderTenant.html)  **
+  - **Description:** Grants permission to retrieve details for a provider tenant
+  - **Resource types (\*required):** [provider-tenant\*](#list_securityhub-resource-provider-tenant)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
 - **   [GetRecommendedPolicyV2](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_GetRecommendedPolicyV2.html)  **
   - **Description:** Grants permission to retrieve policy recommendations for an OCSF finding
   - **Resource types (\*required):** [hubv2\*](#list_securityhub-resource-hubv2)
@@ -1369,6 +1411,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
+- **   [ListProviderDeployments](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_ListProviderDeployments.html)  **
+  - **Description:** Grants permission to retrieve a list of provider deployments and their metadata for the calling account
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
+
+- **   [ListProviderTenants](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_ListProviderTenants.html)  **
+  - **Description:** Grants permission to retrieve a list of provider tenants and their metadata for the calling account
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
+
 - **   [ListSecurityControlDefinitions](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_ListSecurityControlDefinitions.html)  **
   - **Description:** Grants permission to retrieve a list of security control definitions, which contain details for security controls in the current region
   - **Resource types (\*required):** 
@@ -1386,7 +1440,15 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [automation-rule](#list_securityhub-resource-automation-rule) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [configuration-policy](#list_securityhub-resource-configuration-policy) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [hub](#list_securityhub-resource-hub) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [provider-deployment](#list_securityhub-resource-provider-deployment) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [provider-tenant](#list_securityhub-resource-provider-tenant) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
   - **Access level:** Read
+
+- **   [PutProviderParameters](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_PutProviderParameters.html)  **
+  - **Description:** Grants permission to submit provider parameters for a provider provisioning signal
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** Write
 
 - **   [StartConfigurationPolicyAssociation](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_StartConfigurationPolicyAssociation.html)  **
   - **Description:** Grants permission to associate a configuration policy with a member account or organizational unit in the calling account's organization
@@ -1406,6 +1468,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [StartProviderDeployment](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_StartProviderDeployment.html)  **
+  - **Description:** Grants permission to start a provider deployment
+  - **Resource types (\*required):** [provider-deployment\*](#list_securityhub-resource-provider-deployment)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [TagResource](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_TagResource.html)  **
   - **Description:** Grants permission to add tags to a Security Hub resource
   - **Resource types (\*required):** [aggregatorv2](#list_securityhub-resource-aggregatorv2) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
@@ -1416,6 +1484,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [connectorv2](#list_securityhub-resource-connectorv2) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [hub](#list_securityhub-resource-hub) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [hubv2](#list_securityhub-resource-hubv2) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [provider-deployment](#list_securityhub-resource-provider-deployment) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [provider-tenant](#list_securityhub-resource-provider-tenant) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
   - **Access level:** Tagging, Write
 
 - **   [UntagResource](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_UntagResource.html)  **
@@ -1428,6 +1498,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [connectorv2](#list_securityhub-resource-connectorv2) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [hub](#list_securityhub-resource-hub) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [hubv2](#list_securityhub-resource-hubv2) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [provider-deployment](#list_securityhub-resource-provider-deployment) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [provider-tenant](#list_securityhub-resource-provider-tenant) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
   - **Access level:** Tagging, Write
 
 - **   [UpdateActionTarget](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_UpdateActionTarget.html)  **
@@ -1487,6 +1559,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [UpdateOrganizationConfiguration](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_UpdateOrganizationConfiguration.html)  **
   - **Description:** Grants permission to update the organization configuration for Security Hub
   - **Resource types (\*required):** [hub](#list_securityhub-resource-hub)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [UpdateProviderDeployment](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_UpdateProviderDeployment.html)  **
+  - **Description:** Grants permission to update the configuration of a provider deployment
+  - **Resource types (\*required):** [provider-deployment\*](#list_securityhub-resource-provider-deployment)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [UpdateProviderTenant](https://docs.aws.amazon.com/securityhub/1.0/APIReference/API_UpdateProviderTenant.html)  **
+  - **Description:** Grants permission to update a provider tenant
+  - **Resource types (\*required):** [provider-tenant\*](#list_securityhub-resource-provider-tenant)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
@@ -1647,6 +1731,8 @@ The following resource types are defined by this service and can be used in the 
 |  [hub](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-access.html#resources)  | arn:${Partition}:securityhub:${Region}:${Account}:hub/default | [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_) | 
 |  [hubv2](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-access.html#resources)  | arn:${Partition}:securityhub:${Region}:${Account}:hubv2/${HubV2Id} | [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_) | 
 |  [product](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-access.html#resources)  | arn:${Partition}:securityhub:${Region}:${Account}:product/${Company}/${ProductId} |   | 
+|  [provider-deployment](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-access.html#resources)  | arn:${Partition}:securityhub:${Region}:${Account}:provider-deployment/${DeploymentId} | [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_) | 
+|  [provider-tenant](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-access.html#resources)  | arn:${Partition}:securityhub:${Region}:${Account}:provider-tenant/${TenantId} | [aws:ResourceTag/${TagKey}](#list_securityhub-aws_ResourceTag___TagKey_) | 
 
 ## Condition keys for AWS Security Hub
 <a name="list_securityhub-policy-keys"></a>

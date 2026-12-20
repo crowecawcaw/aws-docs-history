@@ -254,8 +254,10 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   CreateAttachedFile  **
   - **SDK client:** connect
-  - **IAM action:**  [connect:CreateAttachedFile](#list_connect-action-CreateAttachedFile)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
-  - **IAM action:**  [connect:TagResource](#list_connect-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [connect:CreateAttachedFile](#list_connect-action-CreateAttachedFile) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
 
 - **   CreateContact  **
   - **SDK client:** connect

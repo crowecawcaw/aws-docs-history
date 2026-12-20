@@ -46,6 +46,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Permissions management, Write
 
+- **   CancelDurableExecutionJob  **
+  - **SDK client:** lambda
+  - **IAM action:**  [lambda:CancelDurableExecutionJob](#list_lambda-action-CancelDurableExecutionJob) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   CheckpointDurableExecution  **
   - **SDK client:** lambda
   - **IAM action:**  [lambda:CheckpointDurableExecution](#list_lambda-action-CheckpointDurableExecution) 
@@ -236,6 +243,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   GetDurableExecutionJob  **
+  - **SDK client:** lambda
+  - **IAM action:**  [lambda:GetDurableExecutionJob](#list_lambda-action-GetDurableExecutionJob) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   GetDurableExecutionState  **
   - **SDK client:** lambda
   - **IAM action:**  [lambda:GetDurableExecutionState](#list_lambda-action-GetDurableExecutionState) 
@@ -400,6 +414,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** List
 
+- **   ListDurableExecutionJobs  **
+  - **SDK client:** lambda
+  - **IAM action:**  [lambda:ListDurableExecutionJobs](#list_lambda-action-ListDurableExecutionJobs) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
 - **   ListDurableExecutionsByFunction  **
   - **SDK client:** lambda
   - **IAM action:**  [lambda:ListDurableExecutionsByFunction](#list_lambda-action-ListDurableExecutionsByFunction) 
@@ -555,10 +576,8 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   PutRuntimeManagementConfig  **
   - **SDK client:** lambda
-  - **IAM action:**  [lambda:PutRuntimeManagementConfig](#list_lambda-action-PutRuntimeManagementConfig) 
-  - **Condition key:** 
-  - **Possible value(s):** 
-  - **Access level:** Write
+  - **IAM action:**  [lambda:AssociateRuntimeVersion](#list_lambda-action-AssociateRuntimeVersion)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [lambda:PutRuntimeManagementConfig](#list_lambda-action-PutRuntimeManagementConfig)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   RemoveLayerVersionPermission  **
   - **SDK client:** lambda
@@ -605,6 +624,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   StopDurableExecution  **
   - **SDK client:** lambda
   - **IAM action:**  [lambda:StopDurableExecution](#list_lambda-action-StopDurableExecution) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   StopDurableExecutionsByFunction  **
+  - **SDK client:** lambda
+  - **IAM action:**  [lambda:StopDurableExecutionsByFunction](#list_lambda-action-StopDurableExecutionsByFunction) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -1159,6 +1185,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[lambda:FunctionUrlAuthType](#list_lambda-lambda_FunctionUrlAuthType)<br />[lambda:Principal](#list_lambda-lambda_Principal)
   - **Access level:** Permissions management, Write
 
+- **   [CancelDurableExecutionJob](https://docs.aws.amazon.com/lambda/latest/dg/API_CancelDurableExecutionJob.html)  **
+  - **Description:** Grants permission to cancel an in-progress job for an AWS Lambda durable function
+  - **Resource types (\*required):** [function\*](#list_lambda-resource-function)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [CheckpointDurableExecution](https://docs.aws.amazon.com/lambda/latest/dg/API_CheckpointDurableExecution.html)  **
   - **Description:** Grants permission to save the progress of an AWS Lambda durable execution
   - **Resource types (\*required):** [durable execution\*](#list_lambda-resource-durableexecution)
@@ -1442,6 +1474,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
+- **   [GetDurableExecutionJob](https://docs.aws.amazon.com/lambda/latest/dg/API_GetDurableExecutionJob.html)  **
+  - **Description:** Grants permission to get details of a job for an AWS Lambda durable function
+  - **Resource types (\*required):** [function\*](#list_lambda-resource-function)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
 - **   [GetDurableExecutionState](https://docs.aws.amazon.com/lambda/latest/dg/API_GetDurableExecutionState.html)  **
   - **Description:** Grants permission to view current state of an AWS Lambda durable execution
   - **Resource types (\*required):** [durable execution\*](#list_lambda-resource-durableexecution)
@@ -1647,8 +1685,14 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** List
 
+- **   [ListDurableExecutionJobs](https://docs.aws.amazon.com/lambda/latest/dg/API_ListDurableExecutionJobs.html)  **
+  - **Description:** Grants permission to list jobs for an AWS Lambda durable function
+  - **Resource types (\*required):** [function\*](#list_lambda-resource-function)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
+  - **Access level:** List
+
 - **   [ListDurableExecutionsByFunction](https://docs.aws.amazon.com/lambda/latest/dg/API_ListDurableExecutionsByFunction.html)  **
-  - **Description:** Grants permission to retrieve a list of AWS Lambda durable executions of an AWS Lambda function
+  - **Description:** Grants permission to retrieve a list of AWS Lambda durable executions of an AWS Lambda durable function
   - **Resource types (\*required):** [function\*](#list_lambda-resource-function)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
   - **Access level:** List
@@ -1937,6 +1981,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [StopDurableExecutionsByFunction](https://docs.aws.amazon.com/lambda/latest/dg/API_StopDurableExecutionsByFunction.html)  **
+  - **Description:** Grants permission to stop all durable executions of an AWS Lambda durable function matching the specified filters
+  - **Resource types (\*required):** [function\*](#list_lambda-resource-function)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[lambda:ExecutionStatuses](#list_lambda-lambda_ExecutionStatuses)
+  - **Access level:** Write
+
 - **   [SuspendMicrovm](https://docs.aws.amazon.com/lambda/latest/microvm-api/API_SuspendMicrovm.html)  **
   - **Description:** Grants permission to suspend an AWS Lambda MicroVM
   - **Resource types (\*required):** [microvmImage\*](#list_lambda-resource-microvmImage)
@@ -2184,6 +2234,7 @@ AWS Lambda defines the following condition keys that can be used in the `Conditi
 |   [aws:TagKeys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys)  | Filters access by the tag keys that are passed in the request | ArrayOfString | 
 |   [lambda:CodeSigningConfigArn](https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html)  | Filters access by the ARN of an AWS Lambda code signing config | ARN | 
 |   [lambda:EventSourceToken](https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html)  | Filters access by the ID from a non-AWS event source configured for the AWS Lambda function | String | 
+|   [lambda:ExecutionStatuses](https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html)  | Filters access by the statuses of the AWS Lambda durable executions specified in the request. Available during StopDurableExecutionsByFunction operation | ArrayOfString | 
 |   [lambda:FunctionArn](https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html)  | Filters access by the ARN of an AWS Lambda function | ARN | 
 |   [lambda:FunctionUrlAuthType](https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html)  | Filters access by authorization type specified in request. Available during CreateFunctionUrlConfig, UpdateFunctionUrlConfig, DeleteFunctionUrlConfig, GetFunctionUrlConfig, ListFunctionUrlConfig, AddPermission and RemovePermission operations | String | 
 |   [lambda:InvokedViaFunctionUrl](https://docs.aws.amazon.com/lambda/latest/dg/lambda-api-permissions-ref.html)  | Limits the scope of lambda:InvokeFunction action to Function URLs only. Available during AddPermission operation | Bool | 

@@ -36,7 +36,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Access level:** Write
 
 - **   [CreatePolicyStore](https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_CreatePolicyStore.html)  **
-  - **Description:** Grants permission to create a Cedar policy and save it in the specified policy store
+  - **Description:** Grants permission to create a policy store
   - **Resource types (\*required):** 
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_verifiedpermissions-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_verifiedpermissions-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_verifiedpermissions-aws_TagKeys)
   - **Access level:** Write
@@ -120,13 +120,13 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Access level:** Read
 
 - **   [IsAuthorized](https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_IsAuthorized.html)  **
-  - **Description:** Grants permission to make an authorization decision about a service request described in the parameters
+  - **Description:** Grants permission to make authorization decisions about the service requests described in the parameters
   - **Resource types (\*required):** [policy-store\*](#list_verifiedpermissions-resource-policy-store)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_verifiedpermissions-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [IsAuthorizedWithToken](https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_IsAuthorizedWithToken.html)  **
-  - **Description:** Grants permission to make an authorization decision about a service request described in the parameters. The principal in this request comes from an external identity source
+  - **Description:** Grants permission to make authorization decisions about the service requests described in the parameters. The principal in this request comes from an external identity source
   - **Resource types (\*required):** [policy-store\*](#list_verifiedpermissions-resource-policy-store)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_verifiedpermissions-aws_ResourceTag___TagKey_)
   - **Access level:** Read
@@ -162,7 +162,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Access level:** List
 
 - **   [ListTagsForResource](https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_ListTagsForResource.html)  **
-  - **Description:** Grants permission to view a list of resource tags for the specified policy store
+  - **Description:** Grants permission to view a list of resource tags for the specified resource
   - **Resource types (\*required):** [policy-store\*](#list_verifiedpermissions-resource-policy-store)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_verifiedpermissions-aws_ResourceTag___TagKey_)
   - **Access level:** Read
@@ -174,13 +174,13 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Access level:** Write
 
 - **   [TagResource](https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_TagResource.html)  **
-  - **Description:** Grants permission to add tags to the specified policy store
+  - **Description:** Grants permission to add tags to the specified resource
   - **Resource types (\*required):** [policy-store\*](#list_verifiedpermissions-resource-policy-store)
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_verifiedpermissions-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_verifiedpermissions-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_verifiedpermissions-aws_TagKeys)
   - **Access level:** Tagging, Write
 
 - **   [UntagResource](https://docs.aws.amazon.com/verifiedpermissions/latest/apireference/API_UntagResource.html)  **
-  - **Description:** Grants permission to remove tags from the specified policy store
+  - **Description:** Grants permission to remove tags from the specified resource
   - **Resource types (\*required):** [policy-store\*](#list_verifiedpermissions-resource-policy-store)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_verifiedpermissions-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_verifiedpermissions-aws_TagKeys)
   - **Access level:** Tagging, Write

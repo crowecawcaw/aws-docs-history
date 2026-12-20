@@ -48,6 +48,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   CreateAccount  **
   - **IAM action:**  [organizations:CreateAccount](#list_organizations-action-CreateAccount)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [organizations:MoveAccount](#list_organizations-action-MoveAccount)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [organizations:TagResource](#list_organizations-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
 - **   CreateGovCloudAccount  **

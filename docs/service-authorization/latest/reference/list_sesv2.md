@@ -73,6 +73,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [ses:CreateDeliverabilityTestReport](#list_sesv2-action-CreateDeliverabilityTestReport)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [ses:TagResource](#list_sesv2-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
+- **   CreateDnsSetupUrl  **
+  - **IAM action:**  [ses:CreateDnsSetupUrl](#list_sesv2-action-CreateDnsSetupUrl) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   CreateEmailIdentity  **
   - **IAM action:**  [ses:CreateEmailIdentity](#list_sesv2-action-CreateEmailIdentity)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [ses:TagResource](#list_sesv2-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
@@ -310,6 +316,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   GetHealth  **
+  - **IAM action:**  [ses:GetHealth](#list_sesv2-action-GetHealth) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   GetImportJob  **
   - **IAM action:**  [ses:GetImportJob](#list_sesv2-action-GetImportJob) 
   - **Condition key:** 
@@ -324,6 +336,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   GetMultiRegionEndpoint  **
   - **IAM action:**  [ses:GetMultiRegionEndpoint](#list_sesv2-action-GetMultiRegionEndpoint) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetRecommendation  **
+  - **IAM action:**  [ses:GetRecommendation](#list_sesv2-action-GetRecommendation) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Read
@@ -421,6 +439,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** List
+
+- **   ListRecommendationEvents  **
+  - **IAM action:**  [ses:ListRecommendationEvents](#list_sesv2-action-ListRecommendationEvents) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
 
 - **   ListRecommendations  **
   - **IAM action:**  [ses:ListRecommendations](#list_sesv2-action-ListRecommendations) 
@@ -687,6 +711,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   UpdateRecommendation  **
+  - **IAM action:**  [ses:UpdateRecommendation](#list_sesv2-action-UpdateRecommendation) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   UpdateReputationEntityCustomerManagedStatus  **
   - **IAM action:**  [ses:UpdateReputationEntityCustomerManagedStatus](#list_sesv2-action-UpdateReputationEntityCustomerManagedStatus) 
   - **Condition key:** 
@@ -730,6 +760,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [CreateConfigurationSet](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_CreateConfigurationSet.html)  **
   - **Description:** Grants permission to create a new configuration set
   - **Resource types (\*required):** [configuration-set\*](#list_sesv2-resource-configuration-set) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_sesv2-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_sesv2-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sesv2-aws_TagKeys)<br />[ses:ApiVersion](#list_sesv2-ses_ApiVersion)
+  - **Resource types (\*required):** [contact-list](#list_sesv2-resource-contact-list) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_sesv2-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_sesv2-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sesv2-aws_TagKeys)<br />[ses:ApiVersion](#list_sesv2-ses_ApiVersion)
   - **Resource types (\*required):** [dedicated-ip-pool](#list_sesv2-resource-dedicated-ip-pool) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_sesv2-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_sesv2-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sesv2-aws_TagKeys)<br />[ses:ApiVersion](#list_sesv2-ses_ApiVersion)
   - **Resource types (\*required):** [mailmanager-archive](#list_sesv2-resource-mailmanager-archive) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_sesv2-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_sesv2-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sesv2-aws_TagKeys)<br />[ses:ApiVersion](#list_sesv2-ses_ApiVersion)
   - **Access level:** Write
@@ -768,6 +799,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to create a new predictive inbox placement test
   - **Resource types (\*required):** [identity\*](#list_sesv2-resource-identity)
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_sesv2-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_sesv2-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sesv2-aws_TagKeys)<br />[ses:ApiVersion](#list_sesv2-ses_ApiVersion)
+  - **Access level:** Write
+
+- **   [CreateDnsSetupUrl](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_CreateDnsSetupUrl.html)  **
+  - **Description:** Grants permission to create a URL that sets up the DNS records of an email identity at its DNS provider
+  - **Resource types (\*required):** [identity\*](#list_sesv2-resource-identity)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sesv2-aws_ResourceTag___TagKey_)<br />[ses:ApiVersion](#list_sesv2-ses_ApiVersion)
   - **Access level:** Write
 
 - **   [CreateEmailIdentity](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_CreateEmailIdentity.html)  **
@@ -1020,6 +1057,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [ses:ApiVersion](#list_sesv2-ses_ApiVersion)<br />[ses:ExportSourceType](#list_sesv2-ses_ExportSourceType)
   - **Access level:** Read
 
+- **   [GetHealth](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_GetHealth.html)  **
+  - **Description:** Grants permission to get the health score and vitals of your account
+  - **Resource types (\*required):** 
+  - **Condition keys:** [ses:ApiVersion](#list_sesv2-ses_ApiVersion)
+  - **Access level:** Read
+
 - **   [GetImportJob](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_GetImportJob.html)  **
   - **Description:** Grants permission to provide information about an import job
   - **Resource types (\*required):** [import-job\*](#list_sesv2-resource-import-job)
@@ -1036,6 +1079,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to get information about a multi-region endpoint
   - **Resource types (\*required):** [multi-region-endpoint\*](#list_sesv2-resource-multi-region-endpoint)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sesv2-aws_ResourceTag___TagKey_)<br />[ses:ApiVersion](#list_sesv2-ses_ApiVersion)
+  - **Access level:** Read
+
+- **   [GetRecommendation](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_GetRecommendation.html)  **
+  - **Description:** Grants permission to get a recommendation for your account
+  - **Resource types (\*required):** [identity](#list_sesv2-resource-identity) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sesv2-aws_ResourceTag___TagKey_)<br />[ses:ApiVersion](#list_sesv2-ses_ApiVersion)
+  - **Resource types (\*required):** [tenant](#list_sesv2-resource-tenant) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sesv2-aws_ResourceTag___TagKey_)<br />[ses:ApiVersion](#list_sesv2-ses_ApiVersion)
   - **Access level:** Read
 
 - **   [GetReputationEntity](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_GetReputationEntity.html)  **
@@ -1133,6 +1182,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** 
   - **Condition keys:** [ses:ApiVersion](#list_sesv2-ses_ApiVersion)
   - **Access level:** List
+
+- **   [ListRecommendationEvents](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_ListRecommendationEvents.html)  **
+  - **Description:** Grants permission to list the history of a recommendation for your account
+  - **Resource types (\*required):** [identity](#list_sesv2-resource-identity) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sesv2-aws_ResourceTag___TagKey_)<br />[ses:ApiVersion](#list_sesv2-ses_ApiVersion)
+  - **Resource types (\*required):** [tenant](#list_sesv2-resource-tenant) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sesv2-aws_ResourceTag___TagKey_)<br />[ses:ApiVersion](#list_sesv2-ses_ApiVersion)
+  - **Access level:** Read
 
 - **   [ListRecommendations](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_ListRecommendations.html)  **
   - **Description:** Grants permission to list recommendations for your account
@@ -1391,8 +1446,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [UpdateConfigurationSet](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_UpdateConfigurationSet.html)  **
   - **Description:** Grants permission to update a configuration set
-  - **Resource types (\*required):** [configuration-set\*](#list_sesv2-resource-configuration-set)
-  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sesv2-aws_ResourceTag___TagKey_)<br />[ses:ApiVersion](#list_sesv2-ses_ApiVersion)<br />[ses:ConfigurationSetOptions](#list_sesv2-ses_ConfigurationSetOptions)
+  - **Resource types (\*required):** [configuration-set\*](#list_sesv2-resource-configuration-set) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sesv2-aws_ResourceTag___TagKey_)<br />[ses:ApiVersion](#list_sesv2-ses_ApiVersion)<br />[ses:ConfigurationSetOptions](#list_sesv2-ses_ConfigurationSetOptions)
+  - **Resource types (\*required):** [contact-list](#list_sesv2-resource-contact-list) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sesv2-aws_ResourceTag___TagKey_)<br />[ses:ApiVersion](#list_sesv2-ses_ApiVersion)<br />[ses:ConfigurationSetOptions](#list_sesv2-ses_ConfigurationSetOptions)
   - **Access level:** Write
 
 - **   [UpdateConfigurationSetEventDestination](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_UpdateConfigurationSetEventDestination.html)  **
@@ -1429,6 +1484,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to update an email template
   - **Resource types (\*required):** [template\*](#list_sesv2-resource-template)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sesv2-aws_ResourceTag___TagKey_)<br />[ses:ApiVersion](#list_sesv2-ses_ApiVersion)
+  - **Access level:** Write
+
+- **   [UpdateRecommendation](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_UpdateRecommendation.html)  **
+  - **Description:** Grants permission to accept, reject, or revert the change that a recommendation for your account proposes
+  - **Resource types (\*required):** [identity](#list_sesv2-resource-identity) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sesv2-aws_ResourceTag___TagKey_)<br />[ses:ApiVersion](#list_sesv2-ses_ApiVersion)
+  - **Resource types (\*required):** [tenant](#list_sesv2-resource-tenant) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sesv2-aws_ResourceTag___TagKey_)<br />[ses:ApiVersion](#list_sesv2-ses_ApiVersion)
   - **Access level:** Write
 
 - **   [UpdateReputationEntityCustomerManagedStatus](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_UpdateReputationEntityCustomerManagedStatus.html)  **

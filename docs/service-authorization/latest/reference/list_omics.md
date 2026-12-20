@@ -1341,6 +1341,12 @@ The following actions are defined by AWS HealthOmics but are not directly invoca
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_omics-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [UseConfiguration](https://docs.aws.amazon.com/omics/latest/dev/permissions-service.html)  **
+  - **Description:** Grants permission to use a configuration in a workflow run
+  - **Resource types (\*required):** [configuration\*](#list_omics-resource-configuration)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_omics-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 
 
 ## Resource types defined by AWS HealthOmics

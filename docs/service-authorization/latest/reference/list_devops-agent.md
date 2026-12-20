@@ -224,8 +224,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [CompleteUserAssociation](https://docs.aws.amazon.com/devopsagent/latest/APIReference/what-is.html)  **
   - **Description:** Grants permission to complete the caller's per-user association connection
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [agentspace\*](#list_devops-agent-resource-agentspace) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_devops-agent-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [associations\*](#list_devops-agent-resource-associations) / **Condition keys:**  
   - **Access level:** Write
 
 - **   [CreateAccessProfile](https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_CreateAccessProfile.html)  **
@@ -338,8 +338,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [DeleteUserAssociation](https://docs.aws.amazon.com/devopsagent/latest/APIReference/what-is.html)  **
   - **Description:** Grants permission to delete the caller's per-user association connection
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [agentspace\*](#list_devops-agent-resource-agentspace) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_devops-agent-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [associations\*](#list_devops-agent-resource-associations) / **Condition keys:**  
   - **Access level:** Write
 
 - **   [DeregisterService](https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_DeregisterService.html)  **
@@ -506,8 +506,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [GetUserAssociation](https://docs.aws.amazon.com/devopsagent/latest/APIReference/what-is.html)  **
   - **Description:** Grants permission to get the caller's per-user association connection
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [agentspace\*](#list_devops-agent-resource-agentspace) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_devops-agent-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [associations\*](#list_devops-agent-resource-associations) / **Condition keys:**  
   - **Access level:** Read
 
 - **   [InitiateChatForCase](https://docs.aws.amazon.com/devopsagent/latest/APIReference/what-is.html)  **
@@ -524,8 +524,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [InitiateUserAssociation](https://docs.aws.amazon.com/devopsagent/latest/APIReference/what-is.html)  **
   - **Description:** Grants permission to initiate the caller's per-user association connection
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [agentspace\*](#list_devops-agent-resource-agentspace) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_devops-agent-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [associations\*](#list_devops-agent-resource-associations) / **Condition keys:**  
   - **Access level:** Write
 
 - **   [ListAccessProfileAssignments](https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_ListAccessProfileAssignments.html)  **
@@ -699,8 +699,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [ListUserAssociations](https://docs.aws.amazon.com/devopsagent/latest/APIReference/what-is.html)  **
   - **Description:** Grants permission to list the caller's per-user association connections
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [agentspace\*](#list_devops-agent-resource-agentspace)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_devops-agent-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListWebhooks](https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_ListWebhooks.html)  **
@@ -857,8 +857,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [UpdateUserAssociation](https://docs.aws.amazon.com/devopsagent/latest/APIReference/what-is.html)  **
   - **Description:** Grants permission to update the caller's per-user association connection
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [agentspace\*](#list_devops-agent-resource-agentspace) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_devops-agent-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [associations\*](#list_devops-agent-resource-associations) / **Condition keys:**  
   - **Access level:** Write
 
 - **   [ValidateAwsAssociations](https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_ValidateAwsAssociations.html)  **

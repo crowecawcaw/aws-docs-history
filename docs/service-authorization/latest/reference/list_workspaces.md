@@ -198,6 +198,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   CreateWorkspaces  **
   - **IAM action:**  [workspaces:CreateTags](#list_workspaces-action-CreateTags)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [workspaces:CreateWorkspaces](#list_workspaces-action-CreateWorkspaces)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** workspaces.amazonaws.com / **Access level:** Write
 
 - **   CreateWorkspacesPool  **
   - **IAM action:**  [workspaces:CreateTags](#list_workspaces-action-CreateTags)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write

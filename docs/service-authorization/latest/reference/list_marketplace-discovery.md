@@ -24,6 +24,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 
 
+- **   BatchGetOffer  **
+  - **IAM action:**  [aws-marketplace:GetOffer](#list_marketplace-discovery-action-GetOffer) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   BatchGetProduct  **
+  - **IAM action:**  [aws-marketplace:GetProduct](#list_marketplace-discovery-action-GetProduct) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   GetListing  **
   - **IAM action:**  [aws-marketplace:GetListing](#list_marketplace-discovery-action-GetListing) 
   - **Condition key:** 
@@ -44,6 +56,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   GetOfferTerms  **
   - **IAM action:**  [aws-marketplace:GetOfferTerms](#list_marketplace-discovery-action-GetOfferTerms) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetPrincipalOffer  **
+  - **IAM action:**  [aws-marketplace:GetPrincipalOffer](#list_marketplace-discovery-action-GetPrincipalOffer) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetPrincipalOfferTerms  **
+  - **IAM action:**  [aws-marketplace:GetPrincipalOfferTerms](#list_marketplace-discovery-action-GetPrincipalOfferTerms) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Read
@@ -116,6 +140,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** Read
 
+- **   [GetPrincipalOffer](https://docs.aws.amazon.com/marketplace/latest/APIReference/API_marketplace-discovery_GetPrincipalOffer.html)  **
+  - **Description:** Grants permission to retrieve information about a principal offer
+  - **Resource types (\*required):** [PrincipalOffer\*](#list_marketplace-discovery-resource-PrincipalOffer)
+  - **Condition keys:**  
+  - **Access level:** Read
+
+- **   [GetPrincipalOfferTerms](https://docs.aws.amazon.com/marketplace/latest/APIReference/API_marketplace-discovery_GetPrincipalOfferTerms.html)  **
+  - **Description:** Grants permission to retrieve terms for a principal offer
+  - **Resource types (\*required):** [PrincipalOffer\*](#list_marketplace-discovery-resource-PrincipalOffer)
+  - **Condition keys:**  
+  - **Access level:** Read
+
 - **   [GetProduct](https://docs.aws.amazon.com/marketplace/latest/APIReference/API_marketplace-discovery_GetProduct.html)  **
   - **Description:** Grants permission to retrieve information about a product
   - **Resource types (\*required):** [Product\*](#list_marketplace-discovery-resource-Product)
@@ -174,6 +210,7 @@ The following resource types are defined by this service and can be used in the 
 |  [Listing](https://docs.aws.amazon.com/marketplace/latest/APIReference/discovery-apis.html#discovery-data-model)  | arn:${Partition}:aws-marketplace:::catalog/${CatalogName}/listing/${ListingId} |   | 
 |  [Offer](https://docs.aws.amazon.com/marketplace/latest/APIReference/discovery-apis.html#discovery-data-model)  | arn:${Partition}:aws-marketplace:::catalog/${CatalogName}/offer/${OfferId} |   | 
 |  [OfferSet](https://docs.aws.amazon.com/marketplace/latest/APIReference/discovery-apis.html#discovery-data-model)  | arn:${Partition}:aws-marketplace:::catalog/${CatalogName}/offerSet/${OfferSetId} |   | 
+|  [PrincipalOffer](https://docs.aws.amazon.com/marketplace/latest/APIReference/discovery-apis.html#discovery-data-model)  | arn:${Partition}:aws-marketplace:::catalog/${CatalogName}/principalOffer/${PrincipalOfferId} |   | 
 |  [Product](https://docs.aws.amazon.com/marketplace/latest/APIReference/discovery-apis.html#discovery-data-model)  | arn:${Partition}:aws-marketplace:::catalog/${CatalogName}/product/${ProductId} |   | 
 |  [PurchaseOption](https://docs.aws.amazon.com/marketplace/latest/APIReference/discovery-apis.html#discovery-data-model)  | arn:${Partition}:aws-marketplace:::catalog/${CatalogName}/purchaseOption/${PurchaseOptionId} |   | 
 

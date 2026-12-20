@@ -454,10 +454,8 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   GetTrustedAccessProgram  **
   - **SDK client:** bedrock
-  - **IAM action:**  [bedrock:GetTrustedAccessProgram](#list_bedrock-action-GetTrustedAccessProgram) 
-  - **Condition key:** 
-  - **Possible value(s):** 
-  - **Access level:** Read
+  - **IAM action:**  [bedrock:CallWithBearerToken](#list_bedrock-action-CallWithBearerToken)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [bedrock:GetTrustedAccessProgram](#list_bedrock-action-GetTrustedAccessProgram)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
 
 - **   GetTrustedAccessProgramAccountEnrollment  **
   - **SDK client:** bedrock

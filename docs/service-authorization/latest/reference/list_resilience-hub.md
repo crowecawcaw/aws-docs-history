@@ -512,6 +512,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [resiliencehub:CreateTest](#list_resilience-hub-action-CreateTest)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** fis.amazonaws.com / **Access level:** Write
 
+- **   CreateTestTemplate  **
+  - **SDK client:** resiliencehubv2
+  - **IAM action:**  [resiliencehub:CreateTestTemplate](#list_resilience-hub-action-CreateTestTemplate)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [resiliencehub:TagResource](#list_resilience-hub-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
+- **   CreateTestTemplateVersion  **
+  - **SDK client:** resiliencehubv2
+  - **IAM action:**  [resiliencehub:CreateTestTemplateVersion](#list_resilience-hub-action-CreateTestTemplateVersion) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   CreateUserJourney  **
   - **SDK client:** resiliencehubv2
   - **IAM action:**  [resiliencehub:CreateUserJourney](#list_resilience-hub-action-CreateUserJourney) 
@@ -578,6 +590,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   DeleteTestSources  **
   - **SDK client:** resiliencehubv2
   - **IAM action:**  [resiliencehub:DeleteTestSources](#list_resilience-hub-action-DeleteTestSources) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteTestTemplate  **
+  - **SDK client:** resiliencehubv2
+  - **IAM action:**  [resiliencehub:DeleteTestTemplate](#list_resilience-hub-action-DeleteTestTemplate) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -844,6 +863,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   ListTestTemplateVersions  **
+  - **SDK client:** resiliencehubv2
+  - **IAM action:**  [resiliencehub:ListTestTemplateVersions](#list_resilience-hub-action-ListTestTemplateVersions) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   ListTestTemplates  **
   - **SDK client:** resiliencehubv2
   - **IAM action:**  [resiliencehub:ListTestTemplates](#list_resilience-hub-action-ListTestTemplates) 
@@ -973,6 +999,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [resiliencehub:UpdateTest](#list_resilience-hub-action-UpdateTest)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** fis.amazonaws.com / **Access level:** Write
 
+- **   UpdateTestTemplate  **
+  - **SDK client:** resiliencehubv2
+  - **IAM action:**  [resiliencehub:UpdateTestTemplate](#list_resilience-hub-action-UpdateTestTemplate) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   UpdateUserJourney  **
   - **SDK client:** resiliencehubv2
   - **IAM action:**  [resiliencehub:UpdateUserJourney](#list_resilience-hub-action-UpdateUserJourney) 
@@ -1089,7 +1122,19 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [CreateTest](https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_CreateTest.html)  **
   - **Description:** Grants permission to create a test instance
-  - **Resource types (\*required):** [service\*](#list_resilience-hub-resource-service)
+  - **Resource types (\*required):** [service\*](#list_resilience-hub-resource-service) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [test-template\*](#list_resilience-hub-resource-test-template) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [CreateTestTemplate](https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_CreateTestTemplate.html)  **
+  - **Description:** Grants permission to create a custom test template
+  - **Resource types (\*required):** [test-template\*](#list_resilience-hub-resource-test-template)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_resilience-hub-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_resilience-hub-aws_TagKeys)
+  - **Access level:** Write
+
+- **   [CreateTestTemplateVersion](https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_CreateTestTemplateVersion.html)  **
+  - **Description:** Grants permission to create a new version of a test template
+  - **Resource types (\*required):** [test-template\*](#list_resilience-hub-resource-test-template)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
@@ -1192,6 +1237,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [DeleteTestSources](https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_DeleteTestSources.html)  **
   - **Description:** Grants permission to delete test sources from a test
   - **Resource types (\*required):** [service\*](#list_resilience-hub-resource-service)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteTestTemplate](https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_DeleteTestTemplate.html)  **
+  - **Description:** Grants permission to delete a test template
+  - **Resource types (\*required):** [test-template\*](#list_resilience-hub-resource-test-template)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
@@ -1323,8 +1374,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [GetTestTemplate](https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_GetTestTemplate.html)  **
   - **Description:** Grants permission to retrieve a test template
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [test-template\*](#list_resilience-hub-resource-test-template)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [GetUserJourney](https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_GetUserJourney.html)  **
@@ -1570,6 +1621,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [resiliency-policy](#list_resilience-hub-resource-resiliency-policy) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [service](#list_resilience-hub-resource-service) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [system](#list_resilience-hub-resource-system) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [test-template](#list_resilience-hub-resource-test-template) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [ListTestRecommendations](https://docs.aws.amazon.com/resilience-hub/latest/APIReference/API_ListTestRecommendations.html)  **
@@ -1611,6 +1663,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [ListTestSources](https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_ListTestSources.html)  **
   - **Description:** Grants permission to list test sources on a test
   - **Resource types (\*required):** [service\*](#list_resilience-hub-resource-service)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [ListTestTemplateVersions](https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_ListTestTemplateVersions.html)  **
+  - **Description:** Grants permission to list the versions of a test template
+  - **Resource types (\*required):** [test-template\*](#list_resilience-hub-resource-test-template)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
@@ -1731,6 +1789,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [resiliency-policy](#list_resilience-hub-resource-resiliency-policy) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_resilience-hub-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_resilience-hub-aws_TagKeys)
   - **Resource types (\*required):** [service](#list_resilience-hub-resource-service) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_resilience-hub-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_resilience-hub-aws_TagKeys)
   - **Resource types (\*required):** [system](#list_resilience-hub-resource-system) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_resilience-hub-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_resilience-hub-aws_TagKeys)
+  - **Resource types (\*required):** [test-template](#list_resilience-hub-resource-test-template) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_resilience-hub-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_resilience-hub-aws_TagKeys)
   - **Access level:** Tagging, Write
 
 - **   [UntagResource](https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_UntagResource.html)  **
@@ -1742,6 +1801,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [resiliency-policy](#list_resilience-hub-resource-resiliency-policy) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_resilience-hub-aws_TagKeys)
   - **Resource types (\*required):** [service](#list_resilience-hub-resource-service) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_resilience-hub-aws_TagKeys)
   - **Resource types (\*required):** [system](#list_resilience-hub-resource-system) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_resilience-hub-aws_TagKeys)
+  - **Resource types (\*required):** [test-template](#list_resilience-hub-resource-test-template) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_resilience-hub-aws_TagKeys)
   - **Access level:** Tagging, Write
 
 - **   [UpdateApp](https://docs.aws.amazon.com/resilience-hub/latest/APIReference/API_UpdateApp.html)  **
@@ -1823,6 +1883,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [UpdateTestTemplate](https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_UpdateTestTemplate.html)  **
+  - **Description:** Grants permission to update the description and sharing of a test template
+  - **Resource types (\*required):** [test-template\*](#list_resilience-hub-resource-test-template)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [UpdateUserJourney](https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_UpdateUserJourney.html)  **
   - **Description:** Grants permission to update a user journey
   - **Resource types (\*required):** [policy](#list_resilience-hub-resource-policy) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_)
@@ -1847,7 +1913,7 @@ The following resource types are defined by this service and can be used in the 
 |  [resiliency-policy](https://docs.aws.amazon.com/resilience-hub/latest/APIReference/API_ResiliencyPolicy.html)  | arn:${Partition}:resiliencehub:${Region}:${Account}:resiliency-policy/${ResiliencyPolicyId} | [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_) | 
 |  [service](https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_Service.html)  | arn:${Partition}:resiliencehub:${Region}:${Account}:service/${ServiceId} | [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_) | 
 |  [system](https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_System.html)  | arn:${Partition}:resiliencehub:${Region}:${Account}:system/${SystemId} | [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_) | 
-|  [test-template](https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_GetTestTemplate.html)  | arn:${Partition}:resiliencehub:${Region}:${Account}:test-template/${TestTemplateId} |   | 
+|  [test-template](https://docs.aws.amazon.com/resilience-hub/v2/APIReference/API_GetTestTemplate.html)  | arn:${Partition}:resiliencehub:${Region}:${Account}:test-template/${TestTemplateId} | [aws:ResourceTag/${TagKey}](#list_resilience-hub-aws_ResourceTag___TagKey_) | 
 
 ## Condition keys for AWS Resilience Hub
 <a name="list_resilience-hub-policy-keys"></a>

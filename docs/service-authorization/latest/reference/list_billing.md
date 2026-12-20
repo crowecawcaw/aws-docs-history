@@ -300,6 +300,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** Read
 
+- **   [GetCumulativeTracking](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions)  **
+  - **Description:** Grants permission to get cumulative spend tracking for a contract
+  - **Resource types (\*required):** [contract\*](#list_billing-resource-contract)
+  - **Condition keys:**  
+  - **Access level:** Read
+
 - **   [GetEnterpriseSupportChargeSummary](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions)  **
   - **Description:** Grants permission to view Enterprise Support charge summary data
   - **Resource types (\*required):** 
@@ -312,11 +318,35 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** Read
 
+- **   [GetForecastTracking](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions)  **
+  - **Description:** Grants permission to get forecasted spend tracking for a contract
+  - **Resource types (\*required):** [contract\*](#list_billing-resource-contract)
+  - **Condition keys:**  
+  - **Access level:** Read
+
+- **   [GetMonthlyTracking](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions)  **
+  - **Description:** Grants permission to get monthly spend tracking for a contract
+  - **Resource types (\*required):** [contract\*](#list_billing-resource-contract)
+  - **Condition keys:**  
+  - **Access level:** Read
+
+- **   [GetPayerTracking](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions)  **
+  - **Description:** Grants permission to get payer-level spend tracking for a contract
+  - **Resource types (\*required):** [contract\*](#list_billing-resource-contract)
+  - **Condition keys:**  
+  - **Access level:** Read
+
 - **   [GetResourcePolicy](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_billing_GetResourcePolicy.html)  **
   - **Description:** Grants permission to get the resource policy specified billing view
   - **Resource types (\*required):** [billingview\*](#list_billing-resource-billingview)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_billing-aws_ResourceTag___TagKey_)
   - **Access level:** Permissions management, Write
+
+- **   [ListAccountContractMappings](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions)  **
+  - **Description:** Grants permission to list the mappings between accounts and contracts
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
 
 - **   [ListBillingViewSegments](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_billing_ListBillingViewSegments.html)  **
   - **Description:** Grants permission to get the list of billing view segments for a specified billing view
@@ -341,6 +371,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** 
   - **Condition keys:**  
   - **Access level:** List
+
+- **   [ListContractClins](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions)  **
+  - **Description:** Grants permission to list the contract line item numbers (CLINs) of a contract
+  - **Resource types (\*required):** [contract\*](#list_billing-resource-contract)
+  - **Condition keys:**  
+  - **Access level:** Read
 
 - **   [ListContracts](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions)  **
   - **Description:** Grants permission to list the contracts visible to the caller's account
@@ -479,7 +515,7 @@ The following actions are defined by AWS Billing but are not directly invocable 
   - **Access level:** Read
 
 - **   [GetContractInformation](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/billing-permissions-ref.html#user-permissions)  **
-  - **Description:** Grants permision to retrieve your contract information such as the contract's Legal Entity Name, term and accounts
+  - **Description:** Grants permission to retrieve your contract information such as the contract's Legal Entity Name, term and accounts
   - **Resource types (\*required):** [contract](#list_billing-resource-contract)
   - **Condition keys:**  
   - **Access level:** Read

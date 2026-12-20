@@ -72,6 +72,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Permissions management, Write
 
+- **   DeleteFunction  **
+  - **IAM action:**  [mediatailor:DeleteFunction](#list_mediatailor-action-DeleteFunction) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   DeleteLiveSource  **
   - **IAM action:**  [mediatailor:DeleteLiveSource](#list_mediatailor-action-DeleteLiveSource) 
   - **Condition key:** 
@@ -150,6 +156,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   GetFunction  **
+  - **IAM action:**  [mediatailor:GetFunction](#list_mediatailor-action-GetFunction) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   GetPlaybackConfiguration  **
   - **IAM action:**  [mediatailor:GetPlaybackConfiguration](#list_mediatailor-action-GetPlaybackConfiguration) 
   - **Condition key:** 
@@ -173,6 +185,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Read
+
+- **   ListFunctions  **
+  - **IAM action:**  [mediatailor:ListFunctions](#list_mediatailor-action-ListFunctions) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
 
 - **   ListLiveSources  **
   - **IAM action:**  [mediatailor:ListLiveSources](#list_mediatailor-action-ListLiveSources) 
@@ -217,10 +235,8 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Access level:** Permissions management, Write
 
 - **   PutFunction  **
-  - **IAM action:**  [mediatailor:TagResource](#list_mediatailor-action-TagResource) 
-  - **Condition key:** 
-  - **Possible value(s):** 
-  - **Access level:** Tagging, Write
+  - **IAM action:**  [mediatailor:PutFunction](#list_mediatailor-action-PutFunction)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [mediatailor:TagResource](#list_mediatailor-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
 - **   PutPlaybackConfiguration  **
   - **IAM action:**  [mediatailor:PutPlaybackConfiguration](#list_mediatailor-action-PutPlaybackConfiguration)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
@@ -350,6 +366,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)
   - **Access level:** Permissions management, Write
 
+- **   [DeleteFunction](https://docs.aws.amazon.com/mediatailor/latest/apireference/API_DeleteFunction.html)  **
+  - **Description:** Grants permission to delete the function with the specified function ID
+  - **Resource types (\*required):** [function\*](#list_mediatailor-resource-function)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [DeleteLiveSource](https://docs.aws.amazon.com/mediatailor/latest/apireference/sourcelocation-sourcelocationname-livesource-livesourcename.html)  **
   - **Description:** Grants permission to delete the live source with the specified live source name on the source location with the specified source location name
   - **Resource types (\*required):** [liveSource\*](#list_mediatailor-resource-liveSource)
@@ -365,13 +387,13 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [DeletePrefetchSchedule](https://docs.aws.amazon.com/mediatailor/latest/apireference/prefetchschedule-playbackconfigurationname-name.html)  **
   - **Description:** Grants permission to delete a prefetch schedule for a playback configuration with the specified prefetch schedule name
   - **Resource types (\*required):** [playbackConfiguration\*](#list_mediatailor-resource-playbackConfiguration) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)
-  - **Resource types (\*required):** [prefetchSchedule\*](#list_mediatailor-resource-prefetchSchedule) / **Condition keys:**  
+  - **Resource types (\*required):** [prefetchSchedule\*](#list_mediatailor-resource-prefetchSchedule) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [DeleteProgram](https://docs.aws.amazon.com/mediatailor/latest/apireference/channel-channelname-program-programname.html)  **
   - **Description:** Grants permission to delete the program with the specified program name on the channel with the specified channel name
   - **Resource types (\*required):** [program\*](#list_mediatailor-resource-program)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [DeleteSourceLocation](https://docs.aws.amazon.com/mediatailor/latest/apireference/sourcelocation-sourcelocationname.html)  **
@@ -401,7 +423,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [DescribeProgram](https://docs.aws.amazon.com/mediatailor/latest/apireference/channel-channelname-program-programname.html)  **
   - **Description:** Grants permission to retrieve the program with the specified program name on the channel with the specified channel name
   - **Resource types (\*required):** [program\*](#list_mediatailor-resource-program)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [DescribeSourceLocation](https://docs.aws.amazon.com/mediatailor/latest/apireference/sourcelocation-sourcelocationname.html)  **
@@ -428,6 +450,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
+- **   [GetFunction](https://docs.aws.amazon.com/mediatailor/latest/apireference/API_GetFunction.html)  **
+  - **Description:** Grants permission to retrieve the function with the specified function ID
+  - **Resource types (\*required):** [function\*](#list_mediatailor-resource-function)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
 - **   [GetPlaybackConfiguration](https://docs.aws.amazon.com/mediatailor/latest/apireference/playbackconfiguration-name.html)  **
   - **Description:** Grants permission to retrieve the configuration for the specified name
   - **Resource types (\*required):** [playbackConfiguration\*](#list_mediatailor-resource-playbackConfiguration)
@@ -437,7 +465,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [GetPrefetchSchedule](https://docs.aws.amazon.com/mediatailor/latest/apireference/prefetchschedule-playbackconfigurationname-name.html)  **
   - **Description:** Grants permission to retrieve prefetch schedule for a playback configuration with the specified prefetch schedule name
   - **Resource types (\*required):** [playbackConfiguration\*](#list_mediatailor-resource-playbackConfiguration) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)
-  - **Resource types (\*required):** [prefetchSchedule\*](#list_mediatailor-resource-prefetchSchedule) / **Condition keys:**  
+  - **Resource types (\*required):** [prefetchSchedule\*](#list_mediatailor-resource-prefetchSchedule) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [ListAlerts](https://docs.aws.amazon.com/mediatailor/latest/apireference/alerts.html)  **
@@ -451,6 +479,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** 
   - **Condition keys:**  
   - **Access level:** Read
+
+- **   [ListFunctions](https://docs.aws.amazon.com/mediatailor/latest/apireference/API_ListFunctions.html)  **
+  - **Description:** Grants permission to retrieve the list of existing functions
+  - **Resource types (\*required):** 
+  - **Condition keys:**  
+  - **Access level:** List
 
 - **   [ListLiveSources](https://docs.aws.amazon.com/mediatailor/latest/apireference/sourcelocation-sourcelocationname-livesources.html)  **
   - **Description:** Grants permission to retrieve the list of existing live sources on the source location with the specified source location name
@@ -479,6 +513,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [ListTagsForResource](https://docs.aws.amazon.com/mediatailor/latest/apireference/tags-resourcearn.html)  **
   - **Description:** Grants permission to list the tags assigned to the specified playback configuration resource
   - **Resource types (\*required):** [channel](#list_mediatailor-resource-channel) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [function](#list_mediatailor-resource-function) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [liveSource](#list_mediatailor-resource-liveSource) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [playbackConfiguration](#list_mediatailor-resource-playbackConfiguration) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [sourceLocation](#list_mediatailor-resource-sourceLocation) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)
@@ -496,6 +531,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [channel\*](#list_mediatailor-resource-channel)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)
   - **Access level:** Permissions management, Write
+
+- **   [PutFunction](https://docs.aws.amazon.com/mediatailor/latest/apireference/API_PutFunction.html)  **
+  - **Description:** Grants permission to create or update a function
+  - **Resource types (\*required):** 
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_mediatailor-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_mediatailor-aws_TagKeys)
+  - **Access level:** Write
 
 - **   [PutPlaybackConfiguration](https://docs.aws.amazon.com/mediatailor/latest/apireference/playbackconfiguration.html)  **
   - **Description:** Grants permission to add a new configuration
@@ -518,6 +559,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [TagResource](https://docs.aws.amazon.com/mediatailor/latest/apireference/tags-resourcearn.html)  **
   - **Description:** Grants permission to add tags to the specified playback configuration resource
   - **Resource types (\*required):** [channel](#list_mediatailor-resource-channel) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_mediatailor-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_mediatailor-aws_TagKeys)
+  - **Resource types (\*required):** [function](#list_mediatailor-resource-function) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_mediatailor-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_mediatailor-aws_TagKeys)
   - **Resource types (\*required):** [liveSource](#list_mediatailor-resource-liveSource) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_mediatailor-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_mediatailor-aws_TagKeys)
   - **Resource types (\*required):** [playbackConfiguration](#list_mediatailor-resource-playbackConfiguration) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_mediatailor-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_mediatailor-aws_TagKeys)
   - **Resource types (\*required):** [sourceLocation](#list_mediatailor-resource-sourceLocation) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_mediatailor-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_mediatailor-aws_TagKeys)
@@ -527,6 +569,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [UntagResource](https://docs.aws.amazon.com/mediatailor/latest/apireference/tags-resourcearn.html)  **
   - **Description:** Grants permission to remove tags from the specified playback configuration resource
   - **Resource types (\*required):** [channel](#list_mediatailor-resource-channel) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_mediatailor-aws_TagKeys)
+  - **Resource types (\*required):** [function](#list_mediatailor-resource-function) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_mediatailor-aws_TagKeys)
   - **Resource types (\*required):** [liveSource](#list_mediatailor-resource-liveSource) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_mediatailor-aws_TagKeys)
   - **Resource types (\*required):** [playbackConfiguration](#list_mediatailor-resource-playbackConfiguration) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_mediatailor-aws_TagKeys)
   - **Resource types (\*required):** [sourceLocation](#list_mediatailor-resource-sourceLocation) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_mediatailor-aws_TagKeys)
@@ -548,7 +591,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [UpdateProgram](https://docs.aws.amazon.com/mediatailor/latest/apireference/channel-channelname-program-programname.html)  **
   - **Description:** Grants permission to update the program with the specified program name on the channel with the specified channel name
   - **Resource types (\*required):** [program\*](#list_mediatailor-resource-program)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [UpdateSourceLocation](https://docs.aws.amazon.com/mediatailor/latest/apireference/sourcelocation-sourcelocationname.html)  **
@@ -575,10 +618,11 @@ The following resource types are defined by this service and can be used in the 
 | Resource types | ARN | Condition keys | 
 | --- | --- | --- | 
 |  [channel](https://docs.aws.amazon.com/mediatailor/latest/apireference/channel-channelname.html)  | arn:${Partition}:mediatailor:${Region}:${Account}:channel/${ChannelName} | [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_) | 
+|  [function](https://docs.aws.amazon.com/mediatailor/latest/apireference/API_GetFunction.html)  | arn:${Partition}:mediatailor:${Region}:${Account}:function/${FunctionId} | [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_) | 
 |  [liveSource](https://docs.aws.amazon.com/mediatailor/latest/apireference/sourcelocation-sourcelocationname-livesource-livesourcename.html)  | arn:${Partition}:mediatailor:${Region}:${Account}:liveSource/${SourceLocationName}/${LiveSourceName} | [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_) | 
 |  [playbackConfiguration](https://docs.aws.amazon.com/mediatailor/latest/apireference/playbackconfiguration.html)  | arn:${Partition}:mediatailor:${Region}:${Account}:playbackConfiguration/${ResourceId} | [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_) | 
-|  [prefetchSchedule](https://docs.aws.amazon.com/mediatailor/latest/apireference/prefetchschedule-playbackconfigurationname-name.html)  | arn:${Partition}:mediatailor:${Region}:${Account}:prefetchSchedule/${ResourceId} |   | 
-|  [program](https://docs.aws.amazon.com/mediatailor/latest/apireference/channel-channelname-program-programname.html)  | arn:${Partition}:mediatailor:${Region}:${Account}:program/${ChannelName}/${ProgramName} |   | 
+|  [prefetchSchedule](https://docs.aws.amazon.com/mediatailor/latest/apireference/prefetchschedule-playbackconfigurationname-name.html)  | arn:${Partition}:mediatailor:${Region}:${Account}:prefetchSchedule/${ResourceId} | [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_) | 
+|  [program](https://docs.aws.amazon.com/mediatailor/latest/apireference/channel-channelname-program-programname.html)  | arn:${Partition}:mediatailor:${Region}:${Account}:program/${ChannelName}/${ProgramName} | [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_) | 
 |  [sourceLocation](https://docs.aws.amazon.com/mediatailor/latest/apireference/sourcelocation-sourcelocationname.html)  | arn:${Partition}:mediatailor:${Region}:${Account}:sourceLocation/${SourceLocationName} | [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_) | 
 |  [vodSource](https://docs.aws.amazon.com/mediatailor/latest/apireference/sourcelocation-sourcelocationname-vodsource-vodsourcename.html)  | arn:${Partition}:mediatailor:${Region}:${Account}:vodSource/${SourceLocationName}/${VodSourceName} | [aws:ResourceTag/${TagKey}](#list_mediatailor-aws_ResourceTag___TagKey_) | 
 

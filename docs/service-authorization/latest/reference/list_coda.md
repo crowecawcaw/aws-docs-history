@@ -11,9 +11,234 @@ References:
 + View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/coda/coda.json) for this service.
 
 **Topics**
++ [API operations defined by AWS IAM CODA](#list_coda-operations)
 + [Actions defined by AWS IAM CODA](#list_coda-actions-as-permissions)
 + [Resource types defined by AWS IAM CODA](#list_coda-resources-for-iam-policies)
 + [Condition keys for AWS IAM CODA](#list_coda-policy-keys)
+
+## API operations defined by AWS IAM CODA
+<a name="list_coda-operations"></a>
+
+The following table maps API operations to the IAM actions they authorize. Only condition keys that have static values for the given API and action are listed; for the full set of condition keys supported by each action, see the [Actions table](#list_coda-actions-as-permissions).
+
+
+
+
+- **   AcceptDelegation  **
+  - **IAM action:**  [coda:AcceptDelegation](#list_coda-action-AcceptDelegation) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Permissions management, Write
+
+- **   AcceptDelegationRenewal  **
+  - **IAM action:**  [coda:AcceptDelegationRenewal](#list_coda-action-AcceptDelegationRenewal) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Permissions management, Write
+
+- **   AssociateCapabilityGrant  **
+  - **IAM action:**  [coda:AssociateCapabilityGrant](#list_coda-action-AssociateCapabilityGrant) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Permissions management, Write
+
+- **   CancelDelegation  **
+  - **IAM action:**  [coda:CancelDelegation](#list_coda-action-CancelDelegation) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Permissions management, Write
+
+- **   CreateAccessGroup  **
+  - **IAM action:**  [coda:CreateAccessGroup](#list_coda-action-CreateAccessGroup)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [coda:TagResource](#list_coda-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
+- **   CreateCapability  **
+  - **IAM action:**  [coda:CreateCapability](#list_coda-action-CreateCapability)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [coda:TagResource](#list_coda-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
+- **   CreateDelegation  **
+  - **IAM action:**  [coda:CreateDelegation](#list_coda-action-CreateDelegation)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [coda:TagResource](#list_coda-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
+- **   CreateDelegationRenewal  **
+  - **IAM action:**  [coda:CreateDelegationRenewal](#list_coda-action-CreateDelegationRenewal) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Permissions management, Write
+
+- **   CreatePackage  **
+  - **IAM action:**  [coda:CreatePackage](#list_coda-action-CreatePackage)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [coda:TagResource](#list_coda-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
+- **   DeleteAccessGroup  **
+  - **IAM action:**  [coda:DeleteAccessGroup](#list_coda-action-DeleteAccessGroup) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteCapability  **
+  - **IAM action:**  [coda:DeleteCapability](#list_coda-action-DeleteCapability) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeletePackage  **
+  - **IAM action:**  [coda:DeletePackage](#list_coda-action-DeletePackage) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DisassociateCapabilityGrant  **
+  - **IAM action:**  [coda:DisassociateCapabilityGrant](#list_coda-action-DisassociateCapabilityGrant) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Permissions management, Write
+
+- **   GetAccessGroup  **
+  - **IAM action:**  [coda:GetAccessGroup](#list_coda-action-GetAccessGroup) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetAccessGroupPolicy  **
+  - **IAM action:**  [coda:GetAccessGroupPolicy](#list_coda-action-GetAccessGroupPolicy) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetCapability  **
+  - **IAM action:**  [coda:GetCapability](#list_coda-action-GetCapability) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetCapabilityGrant  **
+  - **IAM action:**  [coda:GetCapabilityGrant](#list_coda-action-GetCapabilityGrant) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetDelegation  **
+  - **IAM action:**  [coda:GetDelegation](#list_coda-action-GetDelegation) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetLinkedAccount  **
+  - **IAM action:**  [coda:GetLinkedAccount](#list_coda-action-GetLinkedAccount) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetPackage  **
+  - **IAM action:**  [coda:GetPackage](#list_coda-action-GetPackage) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetSettings  **
+  - **IAM action:**  [coda:GetSettings](#list_coda-action-GetSettings) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   ListAccessGroups  **
+  - **IAM action:**  [coda:ListAccessGroups](#list_coda-action-ListAccessGroups) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListCapabilities  **
+  - **IAM action:**  [coda:ListCapabilities](#list_coda-action-ListCapabilities) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListCapabilityGrants  **
+  - **IAM action:**  [coda:ListCapabilityGrants](#list_coda-action-ListCapabilityGrants) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListDelegations  **
+  - **IAM action:**  [coda:ListDelegations](#list_coda-action-ListDelegations) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListLinkedAccounts  **
+  - **IAM action:**  [coda:ListLinkedAccounts](#list_coda-action-ListLinkedAccounts) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListPackages  **
+  - **IAM action:**  [coda:ListPackages](#list_coda-action-ListPackages) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListTagsForResource  **
+  - **IAM action:**  [coda:ListTagsForResource](#list_coda-action-ListTagsForResource) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   PutAccessGroupPolicy  **
+  - **IAM action:**  [coda:PutAccessGroupPolicy](#list_coda-action-PutAccessGroupPolicy) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Permissions management, Write
+
+- **   RejectDelegation  **
+  - **IAM action:**  [coda:RejectDelegation](#list_coda-action-RejectDelegation) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Permissions management, Write
+
+- **   RejectDelegationRenewal  **
+  - **IAM action:**  [coda:RejectDelegationRenewal](#list_coda-action-RejectDelegationRenewal) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Permissions management, Write
+
+- **   RevokeDelegation  **
+  - **IAM action:**  [coda:RevokeDelegation](#list_coda-action-RevokeDelegation) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Permissions management, Write
+
+- **   TagResource  **
+  - **IAM action:**  [coda:TagResource](#list_coda-action-TagResource) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
+
+- **   UntagResource  **
+  - **IAM action:**  [coda:UntagResource](#list_coda-action-UntagResource) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Tagging, Write
+
+- **   UpdateAccessGroup  **
+  - **IAM action:**  [coda:UpdateAccessGroup](#list_coda-action-UpdateAccessGroup) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateLinkedAccount  **
+  - **IAM action:**  [coda:UpdateLinkedAccount](#list_coda-action-UpdateLinkedAccount) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateSettings  **
+  - **IAM action:**  [coda:UpdateSettings](#list_coda-action-UpdateSettings) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+
 
 ## Actions defined by AWS IAM CODA
 <a name="list_coda-actions-as-permissions"></a>

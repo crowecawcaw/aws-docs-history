@@ -63,6 +63,7 @@ The **condition keys** table lists all of the condition keys that you can use in
 + [AWS API Portal (apiportal)](list_apiportal.md)
 + [AWS App Mesh (appmesh)](list_appmesh.md)
 + [AWS App Mesh Preview (appmesh-preview)](list_appmesh-preview.md)
++ [AWS App Monetization (appmonetization)](list_appmonetization.md)
 + [AWS App Runner (apprunner)](list_apprunner.md)
 + [AWS App Studio (appstudio)](list_appstudio.md)
 + [AWS App2Container (a2c)](list_a2c.md)

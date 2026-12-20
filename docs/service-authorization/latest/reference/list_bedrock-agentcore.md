@@ -868,7 +868,9 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   DeleteHarness  **
   - **SDK client:** bedrock-agentcore-control
   - **IAM action:**  [bedrock-agentcore:DeleteAgentRuntime](#list_bedrock-agentcore-action-DeleteAgentRuntime)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [bedrock-agentcore:DeleteAgentRuntimeEndpoint](#list_bedrock-agentcore-action-DeleteAgentRuntimeEndpoint)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [bedrock-agentcore:DeleteHarness](#list_bedrock-agentcore-action-DeleteHarness)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [bedrock-agentcore:GetAgentRuntime](#list_bedrock-agentcore-action-GetAgentRuntime)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
 
 - **   DeleteHarnessEndpoint  **
   - **SDK client:** bedrock-agentcore-control
@@ -1663,6 +1665,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **SDK client:** bedrock-agentcore-control
   - **IAM action:**  [bedrock-agentcore:CreateAgentRuntime](#list_bedrock-agentcore-action-CreateAgentRuntime)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [bedrock-agentcore:CreateAgentRuntimeEndpoint](#list_bedrock-agentcore-action-CreateAgentRuntimeEndpoint)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [bedrock-agentcore:GetAgentRuntime](#list_bedrock-agentcore-action-GetAgentRuntime)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [bedrock-agentcore:GetMemory](#list_bedrock-agentcore-action-GetMemory)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [bedrock-agentcore:UpdateAgentRuntime](#list_bedrock-agentcore-action-UpdateAgentRuntime)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [bedrock-agentcore:UpdateHarness](#list_bedrock-agentcore-action-UpdateHarness)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write

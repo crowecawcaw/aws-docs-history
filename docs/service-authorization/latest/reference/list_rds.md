@@ -64,6 +64,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [rds:CreateDBInstance](#list_rds-action-CreateDBInstance)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [rds:DisableVpcNetworking](#list_rds-action-DisableVpcNetworking)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [rds:EnableInternetAccessGateway](#list_rds-action-EnableInternetAccessGateway)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [rds:EnableVpcNetworking](#list_rds-action-EnableVpcNetworking)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** rds-preview.amazonaws.com, rds.amazonaws.com / **Access level:** Write
 
 - **   CreateDBClusterParameterGroup  **
@@ -459,6 +460,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [rds:CreateDBInstance](#list_rds-action-CreateDBInstance)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [rds:DisableVpcNetworking](#list_rds-action-DisableVpcNetworking)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [rds:EnableInternetAccessGateway](#list_rds-action-EnableInternetAccessGateway)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [rds:EnableVpcNetworking](#list_rds-action-EnableVpcNetworking)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** rds-preview.amazonaws.com, rds.amazonaws.com / **Access level:** Write
 
 - **   CreateDBClusterEndpoint  **
@@ -817,7 +819,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   RemoveRoleFromDBCluster  **
   - **SDK client:** neptune
   - **IAM action:**  [rds:RemoveRoleFromDBCluster](#list_rds-action-RemoveRoleFromDBCluster)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
-  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** rds.amazonaws.com / **Access level:** Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** rds-preview.amazonaws.com, rds.amazonaws.com / **Access level:** Write
 
 - **   RemoveSourceIdentifierFromSubscription  **
   - **SDK client:** neptune
@@ -1016,6 +1018,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [rds:CreateDBInstance](#list_rds-action-CreateDBInstance)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [rds:DisableVpcNetworking](#list_rds-action-DisableVpcNetworking)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [rds:EnableInternetAccessGateway](#list_rds-action-EnableInternetAccessGateway)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [rds:EnableVpcNetworking](#list_rds-action-EnableVpcNetworking)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** rds-preview.amazonaws.com, rds.amazonaws.com / **Access level:** Write
 
 - **   CreateDBClusterEndpoint  **
@@ -1988,7 +1991,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   RemoveRoleFromDBCluster  **
   - **SDK client:** rds
   - **IAM action:**  [rds:RemoveRoleFromDBCluster](#list_rds-action-RemoveRoleFromDBCluster)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
-  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** rds.amazonaws.com / **Access level:** Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** rds-preview.amazonaws.com, rds.amazonaws.com / **Access level:** Write
 
 - **   RemoveRoleFromDBInstance  **
   - **SDK client:** rds

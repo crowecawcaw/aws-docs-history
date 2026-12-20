@@ -28,6 +28,54 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [continuum:AssociateCollector](#list_continuum-action-AssociateCollector)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** continuum.amazonaws.com / **Access level:** Write
 
+- **   BatchDeletePentests  **
+  - **IAM action:**  [continuum:BatchDeletePentests](#list_continuum-action-BatchDeletePentests) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   BatchGetPentestFindings  **
+  - **IAM action:**  [continuum:BatchGetPentestFindings](#list_continuum-action-BatchGetPentestFindings) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   BatchGetPentestJobTasks  **
+  - **IAM action:**  [continuum:BatchGetPentestJobTasks](#list_continuum-action-BatchGetPentestJobTasks) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   BatchGetPentestJobs  **
+  - **IAM action:**  [continuum:BatchGetPentestJobs](#list_continuum-action-BatchGetPentestJobs) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   BatchGetPentestThreatModelRuns  **
+  - **IAM action:**  [continuum:BatchGetPentestThreatModelRuns](#list_continuum-action-BatchGetPentestThreatModelRuns) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   BatchGetPentestThreats  **
+  - **IAM action:**  [continuum:BatchGetPentestThreats](#list_continuum-action-BatchGetPentestThreats) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   BatchGetPentests  **
+  - **IAM action:**  [continuum:BatchGetPentests](#list_continuum-action-BatchGetPentests) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   BatchGetTargetDomains  **
+  - **IAM action:**  [continuum:BatchGetTargetDomains](#list_continuum-action-BatchGetTargetDomains) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   CreateCodeFinding  **
   - **IAM action:**  [continuum:CreateCodeFinding](#list_continuum-action-CreateCodeFinding) 
   - **Condition key:** 
@@ -46,6 +94,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   CreateEnvironment  **
   - **IAM action:**  [continuum:CreateEnvironment](#list_continuum-action-CreateEnvironment)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [continuum:TagResource](#list_continuum-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** continuum.amazonaws.com / **Access level:** Write
 
 - **   CreateIntegration  **
@@ -53,12 +102,22 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [continuum:TagResource](#list_continuum-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** continuum.amazonaws.com / **Access level:** Write
 
+- **   CreatePentest  **
+  - **IAM action:**  [continuum:CreatePentest](#list_continuum-action-CreatePentest) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   CreateSupplyChainPolicy  **
   - **IAM action:**  [continuum:CreateSupplyChainPolicy](#list_continuum-action-CreateSupplyChainPolicy)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [continuum:TagResource](#list_continuum-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
 - **   CreateSupplyChainPolicyException  **
   - **IAM action:**  [continuum:CreateSupplyChainPolicyException](#list_continuum-action-CreateSupplyChainPolicyException)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [continuum:TagResource](#list_continuum-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
+- **   CreateTargetDomain  **
+  - **IAM action:**  [continuum:CreateTargetDomain](#list_continuum-action-CreateTargetDomain)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [continuum:TagResource](#list_continuum-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
 - **   DeleteCollector  **
@@ -87,6 +146,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   DeleteSupplyChainPolicyException  **
   - **IAM action:**  [continuum:DeleteSupplyChainPolicyException](#list_continuum-action-DeleteSupplyChainPolicyException) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteTargetDomain  **
+  - **IAM action:**  [continuum:DeleteTargetDomain](#list_continuum-action-DeleteTargetDomain) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -223,6 +288,60 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** List
 
+- **   ListPentestActorMessages  **
+  - **IAM action:**  [continuum:ListPentestActorMessages](#list_continuum-action-ListPentestActorMessages) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListPentestDiscoveredEndpoints  **
+  - **IAM action:**  [continuum:ListPentestDiscoveredEndpoints](#list_continuum-action-ListPentestDiscoveredEndpoints) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListPentestFindings  **
+  - **IAM action:**  [continuum:ListPentestFindings](#list_continuum-action-ListPentestFindings) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListPentestIntegratedResources  **
+  - **IAM action:**  [continuum:ListPentestIntegratedResources](#list_continuum-action-ListPentestIntegratedResources) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListPentestJobTasks  **
+  - **IAM action:**  [continuum:ListPentestJobTasks](#list_continuum-action-ListPentestJobTasks) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListPentestJobs  **
+  - **IAM action:**  [continuum:ListPentestJobs](#list_continuum-action-ListPentestJobs) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListPentestThreatModelRuns  **
+  - **IAM action:**  [continuum:ListPentestThreatModelRuns](#list_continuum-action-ListPentestThreatModelRuns) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListPentestThreats  **
+  - **IAM action:**  [continuum:ListPentestThreats](#list_continuum-action-ListPentestThreats) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListPentests  **
+  - **IAM action:**  [continuum:ListPentests](#list_continuum-action-ListPentests) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
 - **   ListSupplyChainPolicies  **
   - **IAM action:**  [continuum:ListSupplyChainPolicies](#list_continuum-action-ListSupplyChainPolicies) 
   - **Condition key:** 
@@ -241,6 +360,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   ListTargetDomains  **
+  - **IAM action:**  [continuum:ListTargetDomains](#list_continuum-action-ListTargetDomains) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
 - **   PutResourcePolicy  **
   - **IAM action:**  [continuum:PutResourcePolicy](#list_continuum-action-PutResourcePolicy) 
   - **Condition key:** 
@@ -249,6 +374,36 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   StartIntegrationAuthorization  **
   - **IAM action:**  [continuum:StartIntegrationAuthorization](#list_continuum-action-StartIntegrationAuthorization) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   StartPentestCodeRemediation  **
+  - **IAM action:**  [continuum:StartPentestCodeRemediation](#list_continuum-action-StartPentestCodeRemediation) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   StartPentestJob  **
+  - **IAM action:**  [continuum:StartPentestJob](#list_continuum-action-StartPentestJob) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   StartPentestThreatModelRun  **
+  - **IAM action:**  [continuum:StartPentestThreatModelRun](#list_continuum-action-StartPentestThreatModelRun) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   StopPentestJob  **
+  - **IAM action:**  [continuum:StopPentestJob](#list_continuum-action-StopPentestJob) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   StopPentestThreatModelRun  **
+  - **IAM action:**  [continuum:StopPentestThreatModelRun](#list_continuum-action-StopPentestThreatModelRun) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -277,6 +432,24 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [continuum:UpdateIntegration](#list_continuum-action-UpdateIntegration)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** continuum.amazonaws.com / **Access level:** Write
 
+- **   UpdatePentest  **
+  - **IAM action:**  [continuum:UpdatePentest](#list_continuum-action-UpdatePentest) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdatePentestFinding  **
+  - **IAM action:**  [continuum:UpdatePentestFinding](#list_continuum-action-UpdatePentestFinding) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdatePentestIntegratedResources  **
+  - **IAM action:**  [continuum:UpdatePentestIntegratedResources](#list_continuum-action-UpdatePentestIntegratedResources) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   UpdateSupplyChainPolicy  **
   - **IAM action:**  [continuum:UpdateSupplyChainPolicy](#list_continuum-action-UpdateSupplyChainPolicy) 
   - **Condition key:** 
@@ -285,6 +458,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   UpdateSupplyChainPolicyException  **
   - **IAM action:**  [continuum:UpdateSupplyChainPolicyException](#list_continuum-action-UpdateSupplyChainPolicyException) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateTargetDomain  **
+  - **IAM action:**  [continuum:UpdateTargetDomain](#list_continuum-action-UpdateTargetDomain) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   VerifyTargetDomain  **
+  - **IAM action:**  [continuum:VerifyTargetDomain](#list_continuum-action-VerifyTargetDomain) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write

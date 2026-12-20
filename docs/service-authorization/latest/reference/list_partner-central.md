@@ -39,6 +39,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   AssociateBusinessPlan  **
+  - **SDK client:** partnercentral-account
+  - **IAM action:**  [partnercentral:AssociateBusinessPlan](#list_partner-central-action-AssociateBusinessPlan) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   CancelBusinessPlan  **
   - **SDK client:** partnercentral-account
   - **IAM action:**  [partnercentral:CancelBusinessPlan](#list_partner-central-action-CancelBusinessPlan) 
@@ -613,6 +620,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
+
+- **   CreateChannelContract  **
+  - **SDK client:** partnercentral-channel
+  - **IAM action:**  [partnercentral:CreateChannelContract](#list_partner-central-action-CreateChannelContract)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [partnercentral:GetProgramManagementAccount](#list_partner-central-action-GetProgramManagementAccount)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [partnercentral:GetRelationship](#list_partner-central-action-GetRelationship)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
 
 - **   CreateChannelHandshake  **
   - **SDK client:** partnercentral-channel
