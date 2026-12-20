@@ -397,7 +397,7 @@ The following instance types are available in South America (Sao Paulo).
 
 The following instance types are available in AWS GovCloud (US-East).
 + **General Purpose:** M5 \| M5a \| M5d \| M5dn \| M5n \| M6g \| M6gd \| M6i \| M7g \| M7i \| M7i-flex \| M8g \| M8gd \| M8i \| M8i-flex \| T3 \| T3a \| T4g
-+ **Compute Optimized:** C5 \| C5a \| C5d \| C5n \| C6g \| C6gd \| C6gn \| C6i \| C6in \| C7g \| C7gd \| C7i \| C8gn
++ **Compute Optimized:** C5 \| C5a \| C5d \| C5n \| C6g \| C6gd \| C6gn \| C6i \| C6in \| C7g \| C7gd \| C7i \| C8g \| C8gn
 + **Memory Optimized:** R5 \| R5a \| R5d \| R5dn \| R5n \| R6g \| R6gd \| R6i \| R7g \| R7gd \| R7i \| R8g \| R8gd \| R8i \| R8i-flex \| U-6tb1 \| U7i-6tb \| U7i-12tb \| U7in-16tb \| U7in-24tb \| X1 \| X1e \| X2idn \| X2iedn
 + **Storage Optimized:** I3 \| I3en \| I4i \| I7i \| I7ie \| I8g \| I8ge
 + **Accelerated Computing:** G4dn \| G6 \| Gr6 \| Inf1 \| P3dn \| P6-B200 \| P6-B300
