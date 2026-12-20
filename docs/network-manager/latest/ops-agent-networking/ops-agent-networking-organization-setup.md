@@ -149,7 +149,7 @@ To create the Agent Space with the AWS CLI, complete the following tasks.
                "Action": "sts:AssumeRole",
                "Condition": {
                    "StringEquals": { "aws:SourceAccount": "111122223333" },
-                   "ArnEquals": { "aws:SourceArn": "arn:aws:aidevops:us-east-1:111122223333:agent-space/as-example" }
+                   "ArnEquals": { "aws:SourceArn": "arn:aws:aidevops:us-east-1:111122223333:agentspace/as-example" }
                }
            }
        ]
