@@ -2,7 +2,7 @@
 
 # Resource sharing in Oracle Database@AWS
 
-With Oracle Database@AWS, you can share Exadata infrastructure, your ODB network, and your Exascale storage vault across multiple AWS accounts in the same AWS organization. This enables you to provision infrastructure once and reuse it across trusted accounts, allowing you to reduce costs while separating responsibilities.
+With Oracle Database@AWS, you can share Exadata infrastructure, your ODB network, and your Exascale storage vault with other AWS accounts, inside or outside your AWS organization. This enables you to provision infrastructure once and reuse it across trusted accounts, allowing you to reduce costs while separating responsibilities.
 
 When you share resources:
 + The account that owns the resource (owner account) maintains control over the resource lifecycle.
@@ -12,7 +12,7 @@ When you share resources:
 ## Oracle Database@AWS integration with AWS RAM
 <a name="odb-ram"></a>
 
-Oracle Database@AWS uses AWS Resource Access Manager (AWS RAM) to enable secure, controlled sharing of resources across accounts. With AWS RAM, you can securely share your Oracle Database@AWS resources across multiple AWS accounts within the same AWS organization. AWS RAM simplifies resource sharing, reduces operational overhead, and provides security and visibility into shared Oracle Database@AWS resources. 
+Oracle Database@AWS uses AWS Resource Access Manager (AWS RAM) to enable secure, controlled sharing of resources across accounts. With AWS RAM, you can securely share your Oracle Database@AWS resources with other AWS accounts, inside or outside your AWS organization. AWS RAM simplifies resource sharing, reduces operational overhead, and provides security and visibility into shared Oracle Database@AWS resources. 
 
 With AWS RAM, you share resources that you own by creating a *resource share*. A resource share specifies the resources to share, and the AWS accounts with whom to share them.
 
@@ -41,7 +41,7 @@ Oracle Database@AWS shares the preceding resources through the following process
 
 1. The buyer account creates a resource share using AWS RAM, specifying the resources to share and the trusted accounts to share them with.
 
-1. The resource shares for the trusted accounts within the same organization are accepted automatically.
+1. The resource shares for the trusted accounts within the same organization are accepted automatically. Trusted accounts outside your organization must accept the resource share invitation in AWS RAM.
 
 1. Before using shared resources, trusted accounts must initialize the Oracle Database@AWS service in their account by using the `aws odb initialize-service` command or by choosing **Activate account** in the Oracle Database@AWS console.
 
@@ -96,11 +96,11 @@ Before sharing resources, keep the following limitations in mind.
 
 When sharing Oracle Database@AWS resources, keep in mind the following limitations:
 + You can share resources only with AWS account IDs.
-+ You can share resources only for AWS accounts within the same AWS organization.
 + You share resources within a specific AWS Region. To share resources across Regions, you must create separate resource shares in each Region.
 + When you create a resource share, the actions (managed permissions) for each resource type are automatically selected and can't be modified.
 + You can't use Oracle Database@AWS as a resource and share with other AWS accounts.
 + A trusted account can use shared resources from only one buyer account (from one private offer or one public offer). Thus, two buyer accounts can't share resources with the same trusted account. However, a grantee account that received an entitlement share from the buyer account can also share its own resources with the same trusted account. For more information about entitlement sharing, see [Sharing Oracle Database@AWS entitlements with another account using AWS License Manager](sharing-entitlement-task.md#sharing-entitlements).
++ You can't share resources with an AWS account that is already onboarded to a different Oracle Database@AWS subscription.
 + A buyer account can't share resources with another buyer account.
 + Resources shared with a trusted account must be shared by the buyer account in the buyer's [home region](https://docs.oracle.com/en/cloud/foundation/cloud_architecture/governance/regions.html#home-region) first.
 + When you unshare a resource, we recommend that you wait approximately 15 minutes before resharing the same resource with the same trusted account.

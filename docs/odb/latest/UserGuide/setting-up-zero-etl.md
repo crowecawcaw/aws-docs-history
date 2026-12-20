@@ -336,6 +336,7 @@ aws redshift put-resource-policy \
         "Action": [
           "redshift:AuthorizeInboundIntegration"
         ],
+        "Resource": "{{your-redshift-cluster-arn}}",
         "Condition": {
           "StringEquals": {
             "aws:SourceArn": "{{your-vm-cluster-arn}}"
@@ -349,7 +350,8 @@ aws redshift put-resource-policy \
         },
         "Action": [
           "redshift:CreateInboundIntegration"
-        ]
+        ],
+        "Resource": "{{your-redshift-cluster-arn}}"
       }
     ]
   }' \

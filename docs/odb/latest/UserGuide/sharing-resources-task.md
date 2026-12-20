@@ -2,7 +2,7 @@
 
 # Sharing Oracle Database@AWS resources across accounts
 
-To enable collaboration while optimizing costs, share Oracle Database@AWS resources with other AWS accounts within the same AWS organization. This topic explains how to share resources using AWS Resource Access Manager (AWS RAM).
+To enable collaboration while optimizing costs, share Oracle Database@AWS resources with other AWS accounts, inside or outside your AWS organization. This topic explains how to share resources using AWS Resource Access Manager (AWS RAM).
 
 **Topics**
 + [Prerequisites for sharing resources](#sharing-resources-prerequisites)
@@ -16,9 +16,9 @@ To enable collaboration while optimizing costs, share Oracle Database@AWS resour
 Before you share Oracle Database@AWS resources, make sure that you have the following:
 + An active Oracle Database@AWS subscription (you must be the buyer account that accepted a private offer or public offer through AWS Marketplace)
 + The IDs or names of the resources you want to share, such as Exadata infrastructure or ODB networks
-+ The IDs of the AWS accounts in your organization that you want to share resources with
++ The IDs of the AWS accounts that you want to share resources with
 + Necessary permissions to create resource shares in AWS RAM
-+ The ability to share resources with AWS Organizations using AWS RAM (for more information, see [Enable resource sharing within AWS Organizations](https://docs.aws.amazon.com/ram/latest/userguide/getting-started-sharing.html#getting-started-sharing-orgs) in the *AWS Resource Access Manager User Guide*)
++ For sharing with accounts in your AWS organization, the ability to share resources with AWS Organizations using AWS RAM (for more information, see [Enable resource sharing within AWS Organizations](https://docs.aws.amazon.com/ram/latest/userguide/getting-started-sharing.html#getting-started-sharing-orgs) in the *AWS Resource Access Manager User Guide*)
 
 ## Sharing Oracle Database@AWS resources with another account using AWS RAM
 <a name="sharing-exadata-infrastructure"></a>

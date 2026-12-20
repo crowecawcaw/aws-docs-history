@@ -189,6 +189,16 @@ A peered CIDR can contain (encompass) the ODB network client subnet, as long as 
 **Note**  
 The ODB network validates that directly peered Amazon VPC CIDRs do not overlap when you create or update a peering connection. It does not revalidate afterward. If you add a CIDR to a VPC that is already peered, for example by associating a secondary CIDR block, you can introduce an overlap that was not present when the peering was created. If two directly peered VPCs then contain identical subnets, return traffic can be routed to the wrong VPC, which causes intermittent or broken connectivity. You are responsible for keeping the CIDRs of directly peered VPCs non-overlapping, including any CIDRs that you add after you create the peering connection.
 
+### MTU
+<a name="peering-mtu"></a>
+
+The *maximum transmission unit (MTU)* can vary because of internal network encapsulation between OCI and AWS.
+
+**MTU mismatch causes dropped packets**  
+The link between OCI and AWS doesn't support Path MTU Discovery (PMTUD). The link drops packets that are larger than its MTU without notice. To avoid dropped packets, you must set the MTU of your resources to match the link MTU.
+
+Always test the MTU for your network. To find the MTU, follow the instructions in [Finding the MTU](https://docs.oracle.com/en-us/iaas/Content/Network/Troubleshoot/connectionhang.htm#Finding) on the Oracle Cloud Infrastructure Documentation website. After you test, set the MTU on both your AWS resources and your OCI resources, such as your Amazon EC2 instances and Exadata VMs, to the tested value.
+
 ## Configuring VPC route tables for ODB peering
 <a name="configure-routes"></a>
 

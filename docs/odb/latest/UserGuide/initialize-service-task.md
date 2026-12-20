@@ -2,7 +2,7 @@
 
 # Initializing Oracle Database@AWS in a trusted account
 
-A trusted account is an AWS account that you designate as eligible to receive resource shares. It must be another individual AWS account in your AWS organization. Before you can use shared Oracle Database@AWS resources in a trusted account, you must initialize the service. Initialization creates the necessary metadata and establishes the connection between your AWS account and Oracle Cloud Infrastructure.
+A trusted account is an AWS account that you designate as eligible to receive resource shares. It must be another individual AWS account. Before you can use shared Oracle Database@AWS resources in a trusted account, you must initialize the service. Initialization creates the necessary metadata and establishes the connection between your AWS account and Oracle Cloud Infrastructure.
 
 **Topics**
 + [What is Oracle Database@AWS initialization?](#initialize-service-overview)

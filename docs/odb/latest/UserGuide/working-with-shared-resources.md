@@ -15,7 +15,6 @@ After a resource has been shared with your trusted account and you've initialize
 <a name="limitations-shared-resources"></a>
 
 When working with shared Oracle Database@AWS resources, be aware of the following limitations:
-+ Resource sharing is supported only within the same AWS organization.
 + Only the buyer account (the account that accepts the Oracle Database@AWS private offer) can create Exadata infrastructure and ODB network resources.
 + You can create resources only on shared infrastructure and only if you have the necessary permissions.
 + The specific actions (managed permissions) for each resource type are automatically selected during resource share creation and can't be modified.
