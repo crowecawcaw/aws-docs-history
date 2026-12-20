@@ -60,7 +60,8 @@ For Amazon Bedrock, tags only appear for activation after the IAM principal with
 1. Verify that these tags show as **Active**.
 
 **Note**  
-After you apply tags to your IAM principals, it can take up to 24 hours for the tag keys to appear on your cost allocation tags page for activation. It can then take up to 24 hours for tag keys to activate.
+After you apply tags to your IAM principals, it can take up to 24 hours for the tag keys to appear on your cost allocation tags page for activation. After you activate a tag key, its status changes immediately. AWS Cost Explorer, Data Exports, and the AWS Cost and Usage Report show the change after their next data refresh, which can take up to 24 hours.  
+To activate an IAM principal tag with the API, include the `iamPrincipal/` prefix in the tag key. For example, use `iamPrincipal/{{department}}`. For more information about activating tags with the API, see [Activating tags with the API](activating-tags.md#activating-tags-api).
 
 ### Step 3: Enable IAM principal data in CUR 2.0
 <a name="iam-principal-cost-allocation-step3"></a>

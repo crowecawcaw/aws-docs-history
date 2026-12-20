@@ -117,7 +117,9 @@ Certain AWS Marketplace vendors can create tags and associate them with your sof
 The following restrictions apply to the AWS-generated tags:
 + Only a management account can activate AWS-generated tags.
 + You can't update, edit, or delete AWS-generated tags.
-+ The maximum active tag keys for Billing and Cost Management reports is 500.
++ You can activate up to 500 cost allocation tag keys by default.
+
+  For more information about cost allocation tag quotas, see [Cost allocation tags](billing-limits.md#limits-cat).
 + AWS-generated tags are created using CloudTrail logs. CloudTrail logs over a certain size cause AWS-generated tag creation to fail.
 + The reserved prefix is `aws:`.
 

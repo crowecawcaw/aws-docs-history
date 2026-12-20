@@ -78,6 +78,7 @@ This section shows a full list of the CloudTrail events related to Billing and C
 This section shows a full list of the CloudTrail events for the **Payments** feature in the AWS Billing console. These CloudTrail events use `payments.amazonaws.com` instead of `billingconsole.amazonaws.com`.
 
 
+**Payments CloudTrail events**  
 
 | Event name | Definition | 
 | --- | --- | 
@@ -197,16 +198,21 @@ This section shows a full list of the CloudTrail events for the **Private Pricin
 ### Data Hub information in AWS CloudTrail
 <a name="mon-cloudtrail"></a>
 
-Data Hub calls appear in CloudTrail under the event source `bcm-data-hub.amazonaws.com` as management events, at no additional charge. Submitting and cancelling a query are write events, so a trail that excludes read-only events still records every query. Each event records the identity, the time, and the source address. Events for creating, reading, listing, updating, and tagging datasets carry the dataset ARN, and `DeleteDataset` events record only the resource type. `StartQueryExecution` and `CancelQueryExecution` events name the query execution. Other query events name no resource. The SQL is redacted from the event, and the agent states the SQL alongside the answer. A dataset name and its tags do appear in events, so keep confidential information out of both.
+Data Hub calls appear in CloudTrail under the event source `bcm-data-hub.amazonaws.com` as management events, at no additional charge. `StartQueryExecution` and `CancelQueryExecution` are write events, so a trail that excludes read-only events still records every query.
 
-Agents share a role, so AWS Ops Agent for FinOps stamps the asking user's IAM unique identifier onto the session as `sourceIdentity`. To find every action one user initiated, filter on `userIdentity.sessionContext.sourceIdentity`. A single-account agent's events land in its own account. An organization-wide agent's events land in the management account, even when the agent runs in a delegated administrator account, because the agent reads through `AWSServiceRoleForFinOpsAgent`. To keep events beyond the CloudTrail event history period, or to deliver them to Amazon S3, create a trail.
+Each event records the identity, the time, and the source address. Events for creating, reading, listing, updating, and tagging datasets carry the dataset ARN, and `DeleteDataset` events record only the resource type. `StartQueryExecution` and `CancelQueryExecution` events name the query execution. Other query events name no resource.
+
+CloudTrail events don't include the SQL. The agent shows the SQL with its answer. A dataset name and its tags appear in events, so keep confidential information out of both.
+
+Because agents share a role, AWS Ops Agent for FinOps adds the asking user's IAM unique identifier to the session as `sourceIdentity`. To find every action one user initiated, filter on `userIdentity.sessionContext.sourceIdentity`. A single-account agent's events are recorded in its own account. An organization-wide agent's events are recorded in the management account, even when the agent runs in a delegated administrator account, because the agent reads through `AWSServiceRoleForFinOpsAgent`. To keep events beyond the CloudTrail event history period, or to deliver them to Amazon S3, create a trail.
 
 #### Data Hub CloudTrail events
 <a name="mon-cloudtrail-events"></a>
 
-This section shows a full list of the CloudTrail events for the Data Hub feature, from the AWS Billing console and from AWS Ops Agent for FinOps. These CloudTrail events use `bcm-data-hub.amazonaws.com`.
+The following table lists the CloudTrail events for the Data Hub feature, from the AWS Billing console and from AWS Ops Agent for FinOps. These CloudTrail events use `bcm-data-hub.amazonaws.com`.
 
 
+**Data Hub CloudTrail events**  
 
 | Event name | Definition | 
 | --- | --- | 
@@ -226,7 +232,7 @@ This section shows a full list of the CloudTrail events for the Data Hub feature
 | `ListTagsForResource` | Logs the list of tags associated with a dataset. | 
 
 **Note**  
-Submitting and cancelling a query are write events, so a trail that excludes read-only events still records every query. Events for creating, reading, listing, updating, and tagging datasets carry the dataset ARN, and `DeleteDataset` events record only the resource type. `StartQueryExecution` and `CancelQueryExecution` events name the query execution they act on, and `GetQueryExecution` and `GetQueryExecutionResults` events name no resource. A dataset name and its tags appear in events, so keep confidential information out of both.
+`StartQueryExecution` and `CancelQueryExecution` are write events, so a trail that excludes read-only events still records every query. Events for creating, reading, listing, updating, and tagging datasets carry the dataset ARN, and `DeleteDataset` events record only the resource type. `StartQueryExecution` and `CancelQueryExecution` events name the query execution they act on, and `GetQueryExecution` and `GetQueryExecutionResults` events name no resource. A dataset name and its tags appear in events, so keep confidential information out of both.
 
 ## Billing and Cost Management information in CloudTrail
 <a name="service-name-info-in-cloudtrail"></a>

@@ -30,11 +30,11 @@ See the following quotas and restrictions for cost categories.
 | Description | Quotas and restrictions | 
 | --- | --- | 
 | The total number of cost categories for a management account. | 50 | 
-| The number of cost category rules for a cost category (API). | 500 | 
-| The number of cost category rules for a cost category (UI). | 100 | 
+| The number of cost category rules for a cost category (API). This quota also applies to the JSON editor on the console. | 500 | 
+| The number of cost category rules for a cost category (UI). This quota applies to the rule builder on the console. | 100 | 
 |  Cost category names. |  +  Names must be unique <br />+  Case sensitive   | 
 | Cost category value names. | Names don't have to be unique | 
-| The type and number of characters allowed in a cost category name and value name. |  +  Numbers: `0-9` <br />+  Unicode letters <br />+  `Space`, if it's not used at the beginning or end of the name <br />+  The following symbols: underscore (`_`) or en dash (-)   | 
+| The type and number of characters allowed in a cost category name and value name. |  +  Numbers: `0-9` <br />+  Unicode letters <br />+  `Space`, if it's not used at the beginning or end of the name <br />+  The following symbols: underscore (`_`) or hyphen (`-`) <br />+  Up to 50 characters   | 
 | The number of split charge rules for a cost category. | 10 | 
 
 ## Purchase orders
@@ -70,14 +70,14 @@ See the following quotas and restrictions for Advance Pay.
 You can adjust the maximum number of active cost allocation tag keys from Service Quotas. For more information, see [Requesting a quota increase](https://docs.aws.amazon.com/servicequotas/latest/userguide/request-quota-increase.html) in the *Service Quotas User Guide*.
 
 **Note**  
-Tags that are automatically activated don’t count towards your cost allocation tag quota, such as the `awsApplication` tag. 
+The `awsApplication` tag and some split cost allocation data tags don't count toward your quota of active cost allocation tag keys. For more information, see [About the `awsApplication` tag](activating-tags.md#about-the-aws-application-tag) and [Understanding split cost allocation data](https://docs.aws.amazon.com/cur/latest/userguide/split-cost-allocation-data.html) in the *AWS Data Exports User Guide*.
 
 See the following quotas and restrictions for cost allocation tags.
 
 
 | Description | Quotas and restrictions | 
 | --- | --- | 
-| The maximum number of active cost allocation tag keys for each payer account. | 500 | 
+| The maximum number of active cost allocation tag keys for each management account or standalone account. | 500 | 
 | The number of cost allocation tags that can be activated or deactivated for one request, by using the API or the console. | 20 | 
 
 ## AWS Price List

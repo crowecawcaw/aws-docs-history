@@ -31,7 +31,7 @@ Before you can use account tags for cost allocation, ensure you have:
 ### Step 1: Apply account tags in AWS Organizations
 <a name="step1-import-account-tags"></a>
 **Note**  
- As a best practice, do not use "accountTag" keyword in your tag keys, as this prefix is automatically added by AWS for account tags in cost allocation reports. 
+ As a best practice, do not use "accountTag" keyword in your tag keys, as this prefix is automatically added by AWS for account tags in cost allocation reports. To activate an account tag with the API, include the `accountTag/` prefix in the tag key. For example, use `accountTag/{{department}}`. For more information about activating tags with the API, see [Activating tags with the API](activating-tags.md#activating-tags-api). 
 
 1. Navigate to AWS Organizations console
 
@@ -54,7 +54,7 @@ Before you can use account tags for cost allocation, ensure you have:
 
 1. Verify tags show as "Active"
 
-1. It can take up to 24 hours for tag activation status to change to “Active”
+The status changes immediately. AWS Cost Explorer, Data Exports, and the AWS Cost and Usage Report show the change after their next data refresh, which can take up to 24 hours.
 
 ## Viewing account tags in cost and usage reports
 <a name="viewing-user-attributes-in-cur-accounttags"></a>

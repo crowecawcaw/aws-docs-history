@@ -13,9 +13,9 @@ This page shows your consolidated view of your AWS account's financial status. T
 This shows the amount you currently owe, including any invoice amounts that are past due. To make a payment, see [Making payments](manage-making-a-payment.md).
 
 **Total unapplied funds**  
-This is the total amount of unused funds that are currently available in your AWS account. This might include **unapplied cash**, **credit memos**, or **Advance Pay** balance. Advance Pay balance is automatically used to pay for your invoices. For more information, see [Using Advance Pay](manage-advancepay.md).  
+This is the total amount of unused funds that are currently available in your AWS account. This might include unapplied cash, credit memos, or **Advance Pay** balance. Advance Pay balance is automatically used to pay for your invoices. For more information, see [Using Advance Pay](manage-advancepay.md).  
 Your account might have unapplied funds or credit memos for various reasons, such as past overpayments, missing remittance advice, or billing adjustments. To use unapplied funds or credit memos towards your invoice payments or refund this amount, send the AWS remittance instructions using the email address in your invoice. You can also contact Support by following the instructions in [Contacting Support](billing-get-answers.md#billing-support). After you request to use your unapplied funds, you can pay the total outstanding balance excluding the unapplied funds amount.  
-**Total unapplied funds** do not include AWS Credits. For more information, see [Applying AWS credits](useconsolidatedbilling-credits.md).
+**Total unapplied funds** do not include AWS Credits. For more information, see [How AWS applies credits](useconsolidatedbilling-credits.md).
 
 You can search and filter the **Payments due**, **Unapplied funds**, and **Transactions** tables described in the following procedures. Choose the gear icon to change the default columns and customize other table settings. Download items individually by choosing the appropriate ID, or choose **Download**, and then ** Download CSV** to download a CSV file of the table for reporting purposes.
 
@@ -27,15 +27,15 @@ You can search and filter the **Payments due**, **Unapplied funds**, and **Trans
 
 1. In the navigation pane, choose **Payments**.
 
-1. Choose the **Payments due** tab to view the **Payments due** table. 
+1. Choose the **Payments due** tab to view the **Payments due** table.
 
-   The **Payments due** table lists all your remaining invoice payments. The table shows your total invoice amount and remaining balance.
+The **Payments due** table lists all your remaining invoice payments. The table shows your total invoice amount and remaining balance.
 
-   The table includes the following statuses:
-   + **Due** – Outstanding invoices with an approaching due date.
-   + **Past due** – Outstanding invoices with a payment that wasn't made by the due date.
-   + **Scheduled ** – Invoices with an upcoming scheduled payment.
-   + **Processing ** – Invoices that a payment is currently being scheduled for.
+The table includes the following statuses:
++ **Due** – Outstanding invoices with an approaching due date.
++ **Past due** – Outstanding invoices with a payment that wasn't made by the due date.
++ **Scheduled ** – Invoices with an upcoming scheduled payment.
++ **Processing ** – Invoices that a payment is currently being scheduled for.
 
 <a name="view-unapplied-funds-procedure"></a>
 
@@ -45,13 +45,13 @@ You can search and filter the **Payments due**, **Unapplied funds**, and **Trans
 
 1. In the navigation pane, choose **Payments**.
 
-1. Choose the **Unapplied funds** tab to view the **Unapplied funds** table. 
+1. Choose the **Unapplied funds** tab to view the **Unapplied funds** table.
 
-   The **Unapplied funds** table lists your unapplied credit memos and unapplied cash (payments that haven't been applied to an invoice). The table shows the original amount, remaining balance, and payment method for each record. 
+The **Unapplied funds** table lists your unapplied credit memos and unapplied cash (payments that haven't been applied to an invoice). The table shows the original amount, remaining balance, and payment method for each record.
 
-   If the status is **Unapplied**, the full amount is available to be applied to an invoice. 
-
-   If the status is **Partially applied**, some of the amount has been applied to a previous invoice.
+The table includes the following statuses:
++ **Unapplied** – The full amount is available to apply to an invoice.
++ **Partially applied** – Some of the amount was applied to a previous invoice. The rest is available.
 
 <a name="view-payment-history-procedure"></a>
 
@@ -63,7 +63,7 @@ You can search and filter the **Payments due**, **Unapplied funds**, and **Trans
 
 1. Choose the **Transactions** tab to view the **Transactions** table. 
 
-   With the **Transactions** table, you get a single, real-time view to reconcile your payments and understand your account balances. In one place, you can view the status and amounts for your invoices, payments, refunds, credit memos, and unapplied funds (payments not yet applied to an invoice). You can also view adjustments (including adjustment sub-types), enterprise Advance Pay summary, and scheduled payment status. Forgiven invoices and credit memo transactions are also included.
+   With the **Transactions** table, you get a single, real-time view to reconcile your payments and understand your account balances. In one place, you can view the status and amounts for your invoices, payments, refunds, credit memos, and unapplied cash (payments not yet applied to an invoice). You can also view adjustments (including adjustment sub-types), enterprise Advance Pay summary, and scheduled payment status. Forgiven invoices and credit memo transactions are also included.
 
    For each invoice, you can view the payment method used and download the invoice PDF. You can select an invoice to complete a payment. To find specific records, you can filter and sort the table, including by purchase order. If you use transfer billing, the table also reflects your transfer billing activity.
 

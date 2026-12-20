@@ -31,7 +31,7 @@ When AWS issues a credit memo for your account, the credit memo can be applied t
 | Apply to oldest invoices | The credit memo is applied to your oldest outstanding invoices. | 
 
 **Important**  
-Credit memo application preferences apply to credit memos only. They do not affect AWS promotional credits. For information about promotional credits, see [Applying AWS credits](useconsolidatedbilling-credits.md).  
+Credit memo application preferences apply to credit memos only. They do not affect AWS promotional credits. For information about promotional credits, see [How AWS applies credits](useconsolidatedbilling-credits.md).  
 Additionally, credit memos issued for AWS Marketplace purchases must be applied to the original invoice and cannot be redirected to other invoices. Credit memos can only be applied to invoices belonging to the same seller of record and currency as the credit memo.
 
 ## Understanding unapplied cash application preferences

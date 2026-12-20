@@ -49,7 +49,7 @@ Before you can use user attributes for cost allocation, ensure you have:
 
 1. Select up to four attributes from the available options: Cost center, Division, Organization, and Department.
 
-1. Choose **Save changes**. These attributes are automatically activated as Cost Allocation Tags.
+1. Choose **Save changes**. These attributes are automatically activated as Cost Allocation Tags. To change their status with the API, include the `userAttribute/` prefix in the tag key. For more information about activating tags with the API, see [Activating tags with the API](activating-tags.md#activating-tags-api).
 
 ### Step 3: Verify Setup
 <a name="step3-verify-setup"></a>

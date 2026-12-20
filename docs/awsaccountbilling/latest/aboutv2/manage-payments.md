@@ -26,5 +26,4 @@ For more information about payments or payment methods, see [Getting help with y
 + [Making payments using PIX (Brazil)](manage-payment-brazil.md)
 + [Managing your payments in India](edit-aispl-payment-method.md)
 + [Managing your payments in AWS Europe](emea-payments.md)
-+ [Pay invoices in installments with AWS Financing](payment-financing.md)
 + [Using payment profiles](manage-paymentprofiles.md)

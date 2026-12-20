@@ -17,4 +17,6 @@ You can activate the `createdBy` tag in the Billing and Cost Management console.
 
 1. Under **AWS-generated cost allocation tags**, choose the `createdBy` tag.
 
-1. Choose **Activate**. It can take up to 24 hours for tags to activate.
+1. Choose **Activate**.
+
+The status changes immediately. AWS Cost Explorer, Data Exports, and the AWS Cost and Usage Report show the change after their next data refresh, which can take up to 24 hours.

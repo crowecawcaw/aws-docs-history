@@ -66,13 +66,19 @@ When you choose **Submit**, the **Submit attestation** confirmation modal explai
 
 You can submit attestations for multiple outcomes at the same time. When you select multiple outcomes, the attestation form displays an outcome card for each outcome, each with its own input fields and computed amounts. If some outcomes in a batch fail to submit, the form keeps the failed cards so that you can retry them.
 
-## What happens after submission?
+## What happens after you submit an attestation
 <a name="pp-after-submission"></a>
 
-After you submit an attestation, the following happens:
-+ The attestation enters a pending state and appears in the attestation history with a status of **Processing** or **Pending C-level confirmation**.
-+ AWS starts a validation process that sends a click-to-accept email to your C-level executive and verifies the attestation inputs and outcome completion.
-+ AWS then either disburses the investments into your investment accounts or rejects the attestation.
-+ You receive an email notification at the root email address of the investment account for each status change. For questions about a rejected attestation, contact your AWS account manager or Support.
+After you submit an attestation, the following steps occur:
+
+1. The attestation enters a pending state and appears in the attestation history with a status of **Processing** or **Pending C-level confirmation**.
+
+1. AWS starts a validation process that sends your C-level executive an email to accept the attestation and verifies the attestation inputs and outcome completion.
+
+1. AWS then either disburses the investments into your investment accounts or rejects the attestation.
+
+1. You receive an email notification at the root email address of the investment account for each status change.
+
+For questions about a rejected attestation, contact your AWS account manager or Support.
 
 For more information about tracking status, see [Tracking attestation status](pp-tracking-status.md).

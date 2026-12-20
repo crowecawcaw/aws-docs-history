@@ -2,7 +2,7 @@
 
 # Creating cost categories
 
-Cost allocation helps you map and assign your AWS Cloud costs to the correct groups within your organization. To allocate these costs, create cost categories. Cost categories are available only to management accounts of AWS Organizations. When you use billing transfer, each management account (bill transfer and bill source) can configure cost categories only for accounts in its own AWS Organizations.Cost categories are composed of rules.
+Cost allocation helps you map and assign your AWS Cloud costs to the correct groups within your organization. To allocate these costs, create cost categories. Management accounts of AWS Organizations and standalone accounts can use cost categories. When you use billing transfer, each management account (bill transfer and bill source) can configure cost categories only for accounts in its own AWS Organizations. Cost categories are composed of rules.
 
 There are two types of rules:
 
@@ -39,7 +39,7 @@ When you create your cost category, you can provide additional details such as:
 + **Effective Date** – Set the start date for your cost category. By default, this date will be set to the current month. If you choose a prior month, your cost category rules are then applied retroactively from that date. 
 + **Tags** – To control access to who can edit this cost category, add a tag to the cost category. You then update your IAM policy to allow or deny access to that cost category. For example, you can add a tag {{Role:Administrator}} to your cost categories and then update an IAM policy to explicitly allow specific roles access to cost categories that have that tag.
 
-Dy default, regular accounts and the management account in AWS Organizations have access to create cost categories. 
+By default, standalone accounts and the management account in AWS Organizations can create cost categories. 
 
 **Tip**  
 To request a backfill of your cost data in your AWS Cost and Usage Report, create a support case. In your support case, specify the report name and the billing period that you want backfilled. For more information, see [Contacting Support](billing-get-answers.md#billing-support).
@@ -70,13 +70,13 @@ Use the following procedure to create a cost category. After you create a cost c
 
 1. Choose a billing **Dimension** from the list.
 
-   1. For a regular rule type, you can choose **Accounts**, **Service**, **Charge Type** (for example, {{recurring reservation fee}}), **Tag key**, **Region**, **Usage Type**, **Cost Category**, or **Billing Entity**. (You can choose **Cost Category** to create hierarchical relationships among your cost categories.)
+   1. For a regular rule type, you can choose **Accounts**, **Service**, **Service code**, **Charge Type** (for example, {{recurring reservation fee}}), **Tag key**, **Region**, **Usage Type**, **Cost Category**, **Billing Entity**, or a key under **Product attributes**. (You can choose **Cost Category** to create hierarchical relationships among your cost categories.)
 
    1. For an inherited value rule type, you can choose **Account** or **Tag key** (Cost allocation tags key).
 
 1. For a regular rule type, choose **Operator** from the dropdown list. Your options are **Is**, **Contains**, **Starts with**, and **Ends with**.
 **Note**  
-**Contains**, **Starts with**, and **Ends with** are only supported with Accounts and Tag dimensions. If you use these operators with Accounts, the engine evaluates against account name, and not account ID.
+**Contains**, **Starts with**, and **Ends with** are only supported with the Account, Cost category, Service, Tag key, and Usage Type dimensions, and with product attributes. If you use these operators with Account, the engine evaluates against account name, and not account ID.
 
 1. Choose a filtered value or enter your own value for your **Dimension** in the attribute selector.
 **Note**  
@@ -115,6 +115,8 @@ The **Account** dimension uses account names, not account IDs for the inherited 
 1. Choose **Next**.
 
 1. (Optional) To add a lookback period for your cost category rules, choose the month from when you want to retroactively apply the rules.
+
+   Rules that use cost allocation tags match only costs that had the tag in that month. If you activated a tag after the month that you choose, earlier months' costs don't include the tag. For instructions on applying a tag to earlier months, see [Backfill cost allocation tags](cost-allocation-backfill.md).
 
 1. (Optional) To add a tag, choose **Add new resource tag** and enter a key and value.
 

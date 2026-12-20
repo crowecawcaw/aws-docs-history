@@ -33,12 +33,12 @@ You can adjust the investment distribution percentages when you complete the att
 **Note**  
 If the percentages do not sum to 100%, you cannot submit the attestation. The form displays an error message.
 
-## Example
+## Investment distribution example
 <a name="pp-distribution-example"></a>
 
 The following example shows a contract with three investment accounts:
-+ Investment Account A: 50%
-+ Investment Account B: 30%
-+ Investment Account C: 20%
++ Investment account A: 50% of the investment
++ Investment account B: 30% of the investment
++ Investment account C: 20% of the investment
 
-The three percentages (50% \+ 30% \+ 20%) sum to 100%, so the full investment is distributed across the accounts.
+The three percentages (50% \+ 30% \+ 20%) add up to 100%, so AWS distributes the full investment across the accounts.

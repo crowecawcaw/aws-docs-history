@@ -95,7 +95,11 @@ For more information about granting Billing permissions, see [Identity-based pol
 ## Checking account status and crypto settlement capability
 <a name="connected-account-status-and-crypto-settlement"></a>
 
-**Account status** shows whether your Stripe account is linked to AWS. **Active** means that the connection succeeded. If the status is **Pending** or **Inactive**, select the account, choose **Actions**, and then choose **Resume linking**. An inactive connected account can only be relinked to the Stripe account it was previously linked to.
+**Account status** shows whether your Stripe account is linked to AWS:
++ **Active** – The connection succeeded.
++ **Pending** or **Inactive** – Select the account, choose **Actions**, and then choose **Resume linking**.
+
+You can relink an inactive connected account only to the Stripe account that it was linked to before.
 
 **Crypto settlement** shows the status of the crypto configuration in Stripe. **Enabled** means that the account is ready for crypto settlement. **Action required** means that the configuration in Stripe needs attention. If you see **Crypto settlement: Action required**, open the Stripe Dashboard and resolve pending requirements, such as business verification. Then follow Stripe's instructions to [enable stablecoin payments](https://docs.stripe.com/payments/accept-stablecoin-payments).
 

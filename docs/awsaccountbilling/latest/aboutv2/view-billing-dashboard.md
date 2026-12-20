@@ -4,9 +4,9 @@
 
 Use the Billing and Cost Management home page for an overview of your AWS cloud financial management data and to help you make faster and more informed decisions. Understand high-level cost trends and drivers, quickly identify anomalies or budget overruns which require your attention, review recommended actions, understand cost allocation coverage, and identify savings opportunities. 
 
-The data on this page comes from AWS Cost Explorer. If you haven’t used Cost Explorer before, it’s *automatically* enabled for you once you visit this page. It can take up to 24 hours for your data to appear on this page. When available, your data will be refreshed at least once every 24 hours. The Cost Explorer data on the home page is tailored for analytical purposes. It can differ from your invoices and the **Bills** page because of how data is grouped into AWS services and how discounts, credits, refunds, and taxes are displayed.
+The data on this page comes from AWS Cost Explorer. If you haven’t used Cost Explorer before, it’s *automatically* enabled for you once you visit this page. It can take up to 24 hours for your data to appear on this page. When available, your data will be refreshed at least once every 24 hours. The Cost Explorer data on the home page is tailored for analytical purposes. This means the data can differ from your invoices and the **Bills** page due to differences in how data is grouped into AWS services; how discounts, credits, refunds, and taxes are displayed; differences in timing for the current month's estimated charges; and rounding.
 
-For more information, see [Comparing Bills page data with Cost Explorer data](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/getting-viewing-bill.html#bills-page-compare-cost-explorer).
+For more information, see [Comparing Bills page data with Cost Explorer data](getting-viewing-bill.md#bills-page-compare-cost-explorer).
 
 For more information about AWS Cloud Financial Management, see the [Getting started](https://console.aws.amazon.com/costmanagement/home?#/getting-started) page in the AWS Billing and Cost Management console. You can choose a topic and then follow the links to that specific console page or the documentation.
 

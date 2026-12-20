@@ -1,8 +1,10 @@
 
 
-# Connect an existing agent
+# Connect an existing AWS Ops Agent for FinOps agent to Data Hub
 
-An agent created before the preview does not read Data Hub yet. Open the agent and connect it to Data Hub on its Data Hub tab.
+An agent created before the preview doesn't read Data Hub yet.
+
+**To connect an existing agent to Data Hub**
 
 1. Open the AWS Ops Agent for FinOps console in the account that runs the agent.
 
@@ -12,4 +14,7 @@ An agent created before the preview does not read Data Hub yet. Open the agent a
 
 1. Choose **Connect**.
 
-Connecting an agent does not create a dataset. If the account has no dataset, the agent answers at the service and account level until you create a dataset and the dataset is **Active**. After the dataset is **Active**, the agent answers at the individual resource level. If this agent is the FinOps agent space for an Agent Space in AWS Ops Agent, answers in AWS Ops Agent chat follow the same change.
+**Note**  
+Connecting an agent doesn't create a dataset. If the account has no **Active** dataset, the agent answers at the service and account level. To create one, see [Create a Data Hub dataset from the Data Hub page](gs-dataset.md).
+
+After the dataset is **Active**, the agent answers at the individual resource level. If this agent is connected to an Agent Space in AWS Ops Agent, answers in AWS Ops Agent chat change the same way.

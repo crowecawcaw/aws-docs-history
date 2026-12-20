@@ -55,6 +55,7 @@ If you use billing transfer and you sign in as a bill source account, you manage
 
 **Topics**
 + [Supported dimensions](#cost-categories-dimensions)
++ [Product attributes](#cost-categories-product-attributes)
 + [Supported operations](#cost-categories-ops)
 + [Supported rule types](#cost-categories-rule-types)
 + [Default value](#cost-categories-default-value)
@@ -92,8 +93,13 @@ A dimension from another cost category. Using cost categories as a dimension hel
 **Region**  
 The geographic areas where AWS hosts your resources.
 
+**Service code**  
+The product code of an AWS service, such as `AmazonEC2` or `AmazonS3`, as shown in the AWS Cost and Usage Report. In the API and JSON editor, this is the `SERVICE_CODE` dimension. One service code can cover several service names. For example, both Amazon Elastic Compute Cloud - Compute and EC2 - Other have the service code `AmazonEC2`.
+
 **Service**  
-AWS services, such as Amazon EC2, Amazon RDS, and Amazon S3.
+The service name that Cost Explorer shows, such as Amazon Elastic Compute Cloud - Compute or EC2 - Other. In the API and JSON editor, this is the `SERVICE` dimension.  
+You can use the **Is**, **Is not**, **Contains**, **Starts with**, and **Ends with** operations with this dimension. Values are case sensitive. To ignore case, add the `CASE_INSENSITIVE` match option in the API or JSON editor.  
+When AWS renames a service, new line items carry the new name, and a rule on the old name stops matching them. Service code has kept its value through past renames, so it's the more stable choice for rules that you keep for a long time.
 
 **Tag key**  
 The cost allocation tag keys that are specified on the resource. For more information, see [Organizing and tracking costs using AWS cost allocation tags](cost-alloc-tags.md).
@@ -103,6 +109,14 @@ Usage types are the units that each service uses to measure the usage of a speci
 
 **Billing Entity**  
 Billing entities are the units to identify if your invoices or transactions are for AWS Marketplace or for purchases of other AWS services. For example, the AWS Marketplace billing entity filters by the invoices or transactions for purchases of AWS Marketplace.
+
+**Product attributes**  
+Attributes of what a line item bills for, such as the model provider or the model. For more information, see [Product attributes](#cost-categories-product-attributes).
+
+## Product attributes
+<a name="cost-categories-product-attributes"></a>
+
+Attributes of Amazon Bedrock usage: the model provider, model, inference type, and feature. Product attribute data covers only Amazon Bedrock costs from September 1, 2026 onward. An **Is not** condition also matches costs without this data, so **Model** **Is not** Claude Sonnet 5 matches your Amazon EC2 costs. For the keys and example values, see [ProductAttributeValues](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html) in the *AWS Billing and Cost Management API Reference*.
 
 ## Supported operations
 <a name="cost-categories-ops"></a>
@@ -118,7 +132,7 @@ The exact match operation that's used to filter for the exact value specified.
 The exact match operation that's used to filter for the exact value that isn't specified.
 
 **Is absent**  
-The exact match operation that's used to exclude the tag key that matches this value.
+The match operation that's used to filter for costs that don't have the specified tag key. You can use this operation only with the Tag key dimension.
 
 **Contains**  
 The approximate match that's used to filter for a text string containing this value. This value is case sensitive.
@@ -128,6 +142,8 @@ The approximate match that's used to filter for a text string that starts with t
 
 **Ends with**  
 The approximate match that's used to filter for a text string that ends with this value. This value is case sensitive.
+
+You can use the **Contains**, **Starts with**, and **Ends with** operations with the Account, Cost category, Service, Tag key, and Usage Type dimensions, and with [Product attributes](#cost-categories-product-attributes).
 
 ## Supported rule types
 <a name="cost-categories-rule-types"></a>

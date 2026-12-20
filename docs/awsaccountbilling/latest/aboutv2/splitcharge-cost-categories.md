@@ -35,7 +35,7 @@ We recommend that you move your cost category values containing shared costs to 
 ## Understanding split charge best practices
 <a name="splitcharge-cost-categories-best"></a>
 
-For instructions on how to configure your split charges, see [Creating cost categories](create-cost-categories.md) step 15. After you define split charge rules, you can view the split and allocated costs on the **cost categories details** page in the console. The details page provides an overview of your costs for each cost category value. This includes the costs for before and after calculating the split charges. You can also download a CSV report from the details page.
+For instructions on how to configure your split charges, see [Creating cost categories](create-cost-categories.md). After you define split charge rules, you can view the split and allocated costs on the **cost categories details** page in the console. The details page provides an overview of your costs for each cost category value. This includes the costs for before and after calculating the split charges. You can also download a CSV report from the details page.
 
 Note the following scenarios when configuring your split charges:
 + A cost category value can be used as a source only once across all split charge rules. This means that, if a value is used as a source, it can't be used as a target. If the value is used as a target, it can't be used as a source. A value can be used as a target in multiple split charge rules.

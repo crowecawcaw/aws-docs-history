@@ -67,13 +67,14 @@ An attestation can be rejected for one or more of the following reasons:
 + The submitted attestation needs more evidence of outcome completion. Your account team will follow up with you on next steps.
 + Your designated C-level executive did not confirm the attestation within 7 days of the submission date. Submit a new attestation, and ensure a timely C-level confirmation.
 
-## Email notifications
+## Attestation email notifications
 <a name="pp-email-notifications"></a>
 
-AWS sends email notifications to the root email address of the investment account on every attestation status change:
+AWS sends the following notifications to the root email address of the investment account:
 + Attestation received (**Processing**)
 + Attestation approved and investment disbursed (**Disbursed**)
 + Attestation rejected (**Rejected**)
-+ C-level approval requested — sent to the designated C-level approver and any additional recipients for any attestation submitted.
 
-These notifications are automatic. You cannot opt out.
+When an attestation needs C-level approval, AWS emails the designated C-level approver and any additional recipients.
+
+These notifications are automatic. You can't opt out of these notifications.

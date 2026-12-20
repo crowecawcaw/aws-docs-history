@@ -14,4 +14,4 @@ Management account owners can deactivate the AWS-generated tags in the Billing a
 
 1. Under **AWS-generated cost allocation tags**, choose **Deactivate**.
 
-It can take up to 24 hours for tags to deactivate.
+The status changes immediately. After the next data refresh, which can take up to 24 hours, new cost data in AWS Cost Explorer, Data Exports, and the AWS Cost and Usage Report no longer includes the tag. Earlier cost data keeps the tag unless you request a backfill. For more information, see [Backfill cost allocation tags](cost-allocation-backfill.md).

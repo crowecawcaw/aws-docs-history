@@ -2,16 +2,18 @@
 
 # Backfill cost allocation tags
 
-Management account users can request a backfill of cost allocation tags for up to twelve months. When you request a backfill, the current **activation status** of the tags are backfilled for the duration of your choice.
+If you use a management account or a standalone account, you can request a backfill of cost allocation tags. With a backfill, you apply each tag key's current activation status to past months. You can start the backfill from the first day of the current month or of any of the previous 12 months.
 
 For example, the `Project` tag was associated to an AWS Resources in June 2023 and activated in November 2023. On December 2023, you request to backfill the tag from January 2023. As a result, the `Project` tag is retroactively activated for the prior months from January to December 2023. The tag values associated to the `Project` tag will be available with the cost data from June 2023 to December 2023. However, January 2023 to May 2023 will not have tag values associated because the `Project` tag was not present in the AWS Resources.
 
 Backfill can also be used to deactivate tags for alignment. For example, a `Team` tag was active in prior months, but currently is set to `inactive` status. Backfilling will result in the `Team` tag being deactivated and removed from the cost data for previous months.
 
 **Note**  
-The resource tag must be historically assigned to the AWS Resource for the backfilled cost data to be available.
-You can't submit a new backfill request when there is a backfill in progress.
+A backfill changes only whether each tag key is active in past months. It doesn't add tags to past usage. Costs from before a resource had the tag stay untagged after the backfill.
+When a backfill is in progress, you can't submit a new backfill request.
 You can only submit a new backfill request once every 24 hours.
+If your most recent backfill succeeded, no tag status has changed since you requested it, and you choose the same or a later start month, no new backfill starts.
+If no cost allocation tag in your account has ever been activated or deactivated, you can't request a backfill.
 
 **To request a cost allocation tag backfill**
 

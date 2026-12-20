@@ -16,7 +16,7 @@ Billing transfer allows a management account to designate an account external to
 + [Viewing transfers](orgs_transfer_billing-view-transfer.md)
 + [Updating transfers](orgs_transfer_billing-update-transfer.md)
 + [Withdrawing transfers](orgs_transfer_billing-stop-transfer.md)
-+ [Viewing Billing and Cost Management data as a Bill Transfer account](orgs_transfer_billing-view-account.md)
++ [Viewing Billing and Cost Management data as a bill transfer account](orgs_transfer_billing-view-account.md)
 + [Quotas](orgs_transfer_billing-quotas.md)
 + [Best practices](orgs_transfer_billing-best-practices.md)
 
@@ -126,12 +126,10 @@ When the transfer begins, the bill transfer account:
 + Receives distinct AWS invoices (for example, distinct consolidated bills) for charges from bill source accounts after the transfer becomes effective. These appear only in the bill transfer account. For more information, see [What is AWS Billing and Cost Management?](billing-what-is.md).
 + Controls the cost data visible to the bill source account in the Billing and Cost Management console, using Billing Conductor.
 + Gains access to two billing transfer views for each bill source account:
+  + My view: Shows the billing data that the bill transfer account is financially responsible for.
+  + Showback/chargeback view: Shows billing data configured through Billing Conductor for showback or chargeback purposes.
 
-  - My view: Shows the billing data that the bill transfer account is financially responsible for.
-
-  - Showback/chargeback view: Shows billing data configured through Billing Conductor for showback or chargeback purposes using Billing Conductor.
-
-The bill transfer account can access these billing views in Cost Explorer, AWS Cost and Usage Report, Budgets, and Bills page.
+The bill transfer account can access these billing views in Cost Explorer, AWS Cost and Usage Report, AWS Budgets, and the **Bills** page.
 
 **Note**  
 As an AWS Partner, when a new account transfers its bill to your bill transfer account, you must configure a AWS Cost and Usage Report after the billing transfer starts (as specified in the invitation) and before the end of the billing cycle if you use the AWS Cost and Usage Report for customer chargebacks.
@@ -142,11 +140,13 @@ When the transfer begins, the bill source account:
 + Remains responsible for paying any usage charges from before the transfer start date.
 + No longer receives AWS invoices for usage after the transfer start date, as these go to the bill transfer account.
 + No longer has access to billed cost data (priced by AWS).
-+ The bill source account and its member accounts are added to a billing group, where they can view only their costs as priced by the bill transfer account (either gross of non-public discounts rates or custom rates) through Billing Conductor. The bill transfer account can view the consumption and billing metadata (such as cost categories and cost allocation tags) of bill source accounts in Cost Explorer and AWS Cost and Usage Report.
++ Is added, with its member accounts, to a billing group, where they can view only their costs as priced by the bill transfer account (either gross of non-public discounts rates or custom rates) through Billing Conductor.
 
-For more information about which Billing and Cost Management services are available to the bill source accounts, see [AWS services for accounts in billing groups](https://docs.aws.amazon.com/billingconductor/latest/userguide/service-integrations-support-proforma.html). For more information about billing groups, see [Billing groups](https://docs.aws.amazon.com/billingconductor/latest/userguide/creating-abc.html).
+The bill transfer account can view the consumption and billing metadata (such as cost categories and cost allocation tags) of bill source accounts in Cost Explorer and AWS Cost and Usage Report.
 
-Either account *(bill-source account* or *bill-transfer account)* can withdraw the billing transfer at any time.
+To see which Billing and Cost Management services are available to the bill source accounts, see [AWS services for accounts in billing groups](https://docs.aws.amazon.com/billingconductor/latest/userguide/service-integrations-support-proforma.html). For more information about billing groups, see [Billing groups](https://docs.aws.amazon.com/billingconductor/latest/userguide/creating-abc.html).
+
+Either account (*bill-source account* or *bill-transfer account*) can withdraw the billing transfer at any time.
 
 
 | Transfer phase | Account designated to manage and pay for consolidated bills | 
