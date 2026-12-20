@@ -24,6 +24,9 @@ Required access entry policies
 + `AmazonSagemakerHyperpodSpaceTemplatePolicy` - scoped to “jupyter-k8s-shared” namespace
 + `AmazonSagemakerHyperpodUserClusterPolicy` - scoped to cluster
 
+**Limit pods/exec permissions**  
+None of the access entry policies above grant `pods/exec`, and your users don't need it to connect to their spaces. If you grant permissions outside these policies, avoid broad permissions, such as `AmazonEKSEditPolicy`, that include `pods/exec`. If you grant a user `pods/exec` in a namespace, they can run commands in every pod in that namespace. If your users need `pods/exec`, use Kubernetes RBAC to grant it only in a namespace that holds only that user's spaces. For more information, see [Grant IAM users and roles access to Kubernetes APIs](https://docs.aws.amazon.com/eks/latest/userguide/grant-k8s-access.html).
+
 ## Private and Public spaces
 <a name="add-user-spaces"></a>
 

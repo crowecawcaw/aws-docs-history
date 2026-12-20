@@ -69,7 +69,7 @@ Attach the [`AmazonSageMakerReadOnly`](https://docs.aws.amazon.com/aws-managed-p
         "glue:ListDataQualityRulesets",
         "glue:GetDataQualityRulesetEvaluationRun",
         "glue:ListDataQualityRulesetEvaluationRuns",
-        "glue:BatchGetDataQualityResult"
+        "glue:GetDataQualityResult"
       ],
       "Resource": "*"
     },
@@ -86,7 +86,6 @@ Attach the [`AmazonSageMakerReadOnly`](https://docs.aws.amazon.com/aws-managed-p
         "glue:ListGlossaries",
         "glue:GetGlossaryTerm",
         "glue:ListGlossaryTerms",
-        "glue:QueryGraph",
         "glue:GetLineageNode"
       ],
       "Resource": "*"
@@ -167,7 +166,7 @@ Attach the [`AmazonSageMakerFullAccess`](https://docs.aws.amazon.com/aws-managed
         "glue:ListDataQualityRulesets",
         "glue:GetDataQualityRulesetEvaluationRun",
         "glue:ListDataQualityRulesetEvaluationRuns",
-        "glue:BatchGetDataQualityResult"
+        "glue:GetDataQualityResult"
       ],
       "Resource": "*"
     },
@@ -198,7 +197,6 @@ Attach the [`AmazonSageMakerFullAccess`](https://docs.aws.amazon.com/aws-managed
         "glue:ListGlossaries",
         "glue:GetGlossaryTerm",
         "glue:ListGlossaryTerms",
-        "glue:QueryGraph",
         "glue:GetLineageNode"
       ],
       "Resource": "*"
@@ -387,7 +385,7 @@ Attach the [`AmazonSageMakerFullAccess`](https://docs.aws.amazon.com/aws-managed
         "glue:ListDataQualityRulesets",
         "glue:GetDataQualityRulesetEvaluationRun",
         "glue:ListDataQualityRulesetEvaluationRuns",
-        "glue:BatchGetDataQualityResult"
+        "glue:GetDataQualityResult"
       ],
       "Resource": "*"
     },
@@ -418,7 +416,6 @@ Attach the [`AmazonSageMakerFullAccess`](https://docs.aws.amazon.com/aws-managed
         "glue:ListGlossaries",
         "glue:GetGlossaryTerm",
         "glue:ListGlossaryTerms",
-        "glue:QueryGraph",
         "glue:GetLineageNode"
       ],
       "Resource": "*"

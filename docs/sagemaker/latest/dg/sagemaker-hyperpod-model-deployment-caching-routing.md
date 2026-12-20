@@ -53,6 +53,73 @@ You do not need `l2CacheLocalUrl` if `tieredstorage` is selected.
          containerPort: <port value>
    ```
 
+## Cache engine deployment modes
+<a name="sagemaker-hyperpod-model-deployment-kv-cache-modes"></a>
+
+The `kvCacheSpec.mode` field selects how the LMCache cache engine runs relative to the model server:
++ `InProcess` (default) – The cache engine runs inside the model server process. This mode assumes every layer of the model produces key-value tensors of the same shape.
++ `MultiProcess` – The cache engine runs as a separate container in the model pod. Use this mode for models whose layers do not share one key-value layout. Examples include multi-head latent attention (MLA) models and hybrid attention models that mix full attention with sliding-window attention. It also applies to deployments that add a draft model for speculative decoding. Under `InProcess` those models fail during engine initialization.
+
+```
+kvCacheSpec:
+  enableL1Cache: true
+  mode: MultiProcess
+```
+
+### How MultiProcess mode is deployed
+<a name="sagemaker-hyperpod-model-deployment-kv-cache-mp-topology"></a>
+
+With `MultiProcess` mode, a sidecar container named `lmcache-server` is added to every model pod, and the model server reaches it on `localhost` port `5555`.
+
+The cache engine therefore belongs to the pod, so the L1 cache is private to it. Replicas do not read each other's L1 cache, separate deployments do not share one, and a restarted pod starts empty. Reuse across pods happens only through an L2 backend. Every sidecar pointed at the same `redis` or `tieredstorage` backend reads and writes one cache.
+
+### Requirements
+<a name="sagemaker-hyperpod-model-deployment-kv-cache-mp-requirements"></a>
+
+The following table lists the minimum component versions that `MultiProcess` mode requires.
+
+
+| Component | Minimum version | 
+| --- | --- | 
+| Inference Operator | v3.7 | 
+| Amazon EKS add-on | v2.1.0-eksbuild.1 | 
+| LMCache in the worker image | v0.5.0 | 
+| vLLM in the worker image | v0.24.0 | 
+
+### What MultiProcess mode does not support
+<a name="sagemaker-hyperpod-model-deployment-kv-cache-mp-unsupported"></a>
+
+The operator rejects an `InferenceEndpointConfig` that sets `mode: MultiProcess` in any of the following cases, and reports the reason in the rejection message:
++ The `intelligentRoutingSpec` uses the `kvaware` routing strategy. The `prefixaware`, `session`, and `roundrobin` strategies work with `MultiProcess` mode.
++ The configuration sets `pdSpec` for disaggregated prefill and decode.
++ The worker image runs a model server other than vLLM.
++ The L2 cache backend is a value other than `redis` or `tieredstorage`.
++ The worker image tag identifies an LMCache version earlier than v0.5.0.
+
+### Verify MultiProcess mode
+<a name="sagemaker-hyperpod-model-deployment-kv-cache-mp-verify"></a>
+
+The following `kubectl` command confirms that the sidecar is present and ready in the model pod:
+
+```
+kubectl get pod -n my-namespace my-model-pod \
+  -o jsonpath='{range .status.initContainerStatuses[*]}{.name}{"\t"}{.ready}{"\n"}{end}'
+```
+
+Replace the following values:
++ `my-namespace` – The namespace that the model pod runs in.
++ `my-model-pod` – The name of the model pod.
+
+The output lists `lmcache-server` with a ready state of `true`.
+
+The following `kubectl` command checks the sidecar's logs for key-value registration:
+
+```
+kubectl logs -n my-namespace my-model-pod -c lmcache-server
+```
+
+A healthy sidecar reports the engine key-value format and one object group for each attention group, followed by store and retrieve activity as requests arrive.
+
 ## KV-aware routing compatibility
 <a name="sagemaker-hyperpod-model-deployment-kv-routing-compatibility"></a>
 

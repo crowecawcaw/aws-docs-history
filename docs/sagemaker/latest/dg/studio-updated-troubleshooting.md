@@ -124,6 +124,8 @@ The following table lists instance families and their recommended alternatives.
 | G5 | 2nd generation AMD EPYC processors | 4 to 192 | 16 to 768 | NVIDIA A10G Tensor core | 1 to 8 | 24 per GPU | G6e | 
 | G6 | 3rd generation AMD EPYC processors | 4 to 192 | 16 to 768 | NVIDIA L4 Tensor Core | 1 to 8 | 24 per GPU | G4dn | 
 | G6e | 3rd generation AMD EPYC processors | 4 to 192 | 32 to 1536 | NVIDIA L40S Tensor Core | 1 to 8 | 48 per GPU | G5, P4 | 
+| G7 | Intel Xeon Granite Rapids | 8 to 192 | 32 to 768 | NVIDIA RTX PRO 4500 | 1 to 8 | 32 per GPU | G6, G6e | 
+| G7e | Intel Xeon Emerald Rapids | 8 to 192 | 64 to 2048 | NVIDIA RTX PRO 6000 | 1 to 8 | 96 per GPU | G6e, G7 | 
 | P3 | Intel Xeon Scalable Processors | 8 to 96 | 61 to 768 | NVIDIA Tesla V100 | 1 to 8 | 16 per GPU (32 per GPU for P3dn) | G6e, P4 | 
 | P4 | 2nd Generation Intel Xeon Scalable processors | 96 | 1152 | NVIDIA A100 Tensor Core | 8 | 320 (640 for P4de) | G6e | 
 | P5 | 3rd Gen AMD EPYC processors | 192 | 2000 | NVIDIA H100 Tensor Core | 8 | 640 | P4de | 

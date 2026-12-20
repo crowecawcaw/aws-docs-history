@@ -48,6 +48,9 @@ You can also create your own custom IAM policies to allow permissions for Amazon
 
 This policy grants administrative permissions that allow a principal full access to all Amazon SageMaker AI and SageMaker AI geospatial resources and operations. The policy also provides select access to related services. This policy allows all IAM roles to be passed to Amazon SageMaker AI, but only allows IAM roles with "AmazonSageMaker" in them to be passed to the AWS Glue, AWS Step Functions, and AWS RoboMaker services. This policy does not include permissions to create an Amazon SageMaker AI domain. For information on the policy needed to create a domain, see [Complete Amazon SageMaker AI prerequisites](gs-set-up.md).
 
+**Note**  
+If multiple users share your domain, restrict each user to presigned URLs for their own profile. With this policy, you have `sagemaker:CreatePresignedDomainUrl` permission on all resources. You can create a presigned URL for any user profile in the domain. Opening that URL signs you in as that user. For more information, see [Restricting presigned domain URLs to a user's own profile](security_iam_id-based-policy-examples.md#studio-presigned-url-own-profile).
+
 **Permissions details**
 
 This policy includes the following permissions.

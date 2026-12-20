@@ -21,6 +21,9 @@ The number of instances needed to meet the performance target.
 `CopyCountPerInstance`  
 The number of model copies to run per instance. When set to a value greater than one, multiple copies of the model are loaded on each instance to increase throughput.
 
+`RoutingConfig`  
+The routing strategy for the production variant, such as `LEAST_OUTSTANDING_REQUESTS`, when present. Recommendations from older jobs don't include it. Set it on the production variant when you deploy with the API or an SDK, so that requests spread evenly across model copies and each copy keeps the latency that the job measured.
+
 `EnvironmentVariables`  
 Environment variables configured for optimal performance, such as tensor parallel size and maximum sequence length.
 
@@ -50,9 +53,15 @@ deploy_config = recommendation["DeploymentConfiguration"]
 # Create a model from the model package.
 # The model package already contains the container image, environment
 # variables, and S3 data channels (base model + optimization artifacts).
+# Some recommendations aren't in a model package (for example, one that
+# isn't in a numeric-target job's package). Choose one with a ModelPackageArn.
+model_package_arn = model_details.get("ModelPackageArn")
+if model_package_arn is None:
+    raise ValueError("This recommendation has no model package; choose another.")
+
 model_name = "my-recommended-model"
 container_def = {
-    "ModelPackageName": model_details["ModelPackageArn"],
+    "ModelPackageName": model_package_arn,
 }
 # If the recommendation uses a named inference specification (e.g., for
 # a specific optimization variant), specify it so SageMaker selects the
@@ -74,10 +83,16 @@ production_variant = {
     "InstanceType": deploy_config["InstanceType"],
     "InitialInstanceCount": deploy_config.get("InstanceCount", 1),
 }
-copy_count = deploy_config.get("CopyCountPerInstance")
-if copy_count and copy_count > 1:
+# Use the routing that the recommendation returns, whatever the instance and copy counts.
+if deploy_config.get("RoutingConfig"):
+    production_variant["RoutingConfig"] = deploy_config["RoutingConfig"]
+copy_count = deploy_config.get("CopyCountPerInstance", 1)
+instance_count = deploy_config.get("InstanceCount", 1)
+if copy_count > 1:
     production_variant["InferenceAmiVersion"] = "al2-ami-sagemaker-inference-gpu-2"
-    production_variant["RoutingConfig"] = {"RoutingStrategy": "LEAST_OUTSTANDING_REQUESTS"}
+# Older jobs don't return RoutingConfig: route any deployment of more than one copy by least outstanding requests.
+if instance_count * copy_count > 1:
+    production_variant.setdefault("RoutingConfig", {"RoutingStrategy": "LEAST_OUTSTANDING_REQUESTS"})
 
 client.create_endpoint_config(
     EndpointConfigName=endpoint_config_name,
@@ -110,4 +125,4 @@ while True:
 ## Deploy from SageMaker AI Studio
 <a name="generative-ai-inference-recommendations-deploy-studio"></a>
 
-You can also deploy a recommended configuration directly from SageMaker AI Studio with a single action. In SageMaker AI Studio, navigate to the completed recommendation job, review the recommendations and their performance metrics, and choose the configuration you want to deploy.
+You can also deploy a recommended configuration directly from SageMaker AI Studio with a single action. In SageMaker AI Studio, navigate to the completed recommendation job, review the recommendations and their performance metrics, and choose the configuration you want to deploy. If the recommendation has a `RoutingConfig`, check the endpoint's routing after you deploy, or deploy with the API as shown earlier so that the routing is set.

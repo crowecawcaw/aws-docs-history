@@ -28,6 +28,9 @@ Every built-in judge accepts data in any of the formats in [Prepare an evaluatio
 
 For more information about built-in judge metrics, see [Submit a builtin metrics LLMAJ job](model-customize-evaluation-types.md#model-customize-evaluation-llmaj-builtin).
 
+**Note**  
+By default, a built-in Evaluator uses Anthropic Claude Haiku 4.5 as its judge model. SageMaker AI calls it through an inference profile (`us.anthropic.claude-haiku-4-5-20251001-v1:0`). The profile routes requests across AWS Regions in the United States (cross-Region inference). As a result, Amazon Bedrock can process the prompt and response text in a US Region other than the job's Region. To use a different judge model, see [Choose the judge model](genai-evaluation-run.md#genai-evaluation-run-judge).
+
 ## Use a built-in code Evaluator
 <a name="genai-evaluation-evaluators-builtin-code"></a>
 
@@ -204,6 +207,23 @@ The function can return the list directly, which is recommended. It can also wra
 <a name="genai-evaluation-evaluators-lambda-errors"></a>
 
 The execution role of the job needs `lambda:InvokeFunction` on the function. If an invocation fails, SageMaker AI retries it with exponential backoff, up to three attempts for each batch. If the retries run out, SageMaker AI stops the job to avoid overloading the function.
+
+## Shared responsibility for judge scores
+<a name="genai-evaluation-evaluators-judge-trust"></a>
+
+A large language model (LLM) judge reads the prompt and response of each sample and returns a score. This applies to the built-in judge Evaluators, such as `Builtin.Correctness`, and to Evaluators of type `RewardPrompt`. A judge scores the text that it receives. When the samples come from your inference data, the judge scores the text that your endpoint and its users put into that data. Judge scoring is a shared responsibility between AWS and you.
+
+AWS is responsible for  
+Running the judge, keeping the judge prompts and the scoring service secure, and storing scores and explanations in your account.
+
+You are responsible for  
+Your inference data and who can add to it. Treat text from your endpoint's users as untrusted input, and follow the guidance in [Prompt injection security](https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-injection.html). A judge grades a response as a whole, so text inside a response can influence the score that the response receives. For instance, a response that contains a wrong statement followed by a correction can receive a high score, and text that is written to look like a note or a correction can raise a score.  
+The prompts and pass conditions in Evaluators that you create, and the decisions that you base on scores.
+
+To keep scores reliable:
++ Use scores to find inference data that is worth reading. Don't use a score as the only basis for an automated or irreversible decision. Examples include promoting a model, replacing an endpoint, or deleting resources.
++ When a reference answer or a programmatic check exists, use it next to the judge score. For example, use a `RewardFunction` Evaluator or a built-in code Evaluator.
++ Treat explanations as untrusted text. An explanation can repeat text from your inference data. Don't follow instructions that appear in an explanation.
 
 ## Next steps
 <a name="genai-evaluation-evaluators-next"></a>

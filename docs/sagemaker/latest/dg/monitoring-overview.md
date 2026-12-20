@@ -12,6 +12,7 @@ Monitoring is an important part of maintaining the reliability, availability, an
 + [Amazon SageMaker AI metrics in Amazon CloudWatch](monitoring-cloudwatch.md)
 + [Amazon SageMaker AI enhanced metrics for inference endpoints](monitoring-cloudwatch-enhanced-metrics.md)
 + [Amazon SageMaker AI detailed observability for inference endpoints](monitoring-cloudwatch-detailed-observability.md)
++ [Amazon SageMaker AI detailed observability for training jobs](training-detailed-observability.md)
 + [CloudWatch Logs for Amazon SageMaker AI](logging-cloudwatch.md)
 + [Logging Amazon SageMaker AI API calls using AWS CloudTrail](logging-using-cloudtrail.md)
 + [Monitoring user resource access from SageMaker AI Studio Classic with sourceIdentity](monitor-user-access.md)

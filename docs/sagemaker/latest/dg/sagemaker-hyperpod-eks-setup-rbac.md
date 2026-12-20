@@ -53,15 +53,18 @@ kubectl apply -f cluster_level_config.yaml
 
 **To create Role and RoleBinding in namespace**
 
-This is the namespace training operator that run training jobs and Resiliency will monitor by default. Job auto-resume can only support in `kubeflow` namespace or namespace prefixed `aws-hyperpod`. 
+Job auto-resume supports the `kubeflow` and `default` namespaces, and namespaces prefixed with `aws-hyperpod`.
 
-Create a role configuration file `namespace_level_role.yaml` as follows. This example creates a role in the `kubeflow` namespace
+**Note**  
+Do not create this role in a namespace where HyperPod operators run, such as `kubeflow`. A user who can create pods or jobs in a namespace can run them as any service account in that namespace, including the operator's service account, which has cluster-wide permissions.
+
+Create a role configuration file `namespace_level_role.yaml` as follows. This example creates a role in the `default` namespace.
 
 ```yaml
 kind: Role
 apiVersion: rbac.authorization.k8s.io/v1
 metadata:
-  namespace: kubeflow
+  namespace: default
   name: hyperpod-scientist-user-namespace-level-role
 ###
 #  1) add/list/describe/delete pods
@@ -94,7 +97,7 @@ rules:
 apiVersion: rbac.authorization.k8s.io/v1
 kind: RoleBinding
 metadata:
-  namespace: kubeflow
+  namespace: default
   name: hyperpod-scientist-user-namespace-level-role-binding
 subjects:
 - kind: Group

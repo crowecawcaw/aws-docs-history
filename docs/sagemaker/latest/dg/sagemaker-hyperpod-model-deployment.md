@@ -51,6 +51,10 @@ HyperPod Inference supports multi-instance type deployment to improve deployment
 
 HyperPod Inference supports custom node affinity to control workload placement beyond instance type selection. Specify node selection criteria such as availability zone distribution, capacity type filtering (on-demand vs. spot), or custom node labels through the `nodeAffinity` field. The system supports mandatory placement constraints using `requiredDuringSchedulingIgnoredDuringExecution` and optional preferences through `preferredDuringSchedulingIgnoredDuringExecution`, providing full control over pod scheduling decisions while maintaining deployment flexibility.
 
+**Inference recommendations on your cluster**
+
+Inference recommendations can benchmark candidate deployment configurations for a generative AI model on your HyperPod cluster. It returns ranked recommendations with measured performance. For each one it also returns the Kubernetes manifest that it measured. For more information, see [Get inference recommendations on a SageMaker HyperPod cluster](generative-ai-inference-recommendations-hyperpod.md).
+
 **Note**  
 We collect certain routine operational metrics to provide essential service availability. The creation of these metrics is fully automated and does not involve human review of the underlying model inference workload. These metrics relate to deployment operations, resource management, and endpoint registration.
 

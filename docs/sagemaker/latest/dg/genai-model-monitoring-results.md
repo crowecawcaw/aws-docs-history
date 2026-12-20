@@ -14,6 +14,8 @@ What did monitoring find for {{endpoint-name}} over the last 24 hours?
 
 The agent reports how many traces the most recent run sampled and scored, the pass rate and its lowest and highest values in the time range, and how many traces passed and failed each pass condition. It also reports the lowest-scoring traces, with the evaluator's explanation and the pass conditions that each trace failed.
 
+The scores and explanations come from judge models that read the text of your inference data, so that text can influence them. Use scores to find inference data to review, not as the only basis for a decision to promote, replace, or delete a model or an endpoint. For more information, see [Shared responsibility for judge scores](genai-evaluation-evaluators.md#genai-evaluation-evaluators-judge-trust).
+
 A run doesn't produce a pass rate when no trace passed or failed, for example, when the endpoint received no traffic or every trace was unevaluable. Such a run is neither a passing nor a failing result.
 
 ## Query monitoring results in CloudWatch

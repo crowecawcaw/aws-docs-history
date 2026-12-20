@@ -126,6 +126,7 @@ The IAM user or role that creates and manages Global Inference Gateways needs th
         "sagemaker:RemoveInferenceGateway",
         "sagemaker:ListInferenceGateways",
         "sagemaker:AddTags",
+        "sagemaker:DeleteTags",
         "sagemaker:ListTags"
       ],
       "Resource": "arn:aws:sagemaker:<region>:<account-id>:global-inference-gateway/*"
@@ -145,6 +146,11 @@ The IAM user or role that creates and manages Global Inference Gateways needs th
   ]
 }
 ```
+
+If you add an `iam:PassedToService` condition to the `iam:PassRole` statement, use the value `sagemaker.amazonaws.com`. The execution role's trust policy, which you create in Step 2a, still names `global-inference-gateway.sagemaker.amazonaws.com`.
+
+**Note**  
+If you use tags to control who can invoke a Global Inference Gateway, give `sagemaker:AddTags` and `sagemaker:DeleteTags` only to administrators. For details, see [Tag-based authorization](#sagemaker-hyperpod-model-deployment-global-inference-gateway-tag-based-authorization).
 
 ## Plan your Global Inference Gateway
 <a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-plan-your-global-inference-gateway"></a>
@@ -206,7 +212,7 @@ aws iam attach-role-policy --role-name <controller-role-name> \
 The policy lets the controller do the following, only in your account:
 + **Endpoint service:** Create and manage the VPC endpoint service in front of the gateway's Network Load Balancer, and let a Global Inference Gateway in another Region connect to it. The controller uses `ec2:DescribeRegions` to include any opt-in Regions that your account has enabled.
 + **Metrics endpoint:** Create the interface VPC endpoint for Amazon Kinesis Data Streams, and its security group, so that the metrics publisher can send metrics. The controller can modify or delete only the endpoints and security groups that it created. Without these permissions, the controller can't create the metrics endpoint, so it doesn't start the metrics publisher, and the member doesn't receive traffic.
-+ **Certificate:** Upload the gateway's certificate to your TLS bucket, and use your AWS KMS key through Amazon S3 if the bucket is encrypted with a customer managed key. The controller uploads the certificate every 60 to 75 minutes, so a certificate that's deleted or overwritten is restored within that time. If you change `tlsCertificateS3Bucket`, the controller uses the new bucket after its next restart.
++ **Certificate:** Upload the gateway's certificate to your TLS bucket, and use your AWS KMS key through Amazon S3 if the bucket is encrypted with a customer managed key. The controller uploads the certificate every 60 to 75 minutes, so the controller restores a deleted certificate within that time. This does not protect you from a principal that can write to the `gig/` folders. For more information, see [TLS certificates for your clusters](#sagemaker-hyperpod-model-deployment-global-inference-gateway-tls-certificates-for-your-clusters). If you change `tlsCertificateS3Bucket`, the controller uses the new bucket after its next restart.
 + **Cluster lookup:** Describe your HyperPod cluster, to find its subnets.
 
 **Note**  
@@ -393,12 +399,14 @@ The metrics publisher starts only after you add the in-cluster gateway to a Glob
 ## Step 2: Create the execution role
 <a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-step-2-create-the-execution-role"></a>
 
-The Global Inference Gateway uses an execution role in your account to read and update the configuration of each member cluster. It never accesses your clusters with its own identity. The role, the Global Inference Gateway, and every member cluster must be in the same AWS account.
+The Global Inference Gateway uses an execution role in your account to read and update the configuration of each member cluster. It never accesses your clusters with its own identity. You pass the role as `ExecutionRoleArn` when you call `CreateGlobalInferenceGateway`.
++ The role, the Global Inference Gateway, and every member cluster must be in the same AWS account and partition. `CreateGlobalInferenceGateway` fails if they aren't.
++ The caller of `CreateGlobalInferenceGateway` needs `iam:PassRole` on the role (see [IAM permissions for the administrator](#sagemaker-hyperpod-model-deployment-global-inference-gateway-iam-permissions-for-the-administrator)).
 
 ### 2a. Create the role
 <a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-2a-create-the-role"></a>
 
-Create a trust policy that allows the Global Inference Gateway service to assume the role only for Global Inference Gateways in your account.. The `aws:SourceAccount` and `aws:SourceArn` conditions prevent another account's Global Inference Gateway from using your role (the [confused deputy problem](https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html)).
+Create a trust policy that allows the Global Inference Gateway service principal, `global-inference-gateway.sagemaker.amazonaws.com`, to assume the role only for Global Inference Gateways in your account. Each time the Global Inference Gateway assumes the role, it sends its own ARN as `aws:SourceArn` and your account ID as `aws:SourceAccount`. Use both conditions. They prevent another account's Global Inference Gateway from using your role (the [confused deputy problem](https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html)).
 
 ```json
 {
@@ -429,9 +437,9 @@ aws iam attach-role-policy --role-name <execution-role-name> \
   --policy-arn arn:aws:iam::aws:policy/AmazonSageMakerGlobalInferenceGatewayExecutionAccess
 ```
 
-The policy lets the role describe HyperPod clusters, call the Kubernetes API of their EKS clusters, and read the gateway certificates from your TLS bucket, only in your account. Kubernetes RBAC limits what the role can do in each cluster (see [Step 2c](#sagemaker-hyperpod-model-deployment-global-inference-gateway-2c-grant-the-role-access-to-each-members-kubernetes-api)).
+The policy lets the role describe every HyperPod cluster, call the Kubernetes API of every EKS cluster, and read the gateway certificates from buckets whose names begin with `hyperpod-tls`, only in your account. Kubernetes RBAC limits what the role can do in each cluster (see [Step 2c](#sagemaker-hyperpod-model-deployment-global-inference-gateway-2c-grant-the-role-access-to-each-members-kubernetes-api)).
 
-Use an inline policy instead if your TLS bucket name doesn't begin with `hyperpod-tls`, or if you want to limit the role to specific clusters. Scope each statement to your member clusters and TLS bucket.
+Use an inline policy instead if your TLS bucket name doesn't begin with `hyperpod-tls`, or if you want to limit the role to specific clusters. Scope each statement to your member clusters and TLS bucket. In the following policy, replace `{{cluster-region}}`, `{{account-id}}`, `{{cluster-id}}`, `{{eks-cluster-name}}`, `{{tls-bucket}}`, `{{bucket-region}}`, and `{{kms-key-id}}` with your values.
 
 ```json
 {
@@ -450,22 +458,49 @@ Use an inline policy instead if your TLS bucket name doesn't begin with `hyperpo
       "Resource": "arn:aws:eks:<cluster-region>:<account-id>:cluster/<eks-cluster-name>"
     },
     {
-      "Sid": "ReadGatewayCertificate",
+      "Sid": "ReadGatewayServerCertificate",
       "Effect": "Allow",
       "Action": "s3:GetObject",
-      "Resource": "arn:aws:s3:::<tls-bucket>/gig/*",
-      "Condition": { "StringEquals": { "s3:ExistingObjectTag/CreatedBy": "HyperPodInference" } }
+      "Resource": "arn:aws:s3:::<tls-bucket>/*gig/*/*-certificate-*.pem",
+      "Condition": {
+        "StringEquals": {
+          "s3:ExistingObjectTag/CreatedBy": "HyperPodInference",
+          "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid": "DecryptGatewayServerCertificate",
+      "Effect": "Allow",
+      "Action": "kms:Decrypt",
+      "Resource": "arn:aws:kms:<bucket-region>:<account-id>:key/<kms-key-id>",
+      "Condition": {
+        "StringLike": {
+          "kms:ViaService": "s3.*.amazonaws.com",
+          "kms:EncryptionContext:aws:s3:arn": [
+            "arn:aws:s3:::<tls-bucket>",
+            "arn:aws:s3:::<tls-bucket>/*"
+          ]
+        },
+        "StringEquals": {
+          "aws:ResourceAccount": "${aws:PrincipalAccount}"
+        }
+      }
     }
   ]
 }
 ```
 
+You need the `DecryptGatewayServerCertificate` statement only if your TLS bucket uses server-side encryption with an AWS KMS key (SSE-KMS). It lets the role decrypt only through Amazon S3. The wildcard before `gig/` in the certificate resource allows a key prefix that you set for the bucket.
+
 ### 2c. Grant the role access to each member's Kubernetes API
 <a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-2c-grant-the-role-access-to-each-members-kubernetes-api"></a>
 
-On each member's EKS cluster, create an access entry that maps the execution role to the Kubernetes group `sagemaker-global-inference-gateway`. The cluster's authentication mode must include `API` (`API` or `API_AND_CONFIG_MAP`). Don't attach any access policies. The HyperPod Inference add-on already grants this group the minimum permissions that the Global Inference Gateway needs:
-+ read access to `InferenceGatewayConfig` resources
-+ write access to the ConfigMap that records gateway membership
+On each member's EKS cluster, create a `STANDARD` access entry that maps the execution role to the Kubernetes group `sagemaker-global-inference-gateway`. The cluster's authentication mode must include `API` (`API` or `API_AND_CONFIG_MAP`). Don't attach any access policies. The HyperPod Inference add-on already grants this group the minimum permissions that the Global Inference Gateway needs:
++ `get` on `InferenceGatewayConfig` resources
++ `get` and `patch` on the `gig-membership` ConfigMap, which records gateway membership
+
+The group has no other access.
 
 ```bash
 aws eks create-access-entry \
@@ -497,14 +532,16 @@ The response returns immediately with `Status` set to `CREATING`.
 
 ```json
 {
-  "Arn": "arn:aws:sagemaker:us-west-2:<account-id>:global-inference-gateway/k3x9p2m7q1ab",
-  "Id": "k3x9p2m7q1ab",
+  "Arn": "arn:aws:sagemaker:us-west-2:<account-id>:global-inference-gateway/a1b2c3d4e5f6",
+  "Id": "a1b2c3d4e5f6",
   "Name": "my-global-gateway",
   "Status": "CREATING",
   "ExecutionRoleArn": "arn:aws:iam::<account-id>:role/<execution-role-name>",
   "Gateways": [ ... ]
 }
 ```
+
+Optionally, pass `--tags` to tag the Global Inference Gateway. To read, add, or remove tags later, use the SageMaker `ListTags`, `AddTags`, and `DeleteTags` operations with the Global Inference Gateway's ARN. `DescribeGlobalInferenceGateway` doesn't return tags. If you use tags to control who can invoke the Global Inference Gateway, see [Tag-based authorization](#sagemaker-hyperpod-model-deployment-global-inference-gateway-tag-based-authorization).
 
 Optionally, pass `--routing` to set your own routing weights. If you omit it, the default weights are used. For details, see [Routing behavior](#sagemaker-hyperpod-model-deployment-global-inference-gateway-routing-behavior).
 
@@ -521,12 +558,12 @@ When the Global Inference Gateway is ready, `Status` is `ACTIVE` and the respons
 
 ```json
 {
-  "Arn": "arn:aws:sagemaker:us-west-2:<account-id>:global-inference-gateway/k3x9p2m7q1ab",
-  "Id": "k3x9p2m7q1ab",
+  "Arn": "arn:aws:sagemaker:us-west-2:<account-id>:global-inference-gateway/a1b2c3d4e5f6",
+  "Id": "a1b2c3d4e5f6",
   "Name": "my-global-gateway",
   "ExecutionRoleArn": "arn:aws:iam::<account-id>:role/<execution-role-name>",
   "Status": "ACTIVE",
-  "EndpointUrl": "https://k3x9p2m7q1ab.<...>.us-west-2.on.aws",
+  "EndpointUrl": "https://a1b2c3d4e5f6.<...>.us-west-2.on.aws",
   "VpcEndpointServiceName": "com.amazonaws.vpce.us-west-2.vpce-svc-0123456789abcdef0",
   "CreationTime": "2026-11-12T23:00:00Z"
 }
@@ -606,6 +643,56 @@ Callers must be IAM principals in the account that owns the Global Inference Gat
 }
 ```
 
+The resource for both actions is the Global Inference Gateway's ARN. If `stream` in the request body isn't a boolean, or appears more than once, the Global Inference Gateway refuses the request with `ValidationException` (400). The model name is in the request body and isn't an IAM condition key.
+
+#### Condition keys for invoke requests
+<a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-condition-keys-for-invoke"></a>
+
+You can use the following condition keys in policies for the two invoke actions.
+
+`aws:ResourceTag/${TagKey}`, `sagemaker:ResourceTag/${TagKey}`  
+The tags on the Global Inference Gateway.
+
+`aws:SourceIp`  
+The client IP address.
+
+`aws:SecureTransport`  
+`true`. TLS ends at the Global Inference Gateway.
+
+`aws:PrincipalAccount`, `aws:PrincipalArn`, and other global principal keys  
+The values from the caller's credentials.
+
+#### Tag-based authorization
+<a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-tag-based-authorization"></a>
+
+You can allow or deny invoke requests based on the tags on the Global Inference Gateway. The Global Inference Gateway reads its tags only for a request whose policies use a resource tag condition. It caches the tags for up to 5 minutes, so a tag change can take up to 5 minutes to apply.
+
+If the Global Inference Gateway can't read its tags, it refuses the request with `ServiceUnavailableException` (503) and the message `Global Inference Gateway: authorization is temporarily unavailable`. It never allows a request based on tags that it couldn't read. Retry with backoff.
+
+**Note**  
+If you use tags to control invoke requests, also control who can change the tags. Give `sagemaker:AddTags` and `sagemaker:DeleteTags` on the Global Inference Gateway only to administrators. You can use the `aws:TagKeys` and `aws:RequestTag/${TagKey}` condition keys on these actions.
+
+The following identity policy lets a principal call one Global Inference Gateway, and only while the Global Inference Gateway has the tag `team` = `ml-platform`. Replace `a1b2c3d4e5f6` with your Global Inference Gateway's ID, the last part of its ARN (a 12-character string of lowercase letters and digits).
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "InvokeOneGateway",
+      "Effect": "Allow",
+      "Action": "sagemaker:InvokeGlobalInferenceGateway",
+      "Resource": "arn:aws:sagemaker:<region>:<account-id>:global-inference-gateway/a1b2c3d4e5f6",
+      "Condition": {
+        "StringEquals": { "aws:ResourceTag/team": "ml-platform" }
+      }
+    }
+  ]
+}
+```
+
+This policy allows the `InvokeGlobalInferenceGateway` operation only. To also allow the `InvokeGlobalInferenceGatewayWithResponseStream` operation and OpenAI-compatible requests that set `"stream": true`, add `sagemaker:InvokeGlobalInferenceGatewayWithResponseStream` to `Action`.
+
 ### Option 1: OpenAI-compatible API
 <a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-option-1-openai-compatible-api"></a>
 
@@ -617,7 +704,7 @@ The Global Inference Gateway accepts OpenAI-compatible requests on the following
 The following example uses curl's built-in SigV4 signing.
 
 ```bash
-curl https://k3x9p2m7q1ab.<...>.us-west-2.on.aws/v1/chat/completions \
+curl https://a1b2c3d4e5f6.<...>.us-west-2.on.aws/v1/chat/completions \
   --aws-sigv4 "aws:amz:us-west-2:sagemaker" \
   --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
   -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
@@ -646,8 +733,8 @@ Send both operations to your Global Inference Gateway's `EndpointUrl`: pass it a
 ```bash
 aws sagemaker-gateway-runtime invoke-global-inference-gateway \
   --region us-west-2 \
-  --endpoint-url https://k3x9p2m7q1ab.<...>.us-west-2.on.aws \
-  --gateway-id k3x9p2m7q1ab \
+  --endpoint-url https://a1b2c3d4e5f6.<...>.us-west-2.on.aws \
+  --gateway-id a1b2c3d4e5f6 \
   --content-type application/json \
   --body '{"model":"meta-llama/Llama-3.1-8B-Instruct","messages":[{"role":"user","content":"Hello"}]}' \
   --cli-binary-format raw-in-base64-out \
@@ -661,11 +748,11 @@ import boto3
 client = boto3.client(
     "sagemaker-gateway-runtime",
     region_name="us-west-2",
-    endpoint_url="https://k3x9p2m7q1ab.<...>.us-west-2.on.aws",
+    endpoint_url="https://a1b2c3d4e5f6.<...>.us-west-2.on.aws",
 )
 
 response = client.invoke_global_inference_gateway_with_response_stream(
-    GatewayId="k3x9p2m7q1ab",
+    GatewayId="a1b2c3d4e5f6",
     ContentType="application/json",
     Body=json.dumps({
         "model": "meta-llama/Llama-3.1-8B-Instruct",
@@ -695,7 +782,10 @@ If your in-cluster inference gateways use JWT authentication (`spec.auth.jwt`), 
 ### Invoke privately with AWS PrivateLink
 <a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-invoke-privately-with-aws-privatelink"></a>
 
-To call the Global Inference Gateway from your VPC without going over the internet, create an interface VPC endpoint to the service named in `VpcEndpointServiceName`. Create the endpoint in the account that owns the Global Inference Gateway. Endpoints in other accounts can't connect.
+To call the Global Inference Gateway from your VPC without going over the internet, create an interface VPC endpoint to the service named in `VpcEndpointServiceName`. Create the endpoint in the account that owns the Global Inference Gateway. Endpoints in other accounts can't connect. Every request through the endpoint is still authenticated with SigV4 and authorized with IAM.
+
+**Note**  
+VPC endpoint policies aren't supported yet. An interface VPC endpoint to a Global Inference Gateway accepts only the full access policy, and Amazon EC2 rejects a custom policy. Use IAM policies on your principals to control who can call the Global Inference Gateway.
 
 ```bash
 aws ec2 create-vpc-endpoint --region us-west-2 \
@@ -1015,6 +1105,7 @@ You can monitor a Global Inference Gateway at three levels:
 + **Gateway metrics** in Amazon CloudWatch, which the Global Inference Gateway publishes into your account.
 + **Resource status** from the SageMaker API: the Global Inference Gateway's status and each member's status.
 + **Member health** from Kubernetes, through the `InferenceGatewayConfig` conditions and the in-cluster inference gateway's own metrics.
++ **API activity** in AWS CloudTrail. See [Logging with AWS CloudTrail](#sagemaker-hyperpod-model-deployment-global-inference-gateway-logging-with-cloudtrail).
 
 ### Gateway metrics in Amazon CloudWatch
 <a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-gateway-metrics-in-amazon-cloudwatch"></a>
@@ -1045,7 +1136,7 @@ The Global Inference Gateway publishes OpenTelemetry metrics to Amazon CloudWatc
 <a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-attributes"></a>
 
 Each metric includes the following attributes:
-+ **aws.sagemaker.gateway.id:** the Global Inference Gateway's ID, for example `k3x9p2m7q1ab`. Every metric has it, so you can use it to separate gateways in the same account.
++ **aws.sagemaker.gateway.id:** the Global Inference Gateway's ID, for example `a1b2c3d4e5f6`. Every metric has it, so you can use it to separate gateways in the same account.
 + **aws.sagemaker.gateway.model.name:** the base model name. Requests for a LoRA adapter are reported under the base model that the adapter runs on.
 + **error.type:** `4xx`, `5xx`, or `_OTHER`. Only failed requests have it, and only on the invocations and duration metrics. Throttled requests (429) count as `4xx`. A response that fails after streaming has started counts as `5xx`. `_OTHER` means the model server returned a status code outside the standard HTTP error ranges.
 
@@ -1059,7 +1150,7 @@ Every metric also carries the resource attributes `cloud.provider` (`aws`), `clo
 Metric and attribute names contain dots, so quote them inside the PromQL selector:
 
 ```
-{"aws.sagemaker.gateway.invocations", "aws.sagemaker.gateway.id"="k3x9p2m7q1ab"}
+{"aws.sagemaker.gateway.invocations", "aws.sagemaker.gateway.id"="a1b2c3d4e5f6"}
 ```
 
 Because the data is delta, don't use `rate()` or `increase()` on these metrics. Those functions assume an ever-increasing counter and give wrong results here. Sum the interval values over a window instead, and divide by the window length if you need a rate. Always query a range (for example `[5m]`), not an instant: an instant query can miss the latest 60-second data point.
@@ -1071,13 +1162,13 @@ The following queries are common starting points. Replace the gateway ID.
 
 | Question | PromQL | 
 | --- | --- | 
-| Requests in the last 5 minutes | sum(sum\_over\_time({"aws.sagemaker.gateway.invocations", "aws.sagemaker.gateway.id"="k3x9p2m7q1ab"}[5m])) | 
-| Requests per second, by model | sum by ("aws.sagemaker.gateway.model.name") (sum\_over\_time({"aws.sagemaker.gateway.invocations", "aws.sagemaker.gateway.id"="k3x9p2m7q1ab"}[5m])) / 300 | 
-| Server error rate | sum(sum\_over\_time({"aws.sagemaker.gateway.invocations", "aws.sagemaker.gateway.id"="k3x9p2m7q1ab", "error.type"="5xx"}[5m])) / sum(sum\_over\_time({"aws.sagemaker.gateway.invocations", "aws.sagemaker.gateway.id"="k3x9p2m7q1ab"}[5m])) | 
-| p99 end-to-end latency | histogram\_quantile(0.99, sum by ("aws.sagemaker.gateway.id") (sum\_over\_time({"aws.sagemaker.gateway.duration", "aws.sagemaker.gateway.id"="k3x9p2m7q1ab"}[5m]))) | 
-| p50 time to first token, by model | histogram\_quantile(0.5, sum by ("aws.sagemaker.gateway.model.name") (sum\_over\_time({"aws.sagemaker.gateway.time\_to\_first\_token", "aws.sagemaker.gateway.id"="k3x9p2m7q1ab"}[5m]))) | 
-| Output tokens per minute | sum(sum\_over\_time({"aws.sagemaker.gateway.output\_tokens", "aws.sagemaker.gateway.id"="k3x9p2m7q1ab"}[5m])) / 5 | 
-| Is the routing fleet reporting? | max(max\_over\_time({"aws.sagemaker.gateway.global\_router.heartbeat", "aws.sagemaker.gateway.id"="k3x9p2m7q1ab"}[5m])) | 
+| Requests in the last 5 minutes | sum(sum\_over\_time({"aws.sagemaker.gateway.invocations", "aws.sagemaker.gateway.id"="a1b2c3d4e5f6"}[5m])) | 
+| Requests per second, by model | sum by ("aws.sagemaker.gateway.model.name") (sum\_over\_time({"aws.sagemaker.gateway.invocations", "aws.sagemaker.gateway.id"="a1b2c3d4e5f6"}[5m])) / 300 | 
+| Server error rate | sum(sum\_over\_time({"aws.sagemaker.gateway.invocations", "aws.sagemaker.gateway.id"="a1b2c3d4e5f6", "error.type"="5xx"}[5m])) / sum(sum\_over\_time({"aws.sagemaker.gateway.invocations", "aws.sagemaker.gateway.id"="a1b2c3d4e5f6"}[5m])) | 
+| p99 end-to-end latency | histogram\_quantile(0.99, sum by ("aws.sagemaker.gateway.id") (sum\_over\_time({"aws.sagemaker.gateway.duration", "aws.sagemaker.gateway.id"="a1b2c3d4e5f6"}[5m]))) | 
+| p50 time to first token, by model | histogram\_quantile(0.5, sum by ("aws.sagemaker.gateway.model.name") (sum\_over\_time({"aws.sagemaker.gateway.time\_to\_first\_token", "aws.sagemaker.gateway.id"="a1b2c3d4e5f6"}[5m]))) | 
+| Output tokens per minute | sum(sum\_over\_time({"aws.sagemaker.gateway.output\_tokens", "aws.sagemaker.gateway.id"="a1b2c3d4e5f6"}[5m])) / 5 | 
+| Is the routing fleet reporting? | max(max\_over\_time({"aws.sagemaker.gateway.global\_router.heartbeat", "aws.sagemaker.gateway.id"="a1b2c3d4e5f6"}[5m])) | 
 
 You can run these queries in the CloudWatch console's PromQL query editor, or call the PromQL query API directly. The API request is a SigV4-signed POST to `https://monitoring.<region>.amazonaws.com/api/v1/query`, signed for the service name `monitoring`, with credentials in the account that owns the Global Inference Gateway:
 
@@ -1086,7 +1177,7 @@ curl -s https://monitoring.us-west-2.amazonaws.com/api/v1/query \
   --aws-sigv4 "aws:amz:us-west-2:monitoring" \
   --user "$AWS_ACCESS_KEY_ID:$AWS_SECRET_ACCESS_KEY" \
   -H "x-amz-security-token: $AWS_SESSION_TOKEN" \
-  --data-urlencode 'query=sum(sum_over_time({"aws.sagemaker.gateway.invocations", "aws.sagemaker.gateway.id"="k3x9p2m7q1ab"}[5m]))'
+  --data-urlencode 'query=sum(sum_over_time({"aws.sagemaker.gateway.invocations", "aws.sagemaker.gateway.id"="a1b2c3d4e5f6"}[5m]))'
 ```
 
 #### Recommended alarms
@@ -1099,6 +1190,11 @@ Create CloudWatch alarms on the gateway metrics to detect issues early.
 + **Latency:** alarm when p99 `duration` or p50 `time_to_first_token` goes above your target. This means members are queueing. Check KV cache and queue depth on the members.
 
 Also check `list-inference-gateways` for `FAILED` members, and the `MetricsPublisherReady` condition on each member cluster.
+
+### Logging with AWS CloudTrail
+<a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-logging-with-cloudtrail"></a>
++ **Management events:** CloudTrail logs control plane calls (create, describe, list, update, and delete a Global Inference Gateway, and add and remove members) as management events in your account, including calls that IAM denies.
++ **Data events:** CloudTrail logs invoke calls as data events. To record them, add the Global Inference Gateway to a trail or event data store that logs data events. For more information, see [Logging data events](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html).
 
 ### Resource status
 <a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-resource-status"></a>
@@ -1146,13 +1242,164 @@ To request an increase, use [Service Quotas](https://docs.aws.amazon.com/service
 
 ## Security
 <a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-security"></a>
-+ **Authentication and authorization.** Every request is signed with SigV4 and authorized with IAM on the Global Inference Gateway's ARN. Only principals in the owning account can invoke it; requests from other accounts are denied even if their IAM policies allow it.
-+ **Encryption in transit.** Clients connect over HTTPS. The Global Inference Gateway connects to each member over a private AWS PrivateLink connection, using TLS. It verifies the member's certificate, which the in-cluster gateway publishes to your TLS bucket, and presents its own client certificate. Each in-cluster gateway accepts only the client certificate of the Global Inference Gateway it belongs to, and refuses all others until it is added. You don't need to configure anything for this.
-+ **Certificate rotation.** Each in-cluster gateway's global routing certificate is rotated automatically. Sixty days before it expires, the controller issues a new certificate and publishes it to your TLS bucket alongside the current one. Seven days after that upload, the gateway starts presenting the new certificate. The old certificate stays in the bucket for one more day, and then it's removed. If the current certificate is within one day of expiry, the gateway switches immediately. No action is needed, but don't delete objects under the `gig/` prefix in your TLS bucket.
-+ **Private member connectivity.** Members don't need a public endpoint. Each member's VPC endpoint service accepts connections only from the SageMaker Global Inference Gateway service.
-+ **Least privilege on your clusters.** The Global Inference Gateway reaches your clusters only through the execution role you provide, protected against the confused deputy problem, and is limited by Kubernetes RBAC to reading `InferenceGatewayConfig` resources and updating a single membership ConfigMap.
-+ **Metrics isolation.** Each Global Inference Gateway has its own metrics stream that accepts records only from its owning account.
-+ **Logging.** Request and response bodies, credentials, and end-user tokens are never logged.
+
+Security is a shared responsibility between AWS and you. This section describes what AWS does to secure a Global Inference Gateway, and what you need to configure.
+
+### Shared responsibility
+<a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-shared-responsibility"></a>
+
+AWS has the following responsibilities:
++ AWS runs the Global Inference Gateway's network, routing fleet, and load balancers.
++ AWS authenticates every request with SigV4 and authorizes it with IAM.
++ AWS provides TLS 1.2 or later on the Global Inference Gateway endpoint.
++ AWS uses mutual TLS between the Global Inference Gateway and your clusters, and pins the server certificates of your clusters.
++ AWS keeps the traffic and metrics of one Global Inference Gateway apart from other Global Inference Gateways.
++ AWS logs management API calls to AWS CloudTrail.
++ AWS sends each request only to a member of the Global Inference Gateway.
+
+You have the following responsibilities:
++ You control who can call the Global Inference Gateway, with IAM policies on your principals.
++ You manage the execution role that you give the Global Inference Gateway, and its trust policy.
++ You manage your HyperPod clusters, their HyperPod Inference add-on, and the models on them.
++ You manage the Amazon S3 bucket that holds the TLS certificates of your clusters, and you control who can write to it.
++ You manage your end-user identity tokens, and their validation on your cluster.
++ You review your CloudTrail logs and CloudWatch metrics.
++ You choose the members of the Global Inference Gateway, and so the Regions that your prompts and responses go to.
+
+The Global Inference Gateway doesn't store your prompts or model responses. It doesn't log request or response bodies, credentials, or end-user identity tokens.
+
+### Authentication and authorization
+<a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-authentication-and-authorization"></a>
++ **Callers.** Callers sign every request with SigV4, and the Global Inference Gateway authorizes it with IAM on its ARN. Only principals in the owning account can invoke it. The Global Inference Gateway denies requests from other accounts, even if their IAM policies allow them. For the actions, condition keys, and tag-based authorization, see [IAM permissions for callers](#sagemaker-hyperpod-model-deployment-global-inference-gateway-iam-permissions-for-callers).
++ **Your clusters.** The Global Inference Gateway reaches your clusters only through the execution role that you provide, protected against the confused deputy problem by the `aws:SourceArn` and `aws:SourceAccount` conditions. Kubernetes RBAC limits it to reading `InferenceGatewayConfig` resources and updating the `gig-membership` ConfigMap. See [Step 2: Create the execution role](#sagemaker-hyperpod-model-deployment-global-inference-gateway-step-2-create-the-execution-role).
++ **End-user identity tokens.** The Global Inference Gateway doesn't read the token in `X-Amzn-SageMaker-Customer-Identity-Token`. It forwards the token unchanged to your cluster, which validates it. See [Pass an end-user token to your clusters](#sagemaker-hyperpod-model-deployment-global-inference-gateway-pass-an-end-user-token-to-your-clusters).
+
+### How the Global Inference Gateway works with IAM
+<a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-how-it-works-with-iam"></a>
+
+The Global Inference Gateway uses the IAM service prefix `sagemaker`. Its actions, resource type, and condition keys are part of Amazon SageMaker AI in the Service Authorization Reference. For the full list, see [Actions, resources, and condition keys for Amazon SageMaker AI](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonsagemaker.html).
+
+The following table lists the IAM actions of the Global Inference Gateway, with the access level and the resource type of each action.
+
+
+| Action | Access level | Resource type | 
+| --- | --- | --- | 
+| sagemaker:AddInferenceGateway | Write | global-inference-gateway (required) | 
+| sagemaker:CreateGlobalInferenceGateway | Write | global-inference-gateway (required) | 
+| sagemaker:DeleteGlobalInferenceGateway | Write | global-inference-gateway (required) | 
+| sagemaker:DescribeGlobalInferenceGateway | Read | global-inference-gateway (required) | 
+| sagemaker:InvokeGlobalInferenceGateway | Read | global-inference-gateway (required) | 
+| sagemaker:InvokeGlobalInferenceGatewayWithResponseStream | Read | global-inference-gateway (required) | 
+| sagemaker:ListGlobalInferenceGateways | List | None. Use "Resource": "\*". | 
+| sagemaker:ListInferenceGateways | List | global-inference-gateway (required) | 
+| sagemaker:RemoveInferenceGateway | Write | global-inference-gateway (required) | 
+| sagemaker:UpdateGlobalInferenceGateway | Write | global-inference-gateway (required) | 
+
+`sagemaker:CreateGlobalInferenceGateway` also requires `iam:PassRole` on the execution role and `sagemaker:AddTags`. You can use the `aws:RequestTag/${TagKey}` and `aws:TagKeys` condition keys on it.
+
+The `global-inference-gateway` resource type has the following ARN format:
+
+```
+arn:${Partition}:sagemaker:${Region}:${Account}:global-inference-gateway/${GlobalInferenceGatewayId}
+```
+
+You can use the `aws:ResourceTag/${TagKey}` and `sagemaker:ResourceTag/${TagKey}` condition keys with this resource type. For the condition keys that apply to invoke requests, see [Condition keys for invoke requests](#sagemaker-hyperpod-model-deployment-global-inference-gateway-condition-keys-for-invoke).
+
+### Identity-based policy examples
+<a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-identity-based-policy-examples"></a>
+
+You can use the following identity-based policy examples on this page:
++ To create and manage Global Inference Gateways, use the administrator policy in [IAM permissions for the administrator](#sagemaker-hyperpod-model-deployment-global-inference-gateway-iam-permissions-for-the-administrator).
++ To let your callers invoke a Global Inference Gateway, use the caller policy in [IAM permissions for callers](#sagemaker-hyperpod-model-deployment-global-inference-gateway-iam-permissions-for-callers).
++ To allow invoke requests only while your Global Inference Gateway has a specific tag, use the policy in [Tag-based authorization](#sagemaker-hyperpod-model-deployment-global-inference-gateway-tag-based-authorization).
++ For the trust policy and the permissions policy of your execution role, see [Step 2: Create the execution role](#sagemaker-hyperpod-model-deployment-global-inference-gateway-step-2-create-the-execution-role).
+
+### TLS certificates for your clusters
+<a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-tls-certificates-for-your-clusters"></a>
+
+The Global Inference Gateway connects to each member cluster with mutual TLS. It trusts only the server certificates that your cluster's HyperPod Inference add-on publishes to an Amazon S3 bucket that you own.
+
+The Global Inference Gateway uses the bucket as follows:
++ The bucket must be in the same account as the cluster. The Global Inference Gateway refuses a bucket that another account owns.
++ The Global Inference Gateway accepts a certificate object only from the `gig/` folder of the cluster's own `InferenceGatewayConfig`. That folder can follow a key prefix that you set for the bucket. The Global Inference Gateway refuses any other object key.
++ Each certificate must be a single self-signed server certificate. It must not be a CA certificate, its only extended key usage must be server authentication, and its key must be an EC P-256 key. Its name must match the name that the Global Inference Gateway expects for that cluster. The add-on creates certificates that meet these rules.
++ The Global Inference Gateway pins each certificate that passes these checks. It connects to a cluster only if the cluster presents a pinned certificate.
++ The Global Inference Gateway reads the certificates of every active cluster again every 6 hours, and updates its pins. If a read fails, it keeps the current pins.
+
+**Certificate rotation.** The add-on starts a rotation 60 days before a certificate expires. It publishes the new certificate to your TLS bucket at least 7 days before it starts to use it, and keeps the old certificate for 1 more day. The Global Inference Gateway trusts both certificates during that time, so a normal rotation doesn't interrupt traffic. If the current certificate is less than 1 day from expiry, the add-on uses the new certificate at once. No action is needed, but don't delete objects under the `gig/` folders in your TLS bucket.
+
+#### Protect your TLS bucket
+<a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-protect-your-tls-bucket"></a>
+
+A principal that can write to the `gig/` folders can change the certificate that the Global Inference Gateway trusts for your cluster. The Global Inference Gateway reads the changed certificate at its next read, within 6 hours. To protect the bucket, complete the following steps:
+
+1. First, give the add-on's role write access to the certificate objects only, and require the `CreatedBy` tag, as in the `WriteGlobalRoutingCertificate` statement in [Step 1a](#sagemaker-hyperpod-model-deployment-global-inference-gateway-1a-grant-the-gateway-controller-the-global-routing-permissions). The `CreatedBy` tag isn't a security control: any principal that can write the object can also set the tag.
+
+1. Next, make sure that no other principal has write access to the `gig/` folders. Add a bucket policy that denies writes to the `gig/` folders to every principal except the add-on's role. If you need an administrator break-glass role, add it to the list. In the following bucket policy, replace `{{tls-bucket}}` with the name of your TLS bucket, `{{account-id}}` with your AWS account ID, `{{controller-role-name}}` with the name of the gateway controller's role, and `{{break-glass-role-name}}` with the name of your break-glass role.
+
+   ```json
+   {
+     "Version": "2012-10-17",
+     "Statement": [
+       {
+         "Sid": "DenyGatewayCertificateWritesExceptAddOn",
+         "Effect": "Deny",
+         "Principal": "*",
+         "Action": ["s3:PutObject", "s3:PutObjectTagging"],
+         "Resource": "arn:aws:s3:::{{tls-bucket}}/*gig/*",
+         "Condition": {
+           "ArnNotEquals": {
+             "aws:PrincipalArn": [
+               "arn:aws:iam::{{account-id}}:role/{{controller-role-name}}",
+               "arn:aws:iam::{{account-id}}:role/{{break-glass-role-name}}"
+             ]
+           }
+         }
+       }
+     ]
+   }
+   ```
+
+1. Then, turn on [S3 Versioning](https://docs.aws.amazon.com/AmazonS3/latest/userguide/Versioning.html) for the bucket, so that you can find and restore a changed certificate.
+
+1. After that, set an alarm on writes to the `gig/` folders by any principal other than the add-on's role. Use CloudTrail data events for Amazon S3, or Amazon EventBridge. The Global Inference Gateway trusts a changed certificate within 6 hours, so act on the alarm before then.
+
+1. Finally, keep [S3 Block Public Access](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html) turned on for the bucket.
+
+**Note**  
+The add-on uploads its own certificate again every 60 to 75 minutes. This restores a deleted object, but it doesn't protect you from a principal that can write to the bucket. The Global Inference Gateway can read a changed object before the add-on writes over it, and the principal can write again.
+
+### Data protection
+<a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-data-protection"></a>
++ **Cross-Region data flow.** If a member cluster is in another Region, prompts and responses leave the Global Inference Gateway's Region and go to that member's Region. You control this by choosing the members of the Global Inference Gateway.
++ **Isolation.** Each Global Inference Gateway's routing fleet serves only that Global Inference Gateway. Each Global Inference Gateway has its own metrics stream that accepts records only from its owning account.
+
+#### Encryption at rest
+<a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-encryption-at-rest"></a>
+
+The Global Inference Gateway doesn't store prompts or responses. It doesn't log request or response bodies, credentials, or end-user identity tokens.
+
+Your TLS bucket stores the server certificates of your clusters. If the bucket uses server-side encryption with an AWS KMS key (SSE-KMS), see [Key management](#sagemaker-hyperpod-model-deployment-global-inference-gateway-key-management).
+
+#### Encryption in transit
+<a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-encryption-in-transit"></a>
++ Clients connect over HTTPS with TLS 1.2 or later.
++ Traffic between the Global Inference Gateway and your clusters uses mutual TLS over AWS PrivateLink. Each in-cluster gateway accepts only the client certificate of the Global Inference Gateway that it belongs to, and refuses all others until it is added. You don't need to configure anything for this.
++ Members don't need a public endpoint. Each member's VPC endpoint service accepts connections only from the SageMaker Global Inference Gateway service.
+
+#### Key management
+<a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-key-management"></a>
+
+If your TLS bucket uses SSE-KMS, you own and manage the KMS key. Two roles use the key, and only through Amazon S3:
++ The gateway controller's role uses the key through Amazon S3 when it uploads the certificate. See [Step 1a](#sagemaker-hyperpod-model-deployment-global-inference-gateway-1a-grant-the-gateway-controller-the-global-routing-permissions).
++ The execution role needs `kms:Decrypt` on the key to read the certificates. The `DecryptGatewayServerCertificate` statement in [Step 2b](#sagemaker-hyperpod-model-deployment-global-inference-gateway-2b-attach-the-permissions-policy) allows decryption only through Amazon S3 (`kms:ViaService`), only for objects in your TLS bucket (`kms:EncryptionContext:aws:s3:arn`), and only for a key in your account (`aws:ResourceAccount`).
+
+The HyperPod Inference add-on creates and rotates the TLS certificates themselves. See [TLS certificates for your clusters](#sagemaker-hyperpod-model-deployment-global-inference-gateway-tls-certificates-for-your-clusters).
+
+### Logging and monitoring
+<a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-security-logging-and-monitoring"></a>
+
+AWS CloudTrail logs control plane calls, including calls that IAM denies, as management events, and invoke calls as data events. Each Global Inference Gateway publishes its metrics to Amazon CloudWatch in your account. Set your heartbeat alarm to treat missing data as breaching. For details, see [Logging with AWS CloudTrail](#sagemaker-hyperpod-model-deployment-global-inference-gateway-logging-with-cloudtrail) and [Gateway metrics in Amazon CloudWatch](#sagemaker-hyperpod-model-deployment-global-inference-gateway-gateway-metrics-in-amazon-cloudwatch).
 
 ## Supported Regions
 <a name="sagemaker-hyperpod-model-deployment-global-inference-gateway-supported-regions"></a>

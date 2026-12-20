@@ -95,6 +95,22 @@ You must also include permissions for `CreateReservedCapacity` and `AddTags`, an
     "Resource": "*"
   }
   ```
++ `UpdateTrainingPlan`: With this permission, you can associate other eligible resource types with an existing training plan. For more information, see [Using a training plan with more than one resource type](training-plan-associate-resource-types.md).
+
+  ```JSON
+  {
+    "Sid": "UpdateTrainingPlanPermissions",
+    "Effect": "Allow",
+    "Action": [
+      "sagemaker:UpdateTrainingPlan"
+    ],
+    "Resource": [
+      "arn:aws:sagemaker:*:*:training-plan/*"
+    ]
+  }
+  ```
+
+  In this example, the `Resource` ARN uses wildcards for the AWS Region and the AWS account ID, and for the plan name, so the statement applies to every training plan. To limit the permission to a single plan, replace the wildcards with the Region, account ID, and name of that plan, in the format `arn:aws:sagemaker:{{region}}:{{account-id}}:training-plan/{{plan-name}}`.
 
 ### Individual permissions per type of user
 <a name="training-plan-permissions-per-user-type"></a>
@@ -108,10 +124,13 @@ For plan creators, the following permissions are necessary:
 + `sagemaker:AddTags`
 + `sagemaker:DescribeTrainingPlan`
 + `sagemaker:ListTrainingPlans`
++ `sagemaker:UpdateTrainingPlan` (to associate additional resource types with a plan)
 
 Plan users require these permissions:
 + `sagemaker:CreateTrainingJob` (for SageMaker Training Job)
 + `sagemaker:CreateCluster` and `sagemaker:UpdateCluster` (for SageMaker HyperPod)
++ `sagemaker:DescribeTrainingPlan` (for SageMaker Studio apps). For more information, see [Using training plans in Studio applications](training-plan-utilization-for-studio-apps.md).
++ `sagemaker:ListTrainingPlans` (for SageMaker Studio apps, when you use the Studio UI)
 + Access to the `training-plan` and `reserved-capacity` resources; When configuring IAM policies for SageMaker training plans, include permissions for both `training-plan` and `reserved-capacity` resources. These resources are required for both SageMaker training jobs and SageMaker HyperPod clusters. This allows your IAM roles to interact with SageMaker training plans resources and manage Reserved Capacity.
   + For SageMaker training jobs, ensure your policy includes the `"arn:aws:sagemaker:::training-plan/"` and `"arn:aws:sagemaker:::reserved-capacity/"` resource ARNs.
 

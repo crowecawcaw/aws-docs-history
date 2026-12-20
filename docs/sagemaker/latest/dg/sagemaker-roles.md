@@ -443,6 +443,7 @@ For more information about IAM roles, see [IAM Roles](http://docs.aws.amazon.com
 + [CreateProcessingJob API: Execution Role Permissions](#sagemaker-roles-createprocessingjob-perms)
 + [CreateTrainingJob API: Execution Role Permissions](#sagemaker-roles-createtrainingjob-perms)
 + [CreateModel API: Execution Role Permissions](#sagemaker-roles-createmodel-perms)
++ [JumpStart model catalog access: Execution Role Permissions](#sagemaker-roles-jumpstart-catalog-perms)
 + [SageMaker geospatial capabilities roles](sagemaker-geospatial-roles.md)
 
 ## CreateAutoMLJob and CreateAutoMLJobV2 API: Execution Role Permissions
@@ -1451,3 +1452,42 @@ If you specify a private VPC for your model, add the following permissions:
     ]
 }
 ```
+
+## JumpStart model catalog access: Execution Role Permissions
+<a name="sagemaker-roles-jumpstart-catalog-perms"></a>
+
+For an execution role that needs access to the SageMaker AI JumpStart model catalog, you can attach the following permission policy to the role:
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Effect": "Allow",
+            "Action": [
+                "s3:GetObject"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "StringEqualsIgnoreCase": {
+                    "s3:ExistingObjectTag/SageMaker": "true"
+                }
+            }
+        },
+        {
+            "Effect": "Allow",
+            "Action": [
+                "s3:GetObject"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "StringEquals": {
+                    "s3:ExistingObjectTag/servicecatalog:provisioning": "true"
+                }
+            }
+        }
+    ]
+}
+```
+
+These permissions are also included in the `AmazonSageMakerFullAccess` managed policy.

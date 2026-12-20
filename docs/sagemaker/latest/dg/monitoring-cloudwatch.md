@@ -193,6 +193,9 @@ Amazon CloudWatch supports [high-resolution custom metrics](https://docs.aws.ama
 **Tip**  
 To profile your training job with a finer resolution down to 100-millisecond (0.1 second) granularity and store the training metrics indefinitely in Amazon S3 for custom analysis at any time, consider using [Amazon SageMaker Debugger](https://docs.aws.amazon.com/sagemaker/latest/dg/train-debugger.html). SageMaker Debugger provides built-in rules to automatically detect common training issues. It detects hardware resource utilization issues (such as CPU, GPU, and I/O bottlenecks). It also detects non-converging model issues (such as overfit, vanishing gradients, and exploding tensors). SageMaker Debugger also provides visualizations through Studio Classic and its profiling report. To explore the Debugger visualizations, see [SageMaker Debugger Insights Dashboard Walkthrough](https://docs.aws.amazon.com/sagemaker/latest/dg/debugger-on-studio-insights.html), [Debugger Profiling Report Walkthrough](https://docs.aws.amazon.com/sagemaker/latest/dg/debugger-report.html), and [Analyze Data Using the SMDebug Client Library](https://docs.aws.amazon.com/sagemaker/latest/dg/debugger-analyze-data.html).
 
+**Note**  
+For training jobs, you can also turn on detailed observability to get GPU metrics from NVIDIA Data Center GPU Manager (DCGM), host and network metrics, and NVIDIA Collective Communications Library (NCCL) metrics for each host and GPU. These are OpenTelemetry metrics, not metrics in the `/aws/sagemaker/TrainingJobs` namespace. For more information, see [Amazon SageMaker AI detailed observability for training jobs](training-detailed-observability.md).
+
 
 **Processing job, training job, and batch transform job metrics**  
 

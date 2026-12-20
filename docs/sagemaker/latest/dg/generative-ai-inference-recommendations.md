@@ -17,7 +17,7 @@ Getting started with inference recommendations is straightforward, whether throu
 
 1. **Set your goal.** Choose a single performance objective: optimize for cost, minimize latency, or maximize throughput. Select up to three instance types to compare.
 
-1. **Review results.** SageMaker AI returns validated configurations with real performance metrics: Time to First Token (TTFT), inter-token latency, request latency at P50/P90/P99, throughput, and cost per configuration. Each configuration is deployment-ready.
+1. **Review results.** SageMaker AI returns validated configurations with real performance metrics: Time to First Token (TTFT), inter-token latency, request latency at P50/P90/P99, throughput, and cost per configuration. Each configuration is deployment-ready. SageMaker AI doesn't recommend a configuration at a load at which more than 1% of its benchmark requests failed.
 
 1. **Deploy.** Deploy the chosen configuration to a SageMaker AI inference endpoint with a single action from SageMaker AI Studio, or programmatically through the API.
 

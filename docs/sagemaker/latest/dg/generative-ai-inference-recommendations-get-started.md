@@ -10,7 +10,56 @@ AI recommendation jobs analyze your model and workload characteristics to genera
 Before you create a recommendation job, you need the following:
 + Model artifacts stored in Amazon S3 in HuggingFace checkpoint format with SafeTensor weights
 + An Amazon S3 bucket for recommendation output
-+ An AWS Identity and Access Management (IAM) execution role that grants SageMaker AI access to your model artifacts and output bucket
++ An AWS Identity and Access Management (IAM) execution role that grants SageMaker AI access to your model artifacts and output bucket. The role also needs access to the endpoints that the job benchmarks. For more information, see [Execution role permissions for benchmark endpoints](#generative-ai-inference-recommendations-get-started-endpoint-permissions).
+
+## Execution role permissions for benchmark endpoints
+<a name="generative-ai-inference-recommendations-get-started-endpoint-permissions"></a>
+
+A recommendation job benchmarks each candidate configuration on a SageMaker AI endpoint in your account. The job gives each endpoint, endpoint configuration and model that it creates a name that starts with `ai-rec-`. Most inference components that it creates also start with `ai-rec-`. An inference component for an adapter takes its name from the `AdapterId` that you provide. Two parts of the benchmark use your execution role to reach these resources:
++ Before the benchmark starts, it checks each endpoint.
++ The load generator runs as a SageMaker AI training job with your role. It sends the benchmark requests to the endpoint.
+
+This section covers only those endpoint reads and invocations. Your execution role also needs permissions for the rest of the job. For example, the job uses it to create and delete the endpoints. It passes the role to SageMaker AI. It runs the load generator as a training job.
+
+If your execution role uses the `AmazonSageMakerFullAccess` managed policy, you don't need to add anything. A policy that already allows these SageMaker AI actions on all resources in your account also covers them.
+
+Otherwise, add the following JSON policy to your execution role. Replace `{{111122223333}}` with your AWS account ID.
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "TheBenchmarkReadsAndCallsTheEndpoints",
+            "Effect": "Allow",
+            "Action": [
+                "sagemaker:DescribeEndpoint",
+                "sagemaker:DescribeEndpointConfig",
+                "sagemaker:DescribeInferenceComponent",
+                "sagemaker:DescribeModel",
+                "sagemaker:InvokeEndpoint",
+                "sagemaker:InvokeEndpointWithResponseStream"
+            ],
+            "Resource": [
+                "arn:aws:sagemaker:*:{{111122223333}}:model/ai-rec-*",
+                "arn:aws:sagemaker:*:{{111122223333}}:endpoint-config/ai-rec-*",
+                "arn:aws:sagemaker:*:{{111122223333}}:endpoint/ai-rec-*",
+                "arn:aws:sagemaker:*:{{111122223333}}:inference-component/*"
+            ]
+        }
+    ]
+}
+```
+
+The inference component resource uses `*` because adapter inference components don't start with `ai-rec-`. Each action has one purpose:
++ `sagemaker:DescribeEndpoint` confirms that the endpoint exists and is in service. The benchmark makes this check before it starts. The load generator makes it again before it sends requests.
++ `sagemaker:DescribeEndpointConfig` finds the model of an endpoint that has no inference components.
++ `sagemaker:DescribeInferenceComponent` reads each inference component on the endpoint.
++ `sagemaker:DescribeModel` reads the model's artifact location and container settings.
++ `sagemaker:InvokeEndpoint` sends the benchmark requests.
++ `sagemaker:InvokeEndpointWithResponseStream` sends the streaming benchmark requests.
+
+If the role can't read the endpoint, the benchmark fails before it starts. The job reports the following message, with the name of the endpoint: `Execution role does not have permission to access SageMaker endpoint '{{endpoint-name}}'`
 
 ## Step 1: Create a recommendation job
 <a name="generative-ai-inference-recommendations-get-started-create"></a>
@@ -57,7 +106,8 @@ aws sagemaker create-ai-recommendation-job \
 You can also specify the following optional parameters:
 
 `ComputeSpec`  
-Restrict the instance types to evaluate (maximum three). For example: `{"InstanceTypes": ["ml.g5.12xlarge", "ml.p4d.24xlarge"]}`
+Restrict the instance types to evaluate (maximum three, each named once; see [Limit the instance types and accelerators for a recommendation job](generative-ai-inference-recommendations-limits.md)). For example: `{"InstanceTypes": ["ml.g5.12xlarge", "ml.p4d.24xlarge"]}`  
+With `ResourceLimits`, you can also limit the accelerators a deployment can use (with the latest version of an AWS SDK or the AWS CLI). See [Limit the accelerators a deployment can use](generative-ai-inference-recommendations-limits.md#generative-ai-inference-recommendations-limits-accelerators).
 
 `OptimizeModel`  
 Set to `true` to allow model optimizations such as speculative decoding.

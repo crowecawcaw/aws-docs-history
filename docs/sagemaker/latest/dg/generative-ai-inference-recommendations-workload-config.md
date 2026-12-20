@@ -123,6 +123,35 @@ client.delete_ai_workload_config(
 )
 ```
 
+## Set the load for a recommendation job
+<a name="generative-ai-inference-recommendations-workload-config-load"></a>
+
+ For a recommendation job, the workload configuration can also state the load that the recommended deployment must carry. That number is `concurrency`: concurrent requests to the whole deployment, not to one model copy. 
+
+The following table describes the workload configuration parameters that set the load for a recommendation job.
+
+
+|  Parameter  |  Description  | 
+| --- | --- | 
+|  concurrency  |  The load that your deployment must carry: concurrent requests to the whole deployment. When you set it, the job sizes each recommended deployment to carry it. When you don't set it (and concurrency\_min is 1 or not set), the job measures each configuration at several concurrency levels.  | 
+|  concurrency\_min  |  The lowest concurrency level for each model copy to measure. The job always measures it. If you don't set concurrency and the workload configuration has no search\_recipe, a value above 1 is also the load that each deployment is sized to carry.  | 
+|  concurrency\_max  |  The highest concurrency level to measure. concurrency must be between concurrency\_min and concurrency\_max.  | 
+|  request\_count  |  Optional. The number of requests to send at each concurrency level. Every recommendation job checks it against the load, so that each level sends enough batches of concurrent requests for stable latency statistics: it must be at least five times concurrency. If you don't set concurrency, it must be at least five times concurrency\_min (this minimum is never more than 5,120, and concurrency\_min doesn't count when the workload configuration has a search\_recipe), and at least 5. A job with a numeric performance target also needs at least 20 (p50) or 100 (p90); see [Requirements and restrictions](generative-ai-inference-recommendations-numeric-targets.md#generative-ai-inference-recommendations-numeric-targets-requirements-and-restrictions). For the errors, see [Errors for the load](#generative-ai-inference-recommendations-workload-config-load-errors).  | 
+
+### Errors for the load
+<a name="generative-ai-inference-recommendations-workload-config-load-errors"></a>
+
+ `CreateAIRecommendationJob` returns the following errors as a `ValidationException`, except the one marked *At start*. That one is checked when the job starts: the job fails before it uses any capacity, and the message is its `FailureReason`. These checks apply to every recommendation job. Long messages are shortened here; the service returns the full text, which also names the remedy. 
+
+
+| Error | Cause | Solution | 
+| --- | --- | --- | 
+|  parameter 'request\_count' ({{n}}) must be at least 5 x parameter 'concurrency' ({{c}}) = {{bar}}: …  |  request\_count is below five times concurrency.  |  Raise request\_count to {{bar}}, or lower concurrency.  | 
+|  parameter 'request\_count' ({{n}}) must be at least 5 x the concurrency floor ({{f}}, the larger of 'concurrency' and 'concurrency\_min') = {{bar}}: …  |  request\_count is below five times concurrency\_min, when concurrency\_min is the larger.  |  Raise request\_count to {{bar}}, or lower concurrency\_min.  | 
+|  parameter 'request\_count' ({{n}}) must be at least 5 x {{level}} = {{bar}} for the concurrency floor ({{f}}, the larger of 'concurrency' and 'concurrency\_min'): …  |  The same, when the floor is above the highest load one model copy is measured at.  |  Raise request\_count to {{bar}}.  | 
+|  parameter 'request\_count' ({{n}}) must be at least 5 when no 'concurrency' is declared: …  |  request\_count is below 5 and the workload configuration has no concurrency.  |  Raise request\_count to at least 5, or set concurrency.  | 
+|  At start: Unable to recommend an instance type for this model and workload: the requested concurrency of {{N}} concurrent requests cannot be served by up to 1000 instances of any candidate instance type. …  |  The load is more than 1,000 instances of any candidate instance type can carry.  |  Lower concurrency\_min (and concurrency, if set) to the value that the message gives, or name an instance type with more accelerator memory. If you didn't name instance types, you can also request endpoint quota for a larger instance type.  | 
+
 ## Workload specification reference
 <a name="generative-ai-inference-recommendations-workload-config-reference"></a>
 
@@ -194,10 +223,16 @@ Float. Standard deviation of output token count. Aliases: `prompt_output_tokens_
 **Traffic shaping**
 
 `concurrency`  
-Integer. Number of concurrent requests to send during the benchmark.
+Integer. Number of concurrent requests to send during the benchmark. For a recommendation job, it's the load that each recommended deployment must carry; see [Set the load for a recommendation job](#generative-ai-inference-recommendations-workload-config-load).
+
+`concurrency_min`  
+Integer. The lowest concurrency level for each model copy to measure in a recommendation job; see [Set the load for a recommendation job](#generative-ai-inference-recommendations-workload-config-load).
+
+`concurrency_max`  
+Integer. The highest concurrency level for a recommendation job to measure; see [Set the load for a recommendation job](#generative-ai-inference-recommendations-workload-config-load).
 
 `request_count`  
-Integer. Total number of requests to send. Alias: `num_requests`.
+Integer. The number of requests to send at each concurrency level. Alias: `num_requests`. For the minimums in a recommendation job, see [Set the load for a recommendation job](#generative-ai-inference-recommendations-workload-config-load).
 
 `request_rate`  
 Float. Target requests per second.

@@ -4,7 +4,7 @@
 
 The following section shows how to add user profiles to a domain using the SageMaker AI console or the AWS CLI.
 
-After you add a user profile to the domain, users can login using a URL. If the domain uses AWS IAM Identity Center for authentication, users receive an email that contains the URL to sign in to the domain. If the domain uses AWS Identity and Access Management, you can create a URL for a user profile using [CreatePresignedDomainUrl](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreatePresignedDomainUrl.html)
+After you add a user profile to the domain, users can login using a URL. If the domain uses AWS IAM Identity Center for authentication, users receive an email that contains the URL to sign in to the domain. If the domain uses AWS Identity and Access Management, you can create a URL for a user profile using [CreatePresignedDomainUrl](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreatePresignedDomainUrl.html). To restrict your users to presigned domain URLs for their own profiles, see [Restricting presigned domain URLs to a user's own profile](security_iam_id-based-policy-examples.md#studio-presigned-url-own-profile).
 
 ## Add user profiles from the console
 <a name="domain-user-profile-add-console"></a>

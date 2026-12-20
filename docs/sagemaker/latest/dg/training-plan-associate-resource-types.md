@@ -2,7 +2,7 @@
 
 # Using a training plan with more than one resource type
 
-When you create a training plan, you choose its target resource type: SageMaker training jobs, SageMaker HyperPod clusters, SageMaker Inference endpoints, or SageMaker Studio apps. After you create the plan, you can associate it with other eligible resource types. You can then run workloads of every associated resource type on the plan's reserved capacity.
+When you create a training plan, you choose its target SageMaker AI resource type: SageMaker training jobs, SageMaker HyperPod clusters, SageMaker Inference endpoints, or SageMaker Studio apps. After you create the plan, you can associate it with other eligible SageMaker AI resource types. You can then run workloads of every associated resource type on the plan's reserved capacity.
 
 The resource types that you associate with a plan apply to your account and to every AWS account that you share the plan with. For more information about sharing a plan with other accounts, see [Setting up cross-account sharing for SageMaker training plans](training-plan-resource-sharing-ram.md).
 

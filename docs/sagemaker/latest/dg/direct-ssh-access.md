@@ -212,6 +212,12 @@ Use **either** of the following methods to add your public key. You do not need 
 #### Add your key through kubectl
 <a name="direct-ssh-enduser-addkey-kubectl"></a>
 
+**Note**  
+This method requires `pods/exec` permission in `<namespace>`. If you don't have that permission, open your workspace in the browser and add your key from a terminal there instead. For steps, see [Add your key through web browser access](#direct-ssh-enduser-addkey-webui).  
+If your users add keys this way, give each user their own namespace and grant `pods/exec` only in that namespace. If users share a namespace, have them add keys from a terminal in the browser instead.
+
+The following kubectl commands find your workspace pod and add your public key to it:
+
 ```bash
 POD=$(kubectl get pods -n <namespace> -l workspace.jupyter.org/workspace-name=<space-name> \
   -o jsonpath='{.items[0].metadata.name}')

@@ -14,6 +14,7 @@ To learn how to create an IAM identity-based policy using these example JSON pol
 + [Control access to the SageMaker AI API by using identity-based policies](#api-access-policy)
 + [Limit access to SageMaker AI API and runtime calls by IP address](#api-ip-filter)
 + [Limit access to a notebook instance by IP address](#nbi-ip-filter)
++ [Restricting presigned domain URLs to a user's own profile](#studio-presigned-url-own-profile)
 + [Control access to SageMaker AI resources by using tags](#access-tag-policy)
 + [Provide permissions for tagging SageMaker AI resources](#grant-tagging-permissions)
 + [Limit access to searchable resources with visibility conditions](#limit-access-to-searchable-resources)
@@ -1240,6 +1241,271 @@ The policy restricts access to both the call to `CreatePresignedNotebookInstance
 
 **Note**  
 Using this method to filter by IP address is incompatible when [connecting to SageMaker AI through a VPC interface endpoint.](https://docs.aws.amazon.com/sagemaker/latest/dg/interface-vpc-endpoint.html). For information about restricting access to a notebook instance when connecting through a VPC interface endpoint, see [Connect to a Notebook Instance Through a VPC Interface Endpoint](notebook-interface-endpoint.md).
+
+## Restricting presigned domain URLs to a user's own profile
+<a name="studio-presigned-url-own-profile"></a>
+
+If you can call `CreatePresignedDomainUrl` on all resources, you can create a presigned URL for any user profile in a domain. This includes profiles other than your own. Opening that URL signs you in to Studio Classic as the other user. You can then access that user's spaces, files, and execution role. With the [AmazonSageMakerFullAccess](security-iam-awsmanpol.md#security-iam-awsmanpol-AmazonSageMakerFullAccess) managed policy, you can call `sagemaker:CreatePresignedDomainUrl` on all resources. If multiple users share your domain, add the guardrail in this section to every principal that can call this API.
+
+The guardrail uses attribute-based access control (ABAC). ABAC grants or denies permissions based on tags that you attach to both the principal and the resource. You tag each user profile and each principal with the same `studiouserid` value, and then deny the presigned URL request when the two values don't match. The tag key `studiouserid` is an example. You can use any tag key, but use it consistently in every policy in this section.
+
+**Note**  
+Use `Deny` statements for this guardrail. An `Allow` statement with a tag condition doesn't restrict a principal that also has `AmazonSageMakerFullAccess` attached, because the managed policy already allows the action on all resources.
+
+**Important**  
+Complete the tasks in every section that follows before you rely on this guardrail.
+
+### Tagging new user profiles
+<a name="studio-presigned-url-own-profile-tag"></a>
+
+When you create a user profile, add the `studiouserid` tag with a value that identifies your user. In the following command, replace {{domain-id}} with the ID of your domain and {{user-a}} with the name of your user.
+
+```bash
+PROMPT> aws sagemaker create-user-profile \
+    --domain-id {{domain-id}} \
+    --user-profile-name {{user-a}} \
+    --tags Key=studiouserid,Value={{user-a}}
+```
+
+The command returns the ARN of the new user profile, similar to the following:
+
+```json
+{
+    "UserProfileArn": "arn:aws:sagemaker:{{region}}:{{account-id}}:user-profile/{{domain-id}}/{{user-a}}"
+}
+```
+
+To make sure that every new user profile has the tag, attach the following policy to the administrators who create user profiles. The policy denies `CreateUserProfile` requests that don't include the `studiouserid` tag:
+
+```json
+{
+    "Version": "2012-10-17",		 	 	 
+    "Statement": [
+        {
+            "Sid": "DenyCreateUserProfileWithoutOwnerTag",
+            "Effect": "Deny",
+            "Action": "sagemaker:CreateUserProfile",
+            "Resource": "arn:*:sagemaker:*:*:user-profile/*/*",
+            "Condition": {
+                "Null": {
+                    "aws:RequestTag/studiouserid": "true"
+                }
+            }
+        }
+    ]
+}
+```
+
+**Important**  
+Use the exact lowercase tag key `studiouserid`. This policy checks only that the request includes the tag. IAM matches the tag key name in `aws:RequestTag/studiouserid` without regard to capitalization, so the policy also accepts a differently capitalized key, such as `StudioUserId`. Check the key in your requests before you create user profiles. Apply the tag to every user profile. User profiles that you create through the console, CloudFormation, or Amazon SageMaker Unified Studio don't have this tag by default. A profile without the tag is the starting point for the bypass that [Protecting the profile owner tag](#studio-presigned-url-own-profile-tag-integrity) prevents.
+
+### Fixing tags on existing user profiles
+<a name="studio-presigned-url-own-profile-tag-existing"></a>
+
+If your domain already has user profiles, make sure that every existing profile has the correct tag.
+
+**Important**  
+Before you change tags on existing profiles, attach the tag-integrity policy in [Protecting the profile owner tag](#studio-presigned-url-own-profile-tag-integrity).
+
+**Note**  
+If you attach the tag-integrity policy first, your users can't add a differently capitalized owner tag while you update existing resources.
+
+The following command lists each profile in a domain with its tag keys. Replace {{domain-id}}, {{region}}, and {{account-id}} with your own values.
+
+```bash
+PROMPT> for profile in $(aws sagemaker list-user-profiles \
+    --domain-id-equals {{domain-id}} \
+    --query 'UserProfiles[].UserProfileName' --output text); do
+  echo "$profile: $(aws sagemaker list-tags \
+    --resource-arn arn:aws:sagemaker:{{region}}:{{account-id}}:user-profile/{{domain-id}}/$profile \
+    --query 'Tags[].Key' --output text)"
+done
+```
+
+The output looks similar to the following. In this example, `user-a` has the correct tag, `user-b` has a differently capitalized tag, and `user-c` has no tag.
+
+```
+user-a: studiouserid
+user-b: StudioUserId
+user-c:
+```
+
+For each profile in the output, do the following:
++ If the profile has a tag key that differs from `studiouserid` only by capitalization, such as `StudioUserId`, remove that tag with `aws sagemaker delete-tags`.
++ If the profile doesn't have the lowercase `studiouserid` tag, add it with `aws sagemaker add-tags`.
+
+Make sure that your IAM users and roles have the correct tag in the same way. Tag and policy changes can take up to 10 minutes to take effect in authorization decisions. Wait 10 minutes before you test the guardrail.
+
+### Tagging sign-in principals
+<a name="studio-presigned-url-own-profile-tag-principals"></a>
+
+Add the same tag to the principal that your user uses to sign in. Choose a tagging method based on how your user accesses AWS.
+
+**IAM users**  
+Add the `studiouserid` tag to the IAM user. For more information, see [Tagging IAM users](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_tags_users.html) in the *AWS Identity and Access Management User Guide*.
+
+**Federated users**  
+Configure your identity provider to pass `studiouserid` as a session tag. Set the value in your identity provider so that your users can't choose their own value. For more information, see [Passing session tags in AWS STS](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_session-tags.html) in the *AWS Identity and Access Management User Guide*.
+
+**AWS IAM Identity Center users**  
+Enable attributes for access control and map an identity attribute, such as the user name, to the `studiouserid` key. The policies in this section then apply to the permission sets that your users sign in with. For more information, see [Attribute-based access control](https://docs.aws.amazon.com/singlesignon/latest/userguide/abac.html) in the *AWS IAM Identity Center User Guide*.
+
+### Denying presigned URLs for other users' profiles
+<a name="studio-presigned-url-own-profile-deny"></a>
+
+Attach the following policy to every IAM user, role, and permission set that your users use to open Studio Classic. The first statement denies the request when the profile's `studiouserid` tag doesn't match the caller's tag, or when the profile has no tag. The second statement denies the request when the caller has no `studiouserid` tag. This prevents an untagged principal from bypassing the first statement. The following policy implements both statements:
+
+```json
+{
+    "Version": "2012-10-17",		 	 	 
+    "Statement": [
+        {
+            "Sid": "DenyPresignedUrlForOtherUserProfiles",
+            "Effect": "Deny",
+            "Action": "sagemaker:CreatePresignedDomainUrl",
+            "Resource": "arn:*:sagemaker:*:*:user-profile/*/*",
+            "Condition": {
+                "StringNotEquals": {
+                    "sagemaker:ResourceTag/studiouserid": "${aws:PrincipalTag/studiouserid}"
+                }
+            }
+        },
+        {
+            "Sid": "DenyPresignedUrlForUntaggedPrincipals",
+            "Effect": "Deny",
+            "Action": "sagemaker:CreatePresignedDomainUrl",
+            "Resource": "*",
+            "Condition": {
+                "Null": {
+                    "aws:PrincipalTag/studiouserid": "true"
+                }
+            }
+        }
+    ]
+}
+```
+
+### Restricting execution roles
+<a name="studio-presigned-url-own-profile-exec-role"></a>
+
+Code that you run in Studio Classic uses the execution role of the user profile or space. This includes code in a terminal or a notebook. If that role can call `CreatePresignedDomainUrl`, you can create a presigned URL for another user's profile. You can do this from inside Studio Classic.
+
+This risk remains even if you attach the policy in [Denying presigned URLs for other users' profiles](#studio-presigned-url-own-profile-deny) to your sign-in principal.
+
+Apply one of the following to every execution role in the domain. This includes the default execution role in the domain settings, which user profiles without their own execution role inherit.
++ If your users share an execution role, attach the following policy to the role. SageMaker AI sets the `sagemaker:DomainId` and `sagemaker:UserProfileName` keys on requests from a Studio Classic session. The first statement denies presigned URLs for any user profile other than the one that the session belongs to. The second statement denies the request when it doesn't come from a Studio Classic session.
+
+  ```json
+  {
+      "Version": "2012-10-17",		 	 	 
+      "Statement": [
+          {
+              "Sid": "DenyPresignedUrlForOtherProfilesInStudio",
+              "Effect": "Deny",
+              "Action": "sagemaker:CreatePresignedDomainUrl",
+              "NotResource": "arn:*:sagemaker:*:*:user-profile/${sagemaker:DomainId}/${sagemaker:UserProfileName}"
+          },
+          {
+              "Sid": "DenyPresignedUrlWithoutStudioSession",
+              "Effect": "Deny",
+              "Action": "sagemaker:CreatePresignedDomainUrl",
+              "Resource": "*",
+              "Condition": {
+                  "Null": {
+                      "sagemaker:UserProfileName": "true"
+                  }
+              }
+          }
+      ]
+  }
+  ```
+**Note**  
+This option applies to private spaces, where each session belongs to one user profile.
++ If each user has their own execution role, tag the role with the user's `studiouserid` value. Then attach the policy in [Denying presigned URLs for other users' profiles](#studio-presigned-url-own-profile-deny) to the role.
+
+### Protecting the profile owner tag
+<a name="studio-presigned-url-own-profile-tag-integrity"></a>
+
+The guardrail works only if your users can't change the `studiouserid` tags that it compares.
+
+**Important**  
+Principals with `AmazonSageMakerFullAccess` have `sagemaker:AddTags` permission. Execution roles often have this permission too. For example, the default execution role that quick setup creates for a domain has `AmazonSageMakerFullAccess` attached. Without the following policy, you can add your own `studiouserid` value to a profile from your sign-in principal, or from code that runs in Studio Classic under the execution role.
+
+Attach the following policy to every principal from [Denying presigned URLs for other users' profiles](#studio-presigned-url-own-profile-deny) and every execution role from [Restricting execution roles](#studio-presigned-url-own-profile-exec-role). Keep the permission to manage this tag only for administrators. The policy denies changes to the `studiouserid` tag regardless of the capitalization of the tag key. It also denies setting `studiouserid` as a session tag when the principal assumes a role:
+
+```json
+{
+    "Version": "2012-10-17",		 	 	 
+    "Statement": [
+        {
+            "Sid": "DenyProfileOwnerTagChanges",
+            "Effect": "Deny",
+            "Action": [
+                "sagemaker:AddTags",
+                "sagemaker:DeleteTags"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "ForAnyValue:StringEqualsIgnoreCase": {
+                    "aws:TagKeys": "studiouserid"
+                },
+                "StringNotEquals": {
+                    "sagemaker:TaggingAction": "CreateUserProfile"
+                }
+            }
+        },
+        {
+            "Sid": "DenyPrincipalOwnerTagChanges",
+            "Effect": "Deny",
+            "Action": [
+                "iam:TagUser",
+                "iam:UntagUser",
+                "iam:TagRole",
+                "iam:UntagRole"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "ForAnyValue:StringEqualsIgnoreCase": {
+                    "aws:TagKeys": "studiouserid"
+                }
+            }
+        },
+        {
+            "Sid": "DenyOwnerSessionTag",
+            "Effect": "Deny",
+            "Action": "sts:TagSession",
+            "Resource": "*",
+            "Condition": {
+                "ForAnyValue:StringEqualsIgnoreCase": {
+                    "aws:TagKeys": "studiouserid"
+                }
+            }
+        }
+    ]
+}
+```
+
+The `DenyOwnerSessionTag` statement applies when your users can assume roles. A session tag overrides a role tag that has the same key, regardless of the capitalization of the key. Without this statement, a user who can call `sts:AssumeRole` with `sts:TagSession` permission can assume a role with another user's `studiouserid` value. That user can then create a presigned URL for the other user's profile.
+
+**Important**  
+Don't replace `StringEqualsIgnoreCase` with `StringEquals`. IAM resolves condition-key names, such as `sagemaker:ResourceTag/studiouserid`, without regard to capitalization. However, `StringEquals` compares values in `aws:TagKeys` with case sensitivity. With that operator, a user could add a differently capitalized key, such as `StudioUserId`, and bypass the guardrail on a profile that doesn't have the lowercase tag.
+
+The `sagemaker:TaggingAction` condition lets a principal add the `studiouserid` tag in a `CreateUserProfile` request. SageMaker AI authorizes tags in that request as `sagemaker:AddTags`, so without the condition this policy also blocks your administrators from creating tagged profiles. The condition doesn't apply to `AddTags` requests on existing profiles.
+
+If your users can create user profiles, also make sure that they can't create a profile with another user's `studiouserid` value. For example, deny `CreateUserProfile` requests where the `aws:RequestTag/studiouserid` value doesn't equal `${aws:PrincipalTag/studiouserid}`.
+
+### Other presigned URL actions
+<a name="studio-presigned-url-own-profile-scope"></a>
+
+This guardrail applies only to `CreatePresignedDomainUrl`, because only that action signs a caller in as a specific user profile in a domain. The following actions create presigned URLs for resources that aren't part of a domain and aren't tied to a user profile:
+
+**[CreatePresignedNotebookInstanceUrl](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreatePresignedNotebookInstanceUrl.html)**  
+Creates a URL that opens a notebook instance in the account.
+
+**[CreatePresignedMlflowTrackingServerUrl](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreatePresignedMlflowTrackingServerUrl.html)**  
+Creates a URL that opens an MLflow tracking server in the account.
+
+For these actions, control access with the `Resource` element or resource tags on the notebook instance or tracking server. For an example, see [Control access to SageMaker AI resources by using tags](#access-tag-policy).
 
 ## Control access to SageMaker AI resources by using tags
 <a name="access-tag-policy"></a>

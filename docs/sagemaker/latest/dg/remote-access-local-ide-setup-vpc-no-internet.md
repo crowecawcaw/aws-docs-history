@@ -52,7 +52,7 @@ This option works when you are allowed to set up HTTP proxy and lets you install
 **Note**  
 This option is only available for Visual Studio Code. Kiro and Cursor do not support pre-packaged remote server setup.
 
-When your Studio spaces can’t access external endpoints to download VS Code remote server and extensions, you can pre-package them. With this approach, your administrator can export a tarball containing the `.VS Code-server` directory for a specific version of VS Code. Then, the administrator uses a SageMaker AI Lifecycle Configuration (LCC) script to copy and extract the tarball into your home directory (`/home/sagemaker-user`). For more information, see [Set up Pre-packaged remote server and extensions (VS Code only)](remote-access-remote-setup-vpc-subnets-without-internet-access.md#remote-access-remote-setup-vpc-subnets-without-internet-access-setup-pre-packaged-vs-code-remote-server-and-extensions).
+When your Studio spaces can’t access external endpoints to download VS Code remote server and extensions, you can pre-package them. With this approach, your administrator can export a tarball containing the `.vscode-server` directory for a specific version of VS Code. Then, the administrator uses a SageMaker AI Lifecycle Configuration (LCC) script to copy and extract the tarball into your home directory (`/home/sagemaker-user`). For more information, see [Set up Pre-packaged remote server and extensions (VS Code only)](remote-access-remote-setup-vpc-subnets-without-internet-access.md#remote-access-remote-setup-vpc-subnets-without-internet-access-setup-pre-packaged-vs-code-remote-server-and-extensions).
 
 **Instructions for using pre-packaging for your VS Code remote server and extensions**
 
@@ -118,14 +118,14 @@ docker build . -t remote_server_export
 
 # Run the container
 docker run --rm -it -d \
-  -v /tmp/remote_access/.VS Code-server:/home/sagemaker-user/.VS Code-server \
+  -v /tmp/remote_access/.vscode-server:/home/sagemaker-user/.vscode-server \
   -p 2222:22 \
   --name remote_server_export \
   remote_server_export
   
 # change the permisson for the mounted folder
 docker exec -i remote_server_export \
-       bash -c 'sudo chown sagemaker-user:sagemaker-user ~/.VS Code-server'
+       bash -c 'sudo chown sagemaker-user:sagemaker-user ~/.vscode-server'
 
 # start the ssh server in the container 
 docker exec -i remote_server_export bash -c 'sudo /usr/sbin/sshd -D &'
@@ -147,14 +147,14 @@ Host remote_access_export
   ForwardAgent yes
 ```
 
-Archive `/tmp/remote_access/.VS Code-server` and follow the steps in Pre-packaged VS Code remote server and extensions to connect and install the extension. After unzipping, ensure that the `.VS Code-server` folder shows as the parent folder.
+Archive `/tmp/remote_access/.vscode-server` and follow the steps in Pre-packaged VS Code remote server and extensions to connect and install the extension. After unzipping, ensure that the `.vscode-server` folder shows as the parent folder.
 
 ```bash
 cd /tmp/remote_access/
-sudo tar -czvf VS Code-server-with-extensions-for-1.100.2.tar.gz .VS Code-server
+sudo tar -czvf vscode-server-with-extensions-for-1.100.2.tar.gz .vscode-server
 ```
 
-### Example LCC script (LCC-install-VS Code-server-v1.100.2)
+### Example LCC script (LCC-install-vscode-server-v1.100.2)
 <a name="remote-access-local-ide-setup-vpc-no-internet-pre-packaged-vs-code-remote-server-and-extensions-example-lcc"></a>
 
 The following is an example of how to install a specific version of VS Code remote server.
@@ -164,15 +164,15 @@ The following is an example of how to install a specific version of VS Code remo
 
 set -x
 
-remote_server_file=VS Code-server-with-extensions-for-1.100.2.tar.gz
+remote_server_file=vscode-server-with-extensions-for-1.100.2.tar.gz
 
-if [ ! -d "${HOME}/.VS Code-server" ]; then
+if [ ! -d "${HOME}/.vscode-server" ]; then
     cd /tmp
     aws s3 cp s3://S3_BUCKET/remote_access/${remote_server_file} .
     tar -xzvf ${remote_server_file}
-    mv .VS Code-server "${HOME}"
+    mv .vscode-server "${HOME}"
     rm ${remote_server_file}
 else
-    echo "${HOME}/.VS Code-server already exists, skipping download and install."
+    echo "${HOME}/.vscode-server already exists, skipping download and install."
 fi
 ```

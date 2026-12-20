@@ -35,6 +35,8 @@ The Task dashboard provides comprehensive monitoring and visualization of resour
 
 The training dashboard provides comprehensive monitoring of training task health, reliability, and fault management metrics. The dashboard features key performance indicators including task creation counts, success rates, and uptime percentages, along with detailed tracking of both automatic and manual restart events. It offers detailed visualizations of fault patterns through pie charts and heatmaps that break down incidents by type and remediation latency, enabling you to identify recurring issues and optimize task reliability. The interface includes real-time monitoring of critical metrics like system recovery times and fault detection latencies, making it an essential tool for maintaining high availability of training workloads. Additionally, the dashboard's 24-hour trailing window provides historical context for analyzing trends and patterns in training task performance, helping teams proactively address potential issues before they impact production workloads.
 
+The **Overall Training Health Metrics** row shows training Goodput and its components. For more information, see [Measuring training Goodput on SageMaker HyperPod](hyperpod-observability-goodput-metrics.md).
+
 ### Inference dashboard
 <a name="hyperpod-observability-addon-inference-dashboard"></a>
 
