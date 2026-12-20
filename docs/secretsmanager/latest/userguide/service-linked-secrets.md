@@ -23,7 +23,6 @@ Secret ARN : arn:aws:us-east-1:ServiceID!MySecret-a1b2c3
 + `ecs-sc` – [Amazon Elastic Container Service](integrating_how-services-use-secrets_ecs-sc.md)
 + `events` – [How Amazon EventBridge uses AWS Secrets Manager](integrating_how-services-use-secrets_events.md)
 + `marketplace-deployment` – [AWS Marketplace](integrating_how-services-use-secrets_marketplace-deployment.md)
-+ `opsworks-cm` – [How AWS OpsWorks for Chef Automate uses AWS Secrets Manager](integrating_how-services-use-secrets_opsworks-cm.md)
 + `pcs` – [How AWS Parallel Computing Service uses AWS Secrets Manager](integrating_how-services-use-secrets_pcs.md)
 + `rds` – [How Amazon RDS uses AWS Secrets Manager](integrating_how-services-use-secrets_RDS.md)
 + `redshift` – [How Amazon Redshift uses AWS Secrets Manager](integrating_how-services-use-secrets_RS.md)
