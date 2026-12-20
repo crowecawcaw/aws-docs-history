@@ -7,14 +7,14 @@
 Use the following information to get details about Amazon Machine Images (AMIs) that AWS Cloud9 uses for an EC2 environment.
 
 **Important**  
-If your environment's Amazon EC2 instance is based on an Amazon Linux 2023 AMI or Amazon Linux 2 AMI template, security updates are installed on the instance immediately after it's launched. And security patches are then automatically applied to the instance every hour. These updates are applied by a background process and don't affect your use of the instance.  
+If your environment's Amazon EC2 instance is based on an Amazon Linux 2023 AMI template, security updates are installed on the instance immediately after it's launched. And security patches are then automatically applied to the instance every hour. These updates are applied by a background process and don't affect your use of the instance.  
 For an Ubuntu EC2 environment, security updates are also installed on the instance immediately after it's launched. Then the `unattended-upgrades` package automatically installs available updates daily. 
 
 **Topics**
-+ [Amazon Linux 2023/Amazon Linux 2](#ami-contents-amazon-linux)
++ [Amazon Linux 2023](#ami-contents-amazon-linux)
 + [Ubuntu Server](#ami-contents-ubuntu-server)
 
-## Amazon Linux 2023/Amazon Linux 2
+## Amazon Linux 2023
 <a name="ami-contents-amazon-linux"></a>
 
 **Important**  
@@ -59,12 +59,8 @@ To scroll through the displayed pages:
 + To move up a page, press **Ctrl-B**.
 + To quit, press **q**.
 
-**Note**  
-With Amazon Linux 2, you can use the Extras Library to install application and software updates on your instances. These software updates are known as topics. For more information, see [Extras library (Amazon Linux 2)](https://docs.aws.amazon.com/linux/al2/ug/al2-extras.html) in the *Amazon EC2 User Guide*.
-
 For additional options, run the **man yum** command. See also the following resources:
 + Amazon Linux 2023: [AMI page](). 
-+ Amazon Linux: [Amazon Linux AMI 2018.03 Packages](https://aws.amazon.com/amazon-linux-ami/2018-03-packages/).
 
 ## Ubuntu Server
 <a name="ami-contents-ubuntu-server"></a>

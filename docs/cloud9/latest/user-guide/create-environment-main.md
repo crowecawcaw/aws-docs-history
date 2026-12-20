@@ -55,7 +55,7 @@ Creating an Amazon EC2 instance for your environment might result in possible ch
 **Warning**  
 Choosing instance types with more RAM and vCPUs might result in additional charges to your AWS account for Amazon EC2. For information on which instance type is suitable for your workload, see the [Amazon EC2 Instance Type](https://aws.amazon.com/ec2/instance-types/) page.
 
-1. For **Platform**, choose the type of Amazon EC2 instance that you want: **Amazon Linux 2023**, **Amazon Linux 2** or **Ubuntu 22.04 LTS**. AWS Cloud9 creates the instance and then connects the environment to it.
+1. For **Platform**, choose the type of Amazon EC2 instance that you want: **Amazon Linux 2023** or **Ubuntu 22.04 LTS**. AWS Cloud9 creates the instance and then connects the environment to it.
 **Important**  
 We recommend that you choose the **Amazon Linux 2023** option for your EC2 environment. In addition to providing a secure, stable, and high-performance runtime environment, Amazon Linux 2023 AMI includes long-term support through 2024.  
 For more information, see the [AL2023 page](https://aws.amazon.com/linux/amazon-linux-2023/).

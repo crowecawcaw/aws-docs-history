@@ -24,7 +24,7 @@ If these conditions are met, a dialog box displays to ask you whether you want t
 
 
 **Note**  
-Amazon EC2 instances which are launched when you create an AWS Cloud9 environment have *Amazon Coretto 11* already installed. Amazon Coretto is no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK). This means you can start developing and running Java applications in AWS Cloud9 out-of-the-box.
+Amazon EC2 instances which are launched when you create an AWS Cloud9 environment have *Amazon Corretto 11* already installed. Amazon Corretto is no-cost, multiplatform, production-ready distribution of the Open Java Development Kit (OpenJDK). This means you can start developing and running Java applications in AWS Cloud9 out-of-the-box.
 
 You can also manually activate and deactivate enhanced language and debugging support using the AWS Cloud9 interface. Choose **Preferences**, **Java Support**, **Enhanced Java Support**.
 
