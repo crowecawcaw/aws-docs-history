@@ -58,7 +58,7 @@ Following are limitations on using SSL with AWS DMS:
 + You can import certificates only in the .pem and .sso (Oracle wallet) formats.
 + In some cases, your server SSL certificate might be signed by an intermediate certificate authority (CA). If so, make sure that the entire certificate chain leading from the intermediate CA up to the root CA is imported as a single .pem file.
 + If you are using self-signed certificates on your server, choose **require** as your SSL mode. The **require** SSL mode implicitly trusts the server's SSL certificate and doesn't try to validate that the certificate was signed by a CA. 
-+ AWS DMS does not support TLS version 1.3 for MySQL and MariaDb endpoints.
++ AWS DMS does not support TLS version 1.3 for MySQL, MariaDB, and Oracle endpoints.
 
 ## Managing certificates
 <a name="CHAP_Security.SSL.ManagingCerts"></a>

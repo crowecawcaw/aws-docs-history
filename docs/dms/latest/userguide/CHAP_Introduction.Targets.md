@@ -87,7 +87,7 @@ For information about supported source databases, see [Source databases for DMS 
 
 DMS Schema Conversion supports the following data providers as targets for your migration projects.
 + Amazon Aurora MySQL 8.0.32
-+ Amazon Aurora PostgreSQL 14.x, 15.x, 16.x, 17.x
++ Amazon Aurora PostgreSQL 14.x, 15.x, 16.x, 17.x, 18.x
 + Amazon RDS for MySQL 8.0.23
 + Amazon RDS for PostgreSQL 14.x, 15.x, 16.x, 17.x, 18.x
 + Amazon Redshift

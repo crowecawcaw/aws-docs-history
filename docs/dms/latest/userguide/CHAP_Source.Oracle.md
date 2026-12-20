@@ -16,7 +16,7 @@ You can use Secure Sockets Layer (SSL) to encrypt connections between your Oracl
 
 AWS DMS supports the use of Oracle transparent data encryption (TDE) to encrypt data at rest in the source database. For more information on using Oracle TDE with an Oracle source endpoint, see [Supported encryption methods for using Oracle as a source for AWS DMS](#CHAP_Source.Oracle.Encryption).
 
-AWS supports the use of TLS version 1.2 and later with Oracle endpoints (and all other endpoint types), and recommends using TLS version 1.3 or later.
+AWS DMS connects to Oracle endpoints with TLS 1.2. AWS DMS doesn't support TLS 1.3 for Oracle endpoints. For more information, see [SSL support for an Oracle endpoint](#CHAP_Security.SSL.Oracle).
 
 Follow these steps to configure an Oracle database as an AWS DMS source endpoint:
 
@@ -957,6 +957,9 @@ The 30-byte limit is measured in bytes, not characters. Identifiers that use mul
 <a name="CHAP_Security.SSL.Oracle"></a>
 
 AWS DMS Oracle endpoints support SSL V3 for the `none` and `verify-ca` SSL modes. To use SSL with an Oracle endpoint, upload the Oracle wallet for the endpoint instead of .pem certificate files. 
+
+**Note**  
+AWS DMS connects to Oracle with TLS 1.2 and doesn't support TLS 1.3. If the Oracle listener allows only TLS 1.3, the connection fails with an SSL handshake error, such as `ORA-28860` or `ORA-29019`. Keep TLS 1.2 enabled on the listener that AWS DMS connects to, for example with `TLS_VERSION = (1.2 or 1.3)`. If you set `TLS_CIPHER_SUITES` or `SSL_CIPHER_SUITES`, include at least one TLS 1.2 cipher suite.
 
 **Topics**
 + [Using an existing certificate for Oracle SSL](#CHAP_Security.SSL.Oracle.Existing)

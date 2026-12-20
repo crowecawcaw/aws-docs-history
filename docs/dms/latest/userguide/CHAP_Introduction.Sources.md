@@ -45,7 +45,9 @@ Support for MariaDB as a source is available in all AWS DMS versions where MySQL
 **Note**  
 AWS DMS only supports PostgreSQL version 9.x, 10.x, 11.x, 12.x, 13.x, 14.x, 15.x, and 16.x in versions 3.5.3 and higher.
 AWS DMS only supports PostgreSQL version 17.x and 18.x in versions 3.5.4 (see [limitations](CHAP_Source.PostgreSQL.html#CHAP_Source.PostgreSQL.ReadReplica)) and higher.
-+ MongoDB versions 3.x, 4.0, 4.2, 4.4, 5.0, 6.0, 7.0 and 8.0.
++ MongoDB versions 3.x, 4.0, 4.2, 4.4, 5.0, 6.0, 7.0, and 8.0.
+**Note**  
+For AWS DMS versions 3.6.1 and later, the minimum supported MongoDB source version is 3.6. MongoDB versions 3.0, 3.2, and 3.4 aren't supported with these AWS DMS versions.
 + SAP Adaptive Server Enterprise (ASE) versions 12.5, 15, 15.5, 15.7, 16, and higher
 + IBM Db2 for Linux, UNIX, and Windows (Db2 LUW) versions:
   + Version 9.7, all fix packs

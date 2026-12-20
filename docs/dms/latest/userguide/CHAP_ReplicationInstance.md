@@ -49,6 +49,7 @@ You can create an AWS DMS replication instance in the following AWS Regions.
 | Mexico (Central) | mx-central-1 |  dms.mx-central-1.amazonaws.com <br /> dms.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  dms.me-south-1.amazonaws.com <br /> dms.me-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  dms.me-central-1.amazonaws.com <br /> dms.me-central-1.api.aws  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  dms.sa-west-1.amazonaws.com <br /> dms.sa-west-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  dms.sa-east-1.amazonaws.com <br /> dms.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  dms.us-gov-east-1.amazonaws.com <br /> dms.us-gov-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  dms.us-gov-west-1.amazonaws.com <br /> dms.us-gov-west-1.api.aws  | HTTPS<br />HTTPS | 
