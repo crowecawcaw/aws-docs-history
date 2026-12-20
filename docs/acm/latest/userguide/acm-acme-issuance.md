@@ -145,3 +145,25 @@ To request ECDSA P-384 certificates, set the key type or curve option in your AC
 For example, the default key type that Certbot requests depends on the version:
 + Certbot 2.0–5.10 requests ECDSA P-256 certificates by default.
 + Certbot 5.11.0 and later requests ECDSA P-384 certificates by default. After you upgrade, renewals switch to ECDSA P-384 automatically, unless you pinned ECDSA P-256 with the `--elliptic-curve secp256r1` or `--reuse-key` option.
+
+Your ACME client can't request ECDSA P-384 certificates if your IAM policies or endpoint settings block them. If renewals fail after you switch, check for the following errors.
+
+#### unauthorized
+<a name="acm-acme-p384-unauthorized"></a>
+
+If the ACME client returns an `unauthorized` error when it finalizes the order, a policy denies ECDSA P-384. To fix the error:
+
+1. Check the permissions policy for the IAM role in your external account binding.
+
+1. Check any service control policies and Amazon Virtual Private Cloud (Amazon VPC) endpoint policies that apply to the role.
+
+1. Update any policy that restricts the `acm:KeyAlgorithm` condition key so that it allows `EC_secp384r1`.
+
+#### badCSR
+<a name="acm-acme-p384-badcsr"></a>
+
+If the ACME client returns a `badCSR` error, your ACME endpoint doesn't allow ECDSA P-384. To fix the error:
+
+1. Open the settings for your ACME endpoint. For instructions on managing your ACME endpoint, see [Managing ACME endpoints](acm-acme-endpoints.md#acm-acme-endpoint-manage).
+
+1. Add `EC_secp384r1` to the `AllowedKeyAlgorithms` setting.
