@@ -288,6 +288,22 @@ Selecting the eye icon takes the manager to CCP section of the agent workspace, 
 ![The CCP, the Monitor and Barge toggles.](https://docs.aws.amazon.com/connect/latest/adminguide/images/monitor-barge-voice-channel-ccp.png)
 
 
+Supervisors can also use live screen monitoring to see an agent's desktop in real time during a contact. On a dashboard that shows real-time agent data, the supervisor chooses the live screen monitoring icon next to the agent name. The dashboard table has two items to note, numbered in the following image:
+
+![The Current agent performance table with the live screen monitoring icon next to the agent name.](https://docs.aws.amazon.com/connect/latest/adminguide/images/live-screen-monitoring-start-icon.png)
+
+
+1. **Live screen monitoring icon** – Choose the icon to start live screen monitoring.
+
+1. **Agent's activity** – The agent must be on an active contact before live screen monitoring can start.
+
+The monitoring window opens as a separate browser window and shows the agent's desktop. In the following image, the supervisor also monitors the chat conversation for the same contact in the CCP.
+
+![An agent's three monitors in the Live Screen Monitor window, next to the supervisor's Contact Control Panel in monitor mode.](https://docs.aws.amazon.com/connect/latest/adminguide/images/live-screen-monitoring-supervisor-view.png)
+
+
+For more information, see [Live screen monitoring in Amazon Connect Customer](live-screen-monitoring.md).
+
 ### Forecasting & agent scheduling
 <a name="connect-intro-wfm"></a>
 

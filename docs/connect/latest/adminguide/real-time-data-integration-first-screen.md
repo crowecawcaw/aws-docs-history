@@ -18,7 +18,7 @@ The first screen the guide shows depends on the contact's attributes, which the 
 Choose the first screen by what your flows know about the contact:
 + When the customer's issue is known, land the agent on the case. For example, a bot or an IVR collects a case number, or a self-service flow sets the case before it hands the contact to an agent. The stack's AI self-service flow sets no `accountId`, `caseId`, or `contactEmail`, so its hand-offs open the record that the flow routing the contact to it set, such as the account in `accountId`.
 + When only the customer is known, land the agent on the account.
-+ When nothing about the customer is verified, let the agent search from **Customer not found** or **Unknown caller**, and verify the customer.
++ When nothing about the customer is known, let the agent search from **Customer not found** or **Unknown caller**, and verify the customer.
 
 To change what the agent sees first, do one of the following:
 + Set the contact attributes the built-in module reads, `accountId`, `caseId`, or `contactEmail`, in your inbound flow; see [How the guide finds the record](real-time-data-integration-start.md#real-time-data-integration-find-record).

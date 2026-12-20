@@ -33,8 +33,11 @@ The following tables list the various Connect Customer feature specifications.
 | When the [Multi-Party Calls and Enhanced Monitoring for Voice](monitor-barge.md#monitor-barge-set-up) capability is not enabled, voice supports 3 participants on the call, and 5 supervisors monitoring the call.  | 3<br />There can be 3 participants in total:<br />1.  Customer - participant <br />2.  Agent 1 - participant <br />3.  Agent 2 - participant <br />4.  Supervisor who can listen but not barge in the call <br />5.  Supervisor who can listen but not barge in the call <br />6.  Supervisor who can listen but not barge in the call <br />7.  Supervisor who can listen but not barge in the call <br />8.  Supervisor who can listen but not barge in the call  | 
 | Quick connects you can assign to a queue | 700 | 
 | Participants on a conference call | 6<br />The participants are the customer, agent, and others who can be agents or external third-parties. | 
+| Maximum number of supervisors who can monitor the same agent's screen with live screen monitoring at the same time | 2 | 
+| Maximum number of agents that one supervisor can monitor with live screen monitoring at the same time | 1 | 
 | Contact record retention for all channels and subtypes (voice, email, tasks, and chat, including SMS, WhatsApp, and Apple Messages for Business). | 24 months from the time the associated contact was initiated. <br />You can choose to stream contact records to Kinesis so you can manage retention and perform advanced analysis. | 
-| Maximum size of the returned data in a Lambda function | Less than 64 KB of UTF-8 data | 
+| Case data retention | 7 years from the time the case was created. | 
+| Maximum size of the returned data in a Lambda function | Less than 128 KB of UTF-8 data | 
 | Limit on creating and deleting instances | 100 instances can be created or deleted in 30 days<br />Connect Customer enforces a limit on the **total** number of instances that you can create and delete in 30 days. If you exceed this limit, you will get an error message indicating there has been an excessive number of attempts at creating or deleting instances. You must wait 30 days before you can restart creating and deleting instances in your account.<br />For example, if you create 80 instances and delete 20 over the course of 30 days, you must wait an additional 30 days before you can create or delete any more instances. If you create and delete the same instance 100 times in 30 days, the limit also applies.  | 
 | Searchable custom contact attributes | 50 | 
 | Replica instances (created by using the [ReplicateInstance](https://docs.aws.amazon.com/connect/latest/APIReference/API_ReplicateInstance.html) API) | 5 per account | 
@@ -240,7 +243,7 @@ The following table lists feature specifications for Connect Customer Rules.
 | Conditions in a rule  | 20 | 
 | Rules with Natural Language condition for OnPostCallAnalysisAvailable event source | 100 | 
 | Rules with Natural Language condition for OnPostChatAnalysisAvailable event source | 100 | 
-| Rules with Natural Language condition for OnEmailAnalysisAvailable event source | 15 | 
+| Rules with Natural Language condition for OnEmailAnalysisAvailable event source | 100 | 
 | Rules for OnPostCallAnalysisAvailable event source | 500 | 
 | Rules for OnPostChatAnalysisAvailable event source | 500 | 
 | Rules for OnRealTimeCallAnalysisAvailable event source | 500 | 

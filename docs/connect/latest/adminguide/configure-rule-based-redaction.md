@@ -1,29 +1,29 @@
 
 
-# Configure rule-based redaction in a contact flow
+# Configure policy-based redaction in a contact flow
 
-You configure rule-based redaction directly in the **Set recording, analytics, and processing behavior** flow block. The block contains the redaction mode (allowlist or denylist), the URL rules, and the window title rules that apply to contacts routed through the flow. Because the configuration lives in the flow, you can apply different redaction behavior to different contacts based on queue, contact attributes, or any other flow logic.
+You configure policy-based redaction directly in the **Set recording, analytics, and processing behavior** flow block. The block contains the redaction mode (allowlist or denylist), the URL rules, and the window title rules that apply to contacts routed through the flow. Because the configuration lives in the flow, you can apply different redaction behavior to different contacts based on queue, contact attributes, or any other flow logic.
 
-For an overview of how rule-based redaction works, see [Rule-based redaction for screen recordings](rule-based-redaction-screen-recording.md).
+For an overview of how policy-based redaction works, see [Policy-based redaction for screen recordings](rule-based-redaction-screen-recording.md).
 
 **Topics**
 + [Prerequisites](#configure-redaction-prerequisites)
-+ [Configure rule-based redaction in a flow block](#configure-redaction-flow-block)
++ [Configure policy-based redaction in a flow block](#configure-redaction-flow-block)
 + [Rule syntax](#redaction-rule-syntax)
 + [Example configurations](#redaction-example-configurations)
 + [Reuse a configuration across multiple flows](#reuse-redaction-configuration)
-+ [Update or remove rule-based redaction](#update-remove-redaction)
++ [Update or remove policy-based redaction](#update-remove-redaction)
 
 ## Prerequisites
 <a name="configure-redaction-prerequisites"></a>
 
-Before you configure rule-based redaction, complete the following.
+Before you configure policy-based redaction, complete the following.
 + Enable agent screen recording on your Connect Customer instance. See [Enable screen recording](enable-sr.md).
-+ Confirm that agent workstations meet the requirements for rule-based redaction. See [System and network requirements](sr-system-req.md).
-+ Install or update the Connect Customer Client Application to version 3.0.2 or later. See [Connect Customer Client Application](amazon-connect-client-app.md).
++ Confirm that agent workstations meet the requirements for policy-based redaction. See [System and network requirements](sr-system-req.md).
++ Install or update the Amazon Connect Customer Client Application to version 3.0.2 or later. See [Amazon Connect Customer Client Application](amazon-connect-client-app.md).
 + Deploy the Connect Customer browser extension to every browser that agents use during recorded contacts. See [Deploy the browser extension](deploy-browser-extension.md).
 
-## Configure rule-based redaction in a flow block
+## Configure policy-based redaction in a flow block
 <a name="configure-redaction-flow-block"></a>
 
 1. Open the Connect Customer admin website. On the navigation menu, choose **Routing**, then **Flows**.
@@ -60,7 +60,7 @@ Before you configure rule-based redaction, complete the following.
 
 
 **Important**  
-Rule-based redaction supports configurations with no URL or window title rules.  
+Policy-based redaction supports configurations with no URL or window title rules.  
 An empty **Denylist** masks no browser or application windows.
 An empty **Allowlist** masks all browser and application windows.
 To preserve screen content and use redacted call audio, select **Denylist** and leave both rule lists empty. Enable conversational analytics call recording redaction for the contact. The resulting redacted screen recording preserves screen content and uses redacted audio. Without conversational analytics call recording redaction, the redacted screen recording has no audio.
@@ -135,7 +135,7 @@ If you want the same redaction rules to apply across several flows, put the conf
 
 For information about creating and invoking flow modules, see [Create reusable flow modules](https://docs.aws.amazon.com/connect/latest/adminguide/contact-flow-modules.html).
 
-## Update or remove rule-based redaction
+## Update or remove policy-based redaction
 <a name="update-remove-redaction"></a>
 
 To change the redaction rules, mode, or behavior for a flow, edit the **Set recording, analytics, and processing behavior** block in the flow and save the flow. To stop applying redaction in the flow, clear **Enable redaction** in the **Redaction configuration** panel.

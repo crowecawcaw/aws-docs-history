@@ -2,60 +2,85 @@
 
 # Automatically saving email drafts in the agent workspace
 
-Amazon Connect Customer automatically saves in-progress emails as drafts. Agents can resume work without losing progress when connectivity is interrupted or when their browser is accidentally closed or refreshed. When agents return, Connect Customer restores their drafts with the message body, recipients, subject line, and attachment references intact.
+If your connection drops or your browser closes or refreshes, you don't lose your work. When you return, Connect Customer restores the draft.
 
-You don't need to configure anything to use automatic draft saving, which is available in the agent workspace and the Contact Control Panel (CCP).
+Draft auto-save is on by default in the Contact Control Panel (CCP) and agent workspace. You don't need to set anything up.
 
 ## How draft auto-save works
 <a name="email-drafts-how-it-works"></a>
 
-As an agent composes an email, Connect Customer automatically saves the draft every few seconds. The agent can also save at any time by choosing the options menu (the three-dot icon next to **Send**) and then **Save draft**. After a save, the composer shows a **Draft saved** status with the time of the most recent save, next to the **Send** and **Discard** controls.
+As you write an email, Connect Customer saves the draft every few seconds. After a save, the composer shows **Draft saved** with the time of the most recent save, such as **Draft saved: 3:22 PM**. The status appears at the bottom of the composer, between **Send** and **Discard**.
 
-The following screenshot shows the agent workspace email composer. The options menu (the three-dot icon) is open at the bottom of the composer, next to the **Send** button. The menu lists **Save draft** first, followed by **Number Pad**, **Create Task**, and **New Email**.
+------
+#### [ CCP ]
 
-![Email composer options menu listing Save draft, Number Pad, Create Task, and New Email.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-drafts-save-draft-menu.png)
+To save at any time, choose the options menu (the three-dot icon next to **Send**), and then choose **Save draft**.
 
+![The email composer's options menu open in the CCP, with Save draft first and the Draft saved time next to Send.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-save-draft-ccp.png)
+
+
+------
+#### [ Agent workspace: legacy layout ]
+
+To save at any time, choose the options menu (the three-dot icon next to **Send**), and then choose **Save draft**.
+
+The following image shows the options menu open in the agent workspace email composer. The menu lists **Save draft** first, followed by **Number Pad**, **Create Task**, and **New Email**.
+
+![The email composer's options menu open in the legacy layout of the agent workspace, with Save draft first and the Draft saved time next to Send.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-save-draft-agent-workspace-original.png)
+
+
+------
+#### [ Agent workspace: Classic layout ]
+
+To save at any time, choose the options menu (the three-dot icon next to **Send**), and then choose **Save draft**.
+
+The following image shows the options menu open in the agent workspace email composer. The menu lists **Save draft** first, followed by **Number Pad**, **Create Task**, and **New Email**.
+
+![The email composer's options menu open in the Classic layout of the agent workspace, with Save draft first and the Draft saved time next to Send.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-save-draft-agent-workspace-classic.png)
+
+
+------
+#### [ Agent workspace: Modern layout ]
+
+To save at any time, choose the save icon next to **Send**.
+
+![The email composer in the Modern layout of the agent workspace, with the Save draft icon beside Send and the Draft saved time next to it.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-save-draft-agent-workspace-modern.png)
+
+
+------
 
 A draft saves the following:
 + The message body
-+ The From, To, and CC email addresses
++ The From, To, and Cc email addresses
 + The subject
-+ References to any attachments that the agent has added
++ References to any attachments that you added
 
-After a draft is saved, the status reads **Draft saved** followed by the time of the most recent save (for example, **Draft saved: 3:22 PM**) and appears at the bottom of the composer, to the left of the **Send** and **Discard** controls.
+You can add or remove CC recipients and attachments while you write, and the draft saves those changes.
 
-Agents can add or remove CC recipients and attachments while composing, and those changes are saved with the draft.
+If a save fails, for example because a CC address isn't valid, Connect Customer shows the message "Failed to save draft. Please try again." Correct the problem, and the draft saves on the next attempt.
 
-If a save can't be completed—for example, when a CC address is not a valid email address—Connect Customer shows the message **Failed to save draft. Please try again.** The agent can correct the issue, and the draft saves on the next attempt.
-
-## Recovering a draft
+## Recover a draft
 <a name="email-drafts-recovering"></a>
 
-When an agent reopens an email contact that has a saved draft, Connect Customer automatically loads the draft content into the email composer. The agent can continue editing the draft or discard it.
+When you reopen an email contact that has a saved draft, Connect Customer loads the draft into the email composer. You can keep editing the draft or discard it.
 
-Draft recovery has the following behavior:
-+ Draft recovery works across sessions, including after the agent signs out and signs back in.
-+ A draft is tied to its specific email contact and isn't reused across other contacts.
+Draft recovery works as follows:
++ Drafts survive across sessions, including after you sign out and sign back in.
++ A draft belongs to one email contact. Connect Customer doesn't reuse it on other contacts.
 + Connect Customer keeps only the most recent draft for a contact. Each save replaces the previous draft.
-+ Only the agent who created the draft can access it.
++ Only you can open the drafts that you create.
 
-## Discarding a draft
+## Discard a draft
 <a name="email-drafts-discarding"></a>
 
-An agent can choose **Discard** to delete the draft. When an agent discards a draft, Connect Customer deletes the saved draft message from your Amazon S3 bucket.
+To delete a draft, choose **Discard**. Connect Customer deletes the saved draft.
 
 ## Draft expiry and retention
 <a name="email-drafts-expiry"></a>
 
-The following rules govern draft expiry and retention:
-+ Draft contacts inherit the default 14-day expiry period, consistent with existing outbound email behavior.
-+ Draft contacts can have their expiry period extended. For more information about extending the expiry period, see the [UpdateContact](https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateContact.html) API.
-+ Draft contacts that an agent doesn't send or discard within the expiry period automatically expire and close, and Connect Customer deletes the saved draft message from your Amazon S3 bucket.
+Drafts expire after 14 days, the same as outbound emails. If you don't send or discard a draft within 14 days, Connect Customer closes it and deletes the saved draft. Your administrator can extend the expiry period with the [UpdateContact](https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateContact.html) API.
 
 ## Considerations
 <a name="email-drafts-considerations"></a>
 
-Keep the following considerations in mind:
-+ Draft auto-save requires no administrator configuration. It's on by default for the email channel.
-+ Connect Customer stores draft message content in the Amazon S3 bucket that is associated with your Connect Customer instance.
-+ Draft auto-save is available in the agent workspace and the CCP. It is not available in custom agent applications built on the Connect Customer Streams API.
+Draft auto-save isn't available in custom agent desktops built on the Connect Customer Streams API.

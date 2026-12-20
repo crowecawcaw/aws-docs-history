@@ -10,7 +10,7 @@
  Case SLAs in Amazon Connect consist of the following components: 
 +  **SLA name** – The identifier for the SLA in the UI and API responses. 
 +  **Target field** – The case field that the SLA tracks. This can be the Status field or any other single-select field, including custom fields. 
-+  **Target value** – The field value that the case must reach to fulfill the SLA. It must exactly match one of the field's option values. 
++  **Target values** – The field values that fulfill the SLA. You can set up to 50 target values, and the SLA is met when the field matches any one of them. Each target value must exactly match one of the field's option values. 
 +  **Target date and time** – The deadline by which the case needs to reach a target value. You can set a deadline of up to 730 days (2 years). 
 +  **SLA status** – The current fulfillment status of the SLA. Possible statuses include: 
   +  Active – SLA not yet fulfilled, but target time not reached 
@@ -18,7 +18,7 @@
   +  Not met – SLA fulfilled after target time exceeded 
   +  Due soon – SLA not fulfilled, target time less than 24 hours away 
   +  Overdue – SLA not fulfilled, target time already exceeded 
-+  **Time to breach** – For unfulfilled SLAs, the time remaining until the target date and time is exceeded. For overdue cases, this continues to run negative until the target value is achieved. 
++  **Time to breach** – For unfulfilled SLAs, the time remaining until the target date and time is exceeded. For overdue cases, this continues to run negative until a target value is achieved. 
 
 **Note**  
 You can attach up to 30 SLAs to a case. To request more, use Service Quotas. For more information, see [Cases quotas](amazon-connect-service-limits.md#cases-quotas).  
@@ -62,7 +62,7 @@ After you choose **Next**, add the action that assigns the SLA.
 
    An SLA can track only single-select fields. If you select a field of another type, you can't save the rule.
 
-1. For **Value**, select the value that the field must reach for the SLA to be met.
+1. For **Value**, select one or more values, up to 50. The comparator, **matches any of the following**, means that the SLA is met when the field matches any one of the values that you select.
 
    If you select a value that isn't one of the field's options, you can't save the rule.
 
@@ -71,6 +71,8 @@ After you choose **Next**, add the action that assigns the SLA.
 1. Choose **Next**, review the rule, and then choose **Save**.
 
 The rule takes its name from the SLA name. You can't change the rule name on the review page.
+
+With the API, `CreateRule` accepts up to 50 values in `TargetFieldValues` for an `ASSIGN_SLA` action, and `CreateRelatedItem` accepts up to 50 values in `targetFieldValues`.
 
 ## Viewing SLAs on Cases
 <a name="cases-sla-viewing"></a>
@@ -109,7 +111,7 @@ The rule takes its name from the SLA name. You can't change the rule name on the
   +  Completion date and time (if applicable) 
   +  Time to breach (if applicable) 
 **Note**  
-The SLAs section doesn't show which field an SLA tracks or its target value. To get them, call the `SearchRelatedItems` API, which returns `fieldId` and `targetFieldValues` for each SLA.
+The SLAs section doesn't show which field an SLA tracks or its target values. To get them, call the `SearchRelatedItems` API, which returns `fieldId` and `targetFieldValues` for each SLA.
 
 ## Automating Actions for Breached SLAs
 <a name="cases-sla-automating-breached"></a>

@@ -147,17 +147,24 @@ Specifies the display format for calculated custom metric value on dashboards.
 + Integer - integer value on the calculated custom metric. If the calculated metric is "3.141592", the value will be "3.00"
 + Double - decimal value on the calculated custom metric. If the calculated metric is "3.141592", the displayed value will be "3.142" after rounding up to 3 decimal places.
 + Seconds - "HH:MM:SS" formatted value on the calculated custom metric.
+
 **Positive trend indicator:**  
+Specifies whether an increase or decrease in this metric's value indicates positive performance when the custom metric is added to any Summary widget  
 + Positive - changes will be shown with a green arrow
 + Negative - changes will be shown with a red arrow
 + Neutral - changes will be shown without any indicators.
 + Optional
+
 **Metric name:**  
+Name of the custom metric  
 + Up to 128 characters
 + Should be unique
+
 **Description:**  
+Description of the custom metric  
 + Up to 500 characters
 + Optional
+
 Typical callouts when using the editor  
 + The metric builder is only available on [Connect Customer](enable-nextgeneration-amazonconnect.md) instances.
 + Metrics created using metric builder will not be accessible for editing if the instance is switched from Connect Customer to [Customer Basic](enable-nextgeneration-amazonconnect.md#how-to-disable-ac).

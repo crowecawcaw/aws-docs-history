@@ -1,9 +1,34 @@
 
 
-# Set your status to "Available" in the Contact Control Panel (CCP)
+# Set your status to "Available"
 
-As a call center agent, set an **Available** status when you're ready to handle contacts.
+Set your status to **Available** when you're ready for contacts. Your [routing profile](routing-profiles.md) decides which contacts you get.
 
-Connect Customer uses information in the agent's [routing profile](routing-profiles.md) to determine which contacts to route to them.
+------
+#### [ CCP ]
 
-For more information about agent statuses, see [Agent status in the Contact Control Panel (CCP)](metrics-agent-status.md). For information about how Connect Customer counts the Available status in the real-time metrics report, see [Available](metrics-definitions.md#available-real-time).
+**To set your status to Available**
+
+1. At the top of the Contact Control Panel (CCP), choose your current status, such as **Offline**.
+
+1. Choose **Available**.
+
+------
+#### [ Agent workspace: legacy layout ]
+
+**To set your status to Available**
+
+1. At the top of the contact controls, choose your current status, such as **Offline**.
+
+1. Choose **Available**.
+
+------
+#### [ Agent workspace: Classic and Modern layouts ]
+
+**To set your status to Available**
+
+1. In the header bar at the top of the agent workspace, choose your current status, such as **Offline**.
+
+1. Choose **Available**.
+
+------

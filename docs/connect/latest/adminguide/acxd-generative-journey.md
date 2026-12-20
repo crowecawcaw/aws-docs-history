@@ -242,6 +242,19 @@ Help them choose which reservation they want to modify.
 
 Use variables when they provide useful context, but keep the prompt readable. The agent should still have clear instructions in plain language.
 
+## Scope tags
+<a name="acxd-generative-journey-scope-tags"></a>
+
+With scope tags, you can limit which tools are available, based on the user's current conversation state. Tools marked as **Global** are always available.
+
+**To use scope tags**
+
+1. Set one or more scope tags on each tool on the **Generative Journey** node, or mark it as **Global**.
+
+1. Set the active scope tags by setting `{System.scopeTags}`.
+
+For more information about system variables, see [System variables](acxd-flows.md#acxd-flows-variables-system).
+
 ## Using a Data request tool
 <a name="acxd-generative-journey-data-request-tool"></a>
 

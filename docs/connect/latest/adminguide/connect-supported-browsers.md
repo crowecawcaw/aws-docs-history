@@ -24,7 +24,7 @@ Should you encounter issues, we'll provide support on a best-effort basis. Befor
 ## Browsers on mobile devices
 <a name="browsers-mobile"></a>
 
-The Connect Customer console, Contact Control Panel (CCP), and agent workspace do not support mobile browsers. However, your agents can forward the audio portion of the call to their mobile device. For instructions, see [Forward calls in the Connect Customer CCP to a mobile device (iPhone, Android)](forward-calls-to-mobile-device.md).
+The Connect Customer console, Contact Control Panel (CCP), and agent workspace do not support mobile browsers. However, your agents can forward the audio portion of the call to their mobile device. For instructions, see [Forward calls from Connect Customer to a mobile device (iPhone, Android)](forward-calls-to-mobile-device.md).
 
 ## Supported browsers and mobile OS for in-app, web, and video calling capabilities
 <a name="browsers-inapp"></a>

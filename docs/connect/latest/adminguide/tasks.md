@@ -255,6 +255,6 @@ When task is scheduled for a future date and time, **Contact Summary** also disp
 ## More information
 <a name="tasks-more-information"></a>
 + [Connect Customer feature specifications](feature-limits.md)
-+ [Accept a task assigned in the Contact Control Panel (CCP)](accept-task.md)
-+ [Create a new task in the Contact Control Panel (CCP)](create-task.md)
-+ [Transfer a task to another agent or queue in the Connect Customer Contact Control Panel (CCP)](transfer-task.md)
++ [Handle a task](accept-task.md)
++ [Create a new task](create-task.md)
++ [Transfer a task to another agent or queue](transfer-task.md)

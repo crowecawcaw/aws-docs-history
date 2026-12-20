@@ -21,13 +21,16 @@ The above screenshot shows the two actions in the block's "Select action" dropdo
 After you select an action, you can select a channel to configure those settings for. Here are the supported channels for each action:
 
 
-|  | Chat supported? | Email supported? | Tasks supported? | Voice supported? | 
-| --- | --- | --- | --- | --- | 
-| Set message processing | Yes | No | No | No | 
-| Set recording and analytics behavior | Yes | Yes | Yes (only for screen recording behavior) | Yes | 
+|  | Chat supported? | Email supported? | Tasks supported? | Voice supported? | Voicemail (Task) supported? | 
+| --- | --- | --- | --- | --- | --- | 
+| Set message processing | Yes | No | No | No | No | 
+| Set recording and analytics behavior | Yes | Yes | Yes (only for screen recording behavior) | Yes | Yes (conversational analytics only) | 
 
 **Note**  
 The **Email** channel option for the **Set recording and analytics behavior** action appears only when your instance has conversational analytics for email enabled. If your instance does not have this capability, the channel dropdown does not include **Email**. Availability can vary by instance and Region.
+
+**Note**  
+The **Voicemail (Task)** channel option appears only when next generation Connect Customer and conversational analytics conversational analytics are enabled for your instance.
 
 ## Flow types
 <a name="set-recording-analytics-processing-behavior-types"></a>
@@ -74,7 +77,7 @@ The following guide will discuss the **Set recording and analytics** action in t
   + Redaction of sensitive data.
   + Additional Generative AI capabilities.
 
-This action enables conversational analytics on a contact. For more information, see [Analyze conversations using conversational analytics](analyze-conversations.md). This action currently supports Chat, Email, Voice, and Tasks media channel types. However, for tasks, you are only able to configure screen recording behavior. Therefore, in the channel dropdown for this action, you will see the following options:
+This action enables conversational analytics on a contact. For more information, see [Analyze conversations using conversational analytics](analyze-conversations.md). This action currently supports Chat, Email, Voice, Voicemail (Task), and Tasks media channel types. However, for tasks, you are only able to configure screen recording behavior, and for voicemail tasks, you are only able to configure conversational analytics. Therefore, in the channel dropdown for this action, you will see the following options:
 
 ![The channel dropdown showing Chat, Email, Screen recording, and Voice options.](https://docs.aws.amazon.com/connect/latest/adminguide/images/set-recording-analytics-processing-behavior-channel-dropdown.png)
 
@@ -141,10 +144,25 @@ To include Lex bot transcripts and analytics as a part of your **Contact Details
 In the Connect Customer console, choose the name of your instance. For instructions, see [Find your Amazon Connect instance name](https://docs.aws.amazon.com/connect/latest/adminguide/find-instance-name.html).
 On the navigation pane choose **Flows**, and then choose **Enable Bot Analytics and Transcripts in Amazon Connect**.
 
+#### Voicemail (Task)
+<a name="set-recording-analytics-processing-behavior-voicemail"></a>
+
+When you select **Voicemail (Task)**, you can turn on conversational analytics for voicemail. A voicemail is delivered as a task contact, so use this option only in flows that run for voicemail task contacts. The settings are:
+
+![The Voicemail (Task) channel configuration showing conversational analytics settings.](https://docs.aws.amazon.com/connect/latest/adminguide/images/voicemail-analytics-config.png)
+
++ **Enable conversational analytics**: turn analytics on or off for the voicemail. When off, no other settings are available.
++ **Language**: choose one language, or set it dynamically with a contact attribute. Voicemail supports only one language.
++ **Conversational analytics redaction**: choose whether to redact sensitive data, then choose **Generate both redacted and original transcripts** or **Generate redacted transcript only**, and which PII to redact and how to replace it. Available only for languages that support redaction.
++ **AI analytics**: choose whether to enable **Sentiment analysis**. Generative AI summaries aren't available for voicemail.
++ **Initiate conversational analytics**: always selected for voicemail. Enter a **Timeout** from 0 to 3600 seconds (default 300). Enter 0 to start analysis without waiting for it to finish.
+
+Voicemail uses the conversational analytics analytics mode only. Recording, automated interaction and screen recording options aren't available for voicemail.
+
 #### Screen recording
 <a name="set-recording-analytics-processing-behavior-screen-recording"></a>
 
-Though not a media channel, you can find this in the media channel dropdown of the block. You can configure this to enable or disable recording of the agent's screen. For more information, see [Set up and review agent screen recordings in Amazon Connect Contact Lens](https://docs.aws.amazon.com/connect/latest/adminguide/agent-screen-recording.html).
+Though not a media channel, you can find this in the media channel dropdown of the block. You can configure this to enable or disable recording of the agent's screen. For more information, see [Agent screen recording in Amazon Connect Customer](screen-recording-overview.md).
 
 ## Configuration tips
 <a name="set-recording-analytics-processing-behavior-tips"></a>
@@ -184,6 +202,8 @@ The channel mismatch branch is taken if the media channel that begins the contac
 
 ![A configured Set recording.](https://docs.aws.amazon.com/connect/latest/adminguide/images/set-recording-analytics-processing-behavior-configured-recording-action.png)
 
+
+For voicemail, the block has these branches: **Success**; **Error**; **Channel mismatch**, taken when the contact isn't a task contact (for example a voice, chat or email contact); and **Time limit exceeded**, shown when conversational analytics is on and taken when analysis doesn't finish within the timeout.
 
 In the case where **Set recording and analytics behavior** is selected as the action and **Chat** is selected as the media channel, there will be an additional branch called **In-flight redaction configuration failed**. This branch is taken if in-flight redaction fails to stop or start, but all other configurations are updated correctly.
 

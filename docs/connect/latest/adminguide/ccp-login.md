@@ -1,56 +1,66 @@
 
 
-# Log in and log out of the Connect Customer CCP
+# Sign in to and sign out of the Contact Control Panel (CCP) and agent workspace
 
-Before you can log in to the Contact Control Panel (CCP), your administrator must give you the following information: 
-+ The URL to launch the CCP:
-  + https://{{instance name}}.my.connect.aws/ccp-v2/
+Before you sign in to the Contact Control Panel (CCP) or agent workspace, get the following information from your administrator:
++ The URL for the CCP or agent workspace. For more information, see [Open the Contact Control Panel (CCP) or agent workspace](launch-ccp.md).
++ Your username and password.
 
-  Where {{instance name}} is provided by your IT department or whoever set up Connect Customer for your business.
-+ Your agent ID.
-+ Your agent password.
+**To sign in**
 
-**To log in**
+1. Connect your headset to your computer.
 
-After you have that information, here's how to log in and get started.
+1. In a supported browser, open the URL for the CCP or agent workspace. For more information, see [Browsers supported by Connect Customer](connect-supported-browsers.md).
 
-1. Make sure that your USB headset is securely connected to your computer.
+1. Enter your username, and then choose **Next**.  
+![The sign-in page, where you enter your username and choose Next.](https://docs.aws.amazon.com/connect/latest/adminguide/images/sign-in-ccp.png)
 
-1. Using Chrome or Firefox, open the CCP by using the URL that you received from your administrator.
+1. Enter your password, and then choose **Sign in**.
 
-1. Enter your agent ID and password, and then choose **Sign In**.  
-![The login page for Connect Customer.](https://docs.aws.amazon.com/connect/latest/adminguide/images/ccp-login.png)
+1. If the **Allow access to cookies** banner appears, choose **Grant access**, and then choose **Allow**. For more information, see [Allow Connect Customer to access cookies](3pcookies.md).
 
-1. If you're prompted to **Allow access to cookies**, choose **Grant access**, and then choose **Allow**.  
-![A Grant access banner.](https://docs.aws.amazon.com/connect/latest/adminguide/images/3pcookies-default-grant-access.png)
+1. If your browser asks to use your microphone, allow it.
 
-   OR  
-![A Grant access banner.](https://docs.aws.amazon.com/connect/latest/adminguide/images/3pcookies-custom-grant-access.png)
-
-   Connect Customer uses cookies for authentication. Google Chrome requires you to authorize the use of Connect Customer cookies.
-**Tip**  
-**IT admins**: For more information, see [Using Connect Customer with third-party cookies](admin-3pcookies.md).
-
-1. If you are prompted to allow access to your microphone and speaker, choose **Allow**.   
-![The browser prompt to allow Connect Customer access to your microphone.](https://docs.aws.amazon.com/connect/latest/adminguide/images/ccp-allow-microphone.png)
-
-You're all set to go\!
-
-## Problems logging in?
+## Sign-in problems
 <a name="problems-logging-in-CCP"></a>
 
-If you have problems logging in to the CCP, contact your manager for help, or the IT Department for your organization.
+If you can't sign in, contact your manager or IT department.
 
-**Note**  
-If you see the **Session expired** message while logging in, you probably just need to refresh the session token. Go to your identity provider and log in. Refresh the Connect Customer page. If you still get this message, contact your IT team.
+If you see "Session expired" when you sign in, sign in to your identity provider again, and then refresh the page. If the message persists, contact your IT team.
 
-## Log out of the Connect Customer CCP
+## Sign out of the Contact Control Panel (CCP) and agent workspace
 <a name="ccp-logout"></a>
 
-**Important**  
-Closing the CCP window or agent workspace doesn't automatically log out an agent. Agents must choose **Log out**. 
+Closing the CCP or agent workspace window doesn't sign you out.
 
-1. At the top of the CCP, choose **Settings**. 
+------
+#### [ CCP ]
 
-1. Choose **Log out**.  
-![The CCP, the settings icon in upper right corner.](https://docs.aws.amazon.com/connect/latest/adminguide/images/ccp-logout.png)
+**To sign out**
+
+1. At the top of the CCP, choose **Settings**.
+
+1. Choose **Logout** to sign out.  
+![The CCP settings, with Logout at the bottom of the page.](https://docs.aws.amazon.com/connect/latest/adminguide/images/settings-logout-ccp.png)
+
+------
+#### [ Agent workspace: legacy layout ]
+
+**To sign out**
+
+1. In the upper-right corner, choose your user name.
+
+1. Choose **Sign out**.  
+![The user menu in the legacy layout of the agent workspace, with the Sign out button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/settings-logout-agent-workspace-original.png)
+
+------
+#### [ Agent workspace: Classic and Modern layouts ]
+
+**To sign out**
+
+1. In the upper-right corner, choose your user name.
+
+1. Choose **Sign out**.  
+![The user menu in the Classic layout of the agent workspace, with the Sign out button below Device settings and Download logs.](https://docs.aws.amazon.com/connect/latest/adminguide/images/settings-logout-agent-workspace-classic.png)
+
+------

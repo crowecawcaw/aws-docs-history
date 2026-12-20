@@ -43,7 +43,7 @@ If you want to test a chat and use contact attributes, note that the key and val
 **Tip**  
 The test environment uses the BasicQueue and Basic Routing Profile. The Basic Routing Profile is set up for 2 chats. If you want to test what it's like to have more than two chats, change the Basic Routing Profile to 5 chats. For instructions, see [Create a routing profile in Connect Customer to link queues to agents](routing-profiles.md). 
 
-   To learn more about what the agent experiences when managing chat conversations, see [Use the Contact Control Panel (CCP) in Connect Customer to chat with contacts](chat-with-connect-contacts.md). 
+   To learn more about what the agent experiences when managing chat conversations, see [Handle a chat](chat-with-connect-contacts.md). 
 
 ## Test tasks
 <a name="test-tasks"></a>

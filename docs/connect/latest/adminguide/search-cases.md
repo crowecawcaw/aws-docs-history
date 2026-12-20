@@ -1,41 +1,126 @@
 
 
-# Search cases in Connect Customer to view customer contact details
+# Use Cases on a contact
 
-You can search cases using a keyword match. Connect Customer searches data across all system and custom fields. The results are sorted from most-recently to least-recently updated case.
+Search cases by keyword. Connect Customer searches all system and custom fields. It sorts the results from the most recently updated case to the least recently updated case.
 
-If you are on a contact, and the contact has been associated to a customer profile, then search automatically filters to cases of current customer.
+If your contact is associated with a customer profile, search shows only that customer's cases. You can search all cases whether or not you're on a contact.
 
-![The Cases tab, the filter box.](https://docs.aws.amazon.com/connect/latest/adminguide/images/cases-agent-application-search.png)
+------
+#### [ Agent workspace: legacy layout ]
 
+**To search for cases**
 
-Regardless of whether you are on a contact, you have the option to do a general search. If you are on a contact and want to search beyond the current customer, clear the selection for **Cases of current customer only**.
+1. Choose the **Cases** tab.
+
+1. Enter a keyword in the **Search Cases** box.
+
+1. To search beyond the current customer, choose **Clear filters**. This removes the **Current customer = yes** filter.  
+![Search results on the Cases tab, filtered to the current customer, in the legacy layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/cases-current-customer-agent-workspace-original.png)
+
+------
+#### [ Agent workspace: Classic layout ]
+
+**To search for cases**
+
+1. Choose the **Cases** tab.
+
+1. Enter a keyword in the **Search Cases** box.
+
+1. To search beyond the current customer, choose **Clear filters**. This removes the **Current customer = yes** filter.  
+![Search results on the Cases tab, filtered to the current customer, in the Classic layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/cases-current-customer-agent-workspace-classic.png)
+
+------
+#### [ Agent workspace: Modern layout ]
+
+**To search for cases**
+
+1. Choose the **Cases** tab.
+
+1. Enter a keyword in the **Search Cases** box.
+
+1. To search beyond the current customer, choose **Clear filters**. This removes the **Current customer = yes** filter.  
+![Search results on the Cases tab, filtered to the current customer, in the Modern layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/cases-current-customer-agent-workspace-modern.png)
+
+------
 
 ## View a case
 <a name="view-cases"></a>
 
-When you select any of the cases in the search results to view the case, a new tab opens. With separate tabs, you can have multiple cases open at the same time. 
+Choose a case in the search results to open it. Each case opens in its own tab, so you can keep more than one case open.
 
-If you add a [Cases](cases-block.md) block to a flow, and configure it with **Link contact to case** enabled, then cases will open automatically when the agent accepts the contact. 
+If your flow links the contact to a case, the case opens when you accept the contact.
 
-![The Cases tab opened for contact.](https://docs.aws.amazon.com/connect/latest/adminguide/images/cases-agent-application-view-multiple-tabs.png)
+------
+#### [ Agent workspace: legacy layout ]
 
+![Two cases open in separate tabs in the legacy layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/cases-multiple-tabs-agent-workspace-original.png)
+
+
+------
+#### [ Agent workspace: Classic layout ]
+
+![Two cases open in separate tabs in the Classic layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/cases-multiple-tabs-agent-workspace-classic.png)
+
+
+------
+#### [ Agent workspace: Modern layout ]
+
+![Two cases open in separate tabs in the Modern layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/cases-multiple-tabs-agent-workspace-modern.png)
+
+
+------
 
 ### Activity feed
 <a name="cm-activityfeed"></a>
 
-The activity feed shows calls, chats, tasks, and comments from the most recent to least recent Started data.
+The activity feed shows calls, chats, tasks, and comments, from the most recent start date to the least recent.
 
-Contacts will have an indicator of Ongoing or Completed. If the contact was completed, there will a Completed/Terminated date/time and a link to **Contact details** that takes user directly to the **Contact details** page.
+Each contact shows **Ongoing** or **Completed**. A completed contact also shows its completed or terminated date and time. It has a **Contact details** link that opens the **Contact details** page.
 
-Only users who have access to this page will be able to see contact details for a given contact. Even within this page, there are more granular permissions so different users might see different information. Information might include: basic contact details/contact attachments, transcripts and recordings with conversational analytics categories, sentiment, and summaries.
+What you see on the **Contact details** page depends on your permissions. It can include contact details and attachments, and transcripts and recordings with conversational analytics categories, sentiment, and summaries.
 
-![The activity feed.](https://docs.aws.amazon.com/connect/latest/adminguide/images/cases-agent-application-activity-feed.png)
+------
+#### [ Agent workspace: legacy layout ]
 
+![The activity feed of a case, with a completed inbound chat above a comment, in the legacy layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/case-activity-feed-agent-workspace-original.png)
+
+
+------
+#### [ Agent workspace: Classic layout ]
+
+![The activity feed of a case, with a completed inbound chat above a comment, in the Classic layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/case-activity-feed-agent-workspace-classic.png)
+
+
+------
+#### [ Agent workspace: Modern layout ]
+
+![The activity feed of a case, with a completed inbound chat above a comment, in the Modern layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/case-activity-feed-agent-workspace-modern.png)
+
+
+------
 
 ### More information
 <a name="cm-moreinfo"></a>
 
-There might be additional information for agents to view and populate on the **More information** tab, depending on the case template is designed.
+The **More Information** tab holds more case fields to view and fill in. Which fields appear depends on how your case template is designed.
 
-![The More information tab.](https://docs.aws.amazon.com/connect/latest/adminguide/images/cases-agent-application-moreinfo.png)
+------
+#### [ Agent workspace: legacy layout ]
+
+![The More Information tab of a case, with its Summary and Product fields, in the legacy layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/case-more-information-agent-workspace-original.png)
+
+
+------
+#### [ Agent workspace: Classic layout ]
+
+![The More Information tab of a case, with its Summary and Product fields, in the Classic layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/case-more-information-agent-workspace-classic.png)
+
+
+------
+#### [ Agent workspace: Modern layout ]
+
+![The More Information tab of a case, with its Summary and Product fields, in the Modern layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/case-more-information-agent-workspace-modern.png)
+
+
+------

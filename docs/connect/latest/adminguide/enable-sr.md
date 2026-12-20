@@ -2,11 +2,11 @@
 
 # Enable screen recording for your Connect Customer instance
 
-This topic provides steps to enable screen recording for your Connect Customer instance, download and install the Connect Customer Client Application, and perform key configuration steps. 
+This topic provides steps to enable screen recording for your Connect Customer instance, download and install the Amazon Connect Customer Client Application, and perform key configuration steps. 
 
 **Topics**
 + [Step 1: Enable screen recording for your instance](#install-sr-step1)
-+ [Step 2: Download and install the Connect Customer Client Application](#install-sr-step2)
++ [Step 2: Download and install the Amazon Connect Customer Client Application](#install-sr-step2)
 + [Step 3: Configure the Set recording and analytics behavior block](#configure-recording-block)
 + [Configuration tips](#tips-sr)
 + [Next steps](#next-steps-sr)
@@ -26,6 +26,8 @@ The steps in this section explain how to update your instance settings to enable
 1. In the navigation pane, choose **Data storage**, scroll down to **Screen recordings** and choose **Edit**, as shown in the following image.  
 ![The Screen recordings section of the Data storage page.](https://docs.aws.amazon.com/connect/latest/adminguide/images/console-screenrecordings.png)
 
+   If the name of this section is **Screen recording and live screen monitoring**, the section also has the live screen monitoring setting. See [Step 2: (Optional) Save recordings of monitoring sessions to Amazon S3](set-up-live-screen-monitoring.md#lsm-setup-step2).
+
 1. Choose **Enable screen recording**, and then choose **Create a new S3 bucket (recommended)** or **Select an existing S3 bucket**.
 
 1. If you chose **Create a new Amazon S3 bucket (recommended)**, enter a name in the **Name** box. If you chose to use an existing bucket, select it from the **Name** list.
@@ -41,10 +43,10 @@ For more information about instance settings, see [Update settings for your Conn
 **Note**  
 If your instance uses Connect Customer Global Resiliency, enable screen recording on both the source and replica instances — the data storage configuration is not copied to the replica Region. For more information, see [Screen recording with Global Resiliency](screen-recording-global-resiliency.md).
 
-## Step 2: Download and install the Connect Customer Client Application
+## Step 2: Download and install the Amazon Connect Customer Client Application
 <a name="install-sr-step2"></a>
 
-Follow the instructions in [Connect Customer Client Application](amazon-connect-client-app.md) to download and install the Connect Customer Client Application for your operating system.
+Follow the instructions in [Amazon Connect Customer Client Application](amazon-connect-client-app.md) to download and install the Amazon Connect Customer Client Application for your operating system.
 
 ## Step 3: Configure the Set recording and analytics behavior block
 <a name="configure-recording-block"></a>
@@ -61,4 +63,4 @@ Follow the instructions in [Connect Customer Client Application](amazon-connect-
 ## Next steps
 <a name="next-steps-sr"></a>
 
-To hide sensitive content such as payment entry pages or unapproved applications from agent screen recordings based on URL patterns, add rule-based redaction to your contact flows. See [Rule-based redaction for screen recordings](rule-based-redaction-screen-recording.md).
+To hide sensitive content such as payment entry pages or unapproved applications from agent screen recordings based on URL patterns, add policy-based redaction to your contact flows. See [Policy-based redaction for screen recordings](rule-based-redaction-screen-recording.md).

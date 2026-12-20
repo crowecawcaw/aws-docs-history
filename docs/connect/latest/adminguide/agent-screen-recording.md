@@ -1,23 +1,25 @@
 
 
-# Set up and review agent screen recordings in Connect Customer
+# Set up and review agent screen recording and live screen monitoring in Amazon Connect Customer
 
-To help coach your agents to provide great customer service, you can use the screen recording feature to gain quality management insights. It records the agent's desktop, which helps you identify opportunities to improve performance. This information is also useful for ensuring compliance.
+To help coach your agents to provide great customer service, you can use the live screen monitoring and agent screen recording features to gain quality management insights. Supervisors can see the agent's desktop in real time or watch a recording of it later, which helps you identify opportunities to improve performance. This information is also useful for ensuring compliance.
++ **Live screen monitoring** – Shows the agent's desktop to a supervisor in real time, during a contact.
++ **Agent screen recording** – Records the agent's desktop during a contact. The supervisor sees the recording after the contact ends.
 
-For example, let's assume it takes most agents two minutes to process a refund, but Jane Doe takes four minutes. You can watch a recording of her desktop when she's doing a refund and discover why she is taking longer. 
+The following diagram shows the two features. For both features, the Amazon Connect Customer Client Application on the agent workstation captures the agent's desktop. The agent workstation sends the live view or the screen recording to Amazon Connect Customer.
 
-The following diagram shows the high-level components of screen recording. For a sequence diagram that shows the network calls between different components, see [Network requirements](sr-system-req.md#network-requirements). 
+![The agent workstation sends the live view and the screen recording of the agent's desktop to Amazon Connect Customer.](https://docs.aws.amazon.com/connect/latest/adminguide/images/agent-desktop-monitoring-overview.png)
 
-![The screen recording flow.](https://docs.aws.amazon.com/connect/latest/adminguide/images/screen-recording-flow.png)
 
+For example, a customer calls to get a refund. The agent Jane Doe answers the call. During the call, Connect Customer conversational analytics detects that [customer sentiment](sentiment-scores.md) becomes negative. A [real-time alert](add-rules-for-alerts.md) tells the supervisor that Jane Doe might need help.
+
+With live screen monitoring, the supervisor can help during the contact. The supervisor starts live screen monitoring for Jane Doe and sees which step she cannot complete.
+
+With agent screen recording, the supervisor acts after the contact ends. The recording shows each step that Jane Doe took during the contact. The supervisor finds the cause of the problem and uses the recording to train Jane Doe and other agents.
+
+Both features use the same Amazon Connect Customer Client Application on the agent workstation. You install the application once, and then set up each feature separately. For installation instructions, see [Amazon Connect Customer Client Application](amazon-connect-client-app.md).
 
 **Topics**
-+ [Connect Customer Client Application](amazon-connect-client-app.md)
-+ [System and network requirements for screen recording in Connect Customer](sr-system-req.md)
-+ [Enable screen recording for your Connect Customer instance](enable-sr.md)
-+ [Review agent screen recordings in the Connect Customer Client Application](review-screen-recordings.md)
-+ [Rule-based redaction for agent screen recordings in Connect Customer](rule-based-redaction-screen-recording.md)
-+ [Download the Connect Customer Client Application log files for troubleshooting](troubleshoot-sr.md)
-+ [Use Amazon EventBridge events to track screen recording status](track-screen-recording-status.md)
-+ [Screen recording with Connect Customer Global Resiliency](screen-recording-global-resiliency.md)
-+ [Frequently asked questions about Connect Customer screen recording capabilities](faq-screenrecording.md)
++ [Amazon Connect Customer Client Application](amazon-connect-client-app.md)
++ [Live screen monitoring in Amazon Connect Customer](live-screen-monitoring.md)
++ [Agent screen recording in Amazon Connect Customer](screen-recording-overview.md)

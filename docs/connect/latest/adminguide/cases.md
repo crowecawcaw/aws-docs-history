@@ -34,7 +34,7 @@ We recommend reviewing these topics to help you get started.
 + [Tag-based access controls](cases-tag-based-access-control.md)
 
 **Agent actions in the agent workspace**
-+ [Search cases in Connect Customer to view customer contact details](search-cases.md)
++ [Use Cases on a contact](search-cases.md)
 + [Edit an existing case](cm-editcases.md) 
 + [Add comments to a case](cm-comments.md) 
 + [Associate a contact with a case](associatecontactandcase.md) 

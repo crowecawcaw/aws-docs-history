@@ -106,7 +106,7 @@ Outbound whisper flows do not control caller ID for transfers that agents initia
 ## Set caller ID for redirected calls
 <a name="callerid-redirected-calls"></a>
 
-When you redirect an inbound call to an external number, you must configure a valid caller ID from your instance for the outbound leg. Connect Customer requires a valid caller ID on all outbound calls — you cannot pass through the inbound caller's number because you haven't claimed or ported it to your instance. Configure a caller ID from your instance to ensure reliable delivery.
+When you redirect an inbound call to an external number, you must configure a valid caller ID from your instance for the outbound leg. If you don't specify a custom caller ID, the inbound caller's caller ID is passed through to the external party. Configure a caller ID from your instance to ensure reliable delivery.
 
 To set a valid caller ID on redirected calls, do one of the following:
 + Set a valid **Outbound caller ID number** on the queue that handles the redirection.

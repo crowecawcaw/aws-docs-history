@@ -6,6 +6,8 @@ When you set up queued callbacks, you have the additional choice of whether to u
 + **Agent first callback mode** is the default. The callback is offered to an agent to accept or reject before the call is dialed to a customer.
 + **Customer first callback mode** is available only in [Connect Customer](enable-nextgeneration-amazonconnect.md) instances. In this mode, Connect Customer dials the customer first and only offers the callback to an agent if the customer answers the callback that they've received.
 
+With Connect Customer Global Resiliency, customer first callbacks that are not yet dialed move to your linked Region when traffic shifts between Regions. For more information, see [Global Resiliency for queued callbacks](global-resiliency-for-queued-callbacks.md).
+
 **Important**  
 If you switch from Connect Customer after you've already activated and started using customer first callbacks, customer first callbacks are also disabled.
 

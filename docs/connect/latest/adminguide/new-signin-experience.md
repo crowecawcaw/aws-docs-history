@@ -50,6 +50,8 @@ If your instance is in an AWS GovCloud (US) Region, add:
 
 Replace {{[Region]}} with the Region of your Connect Customer instance, for example ap-northeast-1.
 
+All of these endpoints use HTTPS. Allow outbound traffic on port 443 (TCP). The new sign-in experience doesn't require any other ports or protocols.
+
 **To test the new sign-in experience**
 
 1.  Navigate to the Connect Customer console `https://{{[region]}}.console.aws.amazon.com/connect/v2/app/instances?region={{[region]}}` 
@@ -126,6 +128,6 @@ Yes, you'll receive reset password emails from `no-reply@signin.aws` going forwa
 ### Do I need to add new IP ranges to my allowlist for the new sign-in endpoints?
 <a name="new-signin-faq-ip-ranges"></a>
 
-Yes. You need to add the S3 IP ranges to your allowlist for us-east-1 and the Region where your Connect Customer instance is located. The existing EC2 and CLOUDFRONT IP ranges in the AWS [ip-ranges.json](https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-ranges.html) file already cover the other new sign-in endpoints (`*.apps.signin.aws`, `*.signin.aws`, `*.threat-mitigation.aws.amazon.com`).
+Yes. In the AWS [ip-ranges.json](https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-ranges.html) file, add the IP ranges for the `S3` service in us-east-1 and the Region where your Connect Customer instance is located. The other new sign-in endpoints (`*.apps.signin.aws`, `*.signin.aws`, `*.threat-mitigation.aws.amazon.com`) use IP ranges for the `EC2` and `CLOUDFRONT` services. Make sure that your allowlist includes the `EC2` IP ranges for us-east-1 and the Region where your Connect Customer instance is located, and the `CLOUDFRONT` IP ranges.
 
 For more information about IP-based allowlisting for Connect Customer, see [Set up your network to use the Connect Customer Contact Control Panel (CCP)](ccp-networking.md).

@@ -75,7 +75,7 @@ In this section of the Properties page you configure recording and related analy
 To include Lex bot transcripts and analytics as a part of your **Contact details** page and Connect Customer analytics dashboards:  
 In the Connect Customer console, choose the name of your instance. For instructions, see [Find your Connect Customer instance name](find-instance-name.md).
 On the navigation pane choose **Flows**, and then choose **Enable Bot Analytics and Transcripts in Connect Customer**.
-+ **Screen**: Use to enable or disable recording of the agent's screen. For more information, see [Set up and review agent screen recordings in Connect Customer](agent-screen-recording.md).
++ **Screen**: Use to enable or disable recording of the agent's screen. For more information, see [Agent screen recording in Amazon Connect Customer](screen-recording-overview.md).
 + **Chat**: Use this option to enable chat analytics, a feature in conversational analytics. For more information, see [Enable conversational analytics in Connect Customer conversational analytics](enable-analytics.md). 
 
 ### Configure analytics settings

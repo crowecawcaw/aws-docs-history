@@ -8,7 +8,7 @@ You can use the Connect Customer admin website or [agent assist actions](https:/
 
 By default, CCP enables agents to search quick responses. Custom builders can use [Connect Customer Streams](https://github.com/aws/amazon-connect-streams) to programmatically implement quick response search in their implementations of CCP.
 
-For information about how agents search for quick responses, see [Search for quick responses to customers in the Contact Control Panel (CCP)](search-qr-ccp.md).
+For information about how agents search for quick responses, see [Search for quick responses to customers](search-qr-ccp.md).
 
 **Tip**  
 Even though quick responses use the agent assist APIs, quick responses don't lead to additional billing. You only pay for the chat message price or email price. For more information, see [Connect Customer Pricing](https://aws.amazon.com/connect/pricing/).

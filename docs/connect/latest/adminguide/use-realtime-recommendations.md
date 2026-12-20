@@ -1,22 +1,31 @@
 
 
-# Use real-time recommendations from Connect Customer agent assist
+# Use agent assist
 
-This topic explains how agents who are using Connect Customer agent assist in the agent workspace can interact with real-time recommendations that are generated for chats and emails. If conversational analytics is enabled, the recommendations appear for calls as well.
+Agent assist suggests answers and next steps based on your conversation with the customer. It appears in the **Connect assistant** panel on the right side of the agent workspace.
 
-The recommendations point you to information related to the current conversation with the customer.
+Recommendations appear for chats and emails. They appear for calls when conversational analytics is turned on.
 
-The following image shows how an article might appear in the agent workspace when you're on a call. 
+In the **Connect assistant** panel, you can do the following:
++ Get recommendations: agent assist detects what the customer needs and suggests intents. When you choose an intent, agent assist generates a solution from your knowledge base. The solution cites its sources and lists related articles.
++ Ask questions: enter a question in natural language in the **Ask a question** box at the bottom of the panel. For more information, see [Search for content using Connect Customer agent assist](search-for-answers.md).
 
-![An article displayed in the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/wisdom-concepts-intro2.png)
+------
+#### [ Agent workspace: legacy layout ]
+
+![The Connect assistant panel beside a chat in the legacy layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/assistant-recommendations-agent-workspace-original.png)
 
 
-1. The AI agent toggle button on the top-right can be used to toggle the expansion of the AI agent widget.
+------
+#### [ Agent workspace: Classic layout ]
 
-1. A AI agent proactively generates clickable intents to assist the customer service agent handling the contact.
+![The Connect assistant panel beside a chat in the Classic layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/assistant-recommendations-agent-workspace-classic.png)
 
-1. Upon choosing an intent, the AI agent generates a solution using an appropriate source from the knowledge base configured for it.
-   + The AI agent provides a solution with citations.
-   + Sources associated with the citations and other related articles are also displayed and can be clicked to dive into the knowledge base material.
 
-1. The agent can ask natural-language questions to receive responses on demand from a AI agent using the input at the bottom of the widget.
+------
+#### [ Agent workspace: Modern layout ]
+
+![The Connect assistant panel beside a chat in the Modern layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/assistant-recommendations-agent-workspace-modern.png)
+
+
+------

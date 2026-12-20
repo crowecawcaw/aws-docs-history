@@ -6,7 +6,7 @@ This topic provides frequently asked questions about using Connect Customer scre
 
 **Topics**
 + [Screen recording FAQ](#faq-screen-recording-questions)
-+ [Rule-based redaction FAQ](#faq-sr-rule-based-redaction)
++ [Policy-based redaction FAQ](#faq-sr-rule-based-redaction)
 
 ## Screen recording FAQ
 <a name="faq-screen-recording-questions"></a>
@@ -21,12 +21,12 @@ This topic provides frequently asked questions about using Connect Customer scre
   You can generate screen recordings for voice, chat, and task contacts. Screen recording is not supported for email contacts.
 + **Does screen recording support concurrent user sessions on Windows using Virtual Desktop Infrastructure (VDI) environments?**
 
-  Yes, screen recording supports concurrent user sessions on Windows when using Connect Customer Client Application version 2.0.0 or later.
+  Yes, screen recording supports concurrent user sessions on Windows when using Amazon Connect Customer Client Application version 2.0.0 or later.
 + **Where are the screen recording files stored in my AWS account?**
 
   The screen recordings are delivered to your Amazon S3 bucket and encrypted using the KMS key you specify. This is similar to how call recordings are stored and encrypted.
 + **How can I be notified when there is a latest version of the client application?**
-  + For Windows, to be notified when there is an update to the Connect Customer Client Application, we recommend subscribing to the RSS feed of this administrator guide. Choose the **RSS** link that appears under the title of this page (it's next to the PDF link).
+  + For Windows, to be notified when there is an update to the Amazon Connect Customer Client Application, we recommend subscribing to the RSS feed of this administrator guide. Choose the **RSS** link that appears under the title of this page (it's next to the PDF link).
   + For ChromeOS, Isolated Web App and Chrome Extension are hosted and managed by Amazon Connect. They are automatically updated as newer versions are published.
 + **Can I opt only for screen recording and not for call recording? **
 
@@ -47,7 +47,7 @@ During a video call or screen sharing session, agents are able to see the custom
    Screen recording is designed to work with custom CCP and agent workspace built with the [Connect Customer Streams JS library](https://github.com/amazon-connect/amazon-connect-streams). We recommend testing your custom solution before deploying screen recording in production. 
 + **Does screen recording work with Connect Customer Global Resiliency?**
 
-  Yes. Screen recording is supported on Connect Customer Global Resiliency instance pairs, including after you shift agents between Regions. Additional setup is required: you must enable screen recording storage in both Regions and add both Regions' domains to the Connect Customer Client Application allowlist. For details, see [Screen recording with Global Resiliency](screen-recording-global-resiliency.md).
+  Yes. Screen recording is supported on Connect Customer Global Resiliency instance pairs, including after you shift agents between Regions. Additional setup is required: you must enable screen recording storage in both Regions and add both Regions' domains to the Amazon Connect Customer Client Application allowlist. For details, see [Screen recording with Global Resiliency](screen-recording-global-resiliency.md).
 + **Can I use screen recording anywhere in the world?**
 
   Screen recording is available in AWS GovCloud (US) and all AWS commercial Regions where Connect Customer is available. However, your use of screen recording might be subject to compliance with privacy and other laws. Please consult your compliance team before enabling this capability for your agents.
@@ -90,7 +90,7 @@ During a video call or screen sharing session, agents are able to see the custom
 
   By default, the screen recording uses unredacted audio.
 
-  To preserve screen content and use redacted call audio, enable screen recording and [rule-based redaction](configure-rule-based-redaction.md) in the contact flow. Select **Denylist** and leave the URL and window title rule lists empty. Enable conversational analytics call recording redaction for the contact.
+  To preserve screen content and use redacted call audio, enable screen recording and [policy-based redaction](configure-rule-based-redaction.md) in the contact flow. Select **Denylist** and leave the URL and window title rule lists empty. Enable conversational analytics call recording redaction for the contact.
 
   The resulting redacted screen recording preserves screen content and contains redacted audio. Without conversational analytics call recording redaction, the redacted screen recording has no audio.
 
@@ -126,35 +126,35 @@ During a video call or screen sharing session, agents are able to see the custom
 
   Screen recording in general is a CPU intensive application and hence CPU use increase is expected. We recommend making sure you provide sufficient resources as documented in [System requirements](sr-system-req.md#sr-requirements) to avoid any resource contention issues.
 
-## Rule-based redaction FAQ
+## Policy-based redaction FAQ
 <a name="faq-sr-rule-based-redaction"></a>
 
 ### General specifications
 <a name="faq-rbr-general"></a>
-+ **Do I need to replace my existing screen recording setup to use rule-based redaction?**
++ **Do I need to replace my existing screen recording setup to use policy-based redaction?**
 
-  No. [Rule-based redaction for screen recordings](rule-based-redaction-screen-recording.md) is an extension of Connect Customer agent screen recording. You enable it on a per-contact basis through a contact flow.
-+ **Is there an additional charge for rule-based redaction?**
+  No. [Policy-based redaction for screen recordings](rule-based-redaction-screen-recording.md) is an extension of Connect Customer agent screen recording. You enable it on a per-contact basis through a contact flow.
++ **Is there an additional charge for policy-based redaction?**
 
-  Rule-based redaction is included with Connect Customer agent screen recording at no additional charge. Standard recording and storage rates apply.
-+ **Does rule-based redaction affect storage costs?**
+  Policy-based redaction is included with Connect Customer agent screen recording at no additional charge. Standard recording and storage rates apply.
++ **Does policy-based redaction affect storage costs?**
 
   Connect Customer stores both the unredacted and redacted recordings in your Amazon S3 bucket. You pay standard Amazon S3 storage rates for both files. If you do not need to retain the unredacted originals, you can use an Amazon S3 lifecycle policy to expire them on a shorter schedule than the redacted versions.
-+ **Does rule-based redaction apply to call recordings?**
++ **Does policy-based redaction apply to call recordings?**
 
-  Rule-based redaction applies only to agent screen recordings. It does not redact audio. When rule-based redaction is enabled for a contact, Connect Customer stitches the redacted video with the redacted call recording if conversational analytics call recording redaction is also enabled for the contact, and with no audio otherwise. To redact audio from call recordings, see [Use sensitive data redaction with conversational analytics](https://docs.aws.amazon.com/connect/latest/adminguide/sensitive-data-redaction.html).
-+ **Does rule-based redaction use artificial intelligence or machine learning?**
+  Policy-based redaction applies only to agent screen recordings. It does not redact audio. When policy-based redaction is enabled for a contact, Connect Customer stitches the redacted video with the redacted call recording if conversational analytics call recording redaction is also enabled for the contact, and with no audio otherwise. To redact audio from call recordings, see [Use sensitive data redaction with conversational analytics](https://docs.aws.amazon.com/connect/latest/adminguide/sensitive-data-redaction.html).
++ **Does policy-based redaction use artificial intelligence or machine learning?**
 
-  No. Rule-based redaction is purely pattern matching. It evaluates each browser page URL and application window title against the rules you configure, and does not use artificial intelligence, machine learning, or generative AI.
+  No. Policy-based redaction is purely pattern matching. It evaluates each browser page URL and application window title against the rules you configure, and does not use artificial intelligence, machine learning, or generative AI.
 + **Can I redact only part of a page, such as a single form field?**
 
-  No. Rule-based redaction masks entire browser or application windows that match a rule. Field-level redaction is not supported.
-+ **Does rule-based redaction work in Citrix or other virtual desktop environments?**
+  No. Policy-based redaction masks entire browser or application windows that match a rule. Field-level redaction is not supported.
++ **Does policy-based redaction work in Citrix or other virtual desktop environments?**
 
-  Yes, provided that the Connect Customer Client Application and the Connect Customer browser extension are installed in the virtual desktop session. Performance depends on the virtual desktop configuration.
+  Yes, provided that the Amazon Connect Customer Client Application and the Connect Customer browser extension are installed in the virtual desktop session. Performance depends on the virtual desktop configuration.
 + **What happens if an agent opens a matching URL in a private browsing window or an unsupported browser?**
 
-  Private browsing windows are reported by the Connect Customer browser extension the same as regular windows and are redacted according to your URL rules. Browsers other than Google Chrome, Microsoft Edge, and Mozilla Firefox do not report URLs to the Connect Customer Client Application, so URL rules cannot match pages in those browsers. To cover those cases, add window title rules that match on the browser's window title, or use group policy to restrict agents to Chrome, Edge, or Firefox during recorded contacts.
+  Private browsing windows are reported by the Connect Customer browser extension the same as regular windows and are redacted according to your URL rules. Browsers other than Google Chrome, Microsoft Edge, and Mozilla Firefox do not report URLs to the Amazon Connect Customer Client Application, so URL rules cannot match pages in those browsers. To cover those cases, add window title rules that match on the browser's window title, or use group policy to restrict agents to Chrome, Edge, or Firefox during recorded contacts.
 + **How does redaction behave with multiple browser windows or tabs, or when a matching page is left open in the background?**
 
   Redaction follows what is visible on screen, not which window the agent is actively using:
@@ -162,7 +162,7 @@ During a video call or screen sharing session, agents are able to see the custom
   + For multiple tabs in the same window, redaction follows the visible tab. If the visible tab matches a rule, the whole window is masked. If a matching page is open but is not the visible tab, that window is not masked.
   + A matching window stays masked whenever it is visible, even if the agent is working in another window beside it. Only the visible portion is masked — if the matching window is covered, minimized, or on an inactive tab, there is nothing on screen to mask.
   + On the first contact after an agent begins their session, if a matching page was opened before the extension observed it, that window might briefly not be masked at the start of the recording. Redaction applies as soon as the agent selects any tab in the window, and subsequent contacts are unaffected.
-+ **Does rule-based redaction pause or stop the recording when a matching window is detected?**
++ **Does policy-based redaction pause or stop the recording when a matching window is detected?**
 
   No. The agent's screen is captured continuously throughout the contact. Matching windows are masked only in the final redacted recording that is produced after the contact ends; the capture itself is never paused.
 + **Can I preview a redacted recording before the contact ends?**
@@ -174,23 +174,23 @@ During a video call or screen sharing session, agents are able to see the custom
 + **What browser information can the Connect Customer browser extension access?**
 
   The extension only reads the URL of each browser page and the title of the visible tab. It cannot access other browser data such as cookies, page content, or browsing history. These URLs and window titles are the only information used to match your redaction rules.
-+ **What APIs does rule-based redaction consume, and how are they authenticated?**
++ **What APIs does policy-based redaction consume, and how are they authenticated?**
 
-  Rule-based redaction introduces no new public APIs, and the browser extension consumes none. The extension communicates locally with the Connect Customer Client Application on the agent's workstation using the browser's native messaging channel; the extension is signed and scoped to the Connect Customer native messaging host. Redaction reuses the existing screen recording upload path, so it inherits that path's authentication and authorization — no additional credentials or permissions are required.
+  Policy-based redaction introduces no new public APIs, and the browser extension consumes none. The extension communicates locally with the Amazon Connect Customer Client Application on the agent's workstation using the browser's native messaging channel; the extension is signed and scoped to the Connect Customer native messaging host. Redaction reuses the existing screen recording upload path, so it inherits that path's authentication and authorization — no additional credentials or permissions are required.
 + **What happens if the Connect Customer browser extension fails or is not running?**
 
   Because redaction is applied after the contact ends, the extension does no real-time video processing during the contact — it only reports page URLs and window titles — so it is unlikely to affect the responsiveness of the agent's desktop. The possible failure cases are:
   + If the extension is not installed or not running, URLs are not reported, so URL rules cannot match and browser pages that should be redacted by URL might appear in the recording. Window title rules do not depend on the extension and continue to work.
-  + The extension does not connect to Connect Customer directly; it communicates with the Connect Customer Client Application on the agent's workstation. If the Connect Customer Client Application is not running, screen recording does not function at all — not only redaction.
+  + The extension does not connect to Connect Customer directly; it communicates with the Amazon Connect Customer Client Application on the agent's workstation. If the Amazon Connect Customer Client Application is not running, screen recording does not function at all — not only redaction.
   + If the extension fails to report a matching URL during a contact, that page is not masked in the final output, and the unredacted recording still contains the full capture.
 
   For troubleshooting, see [Download log files for the screen recording app](troubleshoot-sr.md).
 
 ### Configuration
 <a name="faq-rbr-configuration"></a>
-+ **Does rule-based redaction require conversational analytics?**
++ **Does policy-based redaction require conversational analytics?**
 
-  No. The URL and window-title matching that drives rule-based redaction is independent of conversational analytics and works without it enabled. However, audio in the *redacted* recording does depend on it: when rule-based redaction is enabled for a contact, the redacted screen recording is stitched with the redacted call recording only if conversational analytics call recording redaction is also enabled for that contact — otherwise the redacted recording has no audio. The unredacted screen recording always uses the unredacted audio.
+  No. The URL and window-title matching that drives policy-based redaction is independent of conversational analytics and works without it enabled. However, audio in the *redacted* recording does depend on it: when policy-based redaction is enabled for a contact, the redacted screen recording is stitched with the redacted call recording only if conversational analytics call recording redaction is also enabled for that contact — otherwise the redacted recording has no audio. The unredacted screen recording always uses the unredacted audio.
 + **Can I change the redaction rule during an active contact?**
 
   No. The redaction configuration is fixed for the duration of a contact.
@@ -206,15 +206,15 @@ During a video call or screen sharing session, agents are able to see the custom
 + **How can I audit whether a specific contact was recorded with redaction enabled?**
 
   The flow that applied the redaction configuration is captured in the contact record. For information about accessing contact records, see [Contact records data model](https://docs.aws.amazon.com/connect/latest/adminguide/ctr-data-model.html).
-+ **Can I use rule-based redaction with the SuspendContactRecording and ResumeContactRecording APIs?**
++ **Can I use policy-based redaction with the SuspendContactRecording and ResumeContactRecording APIs?**
 
-  Yes. You can use the [SuspendContactRecording](https://docs.aws.amazon.com/connect/latest/APIReference/API_SuspendContactRecording.html) and [ResumeContactRecording](https://docs.aws.amazon.com/connect/latest/APIReference/API_ResumeContactRecording.html) APIs for screen recording in conjunction with rule-based redaction.
+  Yes. You can use the [SuspendContactRecording](https://docs.aws.amazon.com/connect/latest/APIReference/API_SuspendContactRecording.html) and [ResumeContactRecording](https://docs.aws.amazon.com/connect/latest/APIReference/API_ResumeContactRecording.html) APIs for screen recording in conjunction with policy-based redaction.
 
 ### Performance
 <a name="faq-rbr-performance"></a>
-+ **Does enabling rule-based redaction delay when a recording is available?**
++ **Does enabling policy-based redaction delay when a recording is available?**
 
   Your unredacted screen recording is unaffected — it is captured, delivered, and available on the same timeline as before. Redaction runs as a separate post-processing step, so the redacted recording becomes available after both the redacted screen recording and the redacted call recording have finished processing.
 + **How much CPU and memory does the browser extension add?**
 
-  The browser extension is lightweight — it only reports page URLs and window titles to the Connect Customer Client Application — and adds roughly 1% additional CPU and memory usage on top of the existing screen recording baseline. The most resource-intensive component remains the screen capture process in the Connect Customer Client Application. Follow the minimum system requirements in [System requirements](sr-system-req.md#sr-requirements).
+  The browser extension is lightweight — it only reports page URLs and window titles to the Amazon Connect Customer Client Application — and adds roughly 1% additional CPU and memory usage on top of the existing screen recording baseline. The most resource-intensive component remains the screen capture process in the Amazon Connect Customer Client Application. Follow the minimum system requirements in [System requirements](sr-system-req.md#sr-requirements).

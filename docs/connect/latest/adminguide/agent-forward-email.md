@@ -2,86 +2,112 @@
 
 # Forward email contacts to external email addresses
 
-Agents can forward email contacts to external email addresses (for example, `firstname.lastname@anycompany.com`) or distribution lists (for example, `support-team-distro@anycompany.com`) when they need to involve other parties outside of Connect Customer. This feature allows agents to share customer emails with external teams, partners, or systems while maintaining the email thread within Connect Customer.
+You can forward an email contact to people outside Connect Customer, such as a partner (for example, `firstname.lastname@anycompany.com`) or another team's distribution list. The email thread stays in Connect Customer.
 
-## Overview of email forwarding
+## Overview
 <a name="agent-forward-email-overview"></a>
 
-Email forwarding enables agents to:
-+ Send a copy of the email contact to external email addresses
-+ Forward emails to distribution lists or group email addresses
-+ Include additional context or instructions when forwarding
+When you forward an email, you can:
++ Send a copy of the email contact to external email addresses.
++ Send it to a distribution list or group email address.
++ Add your own message with context or instructions.
 
-**Important**  
-Forwarding an email contact sends a copy to external recipients but does not transfer the contact out of Connect Customer. The agent remains responsible for the contact until they end it or transfer it to another agent or queue within Connect Customer.
-
-## How to forward an email contact
+## Forward an email contact
 <a name="agent-forward-email-how"></a>
 
-To forward an email contact to an external address:
+------
+#### [ CCP ]
 
-1. In the CCP, open the email contact you want to forward.
+**To forward an email contact**
 
-1. Choose the **Forward** option or button.
+1. In the Contact Control Panel (CCP), open the email contact that you want to forward.
 
-1. In the **To** field, enter the external email address or addresses where you want to forward the email. You can only enter 1 email address in the **To** field. Additional recipients can be added to the **CC** field.
+1. Choose **Forward**. The forward opens with the original message and thread below the message body.
 
-1. Optionally, add a message in the body field to provide context or instructions for the external recipients.
+1. In the **To** field, enter one email address. To reach a team, enter its distribution list address, such as `support-team-distro@anycompany.com`. To add more recipients, enter them in the **Cc** field.  
+![A forward in the CCP, with an external address in the To field and the original message below a short note.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-forward-ccp.png)
 
-1. Optionally, attach files you want to include. Original inbound attachments do not carry over to the forwarded email.
+1. (Optional) In the message body, add context or instructions for the recipients.
 
-1. Review the forwarded content, which includes:
-   + The original email message and thread
-   + Your additional message (if provided)
+1. (Optional) To attach files, choose the paperclip icon in the toolbar. Attachments from the original email don't carry over to the forward.
 
-1. Choose **Send** to forward the email.
+1. Choose **Send**.
 
-![The email forward interface in the CCP.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-forward-interface.png)
+------
+#### [ Agent workspace: legacy layout ]
 
+**To forward an email contact**
 
-The forwarded email is sent to the external recipients. The email contact remains active in your CCP until you end it either by responding to it or choosing **Done** to close it.
+1. In the agent workspace, open the email contact that you want to forward.
 
-## Forwarding to distribution lists
-<a name="agent-forward-email-distribution"></a>
+1. Choose **Forward**. The forward opens with the original message and thread below the message body.
 
-You can forward email contacts to distribution lists or group email addresses in the same way you forward to individual addresses. Simply enter the distribution list email address in the **To** field.
+1. In the **To** field, enter one email address. To reach a team, enter its distribution list address, such as `support-team-distro@anycompany.com`. To add more recipients, enter them in the **Cc** field.  
+![A forward in the legacy layout of the agent workspace, with an external address in the To field and the original message below a short note.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-forward-agent-workspace-original.png)
 
-Common use cases for forwarding to distribution lists include:
-+ Escalating issues to specialized teams
-+ Sharing customer feedback with product teams
-+ Notifying management of high-priority issues
-+ Coordinating with external partners or vendors
+1. (Optional) In the message body, add context or instructions for the recipients.
 
-## Permissions and restrictions
+1. (Optional) To attach files, choose the paperclip icon in the toolbar. Attachments from the original email don't carry over to the forward.
+
+1. Choose **Send**.
+
+------
+#### [ Agent workspace: Classic layout ]
+
+**To forward an email contact**
+
+1. In the agent workspace, open the email contact that you want to forward.
+
+1. Choose **Forward**. The forward opens with the original message and thread below the message body.
+
+1. In the **To** field, enter one email address. To reach a team, enter its distribution list address, such as `support-team-distro@anycompany.com`. To add more recipients, enter them in the **Cc** field.  
+![A forward in the Classic layout of the agent workspace, with an external address in the To field and the original message below a short note.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-forward-agent-workspace-classic.png)
+
+1. (Optional) In the message body, add context or instructions for the recipients.
+
+1. (Optional) To attach files, choose the paperclip icon in the toolbar. Attachments from the original email don't carry over to the forward.
+
+1. Choose **Send**.
+
+------
+#### [ Agent workspace: Modern layout ]
+
+**To forward an email contact**
+
+1. In the agent workspace, open the email contact that you want to forward.
+
+1. Choose **Forward**. The forward opens with the original message and thread below the message body.
+
+1. In the **To** field, enter one email address. To reach a team, enter its distribution list address, such as `support-team-distro@anycompany.com`. To add more recipients, enter them in the **Cc** field.  
+![A forward in the Modern layout of the agent workspace, with an external address in the To field and the original message below a short note.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-forward-agent-workspace-modern.png)
+
+1. (Optional) In the message body, add context or instructions for the recipients.
+
+1. (Optional) To attach files, choose the paperclip icon in the toolbar. Attachments from the original email don't carry over to the forward.
+
+1. Choose **Send**.
+
+------
+
+Forwarding doesn't end the email contact. The contact stays active in your contact list until you choose **Done**.
+
+## Permissions
 <a name="agent-forward-email-permissions"></a>
 
-Email forwarding capabilities are controlled by your security profile permissions. Your administrator configures which agents can forward emails ("Initiate email conversation" must be enabled on your [Contact Control Panel (CCP)](security-profile-list.md#ccp-permissions-list)) and to which external addresses (based on checking contact attributes in the [Default outbound flow in Connect Customer: "This call is not being recorded"](default-outbound.md)).
-
-Potential restrictions might include:
-+ Allowed external domains or email addresses
-+ Blocked domains to prevent forwarding to unauthorized recipients
-+ Limits on the number of external recipients per forward
-+ Requirements for manager approval before forwarding
-
-**Note**  
-If you attempt to forward an email to an address that is not permitted by your organization's policies, you might receive an error message.
+Your administrator controls whether you can forward emails and which addresses you can forward to. Forwarding requires the **Initiate email conversation** permission in your security profile. For more information, see [Contact Control Panel (CCP)](security-profile-list.md#ccp-permissions-list).
 
 ## Best practices for forwarding emails
 <a name="agent-forward-email-best-practices"></a>
 
-Follow these best practices when forwarding email contacts:
-+ **Verify recipient addresses**: Double-check that you're forwarding to the correct external address before sending.
-+ **Protect customer privacy**: Be mindful of customer data and privacy regulations when forwarding emails to external parties. Only forward to authorized recipients.
-+ **Add context**: Include a brief message explaining why you're forwarding the email and what action you expect from the recipients.
-+ **Review attachments**: Make sure that any attachments being forwarded are appropriate and don't contain sensitive information that shouldn't be shared externally.
-+ **Follow up**: If you're forwarding an email for action by external parties, make sure to follow up to ensure the issue is resolved.
-+ **Document the forward**: Add notes to the contact record indicating that you forwarded the email, to whom, and why.
+Follow these best practices when you forward an email:
++ Protect customer privacy: Forward customer data only to authorized recipients, and follow the privacy rules that apply to it.
++ Add context: Include a short message that says why you're forwarding the email and what you need the recipients to do.
++ Review attachments: Review any files you attach. Don't share sensitive information outside your organization.
++ Document the forward: Add notes to the contact record that say you forwarded the email, to whom, and why.
 
 ## Forwarding compared to transferring
 <a name="agent-forward-email-vs-transfer"></a>
++ Forwarding: Sends a copy of the email to recipients outside Connect Customer. You keep the contact and must continue to handle it or end it.
++ Transferring: Moves the contact to another agent or queue through a quick connect. The contact leaves your contact list. For more information, see [Quick connect scenarios for transferring contacts](how-quick-connects-work.md).
 
-It's important to understand the difference between forwarding and transferring an email contact:
-+ **Forwarding**: Sends a copy of the email to external recipients outside of Connect Customer. You remain responsible for the contact and must continue to handle it or end it.
-+ **Transferring**: [Quick connect scenarios for transferring contacts](how-quick-connects-work.md), transfers the email contact to another agent or queue within Connect Customer. The contact is removed from your queue and assigned to the transfer destination.
-
-Use forwarding when you need to share information with external parties while maintaining ownership of the contact. Use transferring when you need to hand off the contact to another agent or team within your contact center.
+Forward when you need to share information outside Connect Customer and keep the contact. Transfer when another agent or team in your contact center needs to take over the contact.

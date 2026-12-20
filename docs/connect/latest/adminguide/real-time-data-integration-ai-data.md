@@ -12,7 +12,7 @@ It receives no contacts. You control what the AI agent says to the customer in t
 
 Make the account agent the **Self service** default when every self-service flow on the assistant sets `accountId` from verified data, or to `-`, before its **Connect assistant** block:
 + Set `accountId` after you authenticate the customer, such as with your IVR's PIN check or your signed-in website calling `StartChatContact`. A value the customer types is not verification.
-+ The guide also writes `accountId` when an agent finds an account by search, so a contact an agent has worked carries the account that agent picked. Route contacts to the AI self-service flow from your inbound flow, before an agent works them.
++ The guide also writes `accountId` whenever it opens an account, including one that `contactEmail`, `customerPhone`, or an agent's search found, as soon as the contact is offered to an agent. Route contacts to the AI self-service flow from your inbound flow, before you transfer them to an agent's queue.
 
 To add another tool to a self-service AI agent safely, give it a flow module of your own that reads the record IDs it acts on from verified contact attributes, as Read the verified account does, and that takes no record ID, query, or search text from the model. Build it as in [Extend the guide with flow modules](real-time-data-integration-modules.md), and add it to the AI agent and its security profile. A gateway tool added directly, such as `queryAccounts` or `composite`, takes its record IDs from the model, and so reads whichever account the conversation names.
 

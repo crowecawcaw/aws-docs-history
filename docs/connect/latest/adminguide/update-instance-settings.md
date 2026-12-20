@@ -62,6 +62,9 @@ If you enabled chat barge-in before the release of multi-party chats in December
   + **Screen recordings**: Choose **Edit**, specify the bucket and KMS key for recordings of agent screens, and then choose **Save**. 
 
     When this bucket is created, screen recording is enabled at the instance level. The next step for setting up this functionality is to download and install the agent workspace, and then enable screen recording in the Set recording and analytics behavior block. For more information, see [Enable screen recording for your Connect Customer instance](enable-sr.md).
+    + **Live screen monitoring**: Select **Enable exporting live screen monitoring sessions to S3**, and then choose **Save**.
+
+      If you select this check box, Amazon Connect Customer delivers the recording of the monitoring session to your Amazon S3 bucket for screen recordings when the monitored contact ends. For more information, see [Step 2: (Optional) Save recordings of monitoring sessions to Amazon S3](set-up-live-screen-monitoring.md#lsm-setup-step2).
   + **Email messages**: Choose **Edit**, specify the bucket and KMS key for email messages, and then choose **Save**. 
 
     When this bucket is created, the email channel is enabled at the instance level.

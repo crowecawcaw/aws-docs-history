@@ -7,9 +7,9 @@ Connect Customer includes features that use AI, such as contact summarization, s
 ## Amazon Bedrock
 <a name="ai-bedrock"></a>
 
-Amazon Bedrock is a managed service that provides AI models from leading AI companies and Amazon. Amazon Bedrock includes a broad set of capabilities to use AI models with security and privacy. The models available on Amazon Bedrock never store, log, or share customer prompts (input) and responses (output), and never use this data to train these models.
+Amazon Bedrock is a managed service that provides AI models from leading AI companies and Amazon. Amazon Bedrock includes a broad set of capabilities to use AI models with security and privacy. The models available on Amazon Bedrock never store<sup>1</sup>, log, or share customer prompts (input) and responses (output), and never use this data to train these models.
 
-For more information about how Amazon Bedrock protects your data, refer to [Data Protection](https://docs.aws.amazon.com/bedrock/latest/userguide/data-protection.html) in the Amazon Bedrock documentation.
+<sup>1</sup> Amazon Bedrock may run automated safety classifiers on certain models and temporarily store any flagged content for review.
 
 ## Model selection
 <a name="ai-model-selection"></a>

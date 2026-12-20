@@ -21,8 +21,9 @@ This topic defines the flow block for engaging with the output provided by an an
 <a name="check-call-progress-call-types"></a>
 
 This block is supported for the following call types:
-+ **Outbound campaigns** — Calls placed through Connect Customer outbound campaigns.
-+ **Customer-first callbacks** — Callbacks where the customer is connected first before the agent.
++ **Outbound campaigns** – Calls placed through Connect Customer outbound campaigns.
++ **Customer-first callbacks** – Callbacks where the customer is connected first before the agent.
++ **Agent-initiated outbound calls and agent-first callbacks** – Calls whose outbound whisper flow turns on answering machine detection in the [Call phone number](call-phone-number.md) block. Place this block after it, or in the agent whisper flow that plays after detection. For an example, see [Detect answering machines on agent-initiated outbound calls in Connect Customer](outbound-call-amd.md).
 
 For other call types, the contact routes to the **Error** branch.
 

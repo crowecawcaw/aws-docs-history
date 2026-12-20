@@ -123,6 +123,30 @@ Customer Profiles removes expired profiles from the segment and the profiles dom
 **Note**  
 Choose an expiry period that aligns with your data retention requirements. Consider whether the default 14-day period meets your business needs before selecting a custom date.
 
+### Imported profile expiry limits and behavior
+<a name="set-profile-expiry-behavior"></a>
+
+The following sections describe the limits on import expiry and how other updates to a profile affect it. For details about how expiration is calculated, see [Connect Customer Customer Profiles data expiration](customer-profiles-data-expiration.md).
+
+#### The maximum import expiry is 90 days
+<a name="set-profile-expiry-maximum"></a>
+
+The maximum of 90 days applies to both the Connect Customer admin website and the `DataExpiry` parameter of the [CreateUploadJob](https://docs.aws.amazon.com/customerprofiles/latest/APIReference/API_CreateUploadJob.html) API. A request with a `DataExpiry` value greater than 90 fails with a `BadRequestException`. You can't override this limit for a domain or an account, and the domain's `DefaultExpirationDays` setting doesn't change it.
+
+Use Segment import for temporary audiences, such as the recipients of a single campaign. If you need profiles to stay in the domain longer, ingest them with an Amazon S3 integration or the `CreateProfile` or `PutProfileObject` APIs. Those profiles follow the domain and object type expiration settings. For more information, see [Example: Programmatically integrate Amazon S3 with Connect Customer Customer Profiles](customerprofiles-s3-integration.md).
+
+#### Re-importing a profile keeps the later expiry
+<a name="set-profile-expiry-reimport"></a>
+
+When an import matches an existing profile on the customer identifier, Customer Profiles keeps whichever expiry is later. Importing a profile with a shorter expiry doesn't shorten its existing expiry.
+
+#### Later updates replace the import expiry
+<a name="set-profile-expiry-updates"></a>
+
+Any later write to an imported profile replaces the import expiry with the domain's standard expiration rules. Writes include `CreateProfile`, `UpdateProfile`, `PutProfileObject`, data ingested through an integration, and campaign communication events such as an email being sent, opened, or clicked. For example, if a campaign sends an email to an imported profile, the profile no longer expires on its import date.
+
+You don't need to update a profile repeatedly to keep it in the domain. A single write moves the profile to the domain's expiration rules. After that, the profile expires only if it isn't updated within the domain's expiration period.
+
 ## Create and monitor segment import
 <a name="create-monitor-segment-import"></a>
 

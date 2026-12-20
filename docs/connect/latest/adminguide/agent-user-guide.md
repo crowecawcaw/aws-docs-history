@@ -1,71 +1,123 @@
 
 
-# Agent training guide for the Contact Control Panel (CCP) and agent workspace in Connect Customer
+# Agent training guide for the Contact Control Panel (CCP) and agent workspace
 
-This section provides an overview of the default Connect Customer agent workspace and Contact Control Panel. Your organization might be using a customized version of the agent workspace or Contact Control Panel. Please contact your Technical Support for specific questions about how your instance of Connect Customer works. 
+This section provides an overview of how to use the Contact Control Panel (CCP) and agent workspace in Connect Customer. You can use this material to train your human agents on how to use the product.
 
-------
-#### [ Agent workspace ]
+You can use the CCP to handle contacts of all channels.
 
-With the agent workspace you can access all Connect Customer features in a single application. You can:
-+ Use the Contact Control Panel (CCP) to interact with customer contacts.
+With the agent workspace, you can access all Connect Customer features in a single application. You can:
++ Use the contact controls to interact with customer contacts.
++ [Use the Directory app](directory-app.md) to find other agents and queues, call them, and transfer calls to them.
 + [Use Customer Profiles](ag-cp-select.md) to view customer information.
 + [Use Cases](search-cases.md) to create, edit, and resolve customer cases.
-+ [Use Connect Customer agent assist](search-for-answers.md) to obtain the information you need from your company knowledge base.
-
-To access the agent workspace use the following URL:
-+ `https://{{instance-name}}.my.connect.aws/agent/`
-
-Where {{instance name}} is provided by your IT department or the individuals that set up Connect Customer for your business.
-
-The following image shows the agent workspace with the CCP, Customer Profiles, Cases, and agent assist.
-
-![The agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/ccp-intro-agent-app.png)
-
-
-1. Set your status.
-
-1. Access to the number pad, quick connects, and task creation.
-
-1. Log in and out. Set your language preferences, device settings (if enabled), and phone type.
-
-1. Inbox of inbound calls, chats, and tasks.
-
-1. Based on the channel of the contact that is in focus in your inbox, the appropriate content shows here; for example, when a chat is selected, the chat interface appears.
-
-1. View customer information for the contact that is in focus in your inbox.
-
-1. Search and view cases.
-
-1. Search for knowledge articles to solve customer issues.
++ [Use agent assist](use-realtime-recommendations.md) to get real-time suggestions while interacting with customers.
 
 ------
 #### [ CCP ]
 
-You use the Connect Customer Contact Control Panel (CCP) to interact with customer contacts. It's how you receive calls, chat with contacts, transfer them to other agents, put them on hold, and perform other key tasks.
-
-The URL to launch the CCP is:
-+ https://{{instance name}}.my.connect.aws/ccp-v2/
-
-Where {{instance name}} is provided by your IT department or the individuals that set up Connect Customer for your business.
-
-Large businesses often choose to customize their CCP. For example, they might want to integrate it with a CRM. However, this section describes how CCP works before it is customized.
-
-The following image shows the CCP.
-
-![The contact control panel.](https://docs.aws.amazon.com/connect/latest/adminguide/images/ccp-intro.png)
+![The CCP with no contacts, with numbered callouts on its main controls.](https://docs.aws.amazon.com/connect/latest/adminguide/images/intro-idle-ccp.png)
 
 
 1. Set your status.
 
-1. The channels enabled for your agent routing profile.
+1. View the channels in your routing profile.
 
-1. Log in and out. Set your language preferences, device settings (if enabled), and phone type.
+1. Sign out, set your language preferences, device settings, and phone type.
 
-1. Name of the agent that's currently signed in.
+1. Call a quick connect, such as another agent or a queue.
 
-1. Choose a predefined destination to transfer the contact. Or call an external number.
+1. Call a phone number.
 
-1. Call a number or enter digits into an IVR menu.
+------
+#### [ Agent workspace: legacy layout ]
+
+The following image shows the legacy layout when you have no contacts.
+
+![The legacy layout of the agent workspace with no contacts, with numbered callouts on the contact controls.](https://docs.aws.amazon.com/connect/latest/adminguide/images/intro-idle-agent-workspace-original.png)
+
+
+1. Set your status.
+
+1. Set your device settings, phone type, and language.
+
+1. Call a quick connect, such as another agent or a queue.
+
+1. Call a phone number.
+
+The following image shows the legacy layout while you handle two chats.
+
+![The legacy layout of the agent workspace during two chats, with numbered callouts on each area.](https://docs.aws.amazon.com/connect/latest/adminguide/images/intro-active-chats-agent-workspace-original.png)
+
+
+1. Set your status.
+
+1. Set your device settings, phone type, and language.
+
+1. View your contacts in the contact list. Choose a contact to work on it.
+
+1. Access your contact controls. For example, a selected chat opens the chat window.
+
+1. View customer information for the selected contact.
+
+1. Search and view cases.
+
+1. Get real-time suggestions from agent assist.
+
+To change your language or sign out, choose your user name in the upper-right corner.
+
+------
+#### [ Agent workspace: Classic layout ]
+
+The following image shows the Classic layout when you have no contacts.
+
+![The Classic layout of the agent workspace with no contacts, with numbered callouts on the contact controls.](https://docs.aws.amazon.com/connect/latest/adminguide/images/intro-idle-agent-workspace-classic.png)
+
+
+1. Call a quick connect, such as another agent or a queue.
+
+1. Call a phone number.
+
+The following image shows the Classic layout while you handle two chats.
+
+![The Classic layout of the agent workspace during two chats, with numbered callouts on each area.](https://docs.aws.amazon.com/connect/latest/adminguide/images/intro-active-chats-agent-workspace-classic.png)
+
+
+1. Set your status.
+
+1. View your contacts in the contact list. Choose a contact to work on it.
+
+1. Access your contact controls. For example, a selected chat opens the chat window.
+
+1. View the customer's cases.
+
+1. Get real-time suggestions from agent assist.
+
+To change your language, open **Device settings**, or sign out, choose your user name in the upper-right corner.
+
+------
+#### [ Agent workspace: Modern layout ]
+
+The following image shows the Modern layout when you have no contacts. The buttons in the upper-right corner start a call, a task, or an email.
+
+![The Modern layout of the agent workspace with no active contacts and a welcome message.](https://docs.aws.amazon.com/connect/latest/adminguide/images/intro-idle-agent-workspace-modern.png)
+
+
+To find and call another agent or a queue, choose **Apps**, and then choose **Directory**. For more information, see [Use the Directory app in the agent workspace](directory-app.md).
+
+The following image shows the Modern layout while you handle two chats.
+
+![The Modern layout of the agent workspace during two chats, with numbered callouts on each area.](https://docs.aws.amazon.com/connect/latest/adminguide/images/intro-active-chats-agent-workspace-modern.png)
+
+
+1. Set your status.
+
+1. Access your contact controls. For example, a selected chat opens the chat window.
+
+1. View the customer's cases.
+
+1. Get real-time suggestions from agent assist.
+
+To change your language, open **Device settings**, or sign out, choose your user name in the upper-right corner.
 
 ------

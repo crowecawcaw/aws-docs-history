@@ -63,7 +63,7 @@ The **Current agent performance** widget provides a real-time view of what agent
 
 By default, this widget collapses the rows to give you an at a glance view of what agents are doing. Choose **Expand all** to automatically expand all the rows for a complete view of agent performance. 
 
-With the appropriate security profile permissions, from this widget you can listen in to contacts and change agent statuses within this widget (similar to the real-time metrics page). 
+With the appropriate security profile permissions, from this widget you can listen in to contacts and change agent statuses within this widget (similar to the real-time metrics page). You can also watch an agent's screen in real time with live screen monitoring. For more information, see [Live screen monitoring](live-screen-monitoring.md).
 
 **Note**  
 You can't change the grouping of this widget.

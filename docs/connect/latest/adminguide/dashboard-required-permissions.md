@@ -12,9 +12,10 @@ When you select **Access metrics - Access**:
   + **Real-time metrics - Access**
   + **Historical metrics - Access**
   + **Agent activity audit - Access**
+  + **Dashboards - Access**
 
   These permissions are shown in the following image:  
-![The Access option is selected for Access metrics, Real-time metrics, Historical metrics, and Agent activity audit.](https://docs.aws.amazon.com/connect/latest/adminguide/images/permissions-create-and-share-reports.png)
+![The Access option is selected for Access metrics, Real-time metrics, Historical metrics, Agent activity audit, and Dashboards.](https://docs.aws.amazon.com/connect/latest/adminguide/images/permissions-create-and-share-reports.png)
 + **Saved reports - View** permission.
 + You gain access to:
   + All tabs on the **Dashboards and reports** page.
@@ -48,7 +49,6 @@ When you select only **Historical metrics - Access**:
 When you select only **Dashboards - Access**:
 + You can access only the **Dashboards** tab.
 + You can view historical metrics displayed on dashboards.
-+ You must have the **Real-time metrics - Access** permission to view real-time metrics on dashboards.
 
 ![The Dashboards - Access permission on the Security profiles page.](https://docs.aws.amazon.com/connect/latest/adminguide/images/SecurityProfile_cloudscape_dashboards_access.png)
 

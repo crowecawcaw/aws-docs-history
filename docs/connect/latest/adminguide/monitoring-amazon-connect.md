@@ -4,6 +4,8 @@
 
 Managers can monitor or listen-in to live conversations between agents and contacts. They can also review and download recordings of past interactions for both automated interactions (IVR) and agent interactions. 
 
+Supervisors can also use live screen monitoring to see an agent's screen in real time while the agent is on a contact. Live screen monitoring has its own setup and its own security profile permission. For more information, see [Live screen monitoring in Amazon Connect Customer](live-screen-monitoring.md).
+
 Connect Customer provides two options to set up contact monitoring:
 + **Multi-party contacts**: Monitor live conversations that have up to six participants. There's no additional charge for this option.
 

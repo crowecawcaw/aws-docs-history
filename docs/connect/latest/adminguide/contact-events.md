@@ -26,6 +26,7 @@ This approach helps ensure your applications remain stable as the service evolve
 + [Sample event for when routing step expires on a contact](#sample-routing-step-expires)
 + [Sample contact event for when a voice call is connected to an agent provided by the customer using routing criteria](#sample-contact-event-voice-call-routing-criteria)
 + [Sample event for a contact with more than one analytics language](#sample-contact-event-multi-language-analytics)
++ [Sample contact event for a voice call with a voicemail](#sample-contact-event-voicemail)
 
 ## Contact events data model
 <a name="contact-events-data-model"></a>
@@ -91,6 +92,7 @@ The AfterContactWorkEndTimestamp might show discrepancies.
 + [StateTransitions](#StateTransitions)
 + [StateTransition](#StateTransition)
 + [OutboundStrategy](#OutboundStrategy)
++ [VoicemailInfo](#VoicemailInfo-ces)
 
 ### AgentInfo
 <a name="AgentInfo"></a>
@@ -255,7 +257,7 @@ Valid values:
 + DISCARDED: Represents that an agent discarded an email contact.
 
 **AnsweringMachineDetectionStatus**  
-Indicates how an [outbound campaign](how-to-create-campaigns.md) call is actually disposed if the contact is connected to Connect Customer.  
+Indicates how an outbound call that uses answering machine detection (AMD), such as an [outbound campaign](how-to-create-campaigns.md) call, is actually disposed if the contact is connected to Connect Customer.  
 Type: String  
 Valid values:  
 + `HUMAN_ANSWERED`: The number dialed was answered by a person.
@@ -326,6 +328,10 @@ Type: Array of [CaseEntry](#ces-CaseEntry) objects
 **GlobalResiliencyMetadata**  
 Information about the global resiliency configuration for the contact, including traffic distribution details.  
 Type: [GlobalResiliencyMetadata](#GlobalResiliencyMetadata) object
+
+**VoicemailInfo**  
+Information about the voicemails recorded for a voice contact. This field is present only after a voicemail recording starts on the contact. It is included in `CONNECTED_TO_AGENT`, `CONTACT_DATA_UPDATED`, `DISCONNECTED`, `COMPLETED`, `PAUSED`, and `RESUMED` events. It is not included in `INITIATED`, `QUEUED`, or `CONNECTED_TO_SYSTEM` events.  
+Type: [VoicemailInfo](#VoicemailInfo-ces) object
 
 ### CustomerVoiceActivity
 <a name="CustomerVoiceActivity"></a>
@@ -408,6 +414,11 @@ Length Constraints: Minimum length of 1. Maximum length of 36.
 
 **CaseReferenceNumber**  
 A friendly number for the case. Reference numbers are not guaranteed to be unique.  
+Type: String  
+Length Constraints: Minimum length of 1. Maximum length of 50.
+
+**CaseReferenceId**  
+A friendly unique identifier for the case.  
 Type: String  
 Length Constraints: Minimum length of 1. Maximum length of 50.
 
@@ -634,6 +645,16 @@ Valid Values: SILENT\_MONITOR \| BARGE
 Information about the outbound strategy.
 
 Type: [OutboundStrategy](https://docs.aws.amazon.com/connect/latest/APIReference/API_OutboundStrategy.html) object
+
+### VoicemailInfo
+<a name="VoicemailInfo-ces"></a>
+
+Information about the voicemails recorded for a voice contact.
+
+**NumberOfVoicemails**  
+The number of voicemails recorded for the voice contact. Connect Customer sets this value when a voicemail recording starts.  
+Type: Integer  
+Valid range: 1 to 3
 
 ## Contact timestamps
 <a name="contact-timestamps"></a>
@@ -1330,6 +1351,46 @@ The following example shows a `CONTACT_DATA_UPDATED` event for a voice contact t
                     }
                 }
             }
+        }
+    }
+}
+```
+
+## Sample contact event for a voice call with a voicemail
+<a name="sample-contact-event-voicemail"></a>
+
+The following sample shows a `DISCONNECTED` event for an inbound voice contact whose caller left a voicemail while in queue. Connect Customer delivers the recording on a separate task contact.
+
+```json
+{
+    "version": "0",
+    "id": "the event ID",
+    "detail-type": "Amazon Connect Contact Event",
+    "source": "aws.connect",
+    "account": "111122223333",
+    "time": "2026-11-23T17:19:41Z",
+    "region": "us-west-2",
+    "resources": ["contactArn", "instanceArn"],
+    "detail": {
+        "eventType": "DISCONNECTED",
+        "contactId": "11111111-1111-1111-1111-111111111111",
+        "channel": "VOICE",
+        "instanceArn": "arn:aws:connect:us-west-2:111122223333:instance/12345678-1234-1234-1234-123456789012",
+        "initiationMethod": "INBOUND",
+        "initiationTimestamp": "2026-11-23T17:17:53.000Z",
+        "connectedToSystemTimestamp": "2026-11-23T17:17:55.000Z",
+        "disconnectTimestamp": "2026-11-23T17:19:40.000Z",
+        "queueInfo": {
+            "queueType": "STANDARD",
+            "queueArn": "arn:aws:connect:us-west-2:111122223333:instance/12345678-1234-1234-1234-123456789012/queue/12345678-1234-1234-1234-123456789012",
+            "enqueueTimestamp": "2026-11-23T17:18:05.000Z"
+        },
+        "voicemailInfo": {
+            "numberOfVoicemails": 1
+        },
+        "tags": {
+            "aws:connect:instanceId": "12345678-1234-1234-1234-123456789012",
+            "aws:connect:systemEndpoint": "+11234567890"
         }
     }
 }

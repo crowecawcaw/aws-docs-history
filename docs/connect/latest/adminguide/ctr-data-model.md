@@ -396,7 +396,7 @@ Type: [Endpoint](#ctr-endpoint), `EMAIL_ADDRESS`
 If you redacted this field using the [DeleteContactData API reference](https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteContactData.html) (by specifying `CUSTOMER_ENDPOINT`), the DeleteContactData API sets this field to `null`. The `connect:RedactedFields` segment attribute lists the categories of PII that you redacted from the contact. For more information, see [SegmentAttributes](#segmentattributes).
 
 **CustomerVoiceActivity**  
-This field is populated for calls using answering machine detection (AMD), which is only available for Outbound Campaigns. Otherwise, this field is null.  
+This field is populated for calls using answering machine detection (AMD). Otherwise, this field is null.  
 The `CustomerVoiceActivity` object includes the following properties:    
 **GreetingStartTimestamp**  
 The date and time that measures the beginning of the customer greeting from an outbound voice call, in UTC time.   
@@ -470,7 +470,7 @@ Emails can have the following disconnect reasons:
 + `OTHER`: This includes any reason not explicitly covered by the previous reasons.
 
 **AnsweringMachineDetectionStatus**  
-Indicates how an [outbound campaign](how-to-create-campaigns.md) call is actually disposed if the contact is connected to Connect Customer.  
+Indicates how an outbound call that uses answering machine detection (AMD), such as an [outbound campaign](how-to-create-campaigns.md) call, is actually disposed if the contact is connected to Connect Customer.  
 Valid values:  
 + `HUMAN_ANSWERED`: The number dialed was answered by a person.
 + `VOICEMAIL_BEEP`: The number dialed was answered by voicemail with a beep.
@@ -662,6 +662,10 @@ Type: String (*yyyy*-*mm*-*dd*T*hh*:*mm*:*ss*Z)
 If this contact was transferred out of Connect Customer, the transfer endpoint.  
 Type: [Endpoint](#ctr-endpoint)
 
+**VoicemailInfo**  
+Information about voicemails the customer left during this contact. This field is populated only for voice contacts that reached the Transfer to voicemail block and started recording.  
+Type: [VoicemailInfo](#ctr-VoicemailInfo)
+
 **Tags**  
 [Tags](granular-billing.md) associated with the contact. This contains both AWS generated and user-defined tags.   
 Type: String to string map
@@ -673,6 +677,28 @@ Type: Array of [CaseEntry](#ctr-CaseEntry)
 **GlobalResiliencyMetadata**  
 Information about the global resiliency configuration for the contact, including traffic distribution details.  
 Type: [GlobalResiliencyMetadata](#ctr-GlobalResiliencyMetadata)
+
+**ContactFeatureConfig**  
+Information about the features used on the contact. This field is present only if a supervisor monitored the agent's screen during the contact.  
+Type: [ContactFeatureConfig](#ctr-ContactFeatureConfig)
+
+## ContactFeatureConfig
+<a name="ctr-ContactFeatureConfig"></a>
+
+Information about the features used on the contact.
+
+**ScreenRecordingConfig**  
+Information about live screen monitoring of the agent's screen during the contact.  
+Type: [ScreenRecordingConfig](#ctr-ScreenRecordingConfig)
+
+## ScreenRecordingConfig
+<a name="ctr-ScreenRecordingConfig"></a>
+
+Information about live screen monitoring of the agent's screen during the contact.
+
+**IsScreenMonitored**  
+Indicates that a supervisor monitored the agent's screen during the contact. The value is `true` for a monitored contact. For other contacts, the field is not present. For more information, see [Live screen monitoring in Amazon Connect Customer](live-screen-monitoring.md).  
+Type: Boolean
 
 ## ContactLens
 <a name="ctr-ContactLens"></a>
@@ -999,6 +1025,11 @@ A friendly number for the case. Reference numbers are not guaranteed to be uniqu
 Type: String  
 Length Constraints: Minimum length of 1. Maximum length of 50.
 
+**CaseReferenceId**  
+A friendly unique identifier for the case.  
+Type: String  
+Length Constraints: Minimum length of 1. Maximum length of 50.
+
 ## MediaStream
 <a name="MediaStream"></a>
 
@@ -1172,11 +1203,12 @@ Contains links to other documents that are related to a contact.
 
 **Reference Info**  
 Name  
-Type: `URL` \| `ATTACHMENT` \| `NUMBER` \| `STRING` \| `DATE` \| `EMAIL`  
-+ When Type = `ATTACHMENT`, the record also has a Status field. 
+Type: `URL` \| `ATTACHMENT` \| `NUMBER` \| `STRING` \| `DATE` \| `EMAIL` \| `VOICEMAIL_RECORDING` \| `VOICEMAIL_RECORDING_REDACTED` \| `VOICEMAIL_ANALYSIS` \| `VOICEMAIL_ANALYSIS_REDACTED`  
++ When Type = `ATTACHMENT` or one of the voicemail types, the record also has a Status field. 
 
   Status valid values: `APPROVED` \| `REJECTED` 
-Value
+Value  
+Connect Customer adds the voicemail references to the voicemail task contact. You can't set them with `UpdateContact`.
 
 ## RoutingCriteria
 <a name="ctr-RoutingCriteria"></a>
@@ -1274,6 +1306,17 @@ Type: Boolean
 Did the customer opt out during this contact?  
 Type: Boolean
 
+## VoicemailInfo
+<a name="ctr-VoicemailInfo"></a>
+
+Information about voicemails recorded on a voice contact.
+
+**NumberOfVoicemails**  
+The number of voicemails the customer started recording during the contact. A voicemail is counted when recording starts, even if the customer disconnects before finishing. This field is absent if no voicemail was recorded.  
+Type: Integer  
+Min value: 1  
+Max value: 3
+
 ## WisdomInfo
 <a name="ctr-wisdominfo"></a>
 
@@ -1364,4 +1407,4 @@ Length: 22 characters
 
 An abandoned contact refers to a contact that was disconnected by the customer while in queue. This means that they weren't connected to an agent. 
 
-The contact record for an abandoned contact has a **Queue**, and an **Enqueue Timestamp** because it was enqueued. It won't have a **ConnectedToAgentTimestamp**, or any of the other fields that populate only after the contact has been connected to an agent.
+The contact record for an abandoned contact has a **Queue**, and an **Enqueue Timestamp** because it was enqueued. It won't have a **ConnectedToAgentTimestamp**, or any of the other fields that populate only after the contact has been connected to an agent. A contact where the customer left a voicemail (**VoicemailInfo.NumberOfVoicemails** is 1 or more) is not an abandoned contact, even if it was dequeued to the Transfer to voicemail block without reaching an agent.

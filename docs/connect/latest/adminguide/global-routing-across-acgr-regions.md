@@ -35,6 +35,9 @@ To use global routing, you must use the subdomain-based instance aliases, where 
 + Replica: `us-west-2.example.my.connect.aws`
 
 **Note**  
+For instances with global routing, the `ReplicationConfiguration` field from a [DescribeInstance](https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeInstance.html) response will contain the `RegionalAccessUrl` fields with the regional subdomain for each Region.
+
+**Note**  
 You no longer need to specify `ReplicaAlias` when creating a replica instance with the [ReplicateInstance](https://docs.aws.amazon.com/connect/latest/APIReference/API_ReplicateInstance.html) API. It's automatically generated from the source alias.
 
 If you are using a custom CCP built with [Amazon Connect Streams](https://github.com/amazon-connect/amazon-connect-streams), ensure that you update the `connect.core.initCCP` call to include both instance URLs (using the subdomain-based instance aliases):
@@ -83,6 +86,18 @@ The following table summarizes where event streams are available when global rou
 | Contact Records (CTR) | Available in the Region where the contact originates. For example, a contact that originates in us-east-1 and is answered by an agent in us-west-2 has its CTR in us-east-1. | 
 
 Since AES and CTR remain regional, update your third-party integration pipelines to consume data from both Regions. While CES provides a consolidated view, we recommend building integration pipelines in both Regions for resiliency.
+
+## Inbound voice contact delivery across linked Regions
+<a name="inbound-voice-delivery-across-linked-regions"></a>
+
+With Connect Customer Global Resiliency (ACGR) and global routing, AWS managed telephony further strengthens the resiliency of your inbound voice contacts. When the Region that first receives an inbound voice contact cannot accept it, AWS managed telephony automatically retries the contact in your linked Region. This capability is available by default for all ACGR instances with global routing enabled.
+
+Inbound voice contact delivery works with your existing Traffic Distribution Group (TDG) configuration. The telephony distribution settings determine which Region receives an inbound voice contact first. For example, if your TDG sends 100% of telephony traffic to US East (N. Virginia), inbound voice contacts are delivered to US East (N. Virginia) first and retried in US West (Oregon) if US East (N. Virginia) cannot accept the contact. The retry happens even when the linked Region receives 0% of telephony traffic in your distribution settings. Each inbound voice contact is retried once. Outbound voice contacts continue to work as they do today.
+
+To identify the Region that handled an inbound voice contact, use the `ActiveRegion` field in the `globalResiliencyMetadata` object in [Contact Records](ctr-data-model.md).
+
+**Note**  
+Inbound voice contact delivery across linked Regions requires cross-region routing. When you temporarily disable cross-region routing with the [UpdateCrossRegionRouting](https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateCrossRegionRouting.html) API, inbound voice contacts are handled in the Region that receives them. When you turn cross-region routing back on, AWS managed telephony resumes retrying inbound voice contacts in your linked Region.
 
 ## Temporarily disabling cross-region routing
 <a name="disabling-cross-region-routing"></a>
@@ -148,7 +163,7 @@ Connect Customer features that are currently supported for cross-region operatio
 | Routing to a specific agent via agent queue, preferred agent routing, or Interrupt agent block | Just like contacts in standard queues (including contacts with routing criteria set, such as a preferred agent), contacts in an agent queue can be offered to the specified agent even if that agent is active in the alternate Region. The Interrupt agent flow block will also offer the contact to the agent regardless of Region. However, the Transfer to agent (beta) flow block does not support cross-region routing; instead, use the Set working queue block to specify the agent queue followed by the Transfer to queue block. | 
 | Call recordings | Contact recordings are generated for both same-region and cross-region calls. Call recordings are stored in the contact's origin Region. Recordings can be accessed from contact search and the contact detail page from either Region via consolidated contact search. | 
 | Live media streaming | Connect Customer streams Kinesis Video Streams (KVS) audio in the contact's origin Region. If a contact originates in us-east-1 and is answered by an agent in us-west-2, the KVS audio is available in us-east-1. If you use KVS for features like voicemail capture or third-party call analytics, build integration pipelines in both Regions since contacts can originate in either Region. | 
-| Screen recordings | Screen recordings are currently generated for same-region contacts but not cross-region contacts. Screen recordings can be accessed from contact search and the contact detail page from either Region via consolidated contact search. | 
+| Screen recordings | Screen recordings are generated for both same-region and cross-region contacts. Screen recordings can be accessed from contact search and the contact detail page from either Region via consolidated contact search. | 
 | Salesforce CTI Adapter | Global routing is supported for Salesforce CTI Adapter v5.33 and Salesforce lambda package v5.27. | 
 
 ## Migrating to global routing

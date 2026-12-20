@@ -25,7 +25,7 @@ Profiles created or updated by using `PutProfileObject` will always respect the 
 ## Import profile expiration
 <a name="import-profile-expiration"></a>
 
-If a profile has been imported into a Customer Profile domain by using Segment Import, its expiry will fall into two different scenarios.
+If a profile has been imported into a Customer Profile domain by using Segment Import, its expiry falls into one of the following scenarios.
 
 1. **Explicit definition of expiry when calling CreateUploadJob**
 
@@ -34,3 +34,7 @@ If a profile has been imported into a Customer Profile domain by using Segment I
 1. **Importing profiles that already exist within your Customer Profiles Domain from a previous import job**
 
    If two import jobs have been ran, and a duplicate profile has been found, Customer profiles will always respect the longest expiry time.
+
+1. **Updating an imported profile outside of Segment import**
+
+   If anything else writes to an imported profile later, such as `CreateProfile`, `UpdateProfile`, `PutProfileObject`, an integration, or a campaign communication event, the import expiry no longer applies. The profile then follows the standard expiration rules for profiles created through `CreateProfile` or `PutProfileObject`. A single write is enough. For more information, see [Later updates replace the import expiry](customer-segments-imported-files.md#set-profile-expiry-updates).

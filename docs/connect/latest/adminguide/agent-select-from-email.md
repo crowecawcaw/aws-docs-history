@@ -2,79 +2,188 @@
 
 # Select a From email address
 
-When agents reply to or initiate emails, they can select which From (system) email address to use. This is helpful when agents support multiple brands, departments, or business units within the same contact center.
+When you reply to or start an email, you can choose its From address. For example, if you support several brands, departments, or business units, each one can have its own address.
 
-See [Create email addresses](create-email-address1.md) if you do not have email addresses created in your Amazon Connect instance.
+Your administrator sets up the email addresses. For more information, see [Create email addresses](create-email-address1.md).
 
-## Selecting a From address when replying to inbound emails
+## Reply to an inbound email
 <a name="agent-select-from-email-reply"></a>
 
-When an agent replies to an inbound email contact:
+When you reply to an inbound email contact:
++ The **From** address defaults to the address that received the customer's email. The list labels it **Original email address that received this email contact**.
++ To use a different address, choose it from the **From** list.
 
-1. The **From** address defaults to the original email address that received the customer's email.
+The **From** list shows the addresses on the queue that received the contact, in this order:
 
-1. The agent sees a label indicating **Original email address that received this email contact**.
+1. The original address that received the email.
 
-1. The agent can change to a different address if needed by selecting from the **From** dropdown.
+1. The queue's default address.
 
-The available email addresses come from the queue that received the contact. The list is ordered as follows:
+1. The queue's other addresses.
 
-1. The original email address that received the inbound email (labeled as **Original email address that received this email contact**)
+------
+#### [ CCP ]
 
-1. The default email address configured on the queue
+The following image shows the **From** list when you reply to an email.
 
-1. The remaining additional email addresses configured on the queue
-
-![The From address dropdown when replying to an inbound email.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-from-selector-reply.png)
+![The From list for a reply in the CCP, with the original receiving address first and selected.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-from-reply-ccp.png)
 
 
-## Selecting a From address when initiating outbound emails
+------
+#### [ Agent workspace: legacy layout ]
+
+The following image shows the **From** list when you reply to an email.
+
+![The From list for a reply in the legacy layout of the agent workspace, with the original receiving address first and selected.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-from-reply-agent-workspace-original.png)
+
+
+------
+#### [ Agent workspace: Classic layout ]
+
+The following image shows the **From** list when you reply to an email.
+
+![The From list for a reply in the Classic layout of the agent workspace, with the original receiving address first and selected.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-from-reply-agent-workspace-classic.png)
+
+
+------
+#### [ Agent workspace: Modern layout ]
+
+The following image shows the **From** list when you reply to an email.
+
+![The From list for a reply in the Modern layout of the agent workspace, with the original receiving address first and selected.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-from-reply-agent-workspace-modern.png)
+
+
+------
+
+## Start an outbound email
 <a name="agent-select-from-email-initiate"></a>
 
-When an agent initiates a new outbound email contact:
+When you start a new outbound email contact:
++ The **From** address defaults to the default address of your default outbound queue. Your routing profile sets that queue.
++ To use a different address, choose it from the **From** list.
 
-1. The **From** address defaults to the default email address configured on the agent's default outbound queue (specified in their routing profile).
+The **From** list shows the addresses on your default outbound queue, in this order:
 
-1. The agent can change to a different address by selecting from the **From** dropdown.
+1. The queue's default address.
 
-The available email addresses come from the default outbound queue configured in the agent's routing profile. The list is ordered as follows:
+1. The queue's other addresses.
 
-1. The default email address configured on the default outbound queue
+------
+#### [ CCP ]
 
-1. The remaining additional email addresses configured on the default outbound queue
+To start an email, choose **New email**.
 
-![The From address dropdown when initiating an outbound email.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-from-selector-initiate.png)
+![The CCP with no active contacts, and the New email button marked.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-new-ccp.png)
 
 
-## Using the From address selector
+The following image shows the **From** list when you start a new email.
+
+![The From list for a new email in the CCP, with the queue's default address first and selected.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-from-initiate-ccp.png)
+
+
+------
+#### [ Agent workspace: legacy layout ]
+
+To start an email, choose **New email**.
+
+![The legacy layout of the agent workspace with no active contacts, and the New email button marked.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-new-agent-workspace-original.png)
+
+
+The following image shows the **From** list when you start a new email.
+
+![The From list for a new email in the legacy layout of the agent workspace, with the queue's default address first and selected.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-from-initiate-agent-workspace-original.png)
+
+
+------
+#### [ Agent workspace: Classic layout ]
+
+To start an email, choose **New email**.
+
+![The Classic layout of the agent workspace with no active contacts, and the New email button marked.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-new-agent-workspace-classic.png)
+
+
+The following image shows the **From** list when you start a new email.
+
+![The From list for a new email in the Classic layout of the agent workspace, with the queue's default address first and selected.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-from-initiate-agent-workspace-classic.png)
+
+
+------
+#### [ Agent workspace: Modern layout ]
+
+To start an email, choose **New email**.
+
+![The Modern layout of the agent workspace with no active contacts, and the New email button marked.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-new-agent-workspace-modern.png)
+
+
+The following image shows the **From** list when you start a new email.
+
+![The From list for a new email in the Modern layout of the agent workspace, with the queue's default address first and selected.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-from-initiate-agent-workspace-modern.png)
+
+
+------
+
+## Choose a From address
 <a name="agent-select-from-email-using"></a>
 
-To select a From email address:
+Each address in the **From** list shows its sender name and email address, such as `Support Team <support@example.com>`. If your administrator added a description, it appears below the address.
 
-1. Choose the **From** dropdown to see all available email addresses.
+------
+#### [ CCP ]
 
-1. Use the search box to quickly find the right address.
+**To choose a From address**
 
-1. Review the information displayed for each address:
-   + Friendly sender name (if configured)
-   + Email address
-   + Description (if configured)
+1. In the email composer, choose the **From** list.
 
-   For example: `Support Team <support@example.com> - For customer support inquiries`
+1. (Optional) To filter the list, enter part of a name or address in the search box.  
+![The From list in the CCP, filtered by a search term to 2 of 3 results.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-from-search-ccp.png)
 
-1. Select the appropriate address for your use case.
+1. Choose the address.
 
-![The From address selector showing the search box, and email addresses displayed with friendly sender names.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-from-selector-search.png)
+------
+#### [ Agent workspace: legacy layout ]
 
+**To choose a From address**
 
-**Note**  
-The list of available email addresses respects your security permissions. If [tag-based access control (TBAC)]() is configured, you only see email addresses that match your assigned tags.
+1. In the email composer, choose the **From** list.
+
+1. (Optional) To filter the list, enter part of a name or address in the search box.  
+![The From list in the legacy layout of the agent workspace, filtered by a search term to 2 of 3 results.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-from-search-agent-workspace-original.png)
+
+1. Choose the address.
+
+------
+#### [ Agent workspace: Classic layout ]
+
+**To choose a From address**
+
+1. In the email composer, choose the **From** list.
+
+1. (Optional) To filter the list, enter part of a name or address in the search box.  
+![The From list in the Classic layout of the agent workspace, filtered by a search term to 2 of 3 results.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-from-search-agent-workspace-classic.png)
+
+1. Choose the address.
+
+------
+#### [ Agent workspace: Modern layout ]
+
+**To choose a From address**
+
+1. In the email composer, choose the **From** list.
+
+1. (Optional) To filter the list, enter part of a name or address in the search box.  
+![The From list in the Modern layout of the agent workspace, filtered by a search term to 2 of 3 results.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-from-search-agent-workspace-modern.png)
+
+1. Choose the address.
+
+------
+
+If your administrator uses [tag-based access control (TBAC)](tag-based-access-control.md), the **From** list shows only the addresses that match your tags.
 
 ## Example use cases
 <a name="agent-select-from-email-examples"></a>
 
-The following examples show when agents might need to select a different From email address:
-+ **Multi-brand support**: An agent handles contacts for both an insurance division and a retail division. When sending a follow-up email, the agent selects the appropriate brand email address.
-+ **BPO scenario**: A BPO agent supporting multiple client brands receives a call from AnyCompany Brand. When initiating a follow-up email, the agent selects the AnyCompany Brand email address.
-+ **Blended agents**: An agent on a voice call needs to send follow-up instructions by email. The agent initiates an outbound email and selects the correct department email address.
-+ **Email routing correction**: An agent receives an email that was sent to sales@example.com but should have gone to support@example.com. The agent selects support@example.com as the From address when replying.
+The following examples show when you choose a different From address:
++ Multi-brand support: You handle contacts for an insurance division and a retail division. When you send a follow-up email, you choose the address for that brand.
++ Outsourced support: You work for an outsourcing company that supports several client brands. A customer calls about AnyCompany Brand. When you send a follow-up email, you choose the AnyCompany Brand address.
++ Calls and email: You're on a call and need to send follow-up instructions by email. You start an outbound email and choose the address for the right department.
++ Email routing correction: A customer sent an email to `sales@example.com` that belongs with support. When you reply, you choose `support@example.com` as the From address.

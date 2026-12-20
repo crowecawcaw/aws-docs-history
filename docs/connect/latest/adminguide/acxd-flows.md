@@ -454,6 +454,7 @@ These include:
 | `{System.locale}` | The detected or configured locale. | 
 | `{System.environment}` | The deployment environment. | 
 | `{System.applicationName}` | The application using the flow. | 
+| `{System.scopeTags}` | The scope tags that control which tools and actions the agent can use in a Generative Journey or Live Sync node. | 
 
 Use system variables in Split logic, messages, prompts, and Data request payloads when the flow needs conversation-level context.
 

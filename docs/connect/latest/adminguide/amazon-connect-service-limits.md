@@ -501,7 +501,7 @@ For the Connect Customer Participant Service, the quotas are by instance.
 | GetMessageTemplate | 10 | 
 | ListMessageTemplates | 10 | 
 | ListMessageTemplateVersions | 10 | 
-| RenderMessageTemplate | 10 | 
+| RenderMessageTemplate | 20 | 
 | SearchMessageTemplates | 10 | 
 | ActivateMessageTemplate | 3 | 
 | CreateMessageTemplate | 3 | 

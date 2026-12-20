@@ -1,72 +1,177 @@
 
 
-# Host multiple participants on an ongoing customer service chat in the agent workspace or CCP
+# Handle multiple participants on an ongoing customer service chat
 
-You can add up to four additional participants to an ongoing customer service chat, for a total of six participants: you, the customer, and four other people. You can use quick connects to add participants.
+You can add up to four more participants to a customer chat, for a total of six: you, the customer, and four others. You add participants with quick connects.
 
 ## Prerequisites
 <a name="prerequisites-multi-party-chats"></a>
-+ This feature is only available in CCPv2, agent workspace, and custom CCP using Connect Customer Streams.js.
-  + **IT administrators**: 
-    + By default, chats can have two participants, such as an agent and a customer. To enable agents to connect up to six parties on a chat, you need to select **Enable Multi-party Chats and Enhanced Monitoring for Chat** in the Connect Customer console. For instructions, see [Update telephony and chat options](update-instance-settings.md#update-telephony-options).
-  + **Developers**: In custom CCPs, use the updated Connect Customer Streams API to enable multi-party chats, up to six parties. See the [Connect Customer Streams](https://github.com/amazon-connect/amazon-connect-streams/blob/master/Documentation.md#connectcoreinitccp) documentation on GitHub. 
-+ **AWS GovCloud (US-West)**: This feature is not available in the AWS GovCloud (US-West) Region.
++ Your administrator turns on multi-party chats. For more information, see [Update telephony and chat options](update-instance-settings.md#update-telephony-options).
++ Multi-party chats aren't available in the AWS GovCloud (US-West) Region.
 
-## Important things to know
+## Multi-party chat behavior
 <a name="important-things-multi-party-chats"></a>
-+ This feature works for all supported forms of chat: chat/SMS, WhatsApp, and Apple Messages for Business.
-+ When you have multiple agents on the chat, such as three agents and a customer, all agents on the chat can view all parties and have the option to disconnect participants from the chat. 
-+ If a customer leaves a chat with multiple agents, the chat ends for all participants. 
-+ If an agent in a multi-party chat transfers the chat to another agent, all existing agents are disconnected.
-+ Read/Delivered receipts do not work with multi-party chat. They do start working again when the chat returns to two participants. 
-+ If enhanced monitoring for chat is already enabled, to also enable multiparty chats you need to use the UpdateInstanceAttribute API with the `MULTI_PARTY_CHAT_CONFERENCE` attribute for the first time. Or, you can turn the feature OFF and then back ON to update your settings. For more information, see [ UpdateInstanceAttribute](https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateInstanceAttribute.html) in the *Connect Customer API Reference Guide*.
++ Multi-party chats work for every supported form of chat: chat and SMS, WhatsApp, and Apple Messages for Business.
++ Every agent on the chat sees all participants and can disconnect any of them.
++ If the customer leaves, the chat ends for all participants.
++ If an agent transfers the chat to another agent, all other agents are disconnected.
++ Read and delivered receipts don't work in multi-party chats. They resume when the chat returns to two participants.
 
-## How to add participants to a multi-party chat
+## Add participants
 <a name="add-participants-multi-party-chat"></a>
 
-The following image shows the contact and you (the agent) connected on a chat. The customer always appears at the top of the CCP.
+------
+#### [ CCP ]
 
-![The CCP, the agent and the customer connected on a chat.](https://docs.aws.amazon.com/connect/latest/adminguide/images/ccp-multiparty-chat-two-people.png)
+**To add a participant**
 
+1. While you're connected to the customer, choose the **Quick connects** icon at the bottom of the chat.
 
-**To add participants**
-+ While you're connected to the customer, choose **Quick connects** to add another agent. 
-**Tip**  
-Your admin can add a message in the flow to be played before the third party is added to the session. 
+1. Choose the agent you want to add, and then choose **Add to chat**.  
+![The Quick connects panel in the CCP, with a list of quick connects and the Add to chat button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-chat-quick-connects-ccp.png)
 
-  The following image shows the CCP after you invite a third participant to join the chat.  
-![The CCP, messages displayed to the agent and customer.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multi-party-chat3.png)
+1. Follow the messages in the transcript to see the other agent join.  
+![Messages in the CCP that show a second agent invited to and joining a chat, marked 1 to 3.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-chat-invite-ccp.png)
 
-  1. **Inviting new agent ...** - This is an example of a custom message that an Admin or Contact Center Manager can configure in the [Play prompt](play.md) block.
+------
+#### [ Agent workspace: legacy layout ]
 
-  1. **Another participant has been invited** - This is a message from Connect Customer to let the agent know that they (the agent) made a request to add a participant to this chat.
+**To add a participant**
 
-  1. **Chat started with Agent2** - This message is displayed when the second agent joins/accepts the chat on their end.
+1. While you're connected to the customer, choose the **Quick connects** icon at the bottom of the chat.
 
-## How to manage participants
+1. Choose the agent you want to add, and then choose **Add to chat**.  
+![The Quick connects panel in the legacy layout of the agent workspace, with a list of quick connects and the Add to chat button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-chat-quick-connects-agent-workspace-original.png)
+
+1. Follow the messages in the transcript to see the other agent join.  
+![Messages in the legacy layout of the agent workspace that show a second agent invited to and joining a chat, marked 1 to 3.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-chat-invite-agent-workspace-original.png)
+
+------
+#### [ Agent workspace: Classic layout ]
+
+**To add a participant**
+
+1. While you're connected to the customer, choose the **Quick connects** icon at the bottom of the chat.
+
+1. Choose the agent you want to add, and then choose **Add to chat**.  
+![The Quick connects panel in the Classic layout of the agent workspace, with a list of quick connects and the Add to chat button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-chat-quick-connects-agent-workspace-classic.png)
+
+1. Follow the messages in the transcript to see the other agent join.  
+![Messages in the Classic layout of the agent workspace that show a second agent invited to and joining a chat, marked 1 to 3.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-chat-invite-agent-workspace-classic.png)
+
+------
+#### [ Agent workspace: Modern layout ]
+
+**To add a participant**
+
+1. While you're connected to the customer, choose **Transfer**.
+
+1. Choose the agent you want to add, and then choose **Add participant**.  
+![The Transfer dialog in the Modern layout of the agent workspace, with a list of quick connects and the Add participant button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-chat-quick-connects-agent-workspace-modern.png)
+
+1. Follow the messages in the transcript to see the other agent join.  
+![Messages in the Modern layout of the agent workspace that show a second agent invited to and joining a chat, marked 1 to 3.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-chat-invite-agent-workspace-modern.png)
+
+------
+
+The numbers in the last image mark these messages:
+
+1. "Transferring now...": A message from the flow. Your administrator can change it.
+
+1. "Another participant has been invited to join the chat": Confirms that you invited a participant.
+
+1. "Chat started with John": The other agent accepted the chat.
+
+## Manage participants
 <a name="manage-participants-multi-party-chat"></a>
 
-The following image shows Agent2's CCP. From the perspective of Agent2, the customer and Agent1 are the other active participants.
+Every agent on a chat can disconnect any other participant. You can also transfer a multi-party chat to another agent or queue, or leave the chat.
 
-Every agent on a chat can disconnect other individual participants.
+------
+#### [ CCP ]
 
-![The CCP, multiple participants on a chat.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multi-party-chat2.png)
+**To disconnect a participant**
 
+1. Choose the participants icon at the bottom of the chat. The **Manage participants** list opens.  
+![The Manage participants list in the CCP, seen by the second agent, with the customer and the first agent marked 1 and 2.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-chat-participants-ccp.png)
 
-1. The customer and Agent1 are the other participants on the chat.
+1. Choose the red X next to the participant.
 
-1. Agent2 can choose the **x** to disconnect any participant from the chat.
+**To transfer a multi-party chat**
 
-You can transfer a multi-party chat to another agent, or disconnect yourself from the ongoing chat. 
+1. Choose the **More** icon (three dots) at the bottom of the chat.  
+![The More menu on a multi-party chat in the CCP, with Quick connects at the top.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-chat-more-button-ccp.png)
 
-**To transfer**
-+ Choose the **More** button, and then choose **Quick connect**.  
-![A chat contact on the CCP, the More button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chat-more-button.png)
+1. Choose **Quick connects**.
 
-**To disconnect**
+1. Choose an agent or queue, and then choose **Transfer**.
+
+**To leave the chat**
 + Choose **Leave chat**.
 
-## When do multi-party chats end?
-<a name="end-multi-party-chats"></a>
+------
+#### [ Agent workspace: legacy layout ]
 
-A multi-party chat continues as long as the customer is on the chat.
+**To disconnect a participant**
+
+1. Choose the participants icon at the bottom of the chat. The **Manage participants** list opens.  
+![The Manage participants list in the legacy layout of the agent workspace, seen by the second agent, with the customer and the first agent marked 1 and 2.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-chat-participants-agent-workspace-original.png)
+
+1. Choose the red X next to the participant.
+
+**To transfer a multi-party chat**
+
+1. Choose the **More** icon (three dots) at the bottom of the chat.  
+![The More menu on a multi-party chat in the legacy layout of the agent workspace, with Quick connects at the top.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-chat-more-button-agent-workspace-original.png)
+
+1. Choose **Quick connects**.
+
+1. Choose an agent or queue, and then choose **Transfer**.
+
+**To leave the chat**
++ Choose **Leave chat**.
+
+------
+#### [ Agent workspace: Classic layout ]
+
+**To disconnect a participant**
+
+1. Choose the participants icon at the bottom of the chat. The **Manage participants** list opens.  
+![The Manage participants list in the Classic layout of the agent workspace, seen by the second agent, with the customer and the first agent marked 1 and 2.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-chat-participants-agent-workspace-classic.png)
+
+1. Choose the red X next to the participant.
+
+**To transfer a multi-party chat**
+
+1. Choose the **More** icon (three dots) at the bottom of the chat.  
+![The More menu on a multi-party chat in the Classic layout of the agent workspace, with Quick connects at the top.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-chat-more-button-agent-workspace-classic.png)
+
+1. Choose **Quick connects**.
+
+1. Choose an agent or queue, and then choose **Transfer**.
+
+**To leave the chat**
++ Choose **Leave chat**.
+
+------
+#### [ Agent workspace: Modern layout ]
+
+**To disconnect a participant**
+
+1. Choose the participants icon next to the customer's name.  
+![The Participants list in the Modern layout of the agent workspace, seen by the second agent, with the customer and the first agent marked 1 and 2.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-chat-participants-agent-workspace-modern.png)
+
+1. Choose the red X next to the participant.
+
+**To transfer a multi-party chat**
+
+1. Choose **Transfer**.
+
+1. Choose an agent or queue, and then choose **Transfer**.
+
+**To leave the chat**
++ Choose **End chat**.
+
+------
+
+In the participants image, 1 marks the customer and 2 marks the agent who added the second agent to the chat.

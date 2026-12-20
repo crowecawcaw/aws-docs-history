@@ -38,3 +38,5 @@ Signing out an agent ends the agent's session entirely. The agent is removed fro
 + Users with the **Analytics and Optimization** - **Force Logout** permission still see Offline agents on the dashboard, so they can sign those agents out.
 + When an agent logs in and stays Offline, the **Agent duration** metric shows the time since their last login until they change their status in the Contact Control Panel (CCP).
 + For Connect Customer Global Resiliency (ACGR) without global routing, the sign-out applies to the current Region only and does not carry over to the other Region, the same as other dashboard actions which are Regional. With ACGR with global routing, the agent is signed out of both Regions.
++ In a Single Sign-On (SSO) scenario, if agents are automatically logged out due to session timeout, or if they simply close the browser without choosing the **Logout** button, the report does not register those logout events. The report only captures explicit logout actions that the user performs.
++ Amazon Connect immediately signs agents out of the CCP and Agent workspace without a warning message.

@@ -48,7 +48,7 @@ You can use this block in the following [flow types](create-contact-flow.md#cont
 | Customer queue flow | Yes | 
 | Customer hold flow | No | 
 | Customer whisper flow | No | 
-| Outbound whisper flow | No | 
+| Outbound whisper flow | Yes (Transfer to callback only) | 
 | Agent hold flow | No | 
 | Agent whisper flow | No | 
 | Transfer to agent flow | Yes | 
@@ -142,6 +142,8 @@ Use this configuration tab to transfer the contact to a queue. There are two pos
 
 Use this configuration tab to schedule callbacks for contacts at later time. The following image shows a **Properties** page that is configured for scheduling callbacks. 
 
+In an outbound whisper flow, only this tab is available. It schedules a callback to the dialed number, for example when voicemail is detected. Follow this block with [Disconnect / hang up](disconnect-hang-up.md) to end the current call. The callback runs the callback queue's outbound whisper flow. Make sure that flow doesn't schedule another callback.
+
 ![The properties page of the Transfer to queue block, the Transfer to Callback tab.](https://docs.aws.amazon.com/connect/latest/adminguide/images/transfer-to-queue-properties-callback.png)
 
 
@@ -153,7 +155,7 @@ We strongly recommend that you double-check the number entered in **Maximum numb
 + **Minimum time between attempts**: If the customer doesn't answer the phone, this is how long to wait until trying again.
 + **Set working queue**: You can transfer a callback queue to a different queue. This is useful if you set up a special queue just for callbacks. You can then view that queue to see how many customers are waiting for callbacks.
 **Tip**  
-If you want to specify the **Set working queue** property, you need to add a **Set customer callback number** block before this block.
+If you want to specify the **Set working queue** property, you need to add a **Set customer callback number** block before this block. This isn't needed in an outbound whisper flow.
 
   If you don't set a working queue, Connect Customer uses the queue that was set previously in the flow.
 + **Set creation flow**: Use the dropdown menu to select the flow to be run when a callback contact is created. 

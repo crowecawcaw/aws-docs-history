@@ -291,13 +291,14 @@ The engine reads common written formats as natural speech. Most times, you don't
 | Large numbers | 1,234,567 | "one million two hundred thirty-four thousand..." | 
 | Phone numbers | (415) 555-1212 | Natural phone number pacing | 
 | Email addresses | user@example.com | "user at example dot com" | 
-| Dates | 04/20/2025 | Locale-appropriate date reading | 
+| Dates | 2025-04-20 | Locale-appropriate date reading | 
 | Times | 7:00 PM | "seven PM" | 
 | Acronyms | NASA, USA | Spoken as expected | 
 | Percentages | 12% | "twelve percent" | 
 
 **Tip**  
-Email addresses read well in written form. You can also instruct your agent to output the spoken form directly (for example, "user at example dot com") if you want precise control.
+Email addresses read well in written form. You can also instruct your agent to output the spoken form directly (for example, "user at example dot com") if you want precise control.  
+For dates, use ISO 8601 format (`YYYY-MM-DD`). Formats such as `04/05/2025` are ambiguous because they represent different dates in different locales.
 
 ### Speech control tags
 <a name="agentic-voice-tts-speech-control-tags"></a>

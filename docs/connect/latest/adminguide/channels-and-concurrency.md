@@ -18,7 +18,7 @@ Connect Customer can sometimes offer the same contact to more than one agent. In
 
 For a detailed example of how Connect Customer routes contacts when cross-channel concurrency is set up, see [Example of how a contact is routed with cross-channel concurrency](routing-profiles.md#example-routing-concurrency). 
 
-To learn more about what the agent experiences in the Contact Control Panel when handling multiple chats, see [Use the Contact Control Panel (CCP) in Connect Customer to chat with contacts](chat-with-connect-contacts.md).
+To learn more about what the agent experiences in the Contact Control Panel when handling multiple chats, see [Handle a chat](chat-with-connect-contacts.md).
 
 ## Workload-type concurrency
 <a name="workload-type-concurrency"></a>

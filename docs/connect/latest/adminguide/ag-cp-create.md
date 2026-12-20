@@ -2,21 +2,60 @@
 
 # Create a new customer profile in the Connect Customer agent workspace
 
-Let's say you're on a chat and there's no customer profile for the contact. You can create a new customer profile for them.
+If no profile matches the contact, create one.
 
-1. Choose **Create profile**.   
-![The Customer profile tab, the create profile option.](https://docs.aws.amazon.com/connect/latest/adminguide/images/customer-profiles-no-profiles-found.png)
+------
+#### [ Agent workspace: legacy layout ]
 
-1. Choose **This is the current connected customer**. This tells Connect Customer to link the customer profile to the contact ID for the current customer.
+**To create a customer profile**
 
-   If you don't select this check box, the profile isn't associated with the current contact. This is useful when a contact is calling from someone else's number.
+1. Choose **Create profile**.  
+![A search with no results during a chat with Martha Rivera in the legacy layout of the agent workspace, with the Create profile button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-not-found-agent-workspace-original.png)
 
-   Enter information in the required boxes, and then choose **Save**.
-**Tip**  
-Agents can use any of these customer Identifiers in the agent workspace to find the profile that belongs to the customer on the interaction.  
-![The create profile page, the check box for This is the current connected customer.](https://docs.aws.amazon.com/connect/latest/adminguide/images/customer-profiles-create-profile-detail.png)
+1. Select **This is the current connected customer** to link the profile to this contact. Clear it if the caller is using someone else's phone.  
+![The Create profile form in the legacy layout of the agent workspace, with This is the current connected customer selected.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-create-form-agent-workspace-original.png)
 
-1. You'll receive a verification page that the contact has been created.  
-![A message that the profile saved successfully.](https://docs.aws.amazon.com/connect/latest/adminguide/images/customer-profiles-create-profile-success.png)
+1. Enter the customer's information. Only **First name** is required.
 
-1. You can continue the conversation with the customer.
+   You and other agents can find the profile later by the identifiers you enter, such as the phone number or account number.
+
+1. Choose **Save**. A message confirms that the profile was saved.  
+![The new Martha Rivera profile in the legacy layout of the agent workspace, marked Associated.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-create-success-agent-workspace-original.png)
+
+------
+#### [ Agent workspace: Classic layout ]
+
+**To create a customer profile**
+
+1. Choose **Create profile**.  
+![A search with no results during a chat with Martha Rivera in the Classic layout of the agent workspace, with the Create profile button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-not-found-agent-workspace-classic.png)
+
+1. Select **This is the current connected customer** to link the profile to this contact. Clear it if the caller is using someone else's phone.  
+![The Create profile form in the Classic layout of the agent workspace, with This is the current connected customer selected.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-create-form-agent-workspace-classic.png)
+
+1. Enter the customer's information. Only **First name** is required.
+
+   You and other agents can find the profile later by the identifiers you enter, such as the phone number or account number.
+
+1. Choose **Save**. A message confirms that the profile was saved.  
+![The Profile saved successfully message in the Classic layout of the agent workspace, with the new profile marked Associated.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-create-success-agent-workspace-classic.png)
+
+------
+#### [ Agent workspace: Modern layout ]
+
+**To create a customer profile**
+
+1. Choose **Create profile**.  
+![A search with no results during a chat with Martha Rivera in the Modern layout of the agent workspace, with the Create profile button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-not-found-agent-workspace-modern.png)
+
+1. Select **This is the current connected customer** to link the profile to this contact. Clear it if the caller is using someone else's phone.  
+![The Create profile form in the Modern layout of the agent workspace, with This is the current connected customer selected.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-create-form-agent-workspace-modern.png)
+
+1. Enter the customer's information. Only **First name** is required.
+
+   You and other agents can find the profile later by the identifiers you enter, such as the phone number or account number.
+
+1. Choose **Save**. A message confirms that the profile was saved.  
+![The Profile saved successfully message in the Modern layout of the agent workspace, with the new profile marked Associated.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-create-success-agent-workspace-modern.png)
+
+------

@@ -2,11 +2,11 @@
 
 # Deploy the Connect Customer browser extension
 
-The Connect Customer browser extension reports the URL of each browser window to the Connect Customer Client Application so that URL rules configured in your flow block can be evaluated. Without the extension, URLs are not reported and URL rules cannot match, so browser pages that should be redacted by URL might appear in the recording. Window title rules do not depend on the extension; they match on native window titles and work without the extension installed.
+The Connect Customer browser extension reports the URL of each browser window to the Amazon Connect Customer Client Application so that URL rules configured in your flow block can be evaluated. Without the extension, URLs are not reported and URL rules cannot match, so browser pages that should be redacted by URL might appear in the recording. Window title rules do not depend on the extension; they match on native window titles and work without the extension installed.
 
 If any of your flow blocks use URL rules, install the extension on every browser that agents use during recorded contacts. The extension is distributed by AWS and installed on agent workstations through your browser's enterprise extension policy. It is not published to the Chrome Web Store or Firefox Add-ons.
 
-For an overview of rule-based redaction, see [Rule-based redaction for screen recordings](rule-based-redaction-screen-recording.md).
+For an overview of policy-based redaction, see [Policy-based redaction for screen recordings](rule-based-redaction-screen-recording.md).
 
 **Topics**
 + [Supported browsers](#extension-supported-browsers)
@@ -21,7 +21,7 @@ For an overview of rule-based redaction, see [Rule-based redaction for screen re
 ## Supported browsers
 <a name="extension-supported-browsers"></a>
 
-Rule-based redaction supports the following browsers. Use any combination of these browsers on agent workstations.
+Policy-based redaction supports the following browsers. Use any combination of these browsers on agent workstations.
 
 
 | Browser | Minimum version | 
@@ -30,12 +30,12 @@ Rule-based redaction supports the following browsers. Use any combination of the
 | Microsoft Edge (Chromium-based) | 120 | 
 | Mozilla Firefox | 120 | 
 
-Browsers other than Chrome, Edge, and Firefox do not report URLs to the Connect Customer Client Application, so URL rules cannot match pages in those browsers. You can still cover windows in those browsers by adding window title rules to your flow block.
+Browsers other than Chrome, Edge, and Firefox do not report URLs to the Amazon Connect Customer Client Application, so URL rules cannot match pages in those browsers. You can still cover windows in those browsers by adding window title rules to your flow block.
 
 ## Prerequisites
 <a name="extension-prerequisites"></a>
 + Supported browser and version from the preceding table.
-+ Connect Customer Client Application version 3.0.2 or later. See [Connect Customer Client Application](amazon-connect-client-app.md).
++ Amazon Connect Customer Client Application version 3.0.2 or later. See [Amazon Connect Customer Client Application](amazon-connect-client-app.md).
 + (Optional) An enterprise deployment tool that can push browser extension policies to specific users, such as Microsoft Group Policy Preferences (User Configuration), Microsoft Intune, Jamf Pro, or Google Chrome Browser Cloud Management. The extension is deployed at user scope.
 + Outbound HTTPS access from each agent workstation to the extension update URL listed in the next section.
 
@@ -247,11 +247,11 @@ If you deploy through the Windows registry, change the `installation_mode` value
 ### Effect on recordings after removal
 <a name="extension-remove-effect"></a>
 
-After the extension is removed or blocked, contacts handled by those agents are recorded without redaction applied. The contact records flag these recordings as unredacted. If rule-based redaction is required for compliance, route contacts only to agents whose security profile and browser still have the extension deployed.
+After the extension is removed or blocked, contacts handled by those agents are recorded without redaction applied. The contact records flag these recordings as unredacted. If policy-based redaction is required for compliance, route contacts only to agents whose security profile and browser still have the extension deployed.
 
 ## What happens if the extension is disabled during a contact
 <a name="extension-disabled-during-contact"></a>
 
-If the extension is uninstalled or disabled while a recorded contact is active, browser URLs stop being reported to the Connect Customer Client Application for the remainder of the contact. URL rules can no longer match, and browser pages that should be redacted by URL might appear in the recording. Window title rules continue to match as normal.
+If the extension is uninstalled or disabled while a recorded contact is active, browser URLs stop being reported to the Amazon Connect Customer Client Application for the remainder of the contact. URL rules can no longer match, and browser pages that should be redacted by URL might appear in the recording. Window title rules continue to match as normal.
 
 To restore redaction for new contacts, reinstall or re-enable the extension before the next contact begins.

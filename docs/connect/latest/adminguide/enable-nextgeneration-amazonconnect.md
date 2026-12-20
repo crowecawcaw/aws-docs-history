@@ -49,6 +49,9 @@ The following features are only available in Connect Customer. They are not incl
 + Queue management
   + [Contact estimated wait time](get-queue-metrics.md#get-metrics-tips)
   + [Customer-first callbacks](customer-first-cb.md) — dials the customer first and only offers the callback to an agent if the customer answers the call
++ Outbound calling
+  + [Answering machine detection on agent-initiated outbound calls and agent-first callbacks](outbound-call-amd.md)
+  + Agent whisper after answering machine detection
 + [Conversational analytics](analyze-conversations.md)
   + Voice automated interaction conversational analytics in real-time
   + Email conversational analytics, including:
@@ -65,6 +68,7 @@ The following features are only available in Connect Customer. They are not incl
   + AI agent performance evaluations
 + [Flow designer analytics](monitor-flow-performance.md)
 + [Custom metrics in dashboards and APIs](custom-metrics-topic.md) — build tailored views of contact center performance
++ [Live screen monitoring](live-screen-monitoring.md) — monitor an agent's screen in real time during a contact
 + Automatic form population in step-by-step guides
   + [Using AI agents](autofill-guides.md)
   + [Using conversational analytics](integrate-views-conversational-analytics.md)

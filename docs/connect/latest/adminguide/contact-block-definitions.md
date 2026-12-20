@@ -12,10 +12,10 @@ The following table lists all available flow blocks that you can use. Choose any
 |  [Connect assistant](connect-assistant-block.md) | Associates an AI agents domain to a contact to enable real-time recommendations. | 
 |  [Agentic CX](agentic-cx-block.md) | Connects a contact to an Agentic CX Designer application. The block passes context variables into the application and routes the contact based on the exit condition the application returns. | 
 | [Authenticate Customer](authenticate-customer.md)  | Enables the customer to authenticate by using Amazon Cognito and Connect Customer Customer Profiles. | 
-| [Call phone number](call-phone-number.md)  | Initiates an outbound call from an outbound whisper flow. | 
+| [Call phone number](call-phone-number.md)  | Initiates an outbound call from an outbound whisper flow, and can configure answering machine detection. | 
 | [Cases](cases-block.md)  | Gets, updates, and creates cases.  | 
 | [Change routing priority / age](change-routing-priority.md)  | Changes the priority of the contact in queue. You might want to do this, for example, based on the contact's issue or other variable. | 
-| [Check call progress](check-call-progress.md)  | Engages with the output provided by an answering machine, and provides branches to route the contact accordingly. This block works with outbound campaigns only. | 
+| [Check call progress](check-call-progress.md)  | Engages with the output provided by an answering machine, and provides branches to route the contact accordingly. | 
 | [Check contact attributes](check-contact-attributes.md)  | Checks the values of contact attributes. | 
 |  [Check hours of operation](check-hours-of-operation.md) | Checks whether the contact is occurring within or outside of the hours of operation defined for the queue. | 
 |  [Check queue status](check-queue-status.md)  | Checks the status of the queue based on specified conditions. | 
@@ -67,4 +67,5 @@ The following table lists all available flow blocks that you can use. Choose any
 |  [Transfer to flow](transfer-to-flow.md) | Transfers the customer to another flow. | 
 |  [Transfer to phone number](transfer-to-phone-number.md) | Transfers the customer to a phone number external to your instance. | 
 |  [Transfer to queue](transfer-to-queue.md)  | In most flows, this block ends the current flow and places the customer in queue. When used in a customer queue flow, this block transfers a contact already in a queue to another queue. | 
+|  [Transfer to voicemail](transfer-to-voicemail.md)  | Plays a greeting, records the caller's message, and delivers the recording to your agents as a voicemail task. | 
 |  [Wait](wait.md) | Pauses the flow. | 

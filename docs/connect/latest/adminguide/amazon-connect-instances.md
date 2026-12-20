@@ -125,7 +125,18 @@ For voice artifacts (analysis files and redacted audio), conversational analytic
 The event bus, rule, IAM role, and event integrations are shared by all instances in the account and Region. If you already created them manually, or one of them already exists, Connect Customer reuses it as is and doesn't update or replace it. The IAM role can publish events only to the `connect-cases-to-customer-profiles` event bus in the same Region, and only EventBridge (`events.amazonaws.com`) can assume it.  
 To create these resources, the IAM principal that creates the instance needs additional permissions. For more information, see [Enable Cases when you create an instance](required-permissions-iam-cases.md#instance-creation-cases-iam). If a permission is missing, the instance is still created, and the console shows which step failed. You can finish setting up Cases from the instance's **Cases** page.
 
-**Review and copy the location of the S3 bucket, flow logs, and whether you want to enable Customer Profiles and Cases.**
+**By default, Connect Customer enables AI agents.** When **Enable AI Agents** is selected, Connect Customer creates an AI agents domain named `amazon-connect-{{instance-alias}}` and associates it with your instance. By default, the domain is encrypted with an AWS owned key. To skip AI agents, clear **Enable AI Agents**. You can add a domain later from the instance's **AI Agents** page. For more information, see [Initial set-up for AI agents](ai-agent-initial-setup.md).
+
+You can change the domain name and its encryption under **Customize data storage (advanced)**, in the **AI Agents** section:
++ **Domain name**: Enter a friendly name, such as your organization name.
++ **Enable encryption**: Choose a customer managed key in the same AWS account and Region as the instance. To use an AWS owned key, clear **Enable encryption**. For the key policy that the domain needs, see [(Optional) Create AWS KMS keys to encrypt the domain and the content](ai-agent-initial-setup.md#enable-awsmanagedkey-ai-agents).
+
+Connect Customer adds the inline policy `AmazonLexV2QinConnectPolicy{{instance-id}}` to the Amazon Lex V2 service-linked role `AWSServiceRoleForLexV2Bots_AmazonConnect_{{account-id}}`. This policy lets Amazon Lex bots access the domain. If the domain uses a customer managed key, Connect Customer also adds `AmazonLexV2QinConnectKmsCMKPolicy{{instance-id}}` so the role can use that key. If the service-linked role already exists, Connect Customer reuses it.
+
+**Note**  
+To create the domain, the IAM principal that creates the instance needs additional permissions. For more information, see [Connect Customer console home page](security-iam-amazon-connect-permissions.md#console-home-page-permissions). If a permission is missing, the instance is still created, and the console shows which step failed. If the domain is created but can't be associated with the instance, the console deletes it. You can finish setting up AI agents from the instance's **AI Agents** page, and domains can be added from the AWS Console. For more information, see [Step 1: Create a domain](ai-agent-initial-setup.md#enable-ai-agents-step1).
+
+**Review and copy the location of the S3 bucket, flow logs, and whether you want to enable Customer Profiles, Cases, and AI agents.**
 
 1. If desired, copy the location of the S3 bucket where your data encryption is stored, and the location of the flow logs in CloudWatch.
 
@@ -139,6 +150,8 @@ To create these resources, the IAM principal that creates the instance needs add
 1. Review the configuration choices. Remember that you cannot change the identity management options after you create the instance.
 
 1. If you enabled Cases, review the **Cases** section. It lists the resources that Connect Customer creates or reuses: the Cases domain, the Cases event integration, and, if Customer Profiles is enabled, the dedicated event bus, forwarding rule, EventBridge delivery role, and Customer Profiles integration. After the instance is created, this section shows the ARNs of these resources, which you can copy.
+
+1. If you enabled AI agents, review the **AI Agents** section. It shows whether AI agents are enabled, the name of the domain that Connect Customer creates, and the key that encrypts it.
 
 1. (Optional) To change any of the configuration options, choose **Edit**.
 

@@ -25,9 +25,11 @@ This topic lists the AWS Regions where Connect Customer features are available.
 + [Agentic CX Designer](#agentic-cx_region)
 + [Global Resiliency availability by Region](#gr_region)
 + [In-app, web, and video calling capabilities](#inapp_region)
++ [Live screen monitoring](#livescreenmonitoring_region)
 + [Live media streaming](#livemediastreaming_region)
 + [Outbound Campaigns availability by Region](#campaigns_region)
 + [Tasks](#tasks_region)
++ [Voicemail](#voicemail_region)
 + [Voice ID availability by Region](#voiceid_region)
 
 ## Connect Customer availability by Region
@@ -334,6 +336,20 @@ Agentic CX Designer, and the [Agentic CX](agentic-cx-block.md) block that connec
 + Europe (London)
 + AWS GovCloud (US-West)
 
+## Live screen monitoring
+<a name="livescreenmonitoring_region"></a>
++ US East (N. Virginia)
++ US West (Oregon)
++ Africa (Cape Town)
++ Asia Pacific (Seoul)
++ Asia Pacific (Singapore)
++ Asia Pacific (Sydney)
++ Asia Pacific (Tokyo)
++ Canada (Central)
++ Europe (Frankfurt)
++ Europe (London)
++ AWS GovCloud (US-West)
+
 ## Live media streaming
 <a name="livemediastreaming_region"></a>
 + US East (N. Virginia)
@@ -391,6 +407,11 @@ The phone numbers that outbound campaigns can call are based on the AWS Region w
 + Europe (Frankfurt)
 + Europe (London)
 +  AWS GovCloud (US-West)
+
+## Voicemail
+<a name="voicemail_region"></a>
+
+Voicemail is available in the Regions where tasks are available, except AWS GovCloud (US-West). For more information, see [Tasks](#tasks_region).
 
 ## Voice ID availability by Region
 <a name="voiceid_region"></a>

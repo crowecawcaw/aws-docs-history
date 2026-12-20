@@ -84,7 +84,7 @@ Segment attributes are a set of system defined key-value pairs stored on individ
 
 | Attribute | Description | Allowed values | Type | JSONPath Reference | 
 | --- | --- | --- | --- | --- | 
-| connect:Subtype | Represents the subtype of the channel used for the contact. |  +  "connect:SMS" <br />+  "connect:WebRTC" <br />+  "connect:Guide" <br />+  "connect:Apple" <br />+  "connect:WhatsApp" <br />+  "connect:ExternalAudio" <br />+  "connect:Chat" <br />+  "connect:Telephony" <br />+  "connect:Task" <br />+  "connect:Email" <br />+  "connect:Assistant"   | ValueString | $.SegmentAttributes['connect:Subtype'] | 
+| connect:Subtype | Represents the subtype of the channel used for the contact. |  +  "connect:SMS" <br />+  "connect:WebRTC" <br />+  "connect:Guide" <br />+  "connect:Apple" <br />+  "connect:WhatsApp" <br />+  "connect:ExternalAudio" <br />+  "connect:Chat" <br />+  "connect:Telephony" <br />+  "connect:Task" <br />+  "connect:Email" <br />+  "connect:Assistant" <br />+  "connect:Voicemail"   | ValueString | $.SegmentAttributes['connect:Subtype'] | 
 | connect:Direction | Represents the direction of the contact. For example, inbound or outbound. |  +  "INBOUND" <br />+  "OUTBOUND"   | ValueString | $.SegmentAttributes['connect:Direction'] | 
 | connect:BlockReasonHeader | Provides access to the 603\+ Network Blocked information. | Redress header, for example: `SIP; cause=603; text=\"v=analytics1;url=https://carrier-example.com/redress;tel=+18005551234;email=support@carrier-example.com;id=block-12345\"; location=LN"` | ValueString | $.SegmentAttributes['connect:BlockReasonHeader'] | 
 | connect:CreatedByUser | Represents the user's ARN who created the task. |  | ValueString | $.SegmentAttributes['connect:CreatedByUser'] | 
@@ -353,7 +353,7 @@ Flow attributes are like a type user-defined attribute, however, they are restri
 
 Flow attributes are useful in situations where you don't want to persist the data throughout the contact, such as when you need to use sensitive information like the customer's credit card number to do a Lambda data dip.
 + Flow attributes are temporary variables stored locally and only used in the flow. They aren't visible anywhere outside the flow, not even when the contact is transferred to another flow. 
-+ They can be up to 64 KB.
++ They can be up to 128 KB.
 + They aren't passed to a Lambda unless they are explicitly configured as parameters: in the **Invoke AWS Lambda function** block, choose **Add a parameter**. 
 + They aren't passed to modules. You can set a flow attribute within a module, but it won't be passed out of the module.
 + They don't appear in the contact record. 
@@ -447,7 +447,7 @@ Attributes returned when using the List action in a Data Table block to retrieve
 + The list returns complete records (all attributes), not just selected ones.
 + If no matching records are found, the primaryKeyGroups array will be empty.
 + When no primary key group is configured, the entire table is loaded and results are accessible under a "default" group name: `$.DataTableList.ResultData.primaryKeyGroups.default[index]`.
-+ The List namespace has a maximum data limit of 64 KB.
++ The List namespace has a maximum data limit of 128 KB.
 + When accessing array elements in flow blocks, use backticks to wrap the JSONPath reference: ``$.DataTableList.ResultData.primaryKeyGroups.<GroupName>[index]``
 
 

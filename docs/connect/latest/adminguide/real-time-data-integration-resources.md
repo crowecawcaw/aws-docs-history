@@ -5,7 +5,7 @@
 Deploy the template that includes the account and case guide, in the AWS account and Region of your Connect Customer instance. Launch Stack installs the latest 1.x template version; the stack's `TemplateVersion` output shows which. The stack creates:
 + The gateway, with its Salesforce target and token refresh function, and its registration with your instance
 + Change alerts, a health dashboard, and four alarms
-+ The account and case guide: an inbound flow, a guide flow, nine flow modules, and, in two nested stacks, 15 views and 12 more flow modules: Create a case with details, seven data modules, and the guide's four step modules
++ The account and case guide: an inbound flow, a guide flow, 11 flow modules, and, in two nested stacks, 18 views and 15 more flow modules: Create a case with details, 10 data modules, and the guide's four step modules
 + With **Wrap-up flow and form** set to `Enabled`, the wrap-up flow and two more views
 + An AI self-service flow, which receives no contacts until you route contacts to it, with a knowledge agent, an account agent, and an agent assist AI agent
 
@@ -148,7 +148,7 @@ For other messages, see [Deploying and updating the stack](real-time-data-integr
 
 1. To have your next attempt keep what the stack created and retry from the failure, choose **Preserve successfully provisioned resources** before you create the stack; see *Retry a failed stack without deleting it* in [Deploying and updating the stack](real-time-data-integration-troubleshoot.md#real-time-data-integration-troubleshoot-deploy).
 
-1. A failed update, for example to a new template version, rolls the stack back to `UPDATE_ROLLBACK_COMPLETE`, and the stack keeps working as it did before the update. Find the first `UPDATE_FAILED` event on the **Events** tab, fix the cause, and update again. If the stack shows `UPDATE_ROLLBACK_FAILED`, the rollback itself failed: fix the cause the events name, then choose **Stack actions**, **Continue update rollback**. See [Continue rolling back an update](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html).
+1. A failed update, for example to a new template version, rolls the stack back to `UPDATE_ROLLBACK_COMPLETE`. A rollback that reverts the gateway can leave the gateway's audience at its placeholder. If the `VerifyAudience` output then prints `pending-gateway-id`, reset the audience as in [Deploying and updating the stack](real-time-data-integration-troubleshoot.md#real-time-data-integration-troubleshoot-deploy). Find the first `UPDATE_FAILED` event on the **Events** tab, fix the cause, and update again. If the stack shows `UPDATE_ROLLBACK_FAILED`, the rollback itself failed: fix the cause the events name, then choose **Stack actions**, **Continue update rollback**. See [Continue rolling back an update](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-continueupdaterollback.html).
 
 **To check the stack**
 

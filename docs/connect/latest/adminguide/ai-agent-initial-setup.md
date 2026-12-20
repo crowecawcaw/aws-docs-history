@@ -4,6 +4,9 @@
 
 
 
+**Note**  
+Connect Customer creates an AI agents domain by default when you create an instance. For more information, see [Step 4: Data storage](amazon-connect-instances.md#get-started-data-storage). If your instance already has a domain, see [Step 3: Create an integration (knowledge base)](#enable-ai-agents-step-3).
+
 To start using AI agents, you first need to create a domain. As part of this process you can also optionally: 
 + Create an encryption key to encrypt the excerpts that are provided in the recommendations to the agent.
 + Create a knowledge base using external data.
@@ -97,6 +100,9 @@ For information about how to change a key policy, see [Changing a key policy](ht
 <a name="enable-ai-agents-step1"></a>
 
 The following steps explain how to add a domain to a Connect Customer instance, and how to add an integration to the domain. To complete these steps, you must have an instance without a domain. 
+
+**Note**  
+If you selected **Enable AI Agents** when you created the instance, the instance already has a domain. Skip Step 1 and Step 2 and go to [Step 3: Create an integration (knowledge base)](#enable-ai-agents-step-3).
 
 1. Open the Connect Customer console at [https://console.aws.amazon.com/connect/](https://console.aws.amazon.com/connect/).
 

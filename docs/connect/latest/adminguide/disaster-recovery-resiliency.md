@@ -28,7 +28,7 @@ The following diagram illustrates this process:
 
 1. Callers reach your contact center using carriers that operate across multiple AZs at all times.
 
-1.  [RespOrg](https://en.wikipedia.org/wiki/RespOrg) routes US toll-free traffic across multiple carriers in an active-active fashion.
+1. The responsible organization (RespOrg), the entity that manages routing for a toll-free number, routes US toll-free traffic across multiple carriers in an active-active fashion.
 
 1. Outbound calling is load balanced across multiple telephony providers.
 

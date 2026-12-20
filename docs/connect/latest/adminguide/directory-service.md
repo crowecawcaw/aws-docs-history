@@ -9,6 +9,9 @@ The following Directory Service directories are supported in Connect Customer:
 + [Active Directory Connector](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_ad_connector.html)—AD Connector is a directory gateway you can use to redirect directory requests to your on-premises Microsoft Active Directory. 
 + [Simple Active Directory](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_simple_ad.html)—Simple AD is a standalone managed directory that is powered by a Samba 4 Active Directory compatible server.
 
+**Note**  
+To add a directory user on the **Add new users** page in Connect Customer, make sure that the user has a last name in the directory. Only directory users with a last name appear in the list of users that you can add.
+
 You cannot change the identity option you select after you create the instance. If you decide to change the directory you selected, you can delete the instance and create a new one. When you delete an instance, you lose all configuration settings and metrics data for it.
 
 There is no additional charge for using an existing or a proprietary directory in Connect Customer. For information about the costs associated with using Directory Service, see [Directory Service Pricing Overview](https://aws.amazon.com/directoryservice/pricing/).

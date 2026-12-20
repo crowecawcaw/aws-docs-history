@@ -1,83 +1,250 @@
 
 
-# Use the Contact Control Panel (CCP) in Connect Customer to chat with contacts
+# Handle a chat
 
-When you set your status in the CCP to **Available**, Connect Customer delivers calls or chats to you, based on the settings in your [routing profile](routing-profiles.md). An administrator can specify that up to 10 chat conversations can be routed to you at the same time. 
+When your status is **Available**, Connect Customer delivers chats to you based on your [routing profile](routing-profiles.md). You can receive up to 10 chats at once, depending on your routing profile.
 
-You can't initiate chat conversations from the CCP.
+You can't start a chat from the Contact Control Panel (CCP) or agent workspace. If your administrator turned on auto-accept for chat, chats connect automatically.
 
-**Note**  
-IT Administrators: To enable customers and agents to send attachments, such as files, through the chat interface, see [Enable attachments in your CCP so customers and agents can share and upload files](enable-attachments.md).
+------
+#### [ CCP ]
 
-When a chat contact arrives, here's how you are notified:
+**To accept a chat**
 
-1. If you enabled notifications in your browser, you'll get a pop-up notification at the bottom of your screen, like this:   
-![A browser notification of incoming chat.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chat-notify.png)
+1. If you're on another tab, such as the phone tab, choose the chat tab. A red alert icon on the chat tab marks a new chat.  
+![The phone tab of the CCP, with a red alert icon on the chat tab for a new chat.](https://docs.aws.amazon.com/connect/latest/adminguide/images/incoming-chat-banner-ccp.png)
 
-1. If you're on the chat tab, the page displays the name of the contact and a button for you to connect to the chat.  
-![The CCP, the incoming chat notification, the accept chat button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/incoming-chat-ccp.png)
+1. Choose **Accept chat**. You have 20 seconds to accept or reject the chat.  
+![An incoming chat in the CCP, with the Accept chat and Reject chat buttons.](https://docs.aws.amazon.com/connect/latest/adminguide/images/incoming-chat-ccp.png)
 
-1. If you're on the phone tab, a banner displays the name of the contact and a button for you to connect to the chat.  
-![The CCP, a banner displays incoming chat.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chat-incoming-banner.png)
+1. Review the transcript. It shows what the customer typed before you joined, and what a bot or another agent entered. In the following image, Nikki Wolf is the customer, BOT is the Amazon Lex bot, and Mary is the agent.  
+![A connected chat in the CCP, with the bot conversation before the agent joined.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chat-bot-handoff-ccp.png)
 
-1. You have 20 seconds to accept or reject a contact. If you're on a chat, and another comes in but you don't accept it, a tab appears indicating the chat was missed.  
-![The CCP, the missed chat tab.](https://docs.aws.amazon.com/connect/latest/adminguide/images/missed-chat-tab.png)
+If you turned on notifications in your browser, a notification also appears when a chat arrives.
 
-1. Choose **Accept chat** to connect to the contact. 
-**Note**  
-Chat conversations must be accepted manually. There's no auto-accept for these conversations.
+![A browser notification for an incoming chat.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chat-notify.png)
 
-1. You'll see the full transcript of what the contact has already typed. If applicable, you'll also see what a bot or another agent has entered. In the following image, **John** is the name of the customer, **BOT** is the Amazon Lex bot, and **Jane** is the name of the agent.   
-![The CCP, a connect chat, the transcript between customer and bot.](https://docs.aws.amazon.com/connect/latest/adminguide/images/ccp-chat-agent.png)
 
-## What do the timers at the top of the chat tabs mean?
+If you don't accept a chat in 20 seconds, its tab reads **Missed chat**.
+
+![A connected chat tab next to a Missed chat tab in the CCP.](https://docs.aws.amazon.com/connect/latest/adminguide/images/missed-chat-tab-ccp.png)
+
+
+------
+#### [ Agent workspace: legacy layout ]
+
+**To accept a chat**
+
+1. When a chat arrives, choose **Accept chat**. You have 20 seconds to accept or reject the chat. If you turned on notifications in your browser, a browser notification also appears.
+
+1. Review the transcript. It shows what the customer typed before you joined, and what a bot or another agent entered. In the following image, Nikki Wolf is the customer, BOT is the Amazon Lex bot, and Mary is the agent.  
+![A connected chat in the legacy layout of the agent workspace, with the bot conversation before the agent joined.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chat-bot-handoff-agent-workspace-original.png)
+
+If you don't accept a chat in 20 seconds, it shows as **Missed chat**.
+
+![A missed chat in the legacy layout of the agent workspace, below a connected chat in the contact list.](https://docs.aws.amazon.com/connect/latest/adminguide/images/missed-chat-tab-agent-workspace-original.png)
+
+
+------
+#### [ Agent workspace: Classic layout ]
+
+**To accept a chat**
+
+1. When a chat arrives, choose **Accept chat**. You have 20 seconds to accept or reject the chat. A notification with the same buttons also appears at the top of the page. If you turned on notifications in your browser, a browser notification also appears.  
+![An incoming chat in the Classic layout of the agent workspace, with the Accept chat and Reject chat buttons.](https://docs.aws.amazon.com/connect/latest/adminguide/images/incoming-chat-agent-workspace-classic.png)
+
+1. Review the transcript. It shows what the customer typed before you joined, and what a bot or another agent entered. In the following image, Nikki Wolf is the customer, BOT is the Amazon Lex bot, and Mary is the agent.  
+![A connected chat in the Classic layout of the agent workspace, with the bot conversation before the agent joined.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chat-bot-handoff-agent-workspace-classic.png)
+
+If you don't accept a chat in 20 seconds, it shows as **Missed chat**.
+
+![A missed chat in the Classic layout of the agent workspace, below a connected chat in the contact list.](https://docs.aws.amazon.com/connect/latest/adminguide/images/missed-chat-tab-agent-workspace-classic.png)
+
+
+------
+#### [ Agent workspace: Modern layout ]
+
+**To accept a chat**
+
+1. When a chat arrives, choose **Accept chat**. You have 20 seconds to accept or reject the chat. A notification with the same buttons also appears at the top of the page. If you turned on notifications in your browser, a browser notification also appears.  
+![An incoming chat in the Modern layout of the agent workspace, with the Accept chat and Reject chat buttons.](https://docs.aws.amazon.com/connect/latest/adminguide/images/incoming-chat-agent-workspace-modern.png)
+
+1. Review the transcript. It shows what the customer typed before you joined, and what a bot or another agent entered. In the following image, Nikki Wolf is the customer, BOT is the Amazon Lex bot, and Mary is the agent.  
+![A connected chat in the Modern layout of the agent workspace, with the bot conversation before the agent joined.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chat-bot-handoff-agent-workspace-modern.png)
+
+If you don't accept a chat in 20 seconds, it shows as **Missed chat**.
+
+![A missed chat in the Modern layout of the agent workspace, below a connected chat in the contact list.](https://docs.aws.amazon.com/connect/latest/adminguide/images/missed-chat-tab-agent-workspace-modern.png)
+
+
+------
+
+## Chat timers
 <a name="timer-in-chat-windows"></a>
 
-When you're in a chat conversation with a contact, you'll see two timers at the top of the chat tab. These timers tell you: 
-+ How long the contact has been connected to your contact center. This includes the time spent with the bot, if you're using one.
-+ How long since the last text was sent. This can be either from the customer to the agent, or from the agent to the customer. The timer is reset with texts message between the two. It is not reset with each consecutive text message sent from a participant.
+Two timers appear next to the customer's name on a connected chat:
 
-![The CCP, the timers at top of chat tabs.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chat-timers.png)
+1. How long the contact has been connected to your contact center. This includes time with a bot.
+
+1. How long since the last message between you and the customer. A message from the other side resets the timer. A second message in a row from the same side doesn't.
+
+------
+#### [ CCP ]
+
+![The two chat timers on a connected chat in the CCP, marked 1 and 2.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chat-timers-ccp.png)
 
 
-If you have multiple chat tabs open, an hour glass appears letting you know which ones are in an After Contact Work (ACW) state. The timer indicates how long the contact has been in ACW. 
+------
+#### [ Agent workspace: legacy layout ]
 
-![The CCP, the hour glass icon.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chat-acw.png)
+![The two chat timers on a connected chat in the legacy layout of the agent workspace, marked 1 and 2.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chat-timers-agent-workspace-original.png)
 
 
-## What happens to missed chats?
+------
+#### [ Agent workspace: Classic layout ]
+
+![The two chat timers on a connected chat in the Classic layout of the agent workspace, marked 1 and 2.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chat-timers-agent-workspace-classic.png)
+
+
+------
+#### [ Agent workspace: Modern layout ]
+
+![The two chat timers on a connected chat in the Modern layout of the agent workspace, marked 1 and 2.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chat-timers-agent-workspace-modern.png)
+
+
+------
+
+If you have more than one chat, an hourglass icon marks each chat in after contact work (ACW). Its timer shows how long the chat has been in ACW.
+
+------
+#### [ CCP ]
+
+![A chat in after contact work in the CCP, marked by the hourglass icon.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chat-three-contacts-acw-ccp.png)
+
+
+------
+#### [ Agent workspace: legacy layout ]
+
+![A chat in after contact work in the legacy layout of the agent workspace, marked by the hourglass icon.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chat-three-contacts-acw-agent-workspace-original.png)
+
+
+------
+#### [ Agent workspace: Classic layout ]
+
+![A chat in after contact work in the Classic layout of the agent workspace, marked by the hourglass icon.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chat-three-contacts-acw-agent-workspace-classic.png)
+
+
+------
+#### [ Agent workspace: Modern layout ]
+
+![A chat in after contact work in the Modern layout of the agent workspace, marked by the hourglass icon.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chat-three-contacts-acw-agent-workspace-modern.png)
+
+
+------
+
+## Missed chats
 <a name="missed-chats"></a>
 
-Let's say you take a break but forget to change your status in the CCP from **Available** to **Break**. Connect Customer tries to route a chat to you for 20 seconds. Keep in mind that your admin can't configure this amount of time. 
+If you leave your status set to **Available** while on break, Connect Customer tries to route each chat to you for 20 seconds. Your administrator can't change this limit.
 
-After 20 seconds, the contact is counted as [Agent non-response](metrics-definitions.md#agent-non-response) in the real-time metrics report and the historical metrics report.
+After 20 seconds, the contact counts as [Agent non-response](metrics-definitions.md#agent-non-response) in the real-time metrics report and the historical metrics report.
 
-When you return from break and choose the chat tab, you'll see the missed contacts and how long they've been there. Each contact occupies a slot. With all of your slots are occupied, Connect Customer won't route any more contacts to you. You must clear the missed contact so more contacts can be routed to you.
+Each missed contact occupies a slot. When all your slots are occupied, Connect Customer doesn't route more contacts to you. A missed contact blocks all channels until you close it.
 
-**Important**  
-If you're set up to handle contacts while already on another channel (for example, voice, chat, and task), you still must clear the missed contact before any other contacts on any other channel can be routed to you.
+------
+#### [ CCP ]
 
-![The CCP, a missed chat, the name of the agent who is logged in.](https://docs.aws.amazon.com/connect/latest/adminguide/images/missed-chat-name.png)
+**To close a missed chat**
 
+1. Choose the chat tab, and then choose the missed chat. The message "Cannot accept more contacts until this chat is closed." appears.
 
-You can clear the slots so that chats are routed to you again. For each missed contact, choose the banner, and then choose **Close contact**. 
+1. Choose **Close contact**.  
+![A missed chat in the CCP, with the Close contact button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/missed-chat-agent-name-ccp.png)
 
-## How to format messages
+------
+#### [ Agent workspace: legacy layout ]
+
+**To close a missed chat**
+
+1. In the contact list, choose the missed chat. The message "Cannot accept more contacts until this chat is closed." appears.
+
+1. Choose **Close contact**.  
+![A missed chat in the legacy layout of the agent workspace, with the Close contact button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/missed-chat-agent-workspace-original.png)
+
+------
+#### [ Agent workspace: Classic layout ]
+
+**To close a missed chat**
+
+1. In the contact list, choose the missed chat. The message "Cannot accept more contacts until this chat is closed." appears.
+
+1. Choose **Close contact**.  
+![A missed chat in the Classic layout of the agent workspace, with the Close contact button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/missed-chat-agent-workspace-classic.png)
+
+------
+#### [ Agent workspace: Modern layout ]
+
+**To close a missed chat**
+
+1. In the contact list, choose the missed chat. The message "Cannot accept more contacts until this chat is closed." appears.
+
+1. Choose **Close contact**.  
+![A missed chat in the Modern layout of the agent workspace, with the Close contact button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/missed-chat-agent-workspace-modern.png)
+
+------
+
+## Format chat messages
 <a name="format-chats"></a>
 
-When composing a chat message, you have the ability to format your message. With message formatting, you can add structure and clarity to your support messages. You can add the following formatting: 
+You can format chat messages:
 + Bold
 + Italic
 + Bulleted list
 + Numbered list
-+ Hyperlinks
++ Links
 + Emoji
 + Attachments
 
-To get started, highlight the text you want to format, and then select a the formatting options from the toolbar at the bottom of the chat window. You can see exactly what the message looks like before sending it.
+------
+#### [ CCP ]
 
-![The CCP, the formatting toolbar at the bottom of the chat window.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chat-rich-messaging-toolbar.png)
+**To format a message**
 
+1. Highlight the text you want to format.
 
-**Tip**  
-Developers: Enable this feature from the chat user interface. For instructions, see [Enable text formatting in Connect Customer for your customer's chat experience](enable-text-formatting-chat.md).
+1. Choose a formatting option on the toolbar above the message box. The message box shows how the message looks before you send it.  
+![The formatting toolbar above the message box in the CCP.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chat-rich-text-toolbar-ccp.png)
+
+------
+#### [ Agent workspace: legacy layout ]
+
+**To format a message**
+
+1. Highlight the text you want to format.
+
+1. Choose a formatting option on the toolbar above the message box. The message box shows how the message looks before you send it.  
+![The formatting toolbar above the message box in the legacy layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chat-rich-text-toolbar-agent-workspace-original.png)
+
+------
+#### [ Agent workspace: Classic layout ]
+
+**To format a message**
+
+1. Highlight the text you want to format.
+
+1. Choose a formatting option on the toolbar above the message box. The message box shows how the message looks before you send it.  
+![The formatting toolbar above the message box in the Classic layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chat-rich-text-toolbar-agent-workspace-classic.png)
+
+------
+#### [ Agent workspace: Modern layout ]
+
+**To format a message**
+
+1. Highlight the text you want to format.
+
+1. Choose a formatting option on the toolbar above the message box. The message box shows how the message looks before you send it.  
+![The formatting toolbar above the message box in the Modern layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chat-rich-text-toolbar-agent-workspace-modern.png)
+
+------
+
+Your administrator sets up attachments and message formatting. For more information, see [Enable attachments in your CCP so customers and agents can share and upload files](enable-attachments.md) and [Enable text formatting in Connect Customer for your customer's chat experience](enable-text-formatting-chat.md).

@@ -23,6 +23,9 @@ Each time your Connect AI agent brings in a collaborator, Connect Customer opens
 
 For external collaborators, trace data falls into two categories: required fields that the external agent must send, and encouraged fields that improve observability but are not enforced.
 
+**Note**  
+Connect Customer retains AI agent trace data for 24 months.
+
 ## Required trace data
 <a name="a2a-observability-required"></a>
 

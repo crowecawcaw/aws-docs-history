@@ -1,6 +1,6 @@
 
 
-# Review agent screen recordings in the Connect Customer Client Application
+# Review agent screen recordings in the Amazon Connect Customer Client Application
 
 Use screen recordings to identify areas for agent coaching (for example, long contact handle duration or non-compliance with business processes) by watching an agent's actions while they handle a call, chat, or task contact. 
 
@@ -10,21 +10,21 @@ The screen recording is synchronized with the voice recording and contact transc
 Screen recordings are only available for Completed contacts.
 
 **Topics**
-+ [Step 1: Assign permissions to review screen recordings in the Connect Customer Client Application](#assign-permissions-sr)
++ [Step 1: Assign permissions to review screen recordings in the Amazon Connect Customer Client Application](#assign-permissions-sr)
 + [Step 2: Review screen recordings](#review-sr-2)
 + [Watch in Picture-in-picture mode](#picture-in-picture)
 + [View a redacted screen recording](#view-redacted-screen-recording)
 
-## Step 1: Assign permissions to review screen recordings in the Connect Customer Client Application
+## Step 1: Assign permissions to review screen recordings in the Amazon Connect Customer Client Application
 <a name="assign-permissions-sr"></a>
 
 To allow users to review screen recordings, assign the following **Recordings and Transcripts** security profile permission: 
 + **Screen recording - Access**: Allows a user, such as a supervisor or Quality Assurance team member, to access and review screen recordings.
 **Important**  
-If rule-based redaction is not enabled, screen recording merges the screen recording video with the unredacted call recording file. If users have permission to view screen recordings, they can listen to the unredacted audio.  
-To overcome this, you can enable [rule-based redaction](rule-based-redaction-screen-recording.md) which merges the screen recording video with the redacted call recording (if enabled). You will have to update the permissions to choose which users get access to redacted and unredacted screen recording.
+If policy-based redaction is not enabled, screen recording merges the screen recording video with the unredacted call recording file. If users have permission to view screen recordings, they can listen to the unredacted audio.  
+To overcome this, you can enable [policy-based redaction](rule-based-redaction-screen-recording.md) which merges the screen recording video with the redacted call recording (if enabled). You will have to update the permissions to choose which users get access to redacted and unredacted screen recording.
 + **Screen recording - Enable download button**: Allows a user, such as a supervisor or Quality Assurance team member, to view a download button on the **Contact details** page to download screen recording videos.
-+ **Screen recording (redacted) - Access**: Allows a user, such as a supervisor or Quality Assurance team member, to open the **Contact details** page media player and view redacted screen recordings produced by [rule-based redaction](rule-based-redaction-screen-recording.md).
++ **Screen recording (redacted) - Access**: Allows a user, such as a supervisor or Quality Assurance team member, to open the **Contact details** page media player and view redacted screen recordings produced by [policy-based redaction](rule-based-redaction-screen-recording.md).
 + **Screen recording (redacted) - Enable download button**: Allows a user to view a download button on the **Contact details** page to download redacted screen recordings. Requires the **Screen recording (redacted) - Access** permission.
 
 For information about how to add more permissions to an existing security profile, see [Update security profiles in Connect Customer](update-security-profiles.md).
@@ -46,6 +46,8 @@ If you've added a custom attribute to your flows to indicate when screen recordi
 
 1. The **Recording** section contains a video player that displays the screen recording, as shown in the following image.  
 ![A screen recording.](https://docs.aws.amazon.com/connect/latest/adminguide/images/screen-recording-show-recording.png)
+
+   For a contact that a supervisor monitored with live screen monitoring, the recording timeline shows an **Observer** row. See [Review live screen monitoring recordings](review-lsm-recordings.md).
 **Important**  
 Screen recording playback in the **Contact details** page is not supported in the legacy `https://{{your-instance-alias}}/awsapps.com` domain. We recommend using the `https://{{your-instance-alias}}.my.connect.aws/` domain to play screen recordings. For more information, see [Update your Connect Customer domain](update-your-connect-domain.md) in this guide.
 
@@ -70,7 +72,7 @@ You might want to move the video elsewhere on your monitor while you watch it. F
 ## View a redacted screen recording
 <a name="view-redacted-screen-recording"></a>
 
-If a contact was recorded with [Rule-based redaction for screen recordings](rule-based-redaction-screen-recording.md) enabled, a separate redacted version of the recording is available. In a redacted recording, browser windows and application windows that match a redaction rule are masked, while the rest of the agent's screen is unchanged.
+If a contact was recorded with [Policy-based redaction for screen recordings](rule-based-redaction-screen-recording.md) enabled, a separate redacted version of the recording is available. In a redacted recording, browser windows and application windows that match a redaction rule are masked, while the rest of the agent's screen is unchanged.
 
 The **Contact details** page automatically determines which version to display based on your security profile permissions and whether redaction was enabled for the contact. There is no manual toggle. If you have both the redacted and unredacted access permissions and redaction was enabled for the contact, the page plays the redacted version.
 

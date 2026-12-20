@@ -2,11 +2,45 @@
 
 # Edit a case in Connect Customer
 
-To edit a case, the agent chooses **Edit** and **Save** to save any changes.
+You can edit a case only when its status isn't **Closed**. To edit a closed case, change its status first.
 
-You can edit a case only when it is not in a **Closed** status. If the case is **Closed**, you must update the status, then choose **Edit** to make your changes.
+------
+#### [ Agent workspace: legacy layout ]
 
-![A case in the Open status, ready for edit.](https://docs.aws.amazon.com/connect/latest/adminguide/images/cases-agent-application-edit.png)
+**To edit a case**
 
+1. If the case status is **Closed**, choose **Status: Closed**, and then choose another status, such as **Open**.  
+![The Status list of an open case in the legacy layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/case-edit-status-agent-workspace-original.png)
 
-![The page where an agent can edit a case.](https://docs.aws.amazon.com/connect/latest/adminguide/images/cases-agent-application-edit-template.png)
+1. Choose **Edit**.
+
+1. Make your changes, and then choose **Save**.  
+![The Edit case form with the Cancel and Save buttons in the legacy layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/case-edit-form-agent-workspace-original.png)
+
+------
+#### [ Agent workspace: Classic layout ]
+
+**To edit a case**
+
+1. If the case status is **Closed**, choose **Status: Closed**, and then choose another status, such as **Open**.  
+![The Status list of an open case in the Classic layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/case-edit-status-agent-workspace-classic.png)
+
+1. Choose **Edit**.
+
+1. Make your changes, and then choose **Save**.  
+![The Edit case form with the Cancel and Save buttons in the Classic layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/case-edit-form-agent-workspace-classic.png)
+
+------
+#### [ Agent workspace: Modern layout ]
+
+**To edit a case**
+
+1. If the case status is **Closed**, choose **Status: Closed**, and then choose another status, such as **Open**.  
+![The Status list of an open case in the Modern layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/case-edit-status-agent-workspace-modern.png)
+
+1. Choose **Edit**.
+
+1. Make your changes, and then choose **Save**.  
+![The Edit case form with the Cancel and Save buttons in the Modern layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/case-edit-form-agent-workspace-modern.png)
+
+------

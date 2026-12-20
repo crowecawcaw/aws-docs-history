@@ -26,7 +26,7 @@ The following example illustrates how previous and next contact IDs are mapped i
 ![Contact IDs are mapped when additional web, in-app, and video calling users are added.](https://docs.aws.amazon.com/connect/latest/adminguide/images/webrtc-diagram2.png)
 
 
-The following table summarizes the differences between the agent's experience using the Contact Control Panel (CCP) for three-party calls and multi-party calls. For more information about the agent's experience with multi-party conversations, see [Host multi-party calls](multi-party-calls.md) and [Host multi-party chats](multi-party-chat.md).
+The following table summarizes the differences between the agent's experience using the Contact Control Panel (CCP) for three-party calls and multi-party calls. For more information about the agent's experience with multi-party conversations, see [Handle multi-party calls](multi-party-calls.md) and [Handle multi-party chats](multi-party-chat.md).
 + Primary agent: the first agent on the call.
 + Secondary agent: any agent other than the first agent on the call.
 

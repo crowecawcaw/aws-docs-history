@@ -59,7 +59,7 @@ You can choose to set attributes on:
 
   **Flow attributes**: The attributes are restricted to the flow in which they are configured. Flow attributes are useful in situations where you don't want to persist the data throughout the contact, such as when you need to use sensitive information like the customer's credit card number to do a Lambda data dip.
   + Flow attributes are temporary variables stored locally and only used in the flow. They aren't visible anywhere outside the flow, not even when the contact is transferred to another flow. 
-  + They can be up to 64 KB.
+  + They can be up to 128 KB.
   + They aren't passed to modules. You can set a flow attribute within a module, but it won't be passed out of the module.
 
   **Persisted flow attributes**: The attributes are available in all flows that run on the contact. Persisted flow attributes are useful in situations where you want to persist the data throughout the contact but don't want it in the contact record or visible to the agent, such as when you verify the customer in the inbound flow and need the verification result later in the customer queue flow. Persisted flow attributes are only available in [Amazon Connect Customer](https://docs.aws.amazon.com/connect/latest/adminguide/enable-nextgeneration-amazonconnect.html) instances.
@@ -91,7 +91,7 @@ You can choose to set attributes on:
 
 Attributes can be up to 32 KB, which is the maximum size of the contact record attributes section. When the attributes for a contact exceed 32 KB, the contact is routed down the **Error** branch. As a mitigation, consider the following options:
 + Remove unnecessary attributes by setting their values to empty.
-+ If the attributes are only used in one flow and don't need to be referred to outside of that flow (for example, by a Lambda or another flow), then use flow attributes. Flow-scoped attributes support up to 64 KB.
++ If the attributes are only used in one flow and don't need to be referred to outside of that flow (for example, by a Lambda or another flow), then use flow attributes. Flow-scoped attributes support up to 128 KB.
 + If the attributes are needed by other flows on the same contact but don't need to appear in the contact record or to the agent, use persisted flow attributes. Persisted flow attributes can be up to 128 KB in total per contact. If setting persisted flow attributes would exceed 128 KB, the contact is routed down the **Error** branch and the existing persisted flow attributes don't change.
 
 ## Configuration tips

@@ -1,22 +1,37 @@
 
 
-# View a call transcript during ACW in the CCP or Connect Customer agent workspace
+# View a call transcript during after contact work (ACW)
 
-At the end of a call, you can see an unredacted transcript of your conversation in the CCP or agent workspace. You can view the entire transcript for reference, and copy any useful text into your notes. 
+During after contact work (ACW), you see an unredacted transcript of your call in the Contact Control Panel (CCP) or agent workspace. Use the transcript for reference, and copy text from it into your notes.
 
-The call transcript displays any [categories](rules.md) identified by conversational analytics. For example, in the following image, an issue has been identified at 22 seconds.
+The transcript shows any [categories](rules.md) that conversational analytics identified. For example, in the following images, a customer line has the Issue category.
 
-![The CCP, a transcript, an issue.](https://docs.aws.amazon.com/connect/latest/adminguide/images/ccp-view-call-transcript.png)
+------
+#### [ CCP ]
+
+![A call transcript during after contact work in the CCP, with a customer line tagged Issue.](https://docs.aws.amazon.com/connect/latest/adminguide/images/call-transcript-after-call-work-ccp.png)
 
 
-If a call is transferred to you from another agent, you will see an unredacted transcript of their conversation with the customer.
+------
+#### [ Agent workspace: legacy layout ]
 
-Customer sentiment score is not included in the CCP or agent workspace.
+![A call transcript during after contact work in the legacy layout of the agent workspace, with a customer line tagged Issue.](https://docs.aws.amazon.com/connect/latest/adminguide/images/call-transcript-after-call-work-agent-workspace-original.png)
 
-**Note**  
-**IT administrators**: This feature is available in the CCP and the agent workspace. To make this feature available to agents:   
-[Enable conversational analytics](enable-analytics.md) for your Connect Customer instance.
-Add the following permissions to the agent's security profile:   
-**Analytics and Optimization** - **Contact transcripts (unredacted) - Access** 
-**Analytics and Optimization** - **View My Contacts** or **Contact search**
-**Contact Control Panel (CCP)** - **conversational analytics data**
+
+------
+#### [ Agent workspace: Classic layout ]
+
+![A call transcript during after contact work in the Classic layout of the agent workspace, with a customer line tagged Issue.](https://docs.aws.amazon.com/connect/latest/adminguide/images/call-transcript-after-call-work-agent-workspace-classic.png)
+
+
+------
+#### [ Agent workspace: Modern layout ]
+
+![A call transcript during after contact work in the Modern layout of the agent workspace, with a customer line tagged Issue.](https://docs.aws.amazon.com/connect/latest/adminguide/images/call-transcript-after-call-work-agent-workspace-modern.png)
+
+
+------
+
+If another agent transfers a call to you, you see the transcript of their conversation with the customer.
+
+Your administrator turns on this feature. For more information, see [Enable conversational analytics in Connect Customer conversational analytics](enable-analytics.md).

@@ -1569,7 +1569,7 @@ For UIFN numbers, supports standard [Regions and requirements](#uifn-requirement
 
 | Type of number | Portability windows | Required Documents | 
 | --- | --- | --- | 
-| National prefixes: \+65 6 | Monday–Friday 09:00–17:00 SGT | 1.  Last invoice <br />2.  Letter of Authorization (LOA): When you request porting services, we will provide you with a country-specific LOA template and explain how to complete it.  <br />3.  List of Port in Numbers   | 
+| National prefixes: \+65 6 | Monday–Friday 09:00–17:00 SGT | 1.  Last invoice <br />2.  Letter of Authorization (LOA): When you request porting services, we will provide you with a country-specific LOA template and explain how to complete it.  <br />3.  A contact name, email address, and phone number <br />4.  List of Port in Numbers   | 
 | Toll-free prefixes: \+65 1800 | Monday–Friday 09:00–17:00 SGT | 1.  Last invoice <br />2.  Letter of Authorization (LOA): When you request porting services, we will provide you with a country-specific LOA template and explain how to complete it.  <br />3.  Company registration documents <br />4.  List of Port in Numbers   | 
 
 ## Sint Eustatius (BQ)

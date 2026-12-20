@@ -14,7 +14,7 @@ On the test chat page, choose the flow that `SampleFlowName` names, and set `acc
 
 1. Ask for an agent. The chat goes to the test queue, and when the test agent accepts it, the guide opens the test account.
 
-1. As the agent, ask the Connect assistant panel to summarize the account. It answers from Read the account: the account, its five newest contacts, its open and closed case totals, up to six of its other cases, and the case the contact named, if any.
+1. As the agent, ask the Connect assistant panel to summarize the account. It answers from Read the account, which returns the account, its six newest contacts, and its open and closed case totals. Read the account also returns up to six of the account's other cases, and the case the contact named, if any.
 
 If the contact goes to an agent after the first question, or the AI agent says it is having trouble, see [Self-service and the Connect assistant](real-time-data-integration-troubleshoot.md#real-time-data-integration-troubleshoot-assistant). Test against a sandbox org before you route real customers.
 

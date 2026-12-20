@@ -2,11 +2,46 @@
 
 # Link related cases in Connect Customer
 
-The **Linked Cases** tab of a case lists the cases that are linked to it, with their reference number, title, status, assigned user, and last updated date. Choose a case title to open the linked case in a new tab.
+The **Linked Cases** tab of a case lists the cases linked to it. For each case, it shows the reference number, title, status, assigned user, and updated date. Choose a case title to open the linked case in a new tab.
 
-![The Linked Cases tab of a case, with the Unlink and Add linked case buttons.](https://docs.aws.amazon.com/connect/latest/adminguide/images/cases-linked-cases-tab.png)
+------
+#### [ Agent workspace: legacy layout ]
 
-+ To link another case, choose **Add linked case**. This requires the **Cases** - **Edit** permission.
-+ To remove links, select one or more linked cases, and then choose **Unlink**. This requires the **Linked cases** - **Delete** permission. You can't undo this action.
+**To link a case**
+
+1. Choose the **Linked Cases** tab.  
+![The Linked Cases tab of a case with no linked cases and the Add linked case button, in the legacy layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/case-linked-cases-agent-workspace-original.png)
+
+1. Choose **Add linked case**.
+
+------
+#### [ Agent workspace: Classic layout ]
+
+**To link a case**
+
+1. Choose the **Linked Cases** tab.  
+![The Linked Cases tab of a case with no linked cases and the Add linked case button, in the Classic layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/case-linked-cases-agent-workspace-classic.png)
+
+1. Choose **Add linked case**.
+
+------
+#### [ Agent workspace: Modern layout ]
+
+**To link a case**
+
+1. Choose the **Linked Cases** tab.  
+![The Linked Cases tab of a case with no linked cases and the Add linked case button, in the Modern layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/case-linked-cases-agent-workspace-modern.png)
+
+1. Choose **Add linked case**.
+
+------
+
+**To remove links**
+
+1. On the **Linked Cases** tab, select one or more linked cases.
+
+1. Choose **Unlink**. You can't undo this action.
+
+If **Add linked case** or **Unlink** isn't available, ask your administrator for permission.
 
 When you merge cases, the primary and secondary cases are linked to each other automatically. For more information, see [Merge cases in Cases](case-merge.md).

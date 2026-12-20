@@ -22,7 +22,7 @@ Contacts are transferred to a phone number (such as an on-call pager).
 Contacts are transferred to a specific user, such as an agent, as part of a flow.
 
 **Important**  
-User and Queue quick connects only appear in the CCP when an agent goes to transfer a contact. 
+User and Queue quick connects only appear in the CCP when an agent goes to transfer a contact. Queue quick connects also appear in the **Queues** view of the Directory app in the agent workspace, where an agent who isn't on a call can call a queue. For more information, see [Use the Directory app in the agent workspace](directory-app.md).
 
 ### Queue quick connect
 <a name="queue-quick-connect-type"></a>
@@ -30,7 +30,7 @@ User and Queue quick connects only appear in the CCP when an agent goes to trans
 Contacts are transferred to a queue as part of a flow.
 
 **Important**  
-User and Queue quick connects only appear in the CCP when an agent goes to transfer a contact. 
+User and Queue quick connects only appear in the CCP when an agent goes to transfer a contact. Queue quick connects also appear in the **Queues** view of the Directory app in the agent workspace, where an agent who isn't on a call can call a queue. For more information, see [Use the Directory app in the agent workspace](directory-app.md).
 
 ### Flow quick connect
 <a name="flow-quick-connect-type"></a>
@@ -124,7 +124,7 @@ In this example, you create a phone number quick connect to a person's mobile ph
 ## More examples
 <a name="quick-connect-types"></a>
 
-Configured Agent and Queue quick connects only appear in the CCP (Contact Control Panel) when an agent is on an active call. External quick connects appear in the CCP at all times.
+Configured Agent and Queue quick connects only appear in the CCP (Contact Control Panel) when an agent is on an active call. External quick connects appear in the CCP at all times. Queue quick connects also appear in the **Queues** view of the Directory app in the agent workspace, where an agent who isn't on a call can call a queue. For more information, see [Use the Directory app in the agent workspace](directory-app.md).
 
 ### Agent quick connects
 <a name="agent-quick-connect"></a>

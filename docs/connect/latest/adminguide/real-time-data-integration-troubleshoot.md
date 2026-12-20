@@ -226,7 +226,7 @@ Every contact shows **This contact's record could not be looked up.**
 The lookup fails on every contact, for example during a Salesforce or gateway outage, or after the integration user's access changed. Agents can choose **Try again**, which runs the lookup again, or search for the customer. Check the stack's health dashboard and the **Tool calls failing** alarm; see [Running the integration](#real-time-data-integration-troubleshoot-dashboard).
 
 The chat is missed, or the agent can't accept another contact until a chat is closed  
-In Test chat, **Apply** starts the chat at once, and Test Settings stay set, so opening Test chat again can start another chat. The chat is offered to the agent. In the agent workspace, choose **Close contact** for a missed chat, then test again with the agent workspace tab open.
+In Test chat, **Apply** starts the chat immediately, and Test Settings stay set, so opening Test chat again can start another chat. The chat is offered to the agent. In the agent workspace, choose **Close contact** for a missed chat, then test again with the agent workspace tab open.
 
 The External Tool block shows no tools  
 Check that the gateway is registered as an **MCP server** integration, that the target is `READY`, and in the gateway, that **Supported Versions** includes `2025-03-26`, that **Allowed audiences** includes the gateway ID, and that the **Discovery URL** is your instance URL followed by `/.well-known/openid-configuration`.
@@ -243,10 +243,14 @@ Check the integration user's edit access to the case, validation rules such as o
 To monitor the integration, use the stack's health dashboard; see [Monitor the integration](real-time-data-integration-maintain.md#real-time-data-integration-monitor). For details on gateway metrics, logs, and debug messages, see [AgentCore generated gateway observability data](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/observability-gateway-metrics.html). 
 
 Tool calls fail after you rotate the secret, revoke it, or end the integration user's sessions  
-The gateway sends the token the token refresh function last stored, and the function runs every five minutes. Run it at once, as in [Rotate the credentials](real-time-data-integration-maintain.md#real-time-data-integration-rotate).
+The gateway sends the token the token refresh function last stored, and the function runs every 5 minutes. Run it immediately, as in [Rotate the credentials](real-time-data-integration-maintain.md#real-time-data-integration-rotate).
 
-The dashboard's **Salesforce token refreshes** tile is at 0, or the token refresh alarm fires  
-The stack can't sign in to Salesforce. Check the token refresh function's log for Salesforce's error code: a changed consumer secret, or a disabled client credentials flow.
+The dashboard's **Salesforce token refreshes** tile is below 100 percent, or the token refresh alarm fires  
+Some token refreshes failed in the range the dashboard shows. The token refresh alarm, in the Alarms row, fires when refreshes fail in two 5-minute periods in a row. As long as they fail, the stack can't get a new Salesforce token. Tool calls fail after the stored token expires. Check the token refresh function's log for Salesforce's error code. The likely causes are:  
++ A changed consumer secret
++ A disabled client credentials flow
++ An inactive or unset Run As user
+A reading of 0 with no sign-ins means that the function, which runs every 5 minutes, didn't run in that range, and the alarm doesn't fire for that. Choose a range of at least 10 minutes. If the tile still shows no sign-ins, check the function's log for its last run.
 
 The **Salesforce API allowance left** tile is near 0, or the Salesforce API allowance alarm fires  
 Reduce calls, or ask Salesforce about the org's allocation. For what happens when your org reaches its allocation, see [API Request Limits and Allocations](https://developer.salesforce.com/docs/platform/salesforce-app-limits-cheatsheet/guide/salesforce-app-limits-platform-api.html) on the Salesforce Developers website.
@@ -412,7 +416,7 @@ These messages come from the Salesforce account and case guide. Guides you build
 | Message | Usual cause | What to check | 
 | --- | --- | --- | 
 | **Customer not found** or **Unknown caller**, with **No record matches this contact.** | The record ID or the lookup value is missing or wrong, or the integration user cannot see the account. The agent can find the account with a search. | The contact attributes in [How the guide finds the record](real-time-data-integration-start.md#real-time-data-integration-find-record), such as `accountId`, and account sharing for the integration user. Check that your inbound flow sets `customerContactId` to `$.ContactId` before it sets the guide flow. | 
-| **Customer not found** or **Unknown caller**, with **This contact's record could not be looked up. Search for the customer.** and **Try again** | The lookup didn't run: the Find the record module, or its call to Salesforce through the gateway, failed, for example during an outage. **Try again** runs the lookup again; the agent can also search. | The stack's health dashboard and the **Tool calls failing** alarm; see [Running the integration](#real-time-data-integration-troubleshoot-dashboard). With your own Find the record module, check its error branches. | 
+| **We couldn't look up this contact's record**, with **This contact's record could not be looked up. Search for the customer.** and **Try again** | The lookup didn't run: the Find the record module, or its call to Salesforce through the gateway, failed, for example during an outage. **Try again** runs the lookup again; the agent can also search. | The stack's health dashboard and the **Tool calls failing** alarm; see [Running the integration](#real-time-data-integration-troubleshoot-dashboard). With your own Find the record module, check its error branches. | 
 | **Some of this case is not shown**, in the case view | The case view's full read failed, because the case and its related lists are over 32 KB or the integration user can't read one of its related lists, so the view leaves out the description and related lists. **Refresh** tries again. When every case opens this way, it is the integration user's access. | That the integration user has **Access Activities** (run the Step 2 script again; it prints `PASS Access Activities`), and that it can read the case's emails and files. See [The case view](real-time-data-integration-agent-experience.md#real-time-data-integration-agent-case-view). | 
 | **Could not load**, with **The customer's details could not be loaded.** | The call failed, took longer than 8 seconds, or returned more than 32 KB. The system's API limit might be used up. | Flow logs, gateway errors and throttles, and API usage in the system. | 
 | **Case not confirmed** | The integration user cannot create the case, a validation rule blocked it, or the write was slow. | Choose **Back to the account**, which reloads the **Cases** list, and check it for the case before creating another: it may still have been saved. | 

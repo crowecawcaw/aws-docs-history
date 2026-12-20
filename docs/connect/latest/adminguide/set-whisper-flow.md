@@ -39,6 +39,7 @@ Chat conversations do not include a default whisper. You need to include a **Set
 + If an agent whisper flow or customer whisper flow includes a block that chat does not support, such as [Start](start-media-streaming.md)/[Stop](stop-media-streaming.md) media streaming or [Set voice](set-voice.md), chat skips these blocks and triggers an error branch. However, it doesn't prevent the flow from progressing.
 + Whisper flows don't appear in transcripts.
 + Whispers can be a maximum of 2 minutes long. After that point, the contact or agent is disconnected.
++ Keep the agent whisper that plays after answering machine detection (set with **Set event flow**) under 5 seconds. If it runs longer, Connect Customer disconnects the call to the customer.
 
 ## Supported channels
 <a name="set-whisper-channels"></a>

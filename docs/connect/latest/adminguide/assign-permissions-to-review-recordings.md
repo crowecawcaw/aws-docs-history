@@ -63,6 +63,8 @@ Be sure to assign managers to the **Agent** security profile so they can access 
    + **Automated interaction voice (IVR) recordings (unredacted)**: Use this permission to grant access to manage and view IVR recordings on the **Contact details** page.
    + **Automated interaction voice (IVR) transcripts (unredacted)**: Use this permission to grant access to transcripts for the above automated interaction voice (IVR) recordings. Applies to the voice channel only.
    + **Automated Interaction Logs and Transcripts (unredacted)**: Use this permission to grant access to unredacted automated interaction logs and transcripts on all channels, including voice, on the **Contact details** page.
+   + **Screen recording - Access**: Use this permission to grant access to screen recordings on the **Contact details** page. This permission also plays recordings of contacts that a supervisor monitored with live screen monitoring. For more information, see [Review live screen monitoring recordings](review-lsm-recordings.md).
+   + **Screen recording (redacted) - Access**: Use this permission to grant access to the redacted screen recordings that [policy-based redaction](rule-based-redaction-screen-recording.md) produces.
 
 ## Permissions to view automated interaction (IVR) recordings and transcripts
 <a name="assign-permissions-to-view-automated-recordings-transcripts"></a>

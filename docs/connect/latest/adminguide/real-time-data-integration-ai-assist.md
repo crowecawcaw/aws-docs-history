@@ -48,6 +48,6 @@ A change applies to contacts that start after you save it, so test it with a new
 
 On contacts from your own inbound flow, agent assist uses the stack's agent assist AI agent only if that flow has a **Connect assistant** block that names it, the AI agent in the `AgentAssistAgentName` output, as the AI self-service flow's block does. Other contacts get the AI agent that their own flow or the assistant's defaults give them.
 
-The block names a version of the AI agent. An upgrade that changes the AI agent publishes a new version and deletes the old one, so after each upgrade, open the block in your flow, choose the AI agent's newest version, and publish the flow.
+The block names a version of the AI agent. An upgrade that changes the AI agent publishes a new version. It keeps the one your block names, so your flow runs that version, without the upgrade's changes. To give your flow those changes, open the block, choose the AI agent's newest version, and publish the flow.
 
 For chat, turn on message streaming; see [Enable message streaming for AI-powered chat](message-streaming-ai-chat.md).

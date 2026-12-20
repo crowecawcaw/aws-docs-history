@@ -27,7 +27,7 @@ If the following requirements are not met, your [UpdateTrafficDistribution](http
 
 1. The status of the traffic distribution group must be `ACTIVE`.
 
-1. If you are changing the `SignInConfig` distribution, you can only do so for the default traffic distribution group. The default traffic distribution group is created when the replica Connect Customer instance is created. See the `IsDefault` parameter in the [TrafficDistributionGroup](https://docs.aws.amazon.com/connect/latest/APIReference/API_TrafficDistributionGroup.html) data type. 
+1. `SignInConfig` and `ChannelsConfig` are only available in default traffic distribution group. The default traffic distribution group is created when the replica Connect Customer instance is created. See the `IsDefault` parameter in the [TrafficDistributionGroup](https://docs.aws.amazon.com/connect/latest/APIReference/API_TrafficDistributionGroup.html) data type. 
 
 When you call `UpdateTrafficDistribution` from the source AWS Region you can use either the traffic distribution group ID or Amazon Resource Name (ARN). When you call `UpdateTrafficDistribution` in the replica Region, you must use the traffic distribution group ARN.
 
@@ -90,11 +90,14 @@ If the sign-in endpoint is not responsive during agent sign-in and your `SignInC
 ## How to shift all telephony traffic and agents across AWS Regions
 <a name="shift-all-traffic"></a>
 
-To shift all new inbound voice contacts, agent sign-in distribution, and agent distribution from us-west-2 to us-east-1, use the following code snippet.
+**Note**  
+The call in this section doesn't shift queued callbacks. To shift every channel in one call, including customer first callbacks, use `ChannelsConfig` instead. For more information, see [Shift all Connect Customer channels, including queued callbacks](update-telephony-traffic-distribution.md#update-channels-config).
+
+To shift all new inbound voice contacts, agent sign-in distribution, and agent distribution from us-west-2 to us-east-1, use the following AWS CLI command. In the command, replace {{traffic-distribution-group-id-or-arn}} with the ID or ARN of your traffic distribution group:
 
 ```json
 aws connect update-traffic-distribution \
---id traffic distribution group ID or ARN \
+--id {{traffic-distribution-group-id-or-arn}} \
 --cli-input-json \
 '{
    "SignInConfig":{

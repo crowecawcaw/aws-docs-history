@@ -25,9 +25,6 @@ Agents use the Contact Control Panel (CCP) to communicate with contacts. But bef
 
    We recommend telling agents to bookmark the URL to the CCP so they can readily access it.
 
-1. Train your agents on the CCP:
-   + Watch [Training video: How to use the Contact Center Panel (CCP) in Connect Customer](ccp-video-training.md)
-
 ## Agent workspace – Everything in one place
 <a name="use-agent-workspace"></a>
 

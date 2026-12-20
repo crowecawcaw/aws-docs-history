@@ -1,20 +1,39 @@
 
 
-# Search for quick responses to customers in the Contact Control Panel (CCP)
+# Search for quick responses to customers
 
-Use any of the following methods to search for quick responses:
-+ Use **/\#{search term}** to search for the quick response. For example, enter **/\#** in the box used to compose messages to bring up the quick response you want.
-+ Choose the star (![Four-point star.](https://docs.aws.amazon.com/connect/latest/adminguide/images/ccp-star-icon.png)) icon in the rich text toolbar. 
+Quick responses work in chats and emails. Use either method to search for them:
++ In the message box, enter **/\#** followed by a search term or a shortcut code, such as **/\#G1**.
++ Choose the quick responses icon (![Quick responses icon.](https://docs.aws.amazon.com/connect/latest/adminguide/images/quick-response-icon-ccp.png)) on the toolbar.
 
-**Note**  
-The star icon only appears when contact is initiated.
-To see the star icon in CCP, you must have at least 1 activated quick response associated with the current agent routing profile. 
+The icon appears after you accept a contact, and only if your routing profile has an active quick response.
 
-The following image shows a quick response found by entering a shortcut (**/\#G1**).
+The following image shows the quick responses found by entering the shortcut **/\#G1**.
 
-![Chat window with a welcome message and /#G1.](https://docs.aws.amazon.com/connect/latest/adminguide/images/response-example.png)
+------
+#### [ CCP ]
+
+![Quick responses that match /#G1 in the CCP, listed above the message box.](https://docs.aws.amazon.com/connect/latest/adminguide/images/quick-response-suggestion-ccp.png)
 
 
-You can also search for quick responses by typing `/#{{{search term}}}` in the message input field. With this syntax, you can quickly find responses without needing to remember short codes.
+------
+#### [ Agent workspace: legacy layout ]
 
-For information about creating, importing, and managing quick responses, including required permissions, see [Create quick responses for use with chat and email contacts in Connect Customer](create-quick-responses.md). 
+![Quick responses that match /#G1 in the legacy layout of the agent workspace, listed above the message box.](https://docs.aws.amazon.com/connect/latest/adminguide/images/quick-response-suggestion-agent-workspace-original.png)
+
+
+------
+#### [ Agent workspace: Classic layout ]
+
+![Quick responses that match /#G1 in the Classic layout of the agent workspace, listed above the message box.](https://docs.aws.amazon.com/connect/latest/adminguide/images/quick-response-suggestion-agent-workspace-classic.png)
+
+
+------
+#### [ Agent workspace: Modern layout ]
+
+![Quick responses that match /#G1 in the Modern layout of the agent workspace, listed above the message box.](https://docs.aws.amazon.com/connect/latest/adminguide/images/quick-response-suggestion-agent-workspace-modern.png)
+
+
+------
+
+Your administrator creates quick responses. For more information, see [Create quick responses for use with chat and email contacts in Connect Customer](create-quick-responses.md).

@@ -1,219 +1,403 @@
 
 
-# Accept incoming emails
+# Handle an email
 
-This topic explains how agents use the Contact Control Panel (CCP) to handle email contacts. Agents can accept incoming emails, review email content and threads, compose responses, and manage email contacts throughout their lifecycle.
-
-## Overview of email contact handling
+## Overview
 <a name="accept-emails-overview"></a>
 
-When an email contact is routed to an agent, it appears in the CCP just like voice and chat contacts. Agents can accept, handle, and complete email contacts using the same familiar interface.
+Email contacts arrive in the Contact Control Panel (CCP) or agent workspace the same way as calls and chats. You accept an email, read it and its thread, reply, and then end the contact. You can also choose the address you send from, forward an email, and recover a draft. For more information, see [Select a From email address](agent-select-from-email.md), [Forward email contacts to external email addresses](agent-forward-email.md), and [Automatically saving email drafts in the agent workspace](email-drafts.md).
 
-Key capabilities for handling email contacts include:
-+ Accepting incoming email contacts from the queue
-+ Viewing email content, including the message body and thread history
-+ Reading and downloading email attachments
-+ Composing and sending email responses
-+ Selecting the appropriate From email address
-+ Forwarding emails to external addresses
-+ Transferring email contacts to other agents or queues
-
-## Receiving and accepting email contacts
+## Receive and accept email contacts
 <a name="accept-emails-receiving"></a>
 
-Email contacts are routed to agents based on their routing profile and queue assignments, similar to other contact types.
+Connect Customer routes email contacts to you based on your routing profile, as it does for calls and chats.
 
 ### Email contact notifications
 <a name="accept-emails-notification"></a>
 
-When an email contact is offered to an agent:
+When Connect Customer offers you an email, the email appears in your contact list. The contact shows the sender's email address, the subject line, and **Incoming email**. The **Accept email** and **Reject email** buttons appear at the bottom.
 
-1. The CCP displays a notification showing an incoming email contact.
+------
+#### [ CCP ]
 
-1. The notification includes basic information such as the sender's email address and subject line.
-
-1. The agent has a configured amount of time to accept or reject the contact.
-
-![The CCP displaying an incoming email contact notification with sender email address, subject line, and Accept/Reject buttons.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-ccp-incoming-notification.png)
+![An incoming email in the CCP, with the Accept email and Reject email buttons.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-incoming-notification-ccp.png)
 
 
-### Accepting an email contact
+------
+#### [ Agent workspace: legacy layout ]
+
+![An incoming email in the legacy layout of the agent workspace, with the Accept email and Reject email buttons.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-incoming-notification-agent-workspace-original.png)
+
+
+------
+#### [ Agent workspace: Classic layout ]
+
+![An incoming email in the Classic layout of the agent workspace, with the Accept email and Reject email buttons.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-incoming-notification-agent-workspace-classic.png)
+
+
+------
+#### [ Agent workspace: Modern layout ]
+
+![An incoming email in the Modern layout of the agent workspace, with the Accept email and Reject email buttons.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-incoming-notification-agent-workspace-modern.png)
+
+
+------
+
+### Accept an email contact
 <a name="accept-emails-accepting"></a>
 
-To accept an incoming email contact:
+------
+#### [ CCP ]
 
-1. When the email contact notification appears in the CCP, choose **Accept**.
+**To accept an email contact**
 
-1. The email contact opens in the CCP, displaying the email content and available actions.
+1. Choose **Accept email**. The email opens with its header, the message body, and the **Reply All**, **Forward**, and **Done** buttons.  
+![An accepted email open in the CCP, ready for a reply.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-accepted-contact-ccp.png)
 
-1. Review the email details, including sender, recipients, subject, and message body.
+1. Review the sender, recipients, subject, and message body.
 
-![The CCP showing an accepted email contact with email header, message body, and action buttons.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-ccp-accepted-contact.png)
+------
+#### [ Agent workspace: legacy layout ]
 
+**To accept an email contact**
 
-**Note**  
-If you don't accept the email contact within the configured timeout period, it will be returned to the queue and might be offered to another agent.
+1. Choose **Accept email**. The email opens with its header, the message body, and the **Reply All**, **Forward**, and **Done** buttons.  
+![An accepted email open in the legacy layout of the agent workspace, ready for a reply.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-accepted-contact-agent-workspace-original.png)
 
-## Email contact interface in the CCP
+1. Review the sender, recipients, subject, and message body.
+
+------
+#### [ Agent workspace: Classic layout ]
+
+**To accept an email contact**
+
+1. Choose **Accept email**. The email opens with its header, the message body, and the **Reply All**, **Forward**, and **Done** buttons.  
+![An accepted email open in the Classic layout of the agent workspace, ready for a reply.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-accepted-contact-agent-workspace-classic.png)
+
+1. Review the sender, recipients, subject, and message body.
+
+------
+#### [ Agent workspace: Modern layout ]
+
+**To accept an email contact**
+
+1. Choose **Accept email**. The email opens with its header, the message body, and the **Reply All**, **Forward**, and **Done** buttons.  
+![An accepted email open in the Modern layout of the agent workspace, ready for a reply.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-accepted-contact-agent-workspace-modern.png)
+
+1. Review the sender, recipients, subject, and message body.
+
+------
+
+If you don't accept the email in time, Connect Customer returns it to the queue to offer to another agent. If your administrator turned on auto-accept for email, emails connect automatically.
+
+## Email contact interface
 <a name="accept-emails-interface"></a>
 
-When an agent accepts an email contact, the CCP displays a dedicated email interface with the following components:
-+ **Email header**: Displays the From, To, CC, and Subject fields.
-+ **Message body**: Shows the content of the current email message.
-+ **Email thread**: Displays previous messages in the conversation, if applicable.
-+ **Attachments**: Lists any files attached to the email, with options to view or download.
-+ **Reply area**: Provides a text editor for composing responses.
-+ **Action buttons**: Includes options to send, transfer, or end the contact.
+After you accept an email, the CCP or agent workspace shows the following areas:
++ Email header: The **From**, **To**, **Cc**, and **Subject** fields.
++ Message body: The content of the current email message.
++ Email thread: Earlier messages in the conversation.
++ Attachments: Files attached to the email. You can download each file.
++ Reply area: A text editor for your response.
++ Action buttons: **Reply All**, **Forward**, and **Done**.
 
-![The email contact interface in the CCP with labeled components including email header, message body, thread view.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-ccp-interface-components.png)
+------
+#### [ CCP ]
+
+![An accepted email in the CCP, with its header and attachment above the message body.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-interface-components-ccp.png)
 
 
-## Reading and reviewing email content
+------
+#### [ Agent workspace: legacy layout ]
+
+![An accepted email in the legacy layout of the agent workspace, with its header and attachment above the message body.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-interface-components-agent-workspace-original.png)
+
+
+------
+#### [ Agent workspace: Classic layout ]
+
+![An accepted email in the Classic layout of the agent workspace, with its header and attachment above the message body.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-interface-components-agent-workspace-classic.png)
+
+
+------
+#### [ Agent workspace: Modern layout ]
+
+![An accepted email in the Modern layout of the agent workspace, with its header and attachment above the message body.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-interface-components-agent-workspace-modern.png)
+
+
+------
+
+## Review email content
 <a name="accept-emails-reading"></a>
 
-Agents can review all aspects of an email contact to understand the customer's inquiry and provide an appropriate response.
-
-### Viewing email details
+### View email details
 <a name="accept-emails-viewing-details"></a>
 
-The email header displays key information:
-+ **From**: The customer's email address
-+ **To**: The email address(es) that received the message
-+ **CC**: Any email addresses copied on the message
-+ **Subject**: The email subject line
-+ **Date/Time**: When the email was sent
+The email header shows the following fields:
++ **From**: The customer's name and email address.
++ **To**: The email addresses that received the message.
++ **Cc**: Any email addresses copied on the message.
++ **Subject**: The email subject line.
 
-![The email header section showing From, To, CC, Subject, and Date/Time fields.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-ccp-header-details.png)
+The date and time that the customer sent the email appear below the subject.
+
+------
+#### [ CCP ]
+
+![An email header in the CCP, with the From through Subject fields boxed and the sent date and time marked.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-header-details-ccp.png)
 
 
-### Viewing email threads
+------
+#### [ Agent workspace: legacy layout ]
+
+![An email header in the legacy layout of the agent workspace, with the From through Subject fields boxed and the sent date and time marked.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-header-details-agent-workspace-original.png)
+
+
+------
+#### [ Agent workspace: Classic layout ]
+
+![An email header in the Classic layout of the agent workspace, with the From through Subject fields boxed and the sent date and time marked.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-header-details-agent-workspace-classic.png)
+
+
+------
+#### [ Agent workspace: Modern layout ]
+
+![An email header in the Modern layout of the agent workspace, with the From through Subject fields boxed and the sent date and time marked.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-header-details-agent-workspace-modern.png)
+
+
+------
+
+### View email threads
 <a name="accept-emails-viewing-thread"></a>
 
-Connect Customer automatically groups related email messages into threads, allowing agents to see the full conversation history. Email threading follows standard email client conventions (RFC 5256).
+Connect Customer groups related messages into a thread so you can see the full conversation. The latest message is at the top. Earlier messages appear below it, newest first.
 
-To view an email thread:
+To expand or collapse an earlier message, choose the arrow next to its sender. Icons next to each message's date show whether it was a reply or a forward and whether it has attachments. If your administrator allows it, you can also reply to or forward an earlier message with the buttons next to its date.
 
-1. In the CCP, the current email message is displayed at the top.
+------
+#### [ CCP ]
 
-1. Previous messages in the thread appear below, in chronological order.
-
-1. Expand or collapse individual messages to review their content.
-
-![The email thread view showing the current message at the top and previous messages in chronological order below.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-ccp-thread-view.png)
+![An email thread in the CCP, with the latest message at the top and earlier messages collapsed below it.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-thread-view-ccp.png)
 
 
-Email threads help agents understand the full context of a customer inquiry, including previous interactions and responses.
+------
+#### [ Agent workspace: legacy layout ]
 
-### Viewing and downloading attachments
+![An email thread in the legacy layout of the agent workspace, with the latest message at the top and earlier messages collapsed below it.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-thread-view-agent-workspace-original.png)
+
+
+------
+#### [ Agent workspace: Classic layout ]
+
+![An email thread in the Classic layout of the agent workspace, with the latest message at the top and earlier messages collapsed below it.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-thread-view-agent-workspace-classic.png)
+
+
+------
+#### [ Agent workspace: Modern layout ]
+
+![An email thread in the Modern layout of the agent workspace, with the latest message at the top and earlier messages collapsed below it.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-thread-view-agent-workspace-modern.png)
+
+
+------
+
+### Download attachments
 <a name="accept-emails-attachments"></a>
 
-If an email includes attachments, they are listed in the attachments section of the CCP.
+If an email has attachments, their file names appear below the subject, next to the paperclip icon. To download a file, choose its name.
 
-To view or download an attachment:
+------
+#### [ CCP ]
 
-1. Locate the attachments section in the email interface.
-
-1. Choose the attachment name to download it to your local device.
-
-1. Open the downloaded file using the appropriate application.
-
-![The attachments section displaying attached files with file names, sizes, and download buttons.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-ccp-attachments.png)
+![An email in the CCP, with an attachment name below the subject. Choosing the name downloads the file.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-attachments-ccp.png)
 
 
-**Important**  
-Attachments are stored in your organization's Amazon S3 bucket. Make sure you have the necessary permissions to access attachments. If attachment scanning is configured, only attachments that pass security scans will be available for download.
+------
+#### [ Agent workspace: legacy layout ]
 
-## Composing and sending email responses
+![An email in the legacy layout of the agent workspace, with an attachment name below the subject. Choosing the name downloads the file.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-attachments-agent-workspace-original.png)
+
+
+------
+#### [ Agent workspace: Classic layout ]
+
+![An email in the Classic layout of the agent workspace, with an attachment name below the subject. Choosing the name downloads the file.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-attachments-agent-workspace-classic.png)
+
+
+------
+#### [ Agent workspace: Modern layout ]
+
+![An email in the Modern layout of the agent workspace, with an attachment name below the subject. Choosing the name downloads the file.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-attachments-agent-workspace-modern.png)
+
+
+------
+
+If your administrator turned on attachment scanning, you can download only the attachments that pass the scan.
+
+## Respond to an email
 <a name="accept-emails-responding"></a>
 
-After reviewing an email contact, agents can compose and send a response directly from the CCP.
-
-### Composing a response
+### Compose a response
 <a name="accept-emails-compose"></a>
 
-To compose an email response:
+------
+#### [ CCP ]
 
-1. In the reply area of the CCP, enter your response message.
+**To compose a response**
 
-1. The CCP automatically populates the To and CC fields based on the incoming email. You cannot modify the To field. You can modify the CC field.
+1. Choose **Reply All**. The reply opens with the **To**, **Cc**, and **Subject** fields filled in from the incoming email.  
+![A new reply in the CCP, with the address and subject fields already filled in.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-compose-response-ccp.png)
 
-1. The Subject field is automatically populated with "Re: [original subject]". You can modify this if needed.
+1. (Optional) Edit the **Cc** field. You can't change the **To** field.
 
-1. Use the text editor to format your message, if formatting options are available.
+1. (Optional) Edit the **Subject** field. It starts as "Re: {{original subject}}".
 
-1. If needed, add attachments to your response by choosing the attachment option.
+1. Enter your message in the text editor. Use the toolbar to format text, such as bold or italic, or to add links, images, or tables.
 
-![The email reply area showing To, CC, Subject fields auto-populated, and the text editor for composing a response.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-ccp-compose-response.png)
+1. (Optional) To attach a file, choose the paperclip icon in the toolbar, and then choose the file.
 
+------
+#### [ Agent workspace: legacy layout ]
 
-### Sending a response
+**To compose a response**
+
+1. Choose **Reply All**. The reply opens with the **To**, **Cc**, and **Subject** fields filled in from the incoming email.  
+![A new reply in the legacy layout of the agent workspace, with the address and subject fields already filled in.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-compose-response-agent-workspace-original.png)
+
+1. (Optional) Edit the **Cc** field. You can't change the **To** field.
+
+1. (Optional) Edit the **Subject** field. It starts as "Re: {{original subject}}".
+
+1. Enter your message in the text editor. Use the toolbar to format text, such as bold or italic, or to add links, images, or tables.
+
+1. (Optional) To attach a file, choose the paperclip icon in the toolbar, and then choose the file.
+
+------
+#### [ Agent workspace: Classic layout ]
+
+**To compose a response**
+
+1. Choose **Reply All**. The reply opens with the **To**, **Cc**, and **Subject** fields filled in from the incoming email.  
+![A new reply in the Classic layout of the agent workspace, with the address and subject fields already filled in.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-compose-response-agent-workspace-classic.png)
+
+1. (Optional) Edit the **Cc** field. You can't change the **To** field.
+
+1. (Optional) Edit the **Subject** field. It starts as "Re: {{original subject}}".
+
+1. Enter your message in the text editor. Use the toolbar to format text, such as bold or italic, or to add links, images, or tables.
+
+1. (Optional) To attach a file, choose the paperclip icon in the toolbar, and then choose the file.
+
+------
+#### [ Agent workspace: Modern layout ]
+
+**To compose a response**
+
+1. Choose **Reply All**. The reply opens with the **To**, **Cc**, and **Subject** fields filled in from the incoming email.  
+![A new reply in the Modern layout of the agent workspace, with the address and subject fields already filled in.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-compose-response-agent-workspace-modern.png)
+
+1. (Optional) Edit the **Cc** field. You can't change the **To** field.
+
+1. (Optional) Edit the **Subject** field. It starts as "Re: {{original subject}}".
+
+1. Enter your message in the text editor. Use the toolbar to format text, such as bold or italic, or to add links, images, or tables.
+
+1. (Optional) To attach a file, choose the paperclip icon in the toolbar, and then choose the file.
+
+------
+
+### Send a response
 <a name="accept-emails-sending"></a>
 
-To send your email response:
+**To send a response**
 
 1. Review your message for accuracy and completeness.
 
-1. Verify that the From email address is correct. See [Select a From email address](agent-select-from-email.md) for details on selecting the appropriate sender address.
+1. Verify the **From** address. To use a different address, choose it from the **From** list. For more information, see [Select a From email address](agent-select-from-email.md).
 
-1. Choose **Send** to send the email.
+1. Choose **Send**. Connect Customer sends the email to the customer.
 
-1. The email is sent through Amazon SES to the customer.
+Sending a response doesn't end the email contact. The contact stays active until you choose **Done**, so you can send more messages on the same contact.
 
-After sending a response, the email contact remains active until you choose to end it. While the email contact is active, you can send multiple messages within the same contact if needed.
-
-### Using message templates
+### Use message templates
 <a name="accept-emails-templates"></a>
 
-If your organization has configured message templates, you can use them to quickly insert pre-written content into your email responses. For information about message templates, see [Create message templates](create-message-templates1.md).
+If your administrator created message templates, choose one from the **Template** list in the reply area to insert its content. You can also insert quick responses. For more information, see [Search for quick responses to customers](search-qr-ccp.md).
 
 ## Email contact states
 <a name="accept-emails-states"></a>
 
-Email contacts move through various states during their lifecycle, similar to other contact types in Connect Customer:
-+ **Incoming**: The email contact is being offered to the agent.
-+ **Connected**: The agent has accepted the email contact and is actively handling it.
-+ **Ended**: The agent has completed handling the email contact.
+An email contact has three states:
++ Incoming: Connect Customer is offering you the email.
++ Connected: You accepted the email and are working on it.
++ Ended: You finished the email.
 
-Unlike voice contacts, email contacts do not have a "hold" state. Agents can work on multiple email contacts simultaneously, switching between them as needed.
+Email contacts don't have a hold state. To set an email aside, choose **Pause**. To continue, choose **Resume**. For more information, see [How agents pause and resume emails](concepts-pause-and-resume-emails.md#pause-emails-agent-experience).
 
-## Managing email contacts
+------
+#### [ CCP ]
+
+![An email contact in the CCP, with the Pause button marked.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-pause-resume-ccp-1.png)
+
+
+![A paused email contact in the CCP, with the Resume button marked.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-pause-resume-ccp-2.png)
+
+
+------
+#### [ Agent workspace: legacy layout ]
+
+![An email contact in the legacy layout of the agent workspace, with the Pause button marked.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-pause-resume-agent-workspace-original-1.png)
+
+
+![A paused email contact in the legacy layout of the agent workspace, with the Resume button marked.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-pause-resume-agent-workspace-original-2.png)
+
+
+------
+#### [ Agent workspace: Classic layout ]
+
+![An email contact in the Classic layout of the agent workspace, with the Pause button marked.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-pause-resume-agent-workspace-classic-1.png)
+
+
+![A paused email contact in the Classic layout of the agent workspace, with the Resume button marked.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-pause-resume-agent-workspace-classic-2.png)
+
+
+------
+#### [ Agent workspace: Modern layout ]
+
+![An email contact in the Modern layout of the agent workspace, with the Pause button marked.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-pause-resume-agent-workspace-modern-1.png)
+
+
+![A paused email contact in the Modern layout of the agent workspace, with the Resume button marked.](https://docs.aws.amazon.com/connect/latest/adminguide/images/email-pause-resume-agent-workspace-modern-2.png)
+
+
+------
+
+## Manage email contacts
 <a name="accept-emails-managing"></a>
 
-Agents have several options for managing email contacts in the CCP.
-
-### Ending an email contact
+### End an email contact
 <a name="accept-emails-ending"></a>
 
-To end an email contact:
+**To end an email contact**
 
-1. After sending your final response or completing your work on the email, choose **End contact** or **Close**.
+1. After you send your last response, choose **Done**. Connect Customer marks the email contact as complete.
 
-1. The email contact is marked as complete and removed from your active contacts.
+1. Complete any after contact work (ACW) that your contact center requires.
 
-1. Complete any required after-contact work (ACW) if configured.
+Ending the contact doesn't stop the customer from writing again. If the customer replies after you end the contact, Connect Customer creates a new email contact and routes it like any new email.
 
-**Note**  
-Ending an email contact does not prevent the customer from sending additional emails. If the customer replies after you end the contact, a new email contact will be created and routed according to your flow configuration.
-
-### Handling multiple email contacts
+### Handle multiple email contacts
 <a name="accept-emails-multiple"></a>
 
-Agents can handle multiple email contacts simultaneously, up to the limits configured in their routing profile. To switch between active email contacts:
-
-1. In the CCP, view the list of your active contacts.
-
-1. Choose the email contact you want to work on.
-
-1. The selected email contact is displayed in the CCP interface.
+You can work on more than one email at a time, up to the limit in your routing profile. To switch emails, choose one in your contact list.
 
 **Topics**
-+ [Overview of email contact handling](#accept-emails-overview)
-+ [Receiving and accepting email contacts](#accept-emails-receiving)
-+ [Email contact interface in the CCP](#accept-emails-interface)
-+ [Reading and reviewing email content](#accept-emails-reading)
-+ [Composing and sending email responses](#accept-emails-responding)
++ [Overview](#accept-emails-overview)
++ [Receive and accept email contacts](#accept-emails-receiving)
++ [Email contact interface](#accept-emails-interface)
++ [Review email content](#accept-emails-reading)
++ [Respond to an email](#accept-emails-responding)
 + [Email contact states](#accept-emails-states)
-+ [Managing email contacts](#accept-emails-managing)
++ [Manage email contacts](#accept-emails-managing)
 + [Select a From email address](agent-select-from-email.md)
 + [Forward email contacts to external email addresses](agent-forward-email.md)
 + [Automatically saving email drafts in the agent workspace](email-drafts.md)

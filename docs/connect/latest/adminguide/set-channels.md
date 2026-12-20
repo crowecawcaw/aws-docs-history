@@ -16,5 +16,6 @@ Connect Customer is a unified omnichannel solution built to empower personalized
 + [Set up WhatsApp Business messaging](whatsapp-integration.md)
 + [Set up in-app, web, video calling, and screen sharing capabilities](inapp-calling.md)
 + [Set up tasks in Connect Customer](concepts-getting-started-tasks.md)
++ [Set up voicemail in Connect Customer](connect-voicemail.md)
 + [Set up email in Connect Customer](setup-email-channel.md)
 + [Create quick responses for use with chat and email contacts in Connect Customer](create-quick-responses.md)

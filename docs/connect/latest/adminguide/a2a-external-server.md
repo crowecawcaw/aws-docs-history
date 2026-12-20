@@ -88,7 +88,7 @@ In talk to the customer mode, a normal turn doesn't end the collaboration. To en
 ## Audio streaming
 <a name="a2a-external-server-audio"></a>
 
-In talk to the customer mode with audio streaming on voice contacts, your agent receives and sends audio. Audio streaming always uses immediate handoff, and it is supported only over secure WebSocket (`wss://`). In this mode, your agent handles speech itself. Connect Customer does not convert speech to text or text to speech for your agent.
+In talk to the customer mode with audio streaming on voice contacts, your agent receives and sends audio. Audio streaming always uses immediate handoff, and it is supported only over secure WebSocket (`wss://`). In this mode, your agent handles speech itself. Connect Customer does not convert speech to text or text to speech for your agent. The languages that callers can speak depend on your agent's speech capabilities, not on the locale of your Amazon Lex bot.
 
 Audio streaming is available only for external agents. An external agent that uses audio streaming must be the only collaborator on its Connect AI agent.
 

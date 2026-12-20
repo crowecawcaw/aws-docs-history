@@ -9,21 +9,21 @@ The stack's dashboard shows tool calls through its gateway, including targets yo
 
 Each stack creates a CloudWatch dashboard, named `{{stack-name}}-{{region}}-health`, that shows whether agents' tool calls work. Open it from the stack's `HealthDashboardUrl` output. Its first line names the stack's template version and points to [Upgrade the template](real-time-data-integration-update.md).
 
-The following image shows the dashboard's Contacts and agent experience and System health widgets over six hours of test contacts.
-
-![The stack's health dashboard: a top line with the template version and a pointer to Upgrade the template; Contacts and agent experience, with chats, voice calls, and account lookups, tool calls succeeding, and tool-call latency; System health, with token refreshes, the consumer secret's age, the Salesforce API allowance left, tool calls per second, gateway errors, Salesforce time per tool, the daily allowance used, and sign-ins per hour.](https://docs.aws.amazon.com/connect/latest/adminguide/images/ldi-health-dashboard.png)
-
-
 The dashboard has three parts, from top to bottom:
 
 Contacts and agent experience  
 The chats and voice calls on the instance and the account lookups the guide made, as totals and per minute; **Tool calls succeeding (%)**; and the end-to-end tool-call latency (average, tm90, tm95, and tm99, the average of the fastest 90, 95, and 99 percent of calls).
 
 System health  
-For the gateway, Salesforce, and the token refresh: **Salesforce token refreshes: succeeding (%) and sign-ins**, **Consumer secret: days since it last changed** and **Salesforce API allowance left (%)**, then tool calls per second for all tools and the 10 busiest, the gateway's errors as a share of tool calls, the time Salesforce takes for the 10 slowest tools, the daily allowance used, and Salesforce sign-ins per hour. A text panel says what to do when a tile reads low. The token refresh function reads the allowance every five minutes.
+For the gateway, Salesforce, and the token refresh: **Salesforce token refreshes: succeeding (%) and sign-ins**, **Consumer secret: days since it last changed** and **Salesforce API allowance left (%)**, which the token refresh function reads every 5 minutes, then tool calls per second for all tools and the 10 busiest, the gateway's errors as a share of tool calls, the time Salesforce takes for the 10 slowest tools, the daily allowance used, and Salesforce sign-ins per hour. A text panel says what to do when the token refresh tile, the allowance tile, or **Tool calls succeeding** in the first part reads low, and [Running the integration](real-time-data-integration-troubleshoot.md#real-time-data-integration-troubleshoot-dashboard) covers the same three tiles.
 
 Alarms  
 The stack's four alarms.
+
+The following screenshot shows the whole dashboard over 30 minutes of test contacts. In this example, **Tool calls succeeding (%)** and the token refresh tile read 100, and all four alarms in the Alarms row are OK.
+
+![The stack's health dashboard, with two sections of tiles and graphs, a text panel, and the Alarms row.](https://docs.aws.amazon.com/connect/latest/adminguide/images/ldi-health-dashboard.png)
+
 
 Operations or targets you add appear without a change. If the allowance tile shows no data, check the token refresh function's log for `Salesforce API usage call failed`. To print the function's log group, expand this block, copy it, and paste it at the prompt; it asks for the Region and the stack name:
 
@@ -47,13 +47,13 @@ Operations or targets you add appear without a change. If the allowance tile sho
 Four alarms publish to the change-alert topic, the `ChangeAlertTopicArn` output. The topic also gets alerts for changes to other gateways and applications in the account and Region, so filter them before you send it to a pager.
 
 Tool calls failing  
-More than 5 percent of tool calls failed in three five-minute periods in a row, each with at least 20 calls. The guide reads the account view in one `composite` call, and a step of it that Salesforce refuses still counts as a successful call, so this alarm doesn't count a failed account read.
+More than 5 percent of tool calls failed in three 5-minute periods in a row, each with at least 20 calls. The guide reads the account view in one `composite` call, and a step of it that Salesforce refuses still counts as a successful call, so this alarm doesn't count a failed account read.
 
 Salesforce API allowance  
 The org has used more than 90 percent of its daily API allocation. For what happens when your org reaches its allocation, see [API Request Limits and Allocations](https://developer.salesforce.com/docs/platform/salesforce-app-limits-cheatsheet/guide/salesforce-app-limits-platform-api.html) on the Salesforce Developers website.
 
 Token refresh  
-The token refresh failed in two five-minute periods in a row, so the stack can't sign in to Salesforce.
+The token refresh failed in two 5-minute periods in a row, so the stack can't sign in to Salesforce.
 
 Run As user changed  
 A token refresh got a token for a **Run As** user other than the one the last deployment recorded. Every tool call runs as that other user. What to do:  
@@ -99,9 +99,11 @@ Each stack's dashboard, its four alarms, and the token refresh function's custom
 
 The console shows each parameter by its label, such as **Account view step module** for `AccountViewModuleArn`. The parameters that name a step module of your own are in the **Guide steps** group. With a step's field empty, the stack runs its own module for that step.
 
+A change to `ConnectInstanceUrl` or to the stack's tags changes the gateway. Until the update sets the gateway's allowed audience again, every call to the gateway fails, so make such a change outside contact hours.
+
 **To change a stack parameter**
 
-1. Open the [AWS CloudFormation console](https://console.aws.amazon.com/cloudformation/), and on the navigation bar, choose the stack's Region.
+1. In the CloudFormation console, on the navigation bar, choose the stack's Region.
 
 1. On the **Stacks** page, select the option button next to your stack, not one of its nested stacks, and choose **Update**.
 
@@ -113,17 +115,17 @@ The console shows each parameter by its label, such as **Account view step modul
 
 1. Review the changes, and choose **Update stack**.
 
-1. Wait until the stack shows `UPDATE_COMPLETE`, which means the change is done. If it shows `UPDATE_ROLLBACK_COMPLETE`, the stack is back as it was, and its **Events** tab names the cause. Correct it, and update the stack again.
+1. Wait until the stack shows `UPDATE_COMPLETE`, which means the change is done. If it shows `UPDATE_ROLLBACK_COMPLETE`, the update rolled back, and its **Events** tab names the cause. Correct it, and update the stack again. After a rollback of a change to the gateway, check the `VerifyAudience` output as in [Deploying and updating the stack](real-time-data-integration-troubleshoot.md#real-time-data-integration-troubleshoot-deploy).
 
 ## Rotate the credentials
 <a name="real-time-data-integration-rotate"></a>
 
-The stack keeps no copy of the Salesforce consumer secret. Its token refresh function reads your Secrets Manager secret every five minutes. A stack update doesn't rotate the secret.
+The stack keeps no copy of the Salesforce consumer secret. Its token refresh function reads your Secrets Manager secret every 5 minutes. A stack update doesn't rotate the secret.
 
 1. Create a new secret in your system, for example a new consumer secret on the Salesforce External Client App. Don't revoke the old secret until a test chat works with the new one.
 
 1. Store the new secret where the integration reads it:
-   + Salesforce, through the stack: put the new value in your Secrets Manager secret, under the same key, and then run the token refresh function so it gets a token with the new value at once. The function's name is the stack's `TokenRefreshFunctionName` output. Expand *The secret rotation script* after these steps, copy it, and paste it at the prompt. It asks for the Region, the stack name, and the new consumer secret, reads the secret's ARN and the function's name from the stack, keeps the secret's other keys, and never puts the secret on screen or on the command line:
+   + Salesforce, through the stack: put the new value in your Secrets Manager secret, under the same key, and then run the token refresh function so it gets a token with the new value immediately. The function's name is the stack's `TokenRefreshFunctionName` output. Expand *The secret rotation script* after these steps, copy it, and paste it at the prompt. It asks for the Region, the stack name, and the new consumer secret, reads the secret's ARN and the function's name from the stack, keeps the secret's other keys, and never puts the secret on screen or on the command line:
    + Another system with the client secret in AgentCore Identity: update its OAuth client, as the next step describes.
    + Another system with **Provide Client secret via Secrets Manager**: put the new value in that secret. Then, in the AgentCore Identity console, open the OAuth client, choose **Edit**, keep the same secret reference, and choose **Save**. Don't use the script in the next step for this client: it stores the secret in the OAuth client itself.
    + Another system with an API key: update the API key in AgentCore Identity, and skip the next step. At the prompt, paste this block; it asks for the Region, the credential provider's name, and the new key, which it doesn't show, and prints the provider's name when it's done. It needs `bedrock-agentcore:UpdateApiKeyCredentialProvider` on the provider, `arn:aws:bedrock-agentcore:{{region}}:{{account}}:token-vault/{{vault-id}}/apikeycredentialprovider/{{name}}`, and on its token vault, `arn:aws:bedrock-agentcore:{{region}}:{{account}}:token-vault/{{vault-id}}`, and `secretsmanager:PutSecretValue` on the secret AgentCore Identity keeps the key in:
@@ -146,7 +148,7 @@ The stack keeps no copy of the Salesforce consumer secret. Its token refresh fun
 
 1. Start a test chat, or place a test call and choose **Search for the caller's number**, to confirm the guide still reads your records, and then revoke the old secret in your system. If the old secret might have leaked, also end the integration user's sessions in Salesforce, and then run the token refresh function immediately.
 
-1. After you revoke the old secret, run the token refresh function again, or wait five minutes, and test again with a chat or a call. If it fails, store the secret again with the right value.
+1. After you revoke the old secret, run the token refresh function again, or wait 5 minutes, and test again with a chat or a call. If it fails, store the secret again with the right value.
 
 ### The secret rotation script
 <a name="real-time-data-integration-code-secret-rotation-script"></a>
@@ -234,7 +236,7 @@ The person who rotates needs:
 
 To stop every call to a connected system, use one of the following:
 
-1. Disable the integration user's credentials that the gateway uses. In Salesforce, freeze the integration user or revoke the External Client App's access. To make calls fail at once, also end the integration user's sessions.
+1. Disable the integration user's credentials that the gateway uses. In Salesforce, freeze the integration user or revoke the External Client App's access. To make calls fail immediately, also end the integration user's sessions.
 
 1. Stop starting the guide: remove the **Set event flow** block for the guide from your inbound flows and publish them. Contacts already in progress keep their guide. AI agents that have the gateway's tools can still call them, so remove the tools from those AI agents too.
 

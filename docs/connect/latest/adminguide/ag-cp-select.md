@@ -1,13 +1,10 @@
 
 
-# Accept incoming contacts with Connect Customer Customer Profiles
+# Use Customer Profiles on a contact
 
-When a call or chat is connected to your Contact Control Panel (CCP), Connect Customer Customer Profiles, in the same browser window, automatically populates the customer profile that might match the incoming phone number for a voice interaction and *Name* for a chat interaction.
+When a call or chat connects to your agent workspace, Customer Profiles automatically populates the customer profile that matches the contact. For a voice contact, Customer Profiles matches the phone number. For a chat, it matches the customer's name.
 
-**Tip**  
-You can change autopopulation behavior if you wish. For more information, see [ Use contact attributes to autopopulate customer profiles](https://docs.aws.amazon.com/connect/latest/adminguide/auto-pop-customer-profile.html).
-
-Before agents can access customer profiles, the Connect Customer administrator must enable the Customer Profiles feature and grant agents the appropriate permissions. For more information, see [Enable Customer Profiles for your Connect Customer instance](enable-customer-profiles.md).
+Your administrator turns on Customer Profiles and sets how autopopulation works. For more information, see [Enable Customer Profiles for your Connect Customer instance](enable-customer-profiles.md) and [Automatically populate customer profiles](auto-pop-customer-profile.md).
 
 **Topics**
 + [Example 1: Auto-populate the customer profile](#example1-select-customer-profile)
@@ -20,59 +17,173 @@ Before agents can access customer profiles, the Connect Customer administrator m
 ## Example 1: Auto-populate the customer profile
 <a name="example1-select-customer-profile"></a>
 
-As soon as Connect Customer Customer Profiles matches the phone number (voice) or customer name (chat) with an existing customer profile, it automatically displays the profile even though you might not have accepted the contact yet.
+Customer Profiles displays the matching profile as soon as it finds one, even before you accept the contact.
 
-The following image shows what your Contact Control Panel (CCP) might look like when there's an incoming chat. A customer profile has been found that matches the customer, and Connect Customer is loading the data.
+------
+#### [ Agent workspace: legacy layout ]
 
-![The Customer profile tab, incoming chat.](https://docs.aws.amazon.com/connect/latest/adminguide/images/customer-profiles-incoming-chat-example1.png)
+**To associate an autopopulated profile**
 
+1. Choose **Accept chat**.  
+![An incoming chat from Nikki Wolf in the legacy layout of the agent workspace, with her matching profile already displayed.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-search-incoming-chat-agent-workspace-original.png)
 
-This next example shows what it might look like after you've accepted and joined the chat, and Connect Customer displays the customer's profile. In this case, Connect Customer found the customer's profile based on their email address. If this were a voice call, by default Connect Customer would match the customer's profile based on their phone number. Your IT department can [customize](auto-pop-customer-profile.md) this behavior to search for the profile based on other information about the contact.
+1. Review the profile that Customer Profiles displays. In this example, Customer Profiles matched the chat by the customer's name and associated the profile, so the profile shows **Associated**.  
+![A connected chat in the legacy layout of the agent workspace, with the matching Nikki Wolf profile marked Associated.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-choose-match-agent-workspace-original-1.png)
 
-![The Customer profile tab, accepted chat, associate button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/customer-profiles-choose-profile-example1.png)
+------
+#### [ Agent workspace: Classic layout ]
 
-+ Choose **Associate** to associate the contact record of the current contact with the customer profile, and then choose **Confirm**.   
-![The confirm association message, the confirm button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/customer-profiles-choose-profile-example1a.png)
-+ If you choose **Associate** by mistake, you can continue to browse other customer profiles, and associate the contact with a different customer profile. Or, if you have been [assigned Create permission](assign-security-profile-customer-profile.md), you can create a new profile. 
+**To associate an autopopulated profile**
 
-  You can associate a contact with customer profile multiple times during an interaction, including during After Contact Work (ACW) time. Only the most recent association remains, before you clear the contact.
+1. Choose **Accept chat**.  
+![An Incoming chat from Nikki Wolf notification in the Classic layout of the agent workspace, with the Accept chat and Reject chat buttons.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-search-incoming-chat-agent-workspace-classic.png)
+
+1. Review the profile that Customer Profiles displays. In this example, Customer Profiles matched the chat by the customer's name and associated the profile, so the profile shows **Associated**.  
+![A connected chat in the Classic layout of the agent workspace, with the matching Nikki Wolf profile marked Associated.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-choose-match-agent-workspace-classic-1.png)
+
+------
+#### [ Agent workspace: Modern layout ]
+
+**To associate an autopopulated profile**
+
+1. Choose **Accept chat**.  
+![An Incoming chat from Nikki Wolf notification in the Modern layout of the agent workspace, with the Accept chat and Reject chat buttons.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-search-incoming-chat-agent-workspace-modern.png)
+
+1. Review the profile that Customer Profiles displays. In this example, Customer Profiles matched the chat by the customer's name and associated the profile, so the profile shows **Associated**.  
+![A connected chat in the Modern layout of the agent workspace, with the matching Nikki Wolf profile marked Associated.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-choose-match-agent-workspace-modern-1.png)
+
+------
++ If you associate the wrong profile, browse to the right profile and associate it instead. If you have [permission to create profiles](assign-security-profile-customer-profile.md), you can create a new one.
++ You can associate a contact with a profile more than once during an interaction, including during after contact work (ACW). Only the last association you make before you close the contact is saved.
 
 ## Example 2: Accept incoming contact, no customer profile found
 <a name="example2-select-customer-profile"></a>
 
-If no results are returned when a call or chat comes in, do the following: 
+If Customer Profiles finds no profile when a call or chat comes in, search for one. The **Search by** list includes standard keys, such as Phone and Account ID, and any [custom search keys](create-mapping-console.md#step2-how-to-map-attributes) your administrator adds. For example, if your administrator defines *Social security number* (SSN) as an identifier, SSN appears in the list.
 
-1. Search for the customer's profile using any search key available in the search drop down menu. For example: phone, name, email, account id, or any [custom search terms](https://docs.aws.amazon.com/connect/latest/adminguide/create-object-type-mapping.html#step2-how-to-map-attributes) you specify. For example, if you have *Social security number* (SSN) defined as one of your identifiers, SSN will automatically be available as a search term for agents to use in the agent workspace.  
-![The SSN search option in the drop down.](https://docs.aws.amazon.com/connect/latest/adminguide/images/customer-profiles-search-ssn.png)  
-![Example of an SSN in the search box.](https://docs.aws.amazon.com/connect/latest/adminguide/images/customer-profiles-search-ssn-2.png)
+------
+#### [ Agent workspace: legacy layout ]
 
-1. If no customer profile is found, [create a new profile](ag-cp-create.md) for the contact. The only required information is first name.
+**To search for a profile on a contact**
 
-In the following image, the agent searched for **John Doe**. No matches were found so they chose **Create profile**. 
+1. In the **Search by** list, choose a search key, such as **Account ID**.  
+![The Search by list open during a call in the legacy layout of the agent workspace, with Account ID marked.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-search-key-ssn-agent-workspace-original.png)
 
-![The Customer profile tab, create profile option.](https://docs.aws.amazon.com/connect/latest/adminguide/images/customer-profiles-no-profiles-found.png)
+1. In the search box, enter a value, such as "AC-100422".  
+![Search results for an account ID in the legacy layout of the agent workspace, with the matching Sofía Martínez profile.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-search-ssn-result-agent-workspace-original.png)
 
+1. If no profile matches the contact, create one. The only required field is **First name**. For more information, see [Create a new customer profile in the Connect Customer agent workspace](ag-cp-create.md).  
+![A search that returns no profiles in the legacy layout of the agent workspace, with the Create profile button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-not-found-agent-workspace-original.png)
+
+------
+#### [ Agent workspace: Classic layout ]
+
+**To search for a profile on a contact**
+
+1. In the **Search by** list, choose a search key, such as **Account ID**.  
+![The Search by list open during a call in the Classic layout of the agent workspace, with Account ID marked.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-search-key-ssn-agent-workspace-classic.png)
+
+1. In the search box, enter a value, such as "AC-100422".  
+![Search results for an account ID in the Classic layout of the agent workspace, with the matching Sofía Martínez profile.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-search-ssn-result-agent-workspace-classic.png)
+
+1. If no profile matches the contact, create one. The only required field is **First name**. For more information, see [Create a new customer profile in the Connect Customer agent workspace](ag-cp-create.md).  
+![A search that returns no profiles in the Classic layout of the agent workspace, with the Create profile button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-not-found-agent-workspace-classic.png)
+
+------
+#### [ Agent workspace: Modern layout ]
+
+**To search for a profile on a contact**
+
+1. In the **Search by** list, choose a search key, such as **Account ID**.  
+![The Search by list open during a call in the Modern layout of the agent workspace, with Account ID marked.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-search-key-ssn-agent-workspace-modern.png)
+
+1. In the search box, enter a value, such as "AC-100422".  
+![Search results for an account ID in the Modern layout of the agent workspace, with the matching Sofía Martínez profile.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-search-ssn-result-agent-workspace-modern.png)
+
+1. If no profile matches the contact, create one. The only required field is **First name**. For more information, see [Create a new customer profile in the Connect Customer agent workspace](ag-cp-create.md).  
+![A search that returns no profiles in the Modern layout of the agent workspace, with the Create profile button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-not-found-agent-workspace-modern.png)
+
+------
 
 ## Example 3: Search when not on contact
 <a name="example3-select-customer-profile"></a>
 
-When there are no incoming contacts, you can search for customer profiles using any search key available in search drop down menu. For example, phone, name, email, or account id. For example, you might want to use this time to search for previous contacts, or completing a profile.
+When you're not on a contact, you can search customer profiles with any key in the **Search by** list. For example, look up past contacts or finish a profile. The **Customer Profiles** tab lists your **Recently viewed profiles**.
 
-![The Customer profile tab, the search box.](https://docs.aws.amazon.com/connect/latest/adminguide/images/customer-profiles-search-not-connected-example4.png)
+------
+#### [ Agent workspace: legacy layout ]
 
+![Recently viewed profiles in the legacy layout of the agent workspace when you're not on a contact.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-recently-viewed-agent-workspace-original.png)
+
+
+------
+#### [ Agent workspace: Classic layout ]
+
+![Recently viewed profiles in the Classic layout of the agent workspace when you're not on a contact.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-recently-viewed-agent-workspace-classic.png)
+
+
+------
+#### [ Agent workspace: Modern layout ]
+
+![Recently viewed profiles in the Modern layout of the agent workspace when you're not on a contact.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-recently-viewed-agent-workspace-modern.png)
+
+
+------
 
 ## Example 4: Autopopulate results in multiple profiles found
 <a name="example4-autopop-multiple-customer-profiles"></a>
 
-In some cases, multiple profiles might be returned for the same call or chat. Use the profile information to verify the customer's identity. For example, ask the customer to verify their email address or account number, and then associate the contact with the right customer profile. Agents can also ask customers for additional information they can use in search and identify the right profile in order to associate it to the interaction.
+Sometimes Customer Profiles finds more than one profile for the same call or chat. Ask the customer for a detail, such as an email address or account ID, to find the right profile. Then associate the contact with that profile.
 
-![Autopopulated results in multiple profiles for the same call or chat.](https://docs.aws.amazon.com/connect/latest/adminguide/images/example4-autopop-cp-1.png)
+------
+#### [ Agent workspace: legacy layout ]
 
+**To choose between matching profiles**
 
-![Autopopulated results in multiple profiles for the same call or chat.](https://docs.aws.amazon.com/connect/latest/adminguide/images/example4-autopop-cp-2.png)
+1. Review the search results. In this example, two profiles match the name Sofía Martínez.  
+![Search results in the legacy layout of the agent workspace that show two Sofía Martínez profiles for the same chat.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-multiple-matches-1-agent-workspace-original.png)
 
+1. Ask the customer for an identifier, such as their account ID.  
+![A chat in the legacy layout of the agent workspace where the agent asks the customer for her account ID.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-multiple-matches-2-agent-workspace-original.png)
 
-![Autopopulated results in multiple profiles for the same call or chat.](https://docs.aws.amazon.com/connect/latest/adminguide/images/example4-autopop-cp-3.png)
+1. Search for the value the customer gives, such as "AC-100471".  
+![The profile that matches account ID AC-100471 in the legacy layout of the agent workspace, with the Associate button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-multiple-matches-3-agent-workspace-original.png)
 
+1. Choose **Associate**.  
+![The matching profile in the legacy layout of the agent workspace, now marked Associated.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-multiple-matches-4-agent-workspace-original.png)
 
-![Autopopulated results in multiple profiles for the same call or chat.](https://docs.aws.amazon.com/connect/latest/adminguide/images/example4-autopop-cp-4.png)
+------
+#### [ Agent workspace: Classic layout ]
+
+**To choose between matching profiles**
+
+1. Review the search results. In this example, two profiles match the name Sofía Martínez.  
+![Search results in the Classic layout of the agent workspace that show two Sofía Martínez profiles for the same chat.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-multiple-matches-1-agent-workspace-classic.png)
+
+1. Ask the customer for an identifier, such as their account ID.  
+![A chat in the Classic layout of the agent workspace where the agent asks the customer for her account ID.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-multiple-matches-2-agent-workspace-classic.png)
+
+1. Search for the value the customer gives, such as "AC-100471".  
+![The profile that matches account ID AC-100471 in the Classic layout of the agent workspace, with the Associate button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-multiple-matches-3-agent-workspace-classic.png)
+
+1. Choose **Associate**.  
+![The matching profile in the Classic layout of the agent workspace, now marked Associated.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-multiple-matches-4-agent-workspace-classic.png)
+
+------
+#### [ Agent workspace: Modern layout ]
+
+**To choose between matching profiles**
+
+1. Review the search results. In this example, two profiles match the name Sofía Martínez.  
+![Search results in the Modern layout of the agent workspace that show two Sofía Martínez profiles for the same chat.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-multiple-matches-1-agent-workspace-modern.png)
+
+1. Ask the customer for an identifier, such as their account ID.  
+![A chat in the Modern layout of the agent workspace where the agent asks the customer for her account ID.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-multiple-matches-2-agent-workspace-modern.png)
+
+1. Search for the value the customer gives, such as "AC-100471".  
+![The profile that matches account ID AC-100471 in the Modern layout of the agent workspace, with the Associate button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-multiple-matches-3-agent-workspace-modern.png)
+
+1. Choose **Associate**.  
+![The matching profile in the Modern layout of the agent workspace, now marked Associated.](https://docs.aws.amazon.com/connect/latest/adminguide/images/profile-multiple-matches-4-agent-workspace-modern.png)
+
+------

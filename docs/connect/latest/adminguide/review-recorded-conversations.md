@@ -61,6 +61,9 @@ If you are unable to pause, rewind or fast-forward recordings on the **Contact s
 
 With IVR recordings and logs, you can monitor and improve your automated experiences to better resolve the needs of the end-customer and maintain audio and system execution records of the interaction for compliance purposes. To review automated interaction (IVR) recordings and logs:
 
+**Note**  
+If the flow includes voicemail, the IVR recording also captures the caller's voicemail audio by default. For instructions on excluding it, see [Voicemail and IVR recording](connect-voicemail.md#voicemail-ivr-recording).
+
 1. Log in to Connect Customer with a user account that has permissions to access [the contact search page](contact-search.md#required-permissions-search-contacts) and to [access recordings](assign-permissions-to-review-recordings.md). Note that to view information on flow execution, you would need permissions to view **Flows** and **Flow modules**.
 
 1. On the navigation menu, choose **Analytics and optimization, Contact search**.

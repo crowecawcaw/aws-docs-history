@@ -2,13 +2,11 @@
 
 # View the agent schedule in the agent workspace in Connect Customer
 
-If your organization uses the forecasting, capacity planning, and scheduling features of Connect Customer you can view your schedule in the agent workspace.
+If your organization uses Connect Customer scheduling, your schedule appears in the agent workspace. The Contact Control Panel (CCP) doesn't show your schedule.
 
-Complete the following are steps to view your schedule in the agent workspace.
+**To view your schedule**
 
-1. Log on to the agent workspace using the URL that your admin gives you (for example, `https://[instance name].my.connect.aws/ccp-v2/`).
+1. Sign in to the agent workspace. For more information, see [Open the Contact Control Panel (CCP) or agent workspace](launch-ccp.md).
 
-1. Choose the Calendar icon on the application navigation bar to launch the staff schedule manager viewer. Otherwise, the staff schedule manager viewer launches automatically.
-
-   The following image shows a sample schedule in the agent workspace.  
-![A sample schedule in the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/wfm-scheduling-agent-view.png)
+1. Choose the calendar icon on the header bar to open the staff schedule manager viewer. Otherwise, the staff schedule manager viewer opens automatically.  
+![A week of shifts in the agent schedule, with the details of one work block open.](https://docs.aws.amazon.com/connect/latest/adminguide/images/wfm-scheduling-agent-view.png)

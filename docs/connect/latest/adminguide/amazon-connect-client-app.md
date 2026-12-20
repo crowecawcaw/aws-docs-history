@@ -1,15 +1,26 @@
 
 
-# Connect Customer Client Application
+# Amazon Connect Customer Client Application
 
-Connect Customer screen recording is supported in Windows and Chrome OS. This page provides the download and installation instructions for the screen recording application in each operating system, and the minimum system requirements for the agent devices.
+The Amazon Connect Customer Client Application is supported in Windows and Chrome OS. It supports the following features in each operating system:
++ Windows
+  + [Agent screen recording](screen-recording-overview.md)
+  + [Policy-based redaction for screen recordings](rule-based-redaction-screen-recording.md)
+  + [Live screen monitoring](live-screen-monitoring.md)
++ Chrome OS
+  + [Agent screen recording](screen-recording-overview.md)
+
+This page provides the download and installation instructions for the application in each operating system, and the minimum system requirements for the agent devices.
 
 **Important**  
-To use [Rule-based redaction for screen recordings](rule-based-redaction-screen-recording.md), you must install Connect Customer Client Application version 3.0.2 or later. Rule-based redaction also requires the Connect Customer browser extension on every browser that agents use during recorded contacts. For deployment instructions, see [Deploy the browser extension](deploy-browser-extension.md).
+To use agent screen recording with the live screen monitoring feature, you must install Amazon Connect Customer Client Application version 4.0.0 or later. You must also install the Amazon Connect Customer browser extension if you use policy-based redaction for screen recordings.
+To use [Policy-based redaction for screen recordings](rule-based-redaction-screen-recording.md), you must install Amazon Connect Customer Client Application version 3.0.2 or later. Policy-based redaction also requires the Amazon Connect Customer browser extension on every browser that agents use during recorded contacts. For deployment instructions, see [Deploy the browser extension](deploy-browser-extension.md).
 
 **Topics**
 + [Windows](#windows-client)
 + [Chrome OS](#chrome-os)
++ [System and network requirements for screen recording in Connect Customer](sr-system-req.md)
++ [Download the Amazon Connect Customer Client Application log files for troubleshooting](troubleshoot-sr.md)
 + [Release notes](release-notes.md)
 
 ## Windows
@@ -17,19 +28,28 @@ To use [Rule-based redaction for screen recordings](rule-based-redaction-screen-
 
 ### Version information
 <a name="version-info"></a>
-+ Version: v3.0.6 (latest)
-+ Release date: November 6, 2026
-+ Download link: [AmazonConnectClientWin-v3.0.6](https://d4yqf2f7seiym.cloudfront.net/builds/AmazonConnectClientWin-v3.0.6.zip) 
-+ Release note: For more information, see [Release notes](release-notes.md).
 
-The above link downloads the **AmazonConnectClientWin-[version].zip** file. The zip file contains the **Amazon.Connect.Client.Service.Setup.[version].msi** file. For installation instructions, see [Client installation instructions](#client-install).
+The following table lists the versions of the Amazon Connect Customer Client Application for Windows.
 
-To be notified when there is an update to the Connect Customer Client Application, we recommend subscribing to the RSS feed of this administrator guide. Choose the **RSS** link that appears under the title of this page (it's next to the PDF link).
+
+| Version | Release date | Download link | 
+| --- | --- | --- | 
+| v4.0.0 (latest) | December 15, 2026 | [AmazonConnectClientWin-v4.0.0](https://d4yqf2f7seiym.cloudfront.net/builds/AmazonConnectClientWin-v4.0.0.zip) | 
+| v3.0.6 | November 6, 2026 | [AmazonConnectClientWin-v3.0.6](https://d4yqf2f7seiym.cloudfront.net/builds/AmazonConnectClientWin-v3.0.6.zip) | 
+
+**Important**  
+Version 4.0.0 includes a major update to the screen recording technology. For existing customers that already use screen recording, we recommend rolling out client major version upgrades in gradual incremental deployments, expanding from a few workstations to remaining workstations over days.
+
+For more information, see [Release notes](release-notes.md).
+
+Each link downloads the **AmazonConnectClientWin-[version].zip** file. The zip file contains the **Amazon.Connect.Client.Service.Setup.[version].msi** file. For installation instructions, see [Client installation instructions](#client-install).
+
+To be notified when there is an update to the Amazon Connect Customer Client Application, we recommend subscribing to the RSS feed of this administrator guide. Choose the **RSS** link that appears under the title of this page.
 
 ### Client installation instructions
 <a name="client-install"></a>
 
-In this step you install the **Amazon.Connect.Client.Service** file onto the agent's desktop, or into the virtual environment that the agent uses. This is the Connect Customer Client Application.
+In this step you install the **Amazon.Connect.Client.Service** file onto the agent's desktop, or into the virtual environment that the agent uses. This is the Amazon Connect Customer Client Application.
 
 **Note**  
 In case of Windows multi-session OS, run the installer only once on the machine. Screen recording on Windows multi-session OS is supported only by version 2.0.0 or later.
@@ -55,13 +75,15 @@ You need to configure an allowlist of Connect Customer domains that are allowed 
 ![The Configure Installation Settings dialog box.](https://docs.aws.amazon.com/connect/latest/adminguide/images/domain-allowlist-windows.png)
 + Choose **Install** to complete the installation.
 
-#### Verify the Connect Customer Client Application is running and functioning correctly
+#### Verify the Amazon Connect Customer Client Application is running and functioning correctly
 <a name="verify-installation"></a>
 
 ##### To verify that the application is running:
 <a name="verify-running"></a>
-+ In Windows Task Manager, check for a background process named **Amazon.Connect.Client.Service**. This is the Connect Customer Client Application.
++ In Windows Task Manager, check for a background process named **Amazon.Connect.Client.Service**. This is the Amazon Connect Customer Client Application.
 + In Windows Task Manager, under **Users processes**, check for another process named **Amazon.Connect.Client.RecordingSession** after the user accepts the very first contact where screen recording is enabled. 
+
+  On a workstation that uses only live screen monitoring, this process starts when a supervisor monitors the agent's screen for the first time.
 
   The following image shows **Amazon.Connect.Client.RecordingSession** in Task Manager.  
 ![Amazon.Connect.Client.RecordingSession in Task Manager.](https://docs.aws.amazon.com/connect/latest/adminguide/images/taskmanager.png)

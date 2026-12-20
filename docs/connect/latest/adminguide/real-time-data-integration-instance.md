@@ -34,7 +34,7 @@ Several tasks use the Connect Customer admin website. To open it, do one of the 
 ## Enable Connect Customer on the instance
 <a name="real-time-data-integration-instance-enable"></a>
 
-The External Tool block, which the guide uses to call the gateway, works only on an instance with Connect Customer enabled. Without it, the stack fails to deploy. An instance created before Connect Customer was available might need to be updated to it. The change applies at once and also sets the plan that the External Tool block needs; no API sets it.
+The External Tool block, which the guide uses to call the gateway, works only on an instance with Connect Customer enabled. Without it, the stack fails to deploy. An instance created before Connect Customer was available might need to be updated to it. The change applies immediately and also sets the plan that the External Tool block needs; no API sets it.
 
 **To enable Connect Customer on the instance**
 
@@ -49,7 +49,7 @@ The check that follows prints `Connect Customer plan (must be true): true` when 
 ## Check the instance
 <a name="real-time-data-integration-instance-check"></a>
 
-The check confirms that your AWS CLI has the commands this guide uses, that the instance is on Connect Customer, and that it uses a service-linked role, which the integration needs. It also prints the instance's ARN and access URL, its Connect assistant, and its queues with their ARNs, which you enter when you deploy the stack in Step 3. It changes nothing.
+The check confirms that your AWS CLI has the commands this guide uses, that the instance is on Connect Customer, and that it uses a service-linked role, which the integration needs. It also prints the values you enter in [Step 3: Deploy the CloudFormation stack](real-time-data-integration-resources.md). These are the instance's Amazon Resource Name (ARN), its access URL, its Connect assistant, and its queues with their ARNs. It changes nothing.
 
 **To check the instance**
 

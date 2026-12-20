@@ -12,6 +12,10 @@ This topic defines the flow block for specifying a flow to run during an interac
   + **Disconnect flow for agent UI**: specifies the flow to be invoked when a contact that is open in the agent workspace ends. You can use this event to set up a [step-by-step](step-by-step-guided-experiences.md) guide to be played to the agent in this scenario.
   + ** Flow at contact pause**: Specifies the flow to be invoked when a contact comes to paused state. For more information, see [Pause and resume tasks in Connect Customer Tasks](concepts-pause-and-resume-tasks.md).
   + **Flow at contact resume**: Specifies the flow to be invoked when a contact comes to resume from paused state. For more information, see [Pause and resume tasks in Connect Customer Tasks](concepts-pause-and-resume-tasks.md).
+  + **Set whisper flow for Agent post AMD**: Specifies an agent whisper flow to play to the agent after answering machine detection (AMD) returns a result on an outbound call. It plays before Connect Customer connects the agent to the customer. Set it in the outbound whisper flow before the **Call phone number** block. Requires Connect Customer.
+
+**Important**  
+Keep the agent whisper after AMD under 5 seconds. If it runs longer, Connect Customer disconnects the call to the customer. While the whisper plays, the customer hears silence.
 
 ## Supported channels
 <a name="set-event-channels"></a>

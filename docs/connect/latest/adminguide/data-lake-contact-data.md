@@ -121,7 +121,7 @@ The following tables contain contact data.
 |  tags\_references\_items  |  map(string,string)  |  Yes  |  Adds the specified tags to the specified resource.  | 
 |  contact\_details  |  map(string,string)  |  Yes  |  The details for the contact between agent and caller.  | 
 |  contact\_evaluations  |  map(string,struct(form\_id:string,evaluation\_arn:string,status:string, start\_timestamp:timestamp,end\_timestamp:timestamp,delete\_timestamp:timestamp, export\_location:string))  |  Yes  |  The list with the fields and data in the evaluation form.  | 
-|  references  |  array(struct(name:string, type:string, value:string, status: string, arn: string))  |  Yes  |  Contains links to other documents that are related to a contact. Type: URL \| ATTACHMENT \| NUMBER \| STRING \| DATE \| EMAIL\_MESSAGE | 
+|  references  |  array(struct(name:string, type:string, value:string, status: string, arn: string))  |  Yes  |  Contains links to other documents that are related to a contact. Type: URL \| ATTACHMENT \| NUMBER \| STRING \| DATE \| EMAIL\_MESSAGE \| VOICEMAIL\_RECORDING \| VOICEMAIL\_RECORDING\_REDACTED \| VOICEMAIL\_ANALYSIS \| VOICEMAIL\_ANALYSIS\_REDACTED | 
 |  email\_recipients  |  array(struct(to\_list: array(struct(display\_name: string, address: string)), cc\_list: array(struct(display\_name: string, address: string)), from\_recipient: struct(display\_name: string, address: string)))  |  Yes  |  The email addresses and display names associated with an email contact, including the To recipients, the CC recipients, and the sender address.  | 
 |  additional\_email\_recipients  |  array(struct(to\_list: array(struct(display\_name: string, address: string)), cc\_list: array(struct(display\_name: string, address: string)), from\_recipient: struct(display\_name: string, address: string)))  |  Yes  |  Contains the entire list of email address and display names from the email contact. | 
 |  agent\_state\_transitions  |  array(struct(state\_start\_timestamp:timestamp,state\_end\_timestamp:timestamp, state:string))  |  Yes  |  Information about the state transitions of the agent.  | 
@@ -185,6 +185,7 @@ The following tables contain contact data.
 | task\_template\_arn | string |  Yes  | The Amazon Resource Name (ARN) of the task template used to create the contact. | 
 | task\_template\_name | string |  Yes  | The name of the task template used to create the contact. | 
 | routing\_criteria | array(struct) |  Yes  | The routing criteria associated with the contact. Each object includes an activation timestamp, index, and a list of routing steps. Each step includes a status, expiry duration, and an expression stored as a JSON string. For more information, see [RoutingCriteria](https://docs.aws.amazon.com/connect/latest/APIReference/API_RoutingCriteria.html). | 
+| number\_of\_voicemails | int |  Yes  | The number of voicemails the customer started recording during a voice contact. Values MIN 1 and MAX 3. Null if no voicemail was recorded. | 
 
 ### Sample queries when routing based on proficiencies
 <a name="data-lake-contact-record-sample-queries"></a>
@@ -313,7 +314,7 @@ WHERE ctr.routing_criteria IS NOT NULL
 |  after\_contact\_work\_time\_ms  |  bigint  |  Yes  |  The time that an agent spent doing ACW for a contact.  | 
 |  after\_contact\_work\_outbound\_time\_ms  |  bigint  |  Yes  |  The time that agents spent doing After Contact Work (ACW) for an outbound contact.  | 
 |  is\_connected  |  bigint  |  Yes  | A flag indicating whether `connected_to_system_timestamp` is not null.<br />`is_connected` is populated when `connected_to_system_timestamp` is not null and is set to the date and time the customer endpoint connected to Connect Customer, in UTC time. For INBOUND, this matches InitiationTimestamp. For OUTBOUND, CALLBACK, and API, this is when the customer endpoint answers.<br />Note that `is_handled` indicates whether the call was connected to an agent. | 
-|  is\_abandoned  |  bigint  |  Yes  |  A flag indicating whether a contact is abandoned. (Determined by not having been handled by an agent, not being transferred by a flow and not having a next contact.)  | 
+|  is\_abandoned  |  bigint  |  Yes  |  A flag indicating whether a contact is abandoned. (Determined by not having been handled by an agent, not being transferred by a flow, not having a next contact, and not having a voicemail recorded.)  | 
 |  is\_agent\_hung\_up\_first  |  bigint  |  Yes  |  A flag indicating whether a contact is disconnected where the agent disconnected before the customer.  | 
 |  is\_handled  |  bigint  |  Yes  |  A flag indicating whether the call was connected to an agent.  | 
 |  is\_handled\_incoming  |  bigint  |  Yes  |  A flag indicating whether a contact is an incoming contact that was handled by an agent, including inbound contacts and transferred contacts.  | 

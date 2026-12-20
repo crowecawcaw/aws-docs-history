@@ -12,7 +12,8 @@ Connect Customer conversational analytics provides contact center analytics and 
 
   
 + [Evaluate performance](evaluations.md). You can review conversations alongside contact details, recordings, transcripts, and summaries, without the need to switch applications. You can define and assess agent performance criteria (for example, script adherence, sensitive data collection, and customer greetings) and automatically pre-populate evaluation forms.
-+ [Set up and review agent screen recordings](agent-screen-recording.md). You can review agent actions handling customer contacts by reviewing screen recordings. This helps you ensure adherence to quality standards, compliance requirements, and best practices. It also helps you identify coaching opportunities and bottlenecks so you can streamline workflows.
++ [Live screen monitoring](live-screen-monitoring.md). You can see an agent's desktop in real time during a contact, and then help the agent before the contact ends.
++ [Agent screen recording](screen-recording-overview.md). You can review agent actions handling customer contacts by reviewing screen recordings. This helps you ensure adherence to quality standards, compliance requirements, and best practices. It also helps you identify coaching opportunities and bottlenecks so you can streamline workflows.
 + [Search for completed and in-progress contacts](contact-search.md). You can search for contacts as far back as two years ago.
 + [Monitor live & recorded conversations](monitoring-amazon-connect.md). You can monitor live conversations (both voice and chat) and barge live voice conversations. This is especially helpful for agents in training.
 + [Transfer](transfer-contacts-admin.md), [reschedule](reschedule-contacts-admin.md), or [end](end-contacts-admin.md) in-progress contacts. While on the **Contact details** page, you can manage in-progress contacts.

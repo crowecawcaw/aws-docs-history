@@ -80,3 +80,10 @@ For the number of supervisors who can monitor a call at the same time, see [Conn
 
    Following is an example of what the CCP looks like when a supervisor barges into a chat.  
 ![The CCP, a barge message from the supervisor.](https://docs.aws.amazon.com/connect/latest/adminguide/images/barge-chat-message.png)
+
+To also see the agent's screen during the contact, use live screen monitoring.
+
+![An agent's three monitors in the Live Screen Monitor window, next to the supervisor's Contact Control Panel in monitor mode.](https://docs.aws.amazon.com/connect/latest/adminguide/images/live-screen-monitoring-supervisor-view.png)
+
+
+For more information, see [Live screen monitoring in Amazon Connect Customer](live-screen-monitoring.md).

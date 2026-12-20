@@ -1,68 +1,204 @@
 
 
-# Host multiple participants on an ongoing customer service call in the Contact Control Panel (CCP)
+# Handle multiple participants on an ongoing customer service call
 
-You can add up to four additional participants to an ongoing customer service call, for a total of six participants: you, the caller, and four other people. You can use quick connects or your number pad to add participants.
+You can add up to four participants to an ongoing customer service call, for a total of six: you, the caller, and four other people. You add participants with quick connects or the number pad in the Contact Control Panel (CCP) or agent workspace. In the agent workspace, you can also add an agent or a queue from the [Directory app](directory-app.md).
 
-For example, to help close a mortgage transaction, an agent at a financial services company can add a mortgage broker, the customer's spouse, a translator, and a supervisor to the call to help resolve any issues quickly. 
+For example, to close a mortgage, an agent at a financial services company can add a mortgage broker, the customer's spouse, a translator, and a supervisor to the call.
 
-For information about how your experience hosting multi-party calls differs from the default three-party calls, see [Comparison of multi-party and three-party functionality](three-party-multi-party-comparison.md).
+Multi-party calls work differently from the default three-party calls. For more information, see [Comparison of enhanced contact monitoring (multi-party) and three-party functionality in Connect Customer](three-party-multi-party-comparison.md).
 
-Connect Customer also supports adding additional users to join the web, in-app, and video call. To learn how to enable multi-user web, in-app and video calling, see [Enable multi-user in-app, web, and video calling](enable-multiuser-inapp.md). 
+Your administrator turns on multi-party calls, and multi-user web, in-app, and video calls. For more information, see [Enable enhanced multi-party contact monitoring in Connect Customer](monitor-conversations.md) and [Enable multi-user in-app, web, and video calling](enable-multiuser-inapp.md).
 
-**Note**  
-IT admins: For important information about enabling this feature, see [Enable enhanced multi-party contact monitoring](monitor-conversations.md).
-
-## Important things to know about hosting multi-party calls
+## Multi-party call behavior
 <a name="important-things-multi-party-calls"></a>
-+ If the primary agent leaves the call, you must have at least three participants on the call to add more participants.
-+ When you have multiple agents on the call, such as three agents and a caller, all agents on the call can view all parties and have the option to put any participant or another agent on hold, mute, and disconnect participants from the call.   
-![The CCP, multiple participants on call.](https://docs.aws.amazon.com/connect/latest/adminguide/images/ccp-multiparty-mute-hold-drop1.png)
-+ Every time you add a new participant to the call, you are prompted to greet and talk to them before adding them to the call. Choose **Join** to take all parties off hold.  
-![The CCP, multiple participants on hold, one on call.](https://docs.aws.amazon.com/connect/latest/adminguide/images/ccp-multiparty-join-third-person.png)
++ Any agent on the call can add more participants.
++ Every agent on the call can see all participants and can hold, mute, or disconnect any of them.
++ Each new participant connects to you first, so you can greet them.
 
-## How to add participants to a multi-party call
+## Add participants to a call
 <a name="add-participants-multi-party-calls"></a>
 
-The following image shows the contact and you (the agent) on a call. The customer always appears at the top.
-
-![The CCP, the agent and contact on a call.](https://docs.aws.amazon.com/connect/latest/adminguide/images/ccp-multiparty-two-people.png)
-
+------
+#### [ CCP ]
 
 **To add participants**
 
-1. While you're connected to the caller, choose **Quick connects** to add another agent or to make an external call. The caller is put on hold while you do this. 
+1. While you're connected to the caller, choose **Quick connect**, and then choose an agent or an external number. Or, choose **Number pad** and dial a number. The caller goes on hold.  
+![A call between you and the caller in the CCP, with the Quick connect button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-two-people-ccp.png)
 
-   When you add the third participant to the call, you can greet and talk to them before adding them to the call. For example, you can tell explain why you're adding them to the call. 
+1. Talk to the new participant while the caller waits on hold. For example, explain why you're adding them to the call.
 
-   The following image shows the CCP after you add a third participant to the call. The contact is on hold, and you're talking to the third party.  
-![The CCP, a contact on hold, another contact on call.](https://docs.aws.amazon.com/connect/latest/adminguide/images/ccp-multiparty-join-second-person.png)
+1. Choose **Join** to take all parties off hold. Or, choose **Swap** to switch between the caller and the new participant. **Swap** is available only on three-party calls: you, the caller, and one other participant.  
+![The caller on hold while you talk to a new participant in the CCP, with the Join and Swap buttons.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-join-second-person-ccp.png)
 
-1. Choose **Join** to take all parties off hold.
+1. To add more participants, repeat steps 1 to 3. On a multi-party call, choose the quick connect icon at the bottom of the CCP, or choose the More icon (three dots) and then **Number pad**. With more than three parties, only **Join** appears.  
+![Two participants on hold while you talk to a third in the CCP, with only the Join button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-join-third-person-ccp.png)
 
-   –OR–
+------
+#### [ Agent workspace: legacy layout ]
 
-   Choose **Swap** to toggle between the parties on hold and the party you just called.
-**Note**  
-**Swap** is only available for three-party calls, such as you, the caller, and another agent or external party. It is not available when you have more than three parties on the call.
+**To add participants**
 
-## How to manage participants
+1. While you're connected to the caller, choose **Quick connect** in the contact controls, and then choose an agent or an external number. Or, choose **Number pad** and dial a number. The caller goes on hold.  
+![A call between you and the caller in the legacy layout, with the Quick connect button in the contact controls.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-two-people-agent-workspace-original.png)
+
+1. Talk to the new participant while the caller waits on hold. For example, explain why you're adding them to the call.
+
+1. Choose **Join** to take all parties off hold. Or, choose **Swap** to switch between the caller and the new participant. **Swap** is available only on three-party calls: you, the caller, and one other participant.  
+![The caller on hold while you talk to a new participant in the legacy layout, with the Join and Swap buttons.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-join-second-person-agent-workspace-original.png)
+
+1. To add more participants, repeat steps 1 to 3. On a multi-party call, choose the quick connect icon at the bottom of the contact controls, or choose the More icon (three dots) and then **Number pad**. With more than three parties, only **Join** appears.  
+![Two participants on hold while you talk to a third in the legacy layout, with only the Join button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-join-third-person-agent-workspace-original.png)
+
+------
+#### [ Agent workspace: Classic layout ]
+
+**To add participants**
+
+1. While you're connected to the caller, choose **Quick connect** in the contact controls, and then choose an agent or an external number. Or, choose **Number pad** and dial a number. The caller goes on hold.  
+![A call between you and the caller in the Classic layout, with the Quick connect button in the contact controls.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-two-people-agent-workspace-classic.png)
+
+1. Talk to the new participant while the caller waits on hold. For example, explain why you're adding them to the call.
+
+1. Choose **Join** to take all parties off hold. Or, choose **Swap** to switch between the caller and the new participant. **Swap** is available only on three-party calls: you, the caller, and one other participant.  
+![The caller on hold while you talk to a new participant in the Classic layout, with the Join and Swap buttons.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-join-second-person-agent-workspace-classic.png)
+
+1. To add more participants, repeat steps 1 to 3. On a multi-party call, choose the quick connect icon at the bottom of the contact controls, or choose the More icon (three dots) and then **Number pad**. With more than three parties, only **Join** appears.  
+![Two participants on hold while you talk to a third in the Classic layout, with only the Join button.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-join-third-person-agent-workspace-classic.png)
+
+------
+#### [ Agent workspace: Modern layout ]
+
+**To add participants**
+
+1. While you're connected to the caller, choose **Transfer** in the contact control bar, and then choose an agent or an external number. Or, choose the More icon (three dots), choose **Number pad**, and dial a number. The caller goes on hold.  
+![A call between you and the caller in the Modern layout, with the Transfer button in the contact control bar.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-two-people-agent-workspace-modern.png)
+**Tip**  
+To find an agent by name or to see whether the agent is available, open the Directory app, choose the transfer icon in the row of the agent, and then choose **Add to call**.
+
+1. Talk to the new participant while the caller waits on hold. For example, explain why you're adding them to the call. The contact control bar shows "1 participant on hold".
+
+1. Choose the participants icon next to the participant names to open the participant list.
+
+1. Choose **Resume All** to take all parties off hold. Or, choose **Swap hold** to take the participants who are on hold off hold, and put the others on hold.  
+![The participant list in the Modern layout, with the caller on hold and the Resume All and Swap hold buttons.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-join-second-person-agent-workspace-modern.png)
+
+1. To add more participants, repeat steps 1 to 4. The contact control bar lists every participant and shows how many are on hold.  
+![A call with three participants in the Modern layout, two of them on hold.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-join-third-person-agent-workspace-modern.png)
+
+------
+
+## Manage participants
 <a name="manage-participants-multi-party-calls"></a>
 
-Every agent on a call can mute, hold, or disconnect individual participants.
+------
+#### [ CCP ]
 
-![The CCP, multiple participants on a call.](https://docs.aws.amazon.com/connect/latest/adminguide/images/ccp-multiparty-overview.png)
+The participant list shows every participant on the call. The caller appears first. When the call reaches six participants, the quick connect icon no longer appears.
+
+![A call with five participants in the CCP, with the caller listed first.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-overview-ccp.png)
 
 
-You can transfer a multi-party call to another agent, or disconnect yourself from the ongoing call. 
+To mute, hold, or disconnect a participant, choose the button in that participant's row.
 
-**To transfer or disconnect**
-+ Choose the **More** button to open the number pad and to create a task:  
-![The CCP, multiple participants on a call, the More button at the bottom of the CCP.](https://docs.aws.amazon.com/connect/latest/adminguide/images/ccp-multiparty-more-options.png)
+![The mute, hold, and disconnect buttons for one participant in the CCP.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-participant-controls-ccp.png)
 
-## When do multi-party calls end?
+
+**To transfer the call to another agent**
+
+1. Add the agent to the call, and then choose **Join**.
+
+1. Choose **End call** at the bottom of the CCP. The caller and the other agent stay on the call.
+
+To leave the call without transferring it, choose **End call**.
+
+The More icon (three dots) opens **Number pad**, **Create task**, and **Create email**.
+
+![The More menu open on a multi-party call in the CCP.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-more-options-ccp.png)
+
+
+------
+#### [ Agent workspace: legacy layout ]
+
+The participant list in the contact controls shows every participant on the call. The caller appears first. When the call reaches six participants, the quick connect icon no longer appears.
+
+![A call with five participants in the legacy layout, with the caller listed first.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-overview-agent-workspace-original.png)
+
+
+To mute, hold, or disconnect a participant, choose the button in that participant's row.
+
+![The mute, hold, and disconnect buttons for one participant in the legacy layout.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-participant-controls-agent-workspace-original.png)
+
+
+**To transfer the call to another agent**
+
+1. Add the agent to the call, and then choose **Join**.
+
+1. Choose **End call** at the bottom of the contact controls. The caller and the other agent stay on the call.
+
+To leave the call without transferring it, choose **End call**.
+
+The More icon (three dots) opens **Number pad**, **Create task**, and **Create email**.
+
+![The More menu open on a multi-party call in the legacy layout.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-more-options-agent-workspace-original.png)
+
+
+------
+#### [ Agent workspace: Classic layout ]
+
+The participant list in the contact controls shows every participant on the call. The caller appears first. When the call reaches six participants, the quick connect icon no longer appears.
+
+![A call with five participants in the Classic layout, with the caller listed first.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-overview-agent-workspace-classic.png)
+
+
+To mute, hold, or disconnect a participant, choose the button in that participant's row.
+
+![The mute, hold, and disconnect buttons for one participant in the Classic layout.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-participant-controls-agent-workspace-classic.png)
+
+
+**To transfer the call to another agent**
+
+1. Add the agent to the call, and then choose **Join**.
+
+1. Choose **End call** at the bottom of the contact controls. The caller and the other agent stay on the call.
+
+To leave the call without transferring it, choose **End call**.
+
+The More icon (three dots) opens **Number pad**, **Create task**, and **Create email**.
+
+![The More menu open on a multi-party call in the Classic layout.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-more-options-agent-workspace-classic.png)
+
+
+------
+#### [ Agent workspace: Modern layout ]
+
+Choose the participants icon next to the participant names to open the participant list. The caller appears first. When the call reaches six participants, **Transfer** is unavailable.
+
+![The participant list for a call with five participants in the Modern layout.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-overview-agent-workspace-modern.png)
+
+
+To mute, hold, or disconnect a participant, choose the button in that participant's row.
+
+![The mute, hold, and disconnect buttons for one participant in the Modern layout's participant list.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-participant-controls-agent-workspace-modern.png)
+
+
+**To transfer the call to another agent**
+
+1. Add the agent to the call, and then choose **Resume All**.
+
+1. Choose **Leave call**. The caller and the other agent stay on the call.
+
+To leave the call without transferring it, choose **Leave call**.
+
+The More icon (three dots) opens **Number pad**, **Create task**, and two email options: **Create linked email** and **Create unlinked email**.
+
+![The More menu open on a multi-party call in the Modern layout.](https://docs.aws.amazon.com/connect/latest/adminguide/images/multiparty-more-options-agent-workspace-modern.png)
+
+
+------
+
+## When a multi-party call ends
 <a name="end-multi-party-calls"></a>
 
-A multi-party call stays up as long as the caller or the agent is on the call. For example, add an external party to a call and then you disconnect. The caller and external party continue the call. 
-
-If only third-parties are left on the line, the contact is terminated. However, as the agent you can choose to disconnect and allow only the caller and the third-party participants to remain on the call. 
+The call continues while the caller or an agent is on it. If you add an external party and then disconnect, the caller and the external party stay connected. If only third parties remain, the call ends.

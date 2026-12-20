@@ -29,3 +29,4 @@ You can use this block in the following [flow types](create-contact-flow.md#cont
 + Customer queue flow
 + Transfer to Agent flow
 + Transfer to Queue flow
++ Outbound whisper flow (voice)

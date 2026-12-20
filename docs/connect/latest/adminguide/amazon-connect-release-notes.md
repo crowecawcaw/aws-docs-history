@@ -7,6 +7,27 @@ We recommend subscribing to the RSS feed so updates to these notes are delivered
 ## December 2026 Updates
 <a name="dec26-release-notes"></a>
 
+### Amazon Connect Customer now supports voicemail
+<a name="dec26-voicemail-ga"></a>
+
+Callers can now leave a recorded message when agents aren't available. Use the new Transfer to voicemail flow block to record the message. Amazon Connect Customer delivers it to agents as a voicemail task on the Task channel, with the recording attached. With conversational analytics, the task can also include a transcript, redaction of personally identifiable information (PII), and sentiment. Supervisors can review voicemails in Contact Search. New security profile permissions control access to voicemail recordings and transcripts. Contact records include a `VoicemailInfo` object, and contacts on which the caller leaves a voicemail aren't counted as abandoned. For more information, see [Voicemail](https://docs.aws.amazon.com/connect/latest/adminguide/connect-voicemail.html) and [Set up voicemail](https://docs.aws.amazon.com/connect/latest/adminguide/voicemail-set-up.html).
+
+Available in the AWS Regions where voicemail is offered. For more information, see [Availability of Connect Customer features by Region](regions.md).
+
+### Amazon Connect Customer launches the Directory application with user-to-user calling and one-click blind transfer
+<a name="dec26-directory-app"></a>
+
+Amazon Connect Customer now offers a Directory application in Agent Workspace, a native application that helps agents and other users find the right colleague, see who is available, and collaborate without leaving their workspace. Users can search the directory across everyone in their organization, see each person’s real-time status, such as available, on a contact or offline, and act on what they find with a single click. Within the Directory, agents can directly call other users without needing an active customer conversation and initiate blind transfers to other users & queues in a single click.
+
+For more information, see [Use the Directory app in the agent workspace](directory-app.md).
+
+### Amazon Connect Customer now offers Live Screen Monitoring
+<a name="dec26-live-screen-monitoring"></a>
+
+With live screen monitoring, supervisors can see an agent's desktop in real time while the agent handles a contact. A supervisor starts monitoring from a dashboard, for example to help an agent during a difficult contact. Administrators can also save recordings of monitoring sessions to Amazon S3. For a monitored contact, the recording timeline on the **Contact details** page shows when each supervisor monitored the screen.
+
+Live screen monitoring uses the same Amazon Connect Customer Client Application as agent screen recording. It requires version 4.0.0 or later of the Amazon Connect Customer Client Application on agent workstations that run Windows. For more information, see [Live screen monitoring in Amazon Connect Customer](live-screen-monitoring.md).
+
 ### Amazon Connect Customer now supports OAuth data requests in the agentic CX designer
 <a name="dec26-oauth-data-request"></a>
 
@@ -599,14 +620,14 @@ To learn more, see [Security profiles](https://docs.aws.amazon.com/connect/lates
 
 Available in all AWS Regions where Connect Customer is offered.
 
-### Connect Customer now supports rule-based redaction for agent screen recording
+### Connect Customer now supports policy-based redaction for agent screen recording
 <a name="jun26-screen-recording-redaction"></a>
 
 With Connect Customer, you can now protect sensitive information in agent screen recordings by defining rules that redact specific applications or URLs. PII and payment details stay hidden from anyone who later reviews recordings for compliance or coaching. Previously, the only option was to pause screen recording entirely through customer-built triggers. That approach over-redacted by stopping all recording rather than targeting the sensitive content, and it added onboarding complexity.
 
 You configure redaction in a **Set recording, analytics, and processing behavior** block by specifying which URLs or applications to mask. When an agent views a matching page or window, Connect Customer masks only that window in the recording. The rest of the screen remains visible, with no custom development required. A redacted recording is stored alongside the unredacted original under separate Amazon Simple Storage Service prefixes, so you can grant access to each version independently through security profile permissions.
 
-To learn more, see [Rule-based redaction for agent screen recordings](https://docs.aws.amazon.com/connect/latest/adminguide/rule-based-redaction-screen-recording.html).
+To learn more, see [Policy-based redaction for agent screen recordings](https://docs.aws.amazon.com/connect/latest/adminguide/rule-based-redaction-screen-recording.html).
 
 Available in all AWS Regions where Connect Customer screen recording is offered.
 
@@ -977,7 +998,7 @@ Connect Customer now offers customers the ability to view status of agent screen
 
 Customers can start using Connect Customer screen recording status tracking by subscribing to Screen Recording Status Changed event type in Amazon EventBridge event bus.
 
-For more information, see [Set up and review agent screen recordings in Connect Customer](agent-screen-recording.md).
+For more information, see [Set up and review agent screen recording and live screen monitoring in Amazon Connect Customer](agent-screen-recording.md).
 
 ### Store nested JSON object and looping arrays
 <a name="store-nested-json-looping-arrays"></a>
@@ -1333,7 +1354,7 @@ For more information, see [Staff timeoff balance changes](data-lake-scheduling.m
 
 You can use screen recording for agents using ChromeOS devices. With screen recording, you can identify areas for agent coaching (for example, long contact handle duration or non-compliance with business processes) by not only listening to customer calls or reviewing chat transcripts, but also watching agent actions while handling a voice, chat, or task contact. Email is not supported.
 
-For more information, see [Connect Customer Client Application](amazon-connect-client-app.md). 
+For more information, see [Amazon Connect Customer Client Application](amazon-connect-client-app.md). 
 
 ### Scheduling of individual agents
 <a name="scheduling-of-individual-agents-oct25"></a>
@@ -2046,7 +2067,7 @@ You can use Connect Customer Agent Workspace to redirect audio from Citrix and A
 ### Screen recording available in AWS GovCloud (US-West)
 <a name="jan25-screenrecording"></a>
 
-Government and public sector customer can use the screen recording capabilities in the AWS GovCloud (US-West) Region. For more information about screen recording, see [Set up and review agent screen recordings](agent-screen-recording.md). 
+Government and public sector customer can use the screen recording capabilities in the AWS GovCloud (US-West) Region. For more information about screen recording, see [Set up and review agent screen recording and live screen monitoring](agent-screen-recording.md). 
 
 ### Public preview of persistent agent connections for faster call handling
 <a name="persistent-connections-jan25"></a>
@@ -2107,7 +2128,7 @@ For more information, see [Set languages](ai-agent-configure-language-support.md
 
 You can enable multiparty chat for your contact center, allowing up to 4 additional agents to join an ongoing chat conversation with a customer. This makes it easier to collaborate and resolve customer issues quickly. For example, agents can add a supervisor or subject matter expert to the chat, ensuring customers receive accurate and timely support. 
 
-For more information, see [Host multi-party chats](multi-party-chat.md).
+For more information, see [Handle multi-party chats](multi-party-chat.md).
 
 #### Authenticate customers during a chat
 <a name="customer-auth-chat-dec24"></a>
@@ -2377,7 +2398,7 @@ You can configure when whisper flows are used during a contact. For example, you
 #### Download screen recordings from the Contact details page
 <a name="sr-july24"></a>
 
-You can download screen recordings from the **Contact details** page in the Connect Customer admin website. This enables you to evaluate contact quality and agent performance by using offline reviews, as well as review downloaded screen recordings with agents for coaching. This release also provides a new security profile permission—**Screen recording - Enable download button**—to manage who can download screen recordings. For more information, see [Review agent screen recordings in the Connect Customer Client Application](review-screen-recordings.md). 
+You can download screen recordings from the **Contact details** page in the Connect Customer admin website. This enables you to evaluate contact quality and agent performance by using offline reviews, as well as review downloaded screen recordings with agents for coaching. This release also provides a new security profile permission—**Screen recording - Enable download button**—to manage who can download screen recordings. For more information, see [Review agent screen recordings in the Amazon Connect Customer Client Application](review-screen-recordings.md). 
 
 #### Updated `AmazonConnectSynchronizationServiceRolePolicy` service-linked role managed policy
 <a name="ocmetrics-july24"></a>
@@ -2398,10 +2419,10 @@ Following are new historical metrics for outbound campaigns:
 + [Delivery attempt disposition rate](metrics-definitions.md#delivery-attempt-disposition-rate)
 + [Human answered](metrics-definitions.md#human-answered)
 
-#### Connect Customer Client Application v2.0.1 is available
+#### Amazon Connect Customer Client Application v2.0.1 is available
 <a name="client-app-july24"></a>
 
-Released Connect Customer Client Application v2.0.1. This version includes bug fixes and enhancements to improve the stability and monitoring of the application. To download the latest version, see [Connect Customer Client Application](amazon-connect-client-app.md).
+Released Amazon Connect Customer Client Application v2.0.1. This version includes bug fixes and enhancements to improve the stability and monitoring of the application. To download the latest version, see [Amazon Connect Customer Client Application](amazon-connect-client-app.md).
 
 #### Faster generative AI-powered post-contact summaries for agents ACW
 <a name="genai-postcontactsummaries"></a>
@@ -2573,7 +2594,7 @@ The following metrics are available on the **Historical metrics** page in the Co
 
 You can enable agent screen recording when your VDI environment is configured to allow multiple agents to connect concurrently to the same Windows instance (multi-session VDI). This makes it even easier and more cost effective for you to help agents improve their performance when using Connect Customer in a multi-session VDI environment. 
 
-To use this update, download the latest version of the screen recording client application. For the download location, see [Connect Customer Client Application](amazon-connect-client-app.md).
+To use this update, download the latest version of the screen recording client application. For the download location, see [Amazon Connect Customer Client Application](amazon-connect-client-app.md).
 
 #### Voice contacts rejected by an agent have a state of `REJECTED`
 <a name="rejected-contacts24"></a>
@@ -2965,10 +2986,10 @@ Updated `AmazonConnectServiceLinkedRolePolicy` with actions for Connect Customer
 ### September 2023 Updates
 <a name="sept23-release-notes"></a>
 
-#### Released Connect Customer Client Application v1.0.2.38
+#### Released Amazon Connect Customer Client Application v1.0.2.38
 <a name="clientapp-sept23"></a>
 
-Released Connect Customer Client Application v1.0.2.38. This version contains minor fixes and improvements. For more information, see [Connect Customer Client Application](amazon-connect-client-app.md).
+Released Amazon Connect Customer Client Application v1.0.2.38. This version contains minor fixes and improvements. For more information, see [Amazon Connect Customer Client Application](amazon-connect-client-app.md).
 
 #### Added "View my contacts" permission
 <a name="viewmycontact-sept23"></a>
@@ -3155,10 +3176,10 @@ For more information, see [Create a template for an agent's weekly shift in Conn
 
 Connect Customer Customer Profiles supports rule-based resolution to match and merge similar profiles into unified ones. This enables you to enhance customer service by granting agents and automated systems access to relevant customer information. As a result, interactions become faster and more personalized for customers. For more information, see [Use Identity Resolution to consolidate similar profiles in Connect Customer](use-identity-resolution.md).
 
-#### Released Connect Customer Client Application v1.0.1.33
+#### Released Amazon Connect Customer Client Application v1.0.1.33
 <a name="clientapp-july23"></a>
 
-The Connect Customer Client Application is used to [record agent screens](agent-screen-recording.md). With this newer version you no longer need to restart your desktop after installing the client application. For the download location, see the [Connect Customer Client Application](amazon-connect-client-app.md) topic. 
+The Amazon Connect Customer Client Application is used to [record agent screens](agent-screen-recording.md). With this newer version you no longer need to restart your desktop after installing the client application. For the download location, see the [Amazon Connect Customer Client Application](amazon-connect-client-app.md) topic. 
 
 #### Connect Customer Cases provides case assignment
 <a name="cases-july23"></a>
@@ -3219,7 +3240,7 @@ Connect Customer provides the ability to search for existing tags within an inst
 #### Added screen recording capabilities to conversational analytics
 <a name="screen-recording-june23"></a>
 
-Connect Customer conversational analytics provides screen recording capabilities, making it easy for you to help agents improve their performance. With screen recording, you can identify areas for agent coaching (for example, long contact handle duration or non-compliance with business processes) by not only listening to customer calls or reviewing chat transcripts, but also watching the agent's actions while they are handling a contact. For more information, see [Set up and review agent screen recordings in Connect Customer](agent-screen-recording.md). 
+Connect Customer conversational analytics provides screen recording capabilities, making it easy for you to help agents improve their performance. With screen recording, you can identify areas for agent coaching (for example, long contact handle duration or non-compliance with business processes) by not only listening to customer calls or reviewing chat transcripts, but also watching the agent's actions while they are handling a contact. For more information, see [Set up and review agent screen recording and live screen monitoring in Amazon Connect Customer](agent-screen-recording.md). 
 
 #### Connect Customer scheduling allows agents to manage time off requests
 <a name="agent-time-off-scheduling-june23"></a>
@@ -4036,7 +4057,7 @@ When using SAML Sign-In to your Amazon Connect instance, you now need to add the
 
 In busy contact centers, it can be difficult for agents to take a break or go offline when contacts are being quickly routed to them. To help agents manage their time, we have released a feature that lets agents pause new contacts being routed to them while they finish their current contacts. When all their slots are cleared, Connect Customer automatically sets agents to the next status, such as **Lunch**.
 
-For details about how agents use this feature, see [Set your "Next status" in the Contact Control Panel (CCP)](set-next-status.md).
+For details about how agents use this feature, see [Set your "Next status"](set-next-status.md).
 
 ##### Metrics: No changes due to "Next status"
 <a name="next-status-metrics"></a>
@@ -4373,7 +4394,7 @@ The maximum duration for a custom service level is 7 days. That's because in Con
 #### CCP: Change your audio settings
 <a name="january21-audio-settings"></a>
 
-Added the ability to change audio settings from the Contact Control Panel (CCP). This applies to organizations using a customized CCP. For more information, see [Change your audio device settings in the CCP or agent workspace](audio-device-settings.md).
+Added the ability to change audio settings from the Contact Control Panel (CCP). This applies to organizations using a customized CCP. For more information, see [Change your device settings in the Contact Control Panel (CCP) and agent workspace](audio-device-settings.md).
 
 #### Queue APIs (Preview)
 <a name="january21-queue-apis"></a>
@@ -4681,7 +4702,7 @@ Occupancy no longer appears on the **Dashboard** page.
   + Resolved an issue where quick connects sometimes did not appear on a page, even after an agent refreshed it.
   + Improved the experience when a manager "listens in" to multiple chat conversations. Updated the unread message count on the CCP to include messages sent by the customer and those sent by the agent. Previously, the unread message count only included messages sent by the customer.
 + Published instructions for upgrading to the latest CCP. For more information, see [Upgrade to the latest Connect Customer Contact Control Panel (CCP).](upgrade-to-latest-ccp.md).
-+ Published a training video that explains how to use the CCP. For more information, see [Training video: How to use the Contact Center Panel (CCP) in Connect Customer](ccp-video-training.md).
++ Published a training video that explains how to use the CCP.
 
 #### Flows
 <a name="june20-contact-flows"></a>
@@ -4751,7 +4772,7 @@ The following updates were released in January 2020:
 <a name="jan20-ccp"></a>
 
 The following updates were made to the updated Contact Control Panel (ccp-v2):
-+ Agents can now transfer a contact by double-choosing a quick connect. For more information, see [Transfer calls to a quick connect or external phone number using the Contact Control Panel (CCP)](transfers.md).
++ Agents can now transfer a contact by double-choosing a quick connect. For more information, see [Transfer a call](transfers.md).
 + The number pad now retains the previously selected country flag so agents don't need to select it every time.
 + All strings in the CCP user interface are now localized in available languages.
 + Resolved an issue where the color of the call status bar incorrectly displayed as green during a conference call when the call was in the Joined state. It is now blue.
@@ -4881,7 +4902,7 @@ Updated the following flow blocks for chat:
 
 #### Contact Control Panel (CCP)
 <a name="nov19-CCP"></a>
-+ Updated the CCP so it supports chat. For more information, see [Agent training guide for the Contact Control Panel (CCP) and agent workspace in Connect Customer](agent-user-guide.md). 
++ Updated the CCP so it supports chat. For more information, see [Agent training guide for the Contact Control Panel (CCP) and agent workspace](agent-user-guide.md). 
 
 ### October 2019 Update
 <a name="oct19-release-notes"></a>

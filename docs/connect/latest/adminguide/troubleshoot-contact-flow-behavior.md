@@ -151,7 +151,7 @@ Check the following:
 <a name="troubleshoot-contact-flow-behavior-callback"></a>
 
 The following cover callback, voicemail detection, and time restrictions:
-+ **A queued callback reaches voicemail** – In the default agent-first callback mode, the **Check call progress** block isn't supported and the contact routes to its `Error` branch, so voicemail can't be detected. The **Check call progress** block supports only outbound campaign calls and customer-first callbacks. Switch to customer-first callback mode (available only in next-generation Connect Customer instances), and connect to the agent only after you detect a live answer. Treat the `Not detected` branch of **Check call progress** as possibly either voicemail or a live person.
++ **A queued callback reaches voicemail** – Turn on answering machine detection in the **Call phone number** block of the callback's outbound whisper flow, and route with **Check call progress**. Or switch to customer-first callback mode, and connect to the agent only after you detect a live answer. Both options require Connect Customer. Treat the `Not detected` branch of **Check call progress** as possibly either voicemail or a live person. For details, see [Detect answering machines on agent-initiated outbound calls in Connect Customer](outbound-call-amd.md).
 + **You want to restrict callback dialing to certain hours** – For an example architecture that schedules a callback for a time that callers choose within your hours of operation, see [Caller Scheduled Callback in Amazon Connect](https://aws.amazon.com/blogs/contact-center/caller-scheduled-callback-in-amazon-connect/) on the AWS Contact Center Blog.
 
 ## Step 6: Isolate carrier issues

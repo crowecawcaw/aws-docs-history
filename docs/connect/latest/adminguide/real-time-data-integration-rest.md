@@ -92,7 +92,7 @@ PY
 **To add the target**
 + In the AgentCore console, open the stack's gateway (the stack's `GatewayId` output), choose the **Targets** tab, and add an OpenAPI, AWS Lambda, or MCP server target that uses the OAuth client or API key you added. Note the target name: a guide flow calls tools as `gateway_{{gateway-id}}__{{target-name}}___{{operation}}`.
 
-To add an OpenAPI target that uses an OAuth client with the AWS CLI instead, save the system's OpenAPI document as a file in the current folder, and expand this block, copy it, and paste it at the prompt. It asks for the Region, the stack name, the target name, the file, and the OAuth client's ARN, waits up to five minutes while the target is created, and prints its status, which is `READY` when the target is ready; any other status names the problem, such as `FAILED`:
+To add an OpenAPI target that uses an OAuth client with the AWS CLI instead, save the system's OpenAPI document as a file in the current folder, and expand this block, copy it, and paste it at the prompt. It asks for the Region, the stack name, the target name, the file, and the OAuth client's ARN, waits up to 5 minutes while the target is created, and prints its status, which is `READY` when the target is ready; any other status names the problem, such as `FAILED`:
 
 ### The script that adds an OpenAPI target
 <a name="real-time-data-integration-code-script-that-adds-an-openapi-target"></a>

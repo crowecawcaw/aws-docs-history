@@ -47,7 +47,7 @@ On a transferred contact, the guide opens again for each agent who accepts the c
 
 1. **View case** on a case shows its details and its related lists, and **Back to the account** returns to the account view.
 
-1. A contact with no record ID, or with an ID that matches no record, shows **Customer not found** on a chat and **Unknown caller** on a call or any channel other than chat. Each search finds a test record: by account number and by contact email, an account; by name, phone, email, or case subject, the matching accounts, contacts, and cases; and by case number, the case in the case view.
+1. A contact with no record ID, or with an ID that matches no record, and no phone number that finds an account, shows **Customer not found** on a chat and **Unknown caller** on a call or any channel other than chat. Each search finds a test record: by account number and by contact email, an account; by name, phone, email, or case subject, the matching accounts, contacts, and cases; and by case number, the case in the case view.
 
 1. Changing a case's status with a comment adds the comment to the case in Salesforce. Use a test case with no contact, or an internal one: a public comment can reach the contact as soon as it's saved. Save a comment with the status unchanged, then a new status with a comment. Then open the test case's **Case Comments** related list and check **Created By** and **Public** for the two comments. Both must be by the integration user and not public.
 

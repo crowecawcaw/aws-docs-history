@@ -30,6 +30,7 @@ The following image shows the parts of the agent workspace:
 + [Choose a layout for the agent workspace](agent-workspace-layouts.md)
 + [Assign an agent workspace layout to agents](assign-agent-workspace-layout.md)
 + [Access the Worklist app in the agent workspace](worklist-app.md)
++ [Use the Directory app in the agent workspace](directory-app.md)
 + [Preview attachments in the agent workspace](preview-attachments.md)
 + [Integrate third-party applications in the agent workspace](3p-apps.md)
 + [Real-time data integration](real-time-data-integration.md)

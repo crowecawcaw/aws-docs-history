@@ -51,7 +51,7 @@ The path of one contact is the same for any connected system. The numbers in the
 
 1. A customer calls or starts a chat, and your inbound flow runs. It can send the contact to a self-service AI agent first.
 
-1. Your inbound flow stores how to find the customer's record in the business system as a contact attribute (in the Salesforce template, `accountId`, `caseId`, or `contactEmail`), and sets the guide as the **Default flow for Agent UI**. The guide starts when the contact is offered to an agent, and shows the customer when the agent accepts.
+1. Your inbound flow stores how to find the customer's record in the business system as a contact attribute (in the Salesforce template, `accountId`, `caseId`, `contactEmail`, or `customerPhone`), and sets the guide as the **Default flow for Agent UI**. The guide starts when the contact is offered to an agent, and shows the customer when the agent accepts.
 
 1. The guide's flow modules ask the gateway, through External Tool blocks, for the data each view needs. In the Salesforce template, a request reads the account with its recent cases and contacts.
 
@@ -98,10 +98,36 @@ From the account view, the agent can:
 + Open **See all cases**
 + Open a case with its comments, emails, and files, and update or close it there
 
-The following image shows the agent workspace during a chat that the AI self-service bot handed to an agent. Its callouts name each part: the contact details, the customer's information with **Refresh** and **Edit**, the self-service conversation, **Create case**, the recent cases with **See all cases**, and the Connect assistant's account summary.
+The following screenshot shows the agent workspace during a chat that the AI self-service bot handed to an agent. One callout points to the chat, the guide, and the Connect assistant, side by side. The other seven point to the contact details, the account, the self-service conversation, the **Create case** card, **Edit** and **Refresh**, the assistant's account summary, and **Recent cases**.
 
-![The agent workspace during a chat with Jordan Lee, with eight callouts. A callout at the top says the chat, the guide, and the Connect assistant are side by side. Callouts on the left point to the contact details (the customer, the channel, and the time on the contact), the Example Corp account that the guide read from Salesforce, the AI self-service conversation in the chat, and the Create case card. Callouts on the right point to Edit and Refresh on Customer information (Edit corrects the account's and its contacts' details, and Refresh reads the account again), to Recent cases with each case's status and priority, View case and See all cases, and to the Connect assistant's summary of the account and its 8 cases.](https://docs.aws.amazon.com/connect/latest/adminguide/images/ldi-agent-workspace-annotated.png)
+![The agent workspace during a chat, with the chat, the guide, and the Connect assistant side by side, and eight callouts.](https://docs.aws.amazon.com/connect/latest/adminguide/images/ldi-agent-workspace-annotated.png)
 
+
+Each term is a callout title from the screenshot, and its definition is what the callout points to.
+
+Everything the agent needs, in one view  
+The customer's chat, the guide, and the Connect assistant, side by side in the agent workspace.
+
+Contact details  
+The customer, the channel, and the time on the contact.
+
+Customer information  
+The account, with the **Contact:** row.
+
+Self-service hand-off  
+The AI self-service conversation in the chat.
+
+Create a case in the guide  
+The **Create case** card.
+
+Correct the record  
+**Edit** and **Refresh** on **Customer information**.
+
+Guidance from the assistant  
+The Connect assistant's account summary.
+
+Every case, a choice away  
+**Recent cases**, with **View case**.
 
 The guide reads Salesforce when it opens an account or a case, after each save, and on the other actions listed in [Reference: the sample guide's screens](real-time-data-integration-agent-reference.md), and keeps nothing between contacts. A change made in Salesforce, or by agent assist, while a view is open shows the next time the guide reads that record, for example after **Refresh**.
 

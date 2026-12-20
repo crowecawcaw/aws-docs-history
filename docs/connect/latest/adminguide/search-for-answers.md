@@ -2,27 +2,48 @@
 
 # Search for content using Connect Customer agent assist
 
+With Connect Customer agent assist, you can ask questions in natural language and get recommendations, such as actions to take and links to more information.
 
-|  | 
-| --- |
-| **Powered by Amazon Bedrock**: AI agents is built on Amazon Bedrock and includes [automated abuse detection](https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html) implemented in Amazon Bedrock to enforce safety, security, and the responsible use of artificial intelligence (AI). | 
+You can ask questions at any time: during a contact, during after contact work (ACW), or between contacts.
 
-With Connect Customer agent assist agents can use natural language to search across connected knowledge sources to receive generated recommendations, like actions to take and links to more information. 
-
-For example, you can type questions or phrases in the search box (such as, "how long after purchase can handbags be exchanged?") without having to guess which keywords will work. agent assist searches the connected sources, and returns a specific solution generated from your knowledge content along with links to relevant information. 
-
-You can search for content at any time: while on a contact, on After Contact Work, or between contacts. 
+------
+#### [ Agent workspace: legacy layout ]
 
 **To search for content**
 
-1. In the search box, type words or phrases in natural language. 
+1. In the **Ask a question** box at the bottom of the **Connect assistant** panel, enter your question in natural language. A question can be up to 500 characters.
 
-   The following image shows an example of a natural language query and the solution that is displayed.  
-![A natural language query and an AI generated solution.](https://docs.aws.amazon.com/connect/latest/adminguide/images/wisdom-nlu.png)
+1. Choose the send icon. Agent assist shows a solution, with its sources and related articles.
 
-1. If more information is needed, choose the article that you want to view. 
+1. To read more, choose an article. The article opens in a new tab. For example, the following image shows the Return and exchange policy article.  
+![The Return and exchange policy article open in a tab beside the Connect assistant panel in the legacy layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/assistant-article-tab-agent-workspace-original.png)
 
-1. The article appears in a new tab. For example, the following image shows the Cancellation policy article.  
-![An article appearing in a new tab on the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/wisdom-agent-asks-question.png)
+------
+#### [ Agent workspace: Classic layout ]
 
-1. The list of search results is cleared only after you complete ACW and choose **Close contact**, or select the **Close** icon next to the search box. 
+**To search for content**
+
+1. In the **Ask a question** box at the bottom of the **Connect assistant** panel, enter your question in natural language. A question can be up to 500 characters.
+
+1. Choose the send icon. Agent assist shows a solution, with its sources and related articles.
+
+1. To read more, choose an article. The article opens in a new tab. For example, the following image shows the Return and exchange policy article.  
+![The Return and exchange policy article open in a tab beside the Connect assistant panel in the Classic layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/assistant-article-tab-agent-workspace-classic.png)
+
+------
+#### [ Agent workspace: Modern layout ]
+
+**To search for content**
+
+1. In the **Ask a question** box at the bottom of the **Connect assistant** panel, enter your question in natural language. A question can be up to 500 characters.
+
+1. Choose the send icon. Agent assist shows a solution, with its sources and related articles.
+
+1. To read more, choose an article. The article opens in a new tab. For example, the following image shows the Return and exchange policy article.  
+![The Return and exchange policy article open in a tab beside the Connect assistant panel in the Modern layout of the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/assistant-article-tab-agent-workspace-modern.png)
+
+------
+
+Your questions and answers stay in the panel until you complete ACW and choose **Close contact**.
+
+**Powered by Amazon Bedrock**: AI agents is built on Amazon Bedrock and includes [automated abuse detection](https://docs.aws.amazon.com/bedrock/latest/userguide/abuse-detection.html) implemented in Amazon Bedrock to enforce safety, security, and the responsible use of artificial intelligence (AI).

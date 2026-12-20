@@ -27,11 +27,12 @@ The following table lists the languages supported by AI features in Connect Cust
 | Arabic (Gulf) | ar\_AE | ✓\* | ✓\* | ✓ | ✓\* | ✓\* | ✓\* |  |  | ✓\* |  | ✓\* | 
 | Arabic (Modern Standard) | ar\_SA | ✓\* | ✓\* | ✓ | ✓\* | ✓\* | ✓\* |  |  |  |  | ✓\* | 
 | Armenia (Armenia) | hy\_AM | ✓\* |  |  |  |  |  |  |  |  |  |  | 
+| Basque (Spain) | eu\_ES |  | ✓\* |  |  |  |  |  |  |  |  |  | 
 | Bengali (Bangladesh) | bn\_IN | ✓\* | ✓\* | ✓ | ✓\* |  | ✓\* |  |  |  |  | ✓\* | 
 | Bosnian (Bosnia) | bs\_BA |  |  | ✓ | ✓\* |  | ✓\* |  |  |  |  | ✓\* | 
 | Bulgarian (Bulgaria) | bg\_BG | ✓\* | ✓\* | ✓ | ✓\* |  | ✓\* |  |  |  |  |  | 
-| Catalan (Spain) | ca\_ES | ✓\* |  | ✓ | ✓\* | ✓\* | ✓\* |  |  |  |  | ✓\* | 
-| Chinese - Cantonese (Hong Kong) | zh\_HK | ✓\* |  |  |  |  | ✓\* | ✓ | ✓ |  |  |  | 
+| Catalan (Spain) | ca\_ES | ✓\* | ✓\* | ✓ | ✓\* | ✓\* | ✓\* |  |  |  |  | ✓\* | 
+| Chinese - Cantonese (Hong Kong) | zh\_HK | ✓\* | ✓\* |  |  |  | ✓\* | ✓ | ✓ |  |  |  | 
 | Chinese - Simplified (China) | zh\_CN | ✓\* | ✓\* | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | 
 | Croatian (Croatia) | hr\_HR | ✓\* | ✓\* | ✓ | ✓\* | ✓\* | ✓\* |  |  |  |  | ✓\* | 
 | Czech (Czech Republic) | cs\_CZ | ✓\* | ✓\* | ✓ | ✓\* | ✓\* | ✓\* |  |  |  |  | ✓\* | 
@@ -55,7 +56,7 @@ The following table lists the languages supported by AI features in Connect Cust
 | French (Canada) | fr\_CA | ✓\* | ✓\* | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 
 | French (France) | fr\_FR | ✓\* | ✓\* | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 
 | Gaelic (Ireland) | ga\_IE | ✓\* |  |  |  |  |  |  |  |  |  |  | 
-| Galician (Spain) | gl\_ES |  |  | ✓ | ✓\* | ✓\* | ✓\* |  |  |  |  | ✓\* | 
+| Galician (Spain) | gl\_ES |  | ✓\* | ✓ | ✓\* | ✓\* | ✓\* |  |  |  |  | ✓\* | 
 | German (Austria) | de\_AT | ✓\* |  |  |  |  |  |  |  |  |  |  | 
 | German (Germany) | de\_DE | ✓\* | ✓\* | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | 
 | German (Switzerland) | de\_CH | ✓\* | ✓\* | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ | ✓ |  | ✓ | 

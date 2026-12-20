@@ -2685,7 +2685,7 @@ For more information, see [Observed metrics](observed-metrics-concepts.md).
 
 This metric measures the average time that contacts waited in the queue before being abandoned. 
 
-A contact is considered abandoned if it was removed from a queue but not answered by an agent or queued for callback.
+A contact is considered abandoned if it was removed from a queue but not answered by an agent or queued for callback. Contacts where the customer left a voicemail are not included.
 
 **Average queue abandon time** provides insights into the customer experience by measuring how long customers wait in the queue before abandoning the call. A high average abandon time might indicate inefficient queue management or insufficient staffing, leading to poor customer satisfaction.
 
@@ -2709,13 +2709,14 @@ A contact is considered abandoned if it was removed from a queue but not answere
   + If NextContactId is present, then skip this record
   + If (PreDisconnectState is present AND PreDisconnectState == "IN\_QUEUE" AND ContactTraceRecord.TransferCompletedTimestamp is present), then skip this record.
   + If (PreDisconnectState is present AND PreDisconnectState == "IN\_QUEUE" AND TransferCompletedTimestamp is present), then skip this record.
+  + If VoicemailInfo.NumberOfVoicemails is present AND VoicemailInfo.NumberOfVoicemails >= 1, then skip this record.
   + Else, set result = QueueInfo.Duration .
 + Return final\_result = average of the result values across all contact records.
 
 ## Average queue abandon time - customer first callback
 <a name="average-queue-abandon-time-customer-first-callback"></a>
 
-This metric measures the average time that callback contacts, who were called for their first callback, waited in the queue before abandoning the call. A contact is considered abandoned if it was removed from a queue but not answered by an agent.
+This metric measures the average time that callback contacts, who were called for their first callback, waited in the queue before abandoning the call. A contact is considered abandoned if it was removed from a queue but not answered by an agent. Contacts where the customer left a voicemail are not included.
 
 **Metric type**: String (*hh:mm:ss*)
 
@@ -2738,6 +2739,7 @@ This metric measures the average time that callback contacts, who were called fo
   + If NextContactId is present, then skip this record.
   + If (PreDisconnectState is present AND PreDisconnectState == "IN\_QUEUE" AND ContactTraceRecord.TransferCompletedTimestamp is present), then skip this record.
   + If (PreDisconnectState is present AND PreDisconnectState == "IN\_QUEUE" AND TransferCompletedTimestamp is present), then skip this record.
+  + If VoicemailInfo.NumberOfVoicemails is present AND VoicemailInfo.NumberOfVoicemails >= 1, then skip this record.
   + Else, set result = QueueInfo.Duration.
 + Return final\_result = average of the result values across all contact records.
 
@@ -3729,7 +3731,7 @@ This metric counts the contacts in a queue that were initiated from a dialed cal
 ## Contacts abandoned
 <a name="contacts-abandoned"></a>
 
-This metric counts the number of contacts that were disconnected by the customer while waiting in the queue. Contacts that were queued for callback are not counted as abandoned. 
+This metric counts the number of contacts that were disconnected by the customer while waiting in the queue. Contacts that were queued for callback are not counted as abandoned. Contacts where the customer left a voicemail are not counted as abandoned. 
 
 When you create customized historical reports, to include this metric, on the **Groupings** tab choose either **Queue** or **Phone Number**. 
 
@@ -3755,13 +3757,14 @@ This metric helps measure the customer experience by providing insights into how
   + If Agent.ConnectedToAgentTimestamp is present, then skip this record.
   + If ContactTraceRecord.NextContactId is present, then skip this record.
   + If (PreDisconnectState is present AND PreDisconnectState == "IN\_QUEUE" AND TransferCompletedTimestamp is present), then skip this record.
+  + If VoicemailInfo.NumberOfVoicemails is present AND VoicemailInfo.NumberOfVoicemails >= 1, then skip this record.
   + If all above conditions checked, then count this record as 1.
 + Return final\_result = ssum of the counts across all contacts.
 
 ## Contacts abandoned - customer first callback
 <a name="contacts-abandoned-customer-first-callback"></a>
 
-This metric counts the number of contacts that were dialed for their first callback, but were disconnected by the customer while waiting in the queue. This metric helps measure the customer experience by providing insights into how many callback customers abandoned the queue before being connected to an agent.
+This metric counts the number of contacts that were dialed for their first callback, but were disconnected by the customer while waiting in the queue. This metric helps measure the customer experience by providing insights into how many callback customers abandoned the queue before being connected to an agent. Contacts where the customer left a voicemail are not counted as abandoned.
 
 **Metric type**: Integer
 
@@ -3782,6 +3785,7 @@ This metric counts the number of contacts that were dialed for their first callb
   + If Agent.ConnectedToAgentTimestamp is present, then skip this record.
   + If ContactTraceRecord.NextContactId is present, then skip this record.
   + If (PreDisconnectState is present AND PreDisconnectState == "IN\_QUEUE" AND TransferCompletedTimestamp is present), then skip this record.
+  + If VoicemailInfo.NumberOfVoicemails is present AND VoicemailInfo.NumberOfVoicemails >= 1, then skip this record.
   + If all above conditions checked, then count this record as 1.
 + Return final\_result = sum of the counts across all contacts.
 
@@ -3791,7 +3795,7 @@ This metric counts the number of contacts that were dialed for their first callb
 ## Contacts abandoned in *X* seconds
 <a name="contacts-abandoned-in-x-seconds"></a>
 
-This metric counts the queued contacts disconnected without being connected to an agent for 0 to *X* seconds. It provides the count of contacts that were abandoned by customers within a specified time threshold (X seconds) after being placed in the queue. It helps measure the customer experience by identifying the number of contacts where customers hung up or disconnected while waiting in the queue, not exceeding the defined time threshold.
+This metric counts the queued contacts disconnected without being connected to an agent for 0 to *X* seconds. It provides the count of contacts that were abandoned by customers within a specified time threshold (X seconds) after being placed in the queue. It helps measure the customer experience by identifying the number of contacts where customers hung up or disconnected while waiting in the queue, not exceeding the defined time threshold. Contacts where the customer left a voicemail are not counted.
 
 The preset values for X are: 15, 20, 25, 30, 45, 60, 90, 120, 180, 240, 300, and 600 but you can define a custom duration for this metric such as minutes, hours, or days. The maximum duration for a custom value is 7 days. That's because in Connect Customer you can't have a contact that goes longer than 7 days.
 
@@ -3809,6 +3813,7 @@ The preset values for X are: 15, 20, 25, 30, 45, 60, 90, 120, 180, 240, 300, and
   + If Agent.ConnectedToAgentTimestamp is present, then skip this record.
   + If NextContactId is present, then skip this record.
   + If (PreDisconnectState is present AND PreDisconnectState == "IN\_QUEUE" AND TransferCompletedTimestamp is present), then skip this record.
+  + If VoicemailInfo.NumberOfVoicemails is present AND VoicemailInfo.NumberOfVoicemails >= 1, then skip this record.
   + If QueueInfo.Duration is less than the value of X, then count this record as 1.
 + Return final\_result = sum of the counts across all contacts.
 
@@ -3871,9 +3876,7 @@ The possible values for X are: 15, 20, 25, 30, 45, 60, 90, 120, 180, 240, 300, a
 ## Contacts created
 <a name="contacts-created"></a>
 
-This metric counts the contacts in a queue. It provides a count of contacts that were initiated or created within the Connect Customer instance. It tracks the number of inbound and outbound contacts across all channels (voice, chat, task) that were generated during the specified time period. It can be filtered by initiation methods. 
-
-This metric is useful for understanding the overall contact volume and workload within the contact center.
+Use this metric to understand overall contact volume and workload in your contact center. This metric counts the contacts that your contact center initiated or created within the Connect Customer instance during the specified time period. It can be filtered by initiation method.
 
 **Metric type**: Integer
 
