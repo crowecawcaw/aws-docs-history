@@ -1,16 +1,16 @@
 
 
-# Viewing your Reserved Instances inventory
+# Viewing your Reserved Instances inventory in Billing and Cost Management
 
 The Reserved Instances **Inventory** page shows a detailed overview of the Reserved Instances that you own.
 
-If you're a user in a linked account of AWS Organizations, you can view the Reserved Instances owned by your linked account. If you're a user in the payer account of an organization, you can view Reserved Instances owned only by the payer account or Reserved Instances owned by all accounts in the organization. To change views, choose **Account inventory** or **Organization inventory**.
+If you're a user in a linked account of AWS Organizations, you can view the Reserved Instances owned by your linked account. If you're a user in the management account, you can view the Reserved Instances owned by the management account only, or by all accounts in the organization. To change views, choose **Account inventory** or **Organization inventory**.
 
 <a name="view-ri-inventory-howto"></a>
 
 **To view your Reserved Instances inventory**
 
-1. Open the Billing and Cost Management console at [https://console.aws.amazon.com/costmanagement/](https://console.aws.amazon.com/costmanagement/).
+1. Open the [Billing and Cost Management console](https://console.aws.amazon.com/costmanagement/).
 
 1. In the navigation pane, under **Reservations**, choose **Inventory**.
 
@@ -19,7 +19,7 @@ The Reserved Instances table includes the following columns:
 + **Reservation ID**
 + **Owning account**
 + **Account name**
-+ **Status** – Active, Retired, or Pending.
++ **Status**: Active, Retired, or Pending.
 + **Service**
 + **Instance type**
 + **Platform**
@@ -35,9 +35,9 @@ The Reserved Instances table includes the following columns:
 + **Start date (UTC)**
 + **Expiration date (UTC)**
 + **Cancellation date (UTC)**
-+ **Sharing preference** – The mode of the Reserved Instance's level sharing preference (Prioritized or Restricted), or `--` when it has none.
++ **Sharing preference**: the mode of the Reserved Instance's level sharing preference (Prioritized or Restricted), or `--` when it has none.
 
-You can use a property filter to filter by the table columns. In the table preferences, you can show 25, 50, or 100 results per page, wrap lines, use striped rows, use compact mode, and select columns. You can also download the table as a CSV file.
+To filter the table by any column, use the property filter. In the table preferences, you can show 25, 50, or 100 results per page, wrap lines, use striped rows, use compact mode, and select columns. You can also download the table as a CSV file.
 
 Choose a Reserved Instance to open the **Reserved Instance details** page.
 

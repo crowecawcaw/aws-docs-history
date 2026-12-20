@@ -11,7 +11,7 @@ For information about other services that support service-linked roles, see [AWS
 ## Service-linked role permissions for Budgets actions
 <a name="budgets-actions-SLR-permissions"></a>
 
-Budgets uses the service-linked role named `AWSServiceRoleForBudgetsActionExecution`, which lets Budgets run budget actions that limit spend on your behalf. Budgets uses this role to block Amazon Bedrock usage when an AI budget reaches its limit. For more information, see [Blocking Amazon Bedrock usage with an AI budget](budgets-action-block-bedrock.md).
+Budgets uses the service-linked role named `AWSServiceRoleForBudgetsActionExecution`, which lets Budgets run budget actions that limit spend on your behalf. Budgets uses this role to block Amazon Bedrock usage when an AI budget reaches its limit. For more information, see [Blocking Amazon Bedrock usage with an AI cost budget](budgets-action-block-bedrock.md).
 
 The `AWSServiceRoleForBudgetsActionExecution` service-linked role trusts the `actions.budgets.amazonaws.com` service to assume the role.
 

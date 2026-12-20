@@ -10,19 +10,19 @@ There are five types of billing views. The following table shows what each type 
 | Type | Description | Months with data | What it contains | 
 | --- | --- | --- | --- | 
 | Primary billing view | Each account has one. | All months | All cost management data for the account. For the management account of an organization, this includes all accounts in the organization.<br />If your account is part of a billing group (standard or billing transfer), this view shows the cost data that your management account or the bill transfer account controls. | 
-| Billing group billing view | One for each billing group in AWS Billing Conductor. For more information, see [Billing groups](https://docs.aws.amazon.com/billingconductor/latest/userguide/creating-abc.html) in the AWS Billing Conductor User Guide. | The billing periods when the billing group exists | Pro forma cost data for the accounts in the billing group. | 
+| Billing group billing view | One for each billing group in AWS Billing Conductor. For more information, see [Billing groups](https://docs.aws.amazon.com/billingconductor/latest/userguide/creating-abc.html) in the AWS Billing Conductor User Guide. | The months when the billing group exists | Pro forma cost data for the accounts in the billing group. | 
 | Custom billing view | You create and delete this view. | The months that its source views cover | A filtered subset of one or more source views. A source can be a primary, custom, billing group, or billing transfer view. | 
 | Billing transfer: My view | One for each bill source account. | From the month that the transfer begins | The billing data that the bill transfer account is financially responsible for. | 
-| Billing transfer: Showback/chargeback view | One for each bill source account. | From the month that the transfer begins | Billing data that the bill transfer account configures in AWS Billing Conductor for showback or chargeback. | 
+| Billing transfer: Showback/chargeback view | One for each bill source account. | From the month that the transfer begins | The billing data that the bill transfer account configures in AWS Billing Conductor for showback or chargeback. | 
 
 The following table shows who can see each type, who manages it, and whether you can share it.
 
 
-| Type | Who can see it | Who manages it | Shareable? | 
+| Type | Who can see it | Who manages it | Can you share it? | 
 | --- | --- | --- | --- | 
 | Primary billing view | The account itself | AWS | No | 
 | Billing group billing view | The management account that created the billing group | AWS | No | 
-| Custom billing view | The owner, and each account that you share the view with | Customer | Yes, with accounts within and outside your organization | 
+| Custom billing view | The owner and each account that you share it with | You | Yes, with accounts in and outside your organization | 
 | Billing transfer: My view | The bill transfer account | AWS | No | 
 | Billing transfer: Showback/chargeback view | The bill transfer account | AWS | No | 
 

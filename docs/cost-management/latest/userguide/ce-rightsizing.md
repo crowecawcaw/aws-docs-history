@@ -8,11 +8,13 @@ The rightsizing recommendations feature in Cost Explorer helps you identify cost
 We recommend that you use Cost Optimization Hub to identify cost optimization opportunities. For full details, see [Cost Optimization Hub](https://docs.aws.amazon.com/cost-management/latest/userguide/cost-optimization-hub.html).  
 Rightsizing recommendations doesn't support billing transfer.
 
+The following topics cover rightsizing recommendations and Reserved Instances in Cost Explorer.
+
 **Topics**
 + [Getting started with rightsizing recommendations](rr-getting-started.md)
 + [Using your rightsizing recommendations](rr-use.md)
 + [Sharing your rightsizing recommendations](csv-details.md)
 + [Understanding rightsizing recommendations calculations](understanding-rr-calc.md)
-+ [Viewing your Reserved Instances inventory](ri-inventory.md)
 + [Understanding reservations in Cost Explorer](ce-ris.md)
++ [Viewing your Reserved Instances inventory in Billing and Cost Management](ri-inventory.md)
 + [Accessing reservation recommendations](ri-recommendations.md)

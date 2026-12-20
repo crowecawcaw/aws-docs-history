@@ -1,8 +1,8 @@
 
 
-# Creating an AI cost budget
+# Creating an AI cost budget for Amazon Bedrock, Kiro, and AWS Quick
 
-An AI cost budget tracks your spend on Amazon Bedrock, Kiro, and AWS Quick within minutes of usage. You get alerts when spend reaches the thresholds that you set. For Amazon Bedrock, you can also block new requests when spend reaches 100 percent of the budget. For more information, see [Blocking Amazon Bedrock usage with an AI budget](budgets-action-block-bedrock.md). You can also create an AI cost budget for individual IAM Identity Center users, an IAM Identity Center group, or IAM principals. For more information, see [Creating an AI cost budget for users, groups, or IAM principals](#create-ai-cost-budget-identities).
+An AI cost budget tracks your spend on Amazon Bedrock, Kiro, and AWS Quick within minutes of usage. You get alerts when spend reaches the thresholds that you set. For Amazon Bedrock, you can also block new requests when spend reaches 100 percent of the budget. For more information, see [Blocking Amazon Bedrock usage with an AI cost budget](budgets-action-block-bedrock.md).
 
 You can also create an AI cost budget from a template. The steps are the same, with the settings filled in for you. After you create a budget from a template, you can change only its amount.
 
@@ -12,7 +12,7 @@ The following steps create an AI cost budget for accounts. To create a budget fo
 
 **To create an AI cost budget for accounts**
 
-1. Open the Billing and Cost Management console at [https://console.aws.amazon.com/cost-management/](https://console.aws.amazon.com/cost-management/).
+1. Open the [Billing and Cost Management console](https://console.aws.amazon.com/cost-management/).
 
 1. In the navigation pane, choose **Budgets**.
 
@@ -32,7 +32,7 @@ The following steps create an AI cost budget for accounts. To create a budget fo
 
    1. For **Budget period**, choose **Daily**, **Weekly**, or **Monthly**. The budget resets to its full amount at the start of each period, at 00:00 UTC.
 
-   1. For **Amount**, enter the budget amount in USD. We recommend using the AI cost dashboard to evaluate current spend before selecting the budget amount.
+   1. For **Amount**, enter the budget amount in USD. Before you choose an amount, check your current spend in the AI cost dashboard.
 
    1. For **Cost metric**, choose **Public On-Demand Cost** (list price) or **Estimated Contracted Cost** (estimated cost after your negotiated pricing).
 
@@ -41,7 +41,7 @@ The following steps create an AI cost budget for accounts. To create a budget fo
 The budget starts today. If today isn't the start of a period, the first period is shorter and still gets the full amount.
 
 1. Under **AI services**, select the services whose spend counts toward this budget:
-   + **Bedrock: Inference Model (Token)**: only tracks the costs of model inference priced in tokens. Other Amazon Bedrock costs, such as model inference not priced in tokens, Provisioned Throughput, and Guardrails, aren't tracked in AI cost budgets. Includes third-party models. For **Models**, choose one of the following:
+   + **Bedrock: Inference Model (Token)**: tracks only the cost of model inference priced in tokens. Other Amazon Bedrock costs, such as model inference not priced in tokens, Provisioned Throughput, and Guardrails, aren't tracked in AI cost budgets. This includes requests sent to both the Amazon Bedrock Runtime and Amazon Bedrock Mantle endpoints, and third-party models. For details, see [Amazon Bedrock usage that AI cost budgets count](#create-ai-cost-budget-bedrock-scope). For **Models**, choose one of the following:
      + **All models**: every provider, model, and version, including ones that are added later.
      + **Specific providers**: every model and version from the providers that you choose, including ones that they add later.
      + **Specific models**: only the models that you choose, as they are today. Models released later, including new versions, don't count.
@@ -55,7 +55,7 @@ To block Amazon Bedrock requests on the **Alerts and blocking** step, the budget
 
 1. Choose **Next**.
 
-1. (Optional) Under **Block requests**, turn on **Block Bedrock requests**, and then select **Allow AWS Budgets to block requests with Service Control Policies (SCPs)**. For details about what this does, see [Blocking Amazon Bedrock usage with an AI budget](budgets-action-block-bedrock.md).
+1. (Optional) Under **Block requests**, turn on **Block Bedrock requests**, and then select **Allow AWS Budgets to block requests with Service Control Policies (SCPs)**. For details about what this does, see [Blocking Amazon Bedrock usage with an AI cost budget](budgets-action-block-bedrock.md).
 
 1. Under **Alert thresholds**, every AI cost budget alerts when spend reaches 100 percent of the budget. To warn sooner, choose **Add alert** and enter a threshold as a percentage of the budget.
 
@@ -69,14 +69,33 @@ To block Amazon Bedrock requests on the **Alerts and blocking** step, the budget
 
 AWS Budgets sends email alerts in a daily summary at 9:00 AM UTC, only on days when an alert fires. An Amazon SNS topic receives each alert as it fires. To get alerts right away, add an Amazon SNS topic to the budget.
 
-To view your AI cost budgets, open the **Budgets** page and choose the **AI cost budgets** tab. The list shows each budget's status, enforcement status, amount, and amount used. The list also shows the **Principals over budget** for each budget. To see one person's AI spend in every budget that they have spent in during the current period, use **Find a person**. Choose the identity type, such as **Identity Center user**, enter the person's email or user ID, and press Enter. The search is an exact match and ignores case.
+To view your AI cost budgets, open the **Budgets** page and choose the **AI cost budgets** tab. The list shows each budget's status, enforcement status, amount, and amount used. The list also shows the **Principals over budget** for each budget.
+
+To see one person's AI spend in every budget that they have spent in during the current period, use **Find a person**. Choose the identity type, such as **Identity Center user**, enter the person's email or user ID, and press Enter. The search is an exact match and ignores case.
+
+## Amazon Bedrock usage that AI cost budgets count
+<a name="create-ai-cost-budget-bedrock-scope"></a>
+
+Budgets for accounts count more Amazon Bedrock usage than budgets for users, groups, and IAM principals. Before you choose a budget type, use the following table to check which Amazon Bedrock usage each type counts. Budgets for accounts count token-priced model inference sent to both the Amazon Bedrock Runtime and Amazon Bedrock Mantle endpoints. Budgets for users, groups, and IAM principals count token-priced model inference sent to the Amazon Bedrock Runtime endpoint only.
+
+
+| Usage | Budgets for accounts | Budgets for users, groups, and IAM principals | 
+| --- | --- | --- | 
+| Token-priced model inference sent to the Amazon Bedrock Runtime endpoint | Counted | Counted | 
+| Token-priced model inference sent to the Amazon Bedrock Mantle endpoint | Counted | Not counted | 
+| Third-party models that you subscribe to through AWS Marketplace, sent to the Amazon Bedrock Mantle endpoint | Counted | Not counted | 
+| Background inference sent to the Amazon Bedrock Mantle endpoint | Counted | Not counted | 
+| Inference from fine-tuned models | Counted | Counted only when sent to the Amazon Bedrock Runtime endpoint | 
+| Fine-tuning jobs | Not counted | Not counted | 
+| Reservations | Not counted | Not counted | 
+| Model inference that isn't priced by token, Provisioned Throughput, and Guardrails | Not counted | Not counted | 
 
 ## Creating an AI cost budget for users, groups, or IAM principals
 <a name="create-ai-cost-budget-identities"></a>
 
 You can create an AI cost budget that applies to IAM Identity Center users, an IAM Identity Center group, or IAM principals, instead of tracking all AI spend in your accounts against one budget. The budget tracks the spend of each assignee on Amazon Bedrock, Kiro, and AWS Quick within minutes of usage. AI cost budgets for users and groups are in preview. These budgets send alerts and don't block usage.
 
-For Amazon Bedrock, budgets for users and groups include only token-priced model inference, and only when the requests are sent to the Amazon Bedrock Runtime endpoint. Requests sent to the Amazon Bedrock Mantle endpoint, batch inference, and bidirectional streaming aren't included. For IAM principals, the budget counts Amazon Bedrock spend only.
+For Amazon Bedrock, budgets for users and groups include only token-priced model inference, and only when the requests are sent to the Amazon Bedrock Runtime endpoint. Requests sent to the Amazon Bedrock Mantle endpoint, batch inference, and bidirectional streaming aren't included. For IAM principals, the budget counts Amazon Bedrock spend only. This differs from budgets for accounts, which also count requests sent to the Amazon Bedrock Mantle endpoint. For details, see [Amazon Bedrock usage that AI cost budgets count](#create-ai-cost-budget-bedrock-scope).
 
 To create a budget for IAM Identity Center users or a group, first set up AI tracking at the user level. For more information, see [Setting up AI tracking at the user level](ai-cost-dashboard-getting-started.md#ai-cost-dashboard-user-setup). You don't need these steps for budgets for IAM principals and accounts. You can create a budget without finishing the last step, trusted identity propagation. However, spend that goes through a shared application role doesn't count toward each person's budget.
 
@@ -86,7 +105,7 @@ A member account can also create an AI cost budget for users, groups, or IAM pri
 
 **To create an AI cost budget for users, groups, or IAM principals**
 
-1. Open the Billing and Cost Management console at [https://console.aws.amazon.com/cost-management/](https://console.aws.amazon.com/cost-management/).
+1. Open the [Billing and Cost Management console](https://console.aws.amazon.com/cost-management/).
 
 1. In the navigation pane, choose **Budgets**.
 
@@ -123,7 +142,7 @@ A member account can also create an AI cost budget for users, groups, or IAM pri
    + **Shared**: all assignees draw from one counter, for example $1,000.00 a month for the team.
 
 1. Under **AI services**, select the services whose spend counts toward this budget, or choose **Select all**:
-   + **Bedrock: Inference Model (Token)**. Bedrock totals might be lower than your bill. Only token-priced model inference through the Bedrock Runtime endpoint is included in the AI cost dashboard and AI budgets. **All models** includes third-party foundation models from Amazon Bedrock Marketplace and third-party agentic coding assistants.
+   + **Bedrock: Inference Model (Token)**. Amazon Bedrock totals might be lower than your bill. For users, groups, and IAM principals, the AI cost dashboard and AI cost budgets include only token-priced model inference through the Amazon Bedrock Runtime endpoint. Choose **All models** to include third-party foundation models from Amazon Bedrock Marketplace and third-party agentic coding assistants.
    + **Kiro: Credit Pooling Consumption**. This covers the credit pooling model only. Kiro subscriptions aren't included.
    + **Quick: Agent Hour Consumption**. This covers usage costs only. AWS Quick subscriptions aren't included.
 
@@ -153,7 +172,7 @@ A member account can also create an AI cost budget for users, groups, or IAM pri
 
 1. (Optional) Under **Notification settings**, do the following:
 
-   1. For **Email recipients**, enter email addresses, separated by commas. Email recipients receive a daily summary at 9:00 AM UTC. Email recipients that you add on or after September 30, 2026 must verify their address before they receive budget notifications.
+   1. For **Email recipients**, enter email addresses, separated by commas. Email recipients receive a daily summary at 9:00 AM UTC. Email recipients that you add after September 20, 2026 must verify their address before they receive budget notifications.
 
    1. For **Amazon SNS topic ARN**, enter the ARN of an Amazon SNS topic. The topic receives each alert as it fires.
 
@@ -164,7 +183,7 @@ A member account can also create an AI cost budget for users, groups, or IAM pri
 1. On the **Review and create** step, review your settings, and then choose **Create budget**. To change a setting, choose **Edit**. After you create the budget, you can change only the budget amount. To change any other setting, create a new budget.
 
 **Note**  
-A budget for users, groups, or IAM principals starts to populate only when there is usage. If you assign a budget to one or more users and none of them has AI spend, the budget shows 0 assignees and $0 spend. When a user starts to accumulate usage, their name is added to the **Assignees with spend** list. Anyone who hasn't spent yet isn't listed.
+A budget for users, groups, or IAM principals shows data only after there is usage. If you assign a budget to one or more users and none of them has AI spend, the budget shows 0 assignees and $0 spend. When a user starts to accumulate usage, their name is added to the **Assignees with spend** list. Anyone who hasn't spent yet isn't listed.
 
 **Important**  
 It can take several minutes for a budget to be created and for budget changes to take effect. During this time, your usage isn't tracked in the budget.
@@ -173,6 +192,8 @@ It can take several minutes for a budget to be created and for budget changes to
 <a name="create-ai-cost-budget-vs-gateway"></a>
 
 AI cost budgets for users and groups track token-priced model inference sent to the Amazon Bedrock Runtime endpoint. They don't include batch inference, bidirectional streaming, any requests sent to the Amazon Bedrock Mantle endpoint, or any model inference that isn't priced by token. They send alerts and don't block usage. If you need to cover all Amazon Bedrock spend for a user or group, or to stop a user at their limit, use spend limits in the Amazon Bedrock gateway (gated preview).
+
+The following table compares these options.
 
 
 | Use case | Use | What you can do | Requirements | 
@@ -185,21 +206,35 @@ AI cost budgets for users and groups track token-priced model inference sent to 
 <a name="create-ai-cost-budget-identities-view"></a>
 
 To view a budget, open the **Budgets** page, choose the **AI cost budgets** tab, and then choose the name of the budget. Spend takes about 5 minutes to reach the budget, so the spend and alerts might not reflect final spend yet. The budget page shows the following:
-+ **Alerts**: the alert thresholds, the email recipients and how many have verified their address, and the Amazon SNS topic.
-+ **Email verification**: the verification status of each email recipient. Recipients that you add on or after September 30, 2026 must verify their address first. To send a verification email, choose **Send email verification**.
-+ **Budget details**: the status, budget amount, cost metric, start date, accounts, assignees, Region, AI services and models, models released later, IAM Identity Center instance, and alert delivery.
+
+**Alerts**  
+The alert thresholds, the email recipients and how many have verified their address, and the Amazon SNS topic.
+
+**Email verification**  
+The verification status of each email recipient. Recipients that you add after September 20, 2026 must verify their address first. To send a verification email, choose **Send email verification**.
+
+**Budget details**  
+The status, budget amount, cost metric, start date, accounts, assignees, Region, AI services and models, models released later, IAM Identity Center instance, and alert delivery.
 
 For a budget with **Individual** allocation, the page also shows the following:
-+ **Assignee status**: the assignees that have AI spend this month, by status. **Over budget** means that an assignee spent 100 percent or more of their budget. **Approaching budget** means that they spent 80 to 99 percent of their budget this month. **On track** means that they spent less than 80 percent of their budget.
-+ A banner when assignees are over budget, for example 38 of 10,000 users over budget. An alert goes to the budget's email recipients and Amazon SNS topic for each assignee who reached 100 percent. To give everyone more room, edit the budget amount.
-+ **Month-to-date spend against this budget**: the budget for each user, the month-to-date spend across all users so far, and the number of assignees with spend.
-+ **Assignees with spend**: the people who have used AI services this month, with the most spend first and names from IAM Identity Center. The list shows each assignee's **Status**, **Budget**, **Spend**, percentage **Used**, and **Last usage**. Anyone who hasn't spent yet isn't listed. To find specific assignees, enter an exact email or user ID, and press Enter. The search ignores case. You can separate up to 20 with commas.
+
+**Assignee status**  
+The assignees that have AI spend this month, by status. **Over budget** means that an assignee spent 100 percent or more of their budget. **Approaching budget** means that they spent 80 to 99 percent of their budget this month. **On track** means that they spent less than 80 percent of their budget.
+
+Over-budget banner  
+Appears when assignees are over budget, for example 38 of 10,000 users over budget. An alert goes to the budget's email recipients and Amazon SNS topic for each assignee who reached 100 percent. To give everyone more room, edit the budget amount.
+
+**Month-to-date spend against this budget**  
+The budget for each user, the month-to-date spend across all users so far, and the number of assignees with spend.
+
+**Assignees with spend**  
+The people who have used AI services this month, with the most spend first and names from IAM Identity Center. The list shows each assignee's **Status**, **Budget**, **Spend**, percentage **Used**, and **Last usage**. Anyone who hasn't spent yet isn't listed. To find specific assignees, enter an exact email or user ID, and press Enter. The search ignores case. You can separate up to 20 with commas.
 
 For a budget with **Shared** allocation, the page shows the spend for the whole pool, not for each assignee: the percentage used, the amount spent of the total, the amount left, and the status. To raise the shared amount, choose **Increase shared amount**.
 
 To change the budget amount, choose **Edit**. To remove the budget, choose **Delete**.
 
-## Budget end date and expiry notifications
+## End dates and expiry notifications for AI cost budgets
 <a name="create-ai-cost-budget-expiry"></a>
 
 Every budget has an end date. If you don't provide an end date when you create the budget, it defaults to 2087-06-15. AWS Budgets sends an expiry notification when a budget will expire within 7 days. AI cost budgets for accounts send expiry notifications in the same way.
