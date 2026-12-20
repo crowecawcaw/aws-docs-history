@@ -282,7 +282,7 @@ PostgreSQL version 18.7 is now available on Amazon RDS. This release contains fi
 
 This version also includes the following extension changes:
 + The `hll` extension was updated to version 2.21.
-+ The `orafce` extension was updated to version 4.17.
++ The `orafce` extension was updated to version 4.17.1.
 + The `pg_hint_plan` extension was updated to version 1.8.1.
 + The `pg_partman` extension was updated to version 5.5.0.
 + The `roaring bitmap` extension was updated to version 1.2.
@@ -628,7 +628,7 @@ PostgreSQL version 17.12 is now available on Amazon RDS. This release contains f
 
 This version also includes the following extension changes:
 + The `hll` extension was updated to version 2.21.
-+ The `orafce` extension was updated to version 4.17.
++ The `orafce` extension was updated to version 4.17.1.
 + The `pg_hint_plan` extension was updated to version 1.7.2.
 + The `pg_partman` extension was updated to version 5.5.0.
 + The `vector` extension was updated to version 0.8.6.
@@ -1055,7 +1055,7 @@ PostgreSQL version 16.16 is now available on Amazon RDS. This release contains f
 
 This version also includes the following extension changes:
 + The `hll` extension was updated to version 2.21.
-+ The `orafce` extension was updated to version 4.17.
++ The `orafce` extension was updated to version 4.17.1.
 + The `pg_hint_plan` extension was updated to version 1.6.3.
 + The `pg_partman` extension was updated to version 5.5.0.
 + The `vector` extension was updated to version 0.8.6.
@@ -1628,7 +1628,7 @@ PostgreSQL version 15.20 is now available on Amazon RDS. This release contains f
 
 This version also includes the following extension changes:
 + The `hll` extension was updated to version 2.21.
-+ The `orafce` extension was updated to version 4.17.
++ The `orafce` extension was updated to version 4.17.1.
 + The `pg_hint_plan` extension was updated to version 1.5.4.
 + The `pg_partman` extension was updated to version 5.5.0.
 + The `vector` extension was updated to version 0.8.6.
@@ -2226,7 +2226,7 @@ PostgreSQL version 14.25 is now available on Amazon RDS. This release contains f
 
 This version also includes the following extension changes:
 + The `hll` extension was updated to version 2.21.
-+ The `orafce` extension was updated to version 4.17.
++ The `orafce` extension was updated to version 4.17.1.
 + The `pg_hint_plan` extension was updated to version 1.4.5.
 + The `pg_partman` extension was updated to version 5.5.0.
 + The `vector` extension was updated to version 0.8.6.

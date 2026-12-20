@@ -36,7 +36,7 @@ You can also view information about support dates for major engine versions by u
 | PostgreSQL 16 | 9 November 2023 | 20 November 2023 | November 2028 | 28 February 2029 | 1 March 2029 | 1 March 2031 | 29 February 2032 | 
 | PostgreSQL 15 | 13 October 2022 | 27 February 2023 | November 2027 | 29 February 2028 | 1 March 2028 | 1 March 2030 | 28 February 2031 | 
 | PostgreSQL 14 | 30 September 2021 | 3 February 2022 | 12 November 2026 | 28 February 2027 | 1 March 2027 | 1 March 2029 | 28 February 2030 | 
-| PostgreSQL 13 | 24 September 2020 | 24 February 2021 | November 2025 | 28 February 2026 | 1 March 2026 | 1 March 2028 | 28 February 2029 | 
+| PostgreSQL 13 | 24 September 2020 | 24 February 2021 | 13 November 2025 | 28 February 2026 | 1 March 2026 | 1 March 2028 | 28 February 2029 | 
 | PostgreSQL 12 | 3 October 2019 | 31 March 2020 | 14 November 2024 | 28 February 2025 | 1 March 2025 | 1 March 2027 | 29 February 2028 | 
 | PostgreSQL 11 | 18 October 2018 | 13 March 2019 | 9 November 2023 | 29 February 2024 | 1 April 2024 | 1 April 2026 | 31 March 2027 | 
 | PostgreSQL 10<br />Deprecated | 5 October 2017 | 27 February 2018 | 10 November 2022 | April 2023 | N/A | N/A | N/A | 
@@ -54,42 +54,42 @@ Dates with only a month and a year are approximate, and will be updated with the
 
 | PostgreSQL minor engine version | Community release date | RDS release date | RDS end of standard support date | 
 | --- | --- | --- | --- | 
-| 18.7 | November 12, 2026 | November 26, 2026 | March 2028 | 
-| 18.6 | August 13, 2026 | August 25, 2026 | September 2027 | 
-| 18.4 | 14 May 2026 | 14 May 2026 | September 2027 | 
-| 18.3 | 26 February 2026 | 27 February 2026 | March 2027 | 
-| 18.2\*\* | 12 February 2026 | 12 February 2026 | March 2027 | 
-| 18.1 | 13 November 2025 | 14 November 2025 | March 2027 | 
-| 17.12 | November 12, 2026 | November 26, 2026 | March 2028 | 
-| 17.11 | August 13, 2026 | August 25, 2026 | September 2027 | 
-| 17.10 | 14 May 2026 | 14 May 2026 | September 2027 | 
-| 17.9 | 26 February 2026 | 27 February 2026 | March 2027 | 
-| 17.8\*\* | 12 February 2026 | 12 February 2026 | March 2027 | 
-| 17.7 | 13 November 2025 | 13 November 2025 | March 2027 | 
+| 18.7 | 12 November 2026 | 26 November 2026 | 31 March 2028 | 
+| 18.6 | 13 August 2026 | 25 August 2026 | 30 September 2027 | 
+| 18.4 | 14 May 2026 | 14 May 2026 | 30 September 2027 | 
+| 18.3 | 26 February 2026 | 27 February 2026 | 31 March 2027 | 
+| 18.2\*\* | 12 February 2026 | 12 February 2026 | 31 March 2027 | 
+| 18.1 | 13 November 2025 | 14 November 2025 | 31 March 2027 | 
+| 17.12 | 12 November 2026 | 26 November 2026 | 31 March 2028 | 
+| 17.11 | 13 August 2026 | 25 August 2026 | 30 September 2027 | 
+| 17.10 | 14 May 2026 | 14 May 2026 | 30 September 2027 | 
+| 17.9 | 26 February 2026 | 27 February 2026 | 31 March 2027 | 
+| 17.8\*\* | 12 February 2026 | 12 February 2026 | 31 March 2027 | 
+| 17.7 | 13 November 2025 | 13 November 2025 | 31 March 2027 | 
 | 17.6 | 14 August 2025 | 14 August 2025 | 31 October 2026 | 
 | 17.5 | 08 May 2025 | 08 May 2025 | 31 October 2026 | 
-| 16.16 | November 12, 2026 | November 26, 2026 | March 2028 | 
-| 16.15 | August 13, 2026 | August 25, 2026 | September 2027 | 
-| 16.14 | 14 May 2026 | 14 May 2026 | September 2027 | 
-| 16.13 | 26 February 2026 | 27 February 2026 | March 2027 | 
-| 16.12\*\* | 12 February 2026 | 12 February 2026 | March 2027 | 
-| 16.11 | 13 November 2025 | 13 November 2025 | March 2027 | 
+| 16.16 | 12 November 2026 | 26 November 2026 | 31 March 2028 | 
+| 16.15 | 13 August 2026 | 25 August 2026 | 30 September 2027 | 
+| 16.14 | 14 May 2026 | 14 May 2026 | 30 September 2027 | 
+| 16.13 | 26 February 2026 | 27 February 2026 | 31 March 2027 | 
+| 16.12\*\* | 12 February 2026 | 12 February 2026 | 31 March 2027 | 
+| 16.11 | 13 November 2025 | 13 November 2025 | 31 March 2027 | 
 | 16.10 | 14 August 2025 | 14 August 2025 | 31 October 2026 | 
 | 16.9 | 08 May 2025 | 08 May 2025 | 31 October 2026 | 
-| 15.20 | November 12, 2026 | November 26, 2026 | March 2028 | 
-| 15.19 | August 13, 2026 | August 25, 2026 | September 2027 | 
-| 15.18 | 14 May 2026 | 14 May 2026 | September 2027 | 
-| 15.17 | 26 February 2026 | 27 February 2026 | March 2027 | 
-| 15.16\*\* | 12 February 2026 | 12 February 2026 | March 2027 | 
-| 15.15 | 13 November 2025 | 13 November 2025 | March 2027 | 
+| 15.20 | 12 November 2026 | 26 November 2026 | 29 February 2028 | 
+| 15.19 | 13 August 2026 | 25 August 2026 | 30 September 2027 | 
+| 15.18 | 14 May 2026 | 14 May 2026 | 30 September 2027 | 
+| 15.17 | 26 February 2026 | 27 February 2026 | 31 March 2027 | 
+| 15.16\*\* | 12 February 2026 | 12 February 2026 | 31 March 2027 | 
+| 15.15 | 13 November 2025 | 13 November 2025 | 31 March 2027 | 
 | 15.14 | 14 August 2025 | 14 August 2025 | 31 October 2026 | 
 | 15.13 | 08 May 2025 | 08 May 2025 | 31 October 2026 | 
-| 14.25 | November 12, 2026 | November 26, 2026 | February 2028 | 
-| 14.24 | August 13, 2026 | August 25, 2026 | February 28, 2027 | 
+| 14.25 | 12 November 2026 | 26 November 2026 | 28 February 2027 | 
+| 14.24 | 13 August 2026 | 25 August 2026 | 28 February 2027 | 
 | 14.23 | 14 May 2026 | 14 May 2026 | 28 February 2027 | 
 | 14.22 | 26 February 2026 | 27 February 2026 | 28 February 2027 | 
 | 14.21\*\* | 12 February 2026 | 12 February 2026 | 28 February 2027 | 
-| 14.20 | 13 November 2025 | 13 November 2025 | February 2027 | 
+| 14.20 | 13 November 2025 | 13 November 2025 | 28 February 2027 | 
 | 14.19 | 14 August 2025 | 14 August 2025 | 31 October 2026 | 
 | 14.18 | 08 May 2025 | 08 May 2025 | 31 October 2026 | 
 | 13.23\* | 13 November 2025 | 13 November 2025 | 28 February 2026 | 
