@@ -21,7 +21,13 @@ A quota is the maximum number of tokens per minute (TPM) or requests per minute 
 ## How quotas work on each endpoint
 <a name="scaling-endpoint-differences"></a>
 
-Both endpoint surfaces use the same underlying inference engine, but their quota accounting and throughput options differ. [`bedrock-runtime`](endpoints.md) uses per-model token quotas and, for some models, RPM quotas. [`bedrock-mantle`](endpoints.md) does not enforce RPM quotas and uses separate input-token and output-token quotas for models that have published quotas. Other models on `bedrock-mantle` might not have per-account quotas exposed in Service Quotas. Those models are still subject to throttling and transient errors, so measure your own token rate rather than assuming that throughput is unbounded.
+Both endpoints use the same underlying inference engine. Check the quotas for the model and Region you call in Service Quotas.
+
+
+| Endpoint | Tokens per minute (TPM) | Requests per minute (RPM) | 
+| --- | --- | --- | 
+| bedrock-runtime | Input and output tokens count toward a combined per-model quota. Output tokens count at the model's burndown rate. | Some models also have an RPM quota. | 
+| bedrock-mantle | Track input and output tokens separately. Models with published quotas have a quota for each. | The endpoint does not enforce an RPM quota. | 
 
 ## `bedrock-mantle` endpoint: throughput and quotas
 <a name="scaling-mantle-quotas"></a>
@@ -29,7 +35,6 @@ Both endpoint surfaces use the same underlying inference engine, but their quota
 The `bedrock-mantle` endpoint has the following quota behavior:
 + Models with published quotas have separate per-model, per-Region input-token and output-token quotas. In Service Quotas, their names begin with `[bedrock-mantle endpoint] Input tokens per minute` and `[bedrock-mantle endpoint] Output tokens per minute`, followed by the model name. Both are adjustable.
 + The endpoint does not enforce RPM quotas. Two workloads with the same RPM can consume very different numbers of tokens, so plan and rate-limit by tokens and concurrency instead of RPM alone.
-+ When a request is admitted, the input-token check includes the input tokens plus the requested `max_tokens` value. After the response completes, the unused part of that reservation is replenished. Set `max_tokens` no higher than your application needs. A `max_tokens` value far above your actual output length can cause throttling while your measured token consumption still looks low.
 + Models without published TPM quotas do not currently have per-account TPM quotas exposed in Service Quotas. This does not mean that throughput is unlimited. Measure your own token rate and ramp gradually, because requests can still be throttled or rejected.
 + Batch inference and Provisioned Throughput are available only through `bedrock-runtime`.
 + Amazon Bedrock service tiers are available on select models. Service-tier and model support varies by model. See [Service tiers for optimizing performance and cost](service-tiers-inference.md) for more information.
@@ -54,13 +59,13 @@ Look up the current value for your account, Region, and model in Service Quotas 
 <a name="scaling-http-errors"></a>
 
 HTTP 429  
-A 429 error usually means you went over your quota, so the request was rejected. Inspect the API-specific error type rather than relying on the HTTP status alone. A `ThrottlingException` or rate-limit error generally means that the request exceeded an account quota or a service rate limit. Some runtime operations also use HTTP 429 for `ModelNotReadyException`. On `bedrock-mantle`, check input and output TPM usage and the request's `max_tokens` value; the endpoint does not have an RPM quota. On `bedrock-runtime`, check combined token quotas and RPM, if the model has an RPM quota.
+A 429 error usually means you went over your quota, so the request was rejected. Inspect the API-specific error type rather than relying on the HTTP status alone. A `ThrottlingException` or rate-limit error generally means that the request exceeded an account quota or a service rate limit. Some runtime operations also use HTTP 429 for `ModelNotReadyException`. On `bedrock-mantle`, compare input and output TPM with their respective quotas when published. On `bedrock-runtime`, check combined token quotas and RPM, if the model has an RPM quota.
 
 HTTP 503  
-Unlike a 429, a 503 error is not about your quota: the service is temporarily unable to handle the request because of high demand or a capacity constraint in that model and Region at that moment. It does not indicate a problem with your account, and it does not mean that you exceeded a quota. Retry transient responses with exponential backoff and jitter. If the response persists, stop increasing traffic, reduce concurrency, and consider a different Region or cross-Region inference when supported. Capacity errors are most likely when a burst of traffic arrives faster than the ramp rate described in [Ramping up throughput](#scaling-ramp-up).
+A 503 means the service temporarily lacks capacity to handle the request. A sudden increase in traffic can cause capacity errors. They can also occur at a steady token rate when demand for the model is high. Honor `Retry-After` when present and retry with exponential backoff and jitter. For persistent errors, see [Sustained capacity errors](#scaling-sustained-errors).
 
 HTTP 529 (`overloaded_error`)  
-Some model APIs return 529 when the model is temporarily unable to process the request because of high demand or insufficient serving capacity. Treat it as a transient capacity error. If the response includes a `Retry-After` header, wait for at least that duration before retrying, and add jitter so that clients do not retry simultaneously.
+The Anthropic Messages API can return 529 when the model is temporarily unable to process the request because of high demand or insufficient serving capacity. Treat it as a transient capacity error. If the response includes a `Retry-After` header, wait for at least that duration before retrying, and add jitter so that clients do not retry simultaneously.
 
 For API-specific causes and resolution steps, see [Troubleshooting Amazon Bedrock API Error Codes](troubleshooting-api-error-codes.md).
 
@@ -69,7 +74,7 @@ For API-specific causes and resolution steps, see [Troubleshooting Amazon Bedroc
 
 A 429 generally indicates a quota or rate problem, while a capacity problem normally appears as a 503 or 529. To tell whether a 429 reflects your own quota, compare your [Amazon Bedrock runtime metrics](monitoring-runtime-metrics.md#runtime-cloudwatch-metrics) against the quota values that apply to the model and inference profile you call. The relevant metrics are `Invocations`, `InvocationThrottles`, `InputTokenCount`, and `OutputTokenCount`.
 + Throttled at or near your quota: smooth your traffic, bound concurrency, or request an increase if the quota is adjustable.
-+ Throttled well below your quota: you are probably hitting a different limit than the one you are watching. Check whether the request rate is exhausting an RPM quota while token consumption stays low, whether a `max_tokens` value far above your actual output length is inflating the admission check, and whether a per-day token quota applies.
++ Throttled well below your quota: you are probably hitting a different limit than the one you are watching. Check whether the request rate is exhausting an RPM quota while token consumption stays low and whether a per-day token quota applies.
 + Throttled below a quota that was recently increased: confirm in Service Quotas that the new value is applied for the exact account, Region, model, and quota type, and that you are calling the same model and inference profile the increase was granted for. On-demand and cross-Region profile quotas are separate, as are token and request quotas.
 
 ## Recommended error handling
@@ -126,25 +131,25 @@ Configure connection and read timeouts separately from retries, based on the mod
 <a name="scaling-sustained-errors"></a>
 
 If you receive persistent 503 or 529 errors, retries alone can amplify load. The service might be temporarily constrained, or the workload might exceed the throughput currently available for the model and Region. Take the following steps:
-+ Stop the ramp and return to the last stable request rate and concurrency level.
++ If you are increasing traffic, pause and return to the last stable token rate and concurrency level.
 + Use bounded client-side concurrency, rate limiting, and request queues.
 + Defer or shed lower-priority requests until throughput recovers.
-+ For `bedrock-runtime`, use cross-Region inference when the model supports it. You can also fail over to a geography-scoped or global inference profile, or, if your application can tolerate the difference in output, to another model that you have already tested. See [Have a tested fallback](#scaling-tested-fallback). For predictable, sustained workloads, evaluate [Provisioned Throughput](prov-throughput.md).
++ If an older model repeatedly returns capacity errors, test the latest version in the same model family with representative requests. When shifting traffic to a tested fallback, follow [Ramping up throughput](#scaling-ramp-up) at the destination. See [Have a tested fallback](#scaling-tested-fallback). For predictable, sustained workloads, evaluate [Provisioned Throughput](prov-throughput.md).
 + If the problem continues, check the AWS Health Dashboard and contact AWS Support with request IDs and UTC timestamps.
 
 ## Ramping up throughput
 <a name="scaling-ramp-up"></a>
 
-Available on-demand throughput can vary by model, Region, and time. Not all requests within a quota are guaranteed to succeed during periods of high demand, so ramp gradually when launching a workload, changing models or Regions, or making a large traffic increase. This is especially important for `bedrock-mantle` models that do not have a published per-account quota.
+Follow the same ramp-up procedure on `bedrock-runtime` and `bedrock-mantle` when launching a workload, moving traffic, or increasing throughput. Adding inference capacity takes time. If traffic rises faster than available capacity, some requests can return HTTP 503. Check the AWS Health Dashboard for an account-specific notification if Amazon Bedrock detects that your workload grew faster than recommended and exceeded available capacity.
 
 ### Recommended ramp-up procedure
 <a name="scaling-ramp-procedure"></a>
 
 Increase traffic by no more than about 50 percent every 15 minutes. The following procedure applies that rate. Treat the specific values as a starting point that works for most workloads, not as a schedule the service guarantees or a throughput commitment.
 
-1. Estimate the target token rate and concurrency for each endpoint, model, and Region. For `bedrock-mantle`, track input and output tokens separately and include the requested `max_tokens` value in the input-token admission estimate.
+1. Estimate the target token rate and concurrency for each endpoint, model, and Region. Track the token rates that apply to your endpoint as described in [How quotas work on each endpoint](#scaling-endpoint-differences).
 
-1. Begin at a known stable baseline below the target. If you do not have a baseline, start with a small representative load instead of sending the full target volume.
+1. Begin at a known stable baseline below the target. For a new workload, establish a baseline with a small representative load. For a launch, admit users in stages so you can control the token rate.
 
 1. Hold each level for at least 15 minutes and confirm that it is steady. Watch request success, 429, 503, and 529 error rates, latency percentiles, token consumption, concurrency, and queue depth.
 
@@ -154,8 +159,8 @@ Increase traffic by no more than about 50 percent every 15 minutes. The followin
 
 1. Repeat until you reach the target, and run the same validation for every model and Region that will receive production traffic.
 
-**Example Ramping toward a 2,000 RPM target**  
-Suppose your target is 2,000 RPM and sending that volume directly returns 503 responses. Reduce to 1,000 RPM. If errors persist, reduce again to 500 RPM. Once requests succeed consistently at 500 RPM, hold for 15 minutes, then step up to 750, hold again, then 1,125, and continue until you reach your target. If a step produces sustained errors, return to the last steady level and resume with a smaller increment.
+**Example Increasing throughput from a measured token rate**  
+Suppose your workload has been stable at 20,000 TPM for at least 15 minutes. Increase to 30,000 TPM and hold for at least 15 minutes. If the error rate and latency remain within your thresholds, increase to 45,000 TPM and hold again. If errors rise at 30,000 TPM, return to 20,000 TPM. Once traffic is stable, try a smaller increase.
 
 Adjust the step size and hold time to your workload. A longer hold suits traffic with high variance, and a smaller step suits a model you have not yet run at volume. Do not use RPM as the only control signal: request token sizes and response lengths change token consumption substantially even when RPM stays constant, so apply the same discipline to your token rate.
 
@@ -182,7 +187,7 @@ For `bedrock-mantle` quota increases, follow [Requesting a quota increase](quota
 <a name="scaling-tested-fallback"></a>
 + Choose a fallback model with similar capability, and test it before you need it. Tool support, context limits, and behavior can differ.
 + Request quota increases ahead of time for every model and inference profile you might shift traffic to. An increase granted for one does not raise the others.
-+ Use feature flags to gradually transition traffic between models rather than switching all traffic at once.
++ Use a feature flag to shift traffic to the fallback model in stages. Start from a token rate the fallback model has sustained and follow [Ramping up throughput](#scaling-ramp-up).
 + If you run your own proxy or client-side router, keep it thin: a circuit breaker, a shared retry budget, a short ordered fallback list, and metrics for errors, latency, and cache hit rate. If you use Amazon Bedrock Gateway, see [Improve reliability with retries, failover, and circuit breakers](gateway-reliability.md).
 
 ## Regional availability and cross-Region inference
@@ -200,7 +205,7 @@ A: No. It improves the likelihood, but routing is limited to the Regions the pro
 
 **Q: I use a geography-scoped profile. Should I switch to a global profile?**
 
-A: If your data-residency requirements allow it, yes. A global profile gives the router more destinations to choose from.
+A: A global profile gives the router more destinations for normal operation when your data-residency requirements allow it. Switching from a geography-scoped profile to a global profile during a 503 event can still route requests to the same constrained destination. If you move traffic, follow [Ramping up throughput](#scaling-ramp-up) on the new profile.
 
 **Q: Do I still need backoff, retries, and a gradual ramp with a cross-Region profile?**
 
@@ -212,12 +217,12 @@ A: No. Amazon Bedrock does not publish live per-Region throughput availability, 
 
 **Q: Should I implement my own Regional failover?**
 
-A: Prefer a cross-Region or global profile. If you do implement your own, verify model availability in every target Region and apply bounded retries so that failover does not create a traffic surge. If you need predictable throughput in one specific Region, use [Increase model invocation capacity with Provisioned Throughput in Amazon Bedrock](prov-throughput.md) rather than Regional failover.
+A: Prefer a cross-Region or global profile. If you implement your own, verify model availability in each target Region and use bounded retries. When moving traffic between endpoints or Regions, start from a stable token rate at the destination and follow [Ramping up throughput](#scaling-ramp-up). If you need predictable throughput in one specific Region, use [Increase model invocation capacity with Provisioned Throughput in Amazon Bedrock](prov-throughput.md) rather than Regional failover.
 
 ## Getting help
 <a name="scaling-getting-help"></a>
 + **Throughput planning** — Estimate peak input and output tokens, response latency, concurrency, and queueing tolerance for each model and Region. Include workload-specific headroom, and contact your AWS account team for large or business-critical launches.
-+ **Performance optimization** — Monitor prompt size, generated tokens, `max_tokens`, latency percentiles, and cache usage when supported. Optimize prompts and output limits to avoid reserving or consuming unnecessary tokens.
++ **Performance optimization** — Monitor prompt size, generated tokens, `max_tokens`, latency percentiles, and cache usage when supported. Keep prompts concise and set output limits to the response length your application needs.
 + **Support escalation** — When opening an AWS Support case, include the endpoint, Region, model or inference profile ID with its version, HTTP status and API error type, request IDs, UTC timestamps, observed error rate, token rate, request rate, concurrency, and your scaling timeline. If you are reporting 503 or 529 responses, state whether the traffic that produced them followed the ramp rate in [Ramping up throughput](#scaling-ramp-up).
 
 ## Summary of recommendations

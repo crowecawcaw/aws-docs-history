@@ -56,7 +56,7 @@ If you omit this configuration or specify the default chunking strategy, the ser
 Expand the section that corresponds to the chunking strategy that you want to use:
 
 ### No chunking
-<a name="w2aac34c12c25c13c19c11c17b1"></a>
+<a name="w2aac34c14c25c13c19c11c17b1"></a>
 
 To treat each document in your data source as a single source chunk, specify `NONE` in the `chunkingStrategy` field of the `ChunkingConfiguration`, as in the following format:
 
@@ -67,7 +67,7 @@ To treat each document in your data source as a single source chunk, specify `NO
 ```
 
 ### Fixed-size chunking
-<a name="w2aac34c12c25c13c19c11c17b3"></a>
+<a name="w2aac34c14c25c13c19c11c17b3"></a>
 
 To divide each document in your data source into chunks of approximately the same size, specify `FIXED_SIZE` in the `chunkingStrategy` field of the `ChunkingConfiguration` and include a [FixedSizeChunkingConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_FixedSizeChunkingConfiguration.html) in the `fixedSizeChunkingConfiguration` field, as in the following format:
 

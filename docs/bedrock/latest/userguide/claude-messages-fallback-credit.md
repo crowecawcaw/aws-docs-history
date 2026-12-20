@@ -15,8 +15,10 @@ The following models issue a fallback credit token when they refuse a request. T
 | **Source model (issues the token)** | **Model ID** | **Valid fallback models (redeem the token)** | 
 | --- | --- | --- | 
 | Claude Fable 5.2 | anthropic.claude-fable-5-2 | Claude Opus 5 (anthropic.claude-opus-5), Claude Opus 4.8 (anthropic.claude-opus-4-8) | 
-| Claude Fable 5 | anthropic.claude-fable-5 | Claude Opus 5 (anthropic.claude-opus-5), Claude Opus 4.8 (anthropic.claude-opus-4-8) | 
 | Claude Fable 5.1 | anthropic.claude-fable-5-1 | Claude Opus 5 (anthropic.claude-opus-5), Claude Opus 4.8 (anthropic.claude-opus-4-8) | 
+| Claude Fable 5 | anthropic.claude-fable-5 | Claude Opus 5 (anthropic.claude-opus-5), Claude Opus 4.8 (anthropic.claude-opus-4-8) | 
+| Claude Mythos 5.2 | anthropic.claude-mythos-5-2 | Claude Opus 5 (anthropic.claude-opus-5), Claude Opus 4.8 (anthropic.claude-opus-4-8) | 
+| Claude Mythos 5.1 | anthropic.claude-mythos-5-1 | Claude Opus 5 (anthropic.claude-opus-5), Claude Opus 4.8 (anthropic.claude-opus-4-8) | 
 | Claude Opus 5.5 | anthropic.claude-opus-5-5 | Claude Opus 5 (anthropic.claude-opus-5), Claude Opus 4.8 (anthropic.claude-opus-4-8) | 
 | Claude Opus 5 | anthropic.claude-opus-5 | Claude Opus 4.8 (anthropic.claude-opus-4-8) | 
 | Claude Sonnet 5.5 | anthropic.claude-sonnet-5-5 | Claude Sonnet 5 (anthropic.claude-sonnet-5) | 

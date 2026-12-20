@@ -16,7 +16,7 @@ On `bedrock-mantle`, the path prefix varies by model. Most models are served und
 Each endpoint has its own per-model token quotas. For details on the quotas applied to traffic on each endpoint, see [Quotas for the bedrock-runtime endpoint](quotas-runtime.md) and [Quotas for the bedrock-mantle endpoint](quotas-mantle.md).
 
 **Note**  
-The Chat Completions API doesn't support the watermark for OpenAI models. For more information, see [Watermarking in Amazon Bedrock](watermarking.md).
+Some OpenAI GPT models add a text watermark to their output when a Chat Completions request sets the `x-openai-watermark` header to `true`. For more information about the models that support the watermark, see [Watermarking in Amazon Bedrock](watermarking.md).
 
 ## Chat Completions with the bedrock-runtime endpoint
 <a name="inference-chat-completions-runtime-endpoint"></a>

@@ -27,7 +27,7 @@ For each request, the gateway:
 
 1. If the attempt still fails and a `failover` rule covers the model and provider, the gateway sends the request once to a backup provider. The backup gets no retries.
 
-A request makes at most 4 attempts: the first attempt, up to 2 retries, and 1 failover. Every attempt counts against your limits only for the work that was served. Retries and failover never bypass your spend or rate limits, and a backup whose limits have no room is skipped.
+The gateway currently makes at most three attempts for a request. If both rules apply, it makes the initial attempt, retries once on the same provider, and then makes one attempt on the backup provider. Every attempt counts against your limits only for the work that was served. Retries and failover never bypass your spend or rate limits, and a backup whose limits have no room is skipped.
 
 ## Same-provider retries
 <a name="gateway-reliability-retry"></a>
@@ -92,6 +92,8 @@ When a provider in the policy has a `retry` list, gateway responses carry:
 
 A `failover` rule sends a request whose attempt at one provider failed to the same model on another provider, once:
 
+`api` is `["responses"]`. A failover rule applies to the Responses API only, so requests on Chat Completions and on Anthropic Messages are never failed over. A client that uses Messages, such as Claude Code, gets no failover through a gateway. Same-provider retries aren't limited this way and apply on every API. See [Same-provider retries](#gateway-reliability-retry).
+
 ```json
 "routing": [
   {
@@ -144,21 +146,21 @@ If the backup fails before its response starts, the caller gets the **first** pr
 
 A backup that fails because of its own setup (its key, role, address, or model name) is tried on every failover until you fix it or remove it from `to`. Watch the `GatewayFailovers` and `GatewayInvocationAttempts` metrics for the backup. See [Monitor a gateway](gateway-monitoring.md).
 
-### Fall back across Amazon Bedrock geographies
+### Routing rules and Amazon Bedrock geographies
 <a name="gateway-reliability-failover-geo"></a>
 
-A `failover` rule is the only rule that can move a request from one Amazon Bedrock geography to another. For example, to fall back from the `us` inference profile to the `global` one:
+No routing rule can move a request from one Amazon Bedrock provider to another, so no rule crosses Amazon Bedrock geographies. A `weighted` rule weights at most one Amazon Bedrock provider, and a `circuit_breaker` or `failover` rule names at most one across its `provider` and `to`. A second is refused when you validate the policy, at the weight or at the `to` entry that names it.
 
-```json
-{ "id": "us-to-global", "type": "failover", "api": ["responses"],
-  "model": "openai.gpt-oss-120b", "provider": "bedrock-us", "to": ["bedrock-global"],
-  "sealed_reasoning": "hold" }
-```
+Rules aren't the only thing that decides which provider serves a request. If your policy declares more than one Amazon Bedrock provider, an alias has a target at each of them, and a limit with no room removes only the targets it counts. So a full cap on one geography's provider can leave an alias running in another. See [Set spend and rate limits](gateway-spend.md).
+
+For resilience across Regions, use a cross-Region inference profile instead of a rule. A Amazon Bedrock provider's `geo` decides the profile, and the profile already moves a request between the Regions inside it. A provider whose `geo` is `global` gives the widest set of Regions. See [Amazon Bedrock providers](gateway-routing.md#gateway-routing-bedrock-providers) and [Route model inference requests across AWS Regions with cross-Region inference](cross-region-inference.md).
 
 ## Circuit breakers
 <a name="gateway-reliability-breakers"></a>
 
 Circuit breakers are an account opt-in feature. A `circuit_breaker` rule watches one model on one provider. When the provider's recent health falls below a threshold, the circuit opens and new requests for that model go to a backup before they're sent. After a while, the gateway tests the provider with real requests and closes the circuit when enough of them succeed.
+
+Like a failover rule, a `circuit_breaker` rule's `api` is `["responses"]`, so it applies to the Responses API only.
 
 ```json
 {
@@ -221,6 +223,8 @@ After `open_period` (plus up to 25%, randomized), the gateway sends one real req
 | x-amzn-gateway-circuit | probe when the request was a test request, open when it met an open circuit | Every caller | 
 | x-amzn-gateway-provider | The provider\_id that answered | Callers in the gateway owner's account, including token callers | 
 
+`x-amzn-gateway-provider` isn't limited to circuit breakers. It names the provider that answered whenever a circuit breaker moved or probed the request, a `stay` rule moved it, or a failover backup served it. A request whose circuit read closed and stayed closed, and that no `stay` rule or failover moved, carries neither header. A probe is the case to watch: the primary can answer it, and the response still carries both headers.
+
 ## Encrypted reasoning
 <a name="gateway-reliability-reasoning"></a>
 
@@ -276,13 +280,12 @@ This policy serves `gpt-latest` from an OpenAI endpoint, retries the endpoint's 
         },
         "operations": [{ "api": "responses", "models": [
           { "model": "openai.gpt-5.4", "endpoint_model": "gpt-5.4", "max_output_tokens": 32768,
-            "rate_card_ref": { "id": "rc_EXAMPLE2345abcdefghij" } } ] }],
+            "rate_card_ref": { "id": "rc_examp234567abcdefghi" } } ] }],
         "retry": [ { "on_status": [503, 529], "max_retries": 1 } ]
       },
       { "provider_id": "bedrock-us", "type": "connector", "connector_id": "bedrock-runtime", "geo": "us" }
     ],
     "user_models": {
-      "allow_provider_model_passthrough": false,
       "model_groups": [ { "name": "gpt-latest", "type": "alias", "model": "openai.gpt-5.4" } ]
     },
     "routing": [

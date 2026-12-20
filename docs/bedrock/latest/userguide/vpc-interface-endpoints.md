@@ -44,7 +44,8 @@ Create an interface endpoint for Amazon Bedrock using any of the following servi
 + `com.amazonaws.{{region}}.bedrock-runtime-fips`
 
 **Note**  
-The FIPS endpoint services (`bedrock-fips` and `bedrock-runtime-fips`) are available in us-east-1, us-east-2, us-west-2, ca-central-1, us-gov-east-1, and us-gov-west-1.
+The FIPS endpoint services (`bedrock-fips` and `bedrock-runtime-fips`) are available in us-east-1, us-east-2, us-west-2, ca-central-1, us-gov-east-1, and us-gov-west-1.  
+For inference through Amazon Bedrock Gateway, use the `com.amazonaws.{{region}}.bedrock-runtime` interface VPC endpoint. FIPS endpoints are unsupported for Gateway. See [Network access](gateway-iam.md#gateway-iam-network).
 
 After you create the endpoint, you have the option to enable a private DNS hostname. Enable this setting by selecting Enable Private DNS Name in the VPC console when you create the VPC endpoint.
 

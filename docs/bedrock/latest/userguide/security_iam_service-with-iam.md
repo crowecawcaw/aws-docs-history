@@ -56,6 +56,8 @@ Amazon Bedrock supports resource-based policies for guardrails and guardrail inf
 
 For more information, see [Using resource-based policies for guardrails](guardrails-resource-based-policies.md).
 
+Amazon Bedrock gateways also support resource-based policies. Set `gateway.resource_based_policy` in a gateway policy version to specify which principals can use the gateway. For caller permissions and cross-account access, see [Grant an application access to a Bedrock gateway](security-iam-gateway.md).
+
 ## Policy actions for Amazon Bedrock
 <a name="security_iam_service-with-iam-id-based-policies-actions"></a>
 

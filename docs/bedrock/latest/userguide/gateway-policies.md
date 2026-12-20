@@ -58,7 +58,7 @@ The rules that apply everywhere in a document:
 + **IDs are unique and lowercase.** Every `id` in `target_filtering`, `limits`, and `routing` is unique across all three, is made of lowercase letters, digits, and `-`, and is never `serve` or `refuse`.
 + **Size.** A document is at most 256 KiB of text.
 
-For every field, its type, and its allowed values, see [Gateway policy reference](gateway-policy-reference.md).
+For every policy field, its type, and its allowed values, see [Gateway policy reference](gateway-policy-reference.md). Gateway settings such as `loggingConfig` are configured separately. After changing log delivery, use `GetGateway` to verify which destination settings were saved. See [Destinations](gateway-monitoring-logs.md#gateway-monitoring-destinations).
 
 ## Policy versions
 <a name="gateway-policies-versions"></a>
@@ -78,9 +78,27 @@ A version's `status` is one of the following:
 | CREATING | Amazon Bedrock is setting the version up. Wait for READY before you activate it. | 
 | READY | The version can be activated. | 
 | FAILED | Setting the version up failed. statusReason says why. Delete it; it counts toward the version quota until you do. | 
-| DELETING | The version is being deleted. | 
+| DELETING | Returned only by DeleteGatewayPolicyVersion, in its own answer. A read never returns this status, because the version is already gone. | 
 
 `ListGatewayPolicyVersions` returns versions newest first, up to `maxResults` (1 to 1,000, default 100) per page. A page can hold fewer items even when more remain, so keep calling with `nextToken` until it is absent.
+
+To list a gateway's policy versions:
+
+```http
+GET /gateways/gw_EXAMPLE1234567890abcd/policy-versions?maxResults=100
+Host: bedrock.us-east-1.amazonaws.com
+```
+
+The response holds `policyVersionSummaries`, each with the version's number, its status, and when it was created, and a `nextToken` while more pages remain.
+
+To see which version the gateway enforces:
+
+```http
+GET /gateways/gw_EXAMPLE1234567890abcd
+Host: bedrock.us-east-1.amazonaws.com
+```
+
+The response's `activePolicyVersion` names it. The field is absent until you activate a version, so a gateway that has never had one serves no requests.
 
 ## Validate a policy
 <a name="gateway-policies-validate"></a>
@@ -152,6 +170,7 @@ Activating a new version keeps each caller's running balance, unless the change 
 + **Raising a cap** doesn't add the difference to a running balance. A caller who was refused stays refused until the cap refills or its period ends.
 + **Lowering a cap** clamps balances to the new amount, and a balance that is already overdrawn stays overdrawn.
 + **Changing a limit's `id`, `group_by`, period, `refill`, unit, or entry `match`**, or the authorizer's settings, starts new buckets at full capacity.
++ **Leaving a limit out** removes it along with its balances. If a later version has the limit again, including a rollback to a version that had it, the limit is treated as new, and every bucket starts full. Keep a limit in every version you activate, interim versions included, and raise its amount rather than removing it when you need to relax it for a while.
 
 For details and how to unblock a caller, see [Set spend and rate limits](gateway-spend.md).
 
@@ -254,6 +273,7 @@ The response's `policyWarnings` lists the policy's own warnings, as a dry run wo
 ### Limits of simulation
 <a name="gateway-policies-simulate-limits"></a>
 + **It checks the policy only.** It doesn't check the caller's IAM permissions on the gateway or its models (use the IAM policy simulator for those), or quotas enforced outside the policy, such as Amazon Bedrock service quotas.
++ A routed result identifies the provider selected by the policy. A live request can still fail if the model does not support the requested API. For example, a simulation can select a provider for Claude Haiku 4.5 on Responses, although the model requires Messages.
 + **It uses the attributes you give it.** Supply the values a real request produces. For example, for an IAM role session, `aws:PrincipalArn` is the role's ARN (`arn:aws:iam::111122223333:role/MyAppRole`), not the session's assumed-role ARN, and `aws:userid` is `<role ID>:<session name>`. If a simulation is routed but live requests are refused, compare the labels in `caller.labels` with what the caller really presents.
 + **Weighted routing is random** unless you pin it with `routingPins`.
 + **Balances are assumed, not read.** A simulation never reads real balances.
@@ -265,7 +285,7 @@ The response's `policyWarnings` lists the policy's own warnings, as a dry run wo
 DELETE /gateways/gw_EXAMPLE1234567890abcd/policy-versions/1
 ```
 + You can delete any version except the active one, whatever its status. Deleting the active version fails with `ConflictException`; activate another version first.
-+ The call returns HTTP 202 with the status `DELETING`. Until deletion finishes, the version is still returned with that status and still counts toward the version quota.
++ The call returns HTTP 202 with the status `DELETING`. The version is gone by then: `GetGatewayPolicyVersion` returns `404` `ResourceNotFoundException`, `ListGatewayPolicyVersions` no longer lists it, a repeated delete returns `404`, and it no longer counts toward the version quota. There is no readable `DELETING` state to poll for.
 + The version number is never reused.
 + If the version is the only one that uses a particular `CUSTOM_JWT` authorizer configuration, wait about a minute after you activate another version before you delete it.
 

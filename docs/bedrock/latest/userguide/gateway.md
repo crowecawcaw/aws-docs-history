@@ -2,20 +2,6 @@
 
 # Govern inference with Amazon Bedrock Gateway
 
-**Note**  
-Amazon Bedrock Gateway is in preview release and is subject to change. To request access, complete the [Amazon Bedrock Gateway preview access form](https://pages.awscloud.com/Amazon-Bedrock-Gateway-Preview.html).
-
-Amazon Bedrock Gateway lets a central team govern the model requests that applications and users send to Amazon Bedrock. You create a gateway, write a policy that says who can call it, which models they can reach, how much they can spend, and how requests are routed, and then point your applications at the gateway's endpoint. The gateway enforces the policy on every request that it receives.
-
-## Why use a gateway
-<a name="gateway-why"></a>
-
-Use a gateway when you want one place to control model usage across many callers. Applications that use the Anthropic Messages, OpenAI Responses, or OpenAI Chat Completions APIs change only their base URL and credentials. Applications that call `InvokeModel` or `Converse` need to move to one of those APIs to go through a gateway.
-+ **Spend and rate limits.** Cap dollar spend or request rates per IAM role, per session, per user from your identity provider, or per any other attribute you map, over a minute, hour, day, week, month, or a custom period. You set these limits yourself; a gateway applies none by default.
-+ **Model access.** Choose which models each caller can use, define aliases such as `claude-latest` that you can repoint without code changes, and hide models that a caller can't use from model listings.
-+ **Routing and reliability.** Split traffic across providers, retry requests that a provider refused before doing any work, and send a request to the same model on another provider.
-+ **Visibility.** Every response carries headers that say which gateway governed the request and how much of the binding limit remains. You can also deliver per-request records to Amazon S3 or an OpenTelemetry endpoint.
-
 ## Concepts
 <a name="gateway-concepts"></a>
 
@@ -76,25 +62,12 @@ When a request arrives on the gateway path, the gateway does the following:
 ## Supported APIs
 <a name="gateway-supported-apis"></a>
 
-A gateway serves these operations under `/gateway/<gatewayId>/`:
-
-
-| Method and path | API | 
-| --- | --- | 
-| POST anthropic/v1/messages | Anthropic Messages | 
-| POST openai/v1/chat/completions | OpenAI Chat Completions | 
-| POST openai/v1/responses | OpenAI Responses | 
-| GET anthropic/v1/models | Model listing, in the Anthropic shape | 
-| GET openai/v1/models | Model listing, in the OpenAI shape | 
-
-A response stored by the Responses API can also be retrieved or deleted through the gateway with `GET` or `DELETE openai/v1/responses/{response_id}`.
-
-Request and response bodies are the provider API's own. Any other path under a gateway, including Messages `count_tokens` and `responses/compact`, is refused with HTTP 400. For examples, see [Send requests through a gateway](gateway-send-requests.md).
+Applications can send Anthropic Messages, OpenAI Responses, and OpenAI Chat Completions requests through a gateway. They can also list models and retrieve or delete a stored response. For the HTTP methods, paths, and request formats, see [Supported APIs](gateway-send-requests.md#gateway-send-requests-apis).
 
 ### Endpoints
 <a name="gateway-endpoints"></a>
 
-The gateway path is served on the public Amazon Bedrock Runtime endpoint, `bedrock-runtime.<region>.amazonaws.com`. You can reach the gateway path through an interface VPC endpoint (AWS PrivateLink) for Amazon Bedrock Runtime. FIPS endpoints aren't supported.
+The gateway path is served on the Regional Amazon Bedrock Runtime endpoint, `bedrock-runtime.<region>.amazonaws.com`. FIPS endpoints aren't supported. For details about AWS PrivateLink access, see [Network access](gateway-iam.md#gateway-iam-network).
 
 ## What a gateway governs
 <a name="gateway-what-it-governs"></a>
@@ -110,4 +83,6 @@ A gateway serves Amazon Bedrock models only through system inference profiles. A
 ## Get started
 <a name="gateway-get-started"></a>
 
-To create your first gateway and send a request through it, see [Getting started with Amazon Bedrock Gateway](gateway-getting-started.md).
+During preview, manage gateways with signed Amazon Bedrock control plane API requests. The [API tutorial](gateway-getting-started.md) shows the calls to create a gateway and activate its policy. There are no dedicated `aws bedrock` commands or native Terraform resources for these gateway operations.
+
+For an infrastructure template, use the [CloudFormation quickstart](gateway-cloudformation-quickstart.md) or the [Terraform quickstart](gateway-terraform-quickstart.md). The Terraform module deploys the same CloudFormation stack you can deploy with `aws cloudformation deploy`. A Lambda-backed custom resource makes the gateway API calls.

@@ -14,7 +14,7 @@ This page lists the quotas and limits that apply to gateways, policy documents, 
 | Resource | Quota | Adjustable | 
 | --- | --- | --- | 
 | Gateways per account | 10 | No | 
-| Policy versions retained per gateway, including FAILED and DELETING versions | 1,000 | No | 
+| Policy versions retained per gateway, including FAILED versions | 1,000 | No | 
 | Gateway name | 1 to 30 ASCII letters and digits, with single hyphens between them. Names don't have to be unique. | No | 
 | Gateway description | Up to 200 characters | No | 
 | Policy version description | 1 to 200 characters | No | 
@@ -29,6 +29,7 @@ Creating a gateway past the quota fails with `ServiceQuotaExceededException`, an
 | Item | Limit | 
 | --- | --- | 
 | Document size | 256 KiB of text (262,144 characters) | 
+| Matching work for one request | 16,384 units | 
 | Key length, anywhere in the document | 400 characters | 
 | Authorizers | 1 | 
 | Identity labels per authorizer | 5 | 
@@ -44,6 +45,8 @@ Creating a gateway past the quota fails with `ServiceQuotaExceededException`, an
 | Retries per retry entry | 2 | 
 | Findings returned per list (errors, warnings) | 100 | 
 
+Matching work estimates what comparing one request against the policy could cost. Each value in a target filtering selector or a limit's `match` costs its length in UTF-8 bytes, and each filter node, selector, condition, limit, and `group_by` key costs 1. Target filtering is counted twice, so a policy whose selector values all sit in target filtering reaches the bound at roughly 8,000 bytes of values in total. A character outside ASCII costs more than one byte, and a Japanese character costs 3, so the same policy reaches the bound at about 2,700 such characters. The bound applies to the total across the whole policy, so many short values can reach it as well as one long one, and a policy over it is refused when you create or dry-run the version. The message doesn't name the value that caused it.
+
 ## Limits and balances
 <a name="gateway-quotas-balances"></a>
 
@@ -57,7 +60,7 @@ Creating a gateway past the quota fails with `ServiceQuotaExceededException`, an
 | Spend cap amount | Up to 9,007,199.254740991 USD, with at most 9 decimal places | No | 
 | Rate cap amount | 1 to 9,007,199,254,740 requests | No | 
 | Cap period | 1 minute to 30 days | No | 
-| Identity label value | 512 bytes | No | 
+| Identity label value | 512 characters | No | 
 
 A bucket is the balance a limit keeps for one combination of its `group_by` values, such as one caller's daily spend. A request that would create a bucket past the account's quota is refused with HTTP 400 and `gateway_bucket_quota_exceeded`. Requests that only use existing buckets aren't affected.
 

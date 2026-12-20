@@ -64,7 +64,7 @@ The authorizer's `type` decides its other fields.
 | --- | --- | --- | --- | 
 | type | String | Yes | AWS\_IAM | 
 | credential\_types | Array of string | Yes | One or both of sigv4 (AWS Signature Version 4) and api\_key (Amazon Bedrock API keys). jwt is an error. | 
-| identity | Array of identity mapping | No | The identity labels to read from each caller. See [Identity mapping](#gateway-policy-reference-identity). | 
+| identity | Array of identity mapping | Yes | The identity labels to read from each caller. To declare no labels, set it to an empty list ([]); leaving it out is refused. See [Identity mapping](#gateway-policy-reference-identity). | 
 
 **`CUSTOM_JWT`**
 
@@ -86,7 +86,7 @@ The authorizer's `type` decides its other fields.
 | type | String | Yes | CUSTOM\_JWT | 
 | custom\_jwt\_authorizer | Object | Yes | How tokens are verified. See the next table. | 
 | role\_arn | String | Yes | The IAM role that verified token callers act as. Amazon Bedrock authorizes each model a token caller runs as a session of this role. Activating the version requires iam:PassRole on it. | 
-| identity | Array of identity mapping | No | The identity labels to read from each verified token. | 
+| identity | Array of identity mapping | Yes | The identity labels to read from each verified token. To declare no labels, set it to an empty list ([]); leaving it out is refused. | 
 
 A policy with a `CUSTOM_JWT` authorizer must also have a `resource_based_policy`, because only that policy can admit token callers. A `CUSTOM_JWT` policy with no limit grouped by an `identity.<label>` key gets a warning: token callers all count against the gateway owner's account, so without such a limit they share every limit. A `CUSTOM_JWT` authorizer can only be created in Regions where it is supported; elsewhere it's refused at `$.gateway.authorizers[0]`.
 
@@ -96,14 +96,14 @@ A policy with a `CUSTOM_JWT` authorizer must also have a `resource_based_policy`
 | Field | Type | Required | Description | 
 | --- | --- | --- | --- | 
 | discovery\_url | String | Yes | Your identity provider's discovery document. An https:// URL whose path names /.well-known/openid-configuration or /.well-known/oauth-authorization-server, with no . or .. segment, whitespace, ?, \#, or control character. | 
-| allowed\_audience | Array of string | See note | Accepted aud values. No value can contain ", \\, or a control character. | 
-| allowed\_clients | Array of string | See note | Accepted client IDs. Same character rule as allowed\_audience. | 
-| allowed\_scopes | Array of string | See note | Accepted scopes, each 1 to 255 printable ASCII characters other than space, ", and \\. | 
+| allowed\_audience | Array of string | Yes, unless you set allowed\_clients | Accepted aud values. No value can contain ", \\, or a control character. | 
+| allowed\_clients | Array of string | Yes, unless you set allowed\_audience | Accepted client IDs. Same character rule as allowed\_audience. | 
+| allowed\_scopes | Array of string | No | Accepted scopes, each 1 to 255 printable ASCII characters other than space, ", and \\. | 
 | advertised\_scope\_mapping | Object | No | 1 to 50 entries, each mapping a scope to the scope a refusal advertises for it. | 
-| custom\_claims | Array of claim rule | See note | Claim rules that a token must all satisfy. See [Custom claim rule](#gateway-policy-reference-claim-rule). | 
+| custom\_claims | Array of claim rule | No | Claim rules that a token must all satisfy. See [Custom claim rule](#gateway-policy-reference-claim-rule). | 
 | private\_endpoint, private\_endpoint\_overrides |  | No | Refused. The gateway reaches your identity provider over the internet. | 
 
-At least one of `allowed_audience`, `allowed_clients`, `allowed_scopes`, and `custom_claims` is required, and a list that you include holds at least one item.
+`allowed_audience`, `allowed_clients`, or both are required, so that the authorizer admits only tokens issued to your application. `allowed_scopes` and `custom_claims` only narrow further: neither one is enough on its own, and an authorizer that lists neither `allowed_audience` nor `allowed_clients` is refused with "a `CUSTOM_JWT` authorizer lists `allowed_audience` or `allowed_clients`, so it admits only the tokens issued to them". A list that you include holds at least one item. For the provider-specific notes on which of the two to use, see [Authenticate callers to a gateway](gateway-authentication.md).
 
 **`LAMBDA`** — **Not available.** A `LAMBDA` authorizer is refused when you create a version.
 
@@ -140,7 +140,7 @@ An authorizer declares at most 5 labels.
 At request time:
 + A caller that lacks an attribute a label reads is refused with HTTP 403 and `gateway_identity_claim_missing`.
 + A label holds one value. A token claim that lists more than one value is refused with HTTP 400 and `validation_error`. A list claim with one value gives the label that value.
-+ A value longer than 512 bytes, with a control character, or with a space at either end is refused with HTTP 400 and `validation_error`.
++ A value longer than 512 characters, with a control character, or with a space at either end is refused with HTTP 400 and `validation_error`.
 
 ## `models`
 <a name="gateway-policy-reference-models"></a>
@@ -149,13 +149,13 @@ At request time:
 | Field | Type | Required | Description | 
 | --- | --- | --- | --- | 
 | resource\_providers | Array of provider | Yes | At least one, at most 8. See [Resource providers](#gateway-policy-reference-providers). | 
-| user\_models | Object | No | The names callers can send. See [`user_models`](#gateway-policy-reference-user-models). If user\_models is omitted, the top-level passthrough value is false and no groups are defined. A resource provider may still opt itself in with its own allow\_provider\_model\_passthrough: true. | 
+| user\_models | Object | No | The names callers can send. See [`user_models`](#gateway-policy-reference-user-models). If user\_models is omitted, no groups are defined. Passthrough isn't set here: a resource provider opts itself in with its own allow\_provider\_model\_passthrough: true. | 
 | target\_filtering | Array of filter node | No | Which targets each request may reach. If omitted, every target is kept. See [`target_filtering`](#gateway-policy-reference-filtering). | 
 | limits | Array of limit | No | Spend and rate caps. See [`limits`](#gateway-policy-reference-limits). | 
 | routing | Array of routing rule | No | How candidates are ordered across providers, and failover. See [`routing`](#gateway-policy-reference-routing). | 
 | orchestration | Array | No | Not available. Steps of {id, on\_success, on\_failure}, where id is a limit or routing id, and each outcome names a step, serve, or refuse. | 
 | response | Object | No | Not available. {"model\_id": "user\_model" \| "serving\_model" \| "provider\_model"}: which model name a response reports. Without it, a response reports the name the caller sent. | 
-| observability |  | No | Refused. Configure gateway logs with loggingConfig on CreateGateway or UpdateGateway. See [Monitor a gateway](gateway-monitoring.md). | 
+| observability |  | No | Refused. Configure gateway logs with loggingConfig on CreateGateway or UpdateGateway. See [Configure gateway request logging](gateway-monitoring-logs.md). | 
 
 ## Resource providers
 <a name="gateway-policy-reference-providers"></a>
@@ -180,7 +180,7 @@ Each provider has a unique `provider_id` of lowercase letters, digits, and `-`, 
 | credential\_provider | Object | No | See [Credential provider](#gateway-policy-reference-credential). | 
 | retry | Array of retry entry | No | Same-model retries. See [Retry entry](#gateway-policy-reference-retry). | 
 | model\_mapping | Object | No | Has no effect for Amazon Bedrock. | 
-| allow\_provider\_model\_passthrough | Boolean | No | Defaults to the value of models.user\_models.allow\_provider\_model\_passthrough, which itself defaults to false. An explicit value here wins. When it is effectively true, this provider serves direct system inference profiles only for the exact geo this row declares. | 
+| allow\_provider\_model\_passthrough | Boolean | No | Defaults to false when the provider omits it. There's no policy-wide setting to inherit from. When true, this provider serves direct system inference profiles only for the exact geo this row declares. | 
 
 You can declare several Amazon Bedrock providers, one per geography, such as `bedrock-us` with `us` and `bedrock-global` with `global`. Every Amazon Bedrock target runs through its provider's profile, `<geo>.<model ID>`, and Amazon Bedrock chooses the Region within that profile. A Amazon Bedrock provider with no `geo`, with a value outside the list, or with a geography another provider declares is an error, and so is a `geo` on any other provider.
 
@@ -197,7 +197,7 @@ A custom provider is a third-party endpoint that the gateway calls with an API k
   "operations": [
     { "api": "responses",
       "models": [ { "model": "my-model", "max_output_tokens": 32768,
-                    "rate_card_ref": { "id": "rc_EXAMPLE234567abcdefgh" } } ] }
+                    "rate_card_ref": { "id": "rc_examp234567abcdefghi" } } ] }
   ],
   "credential_provider": {
     "credential_provider_type": "API_KEY",
@@ -223,7 +223,7 @@ A custom provider is a third-party endpoint that the gateway calls with an API k
 | endpoint\_options | Object | No | {"store": "force\_false" \| "strip"}. force\_false (the default) sends store: false to the endpoint. strip sends no store field, for an endpoint that refuses it. | 
 | model\_mapping | Object | No | Not available. {"provider\_prefix": {"strip": true, "separator": "."}} would let callers send a model without its family prefix. | 
 | private\_endpoint | Object | No | Not available. | 
-| allow\_provider\_model\_passthrough | Boolean | No | Defaults to the value of models.user\_models.allow\_provider\_model\_passthrough, which itself defaults to false. An explicit value here wins. When it is effectively true, callers can name this provider's models directly. | 
+| allow\_provider\_model\_passthrough | Boolean | No | Defaults to false when the provider omits it. There's no policy-wide setting to inherit from. When true, callers can name this provider's models directly. | 
 
 For how custom providers are priced and routed, see [Route requests through a gateway](gateway-routing.md).
 
@@ -266,7 +266,7 @@ Every provider names a `credential_provider` except a Amazon Bedrock provider, w
 | on\_status | Array of integer | One or more of 429, 503, and 529, each once. A status appears in at most one entry of a provider. Any other status is an error, because it can mean the provider already ran the request, or that a retry would fail the same way. | 
 | max\_retries | Integer | 0 to 2. An entry at 0 never retries and gets a warning. | 
 
-An empty `retry` list is an error. A policy can ask for at most 2 retries and 4 attempts in total, and the service limits each request to 1 retry whatever the policy says. On a Amazon Bedrock provider, a retry happens only when Amazon Bedrock refused a streaming request for capacity before starting it, which the gateway reports as 503 on Chat Completions and Responses and 529 on Messages; a listed 429 never fires there and gets a warning. For details, see [Improve reliability with retries, failover, and circuit breakers](gateway-reliability.md).
+An empty `retry` list is an error. A policy can request up to two retries across its entries. At runtime, the gateway currently retries at most once on the same provider. If a failover rule applies, it can then make one attempt on the backup provider. On a Amazon Bedrock provider, a retry happens only when Amazon Bedrock refused a streaming request for capacity before starting it, which the gateway reports as 503 on Chat Completions and Responses and 529 on Messages; a listed 429 never fires there and gets a warning. For details, see [Improve reliability with retries, failover, and circuit breakers](gateway-reliability.md).
 
 ## `user_models`
 <a name="gateway-policy-reference-user-models"></a>
@@ -274,7 +274,6 @@ An empty `retry` list is an error. A policy can ask for at most 2 retries and 4 
 
 | Field | Type | Default | Description | 
 | --- | --- | --- | --- | 
-| allow\_provider\_model\_passthrough | Boolean | false | When true, callers can name a custom provider's model directly and, when the policy declares a Amazon Bedrock provider, any system inference profile they can use, such as us.anthropic.claude-haiku-4-5. When false, callers can only name model groups. A bare Amazon Bedrock model ID is never a passthrough name. Each connector or custom provider also has an optional allow\_provider\_model\_passthrough; an explicit provider value wins, otherwise it inherits this top-level value, and with both omitted the effective value is false. An enabled Amazon Bedrock provider admits direct profiles only for its exact declared geo, not any geo. | 
 | model\_groups | Array of model group | [] | Names that resolve to models. See [Model group](#gateway-policy-reference-model-group). | 
 
 ### Model group
@@ -303,9 +302,9 @@ No group lists models to try in turn. An alias is served by its one model, on wh
 | model | The model that serves the target, such as anthropic.claude-haiku-4-5 | 
 | user\_model | The model group the request named, such as claude-latest. A request that names a model directly has no user\_model. | 
 | api | messages, chat\_completions, or responses | 
-| provider | A declared provider\_id, or \* for every target, including a system inference profile whose geography no declared provider has | 
+| provider | A declared provider\_id, or \* for every eligible target. A direct system inference profile is eligible only if a declared Amazon Bedrock provider matches its geo and enables passthrough. See [Requests that name an inference profile](gateway-routing.md#gateway-routing-direct-profiles). | 
 
-`geo` and `region` aren't selector keys. To select a geography, select its provider. A key with no value for a request matches nothing, even `*`.
+`geo` and `region` aren't selector keys. To select a geography, select its provider. A key with no value for a request matches nothing, even `*`; of these keys only `user_model` can be absent. A caller with no value for a declared identity label is refused with HTTP 403 `gateway_identity_claim_missing` before any selector runs.
 
 ## `target_filtering`
 <a name="gateway-policy-reference-filtering"></a>
@@ -378,7 +377,7 @@ An entry has at least one cap. For each bucket, the matching entry that names th
 | starts | Required with a duration period; not allowed with a named period | Same | 
 + `period` is `minute`, `hour`, `day`, `week`, or `month`, each starting at its boundary in UTC (a week on Monday, a month on the 1st), or an ISO 8601 duration of whole days, hours, and minutes from 1 minute to 30 days, such as `PT90M`, `P1DT12H`, or `P10D`.
 + `starts` is an instant such as `2026-12-01T00:00:00Z`. Before it, the cap counts and refuses nothing. A windowed duration's windows start from it.
-+ `refill: windowed` resets the cap to full at the start of each window. `continuous` refills it steadily over the period. A `month` cap must be `windowed`.
++ `refill: windowed` adds the cap's amount at the start of each window, up to the cap's maximum balance. An overdrawn spend cap uses part or all of the refill to cover the overdraft. `continuous` refills it steadily over the period. A `month` cap must be `windowed`.
 + A spend cap refuses a request only once the bucket is overdrawn, because spend is charged after the response. A rate cap charges 1 on admission and refuses the request that would take it below 0.
 
 ## `routing`
@@ -416,10 +415,10 @@ Sends a request whose attempt at one provider failed before it started to the sa
 | Field | Type | Description | 
 | --- | --- | --- | 
 | id | String | At most 64 bytes. | 
-| api | Array | ["responses"] | 
+| api | Array | ["responses"], the only accepted value. Failover and circuit breaker rules apply to the Responses API only, so requests on Chat Completions and Messages are never moved by one. | 
 | model | String | A model ID or an alias group's name. | 
 | provider | String | A declared provider that serves the model on responses. At most 64 bytes. | 
-| to | Array of string | 1 to 7 other declared providers that serve the model, none twice and not provider. Can name a Amazon Bedrock provider of another geography. | 
+| to | Array of string | 1 to 7 other declared providers that serve the model, none twice and not provider. A rule names at most one Amazon Bedrock provider across provider and to, so a hop can't reach Amazon Bedrock in another geography. A second Amazon Bedrock provider is refused at the to entry that names it. | 
 | sealed\_reasoning | String | hold or strip. strip is refused where more than one custom provider lists the model on responses. | 
 
 One `failover` rule per model and provider. A policy can have at most 32 routing rules.
@@ -468,11 +467,10 @@ A policy with two Amazon Bedrock geographies, an alias, a filter node, and a per
   },
   "models": {
     "resource_providers": [
-      { "provider_id": "bedrock-us", "type": "connector", "connector_id": "bedrock-runtime", "geo": "us" },
-      { "provider_id": "bedrock-global", "type": "connector", "connector_id": "bedrock-runtime", "geo": "global" }
+      { "provider_id": "bedrock-us", "type": "connector", "connector_id": "bedrock-runtime", "geo": "us", "allow_provider_model_passthrough": true },
+      { "provider_id": "bedrock-global", "type": "connector", "connector_id": "bedrock-runtime", "geo": "global", "allow_provider_model_passthrough": true }
     ],
     "user_models": {
-      "allow_provider_model_passthrough": true,
       "model_groups": [ { "name": "claude-fast", "type": "alias", "model": "anthropic.claude-haiku-4-5" } ]
     },
     "target_filtering": [

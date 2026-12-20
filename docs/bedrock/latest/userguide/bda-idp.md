@@ -40,7 +40,7 @@ Within one project, you can apply:
 1.  Save and name your Blueprint.
 
 ##### Blueprint Prompt Example
-<a name="w2aac34c10c14c11b3b9b7b7"></a>
+<a name="w2aac34c12c14c11b3b9b7b7"></a>
 
 The following section goes over an example of a blueprint prompt for an audio blueprint. For this use case, we want to create a blueprint to extract information from a conversation between a customer and a customer service representative. The screenshot below shows the prompt window on the console.
 

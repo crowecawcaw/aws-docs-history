@@ -45,7 +45,7 @@ For more information about OpenAI's requirements, see [OpenAI Daybreak - Trusted
 ## Data retention for Daybreak models
 <a name="daybreak-data-retention"></a>
 
-Daybreak doesn't change the data retention that applies to your use of a model. If a model supports zero data retention (ZDR) and AWS has approved your account for ZDR, ZDR continues to apply when you use that model with Daybreak. Likewise, if a model supports [Private Safety Processing (PSP)](openai-private-safety-processing.md) and AWS has enrolled your account in PSP, PSP continues to apply when you use that model with Daybreak. ZDR isn't available for GPT-6 Cyber, so to use it, enroll in PSP or set your data retention mode to `aws_review`. For more information about data retention, see [Data retention](data-retention.md).
+Daybreak doesn't change the data retention that applies to your use of a model. If a model supports zero data retention (ZDR) and you're enrolled in [OpenAI ZDR](openai-zdr.md), ZDR continues to apply when you use that model with Daybreak. Likewise, if a model supports [Private Safety Processing (PSP)](openai-private-safety-processing.md) and AWS has enrolled your account in PSP, PSP continues to apply when you use that model with Daybreak. ZDR isn't available for GPT-6 Cyber, so to use it, enroll in PSP or set your data retention mode to `aws_review`. For more information about data retention, see [Data retention](data-retention.md).
 
 ## Daybreak Blue
 <a name="daybreak-blue"></a>
@@ -57,7 +57,7 @@ If you already have access to Daybreak Blue on Amazon Bedrock, you don't need to
 
 Before you start an application, confirm the following:
 + You meet the [Prerequisites](trusted-access-programs.md#tap-prerequisites) for starting an application with a provider, including outbound identity federation.
-+ The AWS account that is billed for your usage (for an organization, the management account) has AWS Business Support or AWS Enterprise Support.
++ The AWS account that is billed for your usage (for an organization, the management account) has AWS Business Support, AWS Business Support\+, or a higher support plan.
 
 ### Apply for Daybreak Blue
 <a name="daybreak-blue-apply"></a>

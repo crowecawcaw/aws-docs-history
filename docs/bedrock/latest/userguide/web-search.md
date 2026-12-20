@@ -4,7 +4,7 @@
 
 Web Search is a built-in tool that provides web search capability in Amazon Bedrock. When you enable it, supported models can retrieve current information from the web during a request and use it to ground their answers, instead of relying only on the data they were trained on. Responses include citations to the sources the model used. Web Search is hosted and built by AWS. Retrieval from the external web occurs only when both your request and your IAM permissions allow it.
 
-Web Search is a built-in, server-side tool. You add one tool to your Responses API request, and Amazon Bedrock runs the search and returns a grounded response with citations. Web Search combines an Amazon-operated web index of tens of billions of continually refreshed documents with a knowledge graph of verified facts. It returns semantic snippets instead of raw pages, so results fit in the model's context window with low latency. Web Search supports domain filtering and user location, and it supports English, Spanish, French, German, Italian, and Japanese.
+Web Search combines an Amazon-operated web index of tens of billions of continually refreshed documents with a knowledge graph of verified facts. It returns semantic snippets instead of raw pages, so results fit in the model's context window with low latency. Web Search supports domain filtering and user location, along with English, Spanish, French, German, Italian, and Japanese.
 
 You can use Web Search on both the `bedrock-mantle` and `bedrock-runtime` endpoints. On `bedrock-runtime`, you can use it with cross-Region inference to route requests across AWS Regions for higher throughput. For details, see [Use Web Search with cross-Region inference](#web-search-cris).
 

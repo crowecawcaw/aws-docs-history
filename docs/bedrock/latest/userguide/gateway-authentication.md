@@ -22,13 +22,22 @@ A gateway policy has exactly one authorizer, in `gateway.authorizers`. A policy 
 
 `LAMBDA` authorizers are not available. A policy that names one is refused.
 
-Whichever authorizer you choose, callers reach the gateway over the Amazon Bedrock Runtime endpoint (`https://bedrock-runtime.<region>.amazonaws.com`). You can reach the gateway path through an interface VPC endpoint (AWS PrivateLink) for Amazon Bedrock Runtime. FIPS endpoints aren't supported.
+Whichever authorizer you choose, callers reach the gateway over the Amazon Bedrock Runtime endpoint (`https://bedrock-runtime.<region>.amazonaws.com`). FIPS endpoints aren't supported. For details about AWS PrivateLink access, see [Network access](gateway-iam.md#gateway-iam-network).
 
 Each request must carry exactly one credential, and it must be a kind the authorizer accepts. Otherwise the gateway refuses the request with HTTP 401, and the error message says what the gateway accepts. For example:
 
 ```
 This gateway does not take this credential. This gateway takes requests signed with AWS Signature Version 4 for the bedrock service, or a Bedrock API key.
 ```
+
+### Use Amazon Cognito with Okta
+<a name="gateway-authentication-cognito-okta"></a>
+
+When users sign in with Okta through Amazon Cognito, choose the gateway authorizer based on the credential your application sends with each gateway request.
++ **Cognito user pool access token.** The user pool issues and signs the access token after the user signs in with Okta. Configure a `CUSTOM_JWT` authorizer with the user pool's `discovery_url`. Include the Cognito app client ID in `allowed_clients`. Set `allowed_audience` only if the access token contains a matching `aud` claim. Send `Authorization: Bearer <access-token>` and turn off SigV4 signing for that request.
++ **Temporary AWS credentials from a Cognito identity pool.** Configure an `AWS_IAM` authorizer with `sigv4` in `credential_types`. Use the temporary credentials to sign each gateway request for the `bedrock` service in the gateway's Region.
+
+If a request returns HTTP 401, check the scheme in the outgoing `Authorization` header. For the user pool access token, expect `Bearer`. For a request signed with the identity pool credentials, expect `AWS4-HMAC-SHA256`.
 
 ## How identity labels work
 <a name="gateway-authentication-labels"></a>
@@ -51,9 +60,9 @@ Rules for labels:
 **Important**  
 If you declare a label, every caller must have a value for it. A caller with no value for a declared label is refused with HTTP 403 and the code `gateway_identity_claim_missing`. This applies whether or not any rule uses the label. It stops callers from escaping a per-label limit by presenting a credential that lacks the attribute. For example, if you map `team` to `aws:PrincipalTag/team`, roles without a `team` tag can't use the gateway. Declare only labels that all of your callers have.
 
-The gateway also refuses a request with HTTP 400 `validation_error` when a label's value can't be used as a limit key. This happens when a value is longer than 512 bytes, contains a control character, or begins or ends with a space. The error names the label but never its value.
+The gateway also refuses a request with HTTP 400 `validation_error` when a label's value can't be used as a limit key. This happens when a value is longer than 512 characters, contains a control character, or begins or ends with a space. The error names the label but never its value.
 
-A label holds one value. If a token claim mapped to a label contains a list with more than one value (for example, a `groups` claim for a user in several groups), the request is refused with HTTP 400 `validation_error`. To admit callers by group membership, use `custom_claims` in the authorizer or a condition in the gateway's resource-based policy instead. See [Admit token callers by group](#gateway-authentication-groups).
+A label holds one value. A token claim mapped to a label that contains a list with exactly one value gives the label that value, which is what makes a per-group tier work when each user belongs to one group. A list with more than one value (for example, a `groups` claim for a user in several groups) is refused with HTTP 400 `validation_error`, and a list with no values counts as no value, so the caller is refused with HTTP 403 `gateway_identity_claim_missing`. To admit callers by group membership when users can belong to several groups, use `custom_claims` in the authorizer or a condition in the gateway's resource-based policy instead. See [Admit token callers by group](#gateway-authentication-groups).
 
 An Okta `groups` claim usually lists more than one value, because Okta adds every user to the Everyone group. To set limits or model access per team, have your identity provider send a single-valued claim, such as `department` or `cost_center`, and map that claim to a label.
 
@@ -123,10 +132,11 @@ curl "https://bedrock-runtime.us-east-1.amazonaws.com/gateway/gw_EXAMPLE12345678
 Add `api_key` to `credential_types`, then send the key as a bearer token:
 
 ```bash
-curl "https://bedrock-runtime.us-east-1.amazonaws.com/gateway/gw_EXAMPLE1234567890abcd/openai/v1/responses" \
+curl "https://bedrock-runtime.us-east-1.amazonaws.com/gateway/gw_EXAMPLE1234567890abcd/anthropic/v1/messages" \
   -H "Authorization: Bearer $AWS_BEARER_TOKEN_BEDROCK" \
   -H "content-type: application/json" \
-  -d '{"model":"claude-haiku","input":"Hello"}'
+  -H "anthropic-version: 2023-06-01" \
+  -d '{"model":"claude-haiku","max_tokens":64,"messages":[{"role":"user","content":"Hello"}]}'
 ```
 
 A request that carries both an `Authorization` header and an `x-api-key` header counts as two credentials and is refused. The one exception is when both headers carry the same value, which is how Claude Code's `apiKeyHelper` sends a key. In that case the gateway accepts the request and ignores `x-api-key`.
@@ -165,7 +175,31 @@ Token callers don't have AWS identities of their own. After the gateway verifies
    }
    ```
 
-   Then attach an identity policy that allows `bedrock:InvokeModel` and `bedrock:InvokeModelWithResponseStream` on the models token callers may use. See [Identity and access management for gateways](gateway-iam.md).
+   Then attach an identity policy that allows the models token callers may use and the bearer credential itself. A token is a bearer credential, so a role that allows its models but not `bedrock:CallWithBearerToken` is refused:
+
+   ```json
+   {
+     "Version": "2012-10-17",
+     "Statement": [
+       {
+         "Effect": "Allow",
+         "Action": ["bedrock:InvokeModel", "bedrock:InvokeModelWithResponseStream"],
+         "Resource": [
+           "arn:aws:bedrock:us-east-1:111122223333:inference-profile/us.anthropic.claude-haiku-4-5",
+           "arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-4-5"
+         ]
+       },
+       {
+         "Effect": "Allow",
+         "Action": "bedrock:CallWithBearerToken",
+         "Resource": "*",
+         "Condition": { "StringEquals": { "bedrock:BearerTokenType": "CUSTOM_JWT" } }
+       }
+     ]
+   }
+   ```
+
+   Without the second statement, inference is refused with HTTP 403 `access_denied` and the message "Model access is not permitted for this gateway.", while model listing still succeeds. The message is the same one a denied model produces, so check AWS CloudTrail to see which action was denied. See [Identity and access management for gateways](gateway-iam.md).
 
 1. Write the authorizer and a `resource_based_policy` that admits token callers. A `CUSTOM_JWT` policy must include a resource-based policy. Without one, no token caller is admitted.
 
@@ -201,10 +235,9 @@ Token callers don't have AWS identities of their own. After the gateway verifies
      },
      "models": {
        "resource_providers": [
-         { "provider_id": "bedrock-us", "type": "connector", "connector_id": "bedrock-runtime", "geo": "us" }
+         { "provider_id": "bedrock-us", "type": "connector", "connector_id": "bedrock-runtime", "geo": "us", "allow_provider_model_passthrough": true }
        ],
        "user_models": {
-         "allow_provider_model_passthrough": true,
          "model_groups": [
            { "type": "alias", "name": "claude-haiku", "model": "anthropic.claude-haiku-4-5" }
          ]
@@ -225,10 +258,11 @@ Token callers don't have AWS identities of their own. After the gateway verifies
 1. Have callers send their access token:
 
    ```bash
-   curl "https://bedrock-runtime.us-east-1.amazonaws.com/gateway/gw_EXAMPLE1234567890abcd/openai/v1/chat/completions" \
+   curl "https://bedrock-runtime.us-east-1.amazonaws.com/gateway/gw_EXAMPLE1234567890abcd/anthropic/v1/messages" \
      -H "Authorization: Bearer $ACCESS_TOKEN" \
      -H "content-type: application/json" \
-     -d '{"model":"claude-haiku","messages":[{"role":"user","content":"Hello"}]}'
+     -H "anthropic-version: 2023-06-01" \
+     -d '{"model":"claude-haiku","max_tokens":64,"messages":[{"role":"user","content":"Hello"}]}'
    ```
 
 ### `custom_jwt_authorizer` fields
@@ -277,6 +311,8 @@ Each `custom_claims` entry checks one claim of the token. A token must satisfy e
 
 A `CUSTOM_JWT` authorizer maps labels with keys of the form `$.jwt.<claim>`. The key reads one **top-level** claim of the verified token, matched by exact name. A dot in the name is part of the claim name and is not a path, so `$.jwt.address.country` reads a claim literally named `address.country`. If the value you need is nested, configure your IdP to copy it into a top-level claim.
 
+A claim whose value is not a string or a list, such as an object, a number, or a boolean, becomes its compact JSON text. A label mapped to a claim holding `{"code":"JP"}` holds the text `{"code":"JP"}`, not `JP`.
+
 The claim that identifies a user differs by provider. For example, Entra ID's stable user ID is `oid` and Okta's is `uid`. You can also use `sub`.
 
 Some claims are refused or produce warnings:
@@ -308,10 +344,10 @@ A label can't hold a list, so you can't key model access rules or limits on a mu
 <a name="gateway-authentication-token-errors"></a>
 
 
-| Status | Code | Meaning | 
+| Status | Refusal code | Meaning | 
 | --- | --- | --- | 
 | 401 | invalid\_token | The token isn't a signed JWT, is malformed, expired, or not yet valid, has the wrong issuer, audience, or client, or its signature didn't verify. The response carries WWW-Authenticate: Bearer. | 
-| 401 | (none) | The request carried no token, or carried a SigV4 signature or API key, to a CUSTOM\_JWT gateway. | 
+| 401 | (none) | "The request carries no bearer token." The request carried no token, or carried a SigV4 signature or API key, to a CUSTOM\_JWT gateway. The response omits the x-amzn-gateway-refusal header. On OpenAI routes, the response body sets error.code to invalid\_api\_key. | 
 | 403 | insufficient\_scope | The token is genuine but doesn't carry an allowed scope or doesn't satisfy a claim rule. | 
 | 403 | access\_denied | The resource-based policy doesn't admit the caller, or Amazon Bedrock couldn't assume the role\_arn role. | 
 | 403 | gateway\_identity\_claim\_missing | The token lacks a claim that a declared label reads. The error names the label. | 

@@ -1,6 +1,6 @@
 
 
-# Private Safety Processing (PSP) for OpenAI models on Amazon Bedrock (preview)
+# Private Safety Processing (PSP) for OpenAI models (preview)
 
 Private Safety Processing (PSP) on Amazon Bedrock enables stronger safeguards for frontier models while giving you control over where retained content is stored and how it is protected. As frontier models become more capable, detecting potential activity that violates AWS's or OpenAI's terms of service or use policies requires expanding automated safety checks from individual requests to patterns across related interactions. For these models, Amazon Bedrock retains inputs and outputs for 30 days when automated safety systems flag them. Automated systems then review the retained content for activities that violate AWS's or OpenAI's terms of service or use policies. PSP on Amazon Bedrock is designed to follow OpenAI retention policies that are consistent across serving platforms.
 
@@ -16,17 +16,17 @@ PSP applies only to requests that you send through the `bedrock-runtime` endpoin
 You can't yet use an IAM policy condition key or service control policies (SCPs) to require that retained content goes only to your bucket. This will be supported at general availability.
 Amazon Bedrock doesn't send you alerts or cases about flagged activity.
 If Amazon Bedrock temporarily can't use your bucket or key, your requests still succeed in this preview.
-If your account is opted into zero data retention (ZDR), PSP applies to the models in [Supported models](#psp-supported-models). If your account is *not* opted into ZDR, PSP applies to all of your OpenAI models. To limit PSP to some workloads, enroll a project instead of your whole account.
+If your account is opted into [zero data retention (ZDR)](openai-zdr.md), PSP applies to the models in [Supported models](#psp-supported-models). If your account is *not* opted into ZDR, PSP applies to all of your OpenAI models. To limit PSP to some workloads, enroll a project instead of your whole account.
 
 ## Supported models
 <a name="psp-supported-models"></a>
 
-PSP supports the following model during the preview. If your account isn't approved for ZDR for OpenAI models, your PSP storage configuration also applies to the content that Amazon Bedrock retains from your other OpenAI models. For more information, see [Step 3: Set your data retention mode](#psp-step3-mode).
+PSP supports the following model during the preview. If your account isn't enrolled in ZDR for OpenAI models, your PSP storage configuration also applies to the content that Amazon Bedrock retains from your other OpenAI models. For more information, see [Step 3: Set your data retention mode](#psp-step3-mode).
 
 
 | Model | Model ID | Also requires | 
 | --- | --- | --- | 
-| [GPT-6 Cyber](model-card-openai-gpt-6-cyber.md) | openai.gpt-6-cyber | [Approval for OpenAIDaybreak Red](openai-daybreak.md#daybreak-red) | 
+| [GPT-6 Cyber](model-card-openai-gpt-6-cyber.md) | openai.gpt-6-cyber | [Approval for OpenAI Daybreak Red](openai-daybreak.md#daybreak-red) | 
 
 ## How data retention works in PSP
 <a name="psp-how"></a>
@@ -78,7 +78,7 @@ psp() (
 ### Step 1: Request enrollment
 <a name="psp-step1-enroll"></a>
 
-PSP has the same eligibility criteria as zero data retention (ZDR) for OpenAI models. Enrollment alone doesn't change where Amazon Bedrock stores your content. If AWS has already enrolled your account, organization, or project, skip to [Step 2: Choose where retained content is stored](#psp-step2-storage). Otherwise, complete the following steps.
+PSP has the same eligibility criteria as [zero data retention (ZDR) for OpenAI models](openai-zdr.md). Enrollment alone doesn't change where Amazon Bedrock stores your content. If AWS has already enrolled your account, organization, or project, skip to [Step 2: Choose where retained content is stored](#psp-step2-storage). Otherwise, complete the following steps.
 
 1. Contact your AWS account team and specify the scope that you want to enroll (organization, account, or project) and its identifier. For an account, provide the 12-digit AWS account ID. For an organization, provide the 12-digit account ID of the organization's management account. For a project, provide the Amazon Bedrock project ARN.
 
@@ -426,7 +426,7 @@ If you use organization policies or network restrictions, make sure that they al
 Set the data retention mode to `default` for the projects or accounts that call supported models. If a project or account already uses `aws_review` for other models, such as Claude Fable, you can keep it. PSP works with either mode. Choosing a mode doesn't enroll you in PSP. For more information, see [Data retention](data-retention.md).
 
 **Important**  
-The mode applies to every Amazon Bedrock call in its scope. If your account is approved for ZDR, Amazon Bedrock doesn't retain content for safety review under `default` from the models that you use with ZDR. It retains flagged content only from models that require retention, such as the supported models. If your account isn't approved for ZDR, Amazon Bedrock retains content from all of your OpenAI models under `default` and stores it under your PSP storage configuration. Under `default`, Responses API calls that don't set `store` are saved so that you can retrieve them, for every model, including models that you use with ZDR. To avoid that, set `store` to `false`. Under `none`, `store` defaults to `false`. To keep ZDR for your other workloads, set `default` only on a project that you use for supported models.
+The mode applies to every Amazon Bedrock call in its scope. If your account is enrolled in ZDR, Amazon Bedrock doesn't retain content for safety review under `default` from the models that you use with ZDR. It retains flagged content only from models that require retention, such as the supported models. If your account isn't enrolled in ZDR, Amazon Bedrock retains content from all of your OpenAI models under `default` and stores it under your PSP storage configuration. Under `default`, Responses API calls that don't set `store` are saved so that you can retrieve them, for every model, including models that you use with ZDR. To avoid that, set `store` to `false`. Under `none`, `store` defaults to `false`. To keep ZDR for your other workloads, set `default` only on a project that you use for supported models.
 
 To set the mode on a project, run the following command. Your role needs `bedrock:UpdateProject` on the project.
 

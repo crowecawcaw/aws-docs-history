@@ -8,10 +8,10 @@ You are responsible for your (and your end users') data input into, and content 
 <a name="abuse-detection-model-specific"></a>
 
 For abuse detection purposes related to the following models, we will store inputs and outputs as follows:
-+ For all OpenAI models other than GPT OSS Safeguard 120B, GPT OSS Safeguard 20B, gpt-oss-120b, and gpt-oss-20b, classifier-flagged traffic will be retained for up to 30 days for automated offline abuse detection. Eligible customers may request full ZDR through their AWS account team.
++ For all OpenAI models other than GPT OSS Safeguard 120B, GPT OSS Safeguard 20B, gpt-oss-120b, and gpt-oss-20b, classifier-flagged traffic will be retained for up to 30 days for automated offline abuse detection. Eligible customers can turn on zero data retention (ZDR). For more information, see [Zero data retention (ZDR) for OpenAI models (preview)](openai-zdr.md).
 
   The following exception applies:
-  + GPT-6 Cyber requires data retention. OpenAI requires that Amazon Bedrock keep the inputs and outputs that it retains from this model for 30 days. For more information about storing them in your own Amazon S3 bucket, see the public preview of [Private Safety Processing (PSP) for OpenAI models](openai-private-safety-processing.md).
+  + GPT-6 Cyber requires data retention. ZDR isn't available for this model. OpenAI requires that Amazon Bedrock keep the inputs and outputs that it retains from this model for 30 days. For more information about storing them in your own Amazon S3 bucket, see the public preview of [Private Safety Processing (PSP) for OpenAI models](openai-private-safety-processing.md).
 + For Anthropic Claude Fable 5, Claude Fable 5.1, and Claude Fable 5.2, Amazon Bedrock retains all traffic for up to 30 days for automated offline abuse detection. Classifier-flagged traffic will be subject to potential human review performed by AWS. For more information, see [Automated review and human review](automated-review-human-review.md).
   + If your account is enrolled in Anthropic Enterprise Frontier Safeguards (EFS) or Anthropic Enterprise Data Controls (EDC), see the public preview of [Enterprise Frontier Safeguards (EFS) and Enterprise Data Controls (EDC) for Anthropic models](anthropic-efs-enterprise-data-controls.md).
 

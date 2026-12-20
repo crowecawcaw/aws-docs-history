@@ -1,6 +1,6 @@
 
 
-# Enterprise Frontier Safeguards and Enterprise Data Controls on Amazon Bedrock (preview)
+# Enterprise Frontier Safeguards and Enterprise Data Controls for Anthropic models (preview)
 
 ## Introduction
 <a name="efs-edc-intro"></a>

@@ -209,6 +209,15 @@ Model invocation logging can be configured using the following APIs:
 + [GetModelInvocationLoggingConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetModelInvocationLoggingConfiguration.html)
 + [DeleteModelInvocationLoggingConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteModelInvocationLoggingConfiguration.html)
 
+The `loggingConfig` that you pass to `PutModelInvocationLoggingConfiguration` carries a separate delivery switch for each data type. When you create a configuration, a switch that you omit takes the following value:
++ `textDataDeliveryEnabled`, `imageDataDeliveryEnabled`, and `embeddingDataDeliveryEnabled` — enabled.
++ `videoDataDeliveryEnabled` and `audioDataDeliveryEnabled` — disabled. These data types are opt-in: they are delivered only if you set the switch to `true`.
+
+When you call the operation again to update an existing configuration, any switch that you omit keeps the value it already has.
+
+**Note**  
+The console doesn't offer an audio option yet. To deliver audio data to your logs, set `audioDataDeliveryEnabled` to `true` with `PutModelInvocationLoggingConfiguration` through the API or the AWS CLI.
+
 ## Log entry format
 <a name="model-invocation-log-format"></a>
 

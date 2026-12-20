@@ -55,7 +55,7 @@ To create a custom IAM service role with the proper permissions, follow the step
 Then, add permissions for your knowledge base to access your Amazon Redshift query engine and databases. Expand the section that applies to your use case:
 
 ### Your query engine is Amazon Redshift provisioned
-<a name="w2aac34c12c29c13c11c15b1"></a>
+<a name="w2aac34c14c29c13c11c15b1"></a>
 
 Attach the following policy to your custom service role to allow it to access your data and generate queries using it:
 
@@ -208,7 +208,7 @@ To allow your service role to authenticate to your Amazon Redshift provisioned q
 ------
 
 ### Your query engine is Amazon Redshift Serverless
-<a name="w2aac34c12c29c13c11c15b3"></a>
+<a name="w2aac34c14c29c13c11c15b3"></a>
 
 The permissions to attach depend on your authentication method. Expand a section to see the permissions for a method.
 
@@ -286,7 +286,7 @@ The following table summarizes the authentication methods available for the quer
 To learn how to set up permissions for your Amazon Bedrock Knowledge Bases service role to access your data store and generate queries based on it, expand the section that corresponds to the service that your data store is in:
 
 ### Amazon Redshift
-<a name="w2aac34c12c29c13c13c13b1"></a>
+<a name="w2aac34c14c29c13c13c13b1"></a>
 
 To grant your Amazon Bedrock Knowledge Bases service role access to your Amazon Redshift database, use the [Amazon Redshift query editor v2](https://docs.aws.amazon.com/redshift/latest/mgmt/query-editor-v2.html) and run the following SQL commands:
 
@@ -357,7 +357,7 @@ Don't grant `CREATE`, `UPDATE`, or `DELETE` access. Granting these actions can l
    ```
 
 ### AWS Glue Data Catalog
-<a name="w2aac34c12c29c13c13c13b3"></a>
+<a name="w2aac34c14c29c13c13c13b3"></a>
 
 To grant your Amazon Bedrock Knowledge Bases service role access to your AWS Glue Data Catalog data store, use the [Amazon Redshift query editor v2](https://docs.aws.amazon.com/redshift/latest/mgmt/query-editor-v2.html) and run the following SQL commands:
 

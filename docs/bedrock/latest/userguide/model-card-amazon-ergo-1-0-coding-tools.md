@@ -83,7 +83,7 @@ Use an inference profile ID, not the base model ID, in all API calls. The base m
 The endpoint URL is `https://bedrock-runtime.<region>.amazonaws.com`. The examples in this topic use `us-west-2`.
 
 **Note**  
-Amazon Ergo-1.0 always reasons. A reasoning effort of `none` returns a 400 error. Set an output limit of at least 8,192 tokens. Amazon Ergo-1.0 uses some of that limit for reasoning before it answers.
+Amazon Ergo-1.0 always reasons at a fixed effort level. Reasoning effort values from `low` to `max` are accepted but don't change how much the model reasons. A reasoning effort of `none` returns a 400 error. Set an output limit of at least 8,192 tokens. Amazon Ergo-1.0 uses some of that limit for reasoning before it answers.
 
 ## Getting started with the APIs
 <a name="model-card-amazon-ergo-1-0-coding-tools-apis"></a>
@@ -191,6 +191,8 @@ The following table shows the parameter names for common settings across each AP
 | Reasoning effort (low, medium, high, xhigh, max) | reasoning.effort | reasoning\_effort | additionalModelRequestFields.reasoning\_config | — | 
 | Streaming | stream=True | stream=True | converse\_stream() | invoke\_model\_with\_response\_stream() | 
 
+Reasoning effort values from `low` to `max` are accepted but don't change how much the model reasons.
+
 ## Set up OpenCode with Amazon Ergo-1.0
 <a name="model-card-amazon-ergo-1-0-coding-tools-opencode"></a>
 
@@ -228,6 +230,8 @@ OpenCode ([opencode.ai](https://opencode.ai)) uses the Chat Completions API to c
 
    Each request reserves its full output limit against your account's quota, so keep `limit.output` close to what you need.
 
+   The `reasoningEffort` value is accepted but doesn't change how much the model reasons.
+
 1. Run `opencode` in your project folder. To switch models, type `/models` and choose Amazon Ergo-1.0.
 
 ## Set up Codex CLI with Amazon Ergo-1.0
@@ -250,7 +254,7 @@ Codex CLI (`@openai/codex`) uses the Responses API to connect directly to Amazon
    ```toml
    model = "global.amazon.ergo-1.0"
    model_provider = "bedrock-runtime"
-   model_reasoning_effort = "medium"
+   model_reasoning_effort = "medium"   # accepted value; effort is fixed
    model_context_window = 1048568
    
    [model_providers.bedrock-runtime]
@@ -293,7 +297,7 @@ Claude Code uses the Anthropic Messages API. To use it with Amazon Ergo-1.0, run
          api_key: os.environ/AWS_BEARER_TOKEN_BEDROCK
          extra_body:
            reasoning:
-             effort: medium        # set the reasoning effort explicitly
+             effort: medium        # accepted value; effort is fixed
    litellm_settings:
      drop_params: true             # drop parameters the model doesn't accept
    general_settings:

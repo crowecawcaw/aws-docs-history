@@ -10,6 +10,7 @@ AWS Identity and Access Management (IAM) is an AWS service that helps an adminis
 + [Managing access using policies](#security_iam_access-manage)
 + [How Amazon Bedrock works with IAM](security_iam_service-with-iam.md)
 + [Identity-based policy examples for Amazon Bedrock](security_iam_id-based-policy-examples.md)
++ [Grant an application access to a Bedrock gateway](security-iam-gateway.md)
 + [IAM policies for Amazon Bedrock Projects](security-iam-projects.md)
 + [AWS managed policies for Amazon Bedrock](security-iam-awsmanpol.md)
 + [Service roles](security-iam-sr.md)

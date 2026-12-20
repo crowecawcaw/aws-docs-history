@@ -15,7 +15,7 @@ Program
 An offer from a model provider. Each program has a program ID, a provider, and a page that describes what the program changes.
 
 Approval  
-A decision by the model provider or AWS that your project, account, or organization can participate. The program's page says who approves requests. The API calls approval *eligibility*.
+A decision by the model provider or AWS that your project, account, or organization can participate. The program's page says who approves requests. The API calls approval *eligibility*. For some programs, such as OpenAI ZDR, AWS approves accounts that meet the program's criteria without a request.
 
 Enrollment  
 Your choice to participate. You set enrollment to `enabled`, `disabled`, or `inherit`.
@@ -37,7 +37,8 @@ The following table lists the trusted access programs in Amazon Bedrock. For a p
 | [Anthropic Enterprise Frontier Safeguards (EFS)](anthropic-efs-enterprise-data-controls.md) | anthropic-efs | Anthropic | 
 | [Anthropic Enterprise Data Controls (EDC)](anthropic-efs-enterprise-data-controls.md) | anthropic-edc | Anthropic | 
 | [OpenAI Private Safety Processing (PSP)](openai-private-safety-processing.md) | hidden in preview | OpenAI | 
-| [OpenAIDaybreak Blue](openai-daybreak.md#daybreak-blue) | openai-daybreak-blue | OpenAI | 
+| [OpenAI Daybreak Blue](openai-daybreak.md#daybreak-blue) | openai-daybreak-blue | OpenAI | 
+| [OpenAI Zero Data Retention (ZDR)](openai-zdr.md) | openai-zdr | OpenAI | 
 
 You can use trusted access programs in the commercial AWS Regions where Amazon Bedrock is available. For the endpoints, see [Amazon Bedrock endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/bedrock.html) in the AWS General Reference.
 
@@ -108,7 +109,7 @@ Project, account, and organization settings combine in the following ways:
 + An approval also covers narrower scopes. An organization approval lets a member account or its projects opt in. An account approval doesn't let the organization opt in, and a project approval doesn't let the account opt in.
 + A revocation at any scope that applies to you takes precedence over every approval.
 + Account and organization settings apply in every AWS Region where trusted access programs are available. A change can take several minutes to reach every Region.
-+ Program settings are separate from data retention settings, which you set in each Region. For more information, see [Data retention](data-retention.md).
++ Program settings are separate from data retention settings, which you set in each Region. Some programs change what Amazon Bedrock retains under your mode. For example, OpenAI ZDR stops Amazon Bedrock from retaining the inputs and outputs of supported models for abuse detection. For more information, see [Data retention](data-retention.md).
 
 [ListTrustedAccessPrograms](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_ListTrustedAccessPrograms.html) and [GetTrustedAccessProgram](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetTrustedAccessProgram.html) return your status after project, account, and organization settings combine. To see the setting stored at one scope, use [GetTrustedAccessProgramAccountEnrollment](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetTrustedAccessProgramAccountEnrollment.html), [GetTrustedAccessProgramOrganizationEnrollment](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetTrustedAccessProgramOrganizationEnrollment.html), or [GetTrustedAccessProgramProjectEnrollment](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_GetTrustedAccessProgramProjectEnrollment.html). These operations return `optIn` and `updatedAt` for that scope only. If no setting is stored at that scope, they return `inherit`.
 

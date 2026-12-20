@@ -527,7 +527,7 @@ The undated tool types `tool_search_tool_regex` and `tool_search_tool_bm25` are 
 
 When you use tool search, follow these rules:
 + Send the full definition of every tool in the `tools` array on every request, including deferred tools. Amazon Bedrock needs the definitions to run the search and to expand the tools that Claude finds.
-+ Don't set `defer_loading: true` on the tool search tool. At least one tool must be non-deferred. Keep your three to five most frequently used tools non-deferred so that Claude can call them without searching first.
++ Don't set `defer_loading: true` on the tool search tool. At least one tool must be non-deferred, and you can defer up to 10,000 tools in each request. Keep your three to five most frequently used tools non-deferred so that Claude can call them without searching first.
 + A tool with `defer_loading: true` can't also have `cache_control`. To cache your tool definitions, put the cache checkpoint on a non-deferred tool.
 
 Request example:
@@ -811,6 +811,9 @@ The following list describes requests that return a `400` `ValidationException` 
 
 Every tool, including the tool search tool, has `defer_loading: true`  
 `At least one tool must have defer_loading=false. All tools cannot be deferred.`
+
+More than 10,000 tools have `defer_loading: true`  
+`No more than 10,000 tools can have defer_loading=true. Found {{count}} deferred tools.`
 
 A `tool_reference` names a tool that isn't defined in the request  
 `Tool reference '{{name}}' not found in available tools`

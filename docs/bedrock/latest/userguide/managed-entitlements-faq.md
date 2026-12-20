@@ -100,11 +100,13 @@ A: Check the status of the license and its grants in AWS License Manager, as des
 
 **Q: Can I temporarily revoke access without deleting the grant?**
 
-A: Yes. You can deactivate the grant to move it to a Disabled state. However, deactivating a grant does not block model access — the member account can still invoke the model. What changes is the billing: while the grant is disabled, the member account will be billed at public rates instead of your negotiated private offer pricing. You can reactivate the grant later to restore private offer terms without needing to recreate it.
+A: Yes. You can deactivate the grant to move it to a Disabled state. What changes is the billing: while the grant is disabled, the member account will be billed at public rates instead of your negotiated private offer pricing. You can reactivate the grant later to restore private offer terms without needing to recreate it.
 
 **Q: What happens to model access if I delete or deactivate a grant?**
 
-A: The member account will continue to have model access — deleting or deactivating a grant does not interrupt the ability to invoke the model. However, without an active grant, the member account will be billed at public rates instead of any negotiated private offer pricing.
+A: The member account loses your private offer pricing, but it can still use the model at public rates in either of these cases:
++ It already had its own AWS Marketplace subscription to the model before it received the grant. The account goes back to using that subscription.
++ The identity that invokes the model has the `aws-marketplace:Subscribe` permission. Amazon Bedrock subscribes the account to the model's public offer automatically, as described in [Request access to models](model-access.md).
 
 **Q: Can I see which accounts are actually using the licenses I distributed?**
 
@@ -112,7 +114,7 @@ A: In AWS License Manager, you can view which accounts have grants and their act
 
 **Q: If I delete a grant by mistake, can I restore it?**
 
-A: No. Deleting a grant is permanent and cannot be undone. However, you can create a new grant to the same account with the same configuration. Model access will not be disrupted — the member account can continue invoking the model during the gap. The key impact is billing: for the duration between the grant deletion and the new grant activation, the member account will be billed at public rates rather than any negotiated private offer pricing.
+A: No. Deleting a grant is permanent and can't be undone. You can create a new grant to the same account with the same configuration. Until the new grant is active, the member account doesn't receive your negotiated private offer pricing.
 
 **Q: What happens to granted licenses in linked accounts when the parent subscription expires in the management account?**
 

@@ -280,4 +280,4 @@ The `serviceEventDetails.parentRequestId` field contains the `requestID` of the 
 
 **Note**  
 The `AdditionalEventData` key inside `serviceEventDetails` is capitalized, unlike the camel-case keys around it.  
-A stream-completion event carries no `requestParameters`. The model that was invoked is identified by the `AWS::Bedrock::Model` entry in the `resources` list. The `inferenceRegion` entry reports the Region where inference ran, which can differ from `awsRegion`, the Region that recorded the event, when the request used a cross-Region inference profile.
+A stream-completion event carries no `requestParameters`. The model that was invoked is identified by the `AWS::Bedrock::Model` entry in the `resources` list. The `inferenceRegion` entry reports a Region where inference ran, which can differ from `awsRegion`, the Region that recorded the event, when the request used a cross-Region inference profile. Treat it as one Region that served the request rather than a complete record of where the request was processed. Amazon Bedrock can choose a Region for each model call a request makes, and an event doesn't name every Region involved.

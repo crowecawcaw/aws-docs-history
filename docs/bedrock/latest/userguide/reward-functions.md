@@ -12,7 +12,7 @@ RLVR optimizes models for objective tasks such as code generation or math reason
 You have two options for RLVR (Custom Code):
 
 ### Option 1: Use console-provided templates
-<a name="w2aac19c25c17c17b5b7b1"></a>
+<a name="w2aac34b7c25c17c17b5b7b1"></a>
 
 Amazon Bedrock console provides sample templates for grader Lambda functions:
 + Mathematical reasoning with ground truth verification
@@ -22,7 +22,7 @@ Amazon Bedrock console provides sample templates for grader Lambda functions:
 Follow the instructions in the provided template on the **Create RFT job** page in the [Amazon Bedrock console](https://console.aws.amazon.com/bedrock).
 
 ### Option 2: Bring your own Lambda function
-<a name="w2aac19c25c17c17b5b7b3"></a>
+<a name="w2aac34b7c25c17c17b5b7b3"></a>
 
 Create custom reward functions using your own Lambda ARN for complex logic, external APIs, multi-step calculations, or combining multiple evaluation criteria.
 

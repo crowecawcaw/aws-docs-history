@@ -9,7 +9,7 @@ Some model providers require Amazon Bedrock to retain inputs and outputs for the
 + Review applies only to models whose provider requires it. To use these models, you set your data retention mode to `aws_review` in each AWS Region where you call them. For more information, see [Data retention](data-retention.md).
 + With `aws_review`, all inputs and outputs for these models are retained, not only the ones that automated review flags. Automated review runs on all retained inputs and outputs. We will review content that has been flagged.
 + If a model does not require human review, automated review can still run on the retained inputs and outputs. However, no human will review the content.
-+ If your account is approved for zero data retention (ZDR) for a model, Amazon Bedrock doesn't retain that model's inputs and outputs.
++ If your account has zero data retention (ZDR) for a model, Amazon Bedrock doesn't retain that model's inputs and outputs. For OpenAI models, ZDR applies only after you opt in to [OpenAI ZDR](openai-zdr.md). Approval alone doesn't turn it on.
 
 ## How automated review works
 <a name="arhr-automated-review"></a>

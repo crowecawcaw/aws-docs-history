@@ -34,7 +34,8 @@ A: Match your scenario to a method using the following table.
 | You need cost per individual prompt, by feature. | [Per-request metadata tagging](cost-mgmt-request-metadata.md) with [model invocation logs](model-invocation-logging.md) | 
 | You run many models and want one cost bucket per application. | [Projects](cost-mgmt-projects.md) on bedrock-mantle — a single project can span many models | 
 | You're on InvokeModel or Converse and want per-application dollars. | [Application inference profiles](cost-mgmt-application-inference-profiles.md) | 
-| You front Amazon Bedrock with a gateway serving many users. | Per-user sts:AssumeRole for billing dollars, plus [Per-request metadata tagging](cost-mgmt-request-metadata.md) for per-prompt detail | 
+| You use Amazon Bedrock Gateway and want a spending limit and usage report for each IAM principal. | [Set a spending limit and report costs by IAM principal](gateway-cost-by-principal.md) | 
+| You run a proxy that calls Amazon Bedrock with a shared IAM role. | Per-user sts:AssumeRole for billing dollars, plus [Per-request metadata tagging](cost-mgmt-request-metadata.md) for per-prompt detail | 
 
 **Q: Should I use Projects or application inference profiles?**
 
@@ -49,7 +50,9 @@ Use [IAM principal attribution](cost-mgmt-iam-principal-tracking.md) alongside e
 
 **Q: What's the difference between classic CUR and CUR 2.0 for cost attribution?**
 
-A: Activated cost allocation tags from [Projects](cost-mgmt-projects.md), [Application inference profiles](cost-mgmt-application-inference-profiles.md), [Workspaces](cost-mgmt-workspaces.md), and IAM principal tags appear in both classic CUR and CUR 2.0. The difference is the automatic caller-identity column that makes [IAM principal attribution](cost-mgmt-iam-principal-tracking.md) work with no tagging. That column — the "who made the call" data — exists only in a CUR 2.0 (AWS Data Exports) export with the caller-identity option selected. If you want native per-user attribution in your line-item data, you need CUR 2.0.
+A: Both classic CUR and CUR 2.0 include activated resource tags from [Projects](cost-mgmt-projects.md), [Application inference profiles](cost-mgmt-application-inference-profiles.md), and [Workspaces](cost-mgmt-workspaces.md).
+
+To report Amazon Bedrock inference costs by caller, use CUR 2.0 and select **Include caller identity (IAM principal) allocation data** in AWS Data Exports. The `line_item_iam_principal` column contains the caller's ARN even if you haven't tagged the principal. If you activate principal or session tag keys as cost allocation tags, the `tags` column also includes those keys with the `iamPrincipal/` prefix. For setup instructions, see [IAM principal attribution](cost-mgmt-iam-principal-tracking.md).
 
 **Q: Can I see cost for an individual prompt in AWS Cost Explorer or CUR?**
 
@@ -76,7 +79,7 @@ The computed figure is an estimate. It does not reflect discounts, commitments, 
 
 **Q: What's the difference between an IAM session tag and request metadata?**
 
-A: Binding and destination. A session tag is set once at `sts:AssumeRole` and is constant for every call made with that session's credentials; it surfaces only as aggregated billing data in AWS Cost Explorer and CUR (both classic CUR and CUR 2.0). Request metadata is set per call, varies per request, and lands in your invocation logs.
+A: A session tag is set when you assume a role and applies to every call made with that session's credentials. After you activate the tag key for cost allocation, you can use it in AWS Cost Explorer and in CUR 2.0 exports that include caller identity data. You set request metadata on individual calls and can read it in your invocation logs.
 
 For per-user, per-prompt attribution, use request metadata. For per-user dollars on the bill, use session tags or rely on the caller identity ARN.
 
@@ -87,9 +90,9 @@ A: No. Request metadata is not a cost allocation tag. It is written only to your
 ## Implementation
 <a name="cost-mgmt-faq-implementation"></a>
 
-**Q: How does attribution work behind an LLM gateway?**
+**Q: How does attribution work when my proxy calls Amazon Bedrock with a shared IAM role?**
 
-A: Amazon Bedrock records the gateway's role as the caller's identity. To preserve user-level attribution, assume the role per user, cache the credentials for the session lifetime, and pass the user as a session tag (for billing dollars) and/or as a `RoleSessionName` (so the user lands in `identity.arn` in your logs):
+A: Amazon Bedrock records the role session that your proxy uses. To track costs by user, assume the role per user, cache the credentials for the session lifetime, and pass a user identifier as a session tag. To identify the user's session in the `identity.arn` field of your invocation logs, set the `RoleSessionName`.
 
 ```python
 sts.assume_role(

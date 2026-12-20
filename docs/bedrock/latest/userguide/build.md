@@ -1,6 +1,6 @@
 
 
-# Build
+# Build Inference
 
 This section covers how to interact with Amazon Bedrock programmatically. For new applications, we recommend the `bedrock-runtime` endpoint. Pick an API, and start making inference requests.
 
@@ -19,6 +19,7 @@ This section covers how to interact with Amazon Bedrock programmatically. For ne
 + [APIs supported by Amazon Bedrock](apis.md)
 + [Making inference requests](inference.md)
 + [Use a tool to complete an Amazon Bedrock model response](tool-use.md)
++ [Connect agentic coding tools and clients to Amazon Bedrock](coding-tools.md)
 + [Web Search](web-search.md)
 + [Projects](projects.md)
 + [Projects and workspaces on the bedrock-mantle endpoint](workspaces.md)

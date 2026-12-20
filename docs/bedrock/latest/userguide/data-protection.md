@@ -18,6 +18,8 @@ For more information on how your data is processed for abuse detection, see [Ama
 
 Amazon Bedrock has a concept of a Model Deployment Account—in each AWS Region where Amazon Bedrock is available, there is one such deployment account per model provider. These accounts are owned and operated by the Amazon Bedrock service team. Model providers don't have any access to those accounts. After delivery of a model from a model provider to AWS, Amazon Bedrock will perform a deep copy of a model provider’s inference and training software into those accounts for deployment. Because the model providers don't have access to those accounts, they don't have access to Amazon Bedrock logs or to customer prompts and completions.
 
+If your Amazon Bedrock gateway routes a request to a third-party endpoint, the prompt and response leave AWS and the provider's terms and data retention policies apply. Check the backup providers for each model alias as well as the primary provider. A failover rule can send a request to a third-party endpoint even when Amazon Bedrock is the primary provider. See [Third-party endpoints](gateway-routing.md#gateway-routing-third-party).
+
 **Topics**
 + [Data encryption](data-encryption.md)
 + [Protect your data using Amazon VPC and AWS PrivateLink](usingVPC.md)

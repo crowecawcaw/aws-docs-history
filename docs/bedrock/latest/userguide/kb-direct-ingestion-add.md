@@ -64,7 +64,7 @@ Select a topic to learn how to ingest documents for different data source types 
 **Topics**
 + [Ingest a document into a knowledge base connected to a custom data source](#kb-direct-ingestion-add-custom)
 + [Ingest a document into a knowledge base connected to an Amazon S3 data source](#kb-direct-ingestion-add-s3)
-+ [Example request bodies](#w2aac34c12c27c21c19c11b3c19)
++ [Example request bodies](#w2aac34c14c27c21c19c11b3c19)
 
 ### Ingest a document into a knowledge base connected to a custom data source
 <a name="kb-direct-ingestion-add-custom"></a>
@@ -132,7 +132,7 @@ Include an ID for the document in the `id` field, the Base64-encoded document in
 ------
 
 #### Ingest the document from S3
-<a name="w2aac34c12c27c21c19c11b3c15b7b3"></a>
+<a name="w2aac34c14c27c21c19c11b3c15b7b3"></a>
 
 If you're ingesting a document from an S3 location, the [DocumentContent](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_DocumentContent.html) object in the `content` field should be of the following form:
 
@@ -157,7 +157,7 @@ Include an ID for the document in the `id` field, the owner of the S3 bucket tha
 The metadata for a document can be defined in the following ways:
 
 #### Define the metadata in-line
-<a name="w2aac34c12c27c21c19c11b3c15c11b1"></a>
+<a name="w2aac34c14c27c21c19c11b3c15c11b1"></a>
 
 If you define the metadata inline, the [DocumentMetadata](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_agent_DocumentMetadata.html) object in the `metadata` field should be in the following format:
 
@@ -192,7 +192,7 @@ For each attribute that you add, define the key in the `key` field. Specify the 
 ```
 
 #### Ingest the metadata from S3
-<a name="w2aac34c12c27c21c19c11b3c15c11b3"></a>
+<a name="w2aac34c14c27c21c19c11b3c15c11b3"></a>
 
 You can also ingest metadata from a file with the extension `.metadata.json` in an S3 location. For more information about the format of a metadata file, see the **Document metadata fields** section in [Connect to Amazon S3 for your knowledge base](s3-data-source-connector.md).
 
@@ -254,12 +254,12 @@ The metadata for a document added to a custom data source can be defined in the 
 Documents that you ingest directly into a knowledge base connected to an S3 data source aren't added to the S3 bucket itself. We recommend that you add these documents to the S3 data source as well so that they aren't removed or overwritten if you sync your data source.
 
 ### Example request bodies
-<a name="w2aac34c12c27c21c19c11b3c19"></a>
+<a name="w2aac34c14c27c21c19c11b3c19"></a>
 
 Expond the following sections to see request bodies for different use cases with `IngestKnowledgeBaseDocuments`:
 
 #### Add a custom text document to a custom data source and ingest it
-<a name="w2aac34c12c27c21c19c11b3c19b5b1"></a>
+<a name="w2aac34c14c27c21c19c11b3c19b5b1"></a>
 
 The following example shows the addition of one text document to a custom data source:
 
@@ -291,7 +291,7 @@ Content-type: application/json
 ```
 
 #### Add a Base64-encoded document to a custom data source and ingest it
-<a name="w2aac34c12c27c21c19c11b3c19b5b3"></a>
+<a name="w2aac34c14c27c21c19c11b3c19b5b3"></a>
 
 The following example shows the addition of a PDF document to a custom data source:
 
@@ -324,7 +324,7 @@ Content-type: application/json
 ```
 
 #### Add a document from an S3 location to a knowledge base connected to a custom data source and ingest it
-<a name="w2aac34c12c27c21c19c11b3c19b5b5"></a>
+<a name="w2aac34c14c27c21c19c11b3c19b5b5"></a>
 
 The following example shows the addition of one text document to a custom data source from an S3 location:
 
@@ -355,7 +355,7 @@ Content-type: application/json
 ```
 
 #### Add an inline document to a knowledge base connected to a custom data source and include metadata inline
-<a name="w2aac34c12c27c21c19c11b3c19b5b7"></a>
+<a name="w2aac34c14c27c21c19c11b3c19b5b7"></a>
 
 The following example shows the inline addition to a custom data source of a document alongside metadata containing two attributes:
 
@@ -406,7 +406,7 @@ Content-type: application/json
 ```
 
 #### Add a document to a knowledge base connected to a S3 data source and include metadata for it
-<a name="w2aac34c12c27c21c19c11b3c19b5b9"></a>
+<a name="w2aac34c14c27c21c19c11b3c19b5b9"></a>
 
 The following example shows the addition of a document alongside metadata to an S3 data source. You can include the metadata only through S3:
 

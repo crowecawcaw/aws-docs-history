@@ -11,7 +11,7 @@ In this tutorial you create a gateway, give it a policy that limits each IAM rol
 <a name="gateway-getting-started-prerequisites"></a>
 
 Before you start, make sure you have the following:
-+ **Preview access.** Your AWS account must be admitted to the Amazon Bedrock Gateway preview in the Region you use. Until it is, every gateway operation returns `ValidationException` with the message `The requested operation is not recognized by the service.`
++ **Preview access.** Request preview access for each AWS account where you plan to create and manage gateways, in the Region you plan to use. Enrolling your AWS Organizations management account does not enroll its member accounts. If several accounts invoke models through a shared gateway, only the account that owns the gateway needs preview access. See [Share a gateway with another account](gateway-iam.md#gateway-iam-cross-account).
 + **A Region where the gateway path is served.** This tutorial uses `us-east-1`. Replace it with your Region throughout.
 + **Access to the model.** This tutorial calls Anthropic Claude Haiku 4.5 through the `us` system inference profile, `us.anthropic.claude-haiku-4-5`. Your account must be able to use that profile in Amazon Bedrock.
 + **curl and jq.** The examples use curl 7.75 or later, which can sign requests with AWS Signature Version 4, and `jq` to build JSON. Export credentials for the IAM role you'll use:
@@ -75,7 +75,9 @@ curl -sS "${SIGN[@]}" -X POST "$CP/gateways" \
   --data-binary "{\"name\": \"getting-started\", \"description\": \"Tutorial gateway\", \"clientToken\": \"$(uuidgen)\"}"
 ```
 
-The call returns HTTP 202:
+To tag the gateway at creation, include `tags` in the request body as an array of key-value objects, for example `"tags": [{"key": "environment", "value": "test"}]`.
+
+`CreateGateway` creates the gateway immediately and returns HTTP 202 with status `ACTIVE`.
 
 ```json
 {
@@ -92,21 +94,29 @@ Save the ID:
 GW=gw_EXAMPLE1234567890abcd
 ```
 
-A gateway is ready when its status is `ACTIVE`. If the response shows `CREATING`, call `GetGateway` until it shows `ACTIVE`:
+The new gateway has no active policy version, so it serves no requests yet.
+
+To list gateways in your account and Region, call `ListGateways`:
 
 ```bash
-curl -sS "${SIGN[@]}" "$CP/gateways/$GW" | jq '{status, activePolicyVersion}'
+curl -sS "${SIGN[@]}" "$CP/gateways"
 ```
 
-The new gateway has no active policy version, so it serves no requests yet.
+The response contains a `gatewaySummaries` array. Each summary identifies a gateway by `gatewayId`, `gatewayArn`, and `name`, and includes its `status`, `createdAt`, and `updatedAt`. Read `description` and `activePolicyVersion` when set. A successful response for an account with no gateways in the Region looks like this:
+
+```json
+{"gatewaySummaries":[],"nextToken":null}
+```
+
+Use the optional `maxResults` query parameter to set the page size. If the response includes a non-null `nextToken`, pass its value as the `nextToken` query parameter on the next request. Continue until the response omits the token or returns `null`.
 
 ## Step 2: Write a policy
 <a name="gateway-getting-started-write-policy"></a>
 
 Save the following policy as `policy.json`. It does three things:
 + **Authorizer.** Callers sign requests with SigV4. The gateway labels each caller's IAM role ARN as `caller_id` and each role session as `session_id`.
-+ **Provider.** Amazon Bedrock models are served through the `us` system inference profiles. Passthrough defaults to `false` at `models.user_models.allow_provider_model_passthrough` and at each provider when both are omitted. A connector or custom provider may set the same optional field; its explicit value wins over the top-level value, so providers can independently opt in or out. For Amazon Bedrock, an effectively enabled provider serves direct inference profiles only for the exact `geo` it declares; an undeclared or disabled geo is refused before model lookup. With passthrough on, callers can name any system inference profile they can use, such as `us.anthropic.claude-haiku-4-5`.
-+ **Limit.** Each role session can spend $10 a day (UTC).
++ **Provider.** Amazon Bedrock models are served through the `us` system inference profiles. Passthrough is set on each resource provider, and a provider that omits `allow_provider_model_passthrough` doesn't serve direct model names. There's no policy-wide setting, so providers independently opt in or out. For Amazon Bedrock, an enabled provider serves direct inference profiles only for the exact `geo` it declares; an undeclared or disabled geo is refused before model lookup. With passthrough on, callers can name any system inference profile they can use, such as `us.anthropic.claude-haiku-4-5`.
++ **Limit.** Each role session can spend $10 a day (UTC). To set a limit for each IAM user or role and report billed costs, see [Set a spending limit and report costs by IAM principal](gateway-cost-by-principal.md).
 
 ```json
 {
@@ -125,9 +135,9 @@ Save the following policy as `policy.json`. It does three things:
   },
   "models": {
     "resource_providers": [
-      { "provider_id": "bedrock-us", "type": "connector", "connector_id": "bedrock-runtime", "geo": "us" }
+      { "provider_id": "bedrock-us", "type": "connector", "connector_id": "bedrock-runtime", "geo": "us", "allow_provider_model_passthrough": true }
     ],
-    "user_models": { "allow_provider_model_passthrough": true, "model_groups": [] },
+    "user_models": { "model_groups": [] },
     "limits": [
       {
         "id": "per-session-daily",
@@ -143,6 +153,9 @@ Save the following policy as `policy.json`. It does three things:
 ```
 
 Amounts are JSON strings, such as `"10"`, not numbers.
+
+**Note**  
+This authorizer accepts SigV4 only, which is what the `curl` requests in this tutorial send. Coding tools authenticate with an Amazon Bedrock API key or with an OIDC token instead, so a gateway they will use needs `api_key` in `credential_types`, or a `CUSTOM_JWT` authorizer. Add it before you point a tool at the gateway in [Connect a coding tool to a Bedrock gateway](gateway-coding-tools.md); for the credential each authorizer accepts, see [Authenticate callers to a gateway](gateway-authentication.md).
 
 ## Step 3: Validate the policy
 <a name="gateway-getting-started-validate"></a>
@@ -201,7 +214,22 @@ If the document has errors, the call fails with `ValidationException` and nothin
 A version can be activated when its status is `READY`. Poll `GetGatewayPolicyVersion`:
 
 ```bash
-until [ "$(curl -sS "${SIGN[@]}" "$CP/gateways/$GW/policy-versions/1" | jq -r .status)" = READY ]; do sleep 2; done
+(
+  deadline=$((SECONDS + 120))
+  while (( SECONDS < deadline )); do
+    version=$(curl -fsS --max-time "$((deadline - SECONDS + 1))" "${SIGN[@]}" \
+      "$CP/gateways/$GW/policy-versions/1") || exit 1
+    status=$(jq -er '.status' <<<"$version") || exit 1
+    case "$status" in
+      READY) echo "Policy version 1 is ready."; exit 0 ;;
+      CREATING) sleep 2 ;;
+      *) jq -r '[.status, .statusReason] | map(select(. != null)) | join(": ")' <<<"$version" >&2
+         exit 1 ;;
+    esac
+  done
+  echo "Timed out waiting for policy version 1. Check GetGatewayPolicyVersion before activating." >&2
+  exit 1
+)
 ```
 
 If the status becomes `FAILED`, read `statusReason`, then delete the version. A failed version counts toward the version quota until you delete it.
@@ -294,7 +322,7 @@ x-amzn-gateway-limit-reset-at: 1796083200
 | x-amzn-gateway-limit-used-percent | The share of the cap used, to one decimal place | 
 | x-amzn-gateway-limit-refill, x-amzn-gateway-limit-reset-at | How the cap refills, and when its current window ends, in Unix seconds | 
 
-Spend is charged after the response completes, so `x-amzn-gateway-limit-remaining` drops on your next request. When the session's $10 is used up, the gateway refuses its requests with HTTP 429 and `gateway_spending_limit_exceeded` until 00:00 UTC. For more about limits, see [Set spend and rate limits](gateway-spend.md).
+The headers show the spending room available when the gateway admitted the request. For example, if $0.10 remains and an admitted request costs $0.25, the session finishes $0.15 over its $10 limit. While the balance is overdrawn, the gateway refuses subsequent requests with HTTP 429 and `gateway_spending_limit_exceeded`. The tutorial's balance refills at 00:00 UTC. Raising the policy amount preserves the session's current balance. To give it more spending room before the reset, use `UpdateGatewayLimitBalance`. See [Add to a caller's balance](gateway-spend.md#gateway-spend-credit).
 
 ## Step 9 (optional): Simulate a refusal
 <a name="gateway-getting-started-simulate"></a>
@@ -344,11 +372,11 @@ Delete the gateway. Deleting a gateway deletes its policy versions and turns off
 curl -sS "${SIGN[@]}" -X DELETE "$CP/gateways/$GW"
 ```
 
-The call returns HTTP 202 with the status `DELETING`. Deletion finishes in the background; until it does, `GetGateway` returns the gateway with the status `DELETING`.
+The call returns HTTP 202 with the status `DELETING`. The gateway is gone by then: `GetGateway` returns `404` `ResourceNotFoundException`, `ListGateways` no longer lists it, and a repeated delete returns `404`. There is no readable `DELETING` state to poll for.
 
 ## Next steps
 <a name="gateway-getting-started-next"></a>
 + Learn how versions, validation, activation, and simulation work in [How gateway policies work](gateway-policies.md).
 + Give callers aliases and restrict which models they can reach in [Control model access](gateway-model-access.md).
 + Sign callers in with your identity provider in [Authenticate callers to a gateway](gateway-authentication.md).
-+ Point Claude Code or Codex at your gateway in [Send requests through a gateway](gateway-send-requests.md).
++ Connect a coding tool to your gateway with [Connect a coding tool to a Bedrock gateway](gateway-coding-tools.md).

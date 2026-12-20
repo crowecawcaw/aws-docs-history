@@ -56,28 +56,28 @@ The following table lists the models available in Amazon Bedrock that add a wate
 
 § Output from this model doesn't carry the watermark when a request sets `temperature` to `0`.
 
-### Amazon Nova Sonic models
+## Watermarking for Amazon Nova Sonic models
 <a name="watermarking-nova-sonic"></a>
 
 Amazon Nova 2 Sonic and Amazon Nova 2.5 Sonic add an inaudible watermark to all speech that they generate. The watermark is enabled by default, and you can't disable it. The text transcripts in their responses don't carry a watermark.
 
 To request watermark detection for an audio file, contact your AWS account team. For more information about these models, see [Amazon Nova 2 Sonic](https://docs.aws.amazon.com/ai/responsible-ai/nova-2-sonic/overview.html) and [Amazon Nova 2.5 Sonic](https://docs.aws.amazon.com/ai/responsible-ai/nova-2-5-sonic/overview.html) in *AWS AI Service Cards*.
 
-### Anthropic Claude models
+## Watermarking for Anthropic Claude models
 <a name="watermarking-anthropic-claude"></a>
 
 The Claude models in the table add a text watermark to their output. The watermark is enabled by default, and you can't disable it. You don't need to change your requests to receive it, and it doesn't change the format of the API response.
 
 Anthropic offers watermark detection for eligible organizations. For more information about how the watermark works and how to request detection access, see [How Claude marks AI-generated content](https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content) on the Anthropic website.
 
-### OpenAI models
+## Watermarking for OpenAI models
 <a name="watermarking-openai"></a>
 
 The OpenAI GPT models in the table add a text watermark to their output when your request turns it on. The watermark is off by default.
 
 OpenAI offers watermark detection for eligible organizations. For more information about how the watermark works and how to request detection access, see [Content provenance](https://developers.openai.com/api/docs/guides/content-provenance) on the OpenAI website.
 
-To turn on the watermark, add the `x-openai-watermark` header with the value `true` to each request. The header works with the following APIs and their streaming operations: the Responses API on the `bedrock-runtime` and `bedrock-mantle` endpoints, and the Converse and InvokeModel APIs on `bedrock-runtime`. To find the APIs, base URL, and model ID for a model on each endpoint, see its card in [Models at a glance](model-cards.md).
+To turn on the watermark, add the `x-openai-watermark` header with the value `true` to each request. The header works with the following APIs and their streaming operations: the Responses and Chat Completions APIs on the `bedrock-runtime` and `bedrock-mantle` endpoints, and the Converse and InvokeModel APIs on `bedrock-runtime`. For information about the APIs, base URL, and model ID for a model on each endpoint, see its card in [Models at a glance](model-cards.md).
 
 
 | Header value | Result | 
@@ -89,10 +89,10 @@ To turn on the watermark, add the `x-openai-watermark` header with the value `tr
 
 The watermark isn't available in the AWS GovCloud (US) Regions.
 
-#### Turn on the watermark with the OpenAI SDK
+### Turn on the watermark for OpenAI models with the OpenAI SDK
 <a name="watermarking-openai-sdk"></a>
 
-To add the watermark to every Responses API request that a client sends, set the header once when you create the client. The following example reads `OPENAI_BASE_URL` and `OPENAI_API_KEY` from your environment. To set these variables for either endpoint, see [Responses API](inference-responses-api.md). On `bedrock-mantle`, OpenAI GPT models use the base URL `https://bedrock-mantle.{{region}}.api.aws/openai/v1`, not `/v1`. Replace {{region}} with your AWS Region.
+To add the watermark to every request that a client sends, set the header once when you create the client. The following example reads `OPENAI_BASE_URL` and `OPENAI_API_KEY` from your environment. To set these variables for either endpoint, see [Responses API](inference-responses-api.md). On `bedrock-mantle`, OpenAI GPT models use the base URL `https://bedrock-mantle.{{region}}.api.aws/openai/v1`, not `/v1`. Replace {{region}} with your AWS Region.
 
 ```python
 from openai import OpenAI
@@ -110,7 +110,7 @@ print(response.output_text)
 
 To add the watermark to a single request instead, pass the header in the `extra_headers` argument of that call.
 
-#### Turn on the watermark with the AWS SDK for Python
+### Turn on the watermark for OpenAI models with the AWS SDK for Python
 <a name="watermarking-openai-boto3"></a>
 
 With the AWS SDK for Python (Boto3), register an event handler that adds the header before the SDK signs each request. The following example adds the header to every `Converse` and `ConverseStream` request that the client sends. For InvokeModel, register the same handler for `InvokeModel` and `InvokeModelWithResponseStream`.
@@ -142,7 +142,7 @@ for block in response["output"]["message"]["content"]:
         print(block["text"])
 ```
 
-#### Turn on the watermark in an HTTP request
+### Turn on the watermark for OpenAI models in an HTTP request
 <a name="watermarking-openai-http"></a>
 
 Add the header to the POST request for any supported API. The following example sends a Responses API request to `/openai/v1/responses`, a path that works on either endpoint. On `bedrock-mantle`, set `model` to `openai.gpt-5.6-sol`.
@@ -158,7 +158,7 @@ curl -X POST "$OPENAI_BASE_URL/responses" \
   }'
 ```
 
-### xAI Grok models
+## Watermarking for xAI Grok models
 <a name="watermarking-xai"></a>
 
 The xAI Grok models in the table add a text watermark to their output when your request turns it on. The watermark is off by default.
@@ -179,7 +179,7 @@ The response doesn't echo the `watermark` field back, and turning on the waterma
 **Important**  
 Output doesn't carry the watermark when a request sets `temperature` to `0`, even if the request sets `watermark` to `true`. The request still succeeds. If your application depends on the watermark, don't set `temperature` to `0`.
 
-#### Turn on the watermark with the OpenAI SDK
+### Turn on the watermark for Grok models with the OpenAI SDK
 <a name="watermarking-xai-sdk"></a>
 
 Because `watermark` isn't a standard field of the OpenAI APIs, pass it in the `extra_body` argument. The following example reads `OPENAI_BASE_URL` and `OPENAI_API_KEY` from your environment. To set these variables, see [Responses API](inference-responses-api.md).
@@ -198,7 +198,7 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
-#### Turn on the watermark in an HTTP request
+### Turn on the watermark for Grok models in an HTTP request
 <a name="watermarking-xai-http"></a>
 
 Add the field to the JSON body of the POST request for either supported API. The following example sends a Responses API request.

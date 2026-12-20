@@ -405,7 +405,7 @@ A system prompt is a type of prompt that provides instructions or context to the
 <a name="converse-inference"></a>
 
 The Converse API supports a base set of inference parameters that you set in the `inferenceConfig` field ([InferenceConfiguration](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InferenceConfiguration.html)). The base set of inference parameters are:
-+ **maxTokens** – The maximum number of tokens to allow in the generated response. 
++ **maxTokens** – The maximum number of tokens to allow in the generated response. If you don't set this field, Amazon Bedrock applies a model-specific default value, which for many models is lower than the maximum value that the model allows. If a response reaches the limit, `stopReason` is `max_tokens`; set `maxTokens` explicitly when you need longer responses. 
 + **stopSequences** – A list of stop sequences. A stop sequence is a sequence of characters that causes the model to stop generating the response. 
 + **temperature** – The likelihood of the model selecting higher-probability options while generating a response. 
 + **topP** – The percentage of most-likely candidates that the model considers for the next token.
