@@ -28,7 +28,7 @@ The following steps describe the architecture:
 
 1. Snowflake serves as a virtual data warehouse with the ability to query Amazon S3 using external tables, and automated and continuous data ingestion using Snowpipe.
 
-1. [SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/) builds, trains, and deploys machine learning (ML) models and adds intelligence to your applications. [AWS Quick Sight](https://docs.aws.amazon.com/quick/latest/userguide/) provides ML-powered business intelligence (BI).
+1. [SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/) builds, trains, and deploys machine learning (ML) models and adds intelligence to your applications. [AWS Quick](https://docs.aws.amazon.com/quick/latest/userguide/) provides ML-powered business intelligence (BI).
 
 ## Further reading
 <a name="data-platform-aws-snowflake-further-reading"></a>

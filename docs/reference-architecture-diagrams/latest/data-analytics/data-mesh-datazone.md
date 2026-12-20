@@ -26,7 +26,7 @@ The following steps describe the architecture:
 
 1. When end users find assets of interest, they request access using the subscription feature of Amazon DataZone. The asset owner approves or rejects the request based on validity.
 
-1. After the subscription request is granted and fulfilled, access the asset in the consumer account for AI/ML model development using [SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/), and for analytics and reporting use [Athena](https://docs.aws.amazon.com/athena/latest/ug/), Amazon Redshift, and [AWS Quick Sight](https://docs.aws.amazon.com/quick/latest/userguide/).
+1. After the asset owner approves the subscription request and Amazon DataZone fulfills it, access the asset in the consumer account for AI/ML model development using [SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/), and for analytics and reporting use [Athena](https://docs.aws.amazon.com/athena/latest/ug/), Amazon Redshift, and [AWS Quick](https://docs.aws.amazon.com/quick/latest/userguide/).
 
 ## Further reading
 <a name="data-mesh-datazone-further-reading"></a>

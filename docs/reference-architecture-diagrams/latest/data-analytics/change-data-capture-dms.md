@@ -40,7 +40,7 @@ The following steps describe the architecture:
 
 1. Use purpose-built services for analytics in your data lake or data warehouse.
 
-1. Visualize and consume data using [AWS Quick Sight](https://docs.aws.amazon.com/quick/latest/userguide/) and [SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/) Notebooks.
+1. Visualize and consume data using [AWS Quick](https://docs.aws.amazon.com/quick/latest/userguide/) and [SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/) Notebooks.
 
 ## Amazon S3 with ETL for upsert
 <a name="change-data-capture-dms-etl"></a>

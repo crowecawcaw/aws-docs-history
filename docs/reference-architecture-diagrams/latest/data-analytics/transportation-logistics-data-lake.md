@@ -20,7 +20,7 @@ The following steps describe the architecture:
 
 1. Create an [Amazon Simple Storage Service](https://docs.aws.amazon.com/AmazonS3/latest/userguide/) data lake where you can store, organize, and access business-critical data securely. Use [Amazon EMR](https://docs.aws.amazon.com/emr/latest/ManagementGuide/) for fine-grained control over extraction, transformation, and loading (ETL) jobs. Use [AWS Glue](https://docs.aws.amazon.com/glue/latest/dg/) to manage your data catalog.
 
-1. Turn raw data into actionable knowledge with [Athena](https://docs.aws.amazon.com/athena/latest/ug/) and [AWS Quick Sight](https://docs.aws.amazon.com/quick/latest/userguide/). Disseminate key business intelligence insights across your organization. Use [SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/) to deliver ML-based predictive and prescriptive analytics.
+1. Turn raw data into actionable knowledge with [Athena](https://docs.aws.amazon.com/athena/latest/ug/) and [AWS Quick](https://docs.aws.amazon.com/quick/latest/userguide/). Disseminate key business intelligence insights across your organization. Use [SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/) to deliver ML-based predictive and prescriptive analytics.
 
 1. Use AWS fully managed databases to deliver specific capabilities: [Amazon Neptune](https://docs.aws.amazon.com/neptune/latest/userguide/) graph database for network optimization, [Amazon Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/) for fast relational queries, and [Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/) for interactive mobile and web apps with real-time updates. Avoid data latency with live data stream ingestion from Kinesis Data Streams.
 
