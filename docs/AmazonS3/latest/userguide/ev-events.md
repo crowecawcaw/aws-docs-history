@@ -283,6 +283,120 @@ The following are examples of some of the Amazon S3 event notification messages 
 }
 ```
 
+### Object multipart upload part created (UploadPart)
+<a name="ev-events-object-multipart-upload-part-created"></a>
+
+```json
+{
+  "version": "0",
+  "id": "2f4a1b3c-5d6e-7f80-91a2-b3c4d5e6f701",
+  "detail-type": "Object Multipart Upload Part Created",
+  "source": "aws.s3",
+  "account": "111122223333",
+  "time": "2026-11-29T00:00:00Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:s3:::amzn-s3-demo-bucket1"
+  ],
+  "detail": {
+    "version": "0",
+    "event-version": "1.3",
+    "bucket": {
+      "name": "amzn-s3-demo-bucket1"
+    },
+    "object": {
+      "key": "example-key",
+      "version-id": "IYV3p45BT0ac8hjHg1houSdS1a.Mro8e",
+      "sequencer": "617f08299329d189"
+    },
+    "multipart-upload-event-data": {
+      "upload-id": "VXBsb2FkIElEIGZvciA2aWWpbmcncyBteS1tb3ZpZS5tMnRzIHVwbG9hZA",
+      "part-number": 1,
+      "part-size": 5242880,
+      "part-etag": "b54357faf0632cce46e942fa68356b38"
+    },
+    "request-id": "N4N7GDK58NMKJ12R",
+    "requester": "111122223333",
+    "source-ip-address": "192.0.2.1",
+    "reason": "UploadPart"
+  }
+}
+```
+
+### Object multipart upload aborted
+<a name="ev-events-object-multipart-upload-aborted"></a>
+
+```json
+{
+  "version": "0",
+  "id": "4b6c3d5e-7f80-91a2-b3c4-d5e6f7081923",
+  "detail-type": "Object Multipart Upload Aborted",
+  "source": "aws.s3",
+  "account": "111122223333",
+  "time": "2026-11-29T00:00:00Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:s3:::amzn-s3-demo-bucket1"
+  ],
+  "detail": {
+    "version": "0",
+    "event-version": "1.3",
+    "bucket": {
+      "name": "amzn-s3-demo-bucket1"
+    },
+    "object": {
+      "key": "example-key",
+      "version-id": "IYV3p45BT0ac8hjHg1houSdS1a.Mro8e"
+    },
+    "multipart-upload-event-data": {
+      "upload-id": "VXBsb2FkIElEIGZvciA2aWWpbmcncyBteS1tb3ZpZS5tMnRzIHVwbG9hZA"
+    },
+    "request-id": "N4N7GDK58NMKJ12T",
+    "requester": "111122223333",
+    "source-ip-address": "192.0.2.1"
+  }
+}
+```
+
+### Object created (CompleteMultipartUpload)
+<a name="ev-events-object-created-complete-multipart-upload"></a>
+
+```json
+{
+  "version": "0",
+  "id": "5c7d4e6f-8091-a2b3-c4d5-e6f708192a34",
+  "detail-type": "Object Created",
+  "source": "aws.s3",
+  "account": "111122223333",
+  "time": "2026-11-29T00:00:00Z",
+  "region": "us-east-1",
+  "resources": [
+    "arn:aws:s3:::amzn-s3-demo-bucket1"
+  ],
+  "detail": {
+    "version": "0",
+    "event-version": "1.3",
+    "bucket": {
+      "name": "amzn-s3-demo-bucket1"
+    },
+    "object": {
+      "key": "example-key",
+      "size": 47185920,
+      "etag": "3858f62230ac3c915f300c664312c11f-9",
+      "version-id": "IYV3p45BT0ac8hjHg1houSdS1a.Mro8e",
+      "sequencer": "617f08299329d18b"
+    },
+    "multipart-upload-event-data": {
+      "upload-id": "VXBsb2FkIElEIGZvciA2aWWpbmcncyBteS1tb3ZpZS5tMnRzIHVwbG9hZA"
+    },
+    "request-id": "N4N7GDK58NMKJ12U",
+    "requester": "111122223333",
+    "source-ip-address": "192.0.2.1",
+    "reason": "CompleteMultipartUpload"
+  }
+}
+```
+
 ## Event message detail field
 <a name="ev-events-detail"></a>
 

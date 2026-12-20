@@ -15,8 +15,12 @@ Server access logs provide detailed records about the requests that are made to 
 **Amazon CloudWatch Alarms**  
 Using Amazon CloudWatch alarms, you watch a single metric over a time period that you specify. If the metric exceeds a given threshold, a notification is sent to an Amazon SNS topic or AWS Auto Scaling policy. CloudWatch alarms do not invoke actions because they are in a particular state. Rather, the state must have changed and been maintained for a specified number of periods. For more information, see [Monitoring metrics with Amazon CloudWatch](cloudwatch-monitoring.md).
 
+**Amazon EventBridge**  
+S3 Tables sends events to EventBridge when S3 Tables APIs are called, such as when a table is created or data is committed to a table. You can create EventBridge rules that route these events to targets to automate workflows. For more information, see [Monitoring S3 Tables with Amazon EventBridge](s3-tables-eventbridge.md).
+
 **Topics**
 + [Logging with AWS CloudTrail for S3 Tables](s3-tables-logging.md)
++ [Monitoring S3 Tables with Amazon EventBridge](s3-tables-eventbridge.md)
 + [Logging requests for S3 Tables using server access logging](s3-tables-server-logs.md)
 + [Monitoring metrics with Amazon CloudWatch](s3-tables-cloudwatch-metrics.md)
 + [Gaining visibility into your S3 Tables storage activity and usage with Amazon S3 Storage Lens for Tables](s3-tables-storage-lens.md)

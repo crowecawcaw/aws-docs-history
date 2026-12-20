@@ -38,9 +38,10 @@ The following quotas cannot be changed.
 | Access points per file system | 25,000 | 
 | Connections per file system | 25,000 | 
 | Mount targets per file system per Availability Zone | 1 | 
-| Security groups per mount target | 5 | 
 | Tags per file system | 50 | 
 | VPCs per file system | 1 | 
+
+There's no separate quota for the number of security groups for each mount target. The Amazon Virtual Private Cloud (Amazon VPC) quota **Security groups per network interface** (L-2AFB9258) applies, because each mount target uses a network interface in your AWS account. To use more security groups, [request an increase](https://docs.aws.amazon.com/servicequotas/latest/userguide/request-quota-increase.html) to this quota in Service Quotas. For the default and maximum values, see [Security groups](https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups) in the *Amazon VPC User Guide*. To mount the file system from applications that run outside a VPC, you can also use S3 Files Endpoints, which work without mount targets or security groups. For more information, see [Connecting to your file system over VPC mount targets and S3 Files Endpoints](s3-files-networking.md).
 
 There are also quotas specific to individual file systems.
 

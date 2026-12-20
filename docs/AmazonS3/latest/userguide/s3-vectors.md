@@ -22,7 +22,7 @@ Common use cases for similarity search with S3 Vectors include:
 + **Copyright infringement** - Identify potentially derivative content across large media libraries
 + **Image deduplication** - Detect and remove duplicate or near-duplicate images from large image collections
 + **Video understanding** - Search for specific scenes or content within video assets
-+ **Enterprise document search** - Enable semantic search across corporate documents to find relevant information based on meaning
++ **Enterprise document search** - Enable semantic search across corporate documents to find relevant information based on meaning. For application-managed tenant access, retention, and deletion, see the [document search pattern](s3-vectors-metadata-filtering.md#s3-vectors-source-document-alignment).
 + **Personalization** - Deliver tailored recommendations by finding similar items
 
 You should use S3 Vectors if you want to build cost-effective vector search and agentic AI applications with sub-second search times. With vector buckets, you only pay for what you use, and could save costs for uploading, storing, and querying vector embeddings. For more information about pricing, see [Amazon S3 pricing](https://aws.amazon.com/s3/pricing/).

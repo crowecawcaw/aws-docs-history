@@ -194,7 +194,7 @@ spark = SparkSession.builder.appName("SparkIcebergSQL") \
     .config("spark.sql.catalog.s3tables", "org.apache.iceberg.spark.SparkCatalog") \
     .config("spark.sql.catalog.s3tables.catalog-impl", "org.apache.iceberg.aws.glue.GlueCatalog") \
     .config("spark.sql.catalog.s3tables.glue.id", "{{111122223333}}:s3tablescatalog/{{amzn-s3-demo-table-bucket}}") \
-    .config("spark.sql.catalog.s3tables.warehouse", "s3://{{amzn-s3-demo-table-bucket}}/bucket/{{amzn-s3-demo-table-bucket}}") \
+    .config("spark.sql.catalog.s3tables.warehouse", "s3://{{amzn-s3-demo-table-bucket}}/warehouse/") \
     .getOrCreate()
 
 namespace = "{{new_namespace}}"
