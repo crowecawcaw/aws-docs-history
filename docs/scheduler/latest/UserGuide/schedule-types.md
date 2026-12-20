@@ -63,6 +63,9 @@ $ aws scheduler create-schedule --schedule-expression 'rate(5 minutes)' --name {
 
  A cron expression consists of six required fields separated by white space: minutes, hours, day-of-month, month, day-of-week, and year, as shown in the following. 
 
+**Note**  
+ A cron expression is not the same as a crontab entry. A crontab entry has five fields, and it numbers day-of-week differently, so a crontab line copied across unchanged is either rejected or runs on the wrong days. If you are moving cron jobs from a server to EventBridge Scheduler, see [Migrate cron jobs to EventBridge Scheduler and Lambda](migrate-from-cron.md). 
+
 ### Syntax
 <a name="cron-based-syntax"></a>
 
