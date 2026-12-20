@@ -2,7 +2,7 @@
 
 # `SET CONSTRAINTS`
 
-`SET CONSTRAINTS` sets the behavior of foreign key constraint checking within the current transaction.
+`SET CONSTRAINTS` sets the behavior of foreign key constraint checking and constraint trigger firing within the current transaction.
 
 ## Supported syntax
 <a name="set-constraints-supported-syntax"></a>
@@ -24,8 +24,8 @@ When `SET CONSTRAINTS` changes the mode of a constraint from `DEFERRED` to `IMME
 
 For a description of the deferrability options (`DEFERRABLE`, `NOT DEFERRABLE`, `INITIALLY DEFERRED`, `INITIALLY IMMEDIATE`), see [Deferrability](create-table-syntax-support.md#create-table-fk-deferrability) on the [`CREATE TABLE`](create-table-syntax-support.md) page.
 
-**Foreign key constraints only**  
-In Aurora DSQL, `SET CONSTRAINTS` applies to foreign key constraints only. Primary key, unique, `NOT NULL`, and `CHECK` constraints are always checked immediately when a row is inserted or modified, even when you run `SET CONSTRAINTS ALL DEFERRED`.
+**Foreign key constraints and constraint triggers only**  
+In Aurora DSQL, `SET CONSTRAINTS` applies to foreign key constraints and to deferrable constraint triggers. Primary key, unique, `NOT NULL`, and `CHECK` constraints are always checked immediately when a row is inserted or modified, even when you run `SET CONSTRAINTS ALL DEFERRED`. For more information about constraint triggers, see [Triggers in Aurora DSQL](working-with-triggers.md).
 
 ## Notes
 <a name="set-constraints-notes"></a>
@@ -35,4 +35,4 @@ Aurora DSQL changes the behavior of constraints only within the current transact
 ## Compatibility
 <a name="set-constraints-compatibility"></a>
 
-This command complies with the behavior defined in the SQL standard, with the restriction that Aurora DSQL supports deferral for foreign key constraints only.
+This command complies with the behavior defined in the SQL standard, with the restriction that Aurora DSQL supports deferral for foreign key constraints and constraint triggers only.

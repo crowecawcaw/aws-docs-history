@@ -23,6 +23,10 @@ Your AWS account has the following cluster quotas in Aurora DSQL. To request an 
 | Maximum CDC streams per cluster | 5 streams | No | API error code `ServiceQuotaExceededException : 402` | `You have reached the stream limit.` | 
 | Maximum successive point-in-time restores per restore chain | 25 restores | Yes | API error code `ServiceQuotaExceededException : 402` | `Aurora DSQL can't create the cluster from the source because the source cluster has reached the limit of 25 successive point-in-time recoveries. Recover from a cluster earlier in the chain of recoveries, or contact AWS Support to request a limit increase.` | 
 
+**Note**  
+Each peer cluster of a multi-Region cluster counts against this quota in its own AWS Region. For example, a three-Region cluster has a peer cluster in each of its three Regions, so it uses one cluster toward the quota in each of those Regions.  
+A cluster that you create with `multiRegionEnabled` counts against this quota as soon as you create it, before you peer it. If you never peer it, the cluster stays in the **Pending Setup** status and counts against the quota until you delete it.
+
 ## Database limits in Aurora DSQL
 <a name="SECTION_database-limits"></a>
 
@@ -42,7 +46,7 @@ The following table describes the database limits in Aurora DSQL.
 | Maximum size of all data modified in a write transaction | 10 MiB | No | `54000` | `ERROR: transaction size limit 10mb exceeded DETAIL: Current transaction size {sizemb} 10mb` | 
 | Maximum number of table rows that can be mutated in a transaction block | 3,000 rows per transaction. See [Aurora DSQL considerations for PostgreSQL compatibility](working-with-postgresql-compatibility-migration-guide.md#working-with-postgresql-compatibility-unsupported-limitations). | No | `54000` | `ERROR: transaction row limit exceeded` | 
 | Maximum base amount of memory that a query operation can use | 128 MiB per transaction | No | `53200` | `ERROR: query requires too much temp space, out of memory.` | 
-| Maximum number of schemas defined in a database | 10 | No | `54000` | `ERROR: more than 10 schemas not allowed` | 
+| Maximum number of user-created schemas per database | 1,000 | No | `54000` | `ERROR: creating more than 1000 schemas is not allowed` | 
 | Maximum number of tables in a database | 1,000 tables | No | `54000` | `ERROR: creating more than 1000 tables not allowed` | 
 | Maximum number of databases in a cluster | 1 | No | No error code | `ERROR: unsupported statement` | 
 | Maximum transaction time | 5 minutes | No | `54000` | `ERROR: transaction age limit of 300s exceeded` | 

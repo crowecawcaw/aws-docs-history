@@ -88,6 +88,8 @@ After you decommission a version, you can't roll back to it.
 
    To keep an application on V1 until you're ready to move it, have it name V1 when it connects. For instructions, see [Connecting to a specific cluster version](#version-upgrade-connect).
 
+   Before you drain V1 in the next step, confirm that no client you need still uses it. For instructions on checking, see [Upgrade version metrics](#version-upgrade-monitor).
+
 1. 
 
 **Drain the previous version**
@@ -130,6 +132,16 @@ psql --host {{your_cluster_endpoint}} --username admin --dbname postgres
 The example applies these environment variables only to that `psql` process. Selecting a version for a connection doesn't change the cluster's default version. To use the current default for a new connection, omit `amzn-cluster-version` from its startup options. If you set `PGOPTIONS` separately in your shell or application, remove the version option there too.
 
 You can connect to a version on the cluster after its allow operation completes and while it remains available for connections. Drain and decommission operations stop the version from accepting new connections.
+
+## Upgrade version metrics
+<a name="version-upgrade-monitor"></a>
+
+During an upgrade, Aurora DSQL publishes CloudWatch metrics for each version with the `ClusterId` and `DSQLVersion` dimensions. Use these metrics at each stage of the upgrade to check which version your clients use:
++ When you validate V2, check that `TotalTransactions` for V2 shows your test traffic.
++ After you switch the default, Aurora DSQL counts each new connection that doesn't name a version in V2's `DbConnectCallCount` or `DbConnectAdminCallCount`. If no client names V1 when it connects, these metrics have no data points for V1. `ClusterConnectionCount` for V1 drops as its open connections close. `TotalTransactions` for V1 can stay above zero until you decommission it, because Aurora DSQL keeps updating statistics on every version.
++ Before you drain V1, check `DbConnectCallCount` and `DbConnectAdminCallCount` for V1. If they have data points after the switch, a client still names V1 when it connects. Move that client to V2, or confirm that you can stop it. `ClusterConnectionCount` for V1 shows how many connections are still open.
+
+The metrics with only the `ClusterId` dimension include the work on both versions. For the list of metrics with the `DSQLVersion` dimension, see [Metrics by cluster version](cloudwatch-monitoring.md#cluster-version-metrics).
 
 ## Retrying or canceling an upgrade
 <a name="version-upgrade-retry-cancel"></a>

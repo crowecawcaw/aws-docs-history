@@ -9,4 +9,5 @@ In the following sections, learn about Aurora DSQL support for PostgreSQL data t
 + [Supported SQL for Aurora DSQL](working-with-postgresql-compatibility-supported-sql-features.md)
 + [Supported subsets of SQL commands in Aurora DSQL](working-with-postgresql-compatibility-supported-sql-subsets.md)
 + [PL/pgSQL in Aurora DSQL](working-with-plpgsql.md)
++ [Triggers in Aurora DSQL](working-with-triggers.md)
 + [Migrating from PostgreSQL to Aurora DSQL](working-with-postgresql-compatibility-migration-guide.md)

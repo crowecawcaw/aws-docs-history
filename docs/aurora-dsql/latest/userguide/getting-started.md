@@ -116,6 +116,9 @@ This is the Region that hosts the second active cluster. Both peer clusters acce
 **Witness Region**  
 This Region stores encrypted transaction logs, does not store encryption keys, has no managed endpoints, and does not make data accessible to users. The witness log supports transactional quorum if a Region becomes unavailable.
 
+**Note**  
+This step creates a cluster with two peer Regions and a witness Region. You can also create a three-Region cluster, which has three peer Regions and no witness Region. For instructions, see [Create a three-Region cluster](multi-region-aws-cli.md#creating-three-region-clusters).
+
 Use the following procedure to create a multi-Region cluster. The console creates a cluster in each of the two Regions and peers them for you. The procedures after it show cross-Region write replication and consistent reads from both Regional endpoints.
 
 **To create a multi-Region cluster**

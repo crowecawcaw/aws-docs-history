@@ -9,7 +9,7 @@ AI coding agents can accelerate your migration to Aurora DSQL by analyzing schem
 
 Coding agents such as [Kiro](https://kiro.dev/) can help you analyze and migrate your PostgreSQL code to Aurora DSQL:
 + **Schema analysis:** Upload your existing schema files and ask Kiro to identify potential compatibility issues and suggest alternatives
-+ **Code transformation:** Provide your application code and ask Kiro to help refactor trigger logic, replace sequences with UUIDs, or modify transaction patterns
++ **Code transformation:** Provide your application code and ask Kiro to help replace sequences with UUIDs or modify transaction patterns
 + **Migration planning:** Ask Kiro to create a step-by-step migration plan based on your specific application architecture
 + **DDL migrations:** Execute schema modifications using the table recreation pattern with built-in safety checks and user verification
 
@@ -17,8 +17,6 @@ Coding agents such as [Kiro](https://kiro.dev/) can help you analyze and migrate
 
 ```
 "Analyze this PostgreSQL schema for DSQL compatibility and suggest alternatives for any unsupported features"
-
-"Help me refactor this trigger function into application-level logic for DSQL migration"
 
 "Create a migration checklist for moving my Django application from PostgreSQL to DSQL"
 

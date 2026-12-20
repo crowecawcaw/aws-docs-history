@@ -53,6 +53,9 @@ To restore to a multi-Region Aurora DSQL cluster, you can use a backup taken in 
 
 AWS recommends creating backup copies in key AWS Regions to enable robust disaster recovery options and meet compliance requirements. To view available AWS Regions for Aurora DSQL, see [Region availability for Aurora DSQL](what-is-aurora-dsql.md#region-availability). 
 
+**Important**  
+With AWS Backup, you can restore a multi-Region cluster that has two peer AWS Regions and a witness AWS Region. AWS Backup restore isn't available for three-Region clusters, which have three peer AWS Regions and no witness AWS Region.
+
 For detailed instructions on these steps, see [Amazon Aurora DSQL restore](https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-auroradsql.html) documentation.
 
 ## Monitoring and compliance

@@ -62,6 +62,8 @@ When you specify a customer managed key for cluster-level encryption, Aurora DSQ
 
 For multi-Region clusters, customers can configure each region's AWS KMS encryption key separately, and each regional cluster uses its own cluster-level encryption key. If Aurora DSQL can't access the encryption key for a peer in a multi-Region cluster, the status for that peer becomes `KMS_KEY_INACCESSIBLE` and it becomes unavailable for read and write operations. Other peers continue normal operations.
 
+A three-Region cluster has three peer Regions and no witness Region. Each Region uses its own customer managed key and its own key policy. If one Region loses access to its key, the other two Regions continue to serve all of the cluster's data, and each cluster's `status` stays `ACTIVE`. To find a Region whose key is inaccessible, check each cluster's `encryptionStatus`.
+
 **Note**  
 If you can use a cluster as a point-in-time recovery source, revoking its customer managed AWS KMS key has special considerations. For more information, see [Revoking customer managed keys for clusters restored with point-in-time recovery](#pitr-cmk-revocation).
 
@@ -178,6 +180,8 @@ Before using an example key policy, replace the example principals with actual p
   }
 }
 ```
+
+In a multi-Region cluster, each Region uses its own customer managed key. Apply a key policy like this one to the customer managed key in each Region that uses one.
 
 ## Aurora DSQL encryption context
 <a name="dsql-encryption-context"></a>

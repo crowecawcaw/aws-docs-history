@@ -54,6 +54,10 @@ Aurora DSQL supports the following PostgreSQL DDL commands.
 | `CREATE` | `ROLE`, `WITH` |  | 
 | `CREATE` | `FUNCTION` | `LANGUAGE SQL`, `LANGUAGE plpgsql`. For more information about PL/pgSQL, see [PL/pgSQL in Aurora DSQL](working-with-plpgsql.md). | 
 | `CREATE` | `PROCEDURE` | `LANGUAGE plpgsql`. For more information about PL/pgSQL, see [PL/pgSQL in Aurora DSQL](working-with-plpgsql.md). | 
+| `CREATE` | `TRIGGER`, `OR REPLACE TRIGGER`, `CONSTRAINT TRIGGER` | `BEFORE`, `AFTER`, `INSTEAD OF`; `FOR EACH ROW`, `FOR EACH STATEMENT`; `INSERT`, `UPDATE [OF ...]`, `DELETE`; `WHEN`; `REFERENCING`; `DEFERRABLE`. For more information about triggers, see [Triggers in Aurora DSQL](working-with-triggers.md). | 
+| `ALTER` | `TRIGGER` | `RENAME TO` | 
+| `DROP` | `TRIGGER` | None | 
+| `COMMENT ON` | `TRIGGER` | None | 
 | `CREATE` | `DOMAIN` |  | 
 | `CREATE` | `SCHEMA` | You can nest `CREATE SEQUENCE` and `GRANT` statements in the `CREATE SCHEMA` command. | 
 | `ALTER` | `USER`, `ROLE`, `GROUP` | `RENAME TO` | 
@@ -98,6 +102,9 @@ Aurora DSQL supports the following PostgreSQL TCL commands.
 | `START TRANSACTION` | [`ISOLATION LEVEL REPEATABLE READ`]<br />[`READ WRITE` \| `READ ONLY`] |  | 
 | `ROLLBACK` | [`WORK` \| `TRANSACTION`]<br />[`AND NO CHAIN`] | `ABORT` | 
 | `SET CONSTRAINTS` | {`ALL` \| `{{name}} [, ...]`}<br />{`DEFERRED` \| `IMMEDIATE`} |  | 
+| `SAVEPOINT` | `{{savepoint_name}}` |  | 
+| `RELEASE` | `RELEASE` [`SAVEPOINT`] `{{savepoint_name}}` |  | 
+| `ROLLBACK TO` | `ROLLBACK` [`WORK` \| `TRANSACTION`] `TO` [`SAVEPOINT`] `{{savepoint_name}}` |  | 
 
 ## Utility commands
 <a name="dsql-utility"></a>

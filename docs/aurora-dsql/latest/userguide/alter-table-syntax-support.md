@@ -37,6 +37,8 @@ where action is one of:
     ADD table_constraint NOT VALID
     ADD table_constraint_using_index
     DROP CONSTRAINT [ IF EXISTS ] constraint_name [ RESTRICT | CASCADE ]
+    DISABLE TRIGGER [ trigger_name | ALL | USER ]
+    ENABLE TRIGGER [ trigger_name | ALL | USER ]
     OWNER TO { new_owner | CURRENT_ROLE | CURRENT_USER | SESSION_USER }
 
 and table_constraint is:
@@ -107,6 +109,9 @@ This command validates only constraints that you created with the `NOT VALID` op
 
 **`DROP CONSTRAINT [ IF EXISTS ]`**  
 This form drops the specified constraint on a table, along with any index underlying the constraint. If `IF EXISTS` is specified and the constraint does not exist, no error is thrown. In this case a notice is issued instead.
+
+**`DISABLE`/`ENABLE TRIGGER`**  
+These forms configure the firing of the triggers belonging to the table. A disabled trigger is still known to the system, but is not executed when its triggering event occurs. You can disable or enable a single trigger by name, all triggers on the table, or only user triggers (this option excludes the internally generated constraint triggers that implement foreign key constraints). For more information about triggers, see [Triggers in Aurora DSQL](working-with-triggers.md).
 
 **`OWNER TO`**  
 This form changes the owner of the table to the specified user.

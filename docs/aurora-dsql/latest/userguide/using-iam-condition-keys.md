@@ -56,6 +56,9 @@ The following policy uses the `dsql:WitnessRegion` condition key to restrict mul
 
 The first statement applies the `dsql:WitnessRegion` condition to the actions that support it (`dsql:CreateCluster` and `dsql:PutWitnessRegion`). The second statement grants `dsql:PutMultiRegionProperties` and `dsql:AddPeerCluster` without the condition, because the `dsql:WitnessRegion` condition key applies only to `dsql:CreateCluster` and `dsql:PutWitnessRegion`.
 
+**Note**  
+Aurora DSQL evaluates the `dsql:WitnessRegion` condition key only for multi-Region clusters that use a witness Region. A three-Region cluster has three peer Regions and no witness Region. Creating a three-Region cluster requires the `dsql:CreateCluster` and `dsql:PutMultiRegionProperties` permissions, and peering the clusters also requires `dsql:AddPeerCluster`.
+
 ## Example: Require tags when creating clusters
 <a name="using-iam-condition-keys-tag-on-create"></a>
 

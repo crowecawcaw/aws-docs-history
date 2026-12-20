@@ -22,7 +22,7 @@ The following table describes each possible status for a Aurora DSQL cluster and
 | Deleting | A cluster transitions to the Deleting status when you submit a request to delete it. | 
 | Deleted | The cluster has been successfully deleted. | 
 | Failed | Aurora DSQL couldn't create the cluster because it encountered an error. | 
-| Pending Setup | For multi-Region clusters only. A multi-Region cluster enters the Pending Setup status when you create a multi-Region cluster in your first Region with a witness Region. Cluster creation pauses until you create another cluster in a peer Region and peer the two clusters together. | 
+| Pending Setup | For multi-Region clusters only. A multi-Region cluster enters the Pending Setup status when you create it. Cluster creation pauses until you peer all of the clusters. For instructions on peering clusters, see [Create a two peer Region cluster](multi-region-aws-cli.md#creating-multi-region-clusters) or [Create a three-Region cluster](multi-region-aws-cli.md#creating-three-region-clusters). | 
 | Pending Delete | For multi-Region clusters only. A multi-Region cluster enters the Pending Delete status when you delete a cluster from it. The cluster moves to the Deleting state after you delete the last peer cluster. | 
 
 ### Working with Idle and Inactive clusters

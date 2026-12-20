@@ -9,7 +9,7 @@ Use [CloudWatch metrics](#audit-logging-monitoring-metrics) and the [delivery st
 ## CloudWatch metrics for audit logging
 <a name="audit-logging-monitoring-metrics"></a>
 
-Use the following CloudWatch metrics to monitor audit logging for each cluster. Aurora DSQL publishes these metrics in the `AWS/AuroraDSQL` namespace with the `ClusterId` dimension.
+Use the following CloudWatch metrics to monitor audit logging for each cluster. Aurora DSQL publishes these metrics in the `AWS/AuroraDSQL` namespace with the `ClusterId` dimension. `AuditLogMeteredBytes`, `AuditDPU`, and `AuditLogDeliveryNotConfigured` also publish with the `ClusterId` and `DSQLVersion` dimensions. For more information, see [Metrics by cluster version](cloudwatch-monitoring.md#cluster-version-metrics).
 
 
 | Metric name | Useful statistic | Description | 
@@ -17,6 +17,7 @@ Use the following CloudWatch metrics to monitor audit logging for each cluster. 
 | AuditLogRecordsGenerated | Sum | The number of audit records that the cluster generated during the period. | 
 | AuditLogRecordsByCategory | Sum | The number of audit records that the cluster generated for each statement class during the period. This metric also uses the Category dimension, whose value is the class of the records, such as READ, WRITE, or DDL. | 
 | AuditLogMeteredBytes | Sum | The number of audit record bytes that Aurora DSQL metered for billing during the period. | 
+| AuditDPU | Sum | The Audit DPUs that the cluster used during the period. For more information about how Aurora DSQL calculates Audit DPUs, see [Audit DPU](billing-metering.md#billing-audit-dpu). | 
 | AuditLogDeliveryNotConfigured | Sum | The number of transactions that didn't generate audit records because audit log delivery isn't set up for the cluster. | 
 
 For the other metrics that Aurora DSQL publishes, see [Monitoring Aurora DSQL with Amazon CloudWatch](cloudwatch-monitoring.md).

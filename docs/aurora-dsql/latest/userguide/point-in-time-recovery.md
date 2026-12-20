@@ -93,7 +93,7 @@ For more information about resource-based policies, see [Resource-based policies
 <a name="pitr-considerations"></a>
 
 Consider the following when you use point-in-time recovery:
-+ You can restore from a cluster with a status of `ACTIVE`, `IDLE`, `INACTIVE`, `PENDING_DELETE`, `DELETING`, or `DELETED`. If the source cluster is idle or inactive, Aurora DSQL wakes it as part of the restore, which can add time.
++ You can restore from a cluster with a status of `ACTIVE`, `IDLE`, `INACTIVE`, `PENDING_DELETE`, `DELETING`, or `DELETED`.
 + You can't connect to the new cluster until the restore finishes and its status is `ACTIVE`. Restore time depends on the size of the data.
 + The new cluster's own recovery window starts when it becomes active. You can't use the new cluster to restore to a point before that time.
 + Turning off point-in-time recovery or lowering the recovery period doesn't cancel a restore that is already in progress. However, the restore can fail if the point in time is no longer within the source cluster's recovery window.

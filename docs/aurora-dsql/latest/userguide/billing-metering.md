@@ -19,7 +19,7 @@ With Amazon Aurora DSQL, you only pay for what you use with no upfront costs. Th
 
 Aurora DSQL charges only for work performed, including work done by transactions that are aborted or fail. Aurora DSQL meters two primary components: database activity, measured in Distributed Processing Units (DPUs), and storage, measured in GB-month.
 
-DPUs measure how much work the system does to run your SQL workload and are comprised of three components for single-Region clusters: Compute DPUs, Read DPUs, and Write DPUs. Multi-Region clusters incur an additional MultiRegion Write DPU component. For more information about Multi-Region billing, see [Multi-Region billing](#billing-multiregion-write-dpu). Clusters with change data capture (CDC) enabled incur an additional Stream DPU component. For more information about CDC billing, see [Stream DPU](#billing-stream-dpu).
+DPUs measure how much work the system does to run your SQL workload and are comprised of three components for single-Region clusters: Compute DPUs, Read DPUs, and Write DPUs. Multi-Region clusters incur an additional MultiRegion Write DPU component. For more information about Multi-Region billing, see [Multi-Region billing](#billing-multiregion-write-dpu). Clusters with change data capture (CDC) enabled incur an additional Stream DPU component. For more information about CDC billing, see [Stream DPU](#billing-stream-dpu). Clusters with audit logging enabled incur an additional Audit DPU component. For more information about audit logging billing, see [Audit DPU](#billing-audit-dpu).
 
 If you turn on point-in-time recovery (PITR), Aurora DSQL also meters PITR storage and restores. For more information, see [Point-in-time recovery billing](#billing-pitr).
 
@@ -32,6 +32,7 @@ The following table summarizes the components that Aurora DSQL uses to meter you
 | Read DPU | Read data from your database | Bytes read from storage | 
 | Write DPU | Write data to your database | Bytes written to storage | 
 | Stream DPU | CDC streaming (when enabled) | Bytes streamed | 
+| Audit DPU | Audit logging (when enabled) | Bytes captured for audit | 
 | Storage | Table storage | GB-month | 
 | PITR storage | Point-in-time recovery backups (when enabled) | GB-month | 
 | Restore | Restoring a cluster to a point in time | GB restored | 
@@ -39,10 +40,11 @@ The following table summarizes the components that Aurora DSQL uses to meter you
 ## DPU component metering explained
 <a name="billing-dpu-components"></a>
 
-For every transaction, Aurora DSQL calculates the total DPU as the sum of three components: Compute DPU, Read DPU, and Write DPU. The following sections explain how Aurora DSQL meters each component.
+For every transaction, Aurora DSQL calculates the total DPU as the sum of three components: Compute DPU, Read DPU, and Write DPU. Aurora DSQL adds Multi-Region Write DPU and Audit DPU when they apply. Your cluster's total DPU also includes Stream DPU, which Aurora DSQL meters for each CDC stream. The following sections explain how Aurora DSQL meters each component.
 
 ```
 Total DPU = ComputeDPU + ReadDPU + WriteDPU
+          + MultiRegionWriteDPU + StreamDPU + AuditDPU
 ```
 
 ### ComputeDPU
@@ -116,6 +118,31 @@ StreamDPU = Bytes Streamed × 0.0000023283
 ```
 
 Aurora DSQL bills Stream DPUs at the same rate as all other DPU components. For more information about CDC streams, see [Change data capture streams](cdc-streams.md).
+
+### Audit DPU
+<a name="billing-audit-dpu"></a>
+
+Audit DPUs apply only when your cluster generates audit records. Aurora DSQL measures Audit DPUs by the bytes captured for those audit records, with a minimum for each record. This section explains the minimum, the formulas, and an example.
+
+Aurora DSQL bills each audit record with fewer than 4,096 bytes captured as if it has 4,096 bytes captured.
+
+To calculate Audit DPUs, first add up the billed bytes of each audit record:
+
+```
+AuditLogMeteredBytes = Sum of max(bytes captured for each audit record, 4096 bytes) for all audit records
+```
+
+In this formula, an audit record is one entry that audit logging generates, and bytes captured is the number of bytes that Aurora DSQL captures for that record. One statement can generate more than one audit record. For the fields in an audit record, see [Understanding audit records](audit-logging-records.md).
+
+Then convert `AuditLogMeteredBytes` to Audit DPUs. The factor in the following formula is in DPU per byte:
+
+```
+AuditDPU = AuditLogMeteredBytes × 0.00000016206
+```
+
+For example, a statement generates one audit record with 600 bytes captured. Aurora DSQL bills it as 4,096 bytes, which is 4,096 × 0.00000016206 = 0.00066 Audit DPU. The Compute, Read, and Write DPUs of the statement don't change.
+
+Aurora DSQL bills Audit DPUs at the same rate as all other DPU components. To see the `AuditLogMeteredBytes` value for your cluster, use the `AuditLogMeteredBytes` CloudWatch metric. For more information about audit logging, see [Audit logging](audit-logging.md).
 
 ### Billing examples
 <a name="billing-dpu-examples"></a>
@@ -349,13 +376,20 @@ Total DPU:  0.70875
 
 Multi-Region clusters incur an additional MultiRegion Write DPU component on top of the standard Compute, Read, and Write DPUs. This section applies only to multi-Region clusters. Single-Region clusters do not incur this charge.
 
-Multi-Region Write DPUs measure the total bytes written to the peered Region. Aurora DSQL charges this DPU in the Region where the write originated, not in the peered Region. For example, in a two-active Region and Witness peering configuration, Aurora DSQL charges the write DPU of the originating transaction for each active peered Region when calculating the `MultiRegionWriteDPU`. This means a transaction that accrues 8 `WriteDPU` incurs an additional 8 `MultiRegionWriteDPU` for this configuration. This is 8 for the originating Region, 8 for the peered Region, and no charge for the Witness Region. Aurora DSQL bills all charges to the Region that originated the transaction. 
+Multi-Region Write DPUs measure the total bytes that Aurora DSQL replicates to the other peer Regions. Aurora DSQL charges this DPU in the Region where the write originated, not in the other peer Regions.
 
-All clusters in the multi-Region configuration incur storage size charge. Because Aurora DSQL synchronously replicates the data you write to the peered Region, the storage size charge applies to all clusters in the multi-Region configuration individually. This also applies to clusters in **Pending Delete** state. For more information about the **Pending Delete** state, see the [Aurora DSQL cluster lifecycle](cluster-lifecycle.md#dsql-cluster-statuses.title) page.
+Aurora DSQL charges the write DPU of the originating transaction for each of the other peer Regions when it calculates the `MultiRegionWriteDPU`. Aurora DSQL bills all charges to the Region that originated the transaction.
 
+Aurora DSQL calculates the `MultiRegionWriteDPU` with the following formula:
+
+```sh
+MultiRegionWriteDPU = WriteDPU * number of other peer Regions
 ```
-MultiRegionWriteDPU = WriteDPU
-```
+
+For example, in a cluster with two peer Regions and a witness Region, a transaction that accrues 8 `WriteDPU` incurs an additional 8 `MultiRegionWriteDPU` for the other peer Region and no charge for the witness Region. In a three-Region cluster, the same transaction incurs an additional 16 `MultiRegionWriteDPU` (8 for each of the other two peer Regions).
+
+**Important**  
+All clusters in the multi-Region configuration incur a storage size charge. This also applies to clusters in **Pending Delete** state. For more information about the **Pending Delete** state, see the [Aurora DSQL cluster lifecycle](cluster-lifecycle.md#dsql-cluster-statuses.title) page.
 
 ## Point-in-time recovery billing
 <a name="billing-pitr"></a>
@@ -455,14 +489,17 @@ Aurora DSQL publishes usage metrics to Amazon CloudWatch, allowing you to monito
 
 **DPU metrics**  
 
-| CloudWatch metric | Description | Dimension | 
-| --- | --- | --- | 
-| WriteDPU | Write usage component | ClusterId | 
-| ReadDPU | Read usage component | ClusterId | 
-| ComputeDPU | Query processing component | ClusterId | 
-| MultiRegionWriteDPU | Multi-Region replication (multi-Region clusters only) | ClusterId | 
-| StreamDPU | CDC streaming (clusters with CDC enabled only) | ClusterId (all streams); ClusterId, StreamId (per stream) | 
-| TotalDPU | Sum of all DPU components | ClusterId | 
+| CloudWatch metric | Description | Dimension | Dimension by cluster version | 
+| --- | --- | --- | --- | 
+| WriteDPU | Write usage component | ClusterId | ClusterId, DSQLVersion | 
+| ReadDPU | Read usage component | ClusterId | ClusterId, DSQLVersion | 
+| ComputeDPU | Query processing component | ClusterId | ClusterId, DSQLVersion | 
+| MultiRegionWriteDPU | Multi-Region replication (multi-Region clusters only) | ClusterId | ClusterId, DSQLVersion | 
+| StreamDPU | CDC streaming (clusters with CDC enabled only) | ClusterId (all streams); ClusterId, StreamId (per stream) | None | 
+| AuditDPU | Audit logging (clusters with audit logging enabled only) | ClusterId | ClusterId, DSQLVersion | 
+| TotalDPU | Sum of all DPU components | ClusterId | None | 
+
+`DSQLVersion` is the name of the cluster version that ran the work. For more information, see [Metrics by cluster version](cloudwatch-monitoring.md#cluster-version-metrics).
 
 ### Viewing DPU metrics
 <a name="billing-viewing-dpu-metrics"></a>

@@ -92,7 +92,7 @@ The following table indicates which tables are supported and unsupported in Auro
 | `pg_subscription_rel` | No | 
 | `pg_tablespace` | No | 
 | `pg_transform` | No | 
-| `pg_trigger` | No | 
+| `pg_trigger` | Yes | 
 | `pg_ts_config` | Yes | 
 | `pg_ts_config_map` | Yes | 
 | `pg_ts_dict` | Yes | 

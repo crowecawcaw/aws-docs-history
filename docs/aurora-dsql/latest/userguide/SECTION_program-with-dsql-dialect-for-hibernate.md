@@ -249,7 +249,7 @@ public class DsqlExceptionOverride implements SQLExceptionOverride {
         String sqlState = sqlException.getSQLState();
         if (sqlState == null) return Override.CONTINUE_EVICT;
         // SQLSTATE 40001 = OCC conflict (OC000/OC001) — application retries the transaction; connection is healthy
-        // SQLSTATE 0Axxx = feature_not_supported — Aurora DSQL rejected an unsupported statement (for example, SAVEPOINT),
+        // SQLSTATE 0Axxx = feature_not_supported — Aurora DSQL rejected an unsupported statement (for example, CLUSTER),
         //   but the connection itself is healthy; evicting it would force an unnecessary reconnect
         if (sqlState.equals("40001") || sqlState.matches("0A\\d{3}")) {
             return Override.DO_NOT_EVICT;

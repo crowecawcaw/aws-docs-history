@@ -45,7 +45,7 @@ Aurora DSQL groups the runs of a statement by its normalized SQL text. Normaliza
 | aws.dsql.query.compute\_dpu | DPU | The compute DPUs that the statement used to process data, such as filtering, sorting, and joining. | 
 | aws.dsql.query.read\_dpu | DPU | The read DPUs that the statement used to read data from storage. | 
 | aws.dsql.query.write\_dpu | DPU | The write DPUs that the statement used to write data to storage, including secondary indexes. | 
-| aws.dsql.query.multi\_region\_write\_dpu | DPU | The write DPUs that the statement used in the peered Region of a multi-Region cluster. For a single-Region cluster, the value is 0. | 
+| aws.dsql.query.multi\_region\_write\_dpu | DPU | The write DPUs that the statement used in the other peer Regions of a multi-Region cluster. For a single-Region cluster, the value is 0. | 
 | aws.dsql.query.compute.time | Seconds | The time that the statement spent in the query processor, excluding the time spent on storage requests. | 
 | aws.dsql.query.storage.time | Seconds | The time that the statement spent on storage servers during read operations. | 
 | aws.dsql.query.scanned\_rows | Count | The estimated number of rows that the statement's storage scans visited. | 

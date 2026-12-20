@@ -55,7 +55,7 @@ You get access to Aurora DSQL through the network by using AWS-published API ope
 ## Data Protection in witness Regions
 <a name="witness-regions"></a>
 
-When you create a multi-Region cluster, a witness Region helps enable automated failure recovery by participating in synchronous replication of encrypted transactions. If a peered cluster becomes unavailable, the witness Region remains available to validate and process database writes, ensuring no loss of availability. 
+When you create a cluster that has two peer Regions and a witness Region, the witness Region participates in synchronous replication of encrypted transactions, which supports automated failure recovery. If a peered cluster becomes unavailable, the witness Region remains available to validate and process database writes, ensuring no loss of availability. 
 
 Each active peer Region makes a complete copy of your database data available to read and write via Aurora DSQL managed endpoints and the PostgreSQL wire protocol. Witness Regions store encrypted transaction log, do not store encryption keys, have no managed endpoints, and do not make data accessible to users.
 
@@ -66,7 +66,9 @@ Witness Regions protect and secure your data through these design features:
 + The witness Region focuses soley on write transaction logging and quorum functions. It can't read your data by design.
 + The witness Region operates without cluster connection endpoints or query processors. This prevents user database access.
 
-For more information on witness Regions, see [Configuring multi-Region clusters](configuring-multi-region-clusters.md).
+In a three-Region cluster, all three Regions are peer Regions. Each has an endpoint and a full copy of your data.
+
+For more information about multi-Region cluster topologies, including witness Regions, see [Multi-Region cluster topologies](multi-region-topologies.md).
 
 ## Data protection for ephemeral clusters
 <a name="data-protection-ephemeral-clusters"></a>

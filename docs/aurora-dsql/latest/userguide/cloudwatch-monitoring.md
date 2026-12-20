@@ -47,7 +47,8 @@ Aurora DSQL also publishes the following metrics under the AWS/Usage namespace. 
 | ReadDPU | Read Units | <cluster-id> | DPU | Approximates the read active-use component of your Aurora DSQL cluster DPU usage. | 
 | ComputeDPU | Compute Units | <cluster-id> | DPU | Approximates the compute active-use component of your Aurora DSQL cluster DPU usage. | 
 | StreamDPU | Stream Units | <cluster-id> | DPU | Applicable for clusters with CDC streams: Approximates the CDC streaming active-use component of your Aurora DSQL cluster DPU usage, summed across all streams on the cluster. | 
-| TotalDPU | Total Units | <cluster-id> | DPU | Approximates the total active-use component of your Aurora DSQL cluster DPU usage. This is the sum of the write, multi-Region write, read, compute, and stream components. Use the Sum statistic. | 
+| AuditDPU | Audit Units | <cluster-id> | DPU | Applicable for clusters with audit logging enabled: Approximates the audit logging active-use component of your Aurora DSQL cluster DPU usage. | 
+| TotalDPU | Total Units | <cluster-id> | DPU | Approximates the total active-use component of your Aurora DSQL cluster DPU usage. This is the sum of the write, multi-Region write, read, compute, stream, and audit components. Use the Sum statistic. | 
 
 ## CDC stream metrics
 <a name="cdc-stream-metrics"></a>
@@ -67,7 +68,7 @@ Aurora DSQL publishes the following metrics for change data capture (CDC) stream
 ## Audit logging metrics
 <a name="audit-logging-metrics"></a>
 
-Aurora DSQL publishes the following metrics for audit logging in the `AWS/AuroraDSQL` namespace. These metrics use the `ClusterId` dimension. Use the `Sum` statistic. For more information about monitoring audit logging, see [Monitoring audit logging](audit-logging-monitoring.md).
+Aurora DSQL publishes the following metrics for audit logging in the `AWS/AuroraDSQL` namespace. These metrics use the `ClusterId` dimension. `AuditLogMeteredBytes` and `AuditLogDeliveryNotConfigured` also publish with the `ClusterId` and `DSQLVersion` dimensions. For more information, see [Metrics by cluster version](#cluster-version-metrics). Use the `Sum` statistic. For more information about monitoring audit logging, see [Monitoring audit logging](audit-logging-monitoring.md).
 
 
 | CloudWatch metric name | Metric | Unit | Description | 
@@ -76,6 +77,97 @@ Aurora DSQL publishes the following metrics for audit logging in the `AWS/Aurora
 | AuditLogRecordsByCategory | Audit log records by category | none | The number of audit records that the cluster generated for each statement class. This metric also uses the Category dimension, whose value is the class of the records, such as READ, WRITE, or DDL. | 
 | AuditLogMeteredBytes | Audit log metered bytes | bytes | The number of audit record bytes that Aurora DSQL metered for billing. | 
 | AuditLogDeliveryNotConfigured | Audit log delivery not configured | none | The number of transactions that didn't generate audit records because audit log delivery isn't set up for the cluster. | 
+
+## Point-in-time recovery metrics
+<a name="pitr-metrics"></a>
+
+Aurora DSQL publishes the following metrics for point-in-time recovery (PITR) in the `AWS/AuroraDSQL` namespace. These metrics use the `ClusterId` dimension. For more information about point-in-time recovery, see [Point-in-time recovery for Amazon Aurora DSQL](point-in-time-recovery.md). For more information about how Aurora DSQL bills PITR storage and restores, see [Point-in-time recovery billing](billing-metering.md#billing-pitr).
+
+
+| CloudWatch metric name | Metric | Unit | Description | 
+| --- |--- |--- |--- |
+| PITRStorageBytes | PITR storage bytes | bytes | The PITR storage for the cluster: its cluster storage plus the incremental writes in its current recovery window. | 
+| PITRClusterStorageBytes | PITR cluster storage bytes | bytes | The cluster storage part of PITRStorageBytes. | 
+| PITRIncrementalStorageBytes | PITR incremental storage bytes | bytes | The incremental writes part of PITRStorageBytes: the writes in the cluster's current recovery window. | 
+| RestoreBytes | Restore bytes | bytes | The bytes of data in a cluster restored to a point in time. Aurora DSQL publishes this metric once, on the new cluster. | 
+
+## Metrics by cluster version
+<a name="cluster-version-metrics"></a>
+
+Aurora DSQL publishes some cluster metrics with two dimensions: `ClusterId` and `DSQLVersion`. The value of `DSQLVersion` is the name of the cluster version that handled the transaction or connection. For version names, see [Cluster versions in Aurora DSQL](cluster-versions.md).
+
+These metrics are most useful during an upgrade, when your cluster runs two versions at the same time. They show how your workload splits between the versions.
+
+Aurora DSQL also still publishes the same metrics with only the `ClusterId` dimension. Those metrics include all versions, so you can compare each version's share with the cluster total.
+
+The following metrics in the `AWS/AuroraDSQL` namespace have the `DSQLVersion` dimension.
+
+
+**Metrics with the DSQLVersion dimension**  
+
+| Metric group | Metrics with `DSQLVersion` | 
+| --- | --- | 
+| Transactions | TotalTransactions, ReadOnlyTransactions, OccConflicts, QueryTimeouts, CommitLatency, ComputeTime, BytesRead, BytesWritten | 
+| DPU | ReadDPU, WriteDPU, ComputeDPU, AuditDPU, MultiRegionWriteDPU (multi-Region clusters only) | 
+| Audit logging | AuditLogMeteredBytes, AuditLogDeliveryNotConfigured | 
+| Connections | ClusterConnectionCount, DbConnectCallCount, DbConnectAdminCallCount | 
+
+Only the metrics in [Metrics with the DSQLVersion dimension](#cluster-version-metrics-table) have the `DSQLVersion` dimension. Aurora DSQL publishes the following metrics at the cluster or stream level only:
++ `StreamDPU` and the other change data capture (CDC) stream metrics in [CDC stream metrics](#cdc-stream-metrics). Aurora DSQL records stream usage for the cluster, not for each version.
++ `TotalDPU` in [Usage metrics](#usage-metrics). This includes `StreamDPU`.
++ `ClusterStorageSize` in [Observability and performance](#observability-performance). All versions share the same stored data.
++ The metrics in [Point-in-time recovery metrics](#pitr-metrics). Aurora DSQL records recovery storage and restores for the cluster, not for each version.
++ `AuditLogRecordsGenerated` and `AuditLogRecordsByCategory` in [Audit logging metrics](#audit-logging-metrics). Aurora DSQL counts audit records for the cluster, not for each version.
+
+The three connection metrics in [Metrics with the DSQLVersion dimension](#cluster-version-metrics-table) count the same activity as connection metrics in the `AWS/Usage` namespace. For the `AWS/Usage` metrics, see [Observability and performance](#observability-performance). The following table maps each `AWS/Usage` metric to its `AWS/AuroraDSQL` name.
+
+
+**Connection metric names**  
+
+| `AWS/Usage` metric | `AWS/AuroraDSQL` metric with `DSQLVersion` | 
+| --- | --- | 
+| ResourceCount where Resource is ClusterConnectionCount | ClusterConnectionCount | 
+| CallCount where Resource is DbConnect | DbConnectCallCount | 
+| CallCount where Resource is DbConnectAdmin | DbConnectAdminCallCount | 
+
+To get the DPU usage of one version, add up the `Sum` statistic of that version's DPU metrics in [Metrics with the DSQLVersion dimension](#cluster-version-metrics-table). For the whole cluster, use `TotalDPU`. For what each DPU metric measures, see [Available DPU metrics](billing-metering.md#billing-available-dpu-metrics).
+
+For how these metrics change during an upgrade, see [Upgrade version metrics](version-upgrade.md#version-upgrade-monitor).
+
+**To view metrics by cluster version in the CloudWatch console**
+
+1. Open the [metrics page of the Amazon CloudWatch console](https://console.aws.amazon.com/cloudwatch/home#metricsV2).
+
+1. On the **Browse** tab, under **AWS namespaces**, choose **AuroraDSQL**, and then choose **ClusterId, DSQLVersion**.
+
+1. Search for your cluster ID, and then choose the metrics to graph. Each row is one metric for one version of one cluster.
+
+The following AWS CLI command gets the hourly transaction count for one version. In the command, replace {{your-cluster-id}}, {{version-name}}, {{start-time}}, and {{end-time}} with your own values.
+
+```bash
+aws cloudwatch get-metric-statistics \
+    --namespace AWS/AuroraDSQL \
+    --metric-name TotalTransactions \
+    --dimensions Name=ClusterId,Value={{your-cluster-id}} \
+        Name=DSQLVersion,Value={{version-name}} \
+    --statistics Sum \
+    --period 3600 \
+    --start-time {{start-time}} \
+    --end-time {{end-time}}
+```
+
+The command uses the following values:
+
+{{your-cluster-id}}  
+The ID of your cluster.
+
+{{version-name}}  
+The name of the cluster version, as shown in the **Cluster versions** section of the cluster details page.
+
+{{start-time}} and {{end-time}}  
+The time range, in ISO 8601 format in UTC, such as `2026-12-14T00:00:00Z`.
+
+For how to use these metrics during an upgrade, see [Upgrade version metrics](version-upgrade.md#version-upgrade-monitor).
 
 ## Setting DPU cost alarms
 <a name="dpu-cost-alarms"></a>

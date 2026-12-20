@@ -33,7 +33,7 @@ Aurora DSQL clusters provide the following benefits:
 + Automatic failure recovery
 + Data consistency across multiple AZs or Regions
 If an infrastructure component fails, Aurora DSQL automatically routes requests to healthy infrastructure without manual intervention. Aurora DSQL provides *atomicity, consistency, isolation, and durability (ACID) transactions* with strong consistency, snapshot isolation, atomicity, and cross-AZ and cross-Region durability.  
-Multi-Region peered clusters provide the same resilience and connectivity as single-Region clusters. But they improve availability by offering two Regional endpoints, one in each peered cluster Region. Both endpoints of a peered cluster present a single logical database. They are available for concurrent read and write operations, and provide strong data consistency. You can build applications that run in multiple Regions at the same time for performance and resilience—and know that readers always see the same data. You choose the two peer Regions and the witness Region.
+Multi-Region peered clusters provide the same resilience and connectivity as single-Region clusters. They provide a Regional endpoint in each peer Region. The endpoints of a multi-Region cluster present a single logical database. They are available for concurrent read and write operations, and provide strong data consistency. You can build applications that run in multiple Regions at the same time for performance and resilience—and know that readers always see the same data. You choose the peer Regions and, for a cluster that has a witness Region, the witness Region.
 
 **Compatibility with PostgreSQL**  
 The distributed database layer (compute) in Aurora DSQL is based on a current major version of PostgreSQL. You can connect to Aurora DSQL with familiar PostgreSQL drivers and tools, such as `psql`. Aurora DSQL is currently compatible with PostgreSQL version 16 and supports a wide range of PostgreSQL features, expressions, and data types. For more information about the supported SQL features, see [SQL feature compatibility in Aurora DSQL](working-with-postgresql-compatibility.md).
@@ -73,6 +73,8 @@ The following table shows the AWS Regions where Aurora DSQL is currently availab
 <a name="aurora-dsql-multi-region-availability"></a>
 
 You can create Aurora DSQL multi-Region clusters in the following AWS Regions. Choose any two of these Regions for your peer clusters, and any other Region from this list as the witness Region. The following lists group the Regions by geography.
+
+Three-Region clusters use the same AWS Region sets and considerations as other multi-Region clusters.
 
 #### North American Regions
 <a name="aurora-dsql-north-american-regions"></a>
