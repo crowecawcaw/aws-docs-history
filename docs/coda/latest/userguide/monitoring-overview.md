@@ -1,0 +1,15 @@
+
+
+# Monitoring IAM CODA
+
+Monitoring is an important part of maintaining the reliability, availability, and performance of AWS IAM Cross Organization Delegation and Access (IAM CODA) and your other AWS solutions. AWS provides the following monitoring tools to watch IAM CODA, report when something is wrong, and take automatic actions when appropriate:
++ With *Amazon CloudWatch*, you can monitor your AWS resources and the applications you run on AWS in real time. You can collect and track metrics, create customized dashboards, and set alarms that notify you or take actions when a specified metric reaches a threshold that you specify. For example, you can configure CloudWatch to track CPU usage or other metrics of your Amazon EC2 instances and automatically launch new instances when needed. For more information, see the [Amazon CloudWatch User Guide](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/). CloudWatch reports API usage metrics and quota usage metrics for IAM CODA in the `AWS/Usage` namespace. For more information, see [Monitoring IAM CODA usage with Amazon CloudWatch](monitoring-usage.md).
++ With *AWS CloudTrail*, you can capture API calls and related events for your AWS account and deliver the log files to an Amazon S3 bucket that you specify. You can identify which users and accounts called AWS, the source IP address from which the calls were made, and when the calls occurred. For more information, see the [AWS CloudTrail User Guide](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/). IAM CODA API calls are recorded in CloudTrail. Some calls are recorded in both the service provider account and the customer account. For more information, see [Logging IAM CODA API calls using AWS CloudTrail](logging-using-cloudtrail.md).
++ With *Amazon EventBridge*, a serverless event bus service, you can connect your applications with data from a variety of sources. You can receive real-time data from your own applications, software as a service (SaaS) applications, and AWS services, and route it to targets such as Lambda. With EventBridge, you can monitor events that happen in services and build event-driven architectures. For more information, see the [Amazon EventBridge User Guide](https://docs.aws.amazon.com/eventbridge/latest/userguide/). IAM CODA publishes events for delegations, capability grants, and linked accounts to EventBridge. For more information, see [Monitoring IAM CODA events in Amazon EventBridge](monitoring-events.md).
++ *AWS User Notifications* delivers notifications for IAM CODA events to channels such as email. For more information, see the [AWS User Notifications User Guide](https://docs.aws.amazon.com/notifications/latest/userguide/what-is-service.html).
+
+**Topics**
++ [Monitoring IAM CODA events in Amazon EventBridge](monitoring-events.md)
++ [Receiving notifications for IAM CODA events](monitoring-notifications.md)
++ [Logging IAM CODA API calls using AWS CloudTrail](logging-using-cloudtrail.md)
++ [Monitoring IAM CODA usage with Amazon CloudWatch](monitoring-usage.md)
