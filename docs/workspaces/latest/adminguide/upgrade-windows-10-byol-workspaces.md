@@ -7,6 +7,10 @@ On your Windows Bring Your Own License (BYOL) WorkSpaces, you can upgrade to a n
 The in-place upgrade process applies only to Windows 10 and 11 BYOL WorkSpaces.
 
 **Important**  
+For Windows 11 24H2 and later, use Microsoft-supported upgrade methods. The in-place upgrade process described on this page is optional for these versions.  
+If you have issues when you upgrade by using Microsoft-supported methods, contact Microsoft Support.
+
+**Important**  
 Do not run Sysprep on an upgraded WorkSpace. If you do so, an error that prevents Sysprep from finishing might occur. If you plan to run Sysprep, do so only on a WorkSpace that hasn't been upgraded.
 
 **Note**  

@@ -41,7 +41,7 @@ The migration process takes up to one hour per WorkSpace. When you initiate the 
 + You can migrate BYOL WorkSpaces only to other BYOL bundles. To migrate a BYOL WorkSpace from PCoIP to DCV, you must first create a BYOL bundle with the DCV protocol. You can then migrate your PCoIP BYOL WorkSpaces to that DCV BYOL bundle. 
 + You cannot migrate a WorkSpace to a PCoIP bundle if you previously changed its protocol from PCoIP to DCV by using the Modify protocols feature. For more information, see [Modify protocols](modify-workspaces.md#modify_protocols).
 + You cannot migrate a WorkSpace created from public or custom bundles to a BYOL bundle.
-+ DCV Protocol supports Graphics.g7, Graphics.g6, Graphics.g4dn, and GraphicsPro.g4dn bundles on Windows. On Ubuntu, only Graphics.g4dn and GraphicsPro.g4dn are available.
++ DCV Protocol supports Graphics.g7, Graphics.g6, Graphics.g4dn, and GraphicsPro.g4dn bundles on Windows. On Ubuntu, Graphics.g7 (22.04 and 26.04), Graphics.g4dn, and GraphicsPro.g4dn are available.
 + PCoIP Protocol supports Graphics.g4dn and GraphicsPro.g4dn bundles on Windows only.
 + For information about migrating Linux WorkSpaces, see [Migrate a Linux WorkSpace to a different operating system](migrate-linux-workspaces.md).
 + In AWS Regions that support more than one language, you can migrate WorkSpaces between language bundles.

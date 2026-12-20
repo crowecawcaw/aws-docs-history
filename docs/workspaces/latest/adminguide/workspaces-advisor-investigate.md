@@ -49,6 +49,6 @@ If WorkSpaces Advisor cannot identify your issue, it tells you the issue needs a
 
 ## Get additional help with AWS assistant
 <a name="workspaces-advisor-additional-help"></a>
-+ **Chat with WorkSpaces Advisor** — Choose **Chat with WorkSpaces Advisor** on the issue details page to ask follow-up questions through AWS Console chat. The chat session automatically includes the full context of the issue.
-+ **Create a support case** — Choose **Create support case** to contact AWS Support. The support case is pre-populated with the investigation context.
++ **Chat with WorkSpaces Advisor** – Choose **Chat with WorkSpaces Advisor** on the issue details page to ask follow-up questions through AWS Console chat. The chat session automatically includes the full context of the issue.
++ **Create a support case** – Choose **Create support case** to contact AWS Support. The support case is pre-populated with the investigation context.
 + In both cases you will need [permissions to use AWS assistant](https://docs.aws.amazon.com/assistant/latest/userguide/getting-started.html#permissions-overview) in the console. For more information about using the AWS assistant, see [Using AWS assistant](https://docs.aws.amazon.com/assistant/latest/userguide/using-assistant.html).

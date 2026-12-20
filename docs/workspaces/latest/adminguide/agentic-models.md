@@ -10,7 +10,9 @@ The agent on a WorkSpace uses foundation models from Amazon Bedrock. You choose 
 ## How model access works
 <a name="agentic-models-how-access-works"></a>
 
-You control model access at three levels. Each level is a subset of the preceding level.
+You control model access at three levels. Each level is a subset of the preceding level. 
+
+The following table describes each level and who sets it:
 
 
 | Level | What it is | Who sets it | 
@@ -25,6 +27,8 @@ The agent can use a model only if the model is in the WorkSpace's list and is st
 <a name="agentic-models-supported"></a>
 
 During preview, agent-ready WorkSpaces support the following models in US East (Ohio).
+
+The following table lists each supported model and its model ID:
 
 
 | Model | Model ID | 
@@ -48,9 +52,9 @@ Model requests leave the WorkSpace through an endpoint that WorkSpaces manages, 
 
 Before you allow models, check the following:
 + Complete account setup in US East (Ohio). For more information about account setup, see [Prerequisites for agent-ready WorkSpaces](agentic-prerequisites.md).
-+ Make sure that your account can use the models in Amazon Bedrock. Anthropic models require a one-time use case submission for your account. If a model is sold through AWS Marketplace, someone in your account with AWS Marketplace permissions must enable it once. Model requests from WorkSpaces can't do this for you. For more information about model access, see [Access Amazon Bedrock foundation models](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html) in the *Amazon Bedrock User Guide*.
-+ If you use service control policies (SCPs), don't deny the Amazon Bedrock actions that the `AgenticWorkspacesInferenceRole` role uses in US East (N. Virginia), US East (Ohio), or US West (Oregon). For the list of actions, see [Prerequisites for agent-ready WorkSpaces](agentic-prerequisites.md). If any of these actions or Regions is denied, model requests fail.
-+ Model requests count against the Amazon Bedrock quotas of your account, such as tokens per minute. To request a higher quota, use Service Quotas.
++ Verify that your account can use the models in Amazon Bedrock. Anthropic models require a one-time use case submission for your account. If a model is sold through AWS Marketplace, someone in your account with AWS Marketplace permissions must enable it once. Model requests from WorkSpaces can't do this for you. For more information about model access, see [Access Amazon Bedrock foundation models](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html) in the *Amazon Bedrock User Guide*.
++ Review your service control policies (SCPs) to make sure they don't deny the Amazon Bedrock actions that the `AgenticWorkspacesInferenceRole` role uses in US East (N. Virginia), US East (Ohio), or US West (Oregon). For the list of actions, see [Prerequisites for agent-ready WorkSpaces](agentic-prerequisites.md). If any of these actions or Regions is denied, model requests fail.
++ Check that your Amazon Bedrock account quotas (such as tokens per minute) are high enough for your model usage. To request a higher quota, use Service Quotas.
 
 ## Allow models for your account
 <a name="agentic-models-allow-for-account"></a>

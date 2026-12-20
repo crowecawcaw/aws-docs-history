@@ -137,6 +137,8 @@ CloudWatch Logs doesn't edit key policies. This is the one policy you add yourse
 
 You configure delivery with the CloudWatch Logs delivery APIs, not a WorkSpaces API.
 
+**To configure log delivery**
+
 1. Create a delivery source with the `PutDeliverySource` CloudWatch Logs API operation. Give the delivery source a name and for `resourceArn`, specify the ARN of your account resource, `arn:aws:workspaces:us-east-2:<account-id>:account/<account-id>`. For `logType`, specify `AGENTIC_WS_USAGE_LOGS`.
 
    ```bash
@@ -205,7 +207,12 @@ Each destination receives the same OpenTelemetry Protocol (OTLP) record, one per
 ## Verify log delivery
 <a name="agentic-monitoring-verify"></a>
 
-Records arrive within about 5 minutes of agent activity. In CloudWatch Logs, look for the log stream `agentic_ws_usage_logs/`. In S3, objects arrive under `AWSLogs/aws-account-id=<account-id>/workspaces/region=us-east-2/year=.../hour=.../`, in files named `<...>_agentic_ws_usage_logs_<...>.log.gz`. For Firehose, check the stream's `IncomingRecords` metric, then its destination. No records appear until an agent in the account makes an inference request.
+Records arrive within about 5 minutes of agent activity. No records appear until an agent in the account makes an inference request.
+
+To verify log delivery, do one of the following:
++ In CloudWatch Logs, look for the log stream `agentic_ws_usage_logs/`.
++ In S3, look under `AWSLogs/aws-account-id=<account-id>/workspaces/region=us-east-2/year=.../hour=.../`, in files named `<...>_agentic_ws_usage_logs_<...>.log.gz`.
++ For Firehose, check the stream's `IncomingRecords` metric, then its destination.
 
 ## Log schema and format
 <a name="agentic-monitoring-schema"></a>
@@ -371,10 +378,16 @@ fields `attrs.aws.workspaces.outcome.stringValue` as outcome,
 | sort requests desc
 ```
 
-## Stop delivery
+## Stop log delivery
 <a name="agentic-monitoring-stop"></a>
 
-Deleting a delivery stops log delivery. Delete each delivery by running `aws logs delete-delivery --id delivery-id`. Then delete the delivery source and the delivery destinations.
+Deleting a delivery stops log delivery. 
+
+**To stop log delivery**
+
+1. Delete each delivery by running `aws logs delete-delivery --id delivery-id`.
+
+1.  Delete the delivery source and the delivery destinations.
 
 ## Security considerations
 <a name="agentic-monitoring-security"></a>

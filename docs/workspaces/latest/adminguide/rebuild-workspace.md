@@ -6,9 +6,9 @@ Rebuilding a WorkSpace recreates the root volume of the most recent image of the
 
 Rebuilding a WorkSpace causes the following to occur:
 + The root volume (for Microsoft Windows, drive C; for Linux, /) is refreshed with the most recent image of the bundle that the WorkSpace was created from. Any applications that were installed, or system settings that were changed after the WorkSpace was created, are lost.
-+ The user volume (for Microsoft Windows, the D drive; for Linux, /home) is recreated from the most recent snapshot. The current contents of the user volume are overwritten.
++ The user volume (for Microsoft Windows, the D drive; for Linux, /home) is recreated from the snapshot you select. The current contents of the user volume are overwritten.
 
-  Automatic snapshots for use when rebuilding a WorkSpace are scheduled every 12 hours. These snapshots of the user volume are taken regardless of the health of the WorkSpace. When you choose **Actions**, **Rebuild / Restore WorkSpace**, the date and time of the most recent snapshot is shown.
+  Automatic snapshots for use when rebuilding a WorkSpace are scheduled every 12 hours. These snapshots of the user volume are taken regardless of the health of the WorkSpace. When you choose **Actions**, **Rebuild / Restore WorkSpace**, the console lists 10 snapshots from the past 5 days. Every listed snapshot can be used for rebuild.
 
   When you rebuild a WorkSpace, new snapshots are also taken soon after the rebuild is finished (often within 30 minutes).
 + The primary elastic network interface is recreated. The WorkSpace receives a new private IP address and a new hostname. For WorkSpaces joined to Active Directory, the new hostname corresponds to a new computer object in the directory.

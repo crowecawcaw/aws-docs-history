@@ -10,15 +10,25 @@ With Model Context Protocol (MCP) connectors, the agent can use services such as
 ## Available connectors
 <a name="agentic-connectors-available"></a>
 
-During preview, the following connectors are available in the US East (Ohio) Region.
+During preview, the following connectors are available in the US East (Ohio) Region:
 
 
-| Connector | Connector ID | What the agent can do | Requirements for the service | 
+| Connector | Connector ID | Agent capabilities | Service requirements | 
 | --- | --- | --- | --- | 
 | Asana | wsacn-asana | Work with tasks, projects, and comments. | If your Asana organization restricts third-party apps, an Asana admin must allow the app. | 
 | GitHub | wsacn-github | Work with repositories, issues, pull requests, and GitHub Actions. The connector requests the repo and read:org scopes, which include read and write access to the user's private repositories. | GitHub.com accounts only. GitHub Enterprise Server and GitHub Enterprise Cloud with data residency (GHE.com) aren't supported. If your organization restricts OAuth app access, an organization owner must approve the app. Otherwise, users can't reach the organization's repositories. If your organization uses SAML single sign-on (SSO), users must have an active SSO session. | 
 
-Each connector offers a set of the service's tools that AWS selects. To see the tools, choose the connector on the **MCP Connectors** page, and then check **Tool access**. To use the API, call `BatchGetAgenticConnector` and check `AllowedTools`.
+Each connector offers a set of the service's tools that AWS selects.
+
+
+
+**To see a connector's tools in the console**
+
+1. On the **MCP Connectors** page, choose the connector.
+
+1. Check **Tool access**.
+
+To see the tools with the API, call `BatchGetAgenticConnector` and check `AllowedTools`.
 
 ## How connectors work
 <a name="agentic-connectors-how"></a>
@@ -53,6 +63,9 @@ Before you activate a connector, do the following:
 
 Activate a connector to make it available to the persona configurations and WorkSpaces in your account.
 
+### Activate a connector in the console
+<a name="agentic-connectors-activate-console"></a>
+
 **To activate a connector**
 
 1. Open the [MCP Connectors page](https://console.aws.amazon.com/workspaces/v2/g/agentic-catalog/mcp-connectors?region=us-east-2) of the Agentic Catalog in the Amazon WorkSpaces console.
@@ -63,6 +76,9 @@ Activate a connector to make it available to the persona configurations and Work
 
 1. Check the connector's status until the connector is active. This usually takes less than a minute. If activation fails, see [Connector status](#agentic-connectors-status).
 
+### Activate a connector with the API
+<a name="agentic-connectors-activate-api"></a>
+
 To activate a connector by using the API, call `UpdateAgenticConnectorActivationStatus` with `ActivationStatus` set to `ACTIVATED`. Activation is asynchronous. Call `ListAgenticConnectors` or `BatchGetAgenticConnector` until the status changes from `PENDING` to `ACTIVATED`.
 
 ## Add connectors to persona configurations and WorkSpaces
@@ -71,6 +87,15 @@ To activate a connector by using the API, call `UpdateAgenticConnectorActivation
 After you activate a connector, add it to the persona configurations that need it. The console shows only activated connectors. For more information about persona configurations, see [Create a persona configuration](agentic-personas.md#agentic-personas-create).
 
 You can't change a persona configuration after you create it. To change the connectors of an existing WorkSpace, use the WorkSpaces console or the API.
+
+You can add only connectors that are activated for your account. Otherwise, the request fails with the message "These connectors are not activated for your account: connector-ids. Activate them with `UpdateAgenticConnectorActivationStatus`, and then try again."
+
+Changes reach a running WorkSpace without a restart. The gateway applies a change within about a minute, and the agent's list of connectors follows within about 10 minutes. After you remove a connector, the agent's requests to it fail within about a minute, even during a task. For when other changes take effect, see [When changes take effect](agentic-personas.md#agentic-personas-when-changes).
+
+To block a connector for a WorkSpace, remove the connector from the WorkSpace. For the policy settings that control which tools the agent can use, see [Security policies](agentic-security-policies.md).
+
+### Change connectors in the console
+<a name="agentic-connectors-add-console"></a>
 
 **To change the connectors of a WorkSpace**
 
@@ -82,20 +107,13 @@ You can't change a persona configuration after you create it. To change the conn
 
 1. Choose **Save**.
 
-To change the connectors by using the API, use the following operations.
+### Change connectors with the API
+<a name="agentic-connectors-add-api"></a>
 
-
-| Task | API operation | 
-| --- | --- | 
-| Add connectors to a WorkSpace | AssociateWorkspaceAgenticConnectors | 
-| Remove connectors from a WorkSpace | DisassociateWorkspaceAgenticConnectors | 
-| View the connectors of a WorkSpace | GetAgenticWorkspaceConfiguration | 
-
-You can add only connectors that are activated for your account. Otherwise, the request fails with the message "These connectors are not activated for your account: connector-ids. Activate them with `UpdateAgenticConnectorActivationStatus`, and then try again."
-
-Changes reach a running WorkSpace without a restart. The gateway applies a change within about a minute, and the agent's list of connectors follows within about 10 minutes. After you remove a connector, the agent's requests to it fail within about a minute, even during a task. For when other changes take effect, see [When changes take effect](agentic-personas.md#agentic-personas-when-changes).
-
-To block a connector for a WorkSpace, remove the connector from the WorkSpace. For the policy settings that control which tools the agent can use, see [Security policies](agentic-security-policies.md).
+To add, remove, or view the connectors of a WorkSpace by using the API, use the following operations:
++ To add connectors to a WorkSpace, call `AssociateWorkspaceAgenticConnectors`.
++ To remove connectors from a WorkSpace, call `DisassociateWorkspaceAgenticConnectors`.
++ To view the connectors of a WorkSpace, call `GetAgenticWorkspaceConfiguration`.
 
 ## How users sign in
 <a name="agentic-connectors-sign-in"></a>
@@ -132,7 +150,14 @@ When this setting is `true`, MCP servers that users add don't load, and managed 
 
 Deactivate a connector to stop all WorkSpaces in your account from using it.
 
-**To deactivate a connector**
+You can deactivate a connector while persona configurations and WorkSpaces use it. When you do:
++ Existing WorkSpaces can't use the connector after about a minute, and it leaves the agent's list of connectors within about 10 minutes. If you activate the connector again, those WorkSpaces get it back.
++ You can no longer use persona configurations that include the connector to create WorkSpaces. Create a new persona configuration without the connector, or activate the connector again.
+
+### Deactivate in the console
+<a name="agentic-connectors-deactivate-console"></a>
+
+**To deactivate a connector in the console**
 
 1. On the **MCP Connectors** page of the **Agentic Catalog**, choose the connector.
 
@@ -140,11 +165,10 @@ Deactivate a connector to stop all WorkSpaces in your account from using it.
 
 1. In the confirmation dialog box, choose **Deactivate**.
 
-To deactivate a connector by using the API, call `UpdateAgenticConnectorActivationStatus` with `ActivationStatus` set to `DEACTIVATED`.
+### Deactivate with the API
+<a name="agentic-connectors-deactivate-api"></a>
 
-You can deactivate a connector while persona configurations and WorkSpaces use it. When you do:
-+ Existing WorkSpaces can't use the connector after about a minute, and it leaves the agent's list of connectors within about 10 minutes. If you activate the connector again, those WorkSpaces get it back.
-+ You can no longer use persona configurations that include the connector to create WorkSpaces. Create a new persona configuration without the connector, or activate the connector again.
+To deactivate a connector by using the API, call `UpdateAgenticConnectorActivationStatus` with `ActivationStatus` set to `DEACTIVATED`.
 
 ## Connector status
 <a name="agentic-connectors-status"></a>
@@ -152,7 +176,7 @@ You can deactivate a connector while persona configurations and WorkSpaces use i
 `ListAgenticConnectors` and `BatchGetAgenticConnector` return one of the following values in `ActivationStatus`.
 
 
-| Status | Meaning | What to do | 
+| Status | Meaning | Recommended action | 
 | --- | --- | --- | 
 | ACTIVATED | The connector is active, and you can add it to persona configurations and WorkSpaces. | Nothing. | 
 | DEACTIVATED | The connector isn't active for your account. | Activate it to use it. | 

@@ -21,7 +21,7 @@ The following table lists each symptom and the section that covers it.
 ## Before you begin
 <a name="agentic-ts-before-you-begin"></a>
 
-Collect these. Support asks for them first.
+Collect the following information, which AWS Support asks for first:
 + The WorkSpace ID and the Region (US East (Ohio)).
 + The ID of the persona configuration that the WorkSpace was created from, and the output of `GetAgenticWorkspaceConfiguration` for the WorkSpace.
 + For account or connector problems, the output of `GetAgenticAccountSetup` and the connector ID.
@@ -173,7 +173,7 @@ First decide which situation you're in.
 
 <table>
 <thead>
-  <tr><th>Status or ErrorCode</th><th>What to do</th></tr>
+  <tr><th>Status or ErrorCode</th><th>Recommended action</th></tr>
 </thead>
 <tbody>
   <tr><td><code>PENDING</code></td><td>The agent is starting, installing, updating, or applying a change. Wait, and then check again.</td></tr>

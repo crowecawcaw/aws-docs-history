@@ -138,6 +138,8 @@ Deliver one document with the summary and the formula appendix.
 
 ## Best practices for writing contexts
 <a name="agentic-contexts-best-practices"></a>
+
+Follow these practices when you write contexts:
 + Say when to use it. Start skills and workflows with when they apply. The agent uses the description to decide whether a skill fits the task.
 + Keep each context focused. One standard or one task per file is easier to reuse across persona configurations.
 + Write rules the agent can follow. Use specific, checkable rules ("cite a file and line number") instead of general goals ("be thorough").

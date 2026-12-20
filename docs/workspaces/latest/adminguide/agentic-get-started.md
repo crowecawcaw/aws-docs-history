@@ -38,7 +38,7 @@ Account setup prepares agent-ready WorkSpaces for your account in the Region. It
 ## Step 2: Create a persona configuration
 <a name="agentic-get-started-step2"></a>
 
-A persona configuration combines the models, Model Context Protocol (MCP) connectors, contexts, and policies for a type of user. You can start from a starter kit or create each resource yourself.
+A persona configuration combines the models, Model Context Protocol (MCP) connectors, contexts, and policies for a type of user. You can create one in two ways: start from a starter kit, which sets up the resources for you (recommended), or create each resource yourself.
 
 ### Option A: Start from a starter kit (recommended)
 <a name="agentic-get-started-starter-kit"></a>
@@ -60,7 +60,13 @@ The contexts and policies that the starter kit contains belong to you. You can r
 ### Option B: Create the resources yourself
 <a name="agentic-get-started-create-resources"></a>
 
-Create the resources in this order, and then create the persona configuration.
+Create the resources in this order, and then create the persona configuration:
+
+1. Allowed models
+
+1. MCP connectors
+
+1. Policy
 
 **To allow models for your account**
 
@@ -80,7 +86,9 @@ Each WorkSpace can use one OS policy and one Agent Harness policy. If you don't 
 
 1. In the Agentic Catalog, under **Policies**, choose **Create policy**.
 
-1. Choose the policy type: **OS** (Windows enforces this policy; it controls whether the agent can reach the internet, and which folders the agent can't access, can only read, and can change) or **Agent Harness** (the agent enforces this policy; it controls tools, approval behavior, and working folders).
+1. Choose the policy type: 
+   + **OS** – Windows enforces this policy; it controls whether the agent can reach the internet, and which folders the agent can't access, can only read, and can change.
+   + **Agent Harness** – The agent enforces this policy; it controls tools, approval behavior, and working folders.
 
 1. For **Name**, enter a name that is unique among policies of that type in your account.
 
@@ -179,7 +187,7 @@ If you created new users, WorkSpaces sends each user an invitation email. If the
 ## Step 4: Connect to the WorkSpace
 <a name="agentic-get-started-step4"></a>
 
-The user completes these steps.
+Your users complete these steps to connect to their agent-ready WorkSpace.
 
 **To connect to the WorkSpace**
 

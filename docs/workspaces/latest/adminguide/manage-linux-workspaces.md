@@ -22,6 +22,7 @@ Amazon Linux 2 WorkSpaces use a different technology stack and are documented se
 + [Enable or disable time zone redirection](#linux_dcv_time_zone)
 + [Enable or disable printer redirection](#linux_printer)
 + [Enable or disable disconnect session on screen lock](#linux_screenlock)
++ [Enable or disable extensions](#linux_extensions)
 + [Grant SSH access to Linux WorkSpaces administrators](#linux_ssh_access)
 + [Override the default shell](#linux_shell_override)
 + [Use smart cards for authentication on Linux WorkSpaces](#linux_smart_cards)
@@ -65,6 +66,8 @@ The behavior of DCV is controlled by configuration settings in the `wsp.conf` fi
 **Note**  
 If you make incorrect or unsupported changes to the `wsp.conf` file, policies may not be applied to newly established connections to your WorkSpace.
 
+Enclose each value in double quotation marks, for example `clipboard = "disabled"`. Values without quotation marks aren't applied.
+
 The following sections describe how to enable or disable certain features.
 
 ## Enable or disable clipboard redirection
@@ -83,18 +86,18 @@ By default, WorkSpaces supports clipboard redirection. Use the DCV configuration
 1. Add the following line to the end of the `[policies]` group.
 
    ```
-   clipboard = {{X}}
+   clipboard = "{{X}}"
    ```
 
    Where the possible values for {{X}} are:
 
-   **enabled** — Clipboard redirection is enabled in both directions (default)
+   `enabled` — Clipboard redirection is enabled in both directions (default).
 
-   **disabled** — Clipboard redirection is disabled in both directions
+   `disabled` — Clipboard redirection is disabled in both directions.
 
-   **paste-only** — Clipboard redirection is enabled and only allows you to copy contents from the local client device and paste it to the remote host desktop
+   `paste-only` — Clipboard redirection is enabled and only allows you to copy contents from the local client device and paste it to the remote host desktop.
 
-   **copy-only** — Clipboard redirection is enabled and only allows you to copy contents from the remote host desktop and paste it to the local client device
+   `copy-only` — Clipboard redirection is enabled and only allows you to copy contents from the remote host desktop and paste it to the local client device.
 
 ## Enable or disable audio-in redirection
 <a name="linux_audio_in"></a>
@@ -112,14 +115,14 @@ By default, WorkSpaces supports audio-in redirection. Use the DCV configuration 
 1. Add the following line to the end of the `[policies]` group.
 
    ```
-   audio-in = {{X}}
+   audio-in = "{{X}}"
    ```
 
    Where the possible values for {{X}} are:
 
-   **enabled** — Audio-in redirection is enabled (default)
+   `enabled` — Audio-in redirection is enabled (default).
 
-   **disabled** — Audio-in redirection is disabled
+   `disabled` — Audio-in redirection is disabled.
 
 ## Enable or disable video-in redirection
 <a name="linux_video_in"></a>
@@ -140,14 +143,14 @@ Video-in redirection is not supported on Red Hat Enterprise Linux WorkSpaces. Th
 1. Add the following line to the end of the `[policies]` group.
 
    ```
-   video-in = {{X}}
+   video-in = "{{X}}"
    ```
 
    Where the possible values for {{X}} are:
 
-   **enabled** — Video-in redirection is enabled (default)
+   `enabled` — Video-in redirection is enabled (default).
 
-   **disabled** — Video-in redirection is disabled
+   `disabled` — Video-in redirection is disabled.
 
 ## Enable or disable time zone redirection
 <a name="linux_dcv_time_zone"></a>
@@ -170,14 +173,14 @@ Use the DCV configuration file to configure this feature, if needed.
 1. Add the following line to the end of the `[policies]` group.
 
    ```
-   timezone-redirection = {{X}}
+   timezone-redirection = "{{X}}"
    ```
 
    Where the possible values for {{X}} are:
 
-   **enabled** — Time zone redirection is enabled (default)
+   `enabled` — Time zone redirection is enabled (default).
 
-   **disabled** — Time zone redirection is disabled
+   `disabled` — Time zone redirection is disabled.
 
 ## Enable or disable printer redirection
 <a name="linux_printer"></a>
@@ -195,14 +198,14 @@ By default, WorkSpaces supports printer redirection. Use the DCV configuration f
 1. Add the following line to the end of the `[policies]` group.
 
    ```
-   remote-printing = {{X}}
+   remote-printing = "{{X}}"
    ```
 
    Where the possible values for {{X}} are:
 
-   **enabled** — Printer redirection is enabled (default)
+   `enabled` — Printer redirection is enabled (default).
 
-   **disabled** — Printer redirection is disabled
+   `disabled` — Printer redirection is disabled.
 
 ## Enable or disable disconnect session on screen lock
 <a name="linux_screenlock"></a>
@@ -222,14 +225,43 @@ By default, WorkSpaces doesn't support disconnecting session on screen lock. Use
 1. Add the following line to the end of the `[policies]` group.
 
    ```
-   disconnect-on-lock = {{X}}
+   disconnect-on-lock = "{{X}}"
    ```
 
    Where the possible values for {{X}} are:
 
-   **enabled** — Disconnect on screen lock is enabled
+   `enabled` — Disconnect on screen lock is enabled.
 
-   **disabled** — Disconnect on screen lock is disabled (default)
+   `disabled` — Disconnect on screen lock is disabled (default).
+
+## Enable or disable extensions
+<a name="linux_extensions"></a>
+
+By default, WorkSpaces doesn't support DCV extensions. To use extensions built with the DCV Extension SDK on Linux WorkSpaces, enable them in the DCV configuration file. For more information, see [Amazon DCV Extension SDK for WorkSpaces](extension-sdk.md).
+
+**To enable or disable extensions for Linux WorkSpaces**
+
+1. Open the `wsp.conf` file in an editor with elevated rights by using the following command.
+
+   ```
+   [domain\username@workspace-id ~]$ sudo vi /etc/wsp/wsp.conf
+   ```
+
+1. Add the following line to the end of the `[policies]` group.
+
+   ```
+   extensions = "{{X}}"
+   ```
+
+   Where the possible values for {{X}} are:
+
+   `enabled` — Extensions are enabled for both the server and the client.
+
+   `server-only` — Extensions are enabled for the server only.
+
+   `client-only` — Extensions are enabled for the client only.
+
+   `disabled` — Extensions are disabled (default).
 
 ## Grant SSH access to Linux WorkSpaces administrators
 <a name="linux_ssh_access"></a>

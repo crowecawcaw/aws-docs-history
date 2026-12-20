@@ -22,6 +22,9 @@ The following table lists the requirements for agent-ready WorkSpaces during pre
 
 For more information about directories, see [Manage directories for WorkSpaces Personal](manage-workspaces-directory.md).
 
+## Enabling web access for your directory
+<a name="agentic-prereq-enable-web-access"></a>
+
 **To enable web access for your directory**
 
 1. Open the Amazon WorkSpaces console.
@@ -67,7 +70,7 @@ The following example policy grants the permissions to set up your account. Repl
         "iam:GetRole",
         "iam:PutRolePolicy"
       ],
-      "Resource": "arn:aws:iam::111122223333:role/AgenticWorkspacesInferenceRole"
+      "Resource": "arn:aws:iam::{{111122223333}}:role/AgenticWorkspacesInferenceRole"
     },
     {
       "Sid": "ModelAvailability",
@@ -97,7 +100,9 @@ AWS bills your AWS account for model usage.
 
 WorkSpaces uses the `AgenticWorkspacesInferenceRole` role in your account to call Amazon Bedrock for the agent. The role must have this exact name. When WorkSpaces assumes the role, it creates a short-term Amazon Bedrock API key that has the role's permissions and expires with the session. The WorkSpace doesn't store model credentials.
 
-Account setup creates the role for you with the following policies.
+Account setup creates the role for you with a trust policy and a permissions policy, described in the following sections.
+
+
 
 ### Trust policy
 <a name="agentic-prerequisites-trust-policy"></a>
@@ -201,8 +206,10 @@ Complete account setup once in each Region. You can't configure models or connec
 ## Account setup status
 <a name="agentic-prerequisites-status"></a>
 
+The following table lists the account setup statuses, what each one means, and the recommended action:
 
-| Console status | API value | Meaning | What to do | 
+
+| Console status | API value | Meaning | Recommended action | 
 | --- | --- | --- | --- | 
 | Not set up | NOT\_SET\_UP | Account setup hasn't run in this Region. | Set up your account. | 
 | Setting up | SETTING\_UP | Setup is in progress. | Wait, and then check again. | 

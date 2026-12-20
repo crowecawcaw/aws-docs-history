@@ -136,7 +136,7 @@ Agent Harness policy:
 }
 ```
 
-## Create and delete policies
+## Manage policies
 <a name="agentic-create-delete-policies"></a>
 
 Create  
@@ -146,7 +146,10 @@ Apply
 Choose the policies when you create a persona configuration. To change the policy of an existing WorkSpace, use `AssociateWorkspaceEnforcedPolicy` or `AssociateAgentEnforcedPolicy`. Each WorkSpace has exactly one policy of each type.
 
 Change  
-You can't edit a policy. Create a new policy with a new name, associate your WorkSpaces with it, and then delete the old one. You can't delete a policy that a WorkSpace or persona configuration uses.
+You can't edit a policy. Create a new policy with a new name, associate your WorkSpaces with it, and then delete the old one. 
 
-If a policy is rejected  
-For example, because of a misspelled setting name, none of it is applied and the WorkSpace keeps its previous policy.
+Delete  
+You can't delete a policy that a WorkSpace or persona configuration uses.
+
+**Note**  
+If a policy is rejected, for example because of a misspelled setting name, none of it is applied and the WorkSpace keeps its previous policy.

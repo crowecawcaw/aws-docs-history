@@ -42,6 +42,8 @@ In self-managed mode, the WorkSpaces gateway, the OS policy, and the Agent Harne
 ## What the agent can and can't access
 <a name="agentic-security-access"></a>
 
+This section describes what the agent can and can't access on the WorkSpace by default, and how your policies change that access: files, network, the desktop and clipboard, the user's programs and administrator rights, and network identity.
+
 ### Files
 <a name="agentic-security-access-files"></a>
 
@@ -190,7 +192,7 @@ Keep in mind:
 The following table lists limits of the controls, and what to do about each.
 
 
-| Limitation | What to do | 
+| Limitation | Recommended action | 
 | --- | --- | 
 | A file or subfolder inside a denied folder that doesn't inherit the folder's permissions keeps its own permissions. If those allow all users (such as Users, Everyone, or Authenticated Users), the agent can read it. | Keep secrets in files that only the user can read. Inside denied folders, keep inheritance turned on, and fix files that allow all users. | 
 | A file moved into a denied folder from elsewhere on the same drive keeps its old permissions, and can stay readable to the agent. | Copy the file instead of moving it, or run icacls {{file}} /reset after the move. | 

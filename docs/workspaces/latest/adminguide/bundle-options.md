@@ -154,7 +154,7 @@ The Graphics G7 WorkSpace bundle is well-suited for the following use cases:
 Graphics WorkSpaces on Ubuntu Linux include graphics driver resiliency, which restores the GPU driver automatically. If an operating system update breaks the GPU driver, you don't need to take any action. The WorkSpace detects the problem the next time it starts and reinstalls the driver.
 
 **Note**  
-Graphics G7 is available in US East (N. Virginia), US East (Ohio), US West (Oregon), and Europe (Frankfurt).
+Graphics G7 is available in US East (N. Virginia), US East (Ohio), US West (Oregon), Europe (Frankfurt), Europe (London), Asia Pacific (Mumbai), Asia Pacific (Sydney), and South America (São Paulo).
 
 ## Graphics G6 bundles
 <a name="graphicsg6"></a>

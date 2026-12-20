@@ -191,7 +191,7 @@ After successful protocol modification, another WorkSpace snapshot is taken ensu
 ## Modify nested virtualization
 <a name="modify_nested_virtualization"></a>
 
-You can enable or disable nested virtualization on your WorkSpaces to allow running hypervisors such as Hyper-V and KVM inside your WorkSpace. Nested virtualization is useful for running development tools like Docker Desktop, Windows Subsystem for Linux 2 (WSL2), Android Studio emulators, or QEMU within your WorkSpace.
+You can enable or disable nested virtualization on your WorkSpaces to allow running hypervisors such as Hyper-V and KVM inside your WorkSpace. Nested virtualization is useful for running development tools such as Docker Desktop, Windows Subsystem for Linux 2 (WSL2), Android Studio emulators, or QEMU within your WorkSpace.
 
 You can modify the nested virtualization setting using the AWS Management Console, AWS CLI, or Amazon WorkSpaces API.
 
@@ -203,8 +203,7 @@ Nested virtualization is not supported on Standby WorkSpaces. For more informati
 When nested virtualization is enabled on a Windows WorkSpace, Virtual Secure Mode (VSM) is automatically disabled.
 There is no additional cost for using nested virtualization. For more information, see [Amazon WorkSpaces pricing](https://aws.amazon.com/workspaces/pricing/).
 
-**To enable or disable nested virtualization using the console**  
-
+**To enable or disable nested virtualization using the console**
 
 1. Open the WorkSpaces console at [https://console.aws.amazon.com/workspaces/v2/home](https://console.aws.amazon.com/workspaces/v2/home).
 
