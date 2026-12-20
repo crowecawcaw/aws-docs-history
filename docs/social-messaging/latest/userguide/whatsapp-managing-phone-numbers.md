@@ -9,6 +9,7 @@ All WABAs contain one or more phone numbers used to verify your identity with Wh
 + [Add a phone number to a WhatsApp Business Account (WABA)](managing-phone-numbers-add.md)
 + [View a phone number's status](managing-phone-numbers-status.md)
 + [View a phone number's ID in AWS End User Messaging Social](managing-phone-numbers-id.md)
++ [Managing a phone number's WhatsApp username in AWS End User Messaging Social](managing-phone-numbers-username.md)
 + [Increase messaging conversation limits in WhatsApp](increase-message-limit.md)
 + [Increase message throughput in WhatsApp](increase-message-throughput.md)
 + [Understanding phone number quality rating in WhatsApp](understanding-phone-number-quality-rating.md)
