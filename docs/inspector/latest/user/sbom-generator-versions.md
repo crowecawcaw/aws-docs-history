@@ -4,6 +4,8 @@
 
  This topic includes links to the latest and previous versions of the Amazon Inspector SBOM Generator. For information about installing Sbomgen, see [Installing Sbomgen](https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html#install-sbomgen). 
 
+ Every version is also available in the AWS GovCloud (US) and AWS European Sovereign Cloud. For the download location in each partition, see [Downloading Sbomgen in other partitions](https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html#install-sbomgen-partitions). 
+
 **Latest version**
 +  [https://amazon-inspector-sbomgen.s3.amazonaws.com/latest/linux/amd64/inspector-sbomgen.zip](https://amazon-inspector-sbomgen.s3.amazonaws.com/latest/linux/amd64/inspector-sbomgen.zip) 
 +  [https://amazon-inspector-sbomgen.s3.amazonaws.com/latest/linux/arm64/inspector-sbomgen.zip](https://amazon-inspector-sbomgen.s3.amazonaws.com/latest/linux/arm64/inspector-sbomgen.zip) 
@@ -11,6 +13,7 @@
 
 | Platform | Version | SHA-256 checksum | 
 | --- | --- | --- | 
+|  Linux AMD64 <br /> Linux ARM64  |  [1.18.2](https://amazon-inspector-sbomgen.s3.amazonaws.com/1.18.2/linux/amd64/inspector-sbomgen.zip) <br /> [1.18.2](https://amazon-inspector-sbomgen.s3.amazonaws.com/1.18.2/linux/arm64/inspector-sbomgen.zip)  |  b86fbdec8db30470fb5859475b667ccadd9b1afad466e7ff955b56826354756b <br /> 84cba52ea974aac8e8adaddec13dac2e17a74974ffb5cac9e2abf89998125e86  | 
 |  Linux AMD64 <br /> Linux ARM64  |  [1.18.1](https://amazon-inspector-sbomgen.s3.amazonaws.com/1.18.1/linux/amd64/inspector-sbomgen.zip) <br /> [1.18.1](https://amazon-inspector-sbomgen.s3.amazonaws.com/1.18.1/linux/arm64/inspector-sbomgen.zip)  |  0121d98c49875e5410d4325a5860c15664ab308ccf334b3bf9ac6aae6c981b90 <br /> d890aea6b2866552ae59c4d1cade2246618e25b483b9924acd87336297c0be97  | 
 |  Linux AMD64 <br /> Linux ARM64  |  [1.18.0](https://amazon-inspector-sbomgen.s3.amazonaws.com/1.18.0/linux/amd64/inspector-sbomgen.zip) <br /> [1.18.0](https://amazon-inspector-sbomgen.s3.amazonaws.com/1.18.0/linux/arm64/inspector-sbomgen.zip)  |  66d48927cc98a91c113733a3ca52869d20b1a762d99b823f0c7a01dcc3e43a0c <br /> c8d8d3a9088fae2a6e18dabdf9f557cfeea65dcf505a0e10ac48c0e8cbe99d2c  | 
 |  Linux AMD64 <br /> Linux ARM64  |  [1.17.7](https://amazon-inspector-sbomgen.s3.amazonaws.com/1.17.7/linux/amd64/inspector-sbomgen.zip) <br /> [1.17.7](https://amazon-inspector-sbomgen.s3.amazonaws.com/1.17.7/linux/arm64/inspector-sbomgen.zip)  |  3a50a5f6f0d825aa1aef5e568a2273a0e01285c5bbfda16e3155023a8ca9d816 <br /> 566d8a2bbe6936e80cc60a36c630a3ae706ec9a2fba18f6c18a2c0588910b3fd  | 

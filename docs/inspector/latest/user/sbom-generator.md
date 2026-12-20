@@ -52,6 +52,8 @@
 
     Alternatively, you can download [previous versions of the Amazon Inspector SBOM Generator zip file](https://docs.aws.amazon.com/inspector/latest/user/sbom-generator-versions.html). 
 
+    If you work in the AWS GovCloud (US) or AWS European Sovereign Cloud, you can also download Sbomgen from a bucket in your partition. For more information, see [Downloading Sbomgen in other partitions](#install-sbomgen-partitions). 
+
 1.  Unzip the download using the following command: 
 
     `unzip inspector-sbomgen.zip` 
@@ -82,6 +84,21 @@
     You should see the output similar to the following: 
 
     `Version: 1.X.X ` 
+
+### Downloading Sbomgen in other partitions
+<a name="install-sbomgen-partitions"></a>
+
+ In addition to `amazon-inspector-sbomgen.s3.amazonaws.com`, Sbomgen is available from an Amazon S3 bucket in each of the following partitions. Use the bucket in your partition if your build systems can't reach `amazon-inspector-sbomgen.s3.amazonaws.com`, or if you want downloads to stay inside your partition. 
+
+ Each bucket has the same paths as `amazon-inspector-sbomgen.s3.amazonaws.com`, including every previous version and the `.sha256` checksum file of each archive. To download from your partition, replace `https://amazon-inspector-sbomgen.s3.amazonaws.com` in any download link with the base URL for your partition. For example, the latest Linux AMD64 zip file is at `{{base-URL}}/latest/linux/amd64/inspector-sbomgen.zip`, where {{base-URL}} is the base URL for your partition. New versions are added to these buckets after they're released. 
+
+ The following table lists the base URL for each partition. 
+
+
+| Partition | Region code | Base URL | 
+| --- | --- | --- | 
+| AWS GovCloud (US) | us-gov-west-1 | https://amazon-inspector-sbomgen-us-gov-west-1.s3.us-gov-west-1.amazonaws.com | 
+| AWS European Sovereign Cloud | eusc-de-east-1 | https://amazon-inspector-sbomgen-eusc-de-east-1.s3.eusc-de-east-1.amazonaws.eu | 
 
 ## Using Sbomgen
 <a name="using-sbomgen"></a>

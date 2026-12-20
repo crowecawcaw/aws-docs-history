@@ -181,6 +181,8 @@ Ubuntu
 | Alpine Linux | 3.22 | CVE Errata | Fixed | Yes | Yes | 
 | Alpine Linux | 3.23 | CVE Errata | Fixed | Yes | Yes | 
 | Alpine Linux | 3.24 | CVE Errata | Fixed | Yes | Yes | 
+| Alpine Linux | 3.25 | CVE Errata | Fixed | Yes | No | 
+| Alpine Linux | 3.26 (edge) | CVE Errata | Fixed | Yes | No | 
 | Amazon Linux 2023 (AL2023) | AL2023 | CVE Errata | Fixed | Yes | Yes | 
 | Azure Linux | 3 | CVE Errata | Fixed | Yes | Yes | 
 | BusyBox | – | MITRE CVE | Fixed | Yes | Yes | 
@@ -220,6 +222,7 @@ Ubuntu
 | Operating system | Version | Advisory source | Advisory status | Basic scanning | Enhanced scanning | 
 | --- | --- | --- | --- | --- | --- | 
 | Chainguard | – | OSV | Fixed | Yes | Yes | 
+| Chiseled Ubuntu | – | USN | Fixed | Yes | Yes | 
 | CleanStart | – | OSV | Fixed | Yes | No | 
 | Echo | 2 | CVE Errata | Fixed | Yes | Yes | 
 | Hummingbird OS | – | RHEL VEX CVE | Fixed | Yes | No | 
@@ -264,6 +267,8 @@ Ubuntu
 | Alpine Linux | 3.22 | 
 | Alpine Linux | 3.23 | 
 | Alpine Linux | 3.24 | 
+| Alpine Linux | 3.25 | 
+| Alpine Linux | 3.26 (edge) | 
 | Amazon Linux 2023 (AL2023) | AL2023 | 
 | Azure Linux | 3 | 
 | Azure Linux | 4 | 

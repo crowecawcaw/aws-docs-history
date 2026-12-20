@@ -4,6 +4,9 @@
 
  This topic describes how to create an integration between Amazon Inspector and your code repository in GitLab Self-Managed. Amazon Inspector supports both public internet connectivity and secure private network connections for GitLab Self-Managed instances. 
 
+**Supported versions**  
+ Amazon Inspector supports GitLab Self-Managed version 15.0 and later. 
+
 **Required information**  
  The following is required when you create a connection: 
 +  Integration name – This is the name added to the body of your integration. 
@@ -14,7 +17,7 @@
  Amazon Inspector only scans and monitors your default branch. If you create a new default branch, Amazon Inspector scans and updates the new default branch. 
 
 ## Creating an integration between Amazon Inspector and GitLab Self-Managed
-<a name="w2aac17c12c25c11"></a>
+<a name="w2aac17c16c25c13"></a>
 
  The following procedure describes how to create a connection between Amazon Inspector and your code repository in GitLab Self-Managed. 
 

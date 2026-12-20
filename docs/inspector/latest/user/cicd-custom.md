@@ -54,6 +54,16 @@
 
  For a complete list of AWS Regions and endpoints, see [Regions and endpoints](https://docs.aws.amazon.com/inspector/latest/user/inspector_regions.html#inspector-scan-endpoints). 
 
+## Optional scan parameters
+<a name="scan-api-options"></a>
+
+ The `ScanSbom` operation of the Amazon Inspector Scan API accepts the following optional parameters. If you omit them, the scan behaves as it did before. 
++  **`scanDuplicates`** – Specifies whether to scan components that the SBOM identifies as duplicates. If `true`, the scan includes them. If `false` or not set, the scan skips them and adds the message `Component skipped: duplicate.` to the component in the output. 
++  **`truncated`** – Specifies whether to return only the ID and affected components for each vulnerability. The default is `false`. 
++  **`useVendorAdvisories`** – Specifies whether to return vendor advisory IDs as vulnerabilities when available, such as `ALAS2023-2026-1785`. The related CVE IDs are listed with each advisory. This parameter is currently supported for Amazon Linux 2023 only. The default is `false`. 
+
+ For more information, see [ScanSbom](https://docs.aws.amazon.com/inspector/v2/APIReference/API_scan_ScanSbom.html#API_scan_ScanSbom_RequestBody) in the *Amazon Inspector API Reference*. 
+
 ## API output formats
 <a name="API-output-samples"></a>
 

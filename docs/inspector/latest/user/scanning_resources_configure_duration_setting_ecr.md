@@ -12,7 +12,7 @@
 
  When you configure the re-scan duration from a delegated administrator account, Amazon Inspector applies the setting to all member accounts in the organization. If the delegated administrator account does not enable Amazon ECR scanning, it cannot view clusters for an API image. 
 
- For multi-architecture images, the last-in-use date tracking is not supported. When using multi-architecture images, we recommend that you configure scanning based on image pull or push events instead of the last-in-use date to ensure proper re-scanning behavior. 
+ For multi-architecture images, Amazon Inspector identifies the architecture-specific image that a running Amazon ECS task or Amazon EKS pod uses and records the last-in-use date for that image. If a multi-architecture image includes multiple images with the same operating system and architecture that differ only by operating system version or CPU variant, Amazon Inspector can't identify the running image. For these images, configure scanning based on image pull or push events. 
 
 **Note**  
  As of October 15, 2026, the default re-scan duration when you activate Amazon ECR scanning is 7 days. Accounts that already have Amazon ECR scanning activated keep their current re-scan duration settings. 

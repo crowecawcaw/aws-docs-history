@@ -5,7 +5,7 @@
  To use Amazon Inspector Code Security with GitHub Enterprise Server or GitLab Self-Managed instances in private networks, you must create an IAM role with specific permissions. 
 
 ## IAM role for private network connectivity
-<a name="w2aac17b9b5b5"></a>
+<a name="w2aac17c13b5b5"></a>
 
  If you plan to connect Amazon Inspector Code Security to GitHub Enterprise Server or GitLab Self-Managed instances in private networks, you must create an IAM role with permissions to manage network resources and AWS CodeConnections. You can create this role using a CloudFormation template or manually in IAM. 
 
@@ -13,7 +13,7 @@
  This role is only required for private network connectivity configurations. If you are connecting to publicly accessible repositories, you do not need to create this role. 
 
 ### Creating the role with a CloudFormation template
-<a name="w2aac17b9b5b5b7"></a>
+<a name="w2aac17c13b5b5b7"></a>
 
  Use the following CloudFormation template to automate the creation of the IAM role for private network connectivity. You can customize the role name in the template. 
 
@@ -88,7 +88,7 @@
 ```
 
 ### Creating the role manually in IAM
-<a name="w2aac17b9b5b5b9"></a>
+<a name="w2aac17c13b5b5b9"></a>
 
  To create the role manually, follow these steps: 
 
