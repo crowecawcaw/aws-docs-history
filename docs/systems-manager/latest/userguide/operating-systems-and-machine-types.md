@@ -5,8 +5,26 @@
 Before working with Systems Manager, verify that your operating system (OS), OS version, and machine type are supported as managed nodes.
 
 **Topics**
++ [Check CPU requirements for SSM Agent](#ssm-agent-cpu-requirements)
 + [Supported operating systems for Systems Manager](#prereqs-operating-systems)
 + [Supported machine types in hybrid and multicloud environments](#supported-machine-types)
+
+## Check CPU requirements for SSM Agent
+<a name="ssm-agent-cpu-requirements"></a>
+
+To start SSM Agent, your machine must have a compatible processor. The minimum requirements depend on your processor architecture and the agent version you install.
+
+Before you install or update the agent, check the following table for the minimum CPU requirements for SSM Agent versions `3.3.6133.0` and later, and versions `3.3.5390.0` and earlier.
+
+
+| Processor architecture | Build architecture label | Minimum instruction set | 
+| --- | --- | --- | 
+| 64-bit Arm | arm64 | Armv8.0-A | 
+| 64-bit x86 (Intel or AMD) | amd64 | x86-64-v1 | 
+| 32-bit Arm | arm | Armv6 with hardware support for Vector Floating Point instructions | 
+| 32-bit x86 (Intel or AMD) | 386 | Streaming SIMD Extensions 2 (SSE2) | 
+
+Linux DEB and RPM packages for versions `3.3.5512.0`–`3.3.5828.0` have higher requirements. On 64-bit x86, these packages require `x86-64-v2`. On 64-bit Arm, they require `Armv8-A` with Large System Extensions. If the agent uses an instruction the processor doesn't support, the operating system stops the agent and reports an illegal instruction error. Version `3.3.6133.0` restores compatibility with the 64-bit CPU requirements in the table.
 
 ## Supported operating systems for Systems Manager
 <a name="prereqs-operating-systems"></a>

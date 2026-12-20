@@ -23,6 +23,7 @@ We recommend you always run the latest version. The latest version includes enha
 
 | Version | Release date | Details | 
 | --- | --- | --- | 
+| 1.2.936.0 | December 16, 2026 | **Enhancement**: Validate the session type and local listener reported by the managed node against the session request.<br />**Enhancement**: Update Go version to 1.26 in Dockerfile.<br />**Bug fix**: Keep newline bytes unchanged in port forwarding sessions.<br />**Bug fix**: Fix port forwarding sessions hanging when data arrives before streams are ready.<br />**Bug fix**: Handle malformed messages and WebSocket reconnects safely.<br />**Bug fix**: Report data channel connection failures instead of hanging. | 
 | 1.2.896.0 | October 9, 2026 | **Bug fix**: Revert the connection failure reporting change in 1.2.889.0. | 
 | 1.2.889.0 | October 9, 2026 | **This version was deprecated on 10/9/2026.**<br />**Enhancement**: Add session URL validation before connection.<br />**Enhancement**: Support log configuration for non-admin users in Windows.<br />**Bug fix**: Report connection failures instead of hanging when session cannot be established. | 
 | 1.2.835.0 | June 17, 2026 | **Enhancement**: Add SSH-style escape sequences to shell sessions (\~. to terminate, \~? for help).<br />**Bug fix**: Fix port forwarding sessions silently dying after WebSocket reconnection. | 
