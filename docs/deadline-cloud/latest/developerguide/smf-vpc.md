@@ -73,6 +73,7 @@ For resources requiring authentication, store credentials securely in AWS Secret
 <a name="smf-vpc-resources-technical-considerations"></a>
 
 When using VPC resource endpoints, consider the following:
++ If you use VPC resource endpoints with a fleet, the fleet can't use additional Regions. For more information, see [Multi-Region fleets](https://docs.aws.amazon.com/deadline-cloud/latest/userguide/smf-multi-region.html) in the *Deadline Cloud User Guide*.
 + Connections can only be initiated from workers to VPC resources, not from VPC resources to workers.
 + Once established, a connection persists until it is reset, even if the resource configuration is disconnected.
 + The VPC Lattice connection handles connections between Availability Zones automatically with no additional charges. Your resource gateway must share an Availability Zone with your VPC resource, so we recommend configuring the resource gateway to span all Availability Zones.

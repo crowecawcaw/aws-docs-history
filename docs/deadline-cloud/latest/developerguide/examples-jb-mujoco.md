@@ -10,7 +10,7 @@ The [mujoco\_sim\_to\_policy job bundle](https://github.com/aws-deadline/deadlin
 
 1. **Render** — Drives a MuJoCo rollout with the finetuned policy and records the result as an MP4 video and PNG frames.
 
-The bundle requires a Linux x86\_64 GPU fleet (steps render headless through EGL and train on CUDA) and a conda queue environment that consumes the `CondaPackages` and `CondaChannels` job parameters. The default conda packages are `python=3.12 pip git ffmpeg` on `conda-forge`.
+The bundle requires a Linux x86\_64 GPU fleet (steps render headless through EGL and train on CUDA) and a conda queue environment. The `CondaPackages` parameter defaults to `strands-robots=0.5.3`, which you build with the [Build a strands-robots conda package for Deadline Cloud](examples-conda-strands-robots.md) recipe. The template defines no `CondaChannels` parameter, because a job value replaces the queue's channel list. The queue environment's default channels must list the Amazon S3 channel that hosts the package and conda-forge.
 
 From the `job_bundles` directory, submit the job:
 

@@ -211,9 +211,11 @@ When creating or updating queues programmatically, specify the queue role ARN us
 
 Your queue role must trust the Deadline Cloud service.
 
+The trust policy names two service principals. Workers, the Deadline Cloud CLI, and Deadline Cloud monitor get queue role credentials through `credentials.deadline.amazonaws.com`. Deadline Cloud assumes the role as `deadline.amazonaws.com` when it copies job attachments between the farm's Region and a satellite Region, one of the additional Regions where a multi-Region fleet runs workers. A queue role that trusts only `credentials.deadline.amazonaws.com` works for single-Region fleets, but Deadline Cloud can't copy job attachments to or from satellite Regions with it.
+
 As a best practice, the trust policy should include security conditions for Confused Deputy protection. To learn more about Confused Deputy protection, see [Confused Deputy](cross-service-confused-deputy-prevention.md) in the *Deadline Cloud User Guide*.
 + `aws:SourceAccount` ensures only resources from the same AWS account can assume this role.
-+ `aws:SourceArn` restricts role assumption to a specific Deadline Cloud farm.
++ `aws:SourceArn` restricts role assumption to a specific Deadline Cloud farm. For both service principals, the value is the farm's ARN, which contains the farm's Region. Copies to and from satellite Regions use the same farm ARN.
 
 ```
 {
@@ -244,14 +246,14 @@ As a best practice, the trust policy should include security conditions for Conf
 ### Understand queue role permissions
 <a name="queue-role-permissions"></a>
 
-The queue role doesn't use a single managed policy. Instead, when you configure your queue in the console, Deadline Cloud creates a custom policy for your queue based on your configuration.
+The queue role doesn't use a single managed policy. Instead, when you configure your queue in the console, Deadline Cloud creates a custom policy for your queue based on your configuration. These are the default queue role permissions. When the console creates a new queue role for an existing queue, the new role has only these permissions.
 
 This automatically created policy provides access to:
 
 #### Job attachments
 <a name="job-attachments-permissions"></a>
 
-Read and write access to your specified Amazon S3 bucket for job input and output files:
+Read and write access to the queue's job attachments buckets for job input and output files. The policy lists the job attachments bucket and root folder for the queue's home Region. If the queue runs on a multi-Region fleet, the policy also lists the bucket and root folder for each satellite Region. For more information, see [Multi-Region fleets](https://docs.aws.amazon.com/deadline-cloud/latest/userguide/smf-multi-region.html) in the *Deadline Cloud User Guide*.
 
 ```
 {
@@ -264,7 +266,9 @@ Read and write access to your specified Amazon S3 bucket for job input and outpu
   ],
   "Resource": [
     "arn:aws:s3:::{{YOUR_JOB_ATTACHMENTS_BUCKET}}",
-    "arn:aws:s3:::{{YOUR_JOB_ATTACHMENTS_BUCKET}}/{{YOUR_PREFIX}}/*"
+    "arn:aws:s3:::{{YOUR_SATELLITE_REGION_BUCKET}}",
+    "arn:aws:s3:::{{YOUR_JOB_ATTACHMENTS_BUCKET}}/{{YOUR_PREFIX}}/*",
+    "arn:aws:s3:::{{YOUR_SATELLITE_REGION_BUCKET}}/{{YOUR_SATELLITE_REGION_PREFIX}}/*"
   ],
   "Condition": {
     "StringEquals": {
@@ -273,6 +277,31 @@ Read and write access to your specified Amazon S3 bucket for job input and outpu
   }
 }
 ```
+
+Deadline Cloud uses the queue role to copy job attachment data between the Region buckets, and workers in each Region use it to read and write that Region's bucket. If the role can't access a Region's bucket, jobs can't run in that Region. If you use a queue role that you manage, add each satellite Region bucket and root folder to the role's policy when you add the bucket to the queue. The console shows the statement to add.
+
+If a job attachments bucket uses server-side encryption with a customer managed KMS key (SSE-KMS), the queue role also needs `kms:Decrypt` and `kms:GenerateDataKey` on that bucket's key, through Amazon S3. With a multi-Region fleet, Deadline Cloud copies inputs from the home Region bucket to each satellite Region's bucket and copies outputs back, so the role reads and writes every bucket. Each Region's bucket has its own key ARN, so list each bucket's key. Buckets that use SSE-S3 or the AWS managed key `aws/s3` don't need this statement.
+
+```json
+{
+  "Effect": "Allow",
+  "Action": [
+    "kms:Decrypt",
+    "kms:GenerateDataKey"
+  ],
+  "Resource": [
+    "arn:aws:kms:{{HOME_REGION}}:{{YOUR_ACCOUNT_ID}}:key/{{HOME_BUCKET_KEY_ID}}",
+    "arn:aws:kms:{{SATELLITE_REGION}}:{{YOUR_ACCOUNT_ID}}:key/{{SATELLITE_REGION_BUCKET_KEY_ID}}"
+  ],
+  "Condition": {
+    "StringLike": {
+      "kms:ViaService": "s3.*.amazonaws.com"
+    }
+  }
+}
+```
+
+If the key policy of a bucket's KMS key doesn't allow IAM policies to grant access to the key, also add the queue role to that key policy.
 
 #### Job logs
 <a name="job-logs-permissions"></a>

@@ -50,5 +50,6 @@ The following sections describe the recipe families available in the samples rep
 + [Build a V-Ray Standalone conda package for Deadline Cloud](examples-conda-vray.md)
 + [Build a NeRF Studio conda package for Deadline Cloud](examples-conda-nerfstudio.md)
 + [Build an Infinigen conda package for Deadline Cloud](examples-conda-infinigen.md)
++ [Build a strands-robots conda package for Deadline Cloud](examples-conda-strands-robots.md)
 + [Build an AutoDock Vina conda package for Deadline Cloud](examples-conda-autodock-vina.md)
 + [Build an AYON Launcher conda package for Deadline Cloud](examples-conda-ayon.md)

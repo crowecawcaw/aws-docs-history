@@ -6,6 +6,8 @@ Job attachments transfer files between your workstation and Deadline Cloud worke
 
 For information about how job attachments work, see [Job attachments](https://docs.aws.amazon.com/deadline-cloud/latest/userguide/storage-job-attachments.html) in the *Deadline Cloud User Guide*. For details about specifying input and output files in job bundles, see [Job attachments](build-job-attachments.md).
 
+On a fleet configured with additional AWS Regions, the queue defines a job attachments bucket for each additional Region, and Deadline Cloud copies a job's input files to a Region's bucket before assigning that job's tasks to workers there. Workers read inputs from and write outputs to their own Region's bucket. Deadline Cloud copies outputs back to the home Region bucket, so you can download results from the home Region as usual. For more information, see [Multi-Region fleets](https://docs.aws.amazon.com/deadline-cloud/latest/userguide/smf-multi-region.html) in the *Deadline Cloud User Guide*.
+
 ## Choose a filesystem mode
 <a name="smf-job-attachments-filesystem-modes"></a>
 

@@ -13,6 +13,8 @@ When creating a new farm, you can choose one of the following keys to encrypt yo
 
   You can't manually rotate a customer owned key used with a Deadline Cloud farm. Automatic rotation of the key is supported.
 
+  You choose the KMS key when you create the farm and you can't change it later. If you plan to use fleets that run workers in additional AWS Regions, create the farm with a multi-Region key. For more information, see [Customer managed keys for multi-Region fleets](#cmk-multi-region).
+
   For more information, see [Customer owned keys](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#customer-cmk) in the *AWS Key Management Service Developer Guide*.
 
   To create a customer managed key, follow the steps for [Creating symmetric customer managed keys](https://docs.aws.amazon.com/kms/latest/developerguide/create-keys.html#create-symmetric-cmk) in the *AWS Key Management Service Developer Guide*.
@@ -150,6 +152,53 @@ The following policy statement grants the necessary permissions for the `CreateF
 ```
 
 ------
+
+## Customer managed keys for multi-Region fleets
+<a name="cmk-multi-region"></a>
+
+A multi-Region fleet runs workers in additional AWS Regions beyond the farm's Region.
+
+Deadline Cloud encrypts and decrypts your farm data in every Region where the fleet runs workers. A farm that uses a customer managed key with a multi-Region fleet has the following requirements:
++ The farm's customer managed key must be a [multi-Region key](https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-overview.html). The key ID of a multi-Region key begins with `mrk-`. You can't convert an existing single-Region key to a multi-Region key.
++ You must replicate the key into each additional Region before you add that Region to a fleet. For instructions on creating replica keys, see [Creating replica keys](https://docs.aws.amazon.com/kms/latest/developerguide/multi-region-keys-replicate.html) in the *AWS Key Management Service Developer Guide*.
+
+Deadline Cloud validates the key and creates grants on the replica key in each additional Region when you create or update a multi-Region fleet. Deadline Cloud uses the grants to encrypt and decrypt data for the workers in that Region.
+
+Your key policy must allow the `kms:CreateGrant`, `kms:Decrypt`, `kms:DescribeKey`, and `kms:GenerateDataKey` operations on the key in every Region where the fleet runs workers.
+
+The following policy statement uses a wildcard for the Region portion of the key ARN so that the statement matches the primary key and every replica key. It also uses a `StringLike` condition so that the `kms:ViaService` condition key matches the Deadline Cloud service in every Region:
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "DeadlineCreateGrants",
+            "Effect": "Allow",
+            "Action": [
+                "kms:CreateGrant",
+                "kms:Decrypt",
+                "kms:DescribeKey",
+                "kms:GenerateDataKey"
+            ],
+            "Resource": "arn:aws::kms:*:{{111122223333}}:key/mrk-{{1234abcd12ab34cd56ef1234567890ab}}",
+            "Condition": {
+                "StringLike": {
+                    "kms:ViaService": "deadline.*.amazonaws.com"
+                }
+            }
+        }
+    ]
+}
+```
+
+In the policy statement, replace the following placeholder values with your own account ID and multi-Region key ID:
+
+{{111122223333}}  
+Your AWS account ID.
+
+`mrk-{{1234abcd12ab34cd56ef1234567890ab}}`  
+The key ID of your multi-Region key. A replica key has the same key ID as its primary key, so one statement matches the key in every Region.
 
 ## Monitoring your encryption keys
 <a name="cmk-monitor"></a>

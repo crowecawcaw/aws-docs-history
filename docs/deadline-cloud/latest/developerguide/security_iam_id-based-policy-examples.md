@@ -15,6 +15,7 @@ For details about actions and resource types defined by Deadline Cloud, includin
 + [Policy to submit jobs to a queue](#security_iam_id-based-policy-examples-submit-jobs)
 + [Policy to allow creating a license endpoint](#security_iam-id-based-policy-examples-create-endpoint)
 + [Policy to allow monitoring a specific farm queue](#security_iam-id-based-policy-examples-monitor-queue)
++ [Allow a user to turn on additional Regions for a fleet](#security_iam-id-based-policy-examples-multi-region)
 + [Policy to manage queue–fleet associations for a specific fleet](#security_iam_id-based-policy-examples-qfa)
 
 ## Policy best practices
@@ -398,6 +399,16 @@ In this example, you create a scoped-down policy that grants permission to monit
 ```
 
 ------
+
+## Allow a user to turn on additional Regions for a fleet
+<a name="security_iam-id-based-policy-examples-multi-region"></a>
+
+To turn on additional Regions for a fleet in the console, a user needs the following permissions in addition to the permissions to create or update the fleet:
++ `s3:ListAllMyBuckets` and `s3:GetBucketLocation` to list buckets and check bucket names
++ `s3:CreateBucket`, `s3:PutBucketPolicy`, and `s3:PutBucketPublicAccessBlock` in each satellite Region to create satellite Region buckets
++ `deadline:UpdateQueue` to add the buckets to the associated queues
++ IAM permissions to create a role and pass it to Deadline Cloud, for when the console creates a queue service role
++ `kms:DescribeKey`, `kms:Encrypt`, and `kms:Decrypt` on the farm's key and each of its replicas, for a farm that uses a customer managed key
 
 ## Policy to manage queue–fleet associations for a specific fleet
 <a name="security_iam_id-based-policy-examples-qfa"></a>
