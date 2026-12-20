@@ -207,6 +207,76 @@ The following table lists the WorkSpaces Applications Model Context Protocol (MC
 | US East (Ohio) | agentaccess-mcp.us-east-2.api.aws | 
 | US West (Oregon) | agentaccess-mcp.us-west-2.api.aws | 
 
+## WorkSpaces network optimization
+<a name="allowed-domains-wsno"></a>
+
+When you enable WorkSpaces network optimization, WorkSpaces Applications can route streaming traffic through other AWS Regions that are closer to your users. These can include commercial and opt-in Regions that you haven't affirmatively selected. In those Regions, streaming traffic is terminated and processed in memory, and no session content is stored. You must allow the streaming domains for each Region that traffic can be routed to, not only your own Region.
++ Streaming instance domains — Allow the WorkSpaces Applications streaming instance domains for each Region that traffic can be routed to. Use the following formats:
+  + IPv4: `*.dcv-streaming.{{region}}.appstream2.amazonappstream.com`
+  + IPv6: `*.dcv-streaming.appstream2.{{region}}.on.aws`
+
+  For the domain of each Region, see [Streaming Instances](#allowed-domains-streaming-instances).
+**Note**  
+The WorkSpaces client prioritizes IPv6 connections when IPv6 is supported and gateways are reachable. If IPv6 is unavailable, the client falls back to IPv4. We recommend that you allow both the IPv4 and IPv6 domains.
++ Health check endpoints — Allow the WorkSpaces network optimization health check endpoints. For more information, see [Health check endpoints](#allowed-domains-network-optimization).
++ IP address ranges — If you allowlist by IP address, allow the AWS Global Accelerator IPv4 and IPv6 address ranges for each Region that traffic can be routed to. For the IPv4 ranges for each Region, see [AWS Global Accelerator IP address ranges](#allowed-domains-wsno-aga).
+
+## Health check endpoints
+<a name="allowed-domains-network-optimization"></a>
+
+The following table lists the health check endpoints for WorkSpaces network optimization. If you enable WorkSpaces network optimization, you must allow these domains on the network from which users initiate access to the streaming instances.
+
+
+| Region | Domain | 
+| --- | --- | 
+| Africa (Cape Town) | drp-workspaces.af-south-1.api.aws | 
+| Asia Pacific (Tokyo) | drp-workspaces.ap-northeast-1.api.aws | 
+| Asia Pacific (Seoul) | drp-workspaces.ap-northeast-2.api.aws | 
+| Asia Pacific (Mumbai) | drp-workspaces.ap-south-1.api.aws | 
+| Asia Pacific (Singapore) | drp-workspaces.ap-southeast-1.api.aws | 
+| Asia Pacific (Sydney) | drp-workspaces.ap-southeast-2.api.aws | 
+| Canada (Central) | drp-workspaces.ca-central-1.api.aws | 
+| Europe (Frankfurt) | drp-workspaces.eu-central-1.api.aws | 
+| Europe (Ireland) | drp-workspaces.eu-west-1.api.aws | 
+| Europe (London) | drp-workspaces.eu-west-2.api.aws | 
+| Europe (Paris) | drp-workspaces.eu-west-3.api.aws | 
+| Israel (Tel Aviv) | drp-workspaces.il-central-1.api.aws | 
+| South America (São Paulo) | drp-workspaces.sa-east-1.api.aws | 
+| US East (N. Virginia) | drp-workspaces.us-east-1.api.aws | 
+| US West (Oregon) | drp-workspaces.us-west-2.api.aws | 
+
+## AWS Global Accelerator IP address ranges
+<a name="allowed-domains-wsno-aga"></a>
+
+WorkSpaces network optimization uses dedicated AWS Global Accelerator endpoints. If you allowlist by IP address, allow the following IPv4 address ranges for each Region that streaming traffic can be routed to.
+
+For IPv6, allow the IPv6 CIDR ranges from the `GLOBALACCELERATOR` ranges. For more information, see [Location and IP address ranges of AWS Global Accelerator edge servers](https://docs.aws.amazon.com/global-accelerator/latest/dg/introduction-ip-ranges.html) in the AWS Global Accelerator Developer Guide.
+
+
+| Region | Region code | IPv4 address range | 
+| --- | --- | --- | 
+| US East (N. Virginia) | us-east-1 | `23.238.176.0/21`<br />`23.238.184.0/22` | 
+| US East (Ohio) | us-east-2 | `23.238.206.0/23` | 
+| US West (Oregon) | us-west-2 | `23.238.158.0/23`<br />`23.238.160.0/21`<br />`23.238.168.0/23` | 
+| Asia Pacific (Mumbai) | ap-south-1 | `23.238.172.0/23` | 
+| Asia Pacific (Seoul) | ap-northeast-2 | `23.238.188.0/23` | 
+| Asia Pacific (Singapore) | ap-southeast-1 | `23.238.150.0/23`<br />`23.238.152.0/23` | 
+| Asia Pacific (Sydney) | ap-southeast-2 | `23.238.144.0/22`<br />`23.238.148.0/23` | 
+| Asia Pacific (Malaysia) | ap-southeast-5 | `23.238.154.0/23` | 
+| Asia Pacific (Tokyo) | ap-northeast-1 | `23.238.138.0/23`<br />`23.238.140.0/23` | 
+| Asia Pacific (Osaka) | ap-northeast-3 | `23.238.130.0/23` | 
+| Canada (Central) | ca-central-1 | `23.238.134.0/23` | 
+| Canada West (Calgary) | ca-west-1 | `23.238.132.0/23` | 
+| Europe (Frankfurt) | eu-central-1 | `23.238.202.0/23`<br />`23.238.204.0/23` | 
+| Europe (Zurich) | eu-central-2 | `23.238.128.0/23` | 
+| Europe (Milan) | eu-south-1 | `23.238.156.0/23` | 
+| Europe (Spain) | eu-south-2 | `23.238.136.0/23` | 
+| Europe (Ireland) | eu-west-1 | `23.238.192.0/21`<br />`23.238.200.0/23` | 
+| Europe (London) | eu-west-2 | `23.238.170.0/23` | 
+| Europe (Paris) | eu-west-3 | `23.238.190.0/23` | 
+| South America (São Paulo) | sa-east-1 | `23.238.174.0/23` | 
+| Israel (Tel Aviv) | il-central-1 | `23.238.142.0/23` | 
+
 ## AWS IP address ranges
 <a name="allowed-domains-aws-ip-ranges"></a>
 

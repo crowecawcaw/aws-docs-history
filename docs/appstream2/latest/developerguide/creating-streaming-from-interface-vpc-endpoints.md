@@ -16,6 +16,16 @@ Before you set up interface VPC endpoints for WorkSpaces Applications, be aware 
 + The network access control list for the subnets must allow outbound traffic from ephemeral network ports 1024-65535 (TCP) to the IP address range from which your users connect.
 + You must have an IAM permissions policy in your AWS account that provides permissions to perform the `ec2:DescribeVpcEndpoints` API action. By default, this permission is defined in the IAM policy that is attached to the AmazonAppStreamServiceAccess role. If you have the required permissions, this service role is automatically created by WorkSpaces Applications, with the required IAM policies attached, when you get started with the WorkSpaces Applications service in an AWS Region. For more information, see [Identity and Access Management for Amazon WorkSpaces Applications](controlling-access.md).
 
+**Port requirements for streaming interface VPC endpoints**  
+Ports 1400-1499 (TCP) are only required when the following conditions are not met:  
+Use a supported WorkSpaces Applications agent version:  
+Windows: LATEST, or any version dated February 7, 2025 or later.
+Red Hat Enterprise Linux and Rocky Linux: LATEST, or any version dated September 5, 2025 or later.
+Use a supported WorkSpaces Applications client version:  
+macOS native client: 1.2.0 or later.
+Windows native client: 1.2.1581 or later.
+This behavior applies to all commercial Regions and the AWS GovCloud (US-East) Region. The AWS GovCloud (US-West) Region does not currently support this behavior. In the AWS GovCloud (US-West) Region, ports 1400-1499 (TCP) remain required.
+
 **To create an interface endpoint**
 
 1. Open the Amazon VPC console at [https://console.aws.amazon.com/vpc/](https://console.aws.amazon.com/vpc/).

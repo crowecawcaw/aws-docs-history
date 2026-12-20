@@ -8,6 +8,9 @@ The agent therefore runs two on-behalf-of (OBO) exchanges from the same user tok
 + **An OIDC exchange**. The agent exchanges the resulting token for temporary AWS credentials and signs its Model Context Protocol (MCP) requests with them. This is the same exchange as for non-domain-joined fleets, and it carries the agent and user identities into CloudTrail.
 + **A SAML exchange**. The agent passes the resulting SAML assertion to the MCP server. WorkSpaces Applications uses it to establish the streaming session and to issue the logon certificate for the user's Active Directory account.
 
+**Note**  
+The SAML exchange is optional. If you add the user's Active Directory identity to the OIDC token as session tags, the agent doesn't need a SAML application or assertion. For more information, see [Option 3: Use OIDC attributes](agent-access-mcp-server-endpoint.md#agent-access-mcp-server-connect-dj-oidc).
+
 The steps in this topic use Microsoft Entra ID. To use another IdP, it must be able to return a SAML assertion from the OBO or token exchange, with the attributes listed in [Step 2: Configure the SAML attributes](#agent-access-agent-identity-dj-attributes).
 
 To set up agent identity, complete the following steps:

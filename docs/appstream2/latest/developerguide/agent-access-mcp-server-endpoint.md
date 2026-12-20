@@ -174,12 +174,15 @@ For more information about the CreateStreamingURL API, see [CreateStreamingURL](
 ### Connecting with domain-joined fleets
 <a name="agent-access-mcp-server-connect-dj"></a>
 
-When agents access domain-joined streaming instances, the connection must be federated through a Security Assertion Markup Language (SAML) provider. This requirement applies to both traditional and agent sessions. For agent sessions, [Certificate-Based Authentication](certificate-based-authentication.md) is required.
+When agents access domain-joined streaming instances, the MCP server needs the user's Active Directory identity to establish the session. For agent sessions, [Certificate-Based Authentication](certificate-based-authentication.md) is required. You can supply the identity in one of three ways.
 
 **Note**  
 Domain join is supported on Windows only.
 
-Because domain-joined streaming instances require access through SAML, your MCP client must provide a signed SAML assertion instead of a streaming URL. Encoded SAML assertions exceed HTTP header size limits. To stay within those limits, use the `metadata` field in `mcp-proxy-for-aws`:
+#### Option 1: Provide a SAML assertion
+<a name="agent-access-mcp-server-connect-dj-saml"></a>
+
+Your MCP client provides a signed SAML assertion instead of a streaming URL. Encoded SAML assertions exceed HTTP header size limits. To stay within those limits, use the `metadata` field in `mcp-proxy-for-aws`:
 
 ```python
 from mcp_proxy_for_aws import aws_iam_streamablehttp_client
@@ -203,6 +206,35 @@ async with aws_iam_streamablehttp_client(
 The `metadata` parameter was added in `mcp-proxy-for-aws` version 1.6.1. Earlier versions cannot inject the `_meta` field without additional development. To upgrade, run `pip install -U mcp-proxy-for-aws`.
 
 For more information about setting up SAML federation with WorkSpaces Applications, see [Setting up SAML](https://docs.aws.amazon.com/appstream2/latest/developerguide/active-directory-overview.html) in the *Amazon WorkSpaces Applications Administration Guide*. For more information and a complete working example, see the [sample-code-for-workspaces-agent-access](https://github.com/aws-samples/sample-code-for-workspaces-agent-access/tree/main) repository in AWS Samples on GitHub.
+
+#### Option 2: Use your SAML federated session
+<a name="agent-access-mcp-server-connect-dj-federated"></a>
+
+If the credentials that authorize the request come from a SAML sign-in to AWS, you don't need to send a SAML assertion. The MCP server establishes the session from that SAML session. Send only the stack ARN:
+
+```python
+async with aws_iam_streamablehttp_client(
+    endpoint="https://agentaccess-mcp.{{region}}.api.aws/mcp",
+    aws_service="agentaccess-mcp",
+    aws_region="{{region}}",
+    metadata={
+        "stack_arn": stack_arn,
+    },
+) as (read, write, _):
+    ...
+```
+
+The SAML assertion that your identity provider sends to AWS must include the user's Active Directory identity.
+
+#### Option 3: Use OIDC attributes
+<a name="agent-access-mcp-server-connect-dj-oidc"></a>
+
+If the agent gets its credentials from an OpenID Connect (OIDC) exchange, such as the on-behalf-of exchange in [Agent identity](agent-access-agent-identity.md), you don't need a SAML application or assertion. Add the user's Active Directory identity to the OIDC token as session tags. The MCP server reads them from the role session and establishes the session. Send only the stack ARN, as in option 2.
+
+The token must include these session tags:
++ `UserPrincipalName`: The user's user principal name (UPN).
++ `ObjectSid`: The security identifier (SID) of the Active Directory user.
++ `Domain` (optional): The fully qualified domain name, if the UPN suffix differs from the domain name.
 
 ### Connecting with image builders
 <a name="agent-access-mcp-server-connect-image-builder"></a>

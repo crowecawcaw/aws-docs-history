@@ -10,3 +10,4 @@ The following topics provide information about enabling users to connect to Work
 + [Using Amazon S3 VPC Endpoints for WorkSpaces Applications Features](managing-network-vpce-iam-policy.md)
 + [Amazon WorkSpaces Applications Connections to Your VPC](appstream2-port-requirements-appstream2.md)
 + [User Connections to Amazon WorkSpaces Applications](user-connections-to-appstream2.md)
++ [WorkSpaces network optimization](network-optimization.md)

@@ -19,6 +19,7 @@ You can enable Google Drive, OneDrive, and Application Settings Persistence only
    + **Fleet** — Select an existing fleet or create a new one to associate with your stack.
    + **AI agent access** — Select **Enable AI agent access** to allow AI agents to connect to streaming sessions and interact with desktop applications through the managed MCP server. When you enable agent access, Steps 2 and 3 of the stack creation wizard are configured for agent-specific settings. For more information, see [Overview](agent-access-mcp-server-overview.md).
    + **Streaming Protocol Preference** — Specify the streaming protocol you’d like your stack to prefer, UDP or TCP. UDP is currently only supported in the Windows native client. For more information, see [System Requirements and Feature Support (WorkSpaces Applications Client)](client-system-requirements-feature-support.md).
+   + **WorkSpaces network optimization** — Enable WorkSpaces network optimization to route streaming traffic over the AWS global network when the connection can benefit. This can reduce latency and improve streaming stability for cross-regional users. For more information about WorkSpaces network optimization, see [WorkSpaces network optimization](network-optimization.md).
    + **Tags** — Choose **Add Tag**, and type the key and value for the tag. To add more tags, repeat this step. For more information, see [Tagging Your Amazon WorkSpaces Applications Resources](tagging-basic.md).
    + **VPC Endpoints (Advanced)** — You can create a private link, which is an [interface VPC endpoint](https://docs.aws.amazon.com/vpc/latest/userguide/vpce-interface.html) (interface endpoint), in your virtual private cloud (VPC). To start creating the interface endpoint, select **Create VPC Endpoint**. Selecting this link opens the VPC console. To finish creating the endpoint, follow steps 3 through 6 in *To create an interface endpoint*, in [Tutorial: Creating and Streaming from Interface VPC Endpoints](creating-streaming-from-interface-vpc-endpoints.md). 
 
@@ -45,6 +46,9 @@ Enabling OneDrive is not supported for Linux-based stacks.
 For multi-session fleets, OneDrive requires an image that uses an WorkSpaces Applications agent released on or after June 29, 2026. Images using [Update an Image by Using Managed WorkSpaces Applications Image Updates](keep-image-updated-managed-image-updates.md) released on or after June 29, 2026 are also supported.
 **Note**  
 After you select **Enable OneDrive**, enter the name of least one organizational domain that is associated with your OneDrive account. Access to OneDrive during application streaming sessions is limited to users that are in the domains that you specify. You can specify up to 10 domains. For more information about requirements for enabling OneDrive, see [Enable OneDrive for Your WorkSpaces Applications Users](enable-onedrive.md).
+   + **Storage sign-in** — When selected, users must sign in to Google Drive or OneDrive for Business each time they link storage, instead of reusing saved credentials. The console option is labeled **Require users to sign in again each time they link storage**.
+**Note**  
+This option is available only for Google Drive and OneDrive for Business. It does not apply to Amazon S3-based Home Folders. For more information, see [Controlling Google Drive re-authentication](google-drive-reauthentication.md) and [Controlling OneDrive re-authentication](onedrive-reauthentication.md).
 
 1. Choose **Next**.
 

@@ -11,7 +11,9 @@ Use forced re-authentication in the following situations:
 + Security and compliance requirements that mandate per-session authentication for Google Drive access
 + Environments where users must not retain access to previously linked Google Drive storage across sessions
 
-You can configure this setting when creating or updating a stack using the WorkSpaces Applications API. For more information about the available values and API usage, see [CreateStack](https://docs.aws.amazon.com/appstream2/latest/APIReference/API_CreateStack.html) and [UpdateStack](https://docs.aws.amazon.com/appstream2/latest/APIReference/API_UpdateStack.html) in the *WorkSpaces Applications API Reference*.
+You can configure this setting when you create or update a stack, either in the WorkSpaces Applications console or by using the WorkSpaces Applications API.
++ **Console** — On **Step 2: Enable Storage** of the stack creation wizard, or for an existing stack, below the stacks list on the **Storage** tab, select **Storage sign-in** (**Require users to sign in again each time they link storage**). This option applies only to Google Drive and OneDrive for Business, not to Home Folders. For more information, see [Create a Stack in Amazon WorkSpaces Applications](set-up-stacks-fleets-install.md).
++ **API** — For more information about the available values and API usage, see [CreateStack](https://docs.aws.amazon.com/appstream2/latest/APIReference/API_CreateStack.html) and [UpdateStack](https://docs.aws.amazon.com/appstream2/latest/APIReference/API_UpdateStack.html) in the *WorkSpaces Applications API Reference*.
 
 **Important**  
 Note the following behaviors and limitations when you configure re-authentication for Google Drive:  

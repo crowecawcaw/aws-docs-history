@@ -14,6 +14,8 @@ For data protection purposes, we recommend that you protect AWS account credenti
 
 We strongly recommend that you never put confidential or sensitive information, such as your customers' email addresses, into tags or free-form fields such as a **Name** field. This includes when you work with WorkSpaces Applications or other AWS services using the console, API, AWS CLI, or AWS SDKs. Any data that you enter into tags or free-form fields used for names may be used for billing or diagnostic logs. If you provide a URL to an external server, we strongly recommend that you do not include credentials information in the URL to validate your request to that server.
 
+When you enable WorkSpaces network optimization, WorkSpaces Applications can route streaming traffic through other AWS Regions that are closer to your users. These can include commercial and opt-in Regions that you haven't affirmatively selected. In those Regions, streaming traffic is terminated and processed in memory, and no session content is stored. For more information about WorkSpaces network optimization, see [WorkSpaces network optimization](network-optimization.md).
+
 **Topics**
 + [Encryption at Rest](encryption-rest.md)
 + [Encryption in Transit](encryption-transit.md)

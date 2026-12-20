@@ -9,6 +9,7 @@ For more information about the client, see [Provide Access Through the WorkSpace
 
 | Client version | Release date | Changes | 
 | --- | --- | --- | 
+| 1.6.1.630 | 12-18-2026 |  +  Fixed an issue that can prevent connecting to streaming sessions when a system proxy is configured. <br />+  Fixed an audio latency issue.   | 
 | 1.6.0.282 | 11-19-2026 |  +  Updated the client to run on .NET 10. <br />+  Updated the DCV SDK. <br />+  Added support for the British Columbia, Alberta, and Manitoba Windows time zones in time zone redirection. <br />+  Added support for ftp, sftp, and mailto links in host-to-client URL redirection. <br />+  Added support for WebAuthn using YubiKey and FIDO2 methods. <br />+  Updated the Chromium Embedded Framework (CEF) to version 152.0.100. <br />+  Updated the Amazon WorkSpaces Applications USB driver. The update might require restarting your computer. <br />+  Other bug fixes and enhancements.   | 
 | 1.5.2.1096 | 11-11-2026 |  +  Fixed an issue that could prevent connecting to streaming URLs on custom domains.   | 
 | 1.5.0.1071 | 10-15-2026 |  +  Updated the client to use a Windows Installer (MSI) package, enabling per-device installation for all users. The client is no longer distributed as an EXE installer; if you deploy the client using automation, update your scripts to use the MSI package. <br />+  Updated the DCV SDK. <br />+  Other bug fixes and enhancements.   | 
