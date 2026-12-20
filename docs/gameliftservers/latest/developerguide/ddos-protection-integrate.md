@@ -135,6 +135,11 @@ A plugin for Unreal Engine is available at [Amazon GameLift Servers client SDK f
 Unity  
 A client SDK for Unity is available at [Amazon GameLift Servers client SDK for Unity](https://github.com/amazon-gamelift/amazon-gamelift-servers-client-sdk-for-unity).
 
+## Game server integration
+<a name="ddos-protection-integrate-server"></a>
+
+Your game server must send packets to a game client from the same IP address and port that receives the game client's packets. If your game server sends a packet from a different IP address or port, the game client does not receive the packet.
+
 ## Test your integration
 <a name="ddos-protection-integrate-testing"></a>
 

@@ -50,7 +50,7 @@ Integrate and build your 64-bit game servers with the server SDK for Amazon Game
 <a name="gamelift-supported-servers-runtime"></a>
 
 For a managed hosting solution, build your game server to run on one of the following Amazon machine images (AMIs). See [Amazon GameLift Servers AMI versions](reference-ec2-ami-version-history.md) for Amazon GameLift Servers for more details.
-+ [Windows Server 2016](https://aws.amazon.com/windows/products/ec2/windows-server-2016/)
++ [Windows Server 2022](https://aws.amazon.com/windows/products/ec2/)
 + [Amazon Linux 2023](https://aws.amazon.com/linux/amazon-linux-2023/)
 + [Amazon Linux 2](https://aws.amazon.com/amazon-linux-2/)
 
@@ -127,4 +127,3 @@ Node.js 10 will reach end of support on September 30, 2026. See more details in 
 
 You can deploy Realtime servers onto hosting resources that run on the following platforms:
 + [Amazon Linux 2023](https://aws.amazon.com/linux/amazon-linux-2023/)
-+ [Amazon Linux 2](https://aws.amazon.com/amazon-linux-2/)

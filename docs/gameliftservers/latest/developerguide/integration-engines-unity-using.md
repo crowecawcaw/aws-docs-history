@@ -14,7 +14,7 @@ Additional resources:
 ## Install the server SDK for Unity
 <a name="integration-engines-unity-install"></a>
 
-Get the open-source Amazon GameLift Servers for Unity from [GitHub](https://github.com/amazon-gamelift/amazon-gamelift-plugin-unity). The repository's readme files contain prerequisites and installation instructions.
+Get the open-source Amazon GameLift Servers SDK for Unity from [GitHub](https://github.com/amazon-gamelift/amazon-gamelift-plugin-unity). The repository's readme files contain prerequisites and installation instructions.
 
 ## Set up an Amazon GameLift Servers Anywhere fleet for testing
 <a name="integration-engines-unity-fleet"></a>

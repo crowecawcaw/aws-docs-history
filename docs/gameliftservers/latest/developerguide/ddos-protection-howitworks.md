@@ -7,7 +7,7 @@ Player gateway uses a relay network to route UDP traffic between game clients an
 ## Traffic flow
 <a name="ddos-protection-howitworks-traffic-flow"></a>
 
-When a player connects to a game session, your game backend retrieves relay endpoints and a player gateway token from the `GetPlayerConnectionDetails` API and sends them to the game client. The game client prepends the player gateway token to UDP packets and sends the packets to a relay endpoint. The relay network validates the token and routes legitimate traffic to the game server. Before delivery, the relay network strips the player gateway token so that game servers receive the raw game client payload and should not require code changes. Communication from the game server back to the game client returns through the relay network without modification.
+When a player connects to a game session, your game backend retrieves relay endpoints and a player gateway token from the `GetPlayerConnectionDetails` API and sends them to the game client. The game client prepends the player gateway token to UDP packets and sends the packets to a relay endpoint. The relay network validates the token and routes legitimate traffic to the game server. Before delivery, the relay network strips the player gateway token so that game servers receive the raw game client payload. Your game server must send packets to a game client from the same IP address and port that receives the game client's packets. Communication from the game server back to the game client returns through the relay network without modification.
 
 ![Architecture diagram showing game client connecting through relay network to game server](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/images/player_gateway_architecture.png)
 
