@@ -38,6 +38,7 @@ The following example shows an AWS CloudTrail log entry of a [Decrypt](https://d
     "additionalEventData": {
         "recipient": {
            "attestationDocumentModuleId": "i-123456789abcde123-tpm0000000000000000",
+           "attestationDocumentAgeInSeconds": 12,
            "attestationDocumentNitroTPMPCR4": "<AttestationDocument.PCR4>",
            "attestationDocumentNitroTPMPCR7": "<AttestationDocument.PCR7>",
            "attestationDocumentNitroTPMPCR8": "<AttestationDocument.PCR8>",
@@ -91,6 +92,7 @@ The following example shows an AWS CloudTrail log entry of a [GenerateDataKey](h
     "additionalEventData": {
         "recipient": {
            "attestationDocumentModuleId": "i-123456789abcde123-tpm0000000000000000",
+           "attestationDocumentAgeInSeconds": 12,
            "attestationDocumentNitroTPMPCR4": "<AttestationDocument.PCR4>",
            "attestationDocumentNitroTPMPCR7": "<AttestationDocument.PCR7>",
            "attestationDocumentNitroTPMPCR8": "<AttestationDocument.PCR8>",
@@ -144,6 +146,7 @@ The following example shows an AWS CloudTrail log entry of a [GenerateDataKeyPai
     "additionalEventData": {
         "recipient": {
            "attestationDocumentModuleId": "i-123456789abcde123-tpm0000000000000000",
+           "attestationDocumentAgeInSeconds": 12,
            "attestationDocumentNitroTPMPCR4": "<AttestationDocument.PCR4>",
            "attestationDocumentNitroTPMPCR7": "<AttestationDocument.PCR7>",
            "attestationDocumentNitroTPMPCR8": "<AttestationDocument.PCR8>",
@@ -194,6 +197,7 @@ The following example shows an AWS CloudTrail log entry of a [GenerateRandom](ht
     "additionalEventData": {
         "recipient": {
            "attestationDocumentModuleId": "i-123456789abcde123-tpm0000000000000000",
+           "attestationDocumentAgeInSeconds": 12,
            "attestationDocumentNitroTPMPCR4": "<AttestationDocument.PCR4>",
            "attestationDocumentNitroTPMPCR7": "<AttestationDocument.PCR7>",
            "attestationDocumentNitroTPMPCR8": "<AttestationDocument.PCR8>",

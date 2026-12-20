@@ -38,6 +38,7 @@ The following example shows an AWS CloudTrail log entry of a [Decrypt](https://d
     "additionalEventData": {
         "recipient": {
             "attestationDocumentModuleId": "i-123456789abcde123-enc123456789abcde12",
+            "attestationDocumentAgeInSeconds": 12,
             "attestationDocumentEnclaveImageDigest": "<AttestationDocument.PCR0>",
             "attestationDocumentEnclavePCR1": "<AttestationDocument.PCR1>",
             "attestationDocumentEnclavePCR2": "<AttestationDocument.PCR2>",
@@ -94,6 +95,7 @@ The following example shows an AWS CloudTrail log entry of a [DeriveSharedSecret
     "additionalEventData": {
         "recipient": {
             "attestationDocumentModuleId": "i-123456789abcde123-enc123456789abcde12",
+            "attestationDocumentAgeInSeconds": 12,
             "attestationDocumentEnclaveImageDigest": "<AttestationDocument.PCR0>",
             "attestationDocumentEnclavePCR1": "<AttestationDocument.PCR1>",
             "attestationDocumentEnclavePCR2": "<AttestationDocument.PCR2>",
@@ -147,6 +149,7 @@ The following example shows an AWS CloudTrail log entry of a [GenerateDataKey](h
     "additionalEventData": {
         "recipient": {
             "attestationDocumentModuleId": "i-123456789abcde123-enc123456789abcde12",
+            "attestationDocumentAgeInSeconds": 12,
             "attestationDocumentEnclaveImageDigest": "<AttestationDocument.PCR0>",
             "attestationDocumentEnclavePCR1": "<AttestationDocument.PCR1>",
             "attestationDocumentEnclavePCR2": "<AttestationDocument.PCR2>",
@@ -202,6 +205,7 @@ The following example shows an AWS CloudTrail log entry of a [GenerateDataKeyPai
     "additionalEventData": {
         "recipient": {
             "attestationDocumentModuleId": "i-123456789abcde123-enc123456789abcde12",
+            "attestationDocumentAgeInSeconds": 12,
             "attestationDocumentEnclaveImageDigest": "<AttestationDocument.PCR0>",
             "attestationDocumentEnclavePCR1": "<AttestationDocument.PCR1>",
             "attestationDocumentEnclavePCR2": "<AttestationDocument.PCR2>",
@@ -254,6 +258,7 @@ The following example shows an AWS CloudTrail log entry of a [GenerateRandom](ht
     "additionalEventData": {
         "recipient": {
             "attestationDocumentModuleId": "i-123456789abcde123-enc123456789abcde12",
+            "attestationDocumentAgeInSeconds": 12,
             "attestationDocumentEnclaveImageDigest": "<AttestationDocument.PCR0>",
             "attestationDocumentEnclavePCR1": "<AttestationDocument.PCR1>",
             "attestationDocumentEnclavePCR2": "<AttestationDocument.PCR2>",
