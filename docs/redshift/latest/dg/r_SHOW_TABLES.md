@@ -86,3 +86,16 @@ The following example lists tables in a AWS Glue database, where Iceberg materia
 ```sql
 SHOW TABLES FROM SCHEMA awsdatacatalog.mydb LIKE '%';
 ```
+
+AWS Glue Data Catalog Iceberg tables return `ICEBERG TABLE` as the `table_subtype`, while non-Iceberg external tables return `DATA CATALOG TABLE`. The following example lists tables from an external schema:
+
+```sql
+SHOW TABLES FROM SCHEMA dev.sales_catalog;
+
+ database_name | schema_name   |  table_name  |   table_type   |   table_subtype
+---------------+---------------+--------------+----------------+--------------------
+ dev           | sales_catalog | store_sales  | EXTERNAL TABLE | ICEBERG TABLE
+ dev           | sales_catalog | customers    | EXTERNAL TABLE | DATA CATALOG TABLE
+```
+
+Iceberg tables accessed through a resource link are not covered by this behavior and continue to return `DATA CATALOG TABLE` as the `table_subtype`.
