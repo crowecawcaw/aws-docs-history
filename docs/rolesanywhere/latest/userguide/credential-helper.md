@@ -13,11 +13,11 @@ To download the credential helper tool, use the following links. Releases for Da
 
 | Platform | Architecture | Download URL | SHA256 checksum | 
 | --- | --- | --- | --- | 
-| Linux | x86-64 | [https://rolesanywhere.amazonaws.com/releases/1.8.6/X86\_64/Linux/Amzn2023/aws\_signing\_helper](https://rolesanywhere.amazonaws.com/releases/1.8.6/X86_64/Linux/Amzn2023/aws_signing_helper) | 3553fdc515e5682541a9ebdd37031ec7f461169aa13ccbb6fbd5b7259644113d | 
-| Windows | x86-64 | [https://rolesanywhere.amazonaws.com/releases/1.8.6/X86\_64/Windows/Server2022/aws\_signing\_helper.exe](https://rolesanywhere.amazonaws.com/releases/1.8.6/X86_64/Windows/Server2022/aws_signing_helper.exe) | 1667595b5e5f3e639b9fa250ec83f0965344923729758006af64ecab9968aa66 | 
-| Darwin | x86-64 | [https://rolesanywhere.amazonaws.com/releases/1.8.6/X86\_64/MacOS/Sonoma/aws\_signing\_helper](https://rolesanywhere.amazonaws.com/releases/1.8.6/X86_64/MacOS/Sonoma/aws_signing_helper) | 484443b80b0fccbbe33137326a30020614c634b3a2fa5456a1f39ec991f17b80 | 
-| Linux | Aarch64 | [https://rolesanywhere.amazonaws.com/releases/1.8.6/Aarch64/Linux/Amzn2023/aws\_signing\_helper](https://rolesanywhere.amazonaws.com/releases/1.8.6/Aarch64/Linux/Amzn2023/aws_signing_helper) | b8a1800a9f483674a376170e1eabc0796a4ad3b7ac048670de9346975e9925dc | 
-| Darwin | Aarch64 | [https://rolesanywhere.amazonaws.com/releases/1.8.6/Aarch64/MacOS/Sonoma/aws\_signing\_helper](https://rolesanywhere.amazonaws.com/releases/1.8.6/Aarch64/MacOS/Sonoma/aws_signing_helper) | 56ee7a162249d0c2427e754ebcd6c9e5d672dc8b6a89623d67cfd4fd970e243c | 
+| Linux | x86-64 | [https://rolesanywhere.amazonaws.com/releases/1.8.7/X86\_64/Linux/Amzn2023/aws\_signing\_helper](https://rolesanywhere.amazonaws.com/releases/1.8.7/X86_64/Linux/Amzn2023/aws_signing_helper) | f11193c03ec71aec6f0f7523b734ba8d439f7c85dc09fa77011ea5e67ae33061 | 
+| Windows | x86-64 | [https://rolesanywhere.amazonaws.com/releases/1.8.7/X86\_64/Windows/Server2022/aws\_signing\_helper.exe](https://rolesanywhere.amazonaws.com/releases/1.8.7/X86_64/Windows/Server2022/aws_signing_helper.exe) | 816e50eb8c3fa6b9a2b3b20692f18754e882e7ced1db5959c69eeb03287dc68b | 
+| Darwin | x86-64 | [https://rolesanywhere.amazonaws.com/releases/1.8.7/X86\_64/MacOS/Sonoma/aws\_signing\_helper](https://rolesanywhere.amazonaws.com/releases/1.8.7/X86_64/MacOS/Sonoma/aws_signing_helper) | 11a23d7d9c02fbf2e01c69309778db075badb1c309838a7e07ec5d264eff2b95 | 
+| Linux | Aarch64 | [https://rolesanywhere.amazonaws.com/releases/1.8.7/Aarch64/Linux/Amzn2023/aws\_signing\_helper](https://rolesanywhere.amazonaws.com/releases/1.8.7/Aarch64/Linux/Amzn2023/aws_signing_helper) | d2af61935d63be1b3d1d5cb17421b5d7e8ae4d40de01a257620846272cfb6bad | 
+| Darwin | Aarch64 | [https://rolesanywhere.amazonaws.com/releases/1.8.7/Aarch64/MacOS/Sonoma/aws\_signing\_helper](https://rolesanywhere.amazonaws.com/releases/1.8.7/Aarch64/MacOS/Sonoma/aws_signing_helper) | d0589f777a744c05c91668d720b8ceeded185ef29f35c97e0915d9c6163681c7 | 
 
 **Important**  
 To get temporary credentials, you need all of the following:  
@@ -602,6 +602,11 @@ To specify your Roles Anywhere enabled profile for use with JavaScript, see [Loa
 
 ## Credential Helper Changelog
 <a name="credential-helper-changelog"></a>
+
+### CredentialHelper version 1.8.7
+<a name="credential-helper-version-1.8.7"></a>
+
+On December 11, 2026, AWS IAM Roles Anywhere released Credential Helper version 1.8.7. As a part of this release, the credential helper now copies certificate bytes before parsing them when it reads certificates from the Windows certificate store. IAM Roles Anywhere also upgraded Go to version 1.27.5, which patches security vulnerabilities in the Go standard library.
 
 ### CredentialHelper version 1.8.6
 <a name="credential-helper-version-1.8.6"></a>
