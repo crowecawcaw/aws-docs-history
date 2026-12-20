@@ -7,20 +7,20 @@ Use the `Distribution` Analyzer to compute the frequency distribution of values 
 + **String, date, and other non-numeric columns** – Generates a value distribution that counts the frequency of each distinct value, sorted in descending order by frequency. The analyzer returns only the most frequent values, up to the bin count. The analyzer sorts values that tie on frequency alphabetically. `TailCount` holds the number of rows outside the listed categories.
 
 **Note**  
-The `Distribution` Analyzer works only in the `Analyzers` block of a DQDL ruleset, not as a rule.
+The `Distribution` Analyzer is available in AWS Glue 5.0 and later. It works only in the `Analyzers` block of a DQDL ruleset, not as a rule.
 
 **Syntax**
 
 ```json
 Distribution {{<COL_NAME>}}
 Distribution {{<COL_NAME>}} with bins = {{<BIN_COUNT>}}
-Distribution {{<COL_NAME>}} with bins = {{<BIN_COUNT>}}, rebin = {{<true|false>}}
+Distribution {{<COL_NAME>}} with bins = {{<BIN_COUNT>}} with autoRebin = "{{<true|false>}}"
 ```
 + **COL\_NAME** – The name of the column to analyze, or `AllColumns` to compute distributions for all columns in the dataset.
 
   **Supported column types**: Any column type
 + **bins** (optional) – For numeric column histograms, the number of bins (intervals), including the two overflow bins. For value distributions, the maximum number of distinct values returned. The default value is 20. The maximum value is 20.
-+ **rebin** (optional) – Whether the analyzer recomputes bin edges when values keep falling outside them. The default value is `true`. For more information, see [Automatic rebinning](#dqdl-analyzers-distribution-rebinning).
++ **autoRebin** (optional) – Whether the analyzer recomputes bin edges when values keep falling outside them, as a quoted string: `"true"` or `"false"`. The default value is `"true"`. For more information, see [Automatic rebinning](#dqdl-analyzers-distribution-rebinning).
 
 **Examples**
 
@@ -33,7 +33,7 @@ Analyzers = [
     Distribution "Age" with bins = 10,
 
     # Keep the first run's bin edges
-    Distribution "Price" with bins = 20, rebin = false,
+    Distribution "Price" with bins = 20 with autoRebin = "false",
 
     # Every column in the dataset
     Distribution AllColumns
@@ -65,4 +65,4 @@ For numeric histograms, the analyzer counts values outside the frozen edges in t
 
 <a name="dqdl-analyzers-distribution-rebinning"></a>**Automatic rebinning**
 
-If more than 5% of values overflow for 3 runs in a row, the analyzer recomputes the bin edges from the current value range. Later runs reuse the new edges. Set `rebin = false` to keep the original edges. Overflow observations still appear.
+If more than 5% of values overflow for 3 runs in a row, the analyzer recomputes the bin edges from the current value range. Later runs reuse the new edges. Set `autoRebin = "false"` to keep the original edges. Overflow observations still appear.

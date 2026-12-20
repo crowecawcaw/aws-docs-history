@@ -38,7 +38,7 @@ In this step, you add the Evaluate Data Quality node to the visual job editor.
 
    ```
    Rules = [
-   	ReferentialIntegrity “Aliasname.name” = 1
+   	ReferentialIntegrity "name" "Aliasname.name" = 1.0
    ]
    ```
 

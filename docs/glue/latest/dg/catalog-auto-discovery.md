@@ -14,7 +14,7 @@ The following table lists participating services by category. For the asset type
 
 | Category | Services | 
 | --- | --- | 
-| Storage and analytics | Amazon S3 (including S3 Tables and S3 Vectors), AWS Glue, Amazon Redshift | 
+| Storage and analytics | Amazon S3 (including S3 Tables and S3 Vectors), AWS Glue, Amazon Redshift, Amazon Athena | 
 | Databases | Amazon RDS, Amazon Aurora, Amazon DynamoDB, Amazon DocumentDB, Amazon Keyspaces, Amazon Neptune, Amazon ElastiCache, Amazon Timestream for InfluxDB ([limited Regions](aws-service-assets.md#aws-service-assets-timestream)) | 
 | Streaming | Amazon MSK, Amazon Kinesis Data Streams, Amazon Data Firehose | 
 | Search | Amazon OpenSearch Service | 
@@ -94,7 +94,7 @@ The following example policy grants permissions to enable auto-discovery and vie
 Call `PutCatalogDiscovery` with `Mode` set to `OPTED_IN`.
 
 ```bash
-aws catalog put-catalog-discovery --mode OPTED_IN
+aws glue put-catalog-discovery --mode OPTED_IN
 ```
 
 ------
@@ -196,7 +196,7 @@ When you disable auto-discovery, users and roles in your account and Region can 
 Call `PutCatalogDiscovery` with `Mode` set to `OPTED_OUT`.
 
 ```bash
-aws catalog put-catalog-discovery --mode OPTED_OUT
+aws glue put-catalog-discovery --mode OPTED_OUT
 ```
 
 ------

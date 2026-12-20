@@ -255,7 +255,6 @@ Input facet on each input dataset, scoped to that dataset alone. Derived after S
 
 ## Considerations and limitations
 <a name="catalog-lineage-emr-considerations-and-limitations"></a>
-+ **Region availability** – Lineage capture from Amazon EMR is available only in the following AWS Regions: US East (N. Virginia), US West (N. California), and US West (Oregon).
 + **Amazon EMR on EKS operators.** Jobs that you submit with a Kubernetes operator, such as the Spark operator, don't publish lineage automatically. These jobs bypass the Amazon EMR control plane that adds the lineage configuration, so you must set the Spark properties explicitly.
 + **Fine-grained access control.** Jobs that use fine-grained access control can send lineage only with the `amazon_glue_api` transport. Other OpenLineage transports aren't supported. In FGAC mode, the system driver sends the lineage events.
 + **OpenLineage facets in FGAC mode.** Not all facets can be generated in system space because of security restrictions; namely, `spark_unknown`, `debug`, `spark.logicalPlan`, `spark.exception`, and `errorMessage`.
@@ -265,6 +264,30 @@ Lineage is best effort. Amazon EMR doesn't guarantee an event for every job run,
 If your execution roles or instance profiles lack the `glue:PostLineageEvent` permission, `AccessDenied` errors for this action appear in CloudTrail and in the Spark driver's stderr logs. These errors don't fail your job; Spark simply logs them and continues. To silence these log messages, you can either [Turn off lineage capture](#catalog-lineage-emr-turn-off-lineage-capture) or grant the missing `glue:PostLineageEvent` permission.
 
 For limitations that apply to every lineage source, including per-Region scope, see [Automatic lineage capture from AWS services](catalog-lineage-aws-services.md).
+
+### Supported Regions
+<a name="catalog-lineage-emr-supported-regions"></a>
+
+The following table lists the AWS Regions where lineage capture from Amazon EMR is available.
+
+
+| Region code | Region name | 
+| --- | --- | 
+| us-east-1 | US East (N. Virginia) | 
+| us-east-2 | US East (Ohio) | 
+| us-west-1 | US West (N. California) | 
+| us-west-2 | US West (Oregon) | 
+| ap-east-1 | Asia Pacific (Hong Kong) | 
+| ap-northeast-1 | Asia Pacific (Tokyo) | 
+| ap-south-1 | Asia Pacific (Mumbai) | 
+| ap-southeast-1 | Asia Pacific (Singapore) | 
+| ap-southeast-2 | Asia Pacific (Sydney) | 
+| ap-southeast-5 | Asia Pacific (Malaysia) | 
+| ap-southeast-7 | Asia Pacific (Thailand) | 
+| eu-central-1 | Europe (Frankfurt) | 
+| eu-north-1 | Europe (Stockholm) | 
+| eu-south-2 | Europe (Spain) | 
+| eu-west-1 | Europe (Ireland) | 
 
 ### Known issues in the OpenLineage Spark integration
 <a name="catalog-lineage-emr-known-issues-in-the-openlineage-spark-integration"></a>

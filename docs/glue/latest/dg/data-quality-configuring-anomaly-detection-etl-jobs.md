@@ -31,7 +31,7 @@
    ]
    
    Analyzers = [
-       Completeness “id”
+       Completeness "id"
    ]
    ```
 

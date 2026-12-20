@@ -103,7 +103,7 @@ The logical `or` operator results in `true` if and only if one or more of the ru
 The following example uses the `or` operator to combine two DQDL rules.  
 
 ```json
-(RowCount "id" > 100) or (IsPrimaryKey "id")
+(RowCount > 100) or (IsPrimaryKey "id")
 ```
 
 You can use the same operator to connect multiple rules, so the following rule combination is allowed.
@@ -230,7 +230,7 @@ The following table lists expressions that you can use in DQDL rules.
 
 | Expression | Description | Example | 
 | --- | --- | --- | 
-| ={{x}} | Resolves to true if the rule type response is equal to {{x}}. |  <pre>Completeness "colA" = "1.0",<br />ColumnValues "colA" = "2022-06-30"</pre>  | 
+| ={{x}} | Resolves to true if the rule type response is equal to {{x}}. |  <pre>Completeness "colA" = 1.0,<br />ColumnValues "colA" = "2022-06-30"</pre>  | 
 |  \!={{x}}  | x Resolves to true if the rule type response is not equal to {{x}}. |  <pre>ColumnValues "colA" != "a",<br />ColumnValues "colA" != "2022-06-30"</pre>  | 
 | > {{x}} | Resolves to true if the rule type response is greater than {{x}}. |  <pre>ColumnValues "colA" > 10</pre>  | 
 | < {{x}} | Resolves to true if the rule type response is less than {{x}}. |  <pre>ColumnValues "colA" < 1000,<br />ColumnValues "colA" < "2022-06-30"</pre>  | 
@@ -383,7 +383,7 @@ Rules = [
  For example, you can apply all rules that pertain to the finance team with a label `"team=finance"` and generate a customized report to showcase quality metrics specific to the finance team. You can label high priority rules with `"criticality=high"` to prioritize remediation efforts. Labels can be authored as part of the DQDL. You can query the labels as part of rule outcomes, row-level results, and API responses, making it easy to integrate with your existing monitoring and reporting workflows. 
 
 **Note**  
- Labels are only available in AWS Glue ETL and are not available in AWS Glue Data Catalog based Data Quality. 
+ Labels are only available in AWS Glue ETL and are not available in AWS Glue Data Catalog based Data Quality. Labels and default labels are available in AWS Glue 5.0 and later. 
 
 #### Syntax for DQDL labels
 <a name="dqdl-labels-syntax"></a>
@@ -396,14 +396,14 @@ Rules = [
 DefaultLabels=["frequency"="monthly"]
 
 Rules = [
-    // Auto includes the default label ["frequency"="monthly"]
+    # Auto includes the default label ["frequency"="monthly"]
     ColumnValues "col" > 21,
-    // Add ["foo"="bar"] to default label. Labels for this rule would be ["frequency"="monthly", "foo"="bar"]
-    RowCount > 0 with threshold > 0.8 labels=["foo"="bar"],
-    // Override default label. Labels for this rule would be ["frequency"="daily", "foo"="bar"]
-    ColumnValues "colA" in ["A", "B"]  with threshold > 0.8 labels=["foo"="bar", "frequency"="daily"]
-    // Labels must be applied to the entire composite rule (parentheses required)
-    (isComplete "col" AND RowCount > 0) labels=["foo"="bar]
+    # Add ["foo"="bar"] to default label. Labels for this rule would be ["frequency"="monthly", "foo"="bar"]
+    RowCount > 0 labels=["foo"="bar"],
+    # Override default label. Labels for this rule would be ["frequency"="daily", "foo"="bar"]
+    ColumnValues "colA" in ["A", "B"] with threshold > 0.8 labels=["foo"="bar", "frequency"="daily"],
+    # Labels must be applied to the entire composite rule (parentheses required)
+    ((IsComplete "col") AND (RowCount > 0)) labels=["foo"="bar"]
 ]
 ```
 

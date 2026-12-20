@@ -31,19 +31,23 @@ The compatibility check looks for known Spark migration issues. It also looks fo
 ## Phase 3: Upgrade validation
 <a name="auto-version-upgrades-phase-3-upgrade-validation"></a>
 
-After you approve, the job runs on the target version. AWS Glue compares each upgraded run with the baseline from observation. The following table shows which differences fail the upgrade and which are warnings.
+After you approve, the job runs on the target version. AWS Glue compares each upgraded run with the baseline from observation. Some checks require an exact match. The others compare the upgraded run with an expected range based on the baseline, and some ranges have only a lower or an upper limit (>= or <=). The following table shows which differences fail the upgrade and which are warnings.
 
 
-| Check | What AWS Glue compares | If different | 
-| --- | --- | --- | 
-| Run outcome | The upgraded run must succeed. | Fails the upgrade | 
-| Write operations | The number, type, and order of the job's writes. | Fails the upgrade | 
-| Output schema | Column names, data types, and null settings of each write. | Fails the upgrade | 
-| Output format | The file format of each write, such as Parquet. | Warning | 
-| Row and file counts | Rows and files written by each write. | Warning | 
-| Completeness | The share of non-null values in each output column. | Warning | 
-| Performance | Read and write speed, and run time. | Warning | 
-| Cost | DPU-seconds and estimated cost of the run. | Warning | 
+| Check | What it checks | Impact on upgrade | Recommended action if flagged | 
+| --- | --- | --- | --- | 
+| Run outcome | The upgraded run must succeed. | Fail | Review the run's error on the job run details page. For more information, see [AWS Glue job run statuses on the console](view-job-runs.md). | 
+| Operation structure | The number, type and order of the job's writes. | Fail | The appendix of the auto upgrade evaluation summary lists the expected and actual writes, and any that were added, missing or run a different number of times. The job's writes may differ on the target version, or its write pattern may have changed compared with the baseline, for example because of different input. Review the writes that differ to find which cause applies. If this check fails, per-operation checks are skipped. | 
+| Schema match | Each write has the same columns as the baseline, with the same data types and nullability. | Fail | The appendix of the auto upgrade evaluation summary shows each changed column. On the target version, the same code can produce a column with a different data type than on the previous version. Review the logic that produces each changed column so that it keeps the expected type from the baseline, for example with an explicit cast. | 
+| Output file format | Each write keeps the same file format, for example Parquet. | Warn | For a write that doesn't set a format, the default format may have changed on the target version. Review how the format for that write is set in your script. | 
+| Completeness | For each column of each write, the share of rows with a non-null value, shown as a ratio between 0 and 1. | Warn | The column has more null values in that write than in the baseline. On the target version, the same code may return null where it used to produce a value. Review the casts and conversions that produce that column. | 
+| Output row count | Rows written by each write operation. | Warn | The upgraded run wrote more or fewer rows for this write than the baseline. This can be expected if its input differed from the observation runs. If the input was similar, review the filters and joins that feed this write. | 
+| Output file count | Files written by each write operation. | Warn | On the target version, the same output may be split into a different number of files. To control the count, set the number of output partitions in your script before the write. | 
+| Write throughput | Data written per second of run time, across all writes in the run. | Warn | Writes were slower. Compare the upgraded run with an observation run on the job run details page in the AWS Glue console, using its metrics, the Spark UI if it is turned on, and job observability metrics on AWS Glue 4.0 and later. For more information, see [Monitoring jobs using the Apache Spark web UI](monitor-spark-ui.md) and [Monitoring with AWS Glue Observability metrics](monitor-observability.md). | 
+| Read throughput | Data read per second of run time, across all reads in the run. | Warn | Reads were slower. Compare the upgraded run with an observation run on the job run details page in the AWS Glue console, using its metrics, the Spark UI if it is turned on, and job observability metrics on AWS Glue 4.0 and later. For more information, see [Monitoring jobs using the Apache Spark web UI](monitor-spark-ui.md) and [Monitoring with AWS Glue Observability metrics](monitor-observability.md). | 
+| Execution time | How long the run took. | Warn | The upgraded run took longer than the baseline. Compare its execution time, worker type and number of workers with an observation run on the job run details page in the AWS Glue console, and use the Spark UI there, if it is turned on for the job, to compare the timeline of each stage. For more information, see [Monitoring jobs using the Apache Spark web UI](monitor-spark-ui.md). | 
+| Resource usage | Estimated DPU-seconds for the run: number of workers × DPUs per worker × run time, with the 1-minute minimum for AWS Glue 2.0 and later. | Warn | The run used more capacity, usually because it ran longer. Review Execution time first. | 
+| Estimated cost (USD) | Estimated cost of the run, from its resource usage and the [published US East (N. Virginia) price](https://aws.amazon.com/glue/pricing) for its Glue version and worker type. | Warn | The run cost more, usually because it used more capacity. Review Resource usage first. | 
 
 Warnings don't stop the upgrade. Review them in the auto upgrade evaluation summary. A change in row count can mean a real difference in the output. It can also mean that the input data changed between runs.
 

@@ -11,6 +11,11 @@ You can use the [Generative AI upgrades for Apache Spark](upgrade-analysis.md) t
 
 <a name="table-glue-versions"></a>
 
+- **AWS Glue 6.1**
+  - **Supported runtime environment versions:**  +  Spark 4.1.3 <br />+  Python 3.14 <br />+  Scala 2.13.17  
+  - **Supported Java version:** Java 17
+  - **Changes in functionality:** In addition to the runtime upgrades, there are optimizations and upgrades built into this AWS Glue release, such as:<br />+  Defaults to AWS Graviton workers that offer better performance at a lower pricing <br />+  Emits OpenLineage events to the AWS Glue Data Catalog <br />+  Emits operational metadata as system tables stored in AWS managed Amazon S3 Tables <br />+  Supports fine-grained access control using AWS Lake Formation for jobs with custom code <br />+  Provides direct access to underlying Amazon S3 Parquet files for tables cataloged in the AWS Glue Data Catalog, through AWS Lake Formation <br />For more information about migrating to AWS Glue version 6.1, see [Migrating AWS Glue for Spark jobs to AWS Glue version 6.1](migrating-version-61.md).
+
 - **AWS Glue 6.0**
   - **Supported runtime environment versions:**  +  Spark 4.1.1 <br />+  Python 3.13 <br />+  Scala 2.13.17  
   - **Supported Java version:** Java 17

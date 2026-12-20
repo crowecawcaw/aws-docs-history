@@ -260,6 +260,7 @@ The following table lists the asset types that each service publishes. The secti
 | --- | --- | 
 | [AWS Glue Data Catalog](#aws-service-assets-glue) | Catalog, Database, Table, Reference link | 
 | [Amazon Redshift](#aws-service-assets-redshift) | Namespace, Database, Schema, Relation | 
+| [Amazon Athena](#aws-service-assets-athena) | Workgroup | 
 | [Amazon OpenSearch Service](#aws-service-assets-opensearch) | OpenSearch Service: Domain; OpenSearch Serverless: Collection, Index | 
 | [Amazon Simple Storage Service (Amazon S3)](#aws-service-assets-s3) | General purpose bucket; S3 Tables: Table bucket, Namespace, Table; S3 Vectors: Vector bucket, Index | 
 | [Amazon Relational Database Service (Amazon RDS) and Amazon Aurora](#aws-service-assets-rds) | DB cluster, DB instance, Database, Schema, Table, View, Materialized view, Foreign table | 
@@ -326,6 +327,19 @@ The following table shows how Amazon Redshift assets link to other assets.
 | Database | Its namespace | None | 
 | Schema | Its database | None | 
 | Relation | Its schema | None | 
+
+## Amazon Athena
+<a name="aws-service-assets-athena"></a>
+
+Athena publishes the following asset type.
+
+
+| Asset type | Description | 
+| --- | --- | 
+| Workgroup (amazon.athena::WorkGroup) | An Athena workgroup. Includes its query engine version, query result settings, and query controls. | 
+
+**Note**  
+Workgroup assets are in preview and are available in the following AWS Regions: US East (N. Virginia), US East (Ohio), US West (Oregon), Asia Pacific (Tokyo), and Europe (Ireland).
 
 ## Amazon OpenSearch Service
 <a name="aws-service-assets-opensearch"></a>

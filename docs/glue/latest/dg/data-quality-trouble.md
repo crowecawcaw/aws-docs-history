@@ -201,7 +201,7 @@ Invalid example: `RowCount > last(5)`.
 +  `Function index used in threshold requires positive integer argument.` 
 +  `Index argument must be an integer. Valid syntax example: RowCount > index(last(10, 2)), which means RowCount must be greater than third most recent execution from last 10 job runs.` 
 
- **Resolution**: When authoring dynamic rules, you can use the `index` aggregation function to select one historical value from a list. For example, `RowCount > index(last(5)`, 1) will check whether the row count observed in the current job is strictly greater than the second most recent row count observed for your job. `index` is zero-indexed. 
+ **Resolution**: When authoring dynamic rules, you can use the `index` aggregation function to select one historical value from a list. For example, `RowCount > index(last(5), 1)` will check whether the row count observed in the current job is strictly greater than the second most recent row count observed for your job. `index` is zero-indexed. 
 
 **Error condition**:` IllegalArgumentException: Parsing Error: Rule Type: DetectAnomalies is not valid`. 
 
@@ -227,9 +227,14 @@ Invalid example: `RowCount > last(5)`.
 
  **Error condition**`: UNCLASSIFIED_ERROR; IllegalArgumentException: Parsing Error: No rules or analyzers provided., no viable alternative at input` 
 
- **Resolution**: DQDL is not parsable. There are a few instances where this can occur. If you are using composite rules, makes sure they have right parenthesis. 
+ **Resolution**: DQDL is not parsable. There are a few instances where this can occur. If you are using composite rules, put each rule in parentheses. For example, the following rule fails with `Parsing Error: Rule Type: IsComplete is not valid`: 
 
 ```json
-(RowCount >= avg(last(10)) * 0.6) and (RowCount <= avg(last(10)) * 1.4) instead of
-      RowCount >= avg(last(10)) * 0.6 and RowCount <= avg(last(10)) * 1.4
+IsComplete "id" and IsUnique "id"
+```
+
+With each rule in parentheses, the rule parses:
+
+```json
+(IsComplete "id") and (IsUnique "id")
 ```

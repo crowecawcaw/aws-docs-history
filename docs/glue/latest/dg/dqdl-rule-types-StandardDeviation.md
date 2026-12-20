@@ -24,7 +24,7 @@ StandardDeviation "Salary" < 3500 where "Customer_ID < 10"
 ```
 
  **Sample dynamic rules** 
-+ `StandardDeviation "colA" > avg(last(10) + 0.1`
++ `StandardDeviation "colA" > avg(last(10)) + 0.1`
 + `StandardDeviation "colA" between min(last(10)) - 1 and max(last(10)) + 1`
 
 **Null behavior**

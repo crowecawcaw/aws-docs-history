@@ -13,7 +13,7 @@ AWS Glue supports two experiences for trusted identity propagation. We recommend
 + **Simplified experience for trusted identity propagation (recommended)** – Does not require a AWS Glue managed IAM Identity Center application, OAuth scopes, or the `sts:SetContext` permission on your execution role. Supports interactive sessions and jobs on AWS Glue 5.0 and later. For more information, see [Simplified experience for trusted identity propagation](security-tip-simplified.md).
 + **Legacy experience for trusted identity propagation** – Uses the existing AWS Glue managed IAM Identity Center application model. Supports interactive sessions only. Retained for existing customers. For more information, see [Legacy experience for trusted identity propagation](security-tip-legacy.md).
 
-AWS Glue jobs are supported only with the simplified experience for TIP. For interactive sessions, you can use either experience.
+AWS Glue jobs work only with the simplified experience for TIP. AWS Glue interactive sessions work with either the simplified experience or the legacy experience, depending on the experience selected in your IAM Identity Center settings.
 
 
 | Capability | Simplified experience (recommended) | Legacy experience | 

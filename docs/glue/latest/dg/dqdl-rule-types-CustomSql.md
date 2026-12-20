@@ -69,7 +69,7 @@ CustomSql "select id from primary where age < 100"
 This CustomSQL rule will pass when 50% of the records have age > 10 and will also identify records that failed. The records returned by this CustomSQL will be considered passed while the ones not returned will be considered failed.
 
 ```json
-CustomSQL "select ID, CustomerID from primary where age > 10" with threshold > 0.5
+CustomSql "select ID, CustomerID from primary where age > 10" with threshold > 0.5
 ```
 
 Note: CustomSQL rule will fail if you return records that are not available in the dataset. 

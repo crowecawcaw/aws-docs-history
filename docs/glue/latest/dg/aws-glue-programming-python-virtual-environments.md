@@ -131,7 +131,8 @@ Create two requirements files that define the packages for your virtual environm
 1. Download `base-requirements.txt` for your AWS Glue version from the aws-glue-libs repository on the GitHub website. This file lists the packages that the standard AWS Glue container provides. For the same list in this guide, see [Python modules already provided in AWS Glue](aws-glue-programming-python-libraries.md#glue-modules-provided).
    + AWS Glue 5.0 – [base-requirements.txt](https://raw.githubusercontent.com/awslabs/aws-glue-libs/glue-5.0/base-requirements.txt) on the GitHub website
    + AWS Glue 5.1 – [base-requirements.txt](https://raw.githubusercontent.com/awslabs/aws-glue-libs/glue-5.1/base-requirements.txt) on the GitHub website
-   + AWS Glue 6.0 – [base-requirements.txt](https://raw.githubusercontent.com/awslabs/aws-glue-libs/main/base-requirements.txt) on the GitHub website
+   + AWS Glue 6.0 – [base-requirements.txt](https://raw.githubusercontent.com/awslabs/aws-glue-libs/glue-6.0/base-requirements.txt) on the GitHub website
+   + AWS Glue 6.1 – [base-requirements.txt](https://raw.githubusercontent.com/awslabs/aws-glue-libs/main/base-requirements.txt) on the GitHub website
 
 1. Create `additional-requirements.txt`. Add the packages from your existing `--additional-python-modules` parameter, one per line. For example:
 
@@ -150,6 +151,7 @@ If your job uses the AWS Glue Python library, such as `GlueContext` or `DynamicF
 | 5.0 | `AWSGlueDataplanePython==5.0.0` | 
 | 5.1 | `AWSGlueDataplanePython==5.1.0` | 
 | 6.0 | `AWSGlueDataplanePython==6.0.0` | 
+| 6.1 | `AWSGlueDataplanePython==6.1.0` | 
 
 ### Step 2: Create a Dockerfile
 <a name="python-venv-step-2"></a>
@@ -177,6 +179,20 @@ RUN dnf install -y python3.13 zip && \
 
 WORKDIR /build
 ```
+
+AWS Glue 6.1 uses Python 3.14 on Amazon Linux 2023.
+
+```bash
+FROM --platform=linux/amd64 public.ecr.aws/amazonlinux/amazonlinux:2023-minimal
+
+RUN dnf install -y python3.14 zip && \
+    dnf clean all
+
+WORKDIR /build
+```
+
+**Note**  
+Build the virtual environment for the same CPU architecture as your job's workers. For Graviton (arm64) worker types such as `G.1X.GRAVITON`, set `--platform` to `linux/arm64`. Set it in the `FROM` line of your Dockerfile and in the `docker build` and `docker run` commands. For x86 worker types such as `G.1X`, use `--platform linux/amd64`. A virtual environment that contains native packages built for one architecture doesn't run on the other. For more information about Graviton worker types, see [AWS Graviton (arm64) workers](worker-types.md#graviton-worker-types).
 
 ### Step 3: Build and start the container
 <a name="python-venv-step-3"></a>
@@ -290,6 +306,50 @@ deactivate
 rm -rf temp_venv
 ```
 
+For AWS Glue 6.1, which uses Python 3.14, run the following commands.
+
+```bash
+# Create a temporary venv to reproduce the AWS Glue runtime environment
+python3.14 -m venv temp_venv
+source temp_venv/bin/activate
+
+python3.14 -m pip install --upgrade pip
+
+# Install base container libraries (mirrors what the AWS Glue container provides)
+python3.14 -m pip install -r base-requirements.txt
+
+# Install additional Python modules on top (mirrors how AWS Glue installs them at runtime)
+python3.14 -m pip install -r additional-requirements.txt
+
+# Freeze the full resolved environment
+pip freeze > full-requirements.txt
+
+# Install analysis tools
+python3.14 -m pip install pipreqs pip-tools
+
+# Use pipreqs to discover what the script actually imports
+# --mode no-pin outputs package names without versions
+pipreqs --mode no-pin --savepath discovered-requirements.txt /working_dir/my_glue_script
+
+# Remove packages provided by the Spark runtime
+sed -i '/pyspark/d' discovered-requirements.txt
+sed -i '/py4j/d' discovered-requirements.txt
+
+# Remove awsglue - install AWSGlueDataplanePython in Step 5 instead
+sed -i '/awsglue/d' discovered-requirements.txt
+
+# Use pip-compile to resolve the full dependency tree of the discovered packages,
+# constrained to the versions from the temporary venv
+pip-compile discovered-requirements.txt -c full-requirements.txt -o final-requirements.txt
+
+echo "=== Final requirements.txt ==="
+cat final-requirements.txt
+
+# Deactivate and discard the temporary venv
+deactivate
+rm -rf temp_venv
+```
+
 **Note**  
 Review `final-requirements.txt` to verify that it looks correct. If your job uses dynamic imports or conditional imports, pipreqs might not detect them. Add those packages to the file manually.
 
@@ -331,6 +391,25 @@ python3.13 -m pip install -r final-requirements.txt
 python3.13 -m pip install AWSGlueDataplanePython==6.0.0
 
 python3.13 -m pip install venv-pack
+venv-pack -f -o pyspark_venv.tar.gz
+
+cp pyspark_venv.tar.gz /output/
+exit
+```
+
+For AWS Glue 6.1, which uses Python 3.14, run the following commands.
+
+```bash
+python3.14 -m venv pyspark_venv
+source pyspark_venv/bin/activate
+
+python3.14 -m pip install --upgrade pip
+python3.14 -m pip install -r final-requirements.txt
+
+# Install the AWS Glue Python library (see version table in Step 1)
+python3.14 -m pip install AWSGlueDataplanePython==6.1.0
+
+python3.14 -m pip install venv-pack
 venv-pack -f -o pyspark_venv.tar.gz
 
 cp pyspark_venv.tar.gz /output/
@@ -459,6 +538,6 @@ If your packaged virtual environment is too large, reduce its size with the foll
 <a name="python-venv-troubleshooting-platform-errors"></a>
 
 These errors occur when packages in the venv were built for a different operating system or architecture. To avoid these errors:
-+ Always build the virtual environment inside a Docker container using the `--platform linux/amd64` flag.
-+ Verify that wheel platform tags match your target AWS Glue version. For example, AWS Glue 5.0 and 5.1 require `manylinux2014_x86_64` or compatible platform tags.
++ Always build the virtual environment inside a Docker container. Use the `--platform` value that matches your worker architecture: `linux/arm64` for Graviton workers, or `linux/amd64` for x86 workers.
++ Verify that wheel platform tags match your target AWS Glue version. For example, AWS Glue 5.0 and 5.1 require `manylinux2014_x86_64` or compatible platform tags. For Graviton workers on AWS Glue 6.0 and later, wheels need `manylinux_2_34_aarch64`, `manylinux_2_28_aarch64`, or `manylinux2014_aarch64` or compatible platform tags.
 + Do not build the virtual environment directly on macOS or Windows without Docker.
