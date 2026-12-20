@@ -56,9 +56,11 @@ This section includes three steps:
 
 1.  From the Security Hub homepage, choose **Get started**. 
 
-1.  The security capabilities section outlines the capabilities that are automatically enabled and included in the base per-resource price of Security Hub. 
+1.  On the **Enable Security Hub** page, review what Security Hub includes. Security Hub is available at no extra charge. This procedure enables Security Hub without the Essentials plan, in the current Region only. 
 
-1.  (Optional) For **Tags**, determine whether to add a key-value pair to the account setup. 
+    To aggregate exposure findings, resources, and other Essentials plan data from member accounts, the delegated administrator account needs the Essentials plan in each Region where it aggregates them. In Step 3, include the delegated administrator account in a configuration that selects **Essentials plan**. 
+
+1.  (Optional) For **Resource tags**, add tags as key-value pairs. 
 
 1.  Choose **Enable Security Hub** to finish enabling Security Hub. 
 
@@ -69,10 +71,15 @@ This section includes three steps:
 
  After enabling Security Hub in the delegated administrator account for an organization you need to create a policy that defines which services and capabilities are enabled in the organization member accounts. For more information, see [Enabling a configuration for Security Hub](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-da-policy.html#securityhub-v2-configuration-enable-policy). 
 
+**Important**  
+ If accounts in your organization already use the Security Hub Essentials plan, a policy that enables Security Hub without the Essentials plan can disable the Essentials plan for them. Before you enable Security Hub without the Essentials plan in more accounts, set the Essentials plan in your existing Security Hub policies. For more information, see [Keeping the Essentials plan when you enable Security Hub in more accounts](securityhub-v2-da-policy.md#securityhub-v2-keep-essentials). 
+
  After you enable Security Hub, the following resources are created in your account: 
 +  A service-linked role called [AWSServiceRoleForSecurityHubV2](https://docs.aws.amazon.com/securityhub/latest/userguide/security-iam-awsmanpol.html#security-iam-awsmanpol-awssecurityhubv2servicerolepolicy). 
 +  Service-linked configuration recorders. See [Service-linked recorder](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-concepts.html#concept-slcr) in the Security Hub concepts documentation for more details. 
 +  A service-linked analyzer. See [Service-linked analyzer](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-concepts.html#concept-sla) in the Security Hub concepts documentation for more details. 
+
+ Without the Essentials plan, Security Hub creates only one service-linked configuration recorder in each Region, which it uses for account coverage. It creates the other service-linked configuration recorders and the service-linked analyzer when the Essentials plan is enabled. 
 
 ## Enable Security Hub in a standalone account
 <a name="securityhub-v2-enable-standalone-account"></a>
@@ -85,19 +92,35 @@ This section includes three steps:
 
 1.  From the Security Hub homepage, choose **Get started**. 
 
-1.  In the **Security capabilities** section do one of the following: 
+1.  On the **Select capabilities** page, configure the following settings: 
 
-   1.  (Option 1) Choose **Enable all capabilities**. This turns on all of the Security Hub essential capabilities, threat analytics, and additional capabilities. 
+   1.  In the **Security Hub** section, **Enable Security Hub** is selected, and you can't clear it. Security Hub is available at no extra charge. It includes the console and dashboard, findings in OCSF format, automation rules, Jira Cloud and ServiceNow integrations, cross-Region aggregation, and centralized management. 
 
-   1.  (Option 2) Choose **Customize capabilities**. Select the capabilities to turn on from the Security management, Threat analytics, and Vulnerability management sections. You cannot deselect any capabilities that are part of the Security Hub essential plan capabilities. 
+   1.  (Optional) In the **Capabilities** section, select the capabilities to add. Each capability that you select gets its own step. To enable only Security Hub, don't select any. 
+      + **Essentials plan** – Enables the Security Hub Essentials plan, which Security Hub bills with per-resource pricing. It includes posture management and vulnerability management, so those capabilities are selected and you can't clear them.
+      + **Posture management** – Security Hub CSPM standards and controls, billed by Security Hub CSPM.
+      + **Vulnerability management** – Amazon Inspector scanning, billed by Amazon Inspector.
+      + **Threat detection** – Amazon GuardDuty protection plans, billed by GuardDuty. With the Essentials plan, Security Hub bills it through the threat analytics plan.
 
-1.  In the **Regions** section, choose **Enable all Regions** or **Enable specific Regions**. If you choose **Enable all Regions**, you can determine whether to automatically enable new Regions. If you choose **Enable specific Regions**, you must choose which Regions you want to enable. 
+       If you select **Essentials plan**, Security Hub uses the Essentials plan in the Regions that you choose. Otherwise, it uses Security Hub without the Essentials plan. Posture management uses the default Security Hub CSPM security standards. You can change them after you enable Security Hub. 
 
-1.  (Optional) For **Resource tags**, add tags as key-value pairs to help you easily identify the configuration. 
+   1.  In the **Regions** section, choose **Enable in all Regions** or **Enable specific Regions**. If you choose **Enable specific Regions**, choose the Regions, and include the current Region. 
 
-1.  Choose **Enable Security Hub**. 
+   1.  (Optional) For **Resource tags**, add tags as key-value pairs. The tags apply only to Security Hub and Security Hub CSPM, when they're enabled. Then, choose **Next**. 
+
+1.  (Optional) On the **Customize Security Hub** page, for **Home Region**, choose the current Region or **No home Region**. Then, choose **Next**. 
+
+1.  If you selected **Essentials plan**, choose the security management features on the **Customize Essentials plan** page. Network reachability scanning is included in the plan. You can turn it off on its own, because it sends traffic to your endpoints. Then, choose **Next**. 
+
+1.  If you selected **Essentials plan** or **Vulnerability management**, choose the scan targets on the **Configure vulnerability management** page. Then, choose **Next**. 
+
+1.  If you selected **Threat detection**, choose the protection plans on the **Configure threat detection** page. Then, choose **Next**. 
+
+1.  On the **Review and enable** page, review your settings. To change the settings for a step, choose **Edit** for that step. Then, choose **Enable capabilities**. 
 
  After you enable Security Hub, the following resources are created in each account where you enabled the service: 
 +  A service-linked role called [AWSServiceRoleForSecurityHubV2](https://docs.aws.amazon.com/securityhub/latest/userguide/security-iam-awsmanpol.html#security-iam-awsmanpol-awssecurityhubv2servicerolepolicy). 
 +  Service-linked configuration recorders. See [Service-linked recorder](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-concepts.html#concept-slcr) in the Security Hub concepts documentation for more details. 
 +  A service-linked analyzer. See [Service-linked analyzer](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-concepts.html#concept-sla) in the Security Hub concepts documentation for more details. 
+
+ Without the Essentials plan, Security Hub creates only one service-linked configuration recorder in each Region, which it uses for account coverage. It creates the other service-linked configuration recorders and the service-linked analyzer when the Essentials plan is enabled. 

@@ -2,6 +2,9 @@
 
 # Integrating Security Hub with Google Cloud Platform
 
+**Note**  
+The Google Cloud Platform (GCP) integration is part of the Security Hub Essentials plan. If the Essentials plan isn't enabled for your account in the Region, you can't create a GCP connector in Security Hub. You can still create a GCP integration directly in Security Hub CSPM or Amazon Inspector.
+
 To monitor your Google Cloud Platform (GCP) resources, you can integrate GCP with AWS Security Hub. Security Hub then automatically enables posture management and vulnerability management for your GCP environment and generates findings and other data about your environment. You do not need to turn on any GCP security services—all functionality is performed by AWS. More specifically, the service provides you with the following:
 
 **CIS Google Cloud Platform Foundation Benchmark v4.0.0**  
@@ -30,7 +33,7 @@ To create the integration, you connect your GCP environment to Security Hub thro
 
 1. AWS Config collects resource configuration data from your GCP environment.
 
-   AWS Config is used internally to collect resource configuration data. Unlike AWS posture management, where you must explicitly enable AWS Config and pay for recording, GCP posture management handles AWS Config automatically. You do not need to enable AWS Config separately, configure a recorder, or pay separately for AWS Config usage. These costs are included in your Security Hub pricing.
+   AWS Config is used internally to collect resource configuration data. Unlike AWS posture management, where you must explicitly enable AWS Config and pay for recording, GCP posture management handles AWS Config automatically. You do not need to enable AWS Config separately, configure a recorder, or pay separately for AWS Config usage. These costs are included in the price of the Security Hub Essentials plan.
 
 1. Security Hub begins receiving resource configuration data and Cloud Audit Logs events from your GCP environment.
 
@@ -39,7 +42,7 @@ To create the integration, you connect your GCP environment to Security Hub thro
 ## How AWS Config is used
 <a name="securityhub-v2-gcp-config"></a>
 
-AWS Config is used internally to collect resource configuration data and detect changes in your GCP environment. The connector handles this automatically. You do not need to enable AWS Config separately, configure a recorder, or pay for AWS Config usage. These costs are included in your Security Hub pricing for GCP resources.
+AWS Config is used internally to collect resource configuration data and detect changes in your GCP environment. The connector handles this automatically. You do not need to enable AWS Config separately, configure a recorder, or pay for AWS Config usage. These costs are included in the price of the Security Hub Essentials plan for GCP resources.
 
 ## Additional information
 <a name="securityhub-v2-gcp-additional-info"></a>
@@ -47,6 +50,8 @@ AWS Config is used internally to collect resource configuration data and detect 
 When you create the integration, Security Hub also creates corresponding service-linked integrations in Security Hub CSPM and Amazon Inspector automatically. These service-linked integrations ensure that the scope of your CSPM checks and your Amazon Inspector vulnerability scans match the scope that you define in Security Hub. If you want to change the scope, you have to make the changes in the Security Hub. You cannot modify a service-linked integration directly in Security Hub CSPM or Amazon Inspector.
 
 You can also create a GCP integration directly in Security Hub CSPM and specify independent scope settings. The CSPM integration then operates independently from the Security Hub integration and can have different GCP project and location scope.
+
+If you disable the Essentials plan in the Region where you created the connector, Security Hub deletes the connector, the service-linked integrations it created in Security Hub CSPM and Amazon Inspector, and the associated service-linked configuration recorders. Integrations that you created directly in Security Hub CSPM or Amazon Inspector aren't affected.
 
 For information about estimating and calculating costs for integrating Security Hub with GCP, see [AWS Security Hub pricing](https://aws.amazon.com/security-hub/pricing/).
 

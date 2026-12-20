@@ -2,7 +2,7 @@
 
 # Monitoring usage and costs in Security Hub
 
- The Usage page helps you understand and manage the costs of running Security Hub across your organization. From this page, you can view your current costs, see projected monthly costs, explore usage by capability or by account, and find strategies to optimize your spending. 
+ The Usage page helps you understand and manage the costs of the Security Hub Essentials plan and the other capabilities that Security Hub bills across your organization. Security Hub without the Essentials plan is available at no extra charge. From this page, you can view your current costs, see projected monthly costs, explore usage by capability or by account, and find strategies to optimize your spending. 
 
 ## Who can access the Usage page
 <a name="usage-page-access"></a>
@@ -32,7 +32,7 @@ Organization cost summary section is visible only from the delegated administrat
 
  The Capability view shows your costs and usage across the entire organization, organized by security capability. Capabilities are organized into three expandable groups. You can expand or collapse each group to see the individual usage types within it. Each usage type maps directly to a corresponding usage type in AWS Cost Explorer. 
 
- **Security Hub essentials plan** – Monitors your EC2 instances, ECR container images, Lambda functions, IAM users, and IAM roles. Covers risk and exposure analytics, vulnerability management (powered by Amazon Inspector), security posture management (powered by Security Hub CSPM), and security response. All of these capabilities are included in the essentials plan at a single per-resource price — you do not need to separately enable or pay for Amazon Inspector or AWS Security Hub CSPM, and you are not double-charged for the underlying service usage. 
+ **Security Hub essentials plan** – Monitors your EC2 instances, ECR container images, Lambda functions, IAM users, and IAM roles. Covers risk and exposure analytics, vulnerability management (powered by Amazon Inspector), security posture management (powered by Security Hub CSPM), and security response. All of these capabilities are included in the essentials plan at a single per-resource price — you do not need to separately enable or pay for Amazon Inspector or AWS Security Hub CSPM, and you are not double-charged for the underlying service usage. Accounts and Regions where the Essentials plan is disabled have no usage in this group. Amazon Inspector and Security Hub CSPM bill those accounts directly, and their usage appears under the usage types of those services. Findings ingestion and aggregation, automation rules, and the Jira Cloud and ServiceNow integrations are included with Security Hub at no extra charge, so they don't appear on this page. 
 
  **Threat analytics** – Includes CloudTrail management events and data events, network activity, and other logs. These capabilities cover threat detection powered by Amazon GuardDuty. 
 
@@ -61,7 +61,7 @@ The table lists each account with the following columns:
 +  **Free trial value** – The cost this account would have incurred if it were not in the free trial. 
 +  **Projected monthly costs (30 days)** – An estimated monthly cost for this account, extrapolated from the last 7 days of usage across all regions to a full 30-day billing cycle. The projection includes both paid and free trial usage to provide a representative estimate of your monthly costs. Projected costs do not account for any discounts you have negotiated with AWS (EDPs). 
 
-   If Security Hub was enabled on this account within the last 7 days, the projection is based on the number of days since enablement. After 7 days, the projection uses the full last 7 days of usage. The Usage page does not currently detect when Security Hub has been disabled on an account. If Security Hub has recently been disabled on one or more accounts, those accounts continue to appear in the projection until their usage ages out. Allow 7 days after making these changes for the projection to reflect the updated state of your organization. 
+   If Security Hub was enabled on this account within the last 7 days, the projection is based on the number of days since enablement. After 7 days, the projection uses the full last 7 days of usage. The Usage page does not detect when Security Hub or the Essentials plan has been disabled on an account. If Security Hub or the Essentials plan has recently been disabled on one or more accounts, those accounts continue to appear in the projection until their usage ages out. Allow 7 days after making these changes for the projection to reflect the updated state of your organization. 
 
 ### Account detail view
 <a name="usage-page-account-detail"></a>

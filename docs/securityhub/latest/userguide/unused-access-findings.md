@@ -2,16 +2,16 @@
 
 # Understanding unused access findings in Security Hub
 
- Security Hub uses IAM Access Analyzer to identify unused IAM permissions, roles, access keys, and passwords in your account. These findings help you implement the security best practice of least-privilege access by highlighting IAM principals and permissions that are not actively being used. This capability is provided to all Security Hub customers at no additional cost. 
+ Security Hub uses IAM Access Analyzer to identify unused IAM permissions, roles, access keys, and passwords in your account. These findings help you implement the security best practice of least-privilege access by highlighting IAM principals and permissions that are not actively being used. This capability is part of the Security Hub Essentials plan and has no additional cost. 
 
 ## How unused access analysis works
 <a name="unused-access-how-it-works"></a>
 
- When you enable Security Hub, the service automatically creates a service-linked IAM Access Analyzer in your account. This analyzer evaluates all IAM principals (roles and users) against AWS CloudTrail activity data to determine which principals and permissions have not been used within a 90-day lookback period. The lookback period is not configurable. 
+ When you enable the Essentials plan, the service automatically creates a service-linked IAM Access Analyzer in your account. This analyzer evaluates all IAM principals (roles and users) against AWS CloudTrail activity data to determine which principals and permissions have not been used within a 90-day lookback period. The lookback period is not configurable. 
 
  IAM Access Analyzer re-evaluates all active findings every 24 hours. When a previously unused principal or permission becomes active, the corresponding finding is automatically resolved. 
 
- The unused access analyzer runs in US East (N. Virginia) because IAM is a global service. Security Hub replicates findings to all Regions where you have enabled Security Hub. You do not need to enable Security Hub in US East (N. Virginia) for the analyzer to run. 
+ The unused access analyzer runs in a single Region of your AWS partition, US East (N. Virginia) for the commercial AWS Regions, because IAM is a global service. Security Hub replicates findings to all Regions where you have enabled the Essentials plan. You do not need to enable the Essentials plan in US East (N. Virginia) for the analyzer to run. 
 
 ## Unused access finding types
 <a name="unused-access-finding-types"></a>
@@ -29,9 +29,9 @@
 ## Service-linked analyzer
 <a name="unused-access-service-linked-analyzer"></a>
 
- The IAM Access Analyzer that Security Hub creates is a service-linked analyzer. You can view it in the IAM Access Analyzer console, but you cannot modify or delete it while Security Hub is enabled. 
+ The IAM Access Analyzer that Security Hub creates is a service-linked analyzer. You can view it in the IAM Access Analyzer console, but you can't modify or delete it while the Essentials plan is enabled in any Region of your account. 
 
- When you disable Security Hub in all Regions, the service-linked analyzer is automatically deleted. If automatic deletion fails, you can delete the analyzer by calling the IAM Access Analyzer `DeleteServiceLinkedAnalyzer` API operation. This operation succeeds only after Security Hub is fully disabled for your account. 
+ When the Essentials plan is no longer enabled in any Region of your account, the service-linked analyzer is automatically deleted. If automatic deletion fails, you can delete the analyzer by calling the IAM Access Analyzer `DeleteServiceLinkedAnalyzer` API operation. This operation succeeds only after the Essentials plan is disabled in every Region of your account. 
 
  The service-linked analyzer is separate from any customer-managed analyzers you may have created independently in IAM Access Analyzer. Creating or deleting customer-managed analyzers does not affect the service-linked analyzer, and vice versa. 
 
@@ -66,4 +66,4 @@
 ## Pricing
 <a name="unused-access-pricing"></a>
 
- The service-linked IAM Access Analyzer is provided to all Security Hub customers at no additional cost. You are not separately charged for the analyzer or for unused access findings. 
+ The service-linked IAM Access Analyzer is provided with the Security Hub Essentials plan at no additional cost. You are not separately charged for the analyzer or for unused access findings. 

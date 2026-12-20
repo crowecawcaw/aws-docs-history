@@ -2,17 +2,20 @@
 
 # AI Inventory in Security Hub
 
+**Note**  
+The AI inventory is part of the Security Hub Essentials plan. If the Essentials plan isn't enabled for your account in the current Region, the **AI inventory** page isn't available.
+
  The AI inventory in AWS Security Hub provides a unified view of your artificial intelligence (AI) and machine learning (ML) resources across your AWS environment. Use the AI inventory to identify unsanctioned AI workloads, understand where AI is running and how it was discovered, and prioritize the resources that require closer security review. Security Hub organizes AI resources into two discovery types: 
 +  **Managed** – AI resources that AWS provides as a managed service. Security Hub discovers these resources from AWS Config configuration items. Managed resource types include a supported subset of Amazon Bedrock, Amazon Bedrock AgentCore, and Amazon SageMaker. 
 +  **Self-hosted** – AI resources that aren't provided as a managed service. Examples include open source models, agents, and inference servers that run on your own compute. Security Hub detects these resources from contributing signals on Amazon Elastic Compute Cloud (Amazon EC2) instances and Amazon Elastic Container Registry (Amazon ECR) images. The signals include Amazon Inspector software bill of materials (SBOM) findings and Amazon GuardDuty DNS activity. 
 
- Administrator accounts can view AI resources from all enabled accounts in their organization. Member accounts can view only the AI resources within their own account. 
+ Administrator accounts can view AI resources from all enabled accounts in their organization that have the Essentials plan enabled, in Regions where the Essentials plan is enabled for the administrator account. Member accounts can view only the AI resources within their own account. 
 
 ## Prerequisites for self-hosted AI discovery
 <a name="securityhub-v2-ai-inventory-prerequisites"></a>
 
- Discovery of managed AI resources requires no additional configuration beyond enabling Security Hub. To discover self-hosted AI resources, you must also enable the AWS services that provide the contributing signals: 
-+  **Amazon Inspector** – Enable Amazon Inspector (with Security Hub essentials) to generate SBOMs. Security Hub uses these SBOMs to detect self-hosted models, inference endpoints, and agents. For Amazon EC2 instances, enable agent-based scanning with enhanced scanning mode, agentless scanning, or hybrid scanning. Agent-based scanning without enhanced scanning mode doesn't produce the deep software inventory that AI resource detection requires. For Amazon ECR images, Amazon Inspector provides SBOMs through container image scanning. 
+ Discovery of managed AI resources requires no additional configuration beyond enabling the Essentials plan. To discover self-hosted AI resources, you must also enable the AWS services that provide the contributing signals: 
++  **Amazon Inspector** – Enable Amazon Inspector to generate SBOMs. Security Hub uses these SBOMs to detect self-hosted models, inference endpoints, and agents. For Amazon EC2 instances, enable agent-based scanning with enhanced scanning mode, agentless scanning, or hybrid scanning. Agent-based scanning without enhanced scanning mode doesn't produce the deep software inventory that AI resource detection requires. For Amazon ECR images, Amazon Inspector provides SBOMs through container image scanning. 
 +  **Amazon GuardDuty** – Enable GuardDuty so that Security Hub can use DNS activity to detect external AI endpoints that your Amazon EC2 instances call. 
 
 ## Supported AI resource types

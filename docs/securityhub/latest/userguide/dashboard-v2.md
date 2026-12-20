@@ -11,6 +11,7 @@
 +  Customizations like saved filter sets or changes to the layout of widgets are saved automatically. 
 +  Data automatically refreshes every time you open the dashboard. 
 +  If you configure cross-Region aggregation, the dashboard includes findings from all of your linked Regions (when viewing the dashboard in your home Region). 
++  Widgets that show exposures, resources, or remediation plans require the Security Hub Essentials plan in the Region you are viewing. 
 
  Consider the following if your account is a delegated administrator account for an organization, member account in an organization, or standalone account. 
 +  Customizations made by a delegated administrator account will be saved independently from customizations made by member accounts. Customizations might include saved filter sets or changes to the layout of widgets. 
@@ -25,12 +26,12 @@
  You can interact with different widgets in the **Executive** and **Triage** tabs of the **Summary** dashboard. The **Executive** tab includes widgets that display trends data for your exposures, threats, and resources and the **Security Coverage** widget to help track your account coverage across different security capabilities. The **Triage** tab includes widgets that display a summary of your exposures, threats, and resources. However, you can add widgets, remove widgets, and manage the position of each widget in both tabs to customize your experience. 
 
 ### Trends widgets
-<a name="w2aab7c32b7b5"></a>
+<a name="w2aab7c34b7b5"></a>
 
  The following widgets display trends data for your exposures, threats, and resources, so you can analyze them over time. 
 
 #### Trends overview widget
-<a name="w2aab7c32b7b5b5"></a>
+<a name="w2aab7c34b7b5b5"></a>
 
 ![Example of trends overview widget.](https://docs.aws.amazon.com/securityhub/latest/userguide/images/trends-overview-widget.png)
 
@@ -46,10 +47,11 @@
  To receive data in this widget, you must enable the following security services:   
  **AWS Security Hub CSPM** – To receive data about exposures 
  **Amazon Inspector** – To receive data about exposures 
+ **Security Hub Essentials plan** – To receive data about exposures and resources 
  **GuardDuty** – To receive data about threats 
 
 #### Exposure finding trends widget
-<a name="w2aab7c32b7b5b7"></a>
+<a name="w2aab7c34b7b5b7"></a>
 
 ![Example of exposure finding trends widget.](https://docs.aws.amazon.com/securityhub/latest/userguide/images/exposure-finding-trends-widget.png)
 
@@ -79,10 +81,10 @@
  You can choose **View all current exposure findings** to be directed to the **Exposure** dashboard. By default, the **Exposure** dashboard only displays trends data for the last 90 days. If your account does not contain exposure findings older than 30 days, the dashboard displays trends data based on a best-fit time period. 
 
 **Note**  
- To receive data in this widget, you must enable [Amazon Inspector](https://docs.aws.amazon.com/inspector/latest/user/getting_started.html) and [Security Hub CSPM](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-settingup.html). 
+ To receive data in this widget, you must enable the Security Hub Essentials plan, which includes [Amazon Inspector](https://docs.aws.amazon.com/inspector/latest/user/getting_started.html) and [Security Hub CSPM](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-settingup.html). 
 
 #### Threat finding trends widget
-<a name="w2aab7c32b7b5b9"></a>
+<a name="w2aab7c34b7b5b9"></a>
 
 ![Example of threat finding trends widget.](https://docs.aws.amazon.com/securityhub/latest/userguide/images/threat-finding-trends-widget.png)
 
@@ -115,7 +117,7 @@
  To receive data in this widget, you must enable [GuardDuty](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_settingup.html). 
 
 #### Resource trends widget
-<a name="w2aab7c32b7b5c11"></a>
+<a name="w2aab7c34b7b5c11"></a>
 
 ![Example of resource trends widget.](https://docs.aws.amazon.com/securityhub/latest/userguide/images/resource-trends-widget.png)
 
@@ -129,6 +131,9 @@
 
  The visualization displays the average count of your resources over the selected time period. You can hover over the visualization to review the average count of resources for specific points in time. 
 
+**Note**  
+ To receive data in this widget, you must enable the Security Hub Essentials plan. 
+
  You can choose **View current resources** to be directed to the **Resources** dashboard. By default, the **Resources** dashboard only displays trends data for the last 90 days. If your account does not contain resources older than 30 days, the dashboard displays trends data based on a best-fit time period. 
 
  This widget displays an inventory of your resources in the following time periods: 
@@ -139,7 +144,7 @@
 +  **1 year** 
 
 #### Data retention for trends
-<a name="w2aab7c32b7b5c13"></a>
+<a name="w2aab7c34b7b5c13"></a>
 
  Security Hub retains trends data for one year for all AWS accounts where Security Hub is enabled. After trends data has been retained for one year, it is deleted from Security Hub. 
 
@@ -151,7 +156,7 @@
 +  If a member account is terminated, Security Hub disassociates the trends data from the terminated account (for example, scrubbing the terminated account ID) and retains the rest of the trends data for one year. 
 
 ### Summary widgets
-<a name="w2aab7c32b7b7"></a>
+<a name="w2aab7c34b7b7"></a>
 
  The following widgets display a summary of your exposures, threats, and resources. 
 
@@ -164,7 +169,7 @@
  This widget displays your exposures by severity. An exposure is based on an analysis of findings and traits from Security Hub and other AWS security services, such as Amazon Inspector. The list of exposures in this widget is limited to the eight exposures with the highest severity. Exposures with greater severity appear first in the list. If two or more exposures are of equal severity, the list automatically groups those exposures behind more recent exposures. Choosing **View all exposures** directs you to the **Exposure** dashboard. 
 
 **Note**  
- To receive data in this widget, you must enable [Amazon Inspector](https://docs.aws.amazon.com/inspector/latest/user/getting_started.html) and [Security Hub CSPM](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-settingup.html). 
+ To receive data in this widget, you must enable the Security Hub Essentials plan, which includes [Amazon Inspector](https://docs.aws.amazon.com/inspector/latest/user/getting_started.html) and [Security Hub CSPM](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-settingup.html). 
 
 #### Threat summary widget
 <a name="security-hub-v2-dashboard-threat-widget"></a>
@@ -184,6 +189,9 @@
 
 
  This widget displays resources by type and findings associated with resources. Resources are prioritized by exposures and attack sequences. Choosing **View all resources** directs you to the **Resource** dashboard. 
+
+**Note**  
+ To receive data in this widget, you must enable the Security Hub Essentials plan. 
 
 #### Security coverage widget
 <a name="security-hub-v2-dashboard-coverage-widget"></a>
@@ -208,7 +216,7 @@
  For more information about viewing and suppressing coverage findings, see [Coverage findings in Security Hub](https://docs.aws.amazon.com/securityhub/latest/userguide/coverage-findings.html). 
 
 ## Available filters
-<a name="w2aab7c32b9"></a>
+<a name="w2aab7c34b9"></a>
 
  You can apply filters to security widgets using the **Add filter bar**. 
 
@@ -223,7 +231,7 @@
  You can create a filter set by connecting filters using the **and**/**or** operators and then choosing **Save new filter set** in the dropdown. 
 
 ### Filters applied to the Exposure finding trends widget and Threat finding trends widget
-<a name="w2aab7c32b9c13"></a>
+<a name="w2aab7c34b9c13"></a>
 
  Currently, the filters supported for these widgets include the following: 
 +  **Account ID** 
@@ -234,7 +242,7 @@
 +  **Status** 
 
 ### Filters applied to the Resource trends widget
-<a name="w2aab7c32b9c15"></a>
+<a name="w2aab7c34b9c15"></a>
 
  Currently, the filters supported for this widget include the following: 
 +  **Account ID** 
@@ -243,7 +251,7 @@
 +  **Resource type** 
 
 ### Filters not applied to widgets
-<a name="w2aab7c32b9c17"></a>
+<a name="w2aab7c34b9c17"></a>
 
 ![Example of summary filter that cannot be applied.](https://docs.aws.amazon.com/securityhub/latest/userguide/images/filter-not-applied.png)
 

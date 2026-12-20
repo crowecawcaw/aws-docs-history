@@ -2,7 +2,7 @@
 
 # Generating policy recommendations for unused access findings
 
- For unused permissions findings, Security Hub can generate least-privilege policy recommendations that show you a scoped-down replacement policy. The recommendation evaluates each policy attached to the IAM principal and generates a replacement that retains only the permissions the principal has actually used. This capability is provided to all Security Hub customers at no additional cost. 
+ For unused permissions findings, Security Hub can generate least-privilege policy recommendations that show you a scoped-down replacement policy. The recommendation evaluates each policy attached to the IAM principal and generates a replacement that retains only the permissions the principal has actually used. This capability is part of the Security Hub Essentials plan and has no additional cost. 
 
 ## How policy recommendations work
 <a name="recommendations-how-it-works"></a>
@@ -42,6 +42,7 @@
 +  The finding is not an unused permissions finding — `InvalidInputException` (HTTP 400). 
 +  The IAM principal was created through IAM Identity Center permission set. Policies for permission set principals cannot be directly modified. The recommendation returns a `FAILED` status with an explanation. 
 +  The caller is not a delegated administrator and the finding belongs to a different account — `AccessDeniedException` (HTTP 403). 
++  The Essentials plan isn't enabled for your account, or for the account that owns the finding — `AccessDeniedException` (HTTP 403). 
 +  No recommendation has been generated yet and you call `GetRecommendedPolicyV2` without first calling `GenerateRecommendedPolicyV2` — `ResourceNotFoundException` (HTTP 404). 
 
 ## Using the console

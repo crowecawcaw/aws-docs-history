@@ -35,9 +35,9 @@
 ## Enable Network Scanning
 <a name="enable-network-scanning"></a>
 
- To enable Network Scanning, Security Hub must be enabled on your account. You can enable Network Scanning through a configuration policy or for individual accounts. 
+ To enable Network Scanning, the Security Hub Essentials plan must be enabled for your account in the Region. If you disable the Essentials plan, Security Hub turns off Network Scanning. You can enable Network Scanning through a configuration policy or for individual accounts. 
 
- **Organization accounts (recommended)** – Enable Network Scanning across your organization's accounts and Regions by creating or editing a configuration policy. For more information about editing a configuration policy, see [Editing a configuration policy](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-da-policy.html#securityhub-v2-configuration-edit). When Network Scanning is enabled through a configuration policy, member accounts cannot turn off the feature. 
+ **Organization accounts (recommended)** – Enable Network Scanning across your organization's accounts and Regions by creating or editing a configuration policy. For more information about editing a configuration policy, see [Editing a configuration policy](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-da-policy.html#securityhub-v2-configuration-edit). When Network Scanning is enabled through a configuration policy, member accounts cannot turn off the feature. A policy can't enable Network Scanning in a Region where the policy's plan is **Security Hub** without the Essentials plan. 
 
  **Individual accounts** – For accounts that are not managed by a configuration policy, you can enable Network Scanning using one of the following methods. 
 
@@ -65,7 +65,7 @@
 Invoke the `EnableSecurityHubFeatureV2` API with the feature name `NETWORK_SCANNING`.
 
 **Note**  
- Calling this API when Network Scanning is already enabled returns a 200 response. The service preserves the `UpdatedAt` timestamp from the original enablement. 
+ Calling this API when Network Scanning is already enabled returns a 200 response. The service preserves the `UpdatedAt` timestamp from the original enablement. Calling this API when the Essentials plan isn't enabled returns a `ConflictException`. 
 
 ------
 #### [ AWS CLI ]

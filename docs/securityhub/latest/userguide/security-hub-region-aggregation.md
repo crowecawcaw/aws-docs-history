@@ -15,6 +15,8 @@ When cross-Region aggregation is enabled with one or more linked Regions, Securi
 + Trends
 + Software and package inventory (beginning in November 2026)
 
+Findings are replicated whether or not the Security Hub Essentials plan is enabled. Resources, trends for resources, and software and package inventory are part of the Essentials plan. Security Hub replicates them only from linked Regions where the Essentials plan is enabled, and you can view them in the home Region only if the Essentials plan is enabled in the home Region. If the Essentials plan is disabled in the home Region, the **Resources** and **SBOM** pages aren't available there, even if the plan is enabled in linked Regions. If you disable the Essentials plan in a linked Region, resources previously replicated from that Region are removed from the home Region within 60 days. Unused access findings and global resources, such as IAM roles, are generated in a single Region of your AWS partition, US East (N. Virginia) for the commercial AWS Regions, and replicated to the Regions of the account where the Essentials plan is enabled.
+
 In addition to new data in the previous list, Security Hub also replicates updates to this data between the linked Regions and the home Region. Updates that occur in a linked Region are replicated to the home Region. Updates that occur in the home Region are replicated back to the linked Region. If there are conflicting updates in the home Region and the linked Region, then the most recent update is used.
 
 Any findings that existed in a Region at the time that it becomes a linked Region are not replicated to the home Region unless there is an update to the finding. After a Region is linked to a home Region, there is a difference in findings between the home Region and the linked Region until findings in the linked Region are updated or they age out.
@@ -43,7 +45,7 @@ Standalone accounts and administrator accounts can configure cross-Region aggreg
 
 When an administrator account enables cross-Region aggregation, Security Hub replicates the data that the administrator account generates in all linked Regions to the home Region. In addition, Security Hub identifies the member accounts that are associated with that administrator, and each member account inherits the cross-Region aggregation settings of the administrator. Security Hub replicates the data that a member account generates in all linked Regions to the home Region.
 
-The administrator can access and manage security findings from all member accounts within the administered Regions. Additionally, the administrator can view resource inventory from all member accounts within the administered Regions.
+The administrator can access and manage security findings from all member accounts within the administered Regions. Additionally, the administrator can view resource inventory from all member accounts within the administered Regions if the Essentials plan is enabled for the administrator account in the home Region. Only member accounts that have the Essentials plan enabled contribute resource inventory.
 
 As a Security Hub member account, you must be signed in to the home Region to view aggregated data from your account from all linked Regions. Member accounts do not have permissions to view data from other member accounts and are not permitted to call the `CreateAggregatorV2`, `DeleteAggregatorV2`, and `GetAggregatorV2` APIs.
 

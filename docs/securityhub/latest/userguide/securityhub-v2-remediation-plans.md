@@ -2,6 +2,9 @@
 
 # Remediation plans in Security Hub
 
+**Note**  
+Remediation plans are part of the Security Hub Essentials plan. If the Essentials plan isn't enabled for your account in the current Region, the **Remediations** page isn't available and the `GetRemediationsV2` and `ListExposuresByRemediationV2` operations return an `AccessDeniedException`. In a delegated administrator account, remediation plans are shown only for member accounts that have the Essentials plan enabled.
+
  A remediation plan in AWS Security Hub groups related exposure findings that share a root cause. Each plan targets a single resource in your AWS environment. When you fix that resource, you can resolve or reduce the severity of several exposures at once. 
 
  Related exposures often come from the same underlying problem, such as a misconfiguration or an overly permissive setting on one resource. Instead of listing a separate action for each exposure, a remediation plan groups these exposures by their shared cause. You address the source once, and you reduce the most risk with the fewest actions. 

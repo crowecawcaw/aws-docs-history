@@ -13,8 +13,8 @@ Before you integrate Microsoft Azure with AWS Security Hub, complete the followi
 
 Verify that you have the following in your AWS account:
 
-**AWS Security Hub enabled**  
-Security Hub must be enabled in the AWS account and AWS Region where you want to create the connector. You must enable Security Hub before creating an Azure connector.
+**AWS Security Hub enabled with the Security Hub Essentials plan**  
+You must enable Security Hub and the Security Hub Essentials plan in the AWS account and AWS Region where you want to create the connector, before you create an Azure connector.
 
 **AWS Security Hub CSPM enabled**  
 Security Hub CSPM must be enabled in the same AWS account and AWS Region. The Azure integration relies on Security Hub CSPM for resource configuration evaluation.

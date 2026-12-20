@@ -2,6 +2,9 @@
 
 # Resources in Security Hub
 
+**Note**  
+Resources, including resource criticality, are part of the Security Hub Essentials plan. If the Essentials plan isn't enabled for your account in the current Region, the **Resources** page isn't available and the `GetResourcesV2`, `GetResourcesStatisticsV2`, and `GetResourcesTrendsV2` operations return an `AccessDeniedException`. To view resources for member accounts in a Region, enable the Essentials plan for the delegated administrator account in that Region. Resources from member accounts that don't have the Essentials plan enabled aren't included.
+
 Security Hub provides an inventory of the resources in your cloud environment. The **Resources** page lists each resource with its type, account, Region, tags, current configuration, findings, and criticality. The inventory covers your AWS resources and the resources in other cloud providers that you connect to Security Hub. You can filter, sort, and group the inventory, and open a resource to view its details and the findings that affect it. A delegated administrator account can view the resources of all member accounts in its organization. Security Hub records your AWS resources through service-linked configuration recorders and keeps the inventory current as resources are created, changed, and deleted.
 
 Security Hub assigns a **criticality** level to each resource in the inventory. Criticality indicates how important a resource is to your business, and it helps you prioritize security work. Criticality is one of `Very High`, `High`, `Medium`, `Low`, or `Unknown`. Security Hub infers criticality from signals about the resource, such as its name, its tags, the software installed on it, and its usage. You can also set criticality with an automation rule. For each resource, Security Hub records which sources determined the criticality and the reason for each source.

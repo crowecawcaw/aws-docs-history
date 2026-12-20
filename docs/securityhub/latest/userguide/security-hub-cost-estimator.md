@@ -2,16 +2,16 @@
 
 # AWS Security Hub Cost Estimator
 
-The Security Hub cost estimator is a console feature that provides estimates for Security Hub capabilities across your AWS environment. The cost estimator shows you what your individual service costs are across AWS Security Hub CSPM, Amazon Inspector, and Amazon GuardDuty and what your estimated costs would be in Security Hub with Security Hub's simplified pricing plans. You can adjust estimated usage and resource counts to match your AWS usage to increase the accuracy of your estimate. The cost estimator is available in all regions where Security Hub is available.
+The Security Hub cost estimator is a console feature that estimates what the Security Hub Essentials plan would cost across your AWS environment. Security Hub without the Essentials plan is available at no extra charge along with Security Hub CSPM, Amazon GuardDuty, or Amazon Inspector, so it isn't part of the estimate. The cost estimator shows you what your individual service costs are across AWS Security Hub CSPM, Amazon Inspector, and Amazon GuardDuty and what your estimated costs would be with the Essentials plan and its add-ons. You can adjust estimated usage and resource counts to match your AWS usage to increase the accuracy of your estimate. The cost estimator is available in all regions where Security Hub is available.
 
 The cost estimator estimates monthly costs for security capabilities using two pricing models:
-+ **Individual services pricing** – Pay for each security feature separately (GuardDuty, Amazon Inspector, Security Hub CSPM).
++ **Individual services pricing** – Pay for each security feature separately (GuardDuty, Amazon Inspector, Security Hub CSPM). This is what you pay when you use Security Hub without the Security Hub Essentials plan, because Security Hub is available at no extra charge along with these services.
 + **Security Hub simplified pricing** – Unified pricing across 3 pricing plans, essentials plan with per-resource pricing, threat analytics with per-event and per-GB logs pricing, and Lambda Code scanning with per-resource pricing.
 
 The estimator uses AWS Cost Explorer data when available. When Cost Explorer data is unavailable, you can manually enter usage data. Cost estimates are based on observed and user provided usage, and public pricing information. Estimates might not reflect enterprise discounts. 
 
 Key benefits of the cost estimator include:
-+ See how the cost with unified pricing, when enabling Security Hub, compares against cost with individual service without enabling Security Hub
++ See how the cost with unified pricing, when you enable the Security Hub Essentials plan, compares against the cost of each service at its own price
 + Estimate costs before enabling capabilities
 + Adjust usage parameters to model different scenarios
 + Export estimates as PDF for stakeholder review

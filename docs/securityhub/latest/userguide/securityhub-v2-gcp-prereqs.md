@@ -13,8 +13,8 @@ Before you integrate Google Cloud Platform (GCP) with AWS Security Hub, complete
 
 Verify that you have the following in your AWS account:
 
-**AWS Security Hub enabled**  
-Security Hub must be enabled in the AWS account and AWS Region where you want to create the connector. You must enable Security Hub before creating a GCP connector.
+**AWS Security Hub enabled with the Security Hub Essentials plan**  
+You must enable Security Hub and the Security Hub Essentials plan in the AWS account and AWS Region where you want to create the connector, before you create a GCP connector.
 
 **AWS Security Hub CSPM enabled**  
 Security Hub CSPM must be enabled in the same AWS account and AWS Region. The GCP integration relies on Security Hub CSPM for resource configuration evaluation.

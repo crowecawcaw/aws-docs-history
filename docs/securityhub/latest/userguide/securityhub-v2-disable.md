@@ -2,6 +2,8 @@
 
 # Disabling Security Hub
 
+If you want to stop paying for the Security Hub Essentials plan, disable the Essentials plan instead of disabling Security Hub. Security Hub without the Essentials plan is available at no extra charge, and it keeps ingesting and aggregating findings, running automation rules, and sending findings to Jira Cloud and ServiceNow. Amazon Inspector, Security Hub CSPM, and Amazon GuardDuty stay enabled and bill at their own prices. To keep Security Hub CSPM checks running, you need a customer-managed AWS Config recorder. See [Disabling the Security Hub Essentials plan](#securityhub-v2-disable-essentials).
+
 ## Disabling Security Hub for a single account
 <a name="securityhub-v2-disable-single"></a>
 
@@ -78,6 +80,38 @@ If you have an existing Security Hub policy and want to disable Security Hub onl
 1. Review your changes, and then choose **Apply**. Your target accounts are configured based on the policy. The configuration status of your policy displays at the top of the Configurations page.
 
 **Impact on other security services**  
-Disabling Security Hub through an Security Hub policy has **no impact** on Security Hub CSPM, GuardDuty, and Amazon Inspector configurations.
+Disabling Security Hub through an Security Hub policy has **no impact** on Security Hub CSPM, GuardDuty, and Amazon Inspector configurations. Disabling the Essentials plan also has no impact on these services.
 
 If you need to disable Amazon Inspector only across member accounts, you can use the **Vulnerability management** policy from the Security Hub configuration catalog. Navigate to the Security Hub Configuration page, choose **Vulnerability management from Amazon Inspector**, and create a disable policy following steps similar to the Security Hub disable procedure above.
+
+## Disabling the Security Hub Essentials plan
+<a name="securityhub-v2-disable-essentials"></a>
+
+You can disable the Security Hub Essentials plan for an account in a Region and keep using Security Hub at no extra charge. When you disable the Essentials plan, the following happens in that Region:
+
+**Important**  
+ Disabling the Essentials plan doesn't disable Amazon Inspector, Security Hub CSPM, or Amazon GuardDuty. Those services stay enabled and bill at their own prices. To keep Security Hub CSPM checks running, you need a customer-managed AWS Config recorder. If you no longer want these services, disable them in their consoles or with a Security Hub configuration policy. 
++ Billing for the Essentials plan stops within the hour. The Essentials plan is billed by the hour, and any part of an hour counts as a full hour.
++ Security Hub turns off Network Scanning. If an AWS Organizations policy manages Network Scanning for the account, the change fails. Change the policy first.
++ Security Hub deletes the Azure and Google Cloud integrations that you created in Security Hub, including the service-linked integrations that Security Hub created in Security Hub CSPM and Amazon Inspector. Integrations that you created directly in Security Hub CSPM or Amazon Inspector aren't affected.
++ Security Hub stops recording resources. Resources are removed from the **Resources** page within about 6 hours and deleted within 24 hours. Resources replicated from linked Regions are removed within 60 days.
++ Security Hub stops generating exposure findings, unused access findings, and software inventory. Existing exposure findings and unused access findings remain until they age out. Existing software inventory is removed within 7 days.
++ Security Hub replaces the service-linked configuration recorders that the Essentials plan uses in that Region with one recorder for account coverage. Security Hub CSPM stops using a service-linked recorder there, so to keep Security Hub CSPM checks running, you need a customer-managed AWS Config recorder.
++ If the Essentials plan is no longer enabled in any Region of the account, Security Hub also deletes the service-linked IAM Access Analyzer and the service-linked configuration recorder for global resource types.
++ Security Hub keeps ingesting findings at no extra charge. Your findings, automation rules, cross-Region aggregation settings, Jira Cloud and ServiceNow integrations, and AWS Organizations configuration are kept.
+
+**To disable the Essentials plan for an account**
+
+1.  Open the Security Hub console in the Region where you want to disable the Essentials plan. 
+
+1.  From the navigation pane, choose **General**. 
+
+1.  In the **AWS Security Hub** section, choose **Configure**. 
+
+1.  In the **Change plan** dialog box, choose **Security Hub**, and then choose **Change plan**. 
+
+    The change applies only in the current Region. To disable the Essentials plan in another Region, repeat these steps in that Region. 
+
+ To disable the Essentials plan with the Security Hub API, call the `UpdateSecurityHubV2` operation in each Region, with `SecurityHubPlan` set to `SECURITYHUB`. 
+
+ If an AWS Organizations policy manages Security Hub for the account, the change can fail. In an organization, change the plan in the policy instead. Edit the Security Hub policy, and choose **Security Hub** under **Security Hub plan**. For more information, see [Editing a configuration policy](securityhub-v2-da-policy.md#securityhub-v2-configuration-edit). Don't use the **Disable** configuration action with **Essentials plan** selected for this. A policy that disables capabilities doesn't set a plan, so it also disables Security Hub. 

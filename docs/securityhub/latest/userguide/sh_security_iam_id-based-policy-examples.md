@@ -117,7 +117,7 @@ This example shows how you might create an IAM policy that allows a user to view
             "Sid": "ReviewFindings",
             "Effect": "Allow",
             "Action": [
-                "securityhub:GetFindingsV2"
+                "securityhub:GetFindings"
             ],
             "Resource": "*"
         }

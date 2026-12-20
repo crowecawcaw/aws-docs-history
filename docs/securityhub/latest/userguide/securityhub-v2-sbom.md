@@ -2,6 +2,9 @@
 
 # Software bill of materials
 
+**Note**  
+The SBOM inventory is part of the Security Hub Essentials plan. If the Essentials plan isn't enabled for your account in the current Region, the **SBOM** page isn't available and the `GetSoftwareV2`, `GetSoftwareStatisticsV2`, and `GetSoftwareResourcesV2` operations return an `AccessDeniedException`.
+
  A software bill of materials (SBOM) is a list of the software packages installed on a compute resource. AWS Security Hub builds an organization-wide SBOM inventory from the SBOMs that Amazon Inspector generates for the compute resources it scans. Security Hub keeps the inventory current as Amazon Inspector scans new and changed resources, so you don't need to export and reconcile SBOM files yourself. 
 
  The inventory covers the following types of compute resources, in AWS and in other cloud providers that you connect to Security Hub: 
@@ -11,7 +14,7 @@
 
  Use the SBOM inventory to find every resource that contains a specific package when a new vulnerability is disclosed, to understand what a resource does when you triage a finding on it, and to keep a current record of your software supply chain for compliance programs. 
 
- Administrator accounts can view software from all enabled accounts in their organization. Member accounts can view only the software on resources in their own account. 
+ Administrator accounts can view software from all enabled accounts in their organization, in Regions where the Essentials plan is enabled for the administrator account. Member accounts can view only the software on resources in their own account. 
 
 ## How the SBOM inventory works
 <a name="securityhub-v2-sbom-how-it-works"></a>
@@ -30,7 +33,7 @@
 <a name="securityhub-v2-sbom-prerequisites"></a>
 
  The SBOM inventory requires no setup in Security Hub. It populates automatically when the following conditions are met: 
-+  Security Hub is enabled in the AWS account and AWS Region. 
++  Security Hub is enabled in the AWS account and AWS Region, with the Essentials plan. 
 +  Amazon Inspector is enabled for the compute resource types that you want to inventory, such as Amazon EC2 instances, Amazon ECR container images, or Lambda functions. Security Hub shows software only for the resource types that Amazon Inspector scans. For example, if Amazon Inspector scans Amazon EC2 instances but not Lambda functions, the inventory contains software from your Amazon EC2 instances only. For resources in other cloud providers, Amazon Inspector scanning is set up when you connect the provider to Security Hub. For more information, see [Integrating Security Hub with Microsoft Azure](securityhub-v2-azure.md). 
 
  If Amazon Inspector isn't enabled, the SBOM page shows an **Amazon Inspector is not enabled** message with an **Enable Inspector** button that opens the Security Hub configuration settings. For more information about enabling Amazon Inspector through Security Hub, see [Security Hub configuration catalog](securityhub-v2-da-policy.md#securityhub-v2-configuration-catalog). 

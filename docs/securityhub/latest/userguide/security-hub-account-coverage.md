@@ -24,6 +24,8 @@
 + **Security Hub enablement** = (Number of account and Region pairs where Security Hub is enabled) ÷ (Total accounts in your organization × Regions where Security Hub is available)
 + **Services coverage** = (Number of enabled account and configured Region pairs where the capability is enabled) ÷ (Total number of enabled account and configured Region pairs, in configured Regions where account is enabled, and capability is available)
 
+ The Overview section also shows the percentage of enabled account and Region pairs that have the Security Hub Essentials plan enabled. 
+
 **Configured Regions**  
  For a home Region setup, configured Regions include the home Region and linked Regions. For all other setups, configured Regions refers to the current Region only. 
 

@@ -229,9 +229,9 @@ To update the Origin Protocol Policy to require encryption for a CloudFront conn
 
 **Parameters:** None
 
-This control checks if Amazon CloudFront distributions are using deprecated SSL protocols for HTTPS communication between CloudFront edge locations and your custom origins. This control fails if a CloudFront distribution has a `CustomOriginConfig` where `OriginSslProtocols` includes `SSLv3`.
+This control checks if Amazon CloudFront distributions are using deprecated SSL or TLS protocols for HTTPS communication between CloudFront edge locations and your custom origins. This control fails if a CloudFront distribution has a `CustomOriginConfig` where `OriginSslProtocols` includes `SSLv3`, `TLSv1`, or `TLSv1.1`.
 
-In 2015, the Internet Engineering Task Force (IETF) officially announced that SSL 3.0 should be deprecated due to the protocol being insufficiently secure. It is recommended that you use TLSv1.2 or later for HTTPS communication to your custom origins. 
+In 2015, the Internet Engineering Task Force (IETF) officially announced that SSL 3.0 should be deprecated due to the protocol being insufficiently secure. TLS 1.0 and TLS 1.1 lack support for current and recommended cryptographic algorithms and mechanisms, and these versions are considered deprecated. It is recommended that you use TLSv1.2 or later for HTTPS communication to your custom origins. 
 
 ### Remediation
 <a name="cloudfront-10-remediation"></a>
