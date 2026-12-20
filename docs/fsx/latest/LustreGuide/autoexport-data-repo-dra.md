@@ -42,7 +42,15 @@ You can also update the export settings at any time, including the export policy
 ## Monitoring automatic export
 <a name="monitoring-autoexport"></a>
 
-You can monitor automatic export enabled data repository associations using a set of metrics published to Amazon CloudWatch. The `AgeOfOldestQueuedMessage` metric represents the age of the oldest update made to the file system which has not yet been exported to S3. If the `AgeOfOldestQueuedMessage` is greater than zero for an extended period of time, we recommend temporarily reducing the number of changes (directory renames in particular) that are actively being made to the file system until the message queue has been reduced. For more information, see [FSx for Lustre S3 repository metrics](fs-metrics.md#auto-import-export-metrics).
+You can monitor automatic export enabled data repository associations using the following metrics published to Amazon CloudWatch:
++ The `AgeOfOldestQueuedMessage` metric represents the age of the oldest update made to the file system which has not yet been automatically exported to S3.
++ The `CompletedOperations` metric represents the number of S3 objects that were successfully exported to linked Amazon S3 buckets in response to changes made in the file system.
++ The `FailedOperations` metric represents the number of S3 objects that failed to be exported to linked Amazon S3 buckets in response to changes made in the file system. To further investigate the reasons for these failures, refer to data repository event logs. For more information about data repository event logs, see [Logging with Amazon CloudWatch Logs](cw-event-logging.md).
++ The `RepositoryRenameOperations` metric represents the number of renames processed by automatic export in response to file/link/directory renames in file system paths linked to a data repository.
+
+If the `AgeOfOldestQueuedMessage` is greater than zero for an extended period of time, check the `RepositoryRenameOperations` metric. If it shows that rename operations are being performed, the increase in the `AgeOfOldestQueuedMessage` metric is likely caused by large directory renames performed on the file system. We recommend minimizing the number of such renames temporarily until the message queue has been reduced. If the `RepositoryRenameOperations` metric is zero, check the `CompletedOperations` metric. If it shows that exports are successfully being performed, the increase in the `AgeOfOldestQueuedMessage` metric is likely caused by the rate of changes in the file system being higher than the rate at which automated exports can be performed. In this case, we recommend reducing the rate of changes in the file system.
+
+For more information, see [FSx for Lustre S3 repository metrics](fs-metrics.md#auto-import-export-metrics).
 
 **Important**  
 When deleting a data repository association or file system with automatic export enabled, you should first make sure that `AgeOfOldestQueuedMessage` is zero, meaning that there are no changes that have not yet been exported. If `AgeOfOldestQueuedMessage` is greater than zero when you delete your data repository association or file system, the changes that had not yet been exported will not reach your linked S3 bucket. To avoid this, wait for `AgeOfOldestQueuedMessage` to reach zero before deleting your data repository association or file system.

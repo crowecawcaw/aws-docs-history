@@ -10,7 +10,7 @@ CloudWatch metrics for FSx for Lustre are organized into six categories:
 + **Object storage target metrics** – Measure object storage target (OST) disk throughput and disk IOPS utilization.
 + **Metadata metrics** – Measure metadata server (MDS) CPU utilization, metadata target (MDT) IOPS utilization, and client metadata operations.
 + **Storage capacity metrics** – Measure storage capacity utilization.
-+ **S3 data repository metrics** – Measure age of oldest message waiting to be imported or exported, and renames processed by the file system.
++ **S3 data repository metrics** – Measure age of oldest message waiting to be imported or exported, renames processed by the file system, and the number of completed and failed automatic imports and exports.
 
 The following diagram illustrates an FSx for Lustre file system, its components, and its metric categories.
 

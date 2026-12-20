@@ -69,7 +69,14 @@ You can also update the import settings at any time, including the import policy
 ## Monitoring automatic import
 <a name="monitoring-autoimport"></a>
 
-If the rate of change in your S3 bucket exceeds the rate at which automatic import can process these changes, the corresponding metadata changes being imported to your FSx for Lustre file system are delayed. If this occurs, you can use the `AgeOfOldestQueuedMessage` metric to monitor the age of the oldest change waiting to be processed by automatic import. For more information on this metric, see [FSx for Lustre S3 repository metrics](fs-metrics.md#auto-import-export-metrics).
+You can monitor automatic import enabled data repository associations using the following metrics published to Amazon CloudWatch:
++ The `AgeOfOldestQueuedMessage` metric represents the age of the oldest update made to Amazon S3 which has not yet been automatically imported into the file system.
++ The `CompletedOperations` metric represents the number of S3 objects that were successfully imported into the file system in response to changes made in the linked Amazon S3 bucket.
++ The `FailedOperations` metric represents the number of S3 objects that failed to be imported into the file system in response to changes made in the linked Amazon S3 bucket. To further investigate the reasons for these failures, refer to data repository event logs. For more information about data repository event logs, see [Logging with Amazon CloudWatch Logs](cw-event-logging.md).
+
+If the `AgeOfOldestQueuedMessage` is greater than zero for an extended period of time, check the `CompletedOperations` metric. If it shows that imports are successfully being performed, the increase in the `AgeOfOldestQueuedMessage` metric is likely caused by the rate of changes in the Amazon S3 bucket being higher than the rate at which automated imports can be performed. In this case, we recommend reducing the rate of changes in Amazon S3.
+
+For more information, see [FSx for Lustre S3 repository metrics](fs-metrics.md#auto-import-export-metrics).
 
 If the delay in importing metadata changes exceeds 14 days (as measured using the `AgeOfOldestQueuedMessage` metric), changes in your S3 bucket that haven't been processed by automatic import aren't imported into your file system. Additionally, your data repository association lifecycle is marked as **MISCONFIGURED** and automatic import is stopped. If you have automatic export enabled, automatic export continues monitoring your FSx for Lustre file system for changes. However, additional changes aren't synchronized from your FSx for Lustre file system to S3.
 
