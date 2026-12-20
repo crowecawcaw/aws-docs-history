@@ -20,6 +20,9 @@ MemoryDB in-transit encryption implements the following features:
 
 From 07/20/2023, TLS 1.2 is the minimum supported version for new and existing clusters. Use this [link](https://aws.amazon.com/blogs/security/tls-1-2-required-for-aws-endpoints/) to learn more about TLS 1.2 at AWS.
 
+**Post-quantum key exchange**  
+MemoryDB does not support hybrid post-quantum key exchange, such as `X25519MLKEM768`, for TLS connections to your clusters.
+
 **Certificate Transparency logging**  
 MemoryDB provisions a TLS certificate that includes the cluster name for every cluster endpoint. AWS Certificate Manager records publicly trusted TLS certificates in public, append-only Certificate Transparency logs. As a result, every MemoryDB cluster name appears in public Certificate Transparency logs. Don't include confidential or sensitive information in cluster names. For more information about Certificate Transparency logging, see [Certificate Transparency logging](https://docs.aws.amazon.com/acm/latest/userguide/acm-concepts.html#concept-transparency) in the *AWS Certificate Manager User Guide*.
 

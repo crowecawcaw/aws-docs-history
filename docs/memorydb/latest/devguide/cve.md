@@ -17,6 +17,14 @@ An asterisk (\*) in the following table indicates you must have the latest servi
 
 | CVE | Valkey 7.3 | Valkey 7.2 | Redis OSS 7.1 | Redis OSS 7.0 | Redis OSS 6.2 | 
 | --- | --- | --- | --- | --- | --- | 
+| [CVE-2026-125947](https://www.cve.org/CVERecord?id=CVE-2026-125947)\* | N/A | N/A | N/A | N/A | N/A | 
+| [CVE-2026-125946](https://www.cve.org/CVERecord?id=CVE-2026-125946)\* | N/A | N/A | N/A | N/A | N/A | 
+| [CVE-2026-125945](https://www.cve.org/CVERecord?id=CVE-2026-125945)\* | ✓ | ✓ | ✓ | ✓ | ✓ | 
+| [CVE-2026-125944](https://www.cve.org/CVERecord?id=CVE-2026-125944)\* | ✓ | ✓ | ✓ | ✓ | ✓ | 
+| [CVE-2026-125943](https://www.cve.org/CVERecord?id=CVE-2026-125943)\* | N/A | N/A | N/A | N/A | N/A | 
+| [CVE-2026-125941](https://www.cve.org/CVERecord?id=CVE-2026-125941)\* | N/A | N/A | N/A | N/A | N/A | 
+| [CVE-2026-125940](https://www.cve.org/CVERecord?id=CVE-2026-125940)\* | N/A | N/A | N/A | N/A | N/A | 
+| [CVE-2026-125939](https://www.cve.org/CVERecord?id=CVE-2026-125939)\* | N/A | N/A | N/A | N/A | N/A | 
 | [CVE-2026-66373](https://www.cve.org/CVERecord?id=CVE-2026-66373)\* | ✓ | ✓ | ✓ | ✓ | ✓ | 
 | [CVE-2026-25589](https://www.cve.org/CVERecord?id=CVE-2026-25589) | ✓ | ✓ | ✓ | ✓ | ✓ | 
 | [CVE-2026-25588](https://www.cve.org/CVERecord?id=CVE-2026-25588) | ✓ | ✓ | ✓ | ✓ | ✓ | 
