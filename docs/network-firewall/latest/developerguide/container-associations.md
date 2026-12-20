@@ -12,7 +12,7 @@ Container associations work with both Classic Network Firewall and Next Generati
 ## How container associations work
 <a name="container-associations-how-it-works"></a>
 
-A container association links monitoring configurations to a named Network Firewall resource. Each monitoring configuration targets one Amazon ECS or Amazon EKS cluster ARN. You can add optional attribute filters to narrow which containers are tracked.
+A container association links monitoring configurations to a named Network Firewall resource. Each monitoring configuration targets one Amazon ECS or Amazon EKS cluster ARN. You can add optional attribute filters or attribute filter groups to narrow which containers Network Firewall tracks.
 
 When you create a container association, Network Firewall:
 + Validates that you have access to the specified clusters.
@@ -36,7 +36,42 @@ You set the container type at creation and cannot change it afterward.
 
 Each container association can have up to 5 monitoring configurations. A monitoring configuration includes:
 + **ClusterArn** (required) – The ARN of the Amazon ECS or Amazon EKS cluster to monitor. The cluster must be in the same Region and account as the container association.
-+ **AttributeFilters** (optional) – Key-value pairs that filter which containers are tracked. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes.
++ **AttributeFilters** (optional) – Key-value pairs that filter which containers Network Firewall tracks. A container must match every filter in the list. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes.
++ **AttributeFilterGroups** (optional) – Groups of key-value filters. A container must match every filter in at least one group. You can specify up to 10 groups, each with 1 to 10 filters.
+
+Specify either `AttributeFilters` or `AttributeFilterGroups` in a monitoring configuration, but not both. To track all containers in the cluster, omit both.
+
+### Attribute filter groups
+<a name="container-associations-filter-groups"></a>
+
+Use attribute filter groups when your filtering needs OR or NOT logic, which a single list of attribute filters can't express. This lets you describe more complex sets of containers, as shown in the example that follows. Network Firewall evaluates attribute filter groups as follows:
++ Within a group, a container must match every filter.
++ Across groups, a container must match at least one group.
++ To exclude containers that match a filter, set `Negated` to `true` on that filter. The default is `false`.
++ A container that doesn't have a filter's attribute key doesn't match that filter, whether or not the filter is negated. For example, a container without an `app` label matches neither `app` equal to `payments` nor `app` not equal to `payments`.
+
+The following JSON configuration tracks two sets of containers. The first group matches containers in the `payments` namespace that have a `tier` label with a value other than `debug`. The second group matches containers labeled `app=checkout` in any namespace. A container in the `payments` namespace without a `tier` label doesn't match the first group.
+
+```json
+{
+    "ClusterArn": "arn:aws:eks:us-east-1:123456789012:cluster/my-cluster",
+    "AttributeFilterGroups": [
+        {
+            "AttributeFilters": [
+                {"Key": "namespace", "Value": "payments"},
+                {"Key": "tier", "Value": "debug", "Negated": true}
+            ]
+        },
+        {
+            "AttributeFilters": [
+                {"Key": "app", "Value": "checkout"}
+            ]
+        }
+    ]
+}
+```
+
+Attribute filter groups use the same key and value rules as attribute filters, including wildcard patterns in values. For more information about key and value rules, see [ContainerAttributePredicate](https://docs.aws.amazon.com/network-firewall/latest/APIReference/API_ContainerAttributePredicate.html) in the *Network Firewall API Reference*.
 
 ## Networking requirements and limitations
 <a name="container-associations-networking"></a>
@@ -44,7 +79,7 @@ Each container association can have up to 5 monitoring configurations. A monitor
 Container associations have the following networking requirements and limitations:
 + **Disable SNAT (Amazon EKS)** – For Amazon EKS pods, disable source NAT (SNAT) so that the firewall sees the pod's original IP address. If SNAT is enabled, traffic arrives at the firewall with the node IP, not the pod IP, and rules referencing the container association do not match.
 + **Network mode (Amazon ECS)** – Network Firewall supports only `awsvpc` network mode for Amazon ECS tasks. It does not support bridge or host network modes.
-+ **Fargate and attribute filters (Amazon ECS)** – Attribute filters for Amazon ECS container associations only match containers running on Amazon EC2 launch type (container instances). Fargate tasks do not have container instance attributes, so Network Firewall does not filter them. To get IPs from Fargate tasks, do not attach any attributes to the container association.
++ **Fargate and attribute filters (Amazon ECS)** – Attribute filters and attribute filter groups for Amazon ECS container associations only match containers running on Amazon EC2 launch type (container instances). Because Fargate tasks don't have container instance attributes, they never match an attribute filter or attribute filter group. To get IPs from Fargate tasks, omit both `AttributeFilters` and `AttributeFilterGroups`.
 + **IPSet reference exclusivity and limits** – An IP set reference in a rule group can point to an Amazon Virtual Private Cloud managed prefix list, a resource group, an address list, or a container association. A rule group's IP set references are either all regular IP set references (prefix lists, resource groups, address lists, and other static IP sets) or all container associations. You cannot mix both types in the same rule group. A rule group can reference up to 5 regular IP set references or up to 30 container associations. Attempting to reference both types returns an `InvalidRequestException`.
 
 ## Prerequisites for container associations
@@ -125,6 +160,7 @@ aws network-firewall create-container-association \
 You can update the monitoring configurations and description of a container association. The container type is fixed at creation and cannot be changed. Use the update token from the most recent describe response for optimistic concurrency.
 + If you pass a `null` or omit the description, the existing description remains unchanged. If you pass an empty string, the description is cleared.
 + If you update monitoring configurations, Network Firewall automatically manages rules (Amazon ECS) or cluster subscriptions (Amazon EKS) for added and removed clusters.
++ The monitoring configurations that you pass replace the existing ones. You can switch a monitoring configuration between `AttributeFilters` and `AttributeFilterGroups`, but each configuration can still specify only one of them.
 
 ```bash
 aws network-firewall update-container-association \

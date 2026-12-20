@@ -11,3 +11,4 @@ The IPS engine in a Next Generation policy uses the same Suricata compatible sta
 + **The HTTP/1.1 rule-header token is `http1`, not `http`.** A rule string that uses `http:{{hook}}` is rejected. In a modeled rule, the protocol `HTTP` is the alias for `http1`.
 + **A modeled firewall rule compiles to a one-directional rule.** A modeled rule always compiles to the forward (`->`) form; you express inbound compared with outbound through the source and destination, not a separate direction field. Bidirectional (`<>`) rule strings aren't accepted for a modeled rule.
 + **PostgreSQL (`pgsql`) support is limited.** The firewall engine has limited support for the PostgreSQL protocol. For an example firewall rule that allows PostgreSQL traffic, see [Troubleshooting](firewall-policy-v2-troubleshooting.md).
++ **Datagram Transport Layer Security (DTLS) support is limited.** The firewall engine has limited support for DTLS.

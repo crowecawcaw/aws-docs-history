@@ -46,7 +46,7 @@ Next, enable resolved IP validation on the firewall policy. Start in alert mode 
 
 1. (Optional) Narrow the scope of validation.
 
-   1. For **Source IP ranges**, enter the client address ranges to validate, one per line. If you don't specify any ranges, validation applies to the firewall's VPC CIDR ranges.
+   1. For **Source IP ranges**, enter the client address ranges to validate, one per line. If you don't specify any ranges, validation applies to the firewall's VPC CIDR ranges. For a transit gateway-attached firewall, which has no VPC of its own, the default is `10.0.0.0/16`; specify the ranges of the clients whose traffic reaches the firewall.
 
    1. For **Bypass destination validation IP ranges**, enter any destination ranges to exempt from the check.
 

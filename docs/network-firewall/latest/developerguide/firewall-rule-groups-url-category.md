@@ -2,7 +2,7 @@
 
 # URL and domain category filtering
 
-With URL and domain category filtering, you can filter network traffic based on predefined content categories. Firewall rules support the same two keywords as Classic Network Firewall stateful rules. For the Classic version of this feature, including the full list of supported categories and the URL-evaluation details, see [URL and domain category filtering in Suricata compatible AWS Network Firewall rule groups](rule-groups-url-filtering.md).
+With URL and domain category filtering, you can filter network traffic based on predefined content categories. Firewall rules support the same two keywords as Classic Network Firewall stateful rules. For the Classic version of this feature, including the full list of supported categories and the URL-evaluation details, see [Filter AWS Network Firewall rule groups by URL and domain category](rule-groups-url-filtering.md).
 + `aws_url_category` – Evaluates complete URLs and domains in HTTP/HTTPS traffic.
 + `aws_domain_category` – Evaluates only domain information from the TLS SNI or the HTTP host header.
 

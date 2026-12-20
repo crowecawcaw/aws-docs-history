@@ -62,3 +62,10 @@ The following Suricata features have caveats for use with Network Firewall:
   drop http $HOME_NET any -> $EXTERNAL_NET any (msg:"example rule"; flow:to_server,established; http.host; content:"example.com"; sid:1; rev:1;)
   drop http2 $HOME_NET any -> $EXTERNAL_NET any (msg:"example rule"; flow:to_server,established; http.request_header; content:"authority|3a 20|example.com"; sid:2; rev:1;)
   ```
++ Avoid broad `alert` rules that match all traffic only to log it. A catch-all rule that matches every flow and adds an `alert`—for example, the following rule—inspects every packet and writes an alert log entry for every match, which can add significant processing overhead and latency:
+
+  ```
+  pass ip any any <> any any (msg:"Default allow all traffic"; flow:to_server; alert; sid:5000; rev:3;)
+  ```
+
+  For visibility into all of your traffic, enable flow logs instead of a catch-all alert rule, and use application-layer logging—such as an application-layer default action—for the matched-traffic detail you need. For the available log types, see [Logging network traffic from AWS Network Firewall](firewall-logging.md).

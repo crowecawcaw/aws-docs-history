@@ -6,9 +6,9 @@
 
 AWS Network Firewall currently supports the `AttackInfrastructure` active threat defense rule group.
 
-Each rule group name in the table below is appended by either `StrictOrder` or `ActionOrder`. A firewall policy's *rule evaluation order* determines whether you can add `StrictOrder` or `ActionOrder` managed rule groups to the policy. For example, you can only add a rule group appended with `StrictOrder` if the policy uses strict order for its rule evaluation order. 
+In a Classic Network Firewall policy, each rule group name in the following table is appended by either `StrictOrder` or `ActionOrder`. A firewall policy's *rule evaluation order* determines whether you can add `StrictOrder` or `ActionOrder` managed rule groups to the policy. For example, you can only add a rule group appended with `StrictOrder` if the policy uses strict order for its rule evaluation order. 
 
-This choice applies to Classic Network Firewall policies, whose rule evaluation order is strict order or action order. In a Next Generation policy, the AWS managed rule groups are IPS-typed copies of the Classic managed rule groups. They have the same names and rules but a different Amazon Resource Name (ARN) type. You reference them in the policy's *IPS engine* section, where the IPS engine evaluates them using action order, so you add the `ActionOrder` variant. For more information, see [AWS Network Firewall firewall policy versions](firewall-policy-versions.md) and [Working with IPS rule groups in AWS Network Firewall](ips-rule-groups.md).
+In a Next Generation policy, the AWS managed rule groups are IPS-typed copies of the Classic managed rule groups. They have the same names and rules but a different Amazon Resource Name (ARN) type. You reference them in the policy's *IPS engine* section, where the IPS engine evaluates them using action order, so you add the `ActionOrder` variant. For more information, see [AWS Network Firewall firewall policy versions](firewall-policy-versions.md) and [Working with IPS rule groups in AWS Network Firewall](ips-rule-groups.md).
 
 **Note**  
 When you reference a managed rule group through the API or AWS CLI (for example, in an `IpsRuleGroupEntry` for a Next Generation policy), use the IPS-typed ARN, which has the form `arn:aws:network-firewall:{{region}}:aws-managed:ips-rulegroup/{{Name}}`. This differs from the Classic managed rule group ARN, which has the form `arn:aws:network-firewall:{{region}}:aws-managed:stateful-rulegroup/{{Name}}`.
@@ -19,7 +19,7 @@ In the console, Network Firewall automatically filters the managed rule groups a
 
 | Rule group name | Maximum rule capacity per rule group | Description | 
 | --- | --- | --- | 
-| `AttackInfrastructureStrictOrder`,<br />`AttackInfrastructureActionOrder` | 15,000 | Protects against threat activity by blocking communication with known harmful infrastructure tracked by AWS. This includes:<br />+ Malware staging URLs<br />+ Botnet command and control servers<br />+ Crypto-mining pools<br />Implements comprehensive filtering of both inbound and outbound traffic for multiple protocols, including TCP, TLS, HTTP, and outbound UDP.<br />Uses verified threat indicators to ensure high accuracy and minimize false positives. AWS automatically removes threat indicators when there is no evidence of related threat activity. | 
+| `AttackInfrastructure` | 15,000 | Protects against threat activity by blocking communication with known harmful infrastructure tracked by AWS. This includes:<br />+ Malware staging URLs<br />+ Botnet command and control servers<br />+ Crypto-mining pools<br />+ Agentic offensive framework infrastructure<br />Implements comprehensive filtering of both inbound and outbound traffic for multiple protocols, including TCP, TLS, HTTP, and outbound UDP.<br />Uses verified threat indicators to ensure high accuracy and minimize false positives. AWS automatically removes threat indicators when there is no evidence of related threat activity. | 
 
 **Important**  
 Network Firewall active threat defense managed rule groups have rule capacity limits that differ from the rule capacity limits that apply to other rule groups.

@@ -17,5 +17,5 @@ The sections that follow provide details for each of these options.
 + [Stateful domain list rule groups in AWS Network Firewall](stateful-rule-groups-domain-names.md)
 + [IP set references in Suricata compatible AWS Network Firewall rule groups](rule-groups-ip-set-references.md)
 + [Geographic IP filtering in Suricata compatible AWS Network Firewall rule groups](rule-groups-geo-ip-filtering.md)
-+ [URL and domain category filtering in Suricata compatible AWS Network Firewall rule groups](rule-groups-url-filtering.md)
++ [Filter AWS Network Firewall rule groups by URL and domain category](rule-groups-url-filtering.md)
 + [Filtering traffic by firewall endpoint VPC](stateful-rule-groups-endpoint-vpc.md)

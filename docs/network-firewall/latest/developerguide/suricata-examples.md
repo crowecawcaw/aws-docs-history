@@ -296,7 +296,7 @@ The following shows an example standard stateful rule group that drops traffic u
 **Note**  
 Before using any example rule, test and adapt it to your needs.
 
-For information about URL and domain category filtering in Network Firewall, see [URL and domain category filtering in Suricata compatible AWS Network Firewall rule groups](rule-groups-url-filtering.md).
+For information about URL and domain category filtering in Network Firewall, see [Filter AWS Network Firewall rule groups by URL and domain category](rule-groups-url-filtering.md).
 
 aws\_url\_category evaluates complete URLs (with TLS inspection) and domains, while aws\_domain\_category evaluates only domain information from TLS SNI or HTTP host headers.
 

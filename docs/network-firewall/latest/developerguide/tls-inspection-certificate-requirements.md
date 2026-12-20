@@ -22,7 +22,7 @@ Intermediate certificate 1
 ```
 
 **Supported certificates**  
-Network Firewall supports all of the algorithms and key sizes that are supported by AWS Certificate Manager (ACM), and also supports wildcard certificates. However, Network Firewall doesn't support using self-signed certificates for inbound inspection. Using self-signed certificates can result in client-side errors, and using cross-signed certificates can result in asynchronous and synchronous failures. For information about ACM supported algorithms, key sizes, and wildcard certificates, see [ACM certificate characteristics](https://docs.aws.amazon.com/acm/latest/userguide/acm-certificate.html) in the *AWS Certificate Manager User Guide*.
+Network Firewall supports all of the algorithms and key sizes that are supported by AWS Certificate Manager (ACM), and also supports wildcard certificates. If you import a certificate into ACM and associate it with your TLS inspection configuration for inbound inspection, a chain that ends in a cross-signed root certificate can result in asynchronous and synchronous failures. For more information, see [Server certificates - Inbound SSL/TLS inspection](#tls-inspection-certificate-requirements-inbound-inspection). For information about ACM supported algorithms, key sizes, and wildcard certificates, see [ACM certificate characteristics](https://docs.aws.amazon.com/acm/latest/userguide/acm-certificate.html) in the *AWS Certificate Manager User Guide*.
 
 If a certificate that's associated with your TLS inspection configuration expires or is deleted, you experience client-side errors in the traffic that Network Firewall processes. Replace certificates that will expire soon to avoid client-side errors.
 
@@ -33,19 +33,23 @@ To configure inbound TLS inspection, you must first issue or import a certificat
 
 For more information about working with certificates in ACM, see [Request a public certificate](https://docs.aws.amazon.com/acm/latest/userguide/gs-acm-request-public.html) or [Importing certificates](https://docs.aws.amazon.com/acm/latest/userguide/import-certificate.html) in the *AWS Certificate Manager User Guide*.
 
-The following requirements are specific to the server certificates that are used for inbound inspection.
+Inbound inspection involves two certificates: the certificate that you associate with your TLS inspection configuration, which Network Firewall presents to clients, and the certificate that the destination server presents, which Network Firewall verifies. The following requirements apply to each.
 
-**Certificate issuer**  
-For server certificates for inbound inspection, Network Firewall supports the same certificate authorities (CAs) as Mozilla, except for those that issue cross-signed root certificates. If you import a certificate into ACM, use a certificate issued by a CA on the [Mozilla Included CA Certificate List](https://wiki.mozilla.org/CA/Included_Certificates). For more information about getting and installing a certificate, refer to the documentation for your HTTP server software and to the documentation for the CA.
+**Certificate associated with TLS inspection configuration**  
+The following requirements apply to the certificate that you issue or import in ACM and associate with your TLS inspection configuration:
++ You can use either a public or private certificate. Clients must trust the certificate authority (CA) that issued it.
++ If you import the certificate into ACM, the certificate chain must end with a self-signed root certificate. You can't use a certificate whose chain ends with a cross-signed root certificate.
 
 **Note**  
-Network Firewall can't validate cross-signed root certificates, such as those issued by Let's Encrypt. AWS Certificate Manager public certificates are cross-signed but can be used for TLS inspection. Usage of cross-signed certificates can cause asynchronous failures in your firewall.
+You can use certificates issued by ACM, even though ACM public certificates are cross-signed.
 
 **Deleted or expired certificates**  
 Network Firewall doesn't support the Online Certificate Status Protocol (OCSP) MustStaple TLS extension. Network Firewall also doesn't validate the expiration status of server certificates that are associated with a TLS inspection configuration. Validate the status of your server certificates and use a valid certificate at all times.
 
-**Supported certificates**  
-You can either generate or import a server certificate in ACM.
+**Destination server certificate**  
+The following requirements apply to the certificate that the destination server presents:
++ Network Firewall verifies the certificate that the destination server presents. Use a server certificate issued by a CA on the [Mozilla Included CA Certificate List](https://wiki.mozilla.org/CA/Included_Certificates).
++ Network Firewall doesn't support destination servers that use a certificate signed by a private CA.
 
 ## CA certificate - Outbound SSL/TLS inspection
 <a name="tls-inspection-certificate-requirements-outbound-inspection"></a>
