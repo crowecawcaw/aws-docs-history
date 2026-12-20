@@ -38,7 +38,7 @@ For prerequisites and standalone usage, see the [repository documentation](https
 ## Manual software download
 <a name="lw-sap-software-downloads-manual"></a>
 
-If you prefer to download and stage files manually, organize them into the S3 folder structure described in this section. The bucket name must use the prefix `launchwizard` (for example, `launchwizard-<account-id> `).
+If you prefer to download and stage files manually, organize them into the S3 folder structure described in this section. Name your bucket with the prefix `launchwizard` (for example, `launchwizard-<account-id> `) so that the default `AmazonEC2RolePolicyForLaunchWizard` policy grants read access to it. If you use another bucket name, add a policy to the `AmazonEC2RoleForLaunchWizard` role that allows `s3:GetObject` and `s3:GetBucketLocation` on that bucket.
 
 The S3 path for each deployment follows this convention:
 
