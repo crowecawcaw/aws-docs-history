@@ -35,7 +35,7 @@ To use the sandbox, complete the following steps:
                    "partnercentral:RecallBenefitApplication",
                    "partnercentral:ListBenefitApplications",
                    "partnercentral:AssociateBenefitApplicationResource",
-                   "partnercentral:DisasssociateBenefitApplicationResource",
+                   "partnercentral:DisassociateBenefitApplicationResource",
                    "partnercentral:ListBenefitAllocations",
                    "partnercentral:GetBenefitAllocation",
                    "partnercentral:TagResource",

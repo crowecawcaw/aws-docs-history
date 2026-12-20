@@ -36,7 +36,7 @@ For detailed IAM policy examples, refer to the AWS documentation on EventBridge 
       "Action": "events:PutRule",
       "Resource": "*",
       "Condition": {
-        "StringEquals": {
+        "ForAnyValue:StringEquals": {
           "events:source": "aws.partnercentral-account"
         }
       }

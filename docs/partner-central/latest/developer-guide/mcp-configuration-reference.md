@@ -104,9 +104,11 @@ To restrict MCP access, apply an explicit Deny on `partnercentral:InvokeMcp`.
 | partnercentral:GetConnectionInvitations | List pending sent and received connection invitations | 
 | partnercentral:CreateConnectionInvitation | Send a connection invitation to another AWS account | 
 | partnercentral:CancelConnectionInvitation | Cancel a pending outgoing connection invitation | 
-| partnercentral:RespondConnectionInvitation | Accept or reject an incoming connection invitation | 
+| partnercentral:AcceptConnectionInvitation | Accept an incoming connection invitation | 
+| partnercentral:RejectConnectionInvitation | Reject an incoming connection invitation | 
 | partnercentral:CancelConnection | Cancel an active account connection | 
-| partnercentral:ManageConnectionPreferences | Get or update sharing preferences between connected accounts | 
+| partnercentral:GetConnectionPreferences | Get sharing preferences between connected accounts | 
+| partnercentral:UpdateConnectionPreferences | Update sharing preferences between connected accounts | 
 
 **Marketplace seller setup (`aws-marketplace`):**
 

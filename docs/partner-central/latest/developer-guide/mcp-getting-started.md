@@ -394,9 +394,11 @@ To actually perform Partner Central operations through the agent, you need addit
         "partnercentral:GetConnectionInvitations",
         "partnercentral:CreateConnectionInvitation",
         "partnercentral:CancelConnectionInvitation",
-        "partnercentral:RespondConnectionInvitation",
+        "partnercentral:AcceptConnectionInvitation",
+        "partnercentral:RejectConnectionInvitation",
         "partnercentral:CancelConnection",
-        "partnercentral:ManageConnectionPreferences"
+        "partnercentral:GetConnectionPreferences",
+        "partnercentral:UpdateConnectionPreferences"
     ],
     "Resource": "*"
 }
@@ -478,9 +480,11 @@ aws iam create-policy \
                     "partnercentral:DisassociateAwsTrainingCertificationEmailDomain",
                     "partnercentral:CreateConnectionInvitation",
                     "partnercentral:CancelConnectionInvitation",
-                    "partnercentral:RespondConnectionInvitation",
+                    "partnercentral:AcceptConnectionInvitation",
+                    "partnercentral:RejectConnectionInvitation",
                     "partnercentral:CancelConnection",
-                    "partnercentral:ManageConnectionPreferences"
+                    "partnercentral:GetConnectionPreferences",
+                    "partnercentral:UpdateConnectionPreferences"
                 ],
                 "Resource": "*"
             },
