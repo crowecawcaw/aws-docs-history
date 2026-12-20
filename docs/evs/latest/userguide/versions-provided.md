@@ -12,11 +12,12 @@ The following table shows the supported VCF versions and ESX builds for each ins
 
 | Instance type | Storage | vCPUs and memory | VCF 5.2.x | VCF 9.0 | VCF 9.1 | ESX builds you can choose when you add a host | 
 | --- | --- | --- | --- | --- | --- | --- | 
-|  `i4i.metal`  | Local NVMe | 128 vCPUs, 1,024 GiB | 5.2.2, 5.2.1 (Restricted) | Available | Available | ESXi 8.0 U3b to 8.0 U3k, and ESX 9.0.2.0 to 9.1.1.0 | 
-|  `i7i.metal-24xl`  | Local NVMe | 96 vCPUs, 768 GiB | 5.2.2, 5.2.1 (Restricted) | Available | Available | ESXi 8.0 U3b to 8.0 U3k, and ESX 9.0.2.0 to 9.1.1.0 | 
-|  `i7i.metal-48xl`  | Local NVMe | 192 vCPUs, 1,536 GiB | 5.2.2 | Available | Available | ESXi 8.0 U3b to 8.0 U3k, and ESX 9.0.2.0 to 9.1.1.0 | 
-|  `r7i.metal-24xl`  | Diskless | 96 vCPUs, 768 GiB | Not available | Available | Available | ESX 9.0.2.0 to 9.1.1.0 | 
-|  `r7i.metal-48xl`  | Diskless | 192 vCPUs, 1,536 GiB | Not available | Available | Available | ESX 9.0.2.0 to 9.1.1.0 | 
+|  `i4i.metal`  | Local NVMe | 128 vCPUs, 1,024 GiB | 5.2.2, 5.2.1 (Restricted) | Available | Available | ESXi 8.0 U3b–8.0 U3k, and ESX 9.0.2.0–9.1.1.0 | 
+|  `i7i.metal-24xl`  | Local NVMe | 96 vCPUs, 768 GiB | 5.2.2, 5.2.1 (Restricted) | Available | Available | ESXi 8.0 U3b–8.0 U3k, and ESX 9.0.2.0–9.1.1.0 | 
+|  `i7i.metal-48xl`  | Local NVMe | 192 vCPUs, 1,536 GiB | 5.2.2 | Available | Available | ESXi 8.0 U3b–8.0 U3k, and ESX 9.0.2.0–9.1.1.0 | 
+|  `r7i.metal-24xl`  | Diskless | 96 vCPUs, 768 GiB | Not available | Available | Available | ESX 9.0.2.0–9.1.1.0 | 
+|  `r7i.metal-48xl`  | Diskless | 192 vCPUs, 1,536 GiB | Not available | Available | Available | ESX 9.0.2.0–9.1.1.0 | 
+|  `i7ie.metal-24xl`  | Local NVMe | 96 vCPUs, 768 GiB | Not available | Available | Available | ESX 9.0.2.0–9.1.1.0 | 
 
 All hosts in a VCF cluster must use the same instance type.
 
@@ -97,7 +98,8 @@ The following is example output.
                 "i7i.metal-24xl",
                 "i7i.metal-48xl",
                 "r7i.metal-24xl",
-                "r7i.metal-48xl"
+                "r7i.metal-48xl",
+                "i7ie.metal-24xl"
             ]
         }
     ],
@@ -159,6 +161,16 @@ The following is example output.
         },
         {
             "instanceType": "r7i.metal-48xl",
+            "esxVersions": [
+                "ESXi-9.0.2.0.25148076",
+                "ESXi-9.0.2.0100.25595025",
+                "ESXi-9.1.0.0100.25433460",
+                "ESXi-9.1.0.0200.25557999",
+                "ESXi-9.1.1.0.25714478"
+            ]
+        },
+        {
+            "instanceType": "i7ie.metal-24xl",
             "esxVersions": [
                 "ESXi-9.0.2.0.25148076",
                 "ESXi-9.0.2.0100.25595025",
