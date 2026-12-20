@@ -76,8 +76,8 @@ where the following applies:
 | Field name | Content | Example | Type | Description | 
 | --- | --- | --- | --- | --- | 
 |  **keyword**  | voltype |  —  | String | A token to identify a record with an EBS volume description | 
-|  **ebs-type (EBS-type)**  | io1 \| gp2 \| sc1 \| st1 | Io1 | String | EBS type, which must match the EBS volume metadata string | 
-|  **sample-time**  | 60 \| 300 | 60 | Integer | CloudWatch sample time, in seconds | 
+|  **ebs-type (EBS-type)**  |  `standard` \| `io1` \| `io2` \| `gp2` \| `gp3` \| `sc1` \| `st1` \| `gp3a` \| `io2a`  |  `io1`  | String | EBS type, which must match the EBS volume metadata string. A volume type without its own row uses the value from the standard row. | 
+|  **sample-time**  | 60 | 60 | Integer | CloudWatch sample time, in seconds | 
 
-**Important**  
-The sample time is required to calibrate the EBS metrics to the SAP monitoring requirements. Changes in the sample time will lead to incorrect EBS metrics in the SAP monitoring system.
+**Note**  
+Set the `sample-time` to `60` for every EBS volume type. AWS maintains the correct values in the Regional `config.properties` file, so you don’t need to add entries. If you previously added an entry with a sample time of `300`, delete it or change it to `60`.
