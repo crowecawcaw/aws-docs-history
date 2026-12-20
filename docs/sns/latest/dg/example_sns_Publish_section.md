@@ -9,6 +9,7 @@ Action examples are code excerpts from larger programs and must be run in contex
 +  [Create and publish to a FIFO topic](example_sns_PublishFifoTopic_section.md) 
 +  [Publish an SMS text message](example_sns_PublishTextSMS_section.md) 
 +  [Publish messages to queues](example_sqs_Scenario_TopicsAndQueues_section.md) 
++  [Send a notification when a CloudWatch alarm fires](example_sns_Scenario_CloudWatchAlarmNotification_section.md) 
 
 ------
 #### [ .NET ]
