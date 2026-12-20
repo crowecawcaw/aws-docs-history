@@ -13,7 +13,7 @@ You can create a backup gateway using two approaches:
 + **Console method (standard)**: Creates gateways through the AWS Backup console with automatic activation
 + **Manual method**: Creates gateways using gateway VM's local console by obtaining activation keys and using AWS CLI commands
 
-Both methods require downloading and deploying the OVF template first (see [Download VM software](vm-backups.md#download-vm-software)).
+Both methods require downloading and deploying the OVF template first (see [Downloading VM software](vm-backups.md#download-vm-software)).
 
 Both methods allow gateway to communicate over IPv6, which requires gateway appliance version 2.x\+ and additional firewall configuration on [dual-stack endpoints](https://docs.aws.amazon.com/aws-backup/latest/devguide/configure-infrastructure-bgw.html#bgw-firewall-configuration).
 

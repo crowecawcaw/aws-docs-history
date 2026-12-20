@@ -15,5 +15,5 @@ The following sections provide the basics of managing your backup strategy in AW
 
 **Topics**
 + [Create a backup plan](creating-a-backup-plan.md)
-+ [Understanding backup plan summary](understanding-backup-plan-summaries.md)
-+ [Select AWS services to backup](assigning-resources.md)
++ [Backup plan summaries](understanding-backup-plan-summaries.md)
++ [Selecting AWS services to back up](assigning-resources.md)

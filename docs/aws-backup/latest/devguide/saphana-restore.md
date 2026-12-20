@@ -1,18 +1,18 @@
 
 
-# Restore an SAP HANA database on an Amazon EC2 instance
+# Restoring an SAP HANA database on an Amazon EC2 instance
 
 SAP HANA databases on EC2 instances can be restored using the AWS Backup console, using API, or using AWS CLI.
 
 **Topics**
-+ [Restore an SAP HANA database with the AWS Backup console](#w2aac17c35c43b9)
-+ [[StartRestoreJob API](https://docs.aws.amazon.com/aws-backup/latest/devguide/API_StartRestoreJob.html) for SAP HANA on EC2](#w2aac17c35c43c11)
-+ [CLI for SAP HANA on EC2](#w2aac17c35c43c13)
++ [Restore an SAP HANA database with the AWS Backup console](#w2aac17c35c53b9)
++ [[StartRestoreJob API](https://docs.aws.amazon.com/aws-backup/latest/devguide/API_StartRestoreJob.html) for SAP HANA on EC2](#w2aac17c35c53c11)
++ [CLI for SAP HANA on EC2](#w2aac17c35c53c13)
 + [SAP HANA High Availability (HA) restore](#saphanarestoreha)
 + [Troubleshooting](#saphanarestoretroubleshooting)
 
 ## Restore an SAP HANA database with the AWS Backup console
-<a name="w2aac17c35c43b9"></a>
+<a name="w2aac17c35c53b9"></a>
 
 Note that backup jobs and restore jobs involving the same database cannot occur concurrently. When an SAP HANA database restore job is occurring, attempts to back up the same database will likely result in an error: "Database cannot be backed up while it is stopped."
 
@@ -52,7 +52,7 @@ SAP HANA database restores are destructive. Restoring a database will overwrite 
 If the procedure was successful, a blue banner will appear at the top of the console. This signifies that the restore job is in progress. You will be automatically redirected to the Jobs page where your restore job will appear in the list of restore jobs. This most recent job will have a status of `Pending`. You can search for and then click on the restore job ID too see details of each restore job. You can refresh the restore jobs list by clicking the refresh button to view changes to the restore job status.
 
 ## [StartRestoreJob API](https://docs.aws.amazon.com/aws-backup/latest/devguide/API_StartRestoreJob.html) for SAP HANA on EC2
-<a name="w2aac17c35c43c11"></a>
+<a name="w2aac17c35c53c11"></a>
 
 This action recovers the saved resource identified by an Amazon Resource Name (ARN).
 
@@ -133,7 +133,7 @@ Example of a continuous SAP HANA database recovery point:
 ```
 
 ## CLI for SAP HANA on EC2
-<a name="w2aac17c35c43c13"></a>
+<a name="w2aac17c35c53c13"></a>
 
 The command `start-restore-job` recovers the saved resource identified by an Amazon Resource Name (ARN). CLI will follow the API guideline above.
 

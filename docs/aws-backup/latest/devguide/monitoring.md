@@ -5,7 +5,7 @@
 AWS Backup works with other AWS tools to empower you to monitor its workloads. These tools include the following:
 + [AWS Backup console dashboards](backup-dashboards.md)
   + The jobs dashboard brings job health monitoring, where you can view metrics showing job successes and failures, filtered by reasons, accounts, Region, and resource type.
-  + The jobs dashboard is available in Regions where AWS Backup Audit Manager is supported. See [Feature availability by AWS Region](backup-feature-availability.md#features-by-region) for those Regions. All other Regions will be able to access the [CloudWatch Dashboard](cloudwatch.md#cloudwatch-dashboard).
+  + The jobs dashboard is available in Regions where AWS Backup Audit Manager is supported. See [Feature availability by AWS Region](backup-feature-availability.md#features-by-region) for those Regions. All other Regions will be able to access the [CloudWatch dashboard](cloudwatch.md#cloudwatch-dashboard).
 + **Amazon CloudWatch** and **Amazon EventBridge** to monitor AWS Backup processes.
   + You can use CloudWatch to track metrics, create alarms, and view dashboards. For more information, see [AWS Backup metrics with Amazon CloudWatch](cloudwatch.md).
   + You can use EventBridge to view and monitor AWS Backup events. For more information, see [Monitoring AWS Backup events using Amazon EventBridge](eventbridge.md).

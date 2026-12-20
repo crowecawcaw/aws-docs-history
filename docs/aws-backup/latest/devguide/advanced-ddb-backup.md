@@ -146,7 +146,7 @@ You can specify how to encrypt your newly-restored table with the following opti
 + When you restore in the same Region as your original table, you can optionally specify an encryption key for your restored table. If you do not specify an encryption key, AWS Backup will automatically encrypt your restored table using the same key that encrypted your original table.
 + When you restore in a different Region than your original table, you must specify an encryption key.
 
- To restore using AWS Backup, see [Restore a Amazon DynamoDB table](restoring-dynamodb.md).
+ To restore using AWS Backup, see [Restoring an Amazon DynamoDB table](restoring-dynamodb.md).
 
 To restore using DynamoDB, see [Restoring a DynamoDB table from a backup](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Restore.Tutorial.html) in the *Amazon DynamoDB User Guide*.
 

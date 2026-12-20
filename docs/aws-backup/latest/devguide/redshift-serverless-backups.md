@@ -92,7 +92,7 @@ To opt into protecting Redshift Serverless in the AWS Backup console, complete t
 
 1. Toggle **Amazon Redshift Serverless** to **On**.
 
-1. See [Select AWS services to backup](assigning-resources.md) to include Redshift Serverless namespaces in an existing or new plan. When you add the resource type *Redshift Serverless*, you can choose to add **All Amazon Redshift namespaces**, or check the boxes next to the namespaces you wish to back up.
+1. See [Selecting AWS services to back up](assigning-resources.md) to include Redshift Serverless namespaces in an existing or new plan. When you add the resource type *Redshift Serverless*, you can choose to add **All Amazon Redshift namespaces**, or check the boxes next to the namespaces you wish to back up.
 
 Under **Manage Backup plans**, you can:
 + [Create a backup plan](creating-a-backup-plan.md) and include Redshift Serverless;
@@ -113,4 +113,4 @@ arn:aws:redshift-serverless:Region:account:snapshot/a12bc34d-567e-890f-123g-h4ij
 
 ------
 
-See [Amazon Redshift Serverless restore](redshift-serverless-restore.md) for information to restore data from a snapshot to a Serverless namespace.
+See [Restoring an Amazon Redshift Serverless namespace](redshift-serverless-restore.md) for information to restore data from a snapshot to a Serverless namespace.

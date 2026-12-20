@@ -58,4 +58,4 @@ RestoreMetadataOverrides:
   vpcSecurityGroupIds: !Sub '["${DBSecurityGroup.GroupId}","${AnotherSecurityGroup.GroupId}"]'
 ```
 
-This JSON-array-string format applies to all list-typed overrides in the preceding table. For more examples of this format, see [Restore an RDS database](restoring-rds.md).
+This JSON-array-string format applies to all list-typed overrides in the preceding table. For more examples of this format, see [Restoring an Amazon RDS database](restoring-rds.md).

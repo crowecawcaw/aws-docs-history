@@ -22,9 +22,9 @@ You can associate a Multi-party approval team with a logically air-gapped vault 
 
 1. On the **vault details** page, select **Assign approval team**.
 
-1. From the dropdown menu, select the approval team you want to associate with the vault
+1. From the dropdown menu, select the approval team you want to associate with the vault.
 
-1. *Optional* Enter a comment explaining the reason for the association.
+1. *(Optional)* Enter a comment explaining the reason for the association.
 
 1. Select **Send request** to submit the association request.
 
@@ -65,9 +65,9 @@ After an approval team has granted the request, AWS Backup creates a restore acc
 
 1. Open the AWS Backup console at [https://console.aws.amazon.com/backup](https://console.aws.amazon.com/backup).
 
-1. Navigate to the **Backup vaults** section in the left navigation pane
+1. Navigate to the **Backup vaults** section in the left navigation pane.
 
-1. Select the **Vaults accessible through MPA** tab
+1. Select the **Vaults accessible through MPA** tab.
 
 1. Select **Request vault access**.
 

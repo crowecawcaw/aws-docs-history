@@ -3,7 +3,7 @@
 # Notification options with AWS Backup
 
 There are two ways to receive notifications about AWS Backup:
-+ User Notifications can send notifications, including Amazon CloudWatch alarms, AWS Support, and other services' notifications.
++ AWS User Notifications can send notifications, including Amazon CloudWatch alarms, AWS Support, and other services' notifications.
 + Amazon Simple Notification Service can notify you of AWS Backup events.
 
 For local vaults, AWS Backup can also deliver reports of the files that backup and restore jobs couldn't process to an Amazon S3 bucket. For more information, see [File-level error reports in Amazon S3](#backup-notifications-reports-s3).
@@ -20,40 +20,38 @@ Amazon CloudWatch, Amazon EventBridge alarms, and AWS Support case updates are a
 
 AWS Backup takes advantage of the robust notifications delivered by Amazon Simple Notification Service (Amazon SNS). You can configure Amazon SNS to notify you of AWS Backup events from the Amazon SNS console.
 
-**Limitations**
-+ While the Amazon SNS service allows cross-account notifications, AWS Backup does not currently support this feature. You must specify your own AWS account ID and the resource ARN of your topic.
+Amazon SNS notifications for AWS Backup have the following limitations:
++ Although you can send cross-account notifications with Amazon SNS, AWS Backup does not currently support this feature. You must specify your own AWS account ID and the resource Amazon Resource Name (ARN) of your topic.
 + AWS Backup supports Standard topics for SNS best-effort deduplication, but AWS Backup does not currently support SNS FIFO topics for Strict deduplication.
 
 ### Common use cases
 <a name="aws-backup-sns-console"></a>
+
+The following are common use cases:
 + Set up notifications for failed backup jobs by following the steps in [How can I get notifications for AWS Backup jobs that failed?](https://repost.aws/knowledge-center/aws-backup-failed-job-notification) from AWS Premium Support.
-+ Review sample Amazon SNS notification JSONs for completed, failed, and expired backup jobs in the Examples of events table below.
++ Review sample Amazon SNS notification JSONs for completed, failed, and expired backup jobs. For examples, see [Examples of events](#sns-completed-backup-events).
 
 For more information about Amazon SNS generally, see [Getting Started with Amazon SNS](https://docs.aws.amazon.com/sns/latest/dg/sns-getting-started.html) in the *Amazon Simple Notification Service Developer Guide*.
 
 ### AWS Backup notification APIs
 <a name="aws-backup-sns-apis"></a>
 
-After creating your topics using the Amazon SNS console or AWS Command Line Interface (AWS CLI), you can use the following AWS Backup API operations to manage your backup notifications.
-+ [DeleteBackupVaultNotifications](https://docs.aws.amazon.com/aws-backup/latest/APIReference/API_DeleteBackupVaultNotifications.html) — Deletes event notifications for the specified backup vault.
-+ [GetBackupVaultNotifications](https://docs.aws.amazon.com/aws-backup/latest/APIReference/API_GetBackupVaultNotifications.html) — Lists all event notifications for the specified backup vault.
-+ [PutBackupVaultNotifications](https://docs.aws.amazon.com/aws-backup/latest/APIReference/API_PutBackupVaultNotifications.html) — Turns on notifications for the specified topic and events. For local vaults, also configures file-level error reports in Amazon S3.
+After creating your topics using the Amazon SNS console or AWS Command Line Interface (AWS CLI), you can use the following AWS Backup API operations to manage your backup notifications:
++ [DeleteBackupVaultNotifications](https://docs.aws.amazon.com/aws-backup/latest/APIReference/API_DeleteBackupVaultNotifications.html) – Deletes event notifications for the specified backup vault.
++ [GetBackupVaultNotifications](https://docs.aws.amazon.com/aws-backup/latest/APIReference/API_GetBackupVaultNotifications.html) – Lists all event notifications for the specified backup vault.
++ [PutBackupVaultNotifications](https://docs.aws.amazon.com/aws-backup/latest/APIReference/API_PutBackupVaultNotifications.html) – Turns on notifications for the specified topic and events. For local vaults, also configures file-level error reports in Amazon S3.
 
 AWS Backup supports the following events:
++ Backup job – `BACKUP_JOB_STARTED` \| `BACKUP_JOB_COMPLETED` \| `BACKUP_JOB_SUCCESSFUL` \| `BACKUP_JOB_FAILED` \| `BACKUP_JOB_EXPIRED` \| `CONTINUOUS_BACKUP_INTERRUPTED`
++ Copy job – `COPY_JOB_STARTED` \| `COPY_JOB_SUCCESSFUL` \| `COPY_JOB_FAILED`
++ Restore job – `RESTORE_JOB_STARTED` \| `RESTORE_JOB_COMPLETED` \| `RESTORE_JOB_SUCCESSFUL` \| `RESTORE_JOB_FAILED`
++ Recovery point – `RECOVERY_POINT_MODIFIED`
++ Recovery point indexing – `RECOVERY_POINT_INDEX_COMPLETED` \| `RECOVERY_POINT_INDEX_DELETED` \| `RECOVERY_POINT_INDEXING_FAILED`
++ Access point – `ACCESS_POINT_AVAILABLE` \| `ACCESS_POINT_CREATION_FAILED` \| `ACCESS_POINT_DELETED` \| `ACCESS_POINT_DELETION_FAILED` \| `ACCESS_POINT_EXPIRED` \| `ACCESS_POINT_DISASSOCIATED`
 
-
-| Job type | Event | 
-| --- | --- | 
-| Backup job | BACKUP\_JOB\_STARTED \| BACKUP\_JOB\_COMPLETED \| BACKUP\_JOB\_SUCCESSFUL \| BACKUP\_JOB\_FAILED \| BACKUP\_JOB\_EXPIRED \| CONTINUOUS\_BACKUP\_INTERRUPTED | 
-| Copy job | COPY\_JOB\_STARTED \| COPY\_JOB\_SUCCESSFUL \| COPY\_JOB\_FAILED | 
-| Restore job | RESTORE\_JOB\_STARTED \| RESTORE\_JOB\_COMPLETED \| RESTORE\_JOB\_SUCCESSFUL \| RESTORE\_JOB\_FAILED | 
-| Recovery point | RECOVERY\_POINT\_MODIFIED | 
-| Recovery point indexing | RECOVERY\_POINT\_INDEX\_COMPLETED \| RECOVERY\_POINT\_INDEX\_DELETED \| RECOVERY\_POINT\_INDEXING\_FAILED | 
-| Access point | ACCESS\_POINT\_AVAILABLE \| ACCESS\_POINT\_CREATION\_FAILED \| ACCESS\_POINT\_DELETED \| ACCESS\_POINT\_DELETION\_FAILED \| ACCESS\_POINT\_EXPIRED \| ACCESS\_POINT\_DISASSOCIATED | 
-
-AWS Backup for S3 supports two additional events:
-+ `S3_BACKUP_OBJECT_FAILED` notifies you of any S3 object that AWS Backup failed to back up during a backup job.
-+ `S3_RESTORE_OBJECT_FAILED` notifies you of any S3 object that AWS Backup failed to restore during a restore job.
+AWS Backup for Amazon S3 supports two additional events:
++ `S3_BACKUP_OBJECT_FAILED` notifies you of any Amazon S3 object that AWS Backup failed to back up during a backup job.
++ `S3_RESTORE_OBJECT_FAILED` notifies you of any Amazon S3 object that AWS Backup failed to restore during a restore job.
 
 AWS Backup for EKS supports five additional events:
 + `EKS_BACKUP_OBJECT_FAILED` notifies you of any EKS objects that AWS Backup failed to back up during a backup job.
@@ -64,7 +62,7 @@ AWS Backup for EKS supports five additional events:
 
 AWS Backup for on-premises and self-managed databases supports five additional events for transaction log backups:
 + `LOG_BACKUP_PENDING` notifies you that log backup is configured for a database but the backup appliance has not yet reported a log backup run.
-+ `LOG_BACKUP_CAPTURING` notifies you that logs are being captured; the most recent log backup run completed and uploaded logs.
++ `LOG_BACKUP_CAPTURING` notifies you that logs are being captured. The most recent log backup run completed and uploaded logs.
 + `LOG_BACKUP_NOT_CAPTURING` notifies you that the most recent log backup run failed, so logs are not being captured. The status message gives the reason.
 + `LOG_BACKUP_UNKNOWN` notifies you that AWS Backup has not heard from the backup appliance in time and can't determine whether logs are being captured.
 + `LOG_BACKUP_RANGE_BREAK` notifies you that a log backup run reported a gap in the log chain, which prevents point-in-time recovery to times within that gap.
@@ -74,7 +72,7 @@ AWS Backup for on-premises and self-managed databases supports five additional e
 
 
 
-**Example: Backup job completed**  
+**Example – Backup job completed**  
 
 ```JSON
 {
@@ -85,15 +83,15 @@ AWS Backup for on-premises and self-managed databases supports five additional e
         "Sns": {
             "Type": "Notification",
             "MessageId": "12345678-abcd-123a-def0-abcd1a234567",
-            "TopicArn": "arn:aws:sns:us-west-1:123456789012:backup-2sqs-sns-topic",
+            "TopicArn": "arn:aws:sns:us-west-1:111122223333:backup-2sqs-sns-topic",
             "Subject": "Notification from AWS Backup",
-            "Message": "An AWS Backup job was completed successfully. Recovery point ARN: arn:aws:ec2:us-west-1:123456789012:volume/vol-012f345df6789012d. Resource ARN : arn:aws:ec2:us-west-1:123456789012:volume/vol-012f345df6789012e. BackupJob ID : 1b2345b2-f22c-4dab-5eb6-bbc7890ed123",
+            "Message": "An AWS Backup job was completed successfully. Recovery point ARN: arn:aws:ec2:us-west-1:111122223333:volume/vol-012f345df6789012d. Resource ARN : arn:aws:ec2:us-west-1:111122223333:volume/vol-012f345df6789012e. BackupJob ID : 1b2345b2-f22c-4dab-5eb6-bbc7890ed123",
             "Timestamp": "2019-08-02T18:46:02.788Z",
             ...
             "MessageAttributes": {
                 "EventType": {"Type":"String","Value":"BACKUP_JOB"},
                 "State": {"Type":"String","Value":"COMPLETED"},
-                "AccountId": {"Type":"String","Value":"123456789012"},
+                "AccountId": {"Type":"String","Value":"111122223333"},
                 "Id": {"Type":"String","Value":"1b2345b2-f22c-4dab-5eb6-bbc7890ed123"},
                 "StartTime": {"Type":"String","Value":"2019-09-02T13:48:52.226Z"}
             }
@@ -102,7 +100,7 @@ AWS Backup for on-premises and self-managed databases supports five additional e
 }
 ```
 
-**Example: Backup job failed**  
+**Example – Backup job failed**  
 
 ```JSON
 {
@@ -113,15 +111,15 @@ AWS Backup for on-premises and self-managed databases supports five additional e
         "Sns": {
             "Type": "Notification",
             "MessageId": "12345678-abcd-123a-def0-abcd1a234567",
-            "TopicArn": "arn:aws:sns:us-west-1:123456789012:backup-2sqs-sns-topic",
+            "TopicArn": "arn:aws:sns:us-west-1:111122223333:backup-2sqs-sns-topic",
             "Subject": "Notification from AWS Backup",
-            "Message": "An AWS Backup job failed. Resource ARN : arn:aws:ec2:us-west-1:123456789012:volume/vol-012f345df6789012e. BackupJob ID : 1b2345b2-f22c-4dab-5eb6-bbc7890ed123",
+            "Message": "An AWS Backup job failed. Resource ARN : arn:aws:ec2:us-west-1:111122223333:volume/vol-012f345df6789012e. BackupJob ID : 1b2345b2-f22c-4dab-5eb6-bbc7890ed123",
             "Timestamp": "2019-08-02T18:46:02.788Z",
             ...
             "MessageAttributes": {
                 "EventType": {"Type":"String","Value":"BACKUP_JOB"},
                 "State": {"Type":"String","Value":"FAILED"},
-                "AccountId": {"Type":"String","Value":"123456789012"},
+                "AccountId": {"Type":"String","Value":"111122223333"},
                 "Id": {"Type":"String","Value":"1b2345b2-f22c-4dab-5eb6-bbc7890ed123"},
                 "StartTime": {"Type":"String","Value":"2019-09-02T13:48:52.226Z"}
             }
@@ -130,7 +128,7 @@ AWS Backup for on-premises and self-managed databases supports five additional e
 }
 ```
 
-**Example: Backup job could not complete during the backup window**  
+**Example – Backup job could not complete during the backup window**  
 
 ```JSON
 {
@@ -141,15 +139,15 @@ AWS Backup for on-premises and self-managed databases supports five additional e
         "Sns": {
             "Type": "Notification",
             "MessageId": "12345678-abcd-123a-def0-abcd1a234567",
-            "TopicArn": "arn:aws:sns:us-west-1:123456789012:backup-2sqs-sns-topic",
+            "TopicArn": "arn:aws:sns:us-west-1:111122223333:backup-2sqs-sns-topic",
             "Subject": "Notification from AWS Backup",
-            "Message": "An AWS Backup job failed to complete in time. Resource ARN : arn:aws:ec2:us-west-1:123456789012:volume/vol-012f345df6789012e. BackupJob ID : 1b2345b2-f22c-4dab-5eb6-bbc7890ed123",
+            "Message": "An AWS Backup job failed to complete in time. Resource ARN : arn:aws:ec2:us-west-1:111122223333:volume/vol-012f345df6789012e. BackupJob ID : 1b2345b2-f22c-4dab-5eb6-bbc7890ed123",
             "Timestamp": "2019-08-02T18:46:02.788Z",
             ...
             "MessageAttributes" : {
               "EventType" : {"Type":"String","Value":"BACKUP_JOB"},
               "State" : {"Type":"String","Value":"EXPIRED"},
-              "AccountId" : {"Type":"String","Value":"123456789012"},
+              "AccountId" : {"Type":"String","Value":"111122223333"},
               "Id" : {"Type":"String","Value":"1b2345b2-f22c-4dab-5eb6-bbc7890ed123"},
               "StartTime" : {"Type":"String","Value":"2019-09-02T13:48:52.226Z"}
             }
@@ -158,7 +156,7 @@ AWS Backup for on-premises and self-managed databases supports five additional e
 }
 ```
 
-**Example: Recovery point indexing completed**  
+**Example – Recovery point indexing completed**  
 
 ```JSON
 {
@@ -169,24 +167,24 @@ AWS Backup for on-premises and self-managed databases supports five additional e
         "Sns": {
             "Type": "Notification",
             "MessageId": "12345678-abcd-123a-def0-abcd1a234567",
-            "TopicArn": "arn:aws:sns:us-west-1:123456789012:backup-2sqs-sns-topic",
+            "TopicArn": "arn:aws:sns:us-west-1:111122223333:backup-2sqs-sns-topic",
             "Subject": "Notification from AWS Backup",
-            "Message": "An AWS Backup backup index job was completed. Indexed recovery point arn: arn:aws:backup:us-west-2:1112233445566:recovery-point:abcd1234-5678-abcd-9012-abcdef123456",
+            "Message": "An AWS Backup backup index job was completed. Indexed recovery point arn: arn:aws:backup:us-west-2:111122223333:recovery-point:abcd1234-5678-abcd-9012-abcdef123456",
             "Timestamp": "2025-05-25T18:46:02.788Z",
             ...
             "MessageAttributes" : {
               "EventType" : {"Type":"String","Value":"RECOVERY_POINT_INDEXING_COMPLETED"},
-              "AccountId" : {"Type":"String","Value":"123456789012"},
+              "AccountId" : {"Type":"String","Value":"111122223333"},
               "IndexStatus" : {"Type":"String","Value":"ACTIVE"},
               "IsIndexingContinuous" : {"Type":"String","Value":"false"},
-              "RecoveryPointArn" : {"Type":"String","Value":"arn:aws:backup:us-west-2:1112233445566:recovery-point:abcd1234-5678-abcd-9012-abcdef123456"}
+              "RecoveryPointArn" : {"Type":"String","Value":"arn:aws:backup:us-west-2:111122223333:recovery-point:abcd1234-5678-abcd-9012-abcdef123456"}
             }
         }
     }]
 }
 ```
 
-**Example: EKS backup object failed**  
+**Example – EKS backup object failed**  
 
 ```JSON
 {
@@ -197,7 +195,7 @@ AWS Backup for on-premises and self-managed databases supports five additional e
         "Sns": {
             "Type": "Notification",
             "MessageId": "12345678-abcd-123a-def0-abcd1a234567",
-            "TopicArn": "arn:aws:sns:us-west-1:123456789012:backup-2sqs-sns-topic",
+            "TopicArn": "arn:aws:sns:us-west-1:111122223333:backup-2sqs-sns-topic",
             "Subject": "Notification from AWS Backup",
             "Message": "A Kubernetes resource failed to backup from your Amazon EKS Backup. Resource: example.resource.io/v1. EKS Cluster Name: eks-cluster-name. BackupJob ID: 1b2345b2-f22c-4dab-5eb6-bbc7890ed123",
             "Timestamp": "2025-05-25T18:46:02.788Z",
@@ -214,7 +212,7 @@ AWS Backup for on-premises and self-managed databases supports five additional e
 }
 ```
 
-**Example: EKS restore object failed**  
+**Example – EKS restore object failed**  
 
 ```JSON
 {
@@ -225,7 +223,7 @@ AWS Backup for on-premises and self-managed databases supports five additional e
         "Sns": {
             "Type": "Notification",
             "MessageId": "12345678-abcd-123a-def0-abcd1a234567",
-            "TopicArn": "arn:aws:sns:us-west-1:123456789012:backup-2sqs-sns-topic",
+            "TopicArn": "arn:aws:sns:us-west-1:111122223333:backup-2sqs-sns-topic",
             "Subject": "Notification from AWS Backup",
             "Message": "A Kubernetes resource failed to restore from your Amazon EKS Backup. Resource: apiextensions.k8s.io/v1/customresourcedefinitions. Resource Name: exampleresource. Destination EKS Cluster Name: eks-restore-target-cluster-name. RestoreJob ID: 1b2345b2-f22c-4dab-5eb6-bbc7890ed123",
             "Timestamp": "2025-05-25T18:46:02.788Z",
@@ -244,7 +242,7 @@ AWS Backup for on-premises and self-managed databases supports five additional e
 }
 ```
 
-**Example: EKS restore object skipped**  
+**Example – EKS restore object skipped**  
 
 ```JSON
 {
@@ -255,7 +253,7 @@ AWS Backup for on-premises and self-managed databases supports five additional e
         "Sns": {
             "Type": "Notification",
             "MessageId": "12345678-abcd-123a-def0-abcd1a234567",
-            "TopicArn": "arn:aws:sns:us-west-1:123456789012:backup-2sqs-sns-topic",
+            "TopicArn": "arn:aws:sns:us-west-1:111122223333:backup-2sqs-sns-topic",
             "Subject": "Notification from AWS Backup",
             "Message": "A Kubernetes resource was skipped from restore from your Amazon EKS Backup. This Kubernetes resource already exists in your target EKS cluster. Resource: apiextensions.k8s.io/v1/customresourcedefinitions. Resource Name: exampleresource. Destination EKS Cluster Name: eks-restore-target-cluster-name. RestoreJob ID: 1b2345b2-f22c-4dab-5eb6-bbc7890ed123",
             "Timestamp": "2025-05-25T18:46:02.788Z",
@@ -274,7 +272,7 @@ AWS Backup for on-premises and self-managed databases supports five additional e
 }
 ```
 
-**Example: EKS restore modification succeeded**  
+**Example – EKS restore modification succeeded**  
 
 ```JSON
 {
@@ -285,7 +283,7 @@ AWS Backup for on-premises and self-managed databases supports five additional e
         "Sns": {
             "Type": "Notification",
             "MessageId": "12345678-abcd-123a-def0-abcd1a234567",
-            "TopicArn": "arn:aws:sns:us-west-1:123456789012:backup-2sqs-sns-topic",
+            "TopicArn": "arn:aws:sns:us-west-1:111122223333:backup-2sqs-sns-topic",
             "Subject": "Notification from AWS Backup",
             "Message": "A Kubernetes resource was successfully modified by your resource modifiers during restore from your Amazon EKS Backup. Resource: apps/v1/deployments. Resource Name: exampledeployment. Namespace: production. Destination EKS Cluster Name: eks-restore-target-cluster-name. RestoreJob ID: 1b2345b2-f22c-4dab-5eb6-bbc7890ed123",
             "Timestamp": "2025-05-25T18:46:02.788Z",
@@ -304,7 +302,7 @@ AWS Backup for on-premises and self-managed databases supports five additional e
 }
 ```
 
-**Example: EKS restore modification failed**  
+**Example – EKS restore modification failed**  
 
 ```JSON
 {
@@ -315,7 +313,7 @@ AWS Backup for on-premises and self-managed databases supports five additional e
         "Sns": {
             "Type": "Notification",
             "MessageId": "12345678-abcd-123a-def0-abcd1a234567",
-            "TopicArn": "arn:aws:sns:us-west-1:123456789012:backup-2sqs-sns-topic",
+            "TopicArn": "arn:aws:sns:us-west-1:111122223333:backup-2sqs-sns-topic",
             "Subject": "Notification from AWS Backup",
             "Message": "One of your resource modifiers could not be applied to a Kubernetes resource during restore from your Amazon EKS Backup. The failed modification did not take effect; other requested modifications may have been applied. Resource: apps/v1/deployments. Resource Name: exampledeployment. Namespace: production. Destination EKS Cluster Name: eks-restore-target-cluster-name. RestoreJob ID: 1b2345b2-f22c-4dab-5eb6-bbc7890ed123",
             "Timestamp": "2025-05-25T18:46:02.788Z",
@@ -335,67 +333,67 @@ AWS Backup for on-premises and self-managed databases supports five additional e
 }
 ```
 
-**Example: Access point available**  
+**Example – Access point available**  
 
 ```JSON
 {
     "Type": "Notification",
     "MessageId": "dd7579e6-47bb-51af-866c-1b36e07d9aaa",
-    "TopicArn": "arn:aws:sns:us-east-1:123456789012:my-backup-topic",
+    "TopicArn": "arn:aws:sns:us-east-1:111122223333:my-backup-topic",
     "Subject": "Notification from AWS Backup",
-    "Message": "An AWS Backup access point was created successfully. Access point ARN: arn:aws:backup:us-east-1:123456789012:accesspoint/my-access-point. S3 access point ARN: arn:aws:s3:us-east-1:123456789012:accesspoint/my-access-point. Recovery point ARN: arn:aws:backup:us-east-1:123456789012:recovery-point:rp-1234567890abcdef0.",
+    "Message": "An AWS Backup access point was created successfully. Access point ARN: arn:aws:backup:us-east-1:111122223333:accesspoint/my-access-point. S3 access point ARN: arn:aws:s3:us-east-1:111122223333:accesspoint/my-access-point. Recovery point ARN: arn:aws:backup:us-east-1:111122223333:recovery-point:rp-1234567890abcdef0.",
     "Timestamp": "2026-07-28T12:00:26.426Z",
     "MessageAttributes": {
         "EventType": {"Type":"String","Value":"ACCESS_POINT_AVAILABLE"},
         "Status": {"Type":"String","Value":"AVAILABLE"},
-        "AccountId": {"Type":"String","Value":"123456789012"},
-        "AccessPointArn": {"Type":"String","Value":"arn:aws:backup:us-east-1:123456789012:accesspoint/my-access-point"},
+        "AccountId": {"Type":"String","Value":"111122223333"},
+        "AccessPointArn": {"Type":"String","Value":"arn:aws:backup:us-east-1:111122223333:accesspoint/my-access-point"},
         "CreationTime": {"Type":"String","Value":"2026-07-28T12:00:25.938846787Z"}
     }
 }
 ```
 
-**Example: Access point creation failed**  
+**Example – Access point creation failed**  
 
 ```JSON
 {
     "Type": "Notification",
     "MessageId": "abcdef01-2345-6789-abcd-ef0123456789",
-    "TopicArn": "arn:aws:sns:us-east-1:123456789012:my-backup-topic",
+    "TopicArn": "arn:aws:sns:us-east-1:111122223333:my-backup-topic",
     "Subject": "Notification from AWS Backup",
-    "Message": "An AWS Backup access point failed to create. Access point ARN: arn:aws:backup:us-east-1:123456789012:accesspoint/my-access-point. Recovery point ARN: arn:aws:backup:us-east-1:123456789012:recovery-point:rp-1234567890abcdef0.",
+    "Message": "An AWS Backup access point failed to create. Access point ARN: arn:aws:backup:us-east-1:111122223333:accesspoint/my-access-point. Recovery point ARN: arn:aws:backup:us-east-1:111122223333:recovery-point:rp-1234567890abcdef0.",
     "Timestamp": "2026-07-28T12:05:10.123Z",
     "MessageAttributes": {
         "EventType": {"Type":"String","Value":"ACCESS_POINT_CREATION_FAILED"},
         "Status": {"Type":"String","Value":"FAILED"},
-        "AccountId": {"Type":"String","Value":"123456789012"},
-        "AccessPointArn": {"Type":"String","Value":"arn:aws:backup:us-east-1:123456789012:accesspoint/my-access-point"},
+        "AccountId": {"Type":"String","Value":"111122223333"},
+        "AccessPointArn": {"Type":"String","Value":"arn:aws:backup:us-east-1:111122223333:accesspoint/my-access-point"},
         "CreationTime": {"Type":"String","Value":"2026-07-28T12:04:55.123456789Z"}
     }
 }
 ```
 
-**Example: Access point expired**  
+**Example – Access point expired**  
 
 ```JSON
 {
     "Type": "Notification",
     "MessageId": "fedcba98-7654-3210-fedc-ba9876543210",
-    "TopicArn": "arn:aws:sns:us-east-1:123456789012:my-backup-topic",
+    "TopicArn": "arn:aws:sns:us-east-1:111122223333:my-backup-topic",
     "Subject": "Notification from AWS Backup",
-    "Message": "An AWS Backup access point expired. Access point ARN: arn:aws:backup:us-east-1:123456789012:accesspoint/my-access-point. Recovery point ARN: arn:aws:backup:us-east-1:123456789012:recovery-point:rp-1234567890abcdef0.",
+    "Message": "An AWS Backup access point expired. Access point ARN: arn:aws:backup:us-east-1:111122223333:accesspoint/my-access-point. Recovery point ARN: arn:aws:backup:us-east-1:111122223333:recovery-point:rp-1234567890abcdef0.",
     "Timestamp": "2026-07-28T18:30:05.789Z",
     "MessageAttributes": {
         "EventType": {"Type":"String","Value":"ACCESS_POINT_EXPIRED"},
         "Status": {"Type":"String","Value":"EXPIRED"},
-        "AccountId": {"Type":"String","Value":"123456789012"},
-        "AccessPointArn": {"Type":"String","Value":"arn:aws:backup:us-east-1:123456789012:accesspoint/my-access-point"},
+        "AccountId": {"Type":"String","Value":"111122223333"},
+        "AccessPointArn": {"Type":"String","Value":"arn:aws:backup:us-east-1:111122223333:accesspoint/my-access-point"},
         "CreationTime": {"Type":"String","Value":"2026-07-28T12:00:25.938846787Z"}
     }
 }
 ```
 
-**Example: Log backup pending**  
+**Example – Log backup pending**  
 
 ```JSON
 {
@@ -406,16 +404,16 @@ AWS Backup for on-premises and self-managed databases supports five additional e
         "Sns": {
             "Type": "Notification",
             "MessageId": "12345678-abcd-123a-def0-abcd1a234567",
-            "TopicArn": "arn:aws:sns:us-east-1:123456789012:backup-2sqs-sns-topic",
+            "TopicArn": "arn:aws:sns:us-east-1:111122223333:backup-2sqs-sns-topic",
             "Subject": "Notification from AWS Backup",
-            "Message": "An AWS Backup job's status code changed to LOG_BACKUP_PENDING. Recovery point ARN: arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:oracledb-database/abcdef0123456789abcdef012. Backed up Resource ARN : arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/0123456789abcdef012345678. Backup Job Id : 1b2345b2-f22c-4dab-5eb6-bbc7890ed123. Status Message : null",
+            "Message": "An AWS Backup job's status code changed to LOG_BACKUP_PENDING. Recovery point ARN: arn:aws:backup:us-east-1:111122223333:recovery-point:change-log:oracledb-database/abcdef0123456789abcdef012. Backed up Resource ARN : arn:aws:backup-external:us-east-1:111122223333:resource-target:oracledb-database/0123456789abcdef012345678. Backup Job Id : 1b2345b2-f22c-4dab-5eb6-bbc7890ed123. Status Message : null",
             "Timestamp": "2026-11-07T20:40:16.878Z",
             ...
             "MessageAttributes": {
                 "EventType": {"Type":"String","Value":"LOG_BACKUP_PENDING"},
-                "AccountId": {"Type":"String","Value":"123456789012"},
+                "AccountId": {"Type":"String","Value":"111122223333"},
                 "Id": {"Type":"String","Value":"1b2345b2-f22c-4dab-5eb6-bbc7890ed123"},
-                "ResourceArn": {"Type":"String","Value":"arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/0123456789abcdef012345678"},
+                "ResourceArn": {"Type":"String","Value":"arn:aws:backup-external:us-east-1:111122223333:resource-target:oracledb-database/0123456789abcdef012345678"},
                 "ResourceType": {"Type":"String","Value":"BackupExternal-ORACLEDB_DATABASE"}
             }
         }
@@ -423,7 +421,7 @@ AWS Backup for on-premises and self-managed databases supports five additional e
 }
 ```
 
-**Example: Log backup capturing**  
+**Example – Log backup capturing**  
 
 ```JSON
 {
@@ -434,16 +432,16 @@ AWS Backup for on-premises and self-managed databases supports five additional e
         "Sns": {
             "Type": "Notification",
             "MessageId": "12345678-abcd-123a-def0-abcd1a234567",
-            "TopicArn": "arn:aws:sns:us-east-1:123456789012:backup-2sqs-sns-topic",
+            "TopicArn": "arn:aws:sns:us-east-1:111122223333:backup-2sqs-sns-topic",
             "Subject": "Notification from AWS Backup",
-            "Message": "An AWS Backup job's status code changed to LOG_BACKUP_CAPTURING. Recovery point ARN: arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:oracledb-database/abcdef0123456789abcdef012. Backed up Resource ARN : arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/0123456789abcdef012345678. Backup Job Id : 1b2345b2-f22c-4dab-5eb6-bbc7890ed123. Status Message : null",
+            "Message": "An AWS Backup job's status code changed to LOG_BACKUP_CAPTURING. Recovery point ARN: arn:aws:backup:us-east-1:111122223333:recovery-point:change-log:oracledb-database/abcdef0123456789abcdef012. Backed up Resource ARN : arn:aws:backup-external:us-east-1:111122223333:resource-target:oracledb-database/0123456789abcdef012345678. Backup Job Id : 1b2345b2-f22c-4dab-5eb6-bbc7890ed123. Status Message : null",
             "Timestamp": "2026-11-11T18:06:20.687Z",
             ...
             "MessageAttributes": {
                 "EventType": {"Type":"String","Value":"LOG_BACKUP_CAPTURING"},
-                "AccountId": {"Type":"String","Value":"123456789012"},
+                "AccountId": {"Type":"String","Value":"111122223333"},
                 "Id": {"Type":"String","Value":"1b2345b2-f22c-4dab-5eb6-bbc7890ed123"},
-                "ResourceArn": {"Type":"String","Value":"arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/0123456789abcdef012345678"},
+                "ResourceArn": {"Type":"String","Value":"arn:aws:backup-external:us-east-1:111122223333:resource-target:oracledb-database/0123456789abcdef012345678"},
                 "ResourceType": {"Type":"String","Value":"BackupExternal-ORACLEDB_DATABASE"}
             }
         }
@@ -451,7 +449,7 @@ AWS Backup for on-premises and self-managed databases supports five additional e
 }
 ```
 
-**Example: Log backup not capturing**  
+**Example – Log backup not capturing**  
 
 ```JSON
 {
@@ -462,16 +460,16 @@ AWS Backup for on-premises and self-managed databases supports five additional e
         "Sns": {
             "Type": "Notification",
             "MessageId": "12345678-abcd-123a-def0-abcd1a234567",
-            "TopicArn": "arn:aws:sns:us-east-1:123456789012:backup-2sqs-sns-topic",
+            "TopicArn": "arn:aws:sns:us-east-1:111122223333:backup-2sqs-sns-topic",
             "Subject": "Notification from AWS Backup",
-            "Message": "An AWS Backup job's status code changed to LOG_BACKUP_NOT_CAPTURING. Recovery point ARN: arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:mssql-database/abcdef0123456789abcdef012. Backed up Resource ARN : arn:aws:backup-external:us-east-1:123456789012:resource-target:mssql-database/0123456789abcdef012345678. Backup Job Id : 1b2345b2-f22c-4dab-5eb6-bbc7890ed123. Status Message : [1-1-19] No databases available for log backup. Found 1 dbs waiting for their first full backup.",
+            "Message": "An AWS Backup job's status code changed to LOG_BACKUP_NOT_CAPTURING. Recovery point ARN: arn:aws:backup:us-east-1:111122223333:recovery-point:change-log:mssql-database/abcdef0123456789abcdef012. Backed up Resource ARN : arn:aws:backup-external:us-east-1:111122223333:resource-target:mssql-database/0123456789abcdef012345678. Backup Job Id : 1b2345b2-f22c-4dab-5eb6-bbc7890ed123. Status Message : [1-1-19] No databases available for log backup. Found 1 dbs waiting for their first full backup.",
             "Timestamp": "2026-11-10T02:06:34.189Z",
             ...
             "MessageAttributes": {
                 "EventType": {"Type":"String","Value":"LOG_BACKUP_NOT_CAPTURING"},
-                "AccountId": {"Type":"String","Value":"123456789012"},
+                "AccountId": {"Type":"String","Value":"111122223333"},
                 "Id": {"Type":"String","Value":"1b2345b2-f22c-4dab-5eb6-bbc7890ed123"},
-                "ResourceArn": {"Type":"String","Value":"arn:aws:backup-external:us-east-1:123456789012:resource-target:mssql-database/0123456789abcdef012345678"},
+                "ResourceArn": {"Type":"String","Value":"arn:aws:backup-external:us-east-1:111122223333:resource-target:mssql-database/0123456789abcdef012345678"},
                 "ResourceType": {"Type":"String","Value":"BackupExternal-MSSQL_DATABASE"}
             }
         }
@@ -479,7 +477,7 @@ AWS Backup for on-premises and self-managed databases supports five additional e
 }
 ```
 
-**Example: Log backup unknown**  
+**Example – Log backup unknown**  
 
 ```JSON
 {
@@ -490,16 +488,16 @@ AWS Backup for on-premises and self-managed databases supports five additional e
         "Sns": {
             "Type": "Notification",
             "MessageId": "12345678-abcd-123a-def0-abcd1a234567",
-            "TopicArn": "arn:aws:sns:us-east-1:123456789012:backup-2sqs-sns-topic",
+            "TopicArn": "arn:aws:sns:us-east-1:111122223333:backup-2sqs-sns-topic",
             "Subject": "Notification from AWS Backup",
-            "Message": "An AWS Backup job's status code changed to LOG_BACKUP_UNKNOWN. Recovery point ARN: arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:oracledb-database/abcdef0123456789abcdef012. Backed up Resource ARN : arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/0123456789abcdef012345678. Backup Job Id : 1b2345b2-f22c-4dab-5eb6-bbc7890ed123. Status Message : Backup of 0 objects out of 1 objects failed, check task logs for details",
+            "Message": "An AWS Backup job's status code changed to LOG_BACKUP_UNKNOWN. Recovery point ARN: arn:aws:backup:us-east-1:111122223333:recovery-point:change-log:oracledb-database/abcdef0123456789abcdef012. Backed up Resource ARN : arn:aws:backup-external:us-east-1:111122223333:resource-target:oracledb-database/0123456789abcdef012345678. Backup Job Id : 1b2345b2-f22c-4dab-5eb6-bbc7890ed123. Status Message : Backup of 0 objects out of 1 objects failed, check task logs for details",
             "Timestamp": "2026-11-19T06:06:24.522Z",
             ...
             "MessageAttributes": {
                 "EventType": {"Type":"String","Value":"LOG_BACKUP_UNKNOWN"},
-                "AccountId": {"Type":"String","Value":"123456789012"},
+                "AccountId": {"Type":"String","Value":"111122223333"},
                 "Id": {"Type":"String","Value":"1b2345b2-f22c-4dab-5eb6-bbc7890ed123"},
-                "ResourceArn": {"Type":"String","Value":"arn:aws:backup-external:us-east-1:123456789012:resource-target:oracledb-database/0123456789abcdef012345678"},
+                "ResourceArn": {"Type":"String","Value":"arn:aws:backup-external:us-east-1:111122223333:resource-target:oracledb-database/0123456789abcdef012345678"},
                 "ResourceType": {"Type":"String","Value":"BackupExternal-ORACLEDB_DATABASE"}
             }
         }
@@ -507,7 +505,7 @@ AWS Backup for on-premises and self-managed databases supports five additional e
 }
 ```
 
-**Example: Log backup range break**  
+**Example – Log backup range break**  
 
 ```JSON
 {
@@ -518,17 +516,17 @@ AWS Backup for on-premises and self-managed databases supports five additional e
         "Sns": {
             "Type": "Notification",
             "MessageId": "12345678-abcd-123a-def0-abcd1a234567",
-            "TopicArn": "arn:aws:sns:us-east-1:123456789012:backup-2sqs-sns-topic",
+            "TopicArn": "arn:aws:sns:us-east-1:111122223333:backup-2sqs-sns-topic",
             "Subject": "Notification from AWS Backup",
-            "Message": "An AWS Backup job had a log range break. Recovery point ARN: arn:aws:backup:us-east-1:123456789012:recovery-point:change-log:mssql-database/abcdef0123456789abcdef012. Backed up Resource ARN : arn:aws:backup-external:us-east-1:123456789012:resource-target:mssql-database/0123456789abcdef012345678. Backup Job Id : 1b2345b2-f22c-4dab-5eb6-bbc7890ed123. Log Break Start Time : 2026-11-06T13:24:50Z. Status Message : [1-1-4] Discovered a break in the logchain for following databases: MSSQLSERVER/YourDatabase, on Host 192.0.2.10. Please make sure there is no other product backing up these databases.",
+            "Message": "An AWS Backup job had a log range break. Recovery point ARN: arn:aws:backup:us-east-1:111122223333:recovery-point:change-log:mssql-database/abcdef0123456789abcdef012. Backed up Resource ARN : arn:aws:backup-external:us-east-1:111122223333:resource-target:mssql-database/0123456789abcdef012345678. Backup Job Id : 1b2345b2-f22c-4dab-5eb6-bbc7890ed123. Log Break Start Time : 2026-11-06T13:24:50Z. Status Message : [1-1-4] Discovered a break in the logchain for following databases: MSSQLSERVER/YourDatabase, on Host 192.0.2.10. Please make sure there is no other product backing up these databases.",
             "Timestamp": "2026-11-07T02:56:57.759Z",
             ...
             "MessageAttributes": {
                 "EventType": {"Type":"String","Value":"LOG_BACKUP_RANGE_BREAK"},
-                "AccountId": {"Type":"String","Value":"123456789012"},
-                "ApplianceArn": {"Type":"String","Value":"arn:aws:backup-external:us-east-1:123456789012:appliance:1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d"},
+                "AccountId": {"Type":"String","Value":"111122223333"},
+                "ApplianceArn": {"Type":"String","Value":"arn:aws:backup-external:us-east-1:111122223333:appliance:1a2b3c4d-5e6f-7a8b-9c0d-1e2f3a4b5c6d"},
                 "Id": {"Type":"String","Value":"1b2345b2-f22c-4dab-5eb6-bbc7890ed123"},
-                "ResourceArn": {"Type":"String","Value":"arn:aws:backup-external:us-east-1:123456789012:resource-target:mssql-database/0123456789abcdef012345678"},
+                "ResourceArn": {"Type":"String","Value":"arn:aws:backup-external:us-east-1:111122223333:resource-target:mssql-database/0123456789abcdef012345678"},
                 "ResourceType": {"Type":"String","Value":"MSSQL_DATABASE"}
             }
         }
@@ -544,7 +542,7 @@ You can use AWS CLI commands to subscribe to, list, and delete Amazon SNS notifi
 #### Example put backup vault notification
 <a name="cli-put-vault-notification"></a>
 
-The following command subscribes to an Amazon SNS topic for the specified backup vault that notifies you when a restore job is started or completed, or when a recovery point is modified.
+The following command subscribes to an Amazon SNS topic for the specified backup vault that notifies you when a restore job is started or completed, or when a recovery point is modified:
 
 ```sh
 aws backup put-backup-vault-notifications 
@@ -554,9 +552,9 @@ aws backup put-backup-vault-notifications
 ```
 
 #### Example get backup vault notification
-<a name="w2aac34c15c11c13b7"></a>
+<a name="w2aac34c15c11c15b7"></a>
 
-The following command lists all events currently subscribed to an Amazon SNS topic for the specified backup vault.
+The following command lists all events currently subscribed to an Amazon SNS topic for the specified backup vault:
 
 ```sh
 aws backup get-backup-vault-notifications 
@@ -579,9 +577,9 @@ The sample output is as follows:
 ```
 
 #### Example delete backup vault notification
-<a name="w2aac34c15c11c13b9"></a>
+<a name="w2aac34c15c11c15b9"></a>
 
-The following command unsubscribes from an Amazon SNS topic for the specified backup vault.
+The following command unsubscribes from an Amazon SNS topic for the specified backup vault:
 
 ```
 aws backup delete-backup-vault-notifications 
@@ -594,7 +592,7 @@ aws backup delete-backup-vault-notifications
 **Note**  
 To allow AWS Backup to publish SNS topics on your behalf, you must specify AWS Backup as a service principal.
 
-Include the following JSON in the access policy of the Amazon SNS topic that you use to track AWS Backup events. You must specify the resource Amazon Resource Name (ARN) of your topic.
+Include the following JSON in the access policy of the Amazon SNS topic that you use to track AWS Backup events. You must specify the resource Amazon Resource Name (ARN) of your topic:
 
 ```JSON
 {
@@ -616,7 +614,7 @@ If your topic is encrypted, you must include additional permissions in your poli
 ## File-level error reports in Amazon S3
 <a name="backup-notifications-reports-s3"></a>
 
-When you back up on-premises and self-managed resources with a backup appliance, a backup or restore job can fail to process individual files. For example, a NAS backup skips files that it can't read, and the job completes with issues. To see which files were affected and why, configure file-level error reports for the local vault. When a job for a resource in that vault has file-level errors, the appliance uploads a report to the Amazon S3 bucket that you specify. The report lists each affected file and its error.
+When you back up on-premises and self-managed resources with a backup appliance, a backup or restore job can fail to process individual files. For example, a network-attached storage (NAS) backup skips files that it can't read, and the job completes with issues. To see which files were affected and why, configure file-level error reports for the local vault. When a job for a resource in that vault has file-level errors, the appliance uploads a report to the Amazon S3 bucket that you specify. The report lists each affected file and its error.
 
 To configure reports, use the `ReportsInS3` parameter of the [PutBackupVaultNotifications](https://docs.aws.amazon.com/aws-backup/latest/APIReference/API_PutBackupVaultNotifications.html) operation. To view the current configuration, use [GetBackupVaultNotifications](https://docs.aws.amazon.com/aws-backup/latest/APIReference/API_GetBackupVaultNotifications.html). `ReportsInS3` contains the following fields:
 + `BucketName` (required) – The name of the Amazon S3 bucket that receives the reports.
@@ -626,6 +624,8 @@ To configure reports, use the `ReportsInS3` parameter of the [PutBackupVaultNoti
 
 ### Considerations
 <a name="backup-notifications-reports-s3-considerations"></a>
+
+Keep the following considerations in mind:
 + Only local vaults support file-level error reports. For more information, see [Local vaults for backup appliances](local-backup-vault.md).
 + AWS Backup checks that the bucket owner is your account or in your organization when you configure reports, and again each time a report is delivered. If the account that owns the vault or the bucket leaves the organization, AWS Backup stops delivering reports.
 + `PutBackupVaultNotifications` still requires `SNSTopicArn` and `BackupVaultEvents`. Each call replaces the vault's notification configuration. To keep reports turned on, include `ReportsInS3` every time you call `PutBackupVaultNotifications` for the vault.
@@ -648,10 +648,10 @@ AWS Backup writes one comma-separated values (CSV) report for each job that has 
 {{key-prefix}}/restore/{{restore-job-id}}/backupExternalFileErrors.csv
 ```
 
-### Configure file-level error reports with the AWS CLI
+### Configuring file-level error reports with the AWS CLI
 <a name="backup-notifications-reports-s3-cli"></a>
 
-The following command subscribes a local vault to an Amazon SNS topic for completed backup jobs. It also delivers file-level error reports for NAS file systems to an Amazon S3 bucket.
+The following command subscribes a local vault to an Amazon SNS topic for completed backup jobs. It also delivers file-level error reports for NAS file systems to an Amazon S3 bucket:
 
 ```sh
 aws backup put-backup-vault-notifications \
@@ -666,7 +666,7 @@ aws backup put-backup-vault-notifications \
     }'
 ```
 
-To check the configuration, run the following command.
+To check the configuration, run the following command:
 
 ```sh
 aws backup get-backup-vault-notifications \

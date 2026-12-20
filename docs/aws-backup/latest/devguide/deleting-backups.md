@@ -34,7 +34,7 @@ AWS Backup periodically identifies orphaned AMIs - AMIs created by AWS Backup th
    1. If your list contains a continuous backup, choose one of following options. Each continuous backup has a single recovery point.
       + **Permanently delete my backup data** or **Delete recovery point**. By selecting one of these options, you stop future continuous backups and also delete your existing continuous backup data.
 **Note**  
-See [Continuous backups and point-in-time recovery (PITR)](point-in-time-recovery.md) for Amazon S3, Amazon RDS, and Aurora continuous backup considerations.
+See [Continuous backups and point-in-time recovery](point-in-time-recovery.md) for Amazon S3, Amazon RDS, and Aurora continuous backup considerations.
       + **Keep my continuous backup data** or **Disassociate recovery point**. By selecting one of these options, you stop future continuous backups but retain your existing continuous backup data until it expires as defined by your retention period.
 
         A disassociated Amazon S3 continuous recovery point (backup) will remain in its backup vault, but its state will transition to `STOPPED`.

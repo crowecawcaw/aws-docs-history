@@ -141,9 +141,13 @@ AWS Backup supports lifecycle transitions to cold storage for persistent volume 
 ## Manage recovery points
 <a name="eks-manage-recovery-points"></a>
 
-Composite recovery points (backups) can be copied; persistent volume child recovery points can be copied, deleted, disassociated, or restored. The Amazon EKS cluster state child recovery point cannot be copied, deleted, or disassociated as it maintains a 1:1 relationship with its parent composite recovery point.
+An Amazon Elastic Kubernetes Service (Amazon EKS) backup consists of a composite recovery point and its child recovery points. There is one child recovery point for the Amazon EKS cluster state and one for each persistent volume.
 
-A composite recovery point which contains nested backups cannot be deleted. After the nested recovery points within a composite recovery point have been deleted or disassociated, you can manually delete the composite recovery point manually or let it remain until the backup plan lifecycle deletes it.
+You can manage these recovery points. For example, you can keep copies in another vault, remove backups that you no longer need, or keep a child recovery point after you delete its composite recovery point.
+
+If you delete or disassociate a child recovery point, the status of its composite recovery point changes to `Partial`. If you copy a child recovery point by itself, the copy is a standalone recovery point that is not part of a composite recovery point.
+
+You can't delete a composite recovery point that contains nested recovery points. After you delete or disassociate all of its nested recovery points, you can delete the composite recovery point manually. You can also let the backup plan lifecycle delete it. For more information about backup plan lifecycles, see [Create a backup plan](creating-a-backup-plan.md).
 
 ### Delete a recovery point
 <a name="eks-delete-recovery-point"></a>
@@ -169,7 +173,7 @@ When you use API with the AWS Command Line Interface you must delete all nested 
 ### Disassociate a nested recovery point from composite recovery point
 <a name="eks-disassociate-recovery-point"></a>
 
-You can disassociate a nested recovery point from a composite recovery point (for example, you wish to keep the nested recovery point but delete the composite recovery point). Both recovery points will remain, but they will no longer be connected; that is, actions that occur on the composite recovery point will no longer apply to the nested recovery point once it has been disassociated. The Amazon EKS cluster state child recovery point cannot be disassociated as it maintains a 1:1 relationship with its parent composite recovery point.
+You can disassociate a nested recovery point from a composite recovery point. For example, you might want to keep the nested recovery point but delete the composite recovery point. Both recovery points remain, but they are no longer connected. Actions on the composite recovery point no longer apply to the disassociated nested recovery point.
 
 You can disassociate the recovery point using the console, or you can call the API DisassociateRecoveryPointFromParent.
 

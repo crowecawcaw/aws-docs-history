@@ -1,6 +1,6 @@
 
 
-# On-premises and self-managed resource restore
+# Restoring on-premises and self-managed resources
 
 AWS Backup restores on-premises and self-managed resources from recovery points created through a backup appliance. The restore paths available to you depend on the resource type, as described in the following topics.
 

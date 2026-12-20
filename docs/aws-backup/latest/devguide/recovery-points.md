@@ -15,7 +15,7 @@ The following sections provide an overview of the basic backup management tasks 
 
 **Topics**
 + [Creating an on-demand backup using AWS Backup](recov-point-create-on-demand-backup.md)
-+ [Continuous backups and point-in-time recovery (PITR)](point-in-time-recovery.md)
++ [Continuous backups and point-in-time recovery](point-in-time-recovery.md)
 + [Backup creation by resource type](creating-a-backup.md)
 + [Backup and tag copy](recov-point-create-a-copy.md)
 + [Add or remove tags on existing recovery points](tagging-recovery-points.md)
@@ -24,7 +24,7 @@ The following sections provide an overview of the basic backup management tasks 
 + [Backup search](backup-search.md)
 + [Backup tiering](backup-tiering.md)
 + [Access points](backup-access-points.md)
-+ [Restore a backup by resource type](restoring-a-backup.md)
++ [Restoring a backup by resource type](restoring-a-backup.md)
 + [Restore testing](restore-testing.md)
 + [Stop a backup job](stopping-a-backup-job.md)
 + [View existing backups](listing-backups.md)

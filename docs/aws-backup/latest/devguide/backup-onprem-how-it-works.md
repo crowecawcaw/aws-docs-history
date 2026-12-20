@@ -82,7 +82,7 @@ A few behaviors are always true:
 
 This topic covers the concepts behind backing up on-premises and self-managed resources. For step-by-step instructions, see the following sections of this guide:
 + For instructions on backing up each resource type, see [On-premises and self-managed resource backups](creating-backup-onprem.md).
-+ For instructions on restoring each resource type, see [On-premises and self-managed resource restore](restoring-onprem.md).
++ For instructions on restoring each resource type, see [Restoring on-premises and self-managed resources](restoring-onprem.md).
 
 To set up backup plans, use the existing AWS Backup backup plan documentation. Backup plans for on-premises and self-managed resources work the same way as they do for your AWS resources, so this guide does not re-document them.
 

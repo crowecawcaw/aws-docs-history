@@ -1,6 +1,6 @@
 
 
-# Restore an Amazon Timestream table
+# Restoring an Amazon Timestream table
 
 When you restore a Amazon Timestream table, there are several options to configure, including the new table name, the destination database, your storage allocation preferences (memory and magnetic storage), and which role you’ll use to complete the restore job. You can also choose an Amazon S3 bucket in which to store error logs. Magnetic storage writes are asynchronous, so you may wish you log the errors.
 

@@ -327,4 +327,4 @@ To make Folder-based assignments, during the discovery process, AWS Backup tags 
 
 **Next steps**
 
-To restore a virtual machine, see [Restore a virtual machine using AWS Backup](restoring-vm.md).
+To restore a virtual machine, see [Restoring a virtual machine](restoring-vm.md).

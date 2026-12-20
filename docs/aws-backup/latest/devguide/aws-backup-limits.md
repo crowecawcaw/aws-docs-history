@@ -21,6 +21,8 @@ The following quotas apply when working with AWS Backup.
 ## Backup
 <a name="aws-backup-quotas-table"></a>
 
+The following table lists quotas for AWS Backup.
+
 
 | Name | Default | Adjustable | 
 | --- | --- | --- | 
@@ -38,28 +40,32 @@ The following quotas apply when working with AWS Backup.
 | Legal holds per account | 50 | No | 
 | Nested backup layers of application stacks | 10 | No | 
 
-<sup>1</sup>The limit for concurrent copy jobs from one Region to another Region is 100 per account per Region. Once this limit is reached, if a specific vault in the destination Region has fewer than 5 concurrent copy jobs, new copy jobs can begin, up to a maximum of 5 concurrently.
+<sup>1</sup>The limit for concurrent copy jobs from one Region to another Region is 100 per account per Region. After this limit is reached, if a specific vault in the destination Region has fewer than five concurrent copy jobs, new copy jobs can begin, up to a maximum of five concurrently.
 
-<sup>2</sup>Limit only apply to resource types [fully managed by AWS Backup](backup-feature-availability.md).
+<sup>2</sup>This limit applies only to resource types [fully managed by AWS Backup](backup-feature-availability.md).
 
 ## Backup index and search quotas
 <a name="aws-backup-search-quotas-table"></a>
+
+The following table lists quotas for AWS Backup backup indexing and search.
 
 
 | Name | Default | Adjustable | 
 | --- | --- | --- | 
 | Concurrent indexing jobs in account (most AWS Regions) | 40 | Yes | 
-| Concurrent indexing jobs in account in Asia Pacific (Malaysia), Canada (Central), Asia Pacific (Thailand), and Mexico (Central) AWS Regions. | 10 | Yes | 
+| Concurrent indexing jobs in account in Canada (Central), Asia Pacific (Malaysia), Mexico (Central), and Asia Pacific (Thailand) AWS Regions. | 10 | Yes | 
 | Concurrent indexing jobs for each resource | 5 | No | 
 | Concurrent on-demand indexing job | 1 | No | 
 | Concurrent search jobs in account | 10 |  | 
 | Concurrent export jobs | 5 |  | 
 | Number of recovery points included in search job | 20 |  | 
 | Concurrent Amazon EBS file level restore jobs (most AWS Regions) | 25 |  | 
-| Concurrent Amazon EBS file level restore jobs in Asia Pacific (Malaysia), Canada (Central), Asia Pacific (Thailand), and Mexico (Central) AWS Regions. | 5 |  | 
+| Concurrent Amazon EBS file level restore jobs in Canada (Central), Asia Pacific (Malaysia), Mexico (Central), and Asia Pacific (Thailand) AWS Regions. | 5 |  | 
 
 ## Policy quotas
 <a name="aws-backup-policies-quotas-table"></a>
+
+The following table lists AWS Backup policy quotas.
 
 
 | Name | Default | Adjustable | 
@@ -86,12 +92,14 @@ The following table lists quotas for AWS Backup malware scanning with Amazon Gua
 | Created scan jobs per resource per account | 10 | No | 
 | Incremental scan base constraint | 1 | No | 
 
-When you hit your created scan jobs per resource per account limit, we will fail oldest queued job.
+When you reach your created scan jobs per resource per account limit, AWS Backup fails the oldest queued job.
 
 You might also encounter quotas imposed by Amazon GuardDuty. For more information, see [Amazon GuardDuty quotas](https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_limits.html) in the *AWS General Reference*.
 
 ## Amazon Timestream resource quotas
 <a name="backup-timestream-quotas-table"></a>
+
+The following table lists Amazon Timestream resource quotas.
 
 
 | Name | Default | Adjustable | 
@@ -101,6 +109,8 @@ You might also encounter quotas imposed by Amazon GuardDuty. For more informatio
 
 ## AWS Backup Audit Manager quotas
 <a name="backup-audit-manager-quotas-table"></a>
+
+The following table lists AWS Backup Audit Manager quotas.
 
 
 | Name | Default | Adjustable | 
@@ -161,6 +171,8 @@ Note quotas do not apply to on-demand restore jobs, but to restore jobs created 
 ## Amazon EKS quotas
 <a name="backup-eks-quotas-table"></a>
 
+The following table lists Amazon EKS quotas.
+
 
 | Name | Default | Adjustable | 
 | --- | --- | --- | 
@@ -177,7 +189,7 @@ The following quotas apply per source account and per copy destination Region. T
 
 | Resource type | Maximum number of concurrent copies | Adjustable | 
 | --- | --- | --- | 
-| EC2 | The EBS concurrent copy limit applies to any snapshots being copied as part of an AMI copy. | No | 
+| EC2 | The EBS concurrent copy limit applies to any snapshots being copied as part of an Amazon Machine Image (AMI) copy. | No | 
 | EBS | 20 | No | 
 | RDS | 50 | No | 
 | Aurora | 20 | No | 
@@ -203,7 +215,7 @@ The following quotas apply when you protect on-premises and self-managed resourc
 ## Related quotas
 <a name="backup-related-quotas"></a>
 
-There are [ quotas on a single resource assignment](https://docs.aws.amazon.com/aws-backup/latest/devguide/assigning-resources.html#assigning-resources-quotas) in a single backup rule. You can create a backup plan with multiple backup rules.
+There are [quotas on a single resource assignment](assigning-resources.md#assigning-resources-quotas) in a single backup rule. You can create a backup plan with multiple backup rules.
 
 When you manage backups across multiple accounts using AWS Organizations, you might encounter quotas that AWS Organizations imposes. For these quotas, see [Quotas for AWS Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_reference_limits.html) in the *AWS Organizations User Guide*.
 

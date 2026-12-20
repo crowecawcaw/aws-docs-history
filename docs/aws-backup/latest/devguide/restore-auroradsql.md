@@ -1,6 +1,6 @@
 
 
-# Amazon Aurora DSQL restore
+# Restoring an Amazon Aurora DSQL cluster
 
 **Topics**
 + [Overview](#restore-auroradsql-overview)

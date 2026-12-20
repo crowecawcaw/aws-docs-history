@@ -1,6 +1,6 @@
 
 
-# Restore a Amazon DynamoDB table
+# Restoring an Amazon DynamoDB table
 
 ## Use the AWS Backup console to restore DynamoDB recovery points
 <a name="ddb-restore-console"></a>

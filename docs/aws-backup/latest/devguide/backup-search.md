@@ -354,10 +354,10 @@ You can narrow the possible returned results of a search job by including multip
 ## Restore from search
 <a name="backup-search-restore"></a>
 
-Many customers choose to search through their backups - and the objects or files within them - to find a specific recovery point or items to restore. See [Restore a backup by resource type](restoring-a-backup.md) for information on restores in general.
+Many customers choose to search through their backups - and the objects or files within them - to find a specific recovery point or items to restore. See [Restoring a backup by resource type](restoring-a-backup.md) for information on restores in general.
 
 You can restore from your search results in the AWS Backup console by navigating to **Jobs > Search job results > Restore**. To restore through AWS CLI, use [`start-restore-job`](https://docs.aws.amazon.com/aws-backup/latest/devguide/API_StartRestoreJob.html) with metadata specific to the resource type, recovery point, and items involved in the restore. 
 
-See [Restore S3 data using AWS Backup](restoring-s3.md) for information on how to restore a recovery point with S3 data, to restore an S3 bucket, or to restore up to five objects or folders with an S3 bucket.
+See [Restoring Amazon S3 data](restoring-s3.md) for information on how to restore a recovery point with S3 data, to restore an S3 bucket, or to restore up to five objects or folders with an S3 bucket.
 
-See [Restore an Amazon EBS volume](restoring-ebs.md) for information about restoring an EBS snapshot to a new volume that attaches to an EC2 instance. 
+See [Restoring an Amazon EBS volume](restoring-ebs.md) for information about restoring an EBS snapshot to a new volume that attaches to an EC2 instance. 

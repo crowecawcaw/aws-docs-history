@@ -10,7 +10,7 @@ Managed policies are standalone identity-based policies that you can attach to m
 
 For more information, see [Managed policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html) in the *IAM User Guide*.
 
-When you register on-premises and self-managed resources, AWS Backup secures their connection credentials in a customer-owned AWS Secrets Manager (Secrets Manager) secret. You provide the secret ARN during registration. The appliance reads the secret directly, and the AWS Backup control plane cannot read it. Tag each secret with the key `aws-backup-external-appliance` and the value `true`. The appliance can read only tagged secrets. If the secret is in another account, its resource policy and the policy of the AWS KMS key that encrypts it must also allow the appliance IAM role. For details, see [Creating the appliance IAM role](appliance-deploy.md#appliance-deploy-iam-role). Creating a local vault requires permissions including `backup:CreateLocalBackupVault` and `kms:DescribeKey`.
+When you register on-premises and self-managed resources, AWS Backup secures their connection credentials in a customer-owned AWS Secrets Manager (Secrets Manager) secret. You provide the secret Amazon Resource Name (ARN) during registration. The appliance reads the secret directly, and the AWS Backup control plane cannot read it. Tag each secret with the key `aws-backup-external-appliance` and the value `true`. The appliance can read only tagged secrets. If the secret is in another account, its resource policy and the policy of the AWS KMS key that encrypts it must also allow the appliance IAM role. For details, see [Creating the appliance IAM role](appliance-deploy.md#appliance-deploy-iam-role). Creating a local vault requires permissions including `backup:CreateLocalBackupVault` and `kms:DescribeKey`.
 
 ## AWS managed policies
 <a name="aws-managed-policies"></a>
@@ -76,14 +76,14 @@ To view the permissions for this policy, see [AWSBackupFullAccess](https://docs.
 ### AWSBackupGatewayServiceRolePolicyForVirtualMachineMetadataSync
 <a name="AWSBackupGatewayServiceRolePolicyForVirtualMachineMetadataSync"></a>
 
-This policy provides Backup gateway permission to sync the metadata of Virtual Machines on your behalf
+This policy provides Backup gateway permission to sync the metadata of Virtual Machines on your behalf.
 
 To view the permissions for this policy, see [AWSBackupGatewayServiceRolePolicyForVirtualMachineMetadataSync](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupGatewayServiceRolePolicyForVirtualMachineMetadataSync.html) in the *AWS Managed Policy Reference*.
 
 ### AWSBackupGuardDutyRolePolicyForScans
 <a name="AWSBackupGuardDutyRolePolicyForScans"></a>
 
-This policy must be added to a new scanning role that grants Amazon GuardDuty permission to read and scan your backups. You'll need to attach this scanning role to your backup plan within the malware protection or scan settings. When AWS Backup initiates a scan, it passes this scanning role to Amazon GuardDuty.
+This policy must be added to a new scanning role that grants Amazon GuardDuty permission to read and scan your backups. Attach this scanning role to your backup plan within the malware protection or scan settings. When AWS Backup initiates a scan, it passes this scanning role to Amazon GuardDuty.
 
 To view the permissions for this policy, see [AWSBackupGuardDutyRolePolicyForScans](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupGuardDutyRolePolicyForScans.html) in the *AWS Managed Policy Reference*.
 
@@ -157,27 +157,32 @@ To view the permissions for this policy, see [AWSBackupServiceRolePolicyForBacku
 ### AWSBackupServiceRolePolicyForItemRestores
 <a name="AWSBackupServiceRolePolicyForItemRestores"></a>
 
-**Description**
+#### Description
+<a name="AWSBackupServiceRolePolicyForItemRestores-description"></a>
 
 This policy grants users permissions to restore individual files and items in a snapshot (periodic backup recovery point) to a new or existing Amazon S3 bucket or new Amazon EBS volume. These permissions include: read permissions to Amazon EBS for snapshots managed by AWS Backup read/write permissions to Amazon S3 buckets, and generate and describe permissions for AWS KMS keys.
 
-**Using this policy**
+#### Using this policy
+<a name="AWSBackupServiceRolePolicyForItemRestores-using"></a>
 
 You can attach `AWSBackupServiceRolePolicyForItemRestores` to your users, groups, and roles.
 
-**Policy details**
+#### Policy details
+<a name="AWSBackupServiceRolePolicyForItemRestores-details"></a>
+
+This policy has the following details:
 + **Type:** AWS managed policy
-+ **Creation time:** 21 November 2024, 22:45 UTC
++ **Creation time:** November 21, 2024, 22:45 UTC
 + **Edited time:** First instance
 + **ARN:** `arn:aws:iam::aws:policy/AWSBackupServiceRolePolicyForItemRestores`
 
 **Policy version:** v1 (default)
 
-This policy’s version defines the permissions for the policy. When the user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request or not.
+This policy's version defines the permissions for the policy. When the user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request or not.
 
 **JSON policy document:**
 
-#### AWSBackupServiceRolePolicyForItemRestores JSON
+##### AWSBackupServiceRolePolicyForItemRestores JSON
 <a name="AWSBackupServiceRolePolicyForItemRestoresJSON"></a>
 
 ------
@@ -257,26 +262,31 @@ This policy’s version defines the permissions for the policy. When the user or
 ### AWSBackupServiceRolePolicyForIndexing
 <a name="AWSBackupServiceRolePolicyForIndexing"></a>
 
-**Description**
+#### Description
+<a name="AWSBackupServiceRolePolicyForIndexing-description"></a>
 
 This policy grants users permissions to index snapshot, also known as periodic, recovery points. These permissions include: read permissions to Amazon EBS for snapshots managed by AWS Backup read/write permissions to Amazon S3 buckets, and generate and describe permissions for AWS KMS keys.
 
-**Using this policy**
+#### Using this policy
+<a name="AWSBackupServiceRolePolicyForIndexing-using"></a>
 
 You can attach `AWSBackupServiceRolePolicyForIndexing` to your users, groups, and roles.
 
-**Policy details**
+#### Policy details
+<a name="AWSBackupServiceRolePolicyForIndexing-details"></a>
+
+This policy has the following details:
 + **Type:** AWS managed policy
 + **Edited time:** First instance
 + **ARN:** `arn:aws:iam::aws:policy/AWSBackupServiceRolePolicyForIndexing`
 
 **Policy version:** v1 (default)
 
-This policy’s version defines the permissions for the policy. When the user or or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request or not.
+This policy's version defines the permissions for the policy. When the user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request or not.
 
 **JSON policy document:**
 
-#### AWSBackupServiceRolePolicyForIndexing JSON
+##### AWSBackupServiceRolePolicyForIndexing JSON
 <a name="AWSBackupServiceRolePolicyForIndexingJSON"></a>
 
 ------
@@ -363,14 +373,14 @@ For EC2 instance restores, you must also include the following permissions to la
 ### AWSBackupServiceRolePolicyForS3Backup
 <a name="AWSBackupServiceRolePolicyForS3Backup"></a>
 
-This policy contains the permissions necessary for AWS Backup to back up any S3 bucket. This includes access to all objects in a bucket and any associated AWS KMS key.
+This policy contains the permissions necessary for AWS Backup to back up any Amazon S3 bucket. This includes access to all objects in a bucket and any associated AWS KMS key.
 
 To view the permissions for this policy, see [AWSBackupServiceRolePolicyForS3Backup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForS3Backup.html) in the *AWS Managed Policy Reference*.
 
 ### AWSBackupServiceRolePolicyForS3Restore
 <a name="AWSBackupServiceRolePolicyForS3Restore"></a>
 
-This policy contains permissions necessary for AWS Backup to restore an S3 backup to a bucket. This includes read and write permissions to the buckets and the usage of any AWS KMS key in regards to S3 operations.
+This policy contains permissions necessary for AWS Backup to restore an Amazon S3 backup to a bucket. This includes read and write permissions to the buckets and the usage of any AWS KMS key in regards to Amazon S3 operations.
 
 To view the permissions for this policy, see [AWSBackupServiceRolePolicyForS3Restore](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForS3Restore.html) in the *AWS Managed Policy Reference*.
 
@@ -440,9 +450,7 @@ When using custom IAM roles for AWS Backup, you must include resource-specific p
 ### Amazon Aurora
 <a name="aurora-customer-managed-policies"></a>
 
-**Backup**
-
-Start with the following statements from [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackup.html):
+For backup, start with the following statements from [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackup.html):
 + `DynamoDBBackupPermissions`
 + `RDSClusterModifyPermissions`
 + `GetResourcesPermissions`
@@ -455,9 +463,7 @@ Start with the `RDSPermissions` statement from [AWSBackupServiceRolePolicyForRes
 ### Amazon Aurora DSQL
 <a name="aurora-dsql-customer-managed-policies"></a>
 
-**Backup**
-
-Start with the following statements from [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackup.html):
+For backup, start with the following statements from [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackup.html):
 + `DSQLBackupPermissions`
 + `GetResourcesPermissions`
 + `BackupVaultPermissions`
@@ -469,17 +475,15 @@ Start with the `DSQLRestorePermissions` statement from [AWSBackupServiceRolePoli
 ### Amazon DynamoDB
 <a name="ddb-customer-managed-policies"></a>
 
-**Backup**
-
-Start with the following statements from [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackup.html):
+For backup, start with the following statements from [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackup.html):
 + `DynamoDBPermissions`
 + `DynamoDBBackupResourcePermissions`
 + `DynamodbBackupPermissions`
 + `KMSDynamoDBPermissions`
 
-**Restore**
-
 Start with the following statements from [AWSBackupServiceRolePolicyForRestores](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForRestores.html):
+
+**Restore**
 + `DynamoDBPermissions`
 + `DynamoDBBackupResourcePermissions`
 + `DynamoDBRestorePermissions`
@@ -488,9 +492,7 @@ Start with the following statements from [AWSBackupServiceRolePolicyForRestores]
 ### Amazon EBS
 <a name="ebs-customer-managed-policies"></a>
 
-**Backup**
-
-Start with the following statements from [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackup.html):
+For backup, start with the following statements from [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackup.html):
 + `EBSResourcePermissions`
 + `EBSTagAndDeletePermissions`
 + `EBSCopyPermissions`
@@ -501,7 +503,7 @@ Start with the following statements from [AWSBackupServiceRolePolicyForBackup](h
 **Restore**  
 Start with the `EBSPermissions` statement from [AWSBackupServiceRolePolicyForRestores](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForRestores.html).
 
-Add the following statement.
+Add the following statement:
 
 ```json
 {
@@ -517,9 +519,7 @@ Add the following statement.
 ### Amazon EC2
 <a name="ec2-customer-managed-policies"></a>
 
-**Backup**
-
-Start with the following statements from [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackup.html):
+For backup, start with the following statements from [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackup.html):
 + `EBSCopyPermissions`
 + `EC2CopyPermissions`
 + `EC2Permissions`
@@ -529,16 +529,16 @@ Start with the following statements from [AWSBackupServiceRolePolicyForBackup](h
 + `GetResourcesPermissions`
 + `BackupVaultPermissions`
 
-**Restore**
-
 Start with the following statements from [AWSBackupServiceRolePolicyForRestores](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForRestores.html):
+
+**Restore**
 + `EBSPermissions`
 + `EC2DescribePermissions`
 + `EC2RunInstancesPermissions`
 + `EC2TerminateInstancesPermissions`
 + `EC2CreateTagsPermissions`
 
-Add the following statement.
+Add the following statement:
 
 ```json
 {
@@ -553,9 +553,7 @@ Replace {{role-name}} with the name of the EC2 instance profile role that will b
 ### Amazon EFS
 <a name="efs-customer-managed-policies"></a>
 
-**Backup**
-
-Start with the following statements from [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackup.html):
+For backup, start with the following statements from [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackup.html):
 + `EFSPermissions`
 + `GetResourcesPermissions`
 + `BackupVaultPermissions`
@@ -566,9 +564,7 @@ Start with the `EFSPermissions` statement from [AWSBackupServiceRolePolicyForRes
 ### Amazon FSx
 <a name="fsx-customer-managed-policies"></a>
 
-**Backup**
-
-Start with the following statements from [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackup.html):
+For backup, start with the following statements from [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackup.html):
 + `FsxBackupPermissions`
 + `FsxCreateBackupPermissions`
 + `FsxPermissions`
@@ -578,9 +574,9 @@ Start with the following statements from [AWSBackupServiceRolePolicyForBackup](h
 + `FsxResourcePermissions`
 + `KMSPermissions`
 
-**Restore**
-
 Start with the following statements from [AWSBackupServiceRolePolicyForRestores](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForRestores.html):
+
+**Restore**
 + `FsxPermissions`
 + `FsxTagPermissions`
 + `FsxBackupPermissions`
@@ -595,9 +591,7 @@ Start with the following statements from [AWSBackupServiceRolePolicyForRestores]
 ### Amazon Neptune
 <a name="neptune-customer-managed-policies"></a>
 
-**Backup**
-
-Start with the following statements from [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackup.html):
+For backup, start with the following statements from [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackup.html):
 + `DynamoDBBackupPermissions`
 + `RDSClusterModifyPermissions`
 + `GetResourcesPermissions`
@@ -610,9 +604,7 @@ Start with the `RDSPermissions` statement from [AWSBackupServiceRolePolicyForRes
 ### Amazon RDS
 <a name="rds-customer-managed-policies"></a>
 
-**Backup**
-
-Start with the following statements from [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackup.html):
+For backup, start with the following statements from [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackup.html):
 + `DynamoDBBackupPermissions`
 + `RDSBackupPermissions`
 + `RDSClusterModifyPermissions`
@@ -626,8 +618,7 @@ Start with the `RDSPermissions` statement from [AWSBackupServiceRolePolicyForRes
 ### Amazon S3
 <a name="s3-customer-managed-policies"></a>
 
-**Backup**  
-Start with [AWSBackupServiceRolePolicyForS3Backup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForS3Backup.html).
+For backup, start with [AWSBackupServiceRolePolicyForS3Backup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForS3Backup.html).
 
 Add the `BackupVaultPermissions` and `BackupVaultCopyPermissions` statements if you need to copy backups to a different account.
 
@@ -637,15 +628,13 @@ Start with [AWSBackupServiceRolePolicyForS3Restore](https://docs.aws.amazon.com/
 ### AWS Storage Gateway
 <a name="storage-gateway-customer-managed-policies"></a>
 
-**Backup**
-
-Start with the following statements from [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackup.html):
+For backup, start with the following statements from [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackup.html):
 + `StorageGatewayPermissions`
 + `EBSTagAndDeletePermissions`
 + `GetResourcesPermissions`
 + `BackupVaultPermissions`
 
-Add the following statement.
+Add the following statement:
 
 ```json
 {
@@ -657,9 +646,9 @@ Add the following statement.
 },
 ```
 
-**Restore**
-
 Start with the following statements from [AWSBackupServiceRolePolicyForRestores](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForRestores.html):
+
+**Restore**
 + `StorageGatewayVolumePermissions`
 + `StorageGatewayGatewayPermissions`
 + `StorageGatewayListPermissions`
@@ -667,8 +656,7 @@ Start with the following statements from [AWSBackupServiceRolePolicyForRestores]
 ### Virtual machine
 <a name="vm-customer-managed-policies"></a>
 
-**Backup**  
-Start with the `BackupGatewayBackupPermissions` statement from [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackup.html).
+For backup, start with the `BackupGatewayBackupPermissions` statement from [AWSBackupServiceRolePolicyForBackup](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForBackup.html).
 
 **Restore**  
 Start with the `GatewayRestorePermissions` statement from [AWSBackupServiceRolePolicyForRestores](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBackupServiceRolePolicyForRestores.html).

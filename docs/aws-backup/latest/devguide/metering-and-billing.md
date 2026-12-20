@@ -8,34 +8,37 @@
 Current AWS Backup prices are available at [AWS Backup pricing](https://aws.amazon.com/backup/pricing/).
 
 **Important**  
-To avoid additional charges, configure your retention policy with a warm storage duration of **at least one week**.  
-For example, assume you take daily backups and retain them for one day. Further, assume that your protected resources are so large it takes the entire day to complete your backup. AWS Backup implements your retention period of one day and removes your backup from warm storage when your backup job completes. The next day, AWS Backup cannot create an incremental backup because you have no backup in warm storage. Since this retention period did not follow best practices, you run the risk and expense of creating a full backup every day.  
+To avoid additional charges, configure your retention policy with a warm storage duration of **at least 1 week**.  
+For example, assume you take daily backups and retain them for 1 day. Further, assume that your protected resources are so large it takes the entire day to complete your backup. AWS Backup implements your retention period of 1 day and removes your backup from warm storage when your backup job completes. The next day, AWS Backup cannot create an incremental backup because you have no backup in warm storage. Because this retention period did not follow best practices, you run the risk and expense of creating a full backup every day.  
 Contact AWS Support for further assistance.
 
 ## AWS Backup billing
 <a name="metering"></a>
 
-When a resource type supports full AWS Backup management, charges for AWS Backup activity (including storage, data transfers, restores, and early deletion) appear in the "Backup" section of your Amazon Web Services bill. For a list of services that support full AWS Backup management, see the Full AWS Backup management section in the [Feature availability by resource](backup-feature-availability.md#features-by-resource) table.
+When a resource type supports full AWS Backup management, charges for AWS Backup activity (including storage, data transfers, restores, and early deletion) appear in the *Backup* section of your Amazon Web Services bill. For a list of services that support full AWS Backup management, see the Full AWS Backup management section in the [Feature availability by resource](backup-feature-availability.md#features-by-resource) table.
 
-When a resource type does not support full AWS Backup management, some of your AWS Backup activity such as storage costs for your backups, have billing reflected by the respective AWS service. However, if you are using a [Logically air-gapped vault](https://docs.aws.amazon.com/aws-backup/latest/devguide/logicallyairgappedvault.html#lag-compare-and-contrast), all storage or data transfer charges occur under AWS Backup.
+When a resource type does not support full AWS Backup management, the respective AWS service bills some of your AWS Backup activity, such as backup storage costs. However, if you are using a [Logically air-gapped vault](logicallyairgappedvault.md#lag-compare-and-contrast), all storage or data transfer charges occur under AWS Backup.
 
-**Copy Jobs**
+### Copy jobs
+<a name="copy-jobs"></a>
 
-You will only be charged once a recovery point has been created in the destination vault. There is no charge when a copy job fails and no recovery point is created.
+You are charged only after a recovery point is created in the destination vault. There is no charge when a copy job fails and no recovery point is created.
 
-When you configure cross account and cross Region copies, you will see the following billing depending on which resources you copy. For fully managed resources, the source account will see the data transfer charges, and for non fully managed resources, the destination account will see the data transfer charges.
+When you configure cross-account and cross-Region copies, you will see the following billing depending on which resources you copy. For fully managed resources, the source account will see the data transfer charges, and for resources that aren't fully managed, the destination account will see the data transfer charges.
 
 ## On-premises and self-managed resource billing
 <a name="onprem-selfmanaged-billing"></a>
 
-AWS Backup bills on-premises and self-managed protection across the following dimensions. Rates vary by AWS Region. For current rates, see [AWS Backup pricing](https://aws.amazon.com/backup/pricing/).
-+ **Cloud backup storage** is billed per GB-month based on back-end terabytes (BETB), the bytes stored after deduplication, measured at their uncompressed size. There are four cloud backup storage dimensions: AWS Backup vault warm storage, AWS Backup vault cold storage, logically air-gapped (LAG) vault warm storage, and logically air-gapped vault cold storage.
-+ **Local backup snapshots** are billed per local snapshot recovery point.
-+ **Log backups** are billed per recovery-point-hour for as long as the log recovery point exists.
-+ **Appliance management** is billed per appliance node per month.
-+ **Cross-Region transfer** is billed per GB when you copy a recovery point to another AWS Region.
-+ **Copy from a backup vault to an appliance** is billed per GB of data transferred.
-+ **Local restore** from a recovery point in a local vault isn't charged. To restore a recovery point that's in a cloud vault, you first copy it to the appliance's local vault. That copy is billed per GB. For an appliance outside AWS, standard AWS data transfer out charges also apply.
+AWS Backup bills on-premises and self-managed protection across the following dimensions:
++ **Cloud backup storage** – AWS Backup bills cloud backup storage per GB-month based on back-end terabytes (BETB), the bytes stored after deduplication, measured at their uncompressed size. There are four cloud backup storage dimensions: AWS Backup vault warm storage, AWS Backup vault cold storage, logically air-gapped (LAG) vault warm storage, and logically air-gapped vault cold storage.
++ **Local backup snapshots** – AWS Backup bills local backup snapshots per local snapshot recovery point.
++ **Log backups** – AWS Backup bills log backups per recovery-point-hour for as long as the log recovery point exists.
++ **Appliance management** – AWS Backup bills appliance management per appliance node per month.
++ **Cross-Region transfer** – AWS Backup bills cross-Region transfer per GB when you copy a recovery point to another AWS Region.
++ **Copy from a backup vault to an appliance** – AWS Backup bills copy from a backup vault to an appliance per GB of data transferred.
++ **Local restore** – AWS Backup does not charge for local restore from a recovery point in a local vault. To restore a recovery point that's in a cloud vault, you first copy it to the appliance's local vault. AWS Backup bills that copy per GB. For an appliance outside AWS, standard AWS data transfer out charges also apply.
+
+Rates vary by AWS Region. For current rates, see [AWS Backup pricing](https://aws.amazon.com/backup/pricing/).
 
 You pay directly for your own appliance storage disks and compute. AWS Backup does not charge a per-GB fee for locally stored bytes.
 
@@ -65,11 +68,21 @@ Use the following questions and answers to understand AWS Backup billing behavio
 
 **Where do AWS Backup charges appear on my bill?**
 
-For resources that AWS Backup fully manages, your backup activity is billed under AWS Backup. For resources that are not fully managed by AWS Backup, some charges, especially backup storage, appear under the protected service instead. For example, backup storage for some Amazon EC2 and Amazon RDS resources can appear under those services. Storage and data transfer for logically air-gapped vaults always appear under AWS Backup. To confirm how a resource is billed, check whether it has full AWS Backup management in the feature availability table. For more information about where charges appear, see [Feature availability](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html).
+For resources that AWS Backup fully manages, your backup activity is billed under AWS Backup. For resources that are not fully managed by AWS Backup, some charges, especially backup storage, appear under the protected service instead. For example, backup storage for some Amazon EC2 and Amazon RDS resources can appear under those services. Storage and data transfer for logically air-gapped vaults always appear under AWS Backup. To confirm how a resource is billed, check whether it has full AWS Backup management in the feature availability table. For more information about where charges appear, see [Feature availability](backup-feature-availability.md).
 
 **How can I see my AWS Backup cost by vault, plan, or protected resource?**
 
-Use cost allocation tags together with a Cost and Usage Report (CUR) that includes resource IDs. Add cost allocation tags to your recovery points where the resource supports them, activate those tags in the Billing console, enable resource IDs in your CUR, and then join the recovery point identifiers in the CUR with your AWS Backup metadata. Cross-account monitoring shows job activity, not cost. For more information about tracking cost by vault, plan, or resource, see [Tagging AWS Backup resources](https://docs.aws.amazon.com/aws-backup/latest/devguide/tags-on-backups.html) and [Cost allocation for centralized backups](https://aws.amazon.com/blogs/storage/cost-allocation-and-tracking-for-aws-centralized-backups/).
+Use cost allocation tags together with a Cost and Usage Report (CUR) that includes resource IDs. To track cost by vault, plan, or protected resource, do the following:
+
+1. Add cost allocation tags to your recovery points where the resource supports them.
+
+1. Activate those tags in the Billing console.
+
+1. Enable resource IDs in your CUR.
+
+1. Join the recovery point identifiers in the CUR with your AWS Backup metadata.
+
+Cross-account monitoring shows job activity, not cost. For more information about tracking cost by vault, plan, or resource, see [Tagging AWS Backup resources](tags-on-backups.md) and [Cost allocation for centralized backups](https://aws.amazon.com/blogs/storage/cost-allocation-and-tracking-for-aws-centralized-backups/).
 
 **Which account pays for a cross-account or cross-Region backup copy?**
 
@@ -86,11 +99,11 @@ Your bill reflects all retained backup data, not just the data that changed toda
 + The requests and events the backup process uses
 + A retention period shorter than your backup interval, which can make each backup a full backup instead of an incremental backup
 
-Not every recovery point is a full copy, and not every backup type is incremental. Check the storage model documented for your specific resource and backup type. For more information about backup storage billing, see [Incremental backups](https://docs.aws.amazon.com/aws-backup/latest/devguide/whatisbackup.html#incremental-backups) and [AWS Backup pricing](https://aws.amazon.com/backup/pricing/).
+Not every recovery point is a full copy, and not every backup type is incremental. Check the storage model documented for your specific resource and backup type. For more information about backup storage billing, see [Incremental backups](whatisbackup.md#incremental-backups) and [AWS Backup pricing](https://aws.amazon.com/backup/pricing/).
 
 **What happens to backup charges when I delete source data, a resource, or a backup plan?**
 
-Deleting source data, removing a resource, or deleting a backup plan does not delete your existing recovery points. Those recovery points keep using storage until their retention period ends, until you delete them, or, for a copy, until the copy reaches the end of its own retention period. Check every relevant vault, Region, and account, including automatic service vaults and copy destinations. Before you delete a recovery point, confirm that you no longer need it and that it meets your retention, compliance, restore, and dependency requirements. For more information about deleting backup plans and recovery points, see [Deleting a backup plan](https://docs.aws.amazon.com/aws-backup/latest/devguide/deleting-a-backup-plan.html) and [Deleting recovery points](https://docs.aws.amazon.com/aws-backup/latest/devguide/deleting-backups.html).
+Deleting source data, removing a resource, or deleting a backup plan does not delete your existing recovery points. Those recovery points keep using storage until their retention period ends, until you delete them, or, for a copy, until the copy reaches the end of its own retention period. Check every relevant vault, Region, and account, including automatic service vaults and copy destinations. Before you delete a recovery point, confirm that you no longer need it and that it meets your retention, compliance, restore, and dependency requirements. For more information about deleting backup plans and recovery points, see [Deleting a backup plan](deleting-a-backup-plan.md) and [Deleting recovery points](deleting-backups.md).
 
 **What can change my AWS Backup costs if my backup plan stays the same?**
 
@@ -106,11 +119,11 @@ Start from the first date you saw the change and compare it against resource gro
 
 **How are recovery points in a vault locked in compliance mode billed?**
 
-Existing recovery points continue to be billed until their retention periods end, and stopping new backups does not change that. With AWS Backup Vault Lock in compliance mode, you can still change or remove the lock during the grace time, which you set and which must be at least 3 days (72 hours). After the grace time expires, neither you nor AWS can change or delete the vault or its lock. AWS Backup denies any attempt to delete a backup or change its lifecycle, so recovery points remain billable until their lifecycle completes. Review your Vault Lock settings carefully during the grace time. For more information about Vault Lock billing, see [AWS Backup Vault Lock](https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html).
+Existing recovery points continue to be billed until their retention periods end, and stopping new backups does not change that. With AWS Backup Vault Lock in compliance mode, you can still change or remove the lock during the grace time, which you set and which must be at least 3 days (72 hours). After the grace time expires, neither you nor AWS can change or delete the vault or its lock. AWS Backup denies any attempt to delete a backup or change its lifecycle, so recovery points remain billable until their lifecycle completes. Review your Vault Lock settings carefully during the grace time. For more information about Vault Lock billing, see [AWS Backup Vault Lock](vault-lock.md).
 
 **Does switching from native Amazon RDS or Amazon Aurora backups to AWS Backup change the storage price?**
 
-AWS Backup uses the native Amazon RDS and Amazon Aurora backup systems, so this storage is billed under Amazon RDS rather than at a separate AWS Backup storage rate. The models differ by engine. Standard Amazon RDS automated backups and manual snapshots share the applicable per-account, per-Region free allocation. Aurora automated backups are incremental, with a free amount based on your latest cluster volume size. Aurora manual snapshots, including periodic snapshots that AWS Backup creates, are full snapshots. Aurora snapshots, including those AWS Backup creates, are free within the Aurora automated backup retention period and are billed at full size after that period. Calculate standard Amazon RDS and Aurora costs separately. For more information about Amazon RDS and Aurora backup pricing, see [Amazon RDS backups with AWS Backup](https://docs.aws.amazon.com/aws-backup/latest/devguide/rds-backup.html) and [Aurora backup storage](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-storage-backup.html).
+AWS Backup uses the native Amazon RDS and Amazon Aurora backup systems, so this storage is billed under Amazon RDS rather than at a separate AWS Backup storage rate. The models differ by engine. Standard Amazon RDS automated backups and manual snapshots share the applicable per-account, per-Region free allocation. Aurora automated backups are incremental, with a free amount based on your latest cluster volume size. Aurora manual snapshots, including periodic snapshots that AWS Backup creates, are full snapshots. Aurora snapshots, including those AWS Backup creates, are free within the Aurora automated backup retention period and are billed at full size after that period. Calculate standard Amazon RDS and Aurora costs separately. For more information about Amazon RDS and Aurora backup pricing, see [Amazon RDS backups with AWS Backup](rds-backup.md) and [Aurora backup storage](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-storage-backup.html).
 
 **Does Amazon EBS snapshot storage reset each month?**
 
@@ -118,7 +131,7 @@ No. Standard-tier Amazon EBS snapshots stay incremental across calendar months. 
 
 **How are Amazon EFS backups billed after I delete files?**
 
-Amazon EFS backup is incremental, and your existing recovery points keep deleted file data until those recovery points expire or you delete them. Removing a file from the live file system does not remove that file's data from recovery points that already exist. Check the recovery points for the file system, the reserved automatic Amazon EFS backup vault, any custom vaults, your copy destinations, and your retention and lifecycle settings. If the console looks empty, confirm you are viewing the correct Region and vault. For more information about Amazon EFS backup billing, see [Amazon EFS and AWS Backup](https://docs.aws.amazon.com/efs/latest/ug/awsbackup.html) and [Listing recovery points](https://docs.aws.amazon.com/aws-backup/latest/devguide/listing-backups.html).
+Amazon EFS backup is incremental, and your existing recovery points keep deleted file data until those recovery points expire or you delete them. Removing a file from the live file system does not remove that file's data from recovery points that already exist. Check the recovery points for the file system, the reserved automatic Amazon EFS backup vault, any custom vaults, your copy destinations, and your retention and lifecycle settings. If the console looks empty, confirm you are viewing the correct Region and vault. For more information about Amazon EFS backup billing, see [Amazon EFS and AWS Backup](https://docs.aws.amazon.com/efs/latest/ug/awsbackup.html) and [Listing recovery points](listing-backups.md).
 
 **What is included in Amazon S3 backup storage charges?**
 
@@ -128,11 +141,11 @@ Amazon S3 backup storage can include data that your current bucket size does not
 + The documented 128 KiB minimum billable size for smaller objects and delete markers
 + Copies or snapshots that still reference older data
 
-When continuous and periodic backups of the same bucket are in the same vault, AWS Backup takes periodic snapshots from the continuous recovery point, so it does not need to scan the bucket. For more information about Amazon S3 backup storage charges, see [Amazon S3 backups with AWS Backup](https://docs.aws.amazon.com/aws-backup/latest/devguide/s3-backups.html) and [AWS Backup pricing](https://aws.amazon.com/backup/pricing/). Periodic backups also incur Amazon S3 GET and LIST request charges and Amazon EventBridge event charges, which appear under those services.
+When continuous and periodic backups of the same bucket are in the same vault, AWS Backup takes periodic snapshots from the continuous recovery point, so it does not need to scan the bucket. For more information about Amazon S3 backup storage charges, see [Amazon S3 backups with AWS Backup](s3-backups.md) and [AWS Backup pricing](https://aws.amazon.com/backup/pricing/). Periodic backups also incur Amazon S3 GET and LIST request charges and Amazon EventBridge event charges, which appear under those services.
 
 **Will point-in-time recovery cost less if I run scheduled backups less often?**
 
-No. Running periodic backups less often does not reduce the continuous capture that point-in-time recovery (PITR) performs. Changing periodic backups from daily to monthly can lower periodic jobs or requests, but PITR keeps capturing changes on its own schedule. PITR cost depends on the protected resource's billing model, its data size or change volume, and your retention period. For more information about point-in-time recovery cost, see [Point-in-time recovery](https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery.html) and [Restore a continuous backup](https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery-restoring.html).
+No. Running periodic backups less often does not reduce the continuous capture that point-in-time recovery (PITR) performs. Changing periodic backups from daily to monthly can lower periodic jobs or requests, but PITR keeps capturing changes on its own schedule. PITR cost depends on the protected resource's billing model, its data size or change volume, and your retention period. For more information about point-in-time recovery cost, see [Point-in-time recovery](point-in-time-recovery.md) and [Restore a continuous backup](point-in-time-recovery-restoring.md).
 
 **What charges can restore testing create?**
 
@@ -142,7 +155,7 @@ Restore testing can create several kinds of charges:
 + Charges for any restored resource you keep after the restore completes (the amount depends on the resource type and how long you keep it)
 + Additional service requests such as Amazon S3 PUT requests where applicable
 
-An existing restore testing plan can start charging when a new recovery point matches its vault, resource type, selection window, and schedule, without any edit to the plan. Evaluation prices vary by Region, so check current pricing. For more information about restore testing charges, see [Restore testing](https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html) and [AWS Backup pricing](https://aws.amazon.com/backup/pricing/).
+An existing restore testing plan can start charging when a new recovery point matches its vault, resource type, selection window, and schedule, without any edit to the plan. Evaluation prices vary by Region, so check current pricing. For more information about restore testing charges, see [Restore testing](restore-testing.md) and [AWS Backup pricing](https://aws.amazon.com/backup/pricing/).
 
 **What additional charges apply to logically air-gapped vaults?**
 

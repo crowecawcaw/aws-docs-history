@@ -1,6 +1,6 @@
 
 
-# Restore S3 data using AWS Backup
+# Restoring Amazon S3 data
 
 You can restore the S3 data that you backed up using AWS Backup to the S3 Standard storage class. You can restore all the objects in a bucket or specific objects. You can restore them to an existing or new bucket.
 

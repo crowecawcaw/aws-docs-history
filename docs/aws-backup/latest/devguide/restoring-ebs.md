@@ -1,6 +1,6 @@
 
 
-# Restore an Amazon EBS volume
+# Restoring an Amazon EBS volume
 
 When you restore an Amazon Elastic Block Store (EBS) snapshot, you can choose to restore it as an EBS volume, restore it to a AWS Storage Gateway volume, or restore selected items from it to an Amazon S3 bucket.
 
@@ -55,7 +55,7 @@ If your snapshot contains multiple partitions, specify the file system identifie
    If you choose **file level restore**, you can include up to 5 objects or folders from the snapshot. You can [search your indexed backups](backup-search.md) to find the file name or path.
    + Input the file paths.
    + Choose to use an existing Amazon S3 bucket or create a new bucket for the destination where the objects or folders will be restored.
-   + Set the encryption of the restored object(s). You can choose the default destination bucket encryption, SSE-S3, or SSE-KMS. For additional detail, see [Restore S3 data using AWS Backup](restoring-s3.md).
+   + Set the encryption of the restored object(s). You can choose the default destination bucket encryption, SSE-S3, or SSE-KMS. For additional detail, see [Restoring Amazon S3 data](restoring-s3.md).
 
 1. For **Restore role**, choose the IAM role that AWS Backup will assume for this restore. If the AWS Backup default role is not present in your account, a **Default role** is created for you with the correct permissions. You can delete this default role or make it unusable.
 **Note**  

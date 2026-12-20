@@ -7,11 +7,11 @@
 
 AWS Backup offers a secondary type of vault which can store backups in a container with additional security features. A **logically air-gapped vault** is a specialized vault which provides increased security beyond a standard backup vault, as well as the ability to share vault access to other accounts so that recovery time objectives (RTOs) can be faster and more flexible in case of an incident that requires rapid restoration of resources.
 
-Logically air-gapped vaults come equipped with additional protection features; each vault is encrypted with either an [AWS owned key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-mgmt) (default) or optionally with a customer-managed KMS key, and each vault is equipped with [AWS Backup Vault Lock](https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html)'s compliance mode. The encryption key type information is visible through AWS Backup APIs and console for transparency and compliance reporting.
+Logically air-gapped vaults come equipped with additional protection features. Each vault is encrypted with either an [AWS owned key](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#key-mgmt) (default) or optionally with a customer-managed KMS key, and each vault is equipped with [AWS Backup Vault Lock](https://docs.aws.amazon.com/aws-backup/latest/devguide/vault-lock.html)'s compliance mode. The encryption key type information is visible through AWS Backup APIs and console for transparency and compliance reporting.
 
 You can integrate your logically air-gapped vaults with [Multi-party approval](multipartyapproval.md) (MPA) to enable recovery of backups in the vaults even if the vault-owning account is inaccessible, which helps to maintain business continuity. Further more, you can choose to integrate with [AWS Resource Access Manager](https://docs.aws.amazon.com/ram/latest/userguide/working-with-sharing-create.html) (RAM) to share a logically air-gapped vault with other AWS accounts (including accounts in other organizations) so that the backups stored within the vault can be restored from an account with which the vault is shared, if needed for data loss recovery or [restore testing](restore-testing.md). As part of this added security, a logically air-gapped vault stores its backups in an AWS Backup service owned account (which results in backups shown as shared outside your organization in modify attribute items in AWS CloudTrail logs).
 
-In the scenario where your logically air-gapped vault owning account is closed (maliciously or otherwise), you can still access backups in the vault (restore or copy them) via MPA until the [post-closure period](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-closing.html#post-closure-period) ends. After the post-closure period expires, the backups are no longer accessible. During the post-closure period, you can reference the [AWS Account Management documentation](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-closing.html#what-to-expect-after-closure) to regain control of your account while working on recovery.
+In the scenario where your logically air-gapped vault owning account is closed (maliciously or otherwise), you can still access backups in the vault (restore or copy them) through MPA until the [post-closure period](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-closing.html#post-closure-period) ends. After the post-closure period expires, the backups are no longer accessible. During the post-closure period, you can reference the [AWS Account Management documentation](https://docs.aws.amazon.com/accounts/latest/reference/manage-acct-closing.html#what-to-expect-after-closure) to regain control of your account while working on recovery.
 
 For greater resiliency, we recommend creating cross-Region copies in logically air-gapped vaults in same or separate accounts. However, if you want to reduce storage costs by maintaining just a single copy, you can use [Primary backups to logically air-gapped vaults](lag-vault-primary-backup.md), after onboarding to AWS MPA.
 
@@ -45,7 +45,7 @@ A logically air-gapped vault is a secondary vault that serves as part of a data 
 + By default offers encryption with an AWS owned key. Optionally you can provide a customer managed key
 + Contains backups which, through AWS RAM or MPA, can be shared with and restored from a different account than the one that created the backup
 
-**Considerations and limitations**
+The following considerations and limitations apply to logically air-gapped vaults:
 + Cross-Region copy to or from a logically air-gapped vault is not currently available for backups that contain Amazon RDS DB instances.
 + When you restore an Amazon RDS DB instance from a shared logically air-gapped vault encrypted with a customer managed key, the key policy must allow your restore role and your account's AWS Backup service-linked role to use the key. See [Key policy for CMK encrypted logically air-gapped vault](#key-policy-lag-vault-creation).
 + Unencrypted Amazon Aurora, Amazon DocumentDB, and Amazon Neptune clusters are not supported for logically air-gapped vault, as they do not support encryption of unencrypted DB cluster snapshots.
@@ -55,7 +55,7 @@ A logically air-gapped vault is a secondary vault that serves as part of a data 
 + The ARN (Amazon Resource Name) of a recovery point stored in a logically air-gapped vault will have `backup` in place of the underlying resource type. For example, if the original ARN begins with `arn:aws:ec2:{{region}}::image/ami-*` , then the ARN of the recovery point in the logically air-gapped vault will be `arn:aws:backup:{{region}}:{{account-id}}:recovery-point:*`.
 
   You can use the CLI command [`list-recovery-points-by-backup-vault`](https://docs.aws.amazon.com/aws-backup/latest/devguide/API_ListRecoveryPointsByBackupVault.html) to determine the ARN.
-+ After an Amazon EBS backup in a logically air-gapped vault transitions to the archive tier, you can't copy it to another vault or AWS Region. **This includes copies from a restore access backup vault through Multi-party approval.** To keep a copy in another account or Region, copy the backup while it is still in warm storage.
++ After an Amazon EBS backup in a logically air-gapped vault transitions to the archive tier, you can't copy it to another vault or AWS Region. This includes copies from a restore access backup vault through Multi-party approval. To keep a copy in another account or Region, copy the backup while it is still in warm storage.
 
 ## Compare and contrast with a standard backup vault
 <a name="lag-compare-and-contrast"></a>
@@ -66,7 +66,7 @@ A **logically air-gapped vault** is a specialized vault with additional security
 
 Backup vaults are encrypted with a key, a security mechanism that limits access to intended users. These keys can be customer managed or AWS managed. See [Copy encryption](encryption.md#copy-encryption) for encryption behavior during copy jobs, including copying into a logically air-gapped vault.
 
-Additionally, a backup vault can have additional security through a vault lock; logically air-gapped vaults come equipped by a vault lock in compliance mode.
+Additionally, a backup vault can have additional security through a vault lock. Logically air-gapped vaults come equipped by a vault lock in compliance mode.
 
 Similar to backup vaults, logically air-gapped vaults also support [restricted tags](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/Using_Tags.html#tag-restrictions) for Amazon EC2 backups.
 
@@ -103,7 +103,7 @@ Each logically air-gapped comes equipped with a vault lock in compliance mode. S
 
 1. Select the radio button for **Logically air-gapped vault**. 
 
-1. *(Optional)* Choose an encryption key. You can select a customer-managed KMS key for additional control over encryption, or use the default AWS-owned key (recommended).
+1. *(Optional)* Choose an encryption key. You can select a customer-managed KMS key for additional control over encryption, or use the default AWS owned key (recommended).
 
 1. Set the **Minimum retention period**.
 
@@ -127,14 +127,14 @@ Each logically air-gapped comes equipped with a vault lock in compliance mode. S
 
 1. The console will take you to the details page of your new vault. Verify the vault details are as expected.
 
-1. Select **Vaults** to view vaults in your account. Your logically air-gapped vault will be displayed. The KMS key will be available approximately 1 to 3 minutes after the vault creation. Refresh the page to see the associated key. Once the key is visible, the vault is in an available state and can be used.
+1. Select **Vaults** to view vaults in your account. Your logically air-gapped vault will be displayed. The KMS key will be available approximately 1–3 minutes after the vault creation. Refresh the page to see the associated key. Once the key is visible, the vault is in an available state and can be used.
 
 ------
 #### [ AWS CLI ]
 
 Create a logically air-gapped vault from CLI
 
-You can use AWS CLI to programmatically carry out operations for logically air-gapped vaults. Each CLI is specific to the AWS service in which it originates. Commands related to sharing are prepended with `aws ram`; all other commands should be prepended with `aws backup`.
+You can use AWS CLI to programmatically carry out operations for logically air-gapped vaults. Each CLI is specific to the AWS service in which it originates. Commands related to sharing are prepended with `aws ram`. All other commands should be prepended with `aws backup`.
 
 Use the CLI command [`create-logically-air-gapped-backup-vault`](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/backup/create-logically-air-gapped-backup-vault.html), modified with the following parameters:
 
@@ -148,7 +148,7 @@ aws backup create-logically-air-gapped-backup-vault
 --creator-request-id {{123456789012-34567-8901}} // optional
 ```
 
-The optional `--encryption-key-arn` parameter allows you to specify a customer-managed KMS key for vault encryption. If not provided, the vault will use an AWS-owned key.
+The optional `--encryption-key-arn` parameter allows you to specify a customer-managed KMS key for vault encryption. If not provided, the vault will use an AWS owned key.
 
 Example CLI command to create a logically air-gapped vault:
 
@@ -193,9 +193,9 @@ You can see the vault details such as summary, the recovery points, the protecte
 
 1. Below the descriptions of vaults will be three lists, **Vaults created by this account**, **Vaults shared through RAM**, and **Vaults accessible through Multi-party approval**. Select the desired tab to view the vaults.
 
-1. Under **Vault name**, click on the name of the vault to open the details page. You can see the summary, the recovery points, the protected resources, account sharing, access policy, and tag details.
+1. Under **Vault name**, choose the name of the vault to open the details page. You can see the summary, the recovery points, the protected resources, account sharing, access policy, and tag details.
 
-   Details display depending on account type: Accounts which own a vault can view account sharing; accounts which do not own a vault will not be able to view account sharing. For shared vaults, the encryption key type (AWS-owned or customer-managed KMS key) is displayed in the vault summary.
+   Details display depending on account type: Accounts which own a vault can view account sharing. Accounts which do not own a vault will not be able to view account sharing. For shared vaults, the encryption key type (AWS owned or customer-managed KMS key) is displayed in the vault summary.
 
 ------
 #### [ AWS CLI ]
@@ -215,7 +215,7 @@ Example of response:
 ```json
 {
             "BackupVaultName": "LOG-AIR-GAP-VAULT-TEST",
-            "BackupVaultArn": "arn:aws:backup:us-east-1:234567890123:backup-vault:IAD-LAGV-01",
+            "BackupVaultArn": "arn:aws:backup:us-east-1:111122223333:backup-vault:LOG-AIR-GAP-VAULT-TEST",
             "VaultType": "LOGICALLY_AIR_GAPPED_BACKUP_VAULT",
             "EncryptionKeyType": "AWS_OWNED_KMS_KEY",
             "CreationDate": "2024-07-25T16:05:23.554000-07:00",
@@ -311,7 +311,7 @@ For more information, see [ Copying a backup](https://docs.aws.amazon.com/aws-ba
 ## Share a logically air-gapped vault
 <a name="lag-share"></a>
 
-You can use AWS Resource Access Manager (RAM) to share a logically air-gapped vault with other accounts you designate. When sharing vaults, the encryption key type information (AWS-owned or customer-managed KMS key) is preserved and visible to accounts with which the vault is shared.
+You can use AWS Resource Access Manager (RAM) to share a logically air-gapped vault with other accounts you designate. When sharing vaults, the encryption key type information (AWS owned or customer-managed KMS key) is preserved and visible to accounts with which the vault is shared.
 
 A vault can be shared with individual AWS account IDs only. You can share with an account in your organization or with an account in another organization. The vault cannot be shared with an entire organization or with organizational units (OUs) — only individual account IDs are supported as share principals.
 
@@ -348,7 +348,7 @@ To share using AWS RAM, ensure you have the following:
 
 1. The account invited to accept an invitation to receive a share has 12 hours to accept the invitation. See [ Accepting and rejecting resource share invitations](https://docs.aws.amazon.com/ram/latest/userguide/working-with-shared-invitations.html) in the *AWS RAM User Guide*.
 
-1. If the sharing steps are completed and accepted, the vault summary page will show under **Account sharing = “Shared - see account sharing table below**”.
+1. If the sharing steps are completed and accepted, the vault summary page will show under **Account sharing = "Shared - see account sharing table below**".
 
 ------
 #### [ AWS CLI ]
@@ -357,11 +357,11 @@ AWS RAM uses the CLI command `create-resource-share`. The access to this command
 
 Steps 1 through 4 are conducted with the account that owns the logically air-gapped vault. Steps 5 through 8 are conducted with the account with which the logically air-gapped vault will be shared.
 
-1. Log into the owning account OR request a user at your organization with sufficient credentials for accessing the source account completes these steps. 
+1. Log in to the owning account OR request a user at your organization with sufficient credentials for accessing the source account completes these steps. 
 
    1. If a resource share was previously created and you wish to add an additional resource to it, use CLI `associate-resource-share` instead with the ARN of the new vault.
 
-1. Fetch credentials of a role with sufficient permissions to share via RAM. [Input these into the CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-quickstart.html#getting-started-quickstart-new). 
+1. Fetch credentials of a role with sufficient permissions to share through RAM. [Input these into the CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-quickstart.html#getting-started-quickstart-new). 
 
    1. The permission `ram:CreateResourceShare` is necessary for this procedure. The policy [AWSResourceAccessManagerFullAccess](https://console.aws.amazon.com/iamv2/home?region=us-east-1#/policies/details/arn%3Aaws%3Aiam%3A%3Aaws%3Apolicy%2FAWSResourceAccessManagerFullAccess) contains all RAM-related permissions. 
 
@@ -518,7 +518,7 @@ Logically air-gapped vaults support different encryption key types, and this inf
 <a name="encryption-key-type-values"></a>
 
 The `EncryptionKeyType` field can have the following values:
-+ `AWS_OWNED_KMS_KEY` - The vault is encrypted with an AWS-owned key. This is the default encryption method for logically air-gapped vaults when no customer-managed key is specified.
++ `AWS_OWNED_KMS_KEY` - The vault is encrypted with an AWS owned key. This is the default encryption method for logically air-gapped vaults when no customer-managed key is specified.
 + `CUSTOMER_MANAGED_KMS_KEY` - The vault is encrypted with a customer-managed KMS key that you control. This option provides additional control over encryption keys and access policies.
 
 **Note**  
@@ -529,7 +529,7 @@ If your organization policy requires using a customer managed key, AWS does not 
 ### Key policy for CMK encrypted logically air-gapped vault
 <a name="key-policy-lag-vault-creation"></a>
 
-When creating a logically air-gapped vault with a customer managed key, you must apply the AWS-managed policy `AWSBackupFullAccess` to your account role. This policy includes `Allow` actions that enable AWS Backup to interact with AWS KMS for grant creation on KMS keys during backup, copy, and storage operations. Additionally, you must ensure your customer managed key (if used) policy includes specific required permissions.
+When creating a logically air-gapped vault with a customer managed key, you must apply the AWS managed policy `AWSBackupFullAccess` to your account role. This policy includes `Allow` actions that enable AWS Backup to interact with AWS KMS for grant creation on KMS keys during backup, copy, and storage operations. Additionally, you must ensure your customer managed key (if used) policy includes specific required permissions.
 + The CMK must be shared with the account where the logically air-gapped vault resides
 
 ```json
@@ -740,7 +740,7 @@ The source key's policy must allow the IAM role that AWS Backup uses for the job
 
 **IAM Role**
 
-When performing logically air-gapped vault copy operations, customers can utilize the `AWSBackupDefaultServiceRole` which includes the AWS-managed policy `AWSBackupServiceRolePolicyForBackup`. However, if customers prefer to implement a least-privilege policy approach, their IAM policy must include a specific requirement:
+When performing logically air-gapped vault copy operations, customers can utilize the `AWSBackupDefaultServiceRole` which includes the AWS managed policy `AWSBackupServiceRolePolicyForBackup`. However, if customers prefer to implement a least-privilege policy approach, their IAM policy must include a specific requirement:
 + The source account's copy role must have access permissions to the source resource's CMK and to the source and destination logically air-gapped vault CMKs.
 
 ```json
@@ -752,9 +752,9 @@ When performing logically air-gapped vault copy operations, customers can utiliz
             "Effect": "Allow",  
             "Action": "kms:DescribeKey",  
             "Resource": [  
-                "arn:aws:kms:*:[source-resource-key-account-id]:key/*",  //[Source resource CMK]  
-                "arn:aws:kms:*:[source-account-id]:key/*",  //[Source logically air-gapped vault CMK]  
-                "arn:aws:kms:*:[destination-account-id]:key/*"  //[Destination logically air-gapped vault CMK]  
+                "arn:aws:kms:*:[source-resource-key-account-id]:key/[source-resource-key-id]",
+                "arn:aws:kms:*:[source-vault-key-account-id]:key/[source-vault-key-id]",
+                "arn:aws:kms:*:[destination-vault-key-account-id]:key/[destination-vault-key-id]"
             ]  
         },  
         {  
@@ -762,9 +762,9 @@ When performing logically air-gapped vault copy operations, customers can utiliz
             "Effect": "Allow",  
             "Action": "kms:CreateGrant",  
             "Resource": [  
-                "arn:aws:kms:*:[source-resource-key-account-id]:key/*",  //[Source resource CMK]  
-                "arn:aws:kms:*:[source-account-id]:key/*",  //[Source logically air-gapped vault CMK]  
-                "arn:aws:kms:*:[destination-account-id]:key/*"  //[Destination logically air-gapped vault CMK]  
+                "arn:aws:kms:*:[source-resource-key-account-id]:key/[source-resource-key-id]",
+                "arn:aws:kms:*:[source-vault-key-account-id]:key/[source-vault-key-id]",
+                "arn:aws:kms:*:[destination-vault-key-account-id]:key/[destination-vault-key-id]"
             ],  
             "Condition": {  
                 "Bool": {  
@@ -796,7 +796,7 @@ You can view encryption key type information through both the AWS Backup console
 <a name="encryption-key-type-considerations"></a>
 
 When working with logically air-gapped vaults and encryption key types, consider the following:
-+ **Key selection during creation:** You can optionally specify a customer-managed KMS key when creating a logically air-gapped vault. If not specified, an AWS-owned key will be used.
++ **Key selection during creation:** You can optionally specify a customer-managed KMS key when creating a logically air-gapped vault. If not specified, an AWS owned key will be used.
 + **Shared vault visibility:** Accounts with which a vault is shared can view the encryption key type but cannot modify the encryption configuration.
 + **Recovery point information:** The encryption key type is also available when viewing recovery points within logically air-gapped vaults.
 + **Restore operations:** Understanding the encryption key type helps you plan restore operations and understand any potential access requirements.

@@ -2,7 +2,7 @@
 
 # Backup plan options and configuration
 
-When you define a backup plan in the AWS Backup console, you configure the following options:
+When you define a backup plan in the AWS Backup console, you configure the following options.
 
 ## Backup plan name
 <a name="plan-name"></a>
@@ -12,7 +12,9 @@ You must provide a name for your backup plan. Names are limited to 50 characters
 ## Backup rules
 <a name="backup-rules"></a>
 
-Backup plans are composed of one or more backup rules. To add backup rules to a backup plan, or to edit existing rules in a backup plan:
+Backup plans are composed of one or more backup rules.
+
+**To add backup rules to a backup plan, or to edit existing rules in a backup plan**
 
 1. From the AWS Backup console, in the left navigation pane, choose **Backup plans**.
 
@@ -39,27 +41,27 @@ The backup frequency determines how often AWS Backup creates a snapshot backup. 
 
 If you select weekly, you can specify which days of the week you want backups to be taken. If you select monthly, you can choose a specific day of the month.
 
-You can also check the **Enable continuous backups for supported resources** checkbox to create a point-in-time restore (PITR)-enabled continuous backup rule. Unlike snapshot backups, continuous backups allow you to perform point-in-time restore. To learn more about continuous backups, see [Point-in-Time Recovery](https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery.html).
+You can also check the **Enable continuous backups for supported resources** checkbox to create a point-in-time restore (PITR)-enabled continuous backup rule. Unlike snapshot backups, continuous backups allow you to perform point-in-time restore. To learn more about continuous backups, see [Point-in-Time Recovery](point-in-time-recovery.md).
 
 ### Backup window
 <a name="backup-window"></a>
 
 Backup windows consist of the time that the backup window begins and the duration of the window in hours. Backup jobs are started within this window. The default settings in the console are:
-+ **12:30 AM** local to your system’s timezone (0:30 in 24-hour systems)
++ **12:30 AM** local to your system's time zone (0:30 in 24-hour systems)
 + **Start within** 8 hours
 + **Complete within** 7 days
 
   (**complete within** parameter does not apply to Amazon FSx resources)
 
-You can customize the backup frequency and backup window start time using a cron expression. To see the six fields of AWS cron expressions, see [Cron and rate expressions](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-scheduled-rule-pattern.html) in the *Amazon EventBridge User Guide*. Two examples of AWS cron expressions are `15 * ? * * *` (take a backup every hour at 15 minutes past the hour) and `0 12 * * ? *` (take a backup every day at 12 noon UTC). For a table of examples, click the preceding link and scroll down the page.
+You can customize the backup frequency and backup window start time using a cron expression. To see the six fields of AWS cron expressions, see [Cron and rate expressions](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-scheduled-rule-pattern.html) in the *Amazon EventBridge User Guide*. Two examples of AWS cron expressions are `15 * ? * * *` (take a backup every hour at 15 minutes past the hour) and `0 12 * * ? *` (take a backup every day at 12 noon UTC). For a table of examples, see the preceding link.
 
 AWS Backup evaluates cron expressions between 00:00 and 23:59. If you create a backup rule for "every 12 hours" but provide a start time of later than 11:59, it will only run once per day.
 
-Backup plans in a timezone that observes daylight savings time might be impacted by the time shift forward. You can switch to UTC or create a manual backup on the day that time shifts forward. For more information see [Daylight savings time on EventBridge Scheduler](https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html#daylist-savings-time).
+Backup plans in a time zone that observes daylight saving time might be impacted by the time shift forward. You can switch to UTC or create a manual backup on the day that time shifts forward. For more information see [Daylight savings time on EventBridge Scheduler](https://docs.aws.amazon.com/scheduler/latest/UserGuide/schedule-types.html#daylist-savings-time).
 
-Continuous backups and point-in-time restore (PITR) reference the changes recorded over a period of time; therefore, they cannot be scheduled with a time or cron expression.
+Continuous backups and point-in-time restore (PITR) reference the changes recorded over a period of time. Therefore, they cannot be scheduled with a time or cron expression.
 
-In general, AWS database services cannot start backups 1 hour before or during their maintenance window and Amazon FSx cannot start backups 3 hours before or during their maintenance window or automatic backup window (Amazon Aurora is exempt from this maintenance window restriction). Snapshot backups scheduled during those times will fail. An exception occurs when you opt in to using AWS Backup for both snapshot and continuous backups for a supported service. AWS Backup will schedule backup windows automatically to avoid conflicts. See [Point-in-Time Recovery](https://docs.aws.amazon.com/aws-backup/latest/devguide/point-in-time-recovery.html) for a list of supported services and instructions on how to use AWS Backup to take continuous backups.
+In general, AWS database services cannot start backups 1 hour before or during their maintenance window and Amazon FSx cannot start backups 3 hours before or during their maintenance window or automatic backup window (Amazon Aurora is exempt from this maintenance window restriction). Snapshot backups scheduled during those times will fail. An exception occurs when you opt in to using AWS Backup for both snapshot and continuous backups for a supported service. AWS Backup will schedule backup windows automatically to avoid conflicts. See [Point-in-Time Recovery](point-in-time-recovery.md) for a list of supported services and instructions on how to use AWS Backup to take continuous backups.
 
 ### Overlapping backup rules
 <a name="overlapping-backup-rules"></a>
@@ -70,10 +72,10 @@ On occasion, a backup plan might contain multiple, overlapping rules. When the s
 
 1. Backup every 12 hours, with an 8-hour start window, and retain for 1 week.
 
-After 24 hours, the second rule creates two backups (because it has the longer retention period). The first rule creates eight backups (because the second rule's 8-hour start window prevented more hourly backups from running). Specifically:
+After 24 hours, the second rule creates two backups (because it has the longer retention period). The first rule creates eight backups (because the second rule's 8-hour start window prevented more hourly backups from running). The following table shows which rule creates each backup during each start window.
 
 
-| During this Start Window | This Rule Creates 1 Backup | 
+| During this start window | This rule creates 1 backup | 
 | --- | --- | 
 | Midnight to 8AM | 12 hours | 
 | 8 to 9 | Hourly | 
@@ -86,18 +88,18 @@ After 24 hours, the second rule creates two backups (because it has the longer r
 | 10 to 11 | Hourly | 
 | 11 to Midnight | Hourly | 
 
-During the start window, the backup job status remains in `CREATED` status until it has successfully begun or until the start window time has run out. If within the start window time AWS Backup receives an error that allows the job to be retried, AWS Backup will automatically retry to begin the job at least every 10 minutes until the backup successfully begins (the job status changes to `RUNNING`) or until the job status changes to `EXPIRED` (which is expected to occur when the start window time is over).
+During the start window, the backup job status remains in `CREATED` status until it has successfully begun or until the start window time has run out. If within the start window time AWS Backup receives an error that allows the job to be retried, AWS Backup automatically retries to begin the job at least every 10 minutes. The retries continue until the backup successfully begins (the job status changes to `RUNNING`) or until the job status changes to `EXPIRED` (which is expected to occur when the start window time is over).
 
 ### Lifecycle and storage tiers
 <a name="backup-lifecycle"></a>
 
-Backups are stored for the number of days you specify, known as the backup *lifecycle*. Backups can be restored until the end of their lifecycle.
+AWS Backup stores backups for the number of days you specify, known as the backup *lifecycle*. Backups can be restored until the end of their lifecycle.
 
 This is set as the **total retention period** in the lifecycle section of backup rule configuration in the AWS Backup console.
 
-If you use AWS CLI, this is set using the parameter [`DeleteAfterDays`](https://docs.aws.amazon.com/aws-backup/latest/devguide/API_Lifecycle.html). The retention period for snapshots can range between 1 day and 100 years (or indefinitely if you don't enter one), while the retention period for continuous backups can range from 1 day to 35 days. The creation date of a backup is the date the backup job started, not the date it completed. If your backup job doesn't complete on the same date it started, use the date on which it began to help calculate retention periods.
+If you use AWS CLI, this is set using the parameter [`DeleteAfterDays`](https://docs.aws.amazon.com/aws-backup/latest/devguide/API_Lifecycle.html). The retention period for snapshots can range between 1 day and 100 years (or indefinitely if you don't enter one), whereas the retention period for continuous backups is 1–35 days. The creation date of a backup is the date the backup job started, not the date it completed. If your backup job doesn't complete on the same date it started, use the date on which it began to help calculate retention periods.
 
-Backups are maintained in a storage tier. Each tier incurs a different cost for storage and for restore, as outlined by [AWS Backup pricing](https://aws.amazon.com/backup/pricing/). Every backup is created and is stored in warm storage. Depending on how long you choose to store your backup, you may wish to transition your backup to a lower-cost tier called cold storage. [Feature availability by resource](backup-feature-availability.md#features-by-resource) displays which resources have this optional feature.
+Backups are maintained in a storage tier. Each tier incurs a different cost for storage and for restore, as outlined by [AWS Backup pricing](https://aws.amazon.com/backup/pricing/). Every backup is created and is stored in warm storage. Depending on how long you choose to store your backup, you can transition your backup to a lower-cost tier called *cold storage*. [Feature availability by resource](backup-feature-availability.md#features-by-resource) displays which resources have this optional feature.
 
 Local vaults do not support cold storage or lifecycle transitions. To apply lifecycle rules, copy the recovery point to a cloud vault.
 
@@ -105,8 +107,7 @@ For recovery points in a local vault, the backup rule's local backup settings co
 
 
 
-------
-#### [ Console ]
+**To move backups from warm to cold storage (console)**
 
 1. Open the AWS Backup console at [https://console.aws.amazon.com/backup](https://console.aws.amazon.com/backup).
 
@@ -120,8 +121,7 @@ For recovery points in a local vault, the backup rule's local backup settings co
 
 1. Input a value (in days) for the total retention period. The difference between total retention period and time in warm storage will be the amount of days the backups remain in cold storage.
 
-------
-#### [ AWS CLI ]
+**To move backups from warm to cold storage (CLI)**
 
 1. Use [`create-backup-plan`](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/backup/create-backup-plan.html) or [`update-backup-plan`](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/backup/update-backup-plan.html).
 
@@ -133,28 +133,22 @@ For recovery points in a local vault, the backup rule's local backup settings co
 
 1. Use the parameter `DeleteAfterDays`. This value must be 90 (days) plus the value you input for `MoveToColdStorageAfterDays`.
 
-------
-
 Cold storage is currently available for the following resource types:
++ AWS CloudFormation – Incremental
++ DynamoDB with advanced features – Full; no Incremental backups in any tier
++ Amazon EBS (using EBS Snapshot Archive) – Full; Incremental backups will become Full after transition.
++ Amazon EFS – Incremental
++ SAP HANA databases running on Amazon EC2 instances – Incremental
++ Amazon Timestream – Incremental
++ VMware virtual machines (Backup Gateway) – Incremental
++ VMware virtual machines (backup appliance) – Incremental
++ network-attached storage (NAS) file shares – Incremental
++ SQL Server databases – Incremental
++ Oracle databases – Incremental
++ Linux and Windows servers – Incremental
 
-
-| Resource type | Incremental or Full backup in cold storage | 
-| --- | --- | 
-| AWS CloudFormation | Incremental | 
-| DynamoDB with advanced features | Full; no Incremental backups in any tier | 
-| Amazon EBS (using EBS Snapshot Archive) | Full; Incremental backups will become Full after transition. | 
-| Amazon EFS | Incremental | 
-| SAP HANA databases running on Amazon EC2 instances | Incremental | 
-| Amazon Timestream | Incremental | 
-| VMware virtual machines (Backup Gateway) | Incremental | 
-| VMware virtual machines (backup appliance) | Incremental | 
-| NAS file shares | Incremental | 
-| SQL Server databases | Incremental | 
-| Oracle databases | Incremental | 
-| Linux and Windows servers | Incremental | 
-
-Once you have enabled transition to cold storage through the console or command line, the following conditions are true for backups in cold storage (or archive):
-+ Backups transitioned must be stored in cold storage for a minimum of 90 days, in addition to the time in warm storage. AWS Backup requires the retention to be set for 90 days longer than the “transition to cold after days” setting. You can't change the “transition to cold after days” setting after a backup has been transitioned to cold.
+After you enable transition to cold storage through the console or command line, the following conditions are true for backups in cold storage (or archive):
++ Backups transitioned must be stored in cold storage for a minimum of 90 days, in addition to the time in warm storage. AWS Backup requires the retention to be set for 90 days longer than the *transition to cold after days* setting. You can't change the *transition to cold after days* setting after a backup has been transitioned to cold.
 + Some services support incremental backups. For incremental backups, you must have at least one warm full backup. AWS Backup recommends that you set your lifecycle settings to not move your backup to cold storage until after at least 8 days. If the full backup is transitioned to cold storage too soon (for example, a transition to cold storage after 1 day), AWS Backup will create another warm full backup.
 + For resource types that support incremental backups, AWS Backup transitions data from warm to cold storage if the transitioned data is no longer referenced by warm backups. Data in backups retained in cold storage that is only referenced by other cold backups is billed at cold storage tier prices. Other backups continue at warm storage tier pricing.
 
@@ -166,38 +160,22 @@ A backup vault is a container to organize your backups in. Backups created by a 
 ### Copy to Regions
 <a name="backup-vault"></a>
 
-As part of your backup plan, you can optionally create a backup copy in the same or another AWS Region. These copies can be made either in the same account or another account. For more information about backup copies, see [Creating backup copies across AWS Regions](https://docs.aws.amazon.com/aws-backup/latest/devguide/cross-region-backup.html).
+As part of your backup plan, you can optionally create a backup copy in the same or another AWS Region. These copies can be made either in the same account or another account. For more information about backup copies, see [Creating backup copies across AWS Regions](cross-region-backup.md).
 
 When you define a backup copy, you configure the following options:
++ **Destination Region** – The destination Region for the backup copy.
++ **(Advanced Settings) Backup vault** – The destination backup vault for the copy.
++ **(Advanced Settings) IAM Role** – The IAM role that AWS Backup uses when creating the copy. The role must also have AWS Backup listed as a trusted entity, which enables AWS Backup to assume the role. If you choose **Default** and the AWS Backup default role is not present in your account, a role is created for you with the correct permissions.
++ **(Advanced Settings) Lifecycle** – Specifies when to transition the backup copy to cold storage and when to expire (delete) the copy. Backups transitioned to cold storage must be stored in cold storage for a minimum of 90 days. You can't change this value after a copy has transitioned to cold storage.
 
-#### Destination Region
-<a name="copy-destination-region"></a>
+  **Expire** specifies the number of days after creation that the copy is deleted. This must be greater than 90 days beyond the **Transition to cold storage** value.
 
-The destination Region for the backup copy.
-
-#### (Advanced Settings) Backup vault
-<a name="copy-backup-vault"></a>
-
-The destination backup vault for the copy.
-
-#### (Advanced Settings) IAM Role
-<a name="copy-iam-role"></a>
-
-The IAM role that AWS Backup uses when creating the copy. The role must also have AWS Backup listed as a trusted entity, which enables AWS Backup to assume the role. If you choose **Default** and the AWS Backup default role is not present in your account, a role is created for you with the correct permissions.
-
-#### (Advanced Settings) Lifecycle
-<a name="copy-lifecycle"></a>
-
-Specifies when to transition the backup copy to cold storage and when to expire (delete) the copy. Backups transitioned to cold storage must be stored in cold storage for a minimum of 90 days. You can't change this value after a copy has transitioned to cold storage. 
-
-**Expire** specifies the number of days after creation that the copy is deleted. This must be greater than 90 days beyond the **Transition to cold storage** value.
-
-If the value for [`Lifecycle:DeleteAfterDays`](https://docs.aws.amazon.com/aws-backup/latest/devguide/API_CopyAction.html#Backup-Type-CopyAction-Lifecycle) (shown as **Expire** in the console) is not specified in the copy settings, the copy will follow the lifecycle settings of the backup from which it is copied.
+  If the value for [`Lifecycle:DeleteAfterDays`](https://docs.aws.amazon.com/aws-backup/latest/devguide/API_CopyAction.html#Backup-Type-CopyAction-Lifecycle) (shown as **Expire** in the console) is not specified in the copy settings, the copy will follow the lifecycle settings of the backup from which it is copied.
 
 ### Tags added to recovery points
 <a name="recovery-point-tags"></a>
 
-The tags that you list here are automatically added to backups when they are created. 
+The tags that you list here are automatically added to backups when they are created.
 
 ## Tags added to backup plans
 <a name="backup-plan-tags"></a>
@@ -207,12 +185,12 @@ These tags are associated with the backup plan itself to help you organize and t
 ## Advanced backup settings
 <a name="advanced-backup-settings"></a>
 
-Advanced backup settings allow you to configure resource-specific backup options for different AWS services.
+Use advanced backup settings to configure resource-specific backup options for different AWS services.
 
 ### Amazon EC2 advanced backup settings
 <a name="ec2-advanced-settings"></a>
 
-Enables application consistent backups for third-party applications that are running on Amazon EC2 instances. Currently, AWS Backup supports Windows VSS backups. AWS Backup excludes specific Amazon EC2 instance types from Windows VSS backups. For more information, see [Create Windows VSS backups](windows-backups.md).
+Enables application consistent backups for third-party applications that are running on Amazon EC2 instances. Currently, AWS Backup supports Windows Volume Shadow Copy Service (VSS) backups. AWS Backup excludes specific Amazon EC2 instance types from Windows VSS backups. For more information, see [Create Windows VSS backups](windows-backups.md).
 
 ### Amazon S3 advanced backup settings
 <a name="s3-advanced-settings"></a>
@@ -232,7 +210,7 @@ When a continuous backup job is running for an Amazon S3 bucket and you initiate
 
 AWS Backup integrates with Amazon GuardDuty to provide automated malware scanning of your recovery points. When you enable malware scanning in your backup plan, AWS Backup automatically scans your backups for malware and provides scan results to help you make informed decisions about restoring your data.
 
-To configure malware scanning for your backup plan:
+**To configure malware scanning for your backup plan**
 
 1. Create an IAM role that trusts `malware-protection.guardduty.amazonaws.com` and attach the AWS managed policy `AWSBackupGuardDutyRolePolicyForScans`.
 
@@ -241,7 +219,7 @@ To configure malware scanning for your backup plan:
 1. In your backup plan configuration, add scanning settings that specify:
    + The scan service (GuardDuty)
    + The resource types to scan (Amazon EC2, Amazon EBS, Amazon S3)
-   + The IAM role ARN for GuardDuty to assume
+   + The IAM role Amazon Resource Name (ARN) for GuardDuty to assume
 
 1. Configure scan actions in your backup rules to specify:
    + The scan service (GuardDuty)
@@ -252,10 +230,10 @@ For more information about the managed policies, see [AWSBackupGuardDutyRolePoli
 ## Local backup settings for on-premises and self-managed resources
 <a name="plan-local-backup-settings"></a>
 
-When a backup rule protects on-premises or self-managed resources, AWS Backup stores each recovery point in the local vault of the resource's backup appliance. By default, the rule also copies the recovery point to the rule's target vault and has delete-after-next-backup enabled. You control this with the rule's local backup settings (`LocalBackupConfiguration` in the API):
-+ `DeleteAfterDays` (required) – the number of days to keep recovery points in the local vault.
-+ `BackupToLocalVaultOnly` – set to true to keep recovery points only in the local vault. The default is false, which also copies each recovery point to the rule's target vault.
-+ `DeleteAfterNextBackup` – set to true to delete the previous local recovery point when the next scheduled backup completes. If the rule copies the recovery point to its target vault, AWS Backup waits for that copy to complete first. On-demand backups don't trigger this delete.
+When a backup rule helps protect on-premises or self-managed resources, AWS Backup stores each recovery point in the local vault of the resource's backup appliance. By default, the rule also copies the recovery point to the rule's target vault and has delete-after-next-backup enabled. You control this with the rule's local backup settings (`LocalBackupConfiguration` in the API):
++ `DeleteAfterDays` (required) – The number of days to keep recovery points in the local vault.
++ `BackupToLocalVaultOnly` – Set to true to keep recovery points only in the local vault. The default is false, which also copies each recovery point to the rule's target vault.
++ `DeleteAfterNextBackup` – Set to true to delete the previous local recovery point when the next scheduled backup completes. If the rule copies the recovery point to its target vault, AWS Backup waits for that copy to complete first. On-demand backups don't trigger this delete.
 
 If you omit the local backup settings, AWS Backup uses these defaults: it copies each recovery point to the rule's target vault, deletes the previous local recovery point when the next scheduled backup completes, and keeps local recovery points for no longer than the retention in the rule's [Lifecycle](#backup-lifecycle) setting. Cold storage settings don't apply to the local vault.
 

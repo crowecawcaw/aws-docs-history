@@ -164,7 +164,7 @@ You restore an incremental backup the same way you restore a DynamoDB full backu
 + The restore target is always a new DynamoDB table (non-destructive restore).
 + You can choose the encryption key for the restored table. When you restore into a different Region than the original table, you must specify an encryption key.
 
-For instructions on restoring incremental backups, see [Restore a Amazon DynamoDB table](restoring-dynamodb.md).
+For instructions on restoring incremental backups, see [Restoring an Amazon DynamoDB table](restoring-dynamodb.md).
 
 ## Incremental backups and Amazon DynamoDB point-in-time recovery (PITR)
 <a name="incremental-ddb-backups-pitr"></a>
