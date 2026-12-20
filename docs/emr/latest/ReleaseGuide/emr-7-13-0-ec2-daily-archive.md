@@ -1,0 +1,30 @@
+
+
+# Daily archive: emr-7.13.0 (Amazon EMR on EC2)
+
+Amazon EMR keeps a copy of this OpenVEX document for each day it publishes. Choose a date below to download that day's file. The latest file is always on the [OpenVEX documents](emr-openvex.md) page. Amazon EMR updates this list every night.
+
+Showing the last 90 days. For an older day, use the address under **For scripts**.
+
+## December 2026 · 3 days
+<a name="emr-7-13-0-ec2-daily-archive-2026-12"></a>
++ [December 19, 2026](https://downloads.aws.com/emr/openvex/emr-7-13-0-ec2-format-v1/Nightly/2026-12-19/emr-7-13-0-ec2-format-v1-2026-12-19-1.openvex.json)
++ [December 18, 2026](https://downloads.aws.com/emr/openvex/emr-7-13-0-ec2-format-v1/Nightly/2026-12-18/emr-7-13-0-ec2-format-v1-2026-12-18-1.openvex.json)
++ [December 17, 2026](https://downloads.aws.com/emr/openvex/emr-7-13-0-ec2-format-v1/Nightly/2026-12-17/emr-7-13-0-ec2-format-v1-2026-12-17-1.openvex.json)
+
+## For scripts
+<a name="emr-7-13-0-ec2-daily-archive-for-scripts"></a>
+
+For the latest file, use the latest-file address. Scripts should use it:
+
+```
+https://downloads.aws.com/emr/openvex/<product>/Nightly/latest/<product>.openvex.json
+```
+
+For a specific day, use the dated address:
+
+```
+https://downloads.aws.com/emr/openvex/<product>/Nightly/<YYYY-MM-DD>/<product>-<YYYY-MM-DD>-<revision>.openvex.json
+```
+
+This document's product is `emr-7-13-0-ec2-format-v1`. For example, `https://downloads.aws.com/emr/openvex/emr-7-13-0-ec2-format-v1/Nightly/2026-12-19/emr-7-13-0-ec2-format-v1-2026-12-19-1.openvex.json`. The revision is `1` unless Amazon EMR publishes again that day. The index file, [versions.json](https://downloads.aws.com/emr/openvex/emr-7-13-0-ec2-format-v1/Nightly/versions.json), lists every day and revision.

@@ -39,21 +39,21 @@ Linux line continuation characters (\\) are included for readability. They can b
 
 If you use HBase on Amazon S3, specify the `--configurations` option with a reference to a JSON configuration object. The configuration object must contain an `hbase-site` classification that specifies the location in Amazon S3 where HBase data is stored using the `hbase.rootdir` property. It also must contain an `hbase` classification, which specifies `s3` using the `hbase.emr.storageMode` property. The following example demonstrates a JSON snippet with these configuration settings.
 
-```
- 1. [
- 2.     {
- 3.         "Classification": "hbase-site",
- 4.         "Properties": {
- 5.             "hbase.rootdir": "{{s3://amzn-s3-demo-bucket/MyHBaseStore}}"
- 6.         }
- 7.     },
- 8.     {
- 9.         "Classification": "hbase",
-10.         "Properties": {
-11.             "hbase.emr.storageMode": "{{s3}}"
-12.         }
-13.     }
-14. ]
+```json
+[
+    {
+        "Classification": "hbase-site",
+        "Properties": {
+            "hbase.rootdir": "{{s3://amzn-s3-demo-bucket/MyHBaseStore}}"
+        }
+    },
+    {
+        "Classification": "hbase",
+        "Properties": {
+            "hbase.emr.storageMode": "{{s3}}"
+        }
+    }
+]
 ```
 
 For more information about HBase on Amazon S3, see [HBase on Amazon S3 (Amazon S3 storage mode)](emr-hbase-s3.md). For more information about classifications, see [Configure applications](emr-configure-apps.md).

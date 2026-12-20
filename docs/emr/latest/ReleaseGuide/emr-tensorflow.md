@@ -38,7 +38,7 @@ For the version of components installed with TensorFlow in this release, see [Re
 | emr-5.36.2 | TensorFlow 2.4.1 | emrfs, emr-goodies, hadoop-client, hadoop-hdfs-datanode, hadoop-hdfs-library, hadoop-hdfs-namenode, hadoop-httpfs-server, hadoop-kms-server, hadoop-yarn-nodemanager, hadoop-yarn-resourcemanager, hadoop-yarn-timeline-server, tensorflow | 
 
 ## TensorFlow builds by Amazon EC2 instance type
-<a name="w2aac66c23"></a>
+<a name="w2aac70c23"></a>
 
 Amazon EMR uses different builds of the TensorFlow library depending on the instance types that you choose for your cluster. Amazon EMR also supports TensorFlow for clusters with aarch64 instance types (Graviton instances) from EMR-7.5.0 and above.
 
@@ -53,7 +53,7 @@ The following table lists builds by instance type for EMR-7.10.0:
 | All others | Tensorflow CPU 2.18.0 | 
 
 ## Security
-<a name="w2aac66c25"></a>
+<a name="w2aac70c25"></a>
 
 In addition to following the guidance in [Using TensorFlow securely](https://github.com/tensorflow/tensorflow/blob/master/SECURITY.md) we recommend that you launch your cluster in a private subnet to help you limit access to trusted sources. For more information, see [Amazon VPC options](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-clusters-in-a-vpc.html#emr-vpc-private-subnet) in the *Amazon EMR Management Guide*.
 

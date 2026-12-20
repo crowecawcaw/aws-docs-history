@@ -40,21 +40,21 @@ The `input`, `output`, `mapper`, and `reducer` parameters are required by most s
 
 The following code sample is a mapper executable written in Python. This script is part of the WordCount sample application.
 
-```
- 1. #!/usr/bin/python
- 2. import sys
- 3. 
- 4. def main(argv):
- 5.   line = sys.stdin.readline()
- 6.   try:
- 7.     while line:
- 8.       line = line.rstrip()
- 9.       words = line.split()
-10.       for word in words:
-11.         print "LongValueSum:" + word + "\t" + "1"
-12.       line = sys.stdin.readline()
-13.   except "end of file":
-14.     return None
-15. if __name__ == "__main__":
-16.   main(sys.argv)
+```python
+#!/usr/bin/python
+import sys
+
+def main(argv):
+  line = sys.stdin.readline()
+  try:
+    while line:
+      line = line.rstrip()
+      words = line.split()
+      for word in words:
+        print "LongValueSum:" + word + "\t" + "1"
+      line = sys.stdin.readline()
+  except "end of file":
+    return None
+if __name__ == "__main__":
+  main(sys.argv)
 ```

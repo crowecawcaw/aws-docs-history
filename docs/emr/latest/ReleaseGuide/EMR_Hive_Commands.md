@@ -19,68 +19,68 @@ Hive commands `DROP TABLE` and `CREATE TABLE` only act on the local tables in Hi
 **To export a DynamoDB table to an Amazon S3 bucket**
 +  Create a Hive table that references data stored in DynamoDB. Then you can call the INSERT OVERWRITE command to write the data to an external directory. In the following example, {{s3://amzn-s3-demo-bucket/path/subpath/}} is a valid path in Amazon S3. Adjust the columns and datatypes in the CREATE command to match the values in your DynamoDB. You can use this to create an archive of your DynamoDB data in Amazon S3. 
 
-  ```
-  1. CREATE EXTERNAL TABLE {{hiveTableName}} ({{col1 string, col2 bigint, col3 array<string>}})
-  2. STORED BY 'org.apache.hadoop.hive.dynamodb.DynamoDBStorageHandler' 
-  3. TBLPROPERTIES ("dynamodb.table.name" = "{{dynamodbtable1}}", 
-  4. "dynamodb.column.mapping" = "{{col1:name,col2:year,col3:holidays}}");                   
-  5.                     
-  6. INSERT OVERWRITE DIRECTORY '{{s3://amzn-s3-demo-bucket/path/subpath/}}' SELECT * 
-  7. FROM {{hiveTableName}};
+  ```sql
+  CREATE EXTERNAL TABLE {{hiveTableName}} ({{col1 string, col2 bigint, col3 array<string>}})
+  STORED BY 'org.apache.hadoop.hive.dynamodb.DynamoDBStorageHandler' 
+  TBLPROPERTIES ("dynamodb.table.name" = "{{dynamodbtable1}}", 
+  "dynamodb.column.mapping" = "{{col1:name,col2:year,col3:holidays}}");                   
+                      
+  INSERT OVERWRITE DIRECTORY '{{s3://amzn-s3-demo-bucket/path/subpath/}}' SELECT * 
+  FROM {{hiveTableName}};
   ```
 
 **To export a DynamoDB table to an Amazon S3 bucket using formatting**
 +  Create an external table that references a location in Amazon S3. This is shown below as s3\_export. During the CREATE call, specify row formatting for the table. Then, when you use INSERT OVERWRITE to export data from DynamoDB to s3\_export, the data is written out in the specified format. In the following example, the data is written out as comma-separated values (CSV). 
 
-  ```
-   1. CREATE EXTERNAL TABLE {{hiveTableName}} ({{col1 string, col2 bigint, col3 array<string>}})
-   2. STORED BY 'org.apache.hadoop.hive.dynamodb.DynamoDBStorageHandler' 
-   3. TBLPROPERTIES ("dynamodb.table.name" = "{{dynamodbtable1}}", 
-   4. "dynamodb.column.mapping" = "{{col1:name,col2:year,col3:holidays}}");                      
-   5.                     
-   6. CREATE EXTERNAL TABLE {{s3_export}}({{a_col string, b_col bigint, c_col array<string>}})
-   7. ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' 
-   8. LOCATION '{{s3://amzn-s3-demo-bucket/path/subpath/}}';
-   9.                     
-  10. INSERT OVERWRITE TABLE {{s3_export}} SELECT * 
-  11. FROM {{hiveTableName}};
+  ```sql
+  CREATE EXTERNAL TABLE {{hiveTableName}} ({{col1 string, col2 bigint, col3 array<string>}})
+  STORED BY 'org.apache.hadoop.hive.dynamodb.DynamoDBStorageHandler' 
+  TBLPROPERTIES ("dynamodb.table.name" = "{{dynamodbtable1}}", 
+  "dynamodb.column.mapping" = "{{col1:name,col2:year,col3:holidays}}");                      
+                      
+  CREATE EXTERNAL TABLE {{s3_export}}({{a_col string, b_col bigint, c_col array<string>}})
+  ROW FORMAT DELIMITED FIELDS TERMINATED BY ',' 
+  LOCATION '{{s3://amzn-s3-demo-bucket/path/subpath/}}';
+                      
+  INSERT OVERWRITE TABLE {{s3_export}} SELECT * 
+  FROM {{hiveTableName}};
   ```
 
 **To export a DynamoDB table to an Amazon S3 bucket without specifying a column mapping**
 +  Create a Hive table that references data stored in DynamoDB. This is similar to the preceding example, except that you are not specifying a column mapping. The table must have exactly one column of type `map<string, string>`. If you then create an `EXTERNAL` table in Amazon S3 you can call the `INSERT OVERWRITE` command to write the data from DynamoDB to Amazon S3. You can use this to create an archive of your DynamoDB data in Amazon S3. Because there is no column mapping, you cannot query tables that are exported this way. Exporting data without specifying a column mapping is available in Hive 0.8.1.5 or later, which is supported on Amazon EMR AMI 2.2.*x* and later. 
 
-  ```
-   1. CREATE EXTERNAL TABLE {{hiveTableName}} (item map<string,string>)
-   2. STORED BY 'org.apache.hadoop.hive.dynamodb.DynamoDBStorageHandler' 
-   3. TBLPROPERTIES ("dynamodb.table.name" = "{{dynamodbtable1}}");  
-   4.     
-   5. CREATE EXTERNAL TABLE s3TableName (item map<string, string>)
-   6. ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' LINES TERMINATED BY '\n'
-   7. LOCATION '{{s3://amzn-s3-demo-bucket/path/subpath/}}'; 
-   8.                 
-   9. INSERT OVERWRITE TABLE {{s3TableName}} SELECT * 
-  10. FROM {{hiveTableName}};
+  ```sql
+  CREATE EXTERNAL TABLE {{hiveTableName}} (item map<string,string>)
+  STORED BY 'org.apache.hadoop.hive.dynamodb.DynamoDBStorageHandler' 
+  TBLPROPERTIES ("dynamodb.table.name" = "{{dynamodbtable1}}");  
+      
+  CREATE EXTERNAL TABLE s3TableName (item map<string, string>)
+  ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' LINES TERMINATED BY '\n'
+  LOCATION '{{s3://amzn-s3-demo-bucket/path/subpath/}}'; 
+                  
+  INSERT OVERWRITE TABLE {{s3TableName}} SELECT * 
+  FROM {{hiveTableName}};
   ```
 
 **To export a DynamoDB table to an Amazon S3 bucket using data compression**
 +  Hive provides several compression codecs you can set during your Hive session. Doing so causes the exported data to be compressed in the specified format. The following example compresses the exported files using the Lempel-Ziv-Oberhumer (LZO) algorithm. 
 
-  ```
-   1. SET hive.exec.compress.output=true;
-   2. SET io.seqfile.compression.type=BLOCK;
-   3. SET mapred.output.compression.codec = com.hadoop.compression.lzo.LzopCodec;                    
-   4.                     
-   5. CREATE EXTERNAL TABLE {{hiveTableName}} ({{col1 string, col2 bigint, col3 array<string>}})
-   6. STORED BY 'org.apache.hadoop.hive.dynamodb.DynamoDBStorageHandler' 
-   7. TBLPROPERTIES ("dynamodb.table.name" = "{{dynamodbtable1}}", 
-   8. "dynamodb.column.mapping" = "{{col1:name,col2:year,col3:holidays}}");                    
-   9.                     
-  10. CREATE EXTERNAL TABLE {{lzo_compression_table}} (line STRING)
-  11. ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' LINES TERMINATED BY '\n'
-  12. LOCATION '{{s3://amzn-s3-demo-bucket/path/subpath/}}';
-  13.                     
-  14. INSERT OVERWRITE TABLE {{lzo_compression_table}} SELECT * 
-  15. FROM {{hiveTableName}};
+  ```sql
+  SET hive.exec.compress.output=true;
+  SET io.seqfile.compression.type=BLOCK;
+  SET mapred.output.compression.codec = com.hadoop.compression.lzo.LzopCodec;                    
+                      
+  CREATE EXTERNAL TABLE {{hiveTableName}} ({{col1 string, col2 bigint, col3 array<string>}})
+  STORED BY 'org.apache.hadoop.hive.dynamodb.DynamoDBStorageHandler' 
+  TBLPROPERTIES ("dynamodb.table.name" = "{{dynamodbtable1}}", 
+  "dynamodb.column.mapping" = "{{col1:name,col2:year,col3:holidays}}");                    
+                      
+  CREATE EXTERNAL TABLE {{lzo_compression_table}} (line STRING)
+  ROW FORMAT DELIMITED FIELDS TERMINATED BY '\t' LINES TERMINATED BY '\n'
+  LOCATION '{{s3://amzn-s3-demo-bucket/path/subpath/}}';
+                      
+  INSERT OVERWRITE TABLE {{lzo_compression_table}} SELECT * 
+  FROM {{hiveTableName}};
   ```
 
    The available compression codecs are: 
@@ -94,15 +94,15 @@ Hive commands `DROP TABLE` and `CREATE TABLE` only act on the local tables in Hi
 **To export a DynamoDB table to HDFS**
 +  Use the following Hive command, where {{hdfs:///directoryName}} is a valid HDFS path and {{hiveTableName}} is a table in Hive that references DynamoDB. This export operation is faster than exporting a DynamoDB table to Amazon S3 because Hive 0.7.1.1 uses HDFS as an intermediate step when exporting data to Amazon S3. The following example also shows how to set `dynamodb.throughput.read.percent` to 1.0 in order to increase the read request rate. 
 
-  ```
-  1. CREATE EXTERNAL TABLE {{hiveTableName}} ({{col1 string, col2 bigint, col3 array<string>}})
-  2. STORED BY 'org.apache.hadoop.hive.dynamodb.DynamoDBStorageHandler' 
-  3. TBLPROPERTIES ("dynamodb.table.name" = "{{dynamodbtable1}}", 
-  4. "dynamodb.column.mapping" = "{{col1:name,col2:year,col3:holidays}}"); 
-  5.                     
-  6. SET dynamodb.throughput.read.percent=1.0;                    
-  7.                     
-  8. INSERT OVERWRITE DIRECTORY '{{hdfs:///directoryName}}' SELECT * FROM {{hiveTableName}};
+  ```sql
+  CREATE EXTERNAL TABLE {{hiveTableName}} ({{col1 string, col2 bigint, col3 array<string>}})
+  STORED BY 'org.apache.hadoop.hive.dynamodb.DynamoDBStorageHandler' 
+  TBLPROPERTIES ("dynamodb.table.name" = "{{dynamodbtable1}}", 
+  "dynamodb.column.mapping" = "{{col1:name,col2:year,col3:holidays}}"); 
+                      
+  SET dynamodb.throughput.read.percent=1.0;                    
+                      
+  INSERT OVERWRITE DIRECTORY '{{hdfs:///directoryName}}' SELECT * FROM {{hiveTableName}};
   ```
 
    You can also export data to HDFS using formatting and compression as shown above for the export to Amazon S3. To do so, simply replace the Amazon S3 directory in the examples above with an HDFS directory. 
@@ -112,18 +112,18 @@ Hive commands `DROP TABLE` and `CREATE TABLE` only act on the local tables in Hi
 **To read non-printable UTF-8 character data in Hive**
 + You can read and write non-printable UTF-8 character data with Hive by using the `STORED AS SEQUENCEFILE` clause when you create the table. A SequenceFile is Hadoop binary file format; you need to use Hadoop to read this file. The following example shows how to export data from DynamoDB into Amazon S3. You can use this functionality to handle non-printable UTF-8 encoded characters. 
 
-  ```
-   1. CREATE EXTERNAL TABLE {{hiveTableName}} ({{col1 string, col2 bigint, col3 array<string>}})
-   2. STORED BY 'org.apache.hadoop.hive.dynamodb.DynamoDBStorageHandler' 
-   3. TBLPROPERTIES ("dynamodb.table.name" = "{{dynamodbtable1}}", 
-   4. "dynamodb.column.mapping" = "{{col1:name,col2:year,col3:holidays}}");                      
-   5.                     
-   6. CREATE EXTERNAL TABLE {{s3_export}}({{a_col string, b_col bigint, c_col array<string>}})
-   7. STORED AS SEQUENCEFILE
-   8. LOCATION '{{s3://amzn-s3-demo-bucket/path/subpath/}}';
-   9.                     
-  10. INSERT OVERWRITE TABLE {{s3_export}} SELECT * 
-  11. FROM {{hiveTableName}};
+  ```sql
+  CREATE EXTERNAL TABLE {{hiveTableName}} ({{col1 string, col2 bigint, col3 array<string>}})
+  STORED BY 'org.apache.hadoop.hive.dynamodb.DynamoDBStorageHandler' 
+  TBLPROPERTIES ("dynamodb.table.name" = "{{dynamodbtable1}}", 
+  "dynamodb.column.mapping" = "{{col1:name,col2:year,col3:holidays}}");                      
+                      
+  CREATE EXTERNAL TABLE {{s3_export}}({{a_col string, b_col bigint, c_col array<string>}})
+  STORED AS SEQUENCEFILE
+  LOCATION '{{s3://amzn-s3-demo-bucket/path/subpath/}}';
+                      
+  INSERT OVERWRITE TABLE {{s3_export}} SELECT * 
+  FROM {{hiveTableName}};
   ```
 
 ## Importing data to DynamoDB
