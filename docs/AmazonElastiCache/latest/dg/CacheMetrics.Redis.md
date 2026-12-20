@@ -292,6 +292,8 @@ For a full list of available commands, see [commands](https://valkey.io/commands
 |  ListBasedCmdsLatency |  Latency of list-based commands.  | Microseconds | 
 | NonKeyTypeCmds | The total number of commands that are not key-based. This is derived from the commandstats statistic by summing all of the commands that do not act upon a key, for example, acl, dbsize or info. | Count | 
 | NonKeyTypeCmdsLatency | Latency of non-key-based commands. | Microseconds | 
+| PathHashBasedCmds | The total number of Path Hash commands, including both read and write commands. This is derived from the commandstats statistic by summing all of the commands that act upon Path Hash keys (phset, phget, phprefixes, and so on). Available for Valkey 9.2 and later. | Count | 
+| PathHashBasedCmdsLatency | Latency of all Path Hash commands, including both read and write commands. Available for Valkey 9.2 and later. | Microseconds | 
 | PubSubBasedCmds | The total number of commands for pub/sub functionality. This is derived from the commandstatsstatistics by summing all of the commands used for pub/sub functionality: psubscribe, publish, pubsub, punsubscribe, ssubscribe, sunsubscribe, spublish, subscribe, and unsubscribe. | Count | 
 | PubSubBasedCmdsLatency | Latency of pub/sub-based commands. | Microseconds | 
 | SetBasedCmds | The total number of commands that are set-based. This is derived from the commandstats statistic by summing all of the commands that act upon one or more sets (scard, sdiff, sadd, sunion, and so on). | Count | 

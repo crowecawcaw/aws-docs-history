@@ -16,6 +16,9 @@ On the surface, the engines look similar. Each of them is an in-memory key-value
 + You need to cache objects.
 
 **Choose Valkey or Redis OSS with ElastiCache if the following apply for you:**
++ **ElastiCache version 9.2 for Valkey**
+
+  You want prefix lookups with the Path Hash data type, server-side hot key detection with `HOTKEYS`, or hybrid search with `FT.HYBRID`. For more information, see [Finding hot keys](hot-keys.md), [Valkey 9.2](engine-versions.md#valkey-version-9.2.main), and [Path Hashes](https://valkey.io/topics/path-hashes/) on the Valkey.io website.
 + **ElastiCache version 9.1 for Valkey**
 
   You want a shared key-value (KV) cache for self-hosted LLM inference on the `cache.i8ge.48xlarge` node type. This node type requires Valkey 9.1 or later. For more information, see [Distributed KV caching](distributed-kv-caching.md) and [Valkey 9.1](engine-versions.md#valkey-version-9.1.main).

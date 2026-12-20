@@ -24,7 +24,7 @@ You can change the following parameter with a custom parameter group in the `val
 | --- | --- | --- | 
 | maxmemory-policy | allkeys-lru | Controls which keys can be evicted. For more information, see [Eviction and memory management](#distributed-kv-caching-configuration.tiering). | 
 
-For the parameters of the `valkey9` family, see [Valkey 9.1 and Valkey 9.0 parameter changes](ParameterGroups.Engine.md#ParameterGroups.Valkey.9.0).
+For the parameters of the `valkey9` family, see [Valkey 9.0 parameter changes](ParameterGroups.Engine.md#ParameterGroups.Valkey.9.0).
 
 ## Eviction and memory management
 <a name="distributed-kv-caching-configuration.tiering"></a>

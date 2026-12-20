@@ -4,6 +4,23 @@
 
 This section covers the supported Valkey, Memcached, and Redis OSS engines and how to upgrade. Note that all features available with Redis OSS 7.2 are available in Valkey 7.2 and above by default. You can also upgrade from some existing ElastiCache for Redis OSS engines to a Valkey engine.
 
+## ElastiCache version 9.2 for Valkey
+<a name="valkey-version-9.2.main"></a>
+
+ElastiCache version 9.2 for Valkey is available on node-based clusters.
+
+Here are some of the new features introduced in Valkey 9.2 (compared to ElastiCache Valkey 9.1):
++ **Path Hash data type** – A new data type that stores records under paths in a single key, with commands for exact-path lookups, longest-prefix matching, and prefix traversal. Use it for API route lookup, prefix-based configuration, and hierarchical keys. For more information, see [Path Hashes](https://valkey.io/topics/path-hashes/) on the Valkey.io website.
++ **Hot key detection** – Find the keys that clients access most often on each node with `HOTKEYS GET`. Hot key detection is off by default. Turn it on with the `hotkeys-top-k` parameter. For more information, see [Finding hot keys](hot-keys.md).
++ **Conditional commands** – `DELEX` deletes a string key only when its value matches (`IFEQ`) or differs from (`IFNE`) a given value. `SET` adds the `IFNE` option. `EXEC` adds the `IFEQ`, `IFNE`, `NX`, and `XX` conditions for optimistic locking of transactions without `WATCH`. `INCREX` increments a key and optionally sets its expiration in one atomic operation. `MOVE` adds the `REPLACE` option, which overwrites an existing key in the destination database.
++ **Sorted set memory reduction** – Large sorted sets use a B\+ tree instead of a skiplist, which reduces memory overhead by 36 to 43% per member.
++ **Valkey Search 1.3** – `FT.HYBRID` score fusion, BM25STD relevance scoring, cursors for large result sets, `FLOAT16` and `BFLOAT16` vectors, full-text search in 12 languages, and lower index memory. For more information, see [Search features in Valkey 9.2 and later](search.md#search-valkey-9.2-features).
++ Over 250 additional enhancements including the `XACKDEL` and `XDELEX` stream commands, the `XX` option for `SISMEMBER` and the `ZRANGE` family of commands, faster hash, set, and sorted set lookups with I/O threads, and faster replica processing. For the complete list, see [Valkey 9.2 Release Notes](https://github.com/valkey-io/valkey/releases/tag/9.2.0) on the GitHub website.
+
+For more information on Valkey, see [Valkey](https://valkey.io/).
+
+For more information on the Valkey 9.2 release, see [Valkey 9.2 Release Notes](https://github.com/valkey-io/valkey/releases/tag/9.2.0) on the GitHub website.
+
 ## ElastiCache version 9.1 for Valkey
 <a name="valkey-version-9.1.main"></a>
 

@@ -11,6 +11,11 @@ Common use cases include:
 + **Real-time rankings and trends** - Compute top performers by engagement metrics such as views, scores, or sales across categories, with results that reflect the latest data without scheduled recomputation.
 + **Operational reporting and analytics** - Generate summary metrics such as averages, totals, and distributions over session, order, or transaction data on demand or on a schedule, without a separate analytics layer.
 
+In Valkey 9.2 and later, aggregations also support the following on node-based clusters:
++ **New reducers** - `TOLIST`, `FIRST_VALUE`, `RANDOM_SAMPLE`, `COUNT_DISTINCTISH`, and `QUANTILE`. `COUNT_DISTINCTISH` and `QUANTILE` return approximate results.
++ **Cursors** - Add the `WITHCURSOR` option to `FT.AGGREGATE` to page through large result sets, and use `FT.CURSOR READ` and `FT.CURSOR DEL` to read more results or delete the cursor. For more information, see [FT.CURSOR](https://valkey.io/commands/ft.cursor/) on the Valkey.io website.
++ **Hybrid results** - The results of `FT.HYBRID` pass through the same processing stages as `FT.AGGREGATE`. For more information, see [FT.HYBRID](https://valkey.io/commands/ft.hybrid/) on the Valkey.io website.
+
 For more details on the command syntax, see [FT.AGGREGATE](https://valkey.io/commands/ft.aggregate/) on the Valkey documentation.
 
 For more details related to aggregation expressions, see [Valkey search expressions](https://valkey.io/topics/search-expressions/).

@@ -13,3 +13,4 @@ To manage your cache, it's important that you know how your caches are performin
 + [Amazon SNS monitoring of ElastiCache events](ECEvents.md)
 + [Log delivery](Log_Delivery.md)
 + [Monitoring use with CloudWatch Metrics](CacheMetrics.md)
++ [Finding hot keys](hot-keys.md)

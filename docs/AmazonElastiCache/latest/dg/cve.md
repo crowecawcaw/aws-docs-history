@@ -17,7 +17,15 @@ An asterisk (\*) in the following table indicates you must have the latest servi
 
 | CVE | Valkey 9.1 | Valkey 9.0 | Valkey 8.2 | Valkey 8.1 | Valkey 8.0 | Valkey 7.2 | Redis OSS 7.1 | Redis OSS 7.0 | Redis OSS 6.2 | Redis OSS 6.0 | Redis OSS 5.0 | Redis OSS 4.0 | 
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | 
-| [GHSA-f4q9-j22m-xqq9 on the GitHub website](https://github.com/valkey-io/valkey/security/advisories/GHSA-f4q9-j22m-xqq9)\* | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | 
+| [CVE-2026-125947](https://www.cve.org/CVERecord?id=CVE-2026-125947)\* | Yes | Yes | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | 
+| [CVE-2026-125946](https://www.cve.org/CVERecord?id=CVE-2026-125946)\* | Yes | Yes | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | 
+| [CVE-2026-125945](https://www.cve.org/CVERecord?id=CVE-2026-125945)\* | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Not applicable | Not applicable | Not applicable | 
+| [CVE-2026-125944](https://www.cve.org/CVERecord?id=CVE-2026-125944)\* | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | 
+| [CVE-2026-125943](https://www.cve.org/CVERecord?id=CVE-2026-125943)\* | Yes | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | 
+| [CVE-2026-125941](https://www.cve.org/CVERecord?id=CVE-2026-125941)\* | Yes | Yes | Yes | Yes | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | 
+| [CVE-2026-125940](https://www.cve.org/CVERecord?id=CVE-2026-125940)\* | Yes | Yes | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | 
+| [CVE-2026-125939](https://www.cve.org/CVERecord?id=CVE-2026-125939)\* | Yes | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | Not applicable | 
+| [CVE-2026-136156](https://www.cve.org/CVERecord?id=CVE-2026-136156)\* | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | 
 | [CVE-2026-66373](https://www.cve.org/CVERecord?id=CVE-2026-66373)\* | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Not applicable | 
 | [CVE-2026-25589](https://www.cve.org/CVERecord?id=CVE-2026-25589) | Not applicable | Not applicable | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Not applicable | Not applicable | Not applicable | 
 | [CVE-2026-25588](https://www.cve.org/CVERecord?id=CVE-2026-25588) | Not applicable | Not applicable | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Not applicable | Not applicable | Not applicable | 

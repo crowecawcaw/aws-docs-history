@@ -16,7 +16,8 @@ If you do not specify a parameter group for your Valkey or Redis OSS cluster, th
 <a name="ParameterGroups.Redis"></a>
 
 **Topics**
-+ [Valkey 9.1 and Valkey 9.0 parameter changes](#ParameterGroups.Valkey.9.0)
++ [Valkey 9.2 parameter changes](#ParameterGroups.Valkey.9.2)
++ [Valkey 9.0 parameter changes](#ParameterGroups.Valkey.9.0)
 + [Valkey 8.2 parameter changes](#ParameterGroups.Valkey.8.2)
 + [Valkey 8.1 parameter changes](#ParameterGroups.Valkey.8.1)
 + [Valkey 8.0 parameter changes](#ParameterGroups.Valkey.8)
@@ -38,7 +39,23 @@ If you do not specify a parameter group for your Valkey or Redis OSS cluster, th
 + [Valkey node-type specific parameters](#ParameterGroups.Valkey.NodeSpecific)
 + [Redis OSS node-type specific parameters](#ParameterGroups.Redis.NodeSpecific)
 
-### Valkey 9.1 and Valkey 9.0 parameter changes
+### Valkey 9.2 parameter changes
+<a name="ParameterGroups.Valkey.9.2"></a>
+
+**Parameter group family:** valkey9
+
+
+**New parameters in Valkey 9.2**  
+
+| Parameter | Description | Values | Default | Modifiable | 
+| --- | --- | --- | --- | --- | 
+| hotkeys-top-k (added in 9.2) | The number of hot keys that each node tracks and reports with HOTKEYS GET. 0 turns hot key detection off. Set this parameter to turn on hot key detection. Changes take effect immediately. | 0 to 1,000 | 0 | Yes | 
+| hotkeys-sampling-percentage (added in 9.2) | The percentage of key accesses that each node samples for hot key detection. Changes take effect immediately. | 1 to 100 | 1 | Yes | 
+| hotkeys-window-seconds (added in 9.2) | The length of the hot key measurement window, in seconds. Changes take effect immediately. | 1 to 300 | 1 | Yes | 
+
+For more information, see [Finding hot keys](hot-keys.md).
+
+### Valkey 9.0 parameter changes
 <a name="ParameterGroups.Valkey.9.0"></a>
 
 **Parameter group family:** valkey9
@@ -46,12 +63,12 @@ If you do not specify a parameter group for your Valkey or Redis OSS cluster, th
 **Note**  
 Valkey 9.0 and above parameter groups are incompatible with Valkey 8.x and Redis OSS.
 
-New parameter group families for Valkey 9.1 and Valkey 9.0:
-+ `default.valkey9` – Default parameter group for Valkey 9.1 and Valkey 9.0 (cluster mode disabled).
-+ `default.valkey9.cluster.on` – Default parameter group for Valkey 9.1 and Valkey 9.0 with cluster mode enabled.
+New parameter group families for Valkey 9.2, Valkey 9.1, and Valkey 9.0:
++ `default.valkey9` – Default parameter group for Valkey 9.2, Valkey 9.1, and Valkey 9.0 (cluster mode disabled).
++ `default.valkey9.cluster.on` – Default parameter group for Valkey 9.2, Valkey 9.1, and Valkey 9.0 with cluster mode enabled.
 
 
-**New customer-visible parameter in Valkey 9.0**  
+**New parameters in Valkey 9.0**  
 
 | Parameter | Description | Values | Default | Modifiable | 
 | --- | --- | --- | --- | --- | 
@@ -430,7 +447,7 @@ For Redis OSS 2.8.23 the following additional parameter is supported.
 | close-on-slave-write  | Default: yes<br />Type: string (yes/no)<br />Modifiable: Yes<br />Changes Take Effect: Immediately | If enabled, clients who attempt to write to a read-only replica will be disconnected. | 
 
 #### How close-on-slave-write works
-<a name="w2aac29c18c30c49c15c41b9"></a>
+<a name="w2aac29c18c30c49c15c43b9"></a>
 
 The `close-on-slave-write` parameter is introduced by Amazon ElastiCache to give you more control over how your cluster responds when a primary node and a read replica node swap roles due to promoting a read replica to primary.
 
@@ -448,7 +465,7 @@ With `close-on-replica-write` enabled, any time a client attempts to write to a 
 
 
 #### When you might disable close-on-replica-write
-<a name="w2aac29c18c30c49c15c41c11"></a>
+<a name="w2aac29c18c30c49c15c43c11"></a>
 
 If disabling `close-on-replica-write` results in writes to the failing cluster, why disable `close-on-replica-write`?
 
@@ -497,7 +514,7 @@ For Redis OSS 2.8.6 the following additional parameters are supported.
 | --- | --- | --- | 
 | min-slaves-max-lag  | Default: 10<br />Type: integer<br />Modifiable: Yes<br />Changes Take Effect: Immediately | The number of seconds within which the primary node must receive a ping request from a read replica. If this amount of time passes and the primary does not receive a ping, then the replica is no longer considered available. If the number of available replicas drops below min-slaves-to-write, then the primary will stop accepting writes at that point.<br />If either this parameter or min-slaves-to-write is 0, then the primary node will always accept writes requests, even if no replicas are available. | 
 | min-slaves-to-write | Default: 0<br />Type: integer<br />Modifiable: Yes<br />Changes Take Effect: Immediately | The minimum number of read replicas which must be available in order for the primary node to accept writes from clients. If the number of available replicas falls below this number, then the primary node will no longer accept write requests.<br />If either this parameter or min-slaves-max-lag is 0, then the primary node will always accept writes requests, even if no replicas are available. | 
-| notify-keyspace-events | Default: (an empty string)<br />Type: string<br />Modifiable: Yes<br />Changes Take Effect: Immediately | The types of keyspace events that Redis OSS can notify clients of. Each event type is represented by a single letter:<br />+  **K** — Keyspace events, published with a prefix of *\_\_keyspace@<db>\_\_ * <br />+  **E** — Key-event events, published with a prefix of *\_\_keyevent@<db>\_\_* <br />+  **g** — Generic, non-specific commands such as *DEL*, *EXPIRE*, *RENAME*, etc. <br />+  **$** — String commands <br />+  **l** — List commands <br />+  **s** — Set commands <br />+  **h** — Hash commands <br />+  **z** — Sorted set commands <br />+  **x** — Expired events (events generated every time a key expires) <br />+  **e** — Evicted events (events generated when a key is evicted for maxmemory) <br />+  **A** — An alias for *g$lshzxe* <br />**Note:** Include at least **K** or **E** in the string so that Amazon ElastiCache can deliver notifications. Event-type characters (such as `x` for expired events) identify what happened, but do not trigger delivery on their own. If you omit **K** and **E**, Amazon ElastiCache accepts the configuration without error, but silently disables notifications.<br />You can have any combination of these event types. For example, *AKE* means that Redis OSS can publish notifications of all event types.<br />Do not use any characters other than those listed above; attempts to do so will result in error messages.<br />By default, this parameter is set to an empty string, meaning that keyspace event notification is disabled. | 
+| notify-keyspace-events | Default: (an empty string)<br />Type: string<br />Modifiable: Yes<br />Changes Take Effect: Immediately | The types of keyspace events that Redis OSS can notify clients of. Each event type is represented by a single letter:<br />+  **K** — Keyspace events, published with a prefix of *\_\_keyspace@<db>\_\_ * <br />+  **E** — Key-event events, published with a prefix of *\_\_keyevent@<db>\_\_* <br />+  **g** — Generic, non-specific commands such as *DEL*, *EXPIRE*, *RENAME*, etc. <br />+  **$** — String commands <br />+  **l** — List commands <br />+  **s** — Set commands <br />+  **h** — Hash commands <br />+  **z** — Sorted set commands <br />+  **x** — Expired events (events generated every time a key expires) <br />+  **e** — Evicted events (events generated when a key is evicted for maxmemory) <br />+  **A** — An alias for *g$lshzxe* <br />**Note:** Include at least **K** or **E** in the string so that Amazon ElastiCache can deliver notifications. Event-type characters (such as `x` for expired events) identify what happened, but do not trigger delivery on their own. If you omit **K** and **E**, Amazon ElastiCache accepts the configuration without error, but silently disables notifications.<br />You can have any combination of these event types. For example, *AKE* means that Redis OSS can publish notifications of all event types.<br />Do not use any characters other than those listed above; attempts to do so will result in error messages.<br />ElastiCache doesn't accept the Path Hash event type (**p**) in this parameter. In Valkey 9.2 and later, the **A** alias includes Path Hash events.<br />By default, this parameter is set to an empty string, meaning that keyspace event notification is disabled. | 
 | repl-backlog-size | Default: 1048576<br />Type: integer<br />Modifiable: Yes<br />Changes Take Effect: Immediately | The size, in bytes, of the primary node backlog buffer. The backlog is used for recording updates to data at the primary node. When a read replica connects to the primary, it attempts to perform a partial sync (`psync`), where it applies data from the backlog to catch up with the primary node. If the `psync` fails, then a full sync is required.<br />The minimum value for this parameter is 16384. Beginning with Redis OSS 2.8.22, this parameter applies to the primary cluster as well as the read replicas.  | 
 | repl-backlog-ttl | Default: 3600<br />Type: integer<br />Modifiable: Yes<br />Changes Take Effect: Immediately | The number of seconds that the primary node will retain the backlog buffer. Starting from the time the last replica node disconnected, the data in the backlog will remain intact until `repl-backlog-ttl` expires. If the replica has not connected to the primary within this time, then the primary will release the backlog buffer. When the replica eventually reconnects, it will have to perform a full sync with the primary.<br />If this parameter is set to 0, then the backlog buffer will never be released. | 
 | repl-timeout | Default: 60<br />Type: integer<br />Modifiable: Yes<br />Changes Take Effect: Immediately | Represents the timeout period, in seconds, for: <br />+  Bulk data transfer during synchronization, from the read replica's perspective <br />+  Primary node timeout from the replica's perspective <br />+  Replica timeout from the primary node's perspective  | 

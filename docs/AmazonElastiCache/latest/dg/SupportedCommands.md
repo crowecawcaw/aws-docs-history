@@ -11,6 +11,8 @@ The following Valkey and Redis OSS commands are supported by serverless caches. 
 
 For information on Bloom Filter commands see [Bloom filter commands](BloomFilters.md#SupportedCommandsBloom)
 
+For information on Path Hash commands, which are available on node-based clusters only, see [Path Hash commands](#SupportedCommandsPathHash).
+
 **Bitmap Commands**
 + `BITCOUNT`
 
@@ -821,6 +823,16 @@ When using node-based ElastiCache clusters for Valkey and Redis OSS, flush comma
   Remove all keys from the current database. This operation is not guaranteed to be atomic across all slots.
 
   [Learn more](https://valkey.io/commands/flushdb/)
++ `HOTKEYS GET`
+
+  Returns the hot keys of the last completed tracking window, ordered by estimated accesses per second. In Valkey 9.2 and later, available on node-based clusters. For more information, see [Finding hot keys](hot-keys.md).
+
+  [Learn more](https://valkey.io/commands/hotkeys-get/)
++ `HOTKEYS RESET`
+
+  Clears the hot key statistics on the node. In Valkey 9.2 and later, available on node-based clusters. For more information, see [Finding hot keys](hot-keys.md).
+
+  [Learn more](https://valkey.io/commands/hotkeys-reset/)
 + `INFO`
 
   Returns information and statistics about the server.
@@ -880,7 +892,7 @@ When using node-based ElastiCache clusters for Valkey and Redis OSS, flush comma
   [Learn more](https://valkey.io/commands/sinterstore/)
 + `SISMEMBER`
 
-  Determines whether a member belongs to a set.
+  Determines whether a member belongs to a set. In Valkey 9.2 and later, supports the `XX` option, which returns -1 if the key doesn't exist.
 
   [Learn more](https://valkey.io/commands/sismember/)
 + `SMEMBERS`
@@ -1022,17 +1034,17 @@ When using node-based ElastiCache clusters for Valkey and Redis OSS, flush comma
   [Learn more](https://valkey.io/commands/zrandmember/)
 + `ZRANGE`
 
-  Returns members in a sorted set within a range of indexes.
+  Returns members in a sorted set within a range of indexes. In Valkey 9.2 and later, supports the `XX` option, which returns nil if the key doesn't exist.
 
   [Learn more](https://valkey.io/commands/zrange/)
 + `ZRANGEBYLEX`
 
-  Returns members in a sorted set within a lexicographical range.
+  Returns members in a sorted set within a lexicographical range. In Valkey 9.2 and later, supports the `XX` option, which returns nil if the key doesn't exist.
 
   [Learn more](https://valkey.io/commands/zrangebylex/)
 + `ZRANGEBYSCORE`
 
-  Returns members in a sorted set within a range of scores.
+  Returns members in a sorted set within a range of scores. In Valkey 9.2 and later, supports the `XX` option, which returns nil if the key doesn't exist.
 
   [Learn more](https://valkey.io/commands/zrangebyscore/)
 + `ZRANGESTORE`
@@ -1067,17 +1079,17 @@ When using node-based ElastiCache clusters for Valkey and Redis OSS, flush comma
   [Learn more](https://valkey.io/commands/zremrangebyscore/)
 + `ZREVRANGE`
 
-  Returns members in a sorted set within a range of indexes in reverse order.
+  Returns members in a sorted set within a range of indexes in reverse order. In Valkey 9.2 and later, supports the `XX` option, which returns nil if the key doesn't exist.
 
   [Learn more](https://valkey.io/commands/zrevrange/)
 + `ZREVRANGEBYLEX`
 
-  Returns members in a sorted set within a lexicographical range in reverse order.
+  Returns members in a sorted set within a lexicographical range in reverse order. In Valkey 9.2 and later, supports the `XX` option, which returns nil if the key doesn't exist.
 
   [Learn more](https://valkey.io/commands/zrevrangebylex/)
 + `ZREVRANGEBYSCORE`
 
-  Returns members in a sorted set within a range of scores in reverse order.
+  Returns members in a sorted set within a range of scores in reverse order. In Valkey 9.2 and later, supports the `XX` option, which returns nil if the key doesn't exist.
 
   [Learn more](https://valkey.io/commands/zrevrangebyscore/)
 + `ZREVRANK`
@@ -1112,6 +1124,11 @@ When using node-based ElastiCache clusters for Valkey and Redis OSS, flush comma
   Returns the number of messages that were successfully acknowledged by the consumer group member of a stream.
 
   [Learn more](https://valkey.io/commands/xack/)
++ `XACKDEL`
+
+  Acknowledges messages for a consumer group and, depending on the mode, deletes them from the stream. In Valkey 9.2 and later, available on node-based clusters.
+
+  [Learn more](https://valkey.io/commands/xackdel/)
 + `XADD`
 
   Appends a new message to a stream. Creates the key if it doesn't exist.
@@ -1132,6 +1149,11 @@ When using node-based ElastiCache clusters for Valkey and Redis OSS, flush comma
   Returns the number of messages after removing them from a stream.
 
   [Learn more](https://valkey.io/commands/xdel/)
++ `XDELEX`
+
+  Deletes messages from a stream, with control over how the deletion affects consumer group references. In Valkey 9.2 and later, available on node-based clusters.
+
+  [Learn more](https://valkey.io/commands/xdelex/)
 + `XGROUP CREATE`
 
   Creates a consumer group. 
@@ -1224,6 +1246,11 @@ When using node-based ElastiCache clusters for Valkey and Redis OSS, flush comma
   Decrements a number from the integer value of a key. Uses 0 as initial value if the key doesn't exist.
 
   [Learn more](https://valkey.io/commands/decrby/)
++ `DELEX`
+
+  Deletes a string key only if its current value matches (`IFEQ`) or differs from (`IFNE`) the given value. In Valkey 9.2 and later, available on node-based clusters.
+
+  [Learn more](https://valkey.io/commands/delex/)
 + `GET`
 
   Returns the string value of a key.
@@ -1264,6 +1291,11 @@ When using node-based ElastiCache clusters for Valkey and Redis OSS, flush comma
   Increment the floating point value of a key by a number. Uses 0 as initial value if the key doesn't exist.
 
   [Learn more](https://valkey.io/commands/incrbyfloat/)
++ `INCREX`
+
+  Increments the numeric value of a key and optionally sets or updates its expiration in the same atomic operation. Uses 0 as initial value if the key doesn't exist. In Valkey 9.2 and later, available on node-based clusters.
+
+  [Learn more](https://valkey.io/commands/increx/)
 + `LCS`
 
   Finds the longest common substring.
@@ -1296,7 +1328,7 @@ When using node-based ElastiCache clusters for Valkey and Redis OSS, flush comma
   [Learn more](https://valkey.io/commands/psetex/)
 + `SET`
 
-  Sets the string value of a key, ignoring its type. The key is created if it doesn't exist.
+  Sets the string value of a key, ignoring its type. The key is created if it doesn't exist. In Valkey 9.2 and later, supports the `IFNE` option, which sets the key if it doesn't exist or its current value differs from the given value.
 
   [Learn more](https://valkey.io/commands/set/)
 + `SETEX`
@@ -1333,7 +1365,7 @@ When using node-based ElastiCache clusters for Valkey and Redis OSS, flush comma
   [Learn more](https://valkey.io/commands/discard/)
 + `EXEC`
 
-  Executes all commands in a transaction.
+  Executes all commands in a transaction. In Valkey 9.2 and later, supports the `IFEQ`, `IFNE`, `NX`, and `XX` conditions, which run the transaction only if the conditions are met.
 
   [Learn more](https://valkey.io/commands/exec/)
 + `MULTI`
@@ -1363,6 +1395,21 @@ The following search commands are supported by ElastiCache for Valkey.
   Runs an aggregation pipeline against an index.
 
   [Learn more](https://valkey.io/commands/ft.aggregate/)
++ `FT.HYBRID`
+
+  Runs a text, tag, or numeric query and a vector similarity search over one index, and fuses the two ranked result lists into one. In Valkey 9.2 and later, available on node-based clusters.
+
+  [Learn more](https://valkey.io/commands/ft.hybrid/)
++ `FT.CURSOR READ`
+
+  Reads more results from a cursor created by the `WITHCURSOR` option of `FT.SEARCH`, `FT.AGGREGATE`, or `FT.HYBRID`. In Valkey 9.2 and later, available on node-based clusters.
+
+  [Learn more](https://valkey.io/commands/ft.cursor/)
++ `FT.CURSOR DEL`
+
+  Deletes a cursor created by the `WITHCURSOR` option. In Valkey 9.2 and later, available on node-based clusters.
+
+  [Learn more](https://valkey.io/commands/ft.cursor/)
 + `FT.DROPINDEX`
 
   Deletes an index.
@@ -1416,6 +1463,71 @@ The following large object commands are supported by ElastiCache for Valkey. The
 
   [Learn more](https://valkey.io/commands/blob.tcp_set/)
 
+## Path Hash commands
+<a name="SupportedCommandsPathHash"></a>
+
+The following Path Hash commands are supported by ElastiCache for Valkey 9.2 and later. They are available on node-based clusters only. For more information, see [Path Hashes](https://valkey.io/topics/path-hashes/) on the Valkey.io website. ElastiCache doesn't accept the Path Hash event type (**p**) in the [`notify-keyspace-events`](ParameterGroups.Engine.md#ParameterGroups.notify-keyspace-events) parameter, but in Valkey 9.2 and later the **A** alias includes Path Hash events.
++ `PHDEL`
+
+  Deletes the specified fields at an exact path. If you don't specify fields, deletes the whole path.
+
+  [Learn more](https://valkey.io/commands/phdel/)
++ `PHGET`
+
+  Returns the values of the requested fields at an exact path.
+
+  [Learn more](https://valkey.io/commands/phget/)
++ `PHGETALL`
+
+  Returns all field-value pairs at an exact path.
+
+  [Learn more](https://valkey.io/commands/phgetall/)
++ `PHMGET`
+
+  Returns field values from one or more exact paths.
+
+  [Learn more](https://valkey.io/commands/phmget/)
++ `PHMSET`
+
+  Atomically sets fields at one or more exact paths. Creates the key or paths if they don't exist.
+
+  [Learn more](https://valkey.io/commands/phmset/)
++ `PHPATHCOUNT`
+
+  Returns the number of stored paths, optionally only the paths that start with a given prefix.
+
+  [Learn more](https://valkey.io/commands/phpathcount/)
++ `PHPATHDEL`
+
+  Deletes an exact path and its fields. With `WITHSUBPATHS`, also deletes every path that starts with the given path.
+
+  [Learn more](https://valkey.io/commands/phpathdel/)
++ `PHPATHEXISTS`
+
+  Determines whether an exact path exists.
+
+  [Learn more](https://valkey.io/commands/phpathexists/)
++ `PHPATHSCAN`
+
+  Incrementally iterates over stored paths in byte lexicographic order, optionally only the paths that start with a given prefix.
+
+  [Learn more](https://valkey.io/commands/phpathscan/)
++ `PHPREFIXES`
+
+  Returns the stored paths that are prefixes of a query, ordered from longest to shortest.
+
+  [Learn more](https://valkey.io/commands/phprefixes/)
++ `PHSCAN`
+
+  Incrementally iterates over the field-value pairs at an exact path.
+
+  [Learn more](https://valkey.io/commands/phscan/)
++ `PHSET`
+
+  Sets one or more field-value pairs at an exact path. Creates the key or path if it doesn't exist.
+
+  [Learn more](https://valkey.io/commands/phset/)
+
 ## Restricted Valkey and Redis OSS commands
 <a name="RestrictedCommandsRedis"></a>
 
@@ -1424,6 +1536,11 @@ To deliver a managed service experience, ElastiCache restricts access to certain
 + `acl load`
 + `acl save`
 + `acl deluser`
++ `acl delrole`
++ `acl digest`
++ `acl getrole`
++ `acl roles`
++ `acl setrole`
 + `bgrewriteaof`
 + `bgsave`
 + `cluster addslot`
@@ -1436,8 +1553,10 @@ To deliver a managed service experience, ElastiCache restricts access to certain
 + `cluster forget `
 + `cluster links`
 + `cluster meet`
++ `cluster migrateslots` with the `AUTH` option
 + `cluster setslot`
 + `config`
++ `config info`
 + `debug`
 + `migrate`
 + `psync`
@@ -1467,8 +1586,12 @@ In addition, the following commands are unavailable for serverless caches:
 + `commandlog help`
 + `commandlog len`
 + `commandlog reset`
++ `delex`
 + `fcall`
 + `fcall_ro`
++ `ft.cursor del`
++ `ft.cursor read`
++ `ft.hybrid`
 + `function`
 + `function delete`
 + `function dump`
@@ -1479,6 +1602,9 @@ In addition, the following commands are unavailable for serverless caches:
 + `function load`
 + `function restore`
 + `function stats`
++ `hotkeys get`
++ `hotkeys reset`
++ `increx`
 + `keys`
 + `lastsave`
 + `latency`
@@ -1506,6 +1632,18 @@ In addition, the following commands are unavailable for serverless caches:
 + `object refcount`
 + `pfdebug`
 + `pfselftest`
++ `phdel`
++ `phget`
++ `phgetall`
++ `phmget`
++ `phmset`
++ `phpathcount`
++ `phpathdel`
++ `phpathexists`
++ `phpathscan`
++ `phprefixes`
++ `phscan`
++ `phset`
 + `psubscribe`
 + `pubsub numpat`
 + `punsubscribe`
@@ -1517,6 +1655,8 @@ In addition, the following commands are unavailable for serverless caches:
 + `slowlog reset`
 + `swapdb`
 + `wait`
++ `xackdel`
++ `xdelex`
 
 ## Supported Memcached commands
 <a name="SupportedCommandsMem"></a>

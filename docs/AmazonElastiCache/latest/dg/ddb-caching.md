@@ -13,3 +13,4 @@ DynamoDB caching provides in-memory caching for DynamoDB items and query results
 + [Configuring DynamoDB caching](ddb-caching-configuration.md)
 + [Monitoring DynamoDB caching](ddb-caching-monitoring.md)
 + [Billing for DynamoDB caching](ddb-caching-billing.md)
++ [Comparison with DAX](ddb-caching-comparison-dax.md)

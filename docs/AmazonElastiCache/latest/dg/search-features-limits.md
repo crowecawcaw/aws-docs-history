@@ -5,7 +5,9 @@
 ## Search availability
 <a name="search-availability"></a>
 
-ElastiCache Valkey version 9.0 and above provides support for pure non vector, vector, and hybrid workloads including Numeric, Tag (exact-match), Full-text, Vector searches, and Aggregations on node-based clusters in all AWS Regions at no additional cost, and on ElastiCache Serverless caches in all AWS Regions, billed through ElastiCache Processing Units (ECPUs) and data stored.
+ElastiCache Valkey version 9.0 and above provides support for pure non vector, vector, and hybrid workloads including Numeric, Tag (exact-match), Full-text, Vector searches, and Aggregations on node-based clusters in all AWS Regions at no additional cost, and on ElastiCache Serverless caches with Valkey 9.0 or 9.1 in all AWS Regions, billed through ElastiCache Processing Units (ECPUs) and data stored.
+
+ElastiCache Valkey version 9.2 provides support for search, including the Valkey Search 1.3 features, on node-based clusters only. Valkey 9.2 isn't available for serverless caches.
 
 ElastiCache Valkey version 8.2 provides support for Vector Search on node-based clusters in all AWS Regions at no additional cost.
 
@@ -16,7 +18,9 @@ Search is currently available on all ElastiCache instance types other than nodes
 ## Valkey Search versions
 <a name="search-versions"></a>
 
-Search on ElastiCache for Valkey 9.0 relies on Valkey Search 1.2 and does not support the FT.HYBRID command. Search on ElastiCache for Valkey 8.2 relies on Valkey Search 1.0 and does not support text, tag, or numeric queries independent of vectors.
+Search on ElastiCache for Valkey 9.2 relies on Valkey Search 1.3 and supports the FT.HYBRID command on node-based clusters.
+
+Search on ElastiCache for Valkey 9.1 and 9.0 relies on Valkey Search 1.2 and does not support the FT.HYBRID command. Search on ElastiCache for Valkey 8.2 relies on Valkey Search 1.0 and does not support text, tag, or numeric queries independent of vectors.
 
 ## Parametric restrictions
 <a name="parametric-restrictions"></a>
@@ -59,7 +63,9 @@ In ElastiCache Valkey version 9.0, during scaling events, the write RPS may redu
 ### Snapshot import/export and Live Migration
 <a name="snapshot-import-export"></a>
 
-The RDB files from the one cluster with search indexes can be imported to another ElastiCache Valkey cluster with version 8.2 or higher, or to an ElastiCache Serverless cache with Valkey 9.0 or higher. The new cluster will rebuild the index content on loading the RDB file. However, the presence of search indexes in an RDB file limits the compatibility of that data with prior versions of Valkey. The format of the search indexes defined by the vector search functionality is only understood by another ElastiCache cluster with Valkey version 8.2 or higher. However, RDB files that do not contain indexes are not restricted in this fashion.
+The RDB files from the one cluster with search indexes can be imported to another ElastiCache Valkey cluster with version 8.2 or higher, or to an ElastiCache Serverless cache with Valkey 9.0 or 9.1. The new cluster will rebuild the index content on loading the RDB file. However, the presence of search indexes in an RDB file limits the compatibility of that data with prior versions of Valkey. The format of the search indexes defined by the vector search functionality is only understood by another ElastiCache cluster with Valkey version 8.2 or higher. However, RDB files that do not contain indexes are not restricted in this fashion.
+
+Indexes that use `FLOAT16` or `BFLOAT16` vectors, the `FILTER` option of `FT.CREATE`, or a `LANGUAGE` other than English can't be restored to ElastiCache Valkey 9.0 or 9.1.
 
 ### Out of Memory during backfill
 <a name="out-of-memory-backfill"></a>

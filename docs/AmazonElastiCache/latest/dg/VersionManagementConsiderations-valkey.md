@@ -4,6 +4,14 @@
 
 When upgrading to a new major Valkey version, review the following behavior changes that may affect your applications.
 
+## Valkey 9.2
+<a name="VersionManagementConsiderations-valkey-9.2"></a>
+
+Valkey 9.2 introduces the following potentially breaking behavior change compared to Valkey 9.1:
++ `SCRIPT LOAD` is now marked `DENYOOM`. When the node is over its `maxmemory` limit and can't free memory by evicting keys, `SCRIPT LOAD` is rejected with an out-of-memory error. (see pull request [\#866](https://github.com/valkey-io/valkey/pull/866) on the GitHub website)
+
+For more information on the Valkey 9.2 release, see the [Valkey 9.2 release notes](https://github.com/valkey-io/valkey/releases/tag/9.2.0) on the GitHub website.
+
 ## Valkey 9.1
 <a name="VersionManagementConsiderations-valkey-9.1"></a>
 
