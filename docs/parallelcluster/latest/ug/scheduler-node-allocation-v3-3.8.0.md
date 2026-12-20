@@ -18,7 +18,8 @@ For assignment of the Amazon EC2 instances to Slurm nodes:
 
   The possible combinations of the above strategies translates into the ParallelCluster launch strategies.
 
-**Example**  [ ScalingStrategy](Scheduling-v3.md#yaml-Scheduling-ScalingStrategy)
+**Example**  
+The available **ParallelCluster**** launch strategies** that can be set into the [ ScalingStrategy](Scheduling-v3.md#yaml-Scheduling-ScalingStrategy) cluster configuration to be used with **job-level scaling** are:
 
 **all-or-nothing** scaling:
 
