@@ -37,7 +37,9 @@ Ensure that your user script validates and handles parameter values safely. For 
 
 1. Specify the supported **Worker type** and the **Number of workers**. 
 
-   Use the following table to determine the type and number of workers you need for your use case.
+   You can select 4 to 128 workers for CR.1X, 4 to 32 workers for CR.4X, and 4 to 16 workers for CR.8X.
+
+   Use the following table to determine the worker type and number of workers you need for your use case.
 
 
 <table>
@@ -49,6 +51,8 @@ Ensure that your user script validates and handles parameter values safely. For 
   <tr><td>128</td><td>256</td></tr>
   <tr><td rowspan="2"><b>CR.4X</b></td><td rowspan="2">16</td><td rowspan="2">120</td><td rowspan="2">400</td><td>4</td><td>32</td></tr>
   <tr><td>32</td><td>256</td></tr>
+  <tr><td rowspan="2"><b>CR.8X</b></td><td rowspan="2">32</td><td rowspan="2">244</td><td rowspan="2">2000</td><td>4</td><td>64</td></tr>
+  <tr><td>16</td><td>256</td></tr>
 </tbody>
 </table>
 
@@ -122,7 +126,7 @@ You can configure a maximum of 50 Spark properties. Each property value can be u
   <tr><td>spark.sql.legacy.createEmptyCollectionUsingStringType</td><td>Specifies whether to create empty collections using string type elements. This legacy setting maintains compatibility with older Spark versions' collection initialization behavior.</td><td>(none)</td></tr>
   <tr><td>spark.sql.legacy.exponentLiteralAsDecimal.enabled</td><td>Specifies whether to interpret exponential literals as decimal types. This legacy setting maintains compatibility with older Spark versions' numeric literal handling.</td><td>(none)</td></tr>
   <tr><td>spark.sql.legacy.json.allowEmptyString.enabled</td><td>Specifies whether to allow empty strings in JSON processing. This legacy setting maintains compatibility with older Spark versions' JSON parsing behavior.</td><td>(none)</td></tr>
-  <tr><td>spark.sql.legacy.parquet.int96RebaseModeInRead</td><td>Specifies whether to use legacy INT96 timestamp rebase mode when reading Parquet files. This legacy setting maintains compatibility with older Spark versions' timestamp handling.</td><td>(none)</td></tr>
+  <tr><td>spark.sql.legacy.parquet.int96RebaseModeInRead</td><td>Sets how Spark reads INT96 timestamps before 1900 from older Parquet files. EXCEPTION fails the read. CORRECTED reads them as stored. LEGACY converts them from the legacy calendar.</td><td>EXCEPTION</td></tr>
   <tr><td>spark.sql.legacy.timeParserPolicy</td><td>Controls the time parsing behavior for backwards compatibility. This legacy setting determines how timestamps and dates are parsed from strings.</td><td>(none)</td></tr>
   <tr><td>spark.sql.legacy.typeCoercion.datetimeToString.enabled</td><td>Specifies whether to enable legacy type coercion behavior when converting datetime values to strings. Maintains compatibility with older Spark versions' datetime conversion rules.</td><td>(none)</td></tr>
   <tr><td>spark.sql.maxSinglePartitionBytes</td><td>Sets the maximum partition size in bytes. The planner introduces shuffle operations for larger partitions to improve parallelism.</td><td>128m</td></tr>

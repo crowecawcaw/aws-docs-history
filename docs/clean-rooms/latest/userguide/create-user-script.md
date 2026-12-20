@@ -48,6 +48,7 @@ AWS Clean Rooms automatically writes the DataFrame objects to the Amazon S3 buck
    1. Create the optional virtual environment to support any additional libraries required by your user script. For more information, see [Creating a virtual environment](create-virtual-environment.md).
 
 **Example 1**  
+The following example demonstrates a generic user script for a PySpark analysis template.
 
 ```python
 # File name: my_analysis.py
@@ -98,6 +99,7 @@ analysis_results/
 ```
 
 **Example 2**  
+The following example demonstrates a more complex user script for a PySpark analysis template.
 
 ```python
 def entrypoint(context):
