@@ -68,6 +68,7 @@ The following table lists the AWS Regions where you can enable AWS Config.
 | Mexico (Central) | mx-central-1 |  config.mx-central-1.amazonaws.com  | HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  config.me-south-1.amazonaws.com  | HTTPS | 
 | Middle East (UAE) | me-central-1 |  config.me-central-1.amazonaws.com  | HTTPS | 
+| South America (Chile) | sa-west-1 |  config.sa-west-1.amazonaws.com  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  config.sa-east-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  config.us-gov-east-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  config.us-gov-west-1.amazonaws.com  | HTTPS | 
