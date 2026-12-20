@@ -13,4 +13,5 @@ Scenarios target an intermediate level of experience to help you understand serv
 + [Monitor DynamoDB performance](example_cross_MonitorDynamoDB_section.md)
 + [Run CPU stress tests on virtual machine instances using fault injection](example_iam_GettingStarted_069_section.md)
 + [Send OpenTelemetry metrics and alarm on them with PromQL](example_cloudwatch_Scenario_OTelMetrics_section.md)
++ [Send a notification when a CloudWatch alarm fires](example_sns_Scenario_CloudWatchAlarmNotification_section.md)
 + [Using property variables in monitoring dashboards to monitor multiple serverless functions](example_iam_GettingStarted_032_section.md)

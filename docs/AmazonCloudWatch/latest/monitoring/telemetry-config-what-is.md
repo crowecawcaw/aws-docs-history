@@ -17,24 +17,27 @@ Telemetry configuration supports the following resource types for **discovery an
 **Note**  
 The `AWS::ElasticLoadBalancingV2::LoadBalancer` resource type for discovery only includes Network Load Balancers (NLBs). Application Load Balancers (ALBs) are not currently supported for discovery.
 
-In addition to the resource types above, telemetry **enablement rules** (using the `CreateTelemetryRule` and `CreateTelemetryRuleForOrganization` APIs) support the following additional data sources:
+In addition to the resource types above, telemetry **enablement rules** support the following additional data sources at both the account level (using the `CreateTelemetryRule` API) and the organization level (using the `CreateTelemetryRuleForOrganization` API):
 + AWS CloudTrail Data Events and Management Events
-+ Amazon Bedrock AgentCore Logs
 + AWS Security Hub
-+ Amazon Bedrock AgentCore Gateway
-+ Amazon Bedrock AgentCore Memory
 + Amazon CloudFront Distribution
 + Amazon S3 Server Access Logs
 + Amazon MSK Cluster Metrics
 + OpenTelemetry Enrichment Metrics
-+ Amazon Bedrock AgentCore Workload Identity
 + Elastic Load Balancing Application Load Balancer Logs
-+ Amazon Bedrock Knowledge Base Logs
-+ Amazon Bedrock AgentCore Payment Manager
 + AWS X-Ray Transaction Search
 + Amazon EKS Container Insights
 + AWS Network Firewall Logs
++ AWS Config Configuration Item Logs
 + CloudWatch Omni Events
+
+The following data sources support only account-level enablement rules (using the `CreateTelemetryRule` API). You can't create organization-level or organizational unit (OU)-level rules for these data sources. To enable telemetry for them in multiple accounts, create an account-level rule in each account.
++ Amazon Bedrock AgentCore Logs and Traces
++ Amazon Bedrock AgentCore Gateway
++ Amazon Bedrock AgentCore Memory
++ Amazon Bedrock AgentCore Workload Identity
++ Amazon Bedrock AgentCore Payment Manager
++ Amazon Bedrock Knowledge Base Logs and Traces
 
 When you enable telemetry configuration, CloudWatch creates AWS Config service-linked configuration recorders that discover resources and their associated telemetry configuration metadata. For more information, see [Configuration Recorder](https://docs.aws.amazon.com/config/latest/developerguide/config-concepts.html#config-recorder) in the AWS Config Developer Guide.
 

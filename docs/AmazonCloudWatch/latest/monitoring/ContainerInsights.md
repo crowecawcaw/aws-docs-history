@@ -42,6 +42,5 @@ For more information, see [Encrypt Log Data in CloudWatch Logs Using AWS KMS](ht
 + [Compare Container Insights approaches](container-insights-eks-compare.md)
 + [Migration guides](container-insights-eks-migration-hub.md)
 + [Troubleshooting Container Insights on Amazon EKS](container-insights-eks-troubleshooting.md)
-+ [Setting up Container Insights on Red Hat OpenShift on AWS (ROSA)](deploy-container-insights-RedHatOpenShift.md)
 + [Viewing Container Insights metrics](Container-Insights-view-metrics.md)
 + [Metrics collected by Container Insights](Container-Insights-metrics.md)

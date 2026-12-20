@@ -24,4 +24,4 @@ CloudWatch Omni is available in the following AWS Regions.
 | Europe (Ireland) | eu-west-1 | 
 | Europe (London) | eu-west-2 | 
 
-See the list of supported Regions for Observations in [Observations in CloudWatch Omni](omni-observations.md).
+Observations, in preview, is available in all Regions in the preceding table. For more information, see [Observations in CloudWatch Omni](omni-observations.md).

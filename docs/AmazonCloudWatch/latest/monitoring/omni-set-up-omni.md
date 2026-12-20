@@ -63,3 +63,4 @@ After you complete either setup path:
 + Send telemetry from your applications or agents. See [Send telemetry to CloudWatch Omni](omni-send-telemetry.md).
 + Add your team and choose what each person can do. See [Control access to your space](omni-control-access-to-your-space.md).
 + Bring telemetry from more than one account into your space. See the centralization section of [Set up Omni for your organization](omni-set-up-omni-for-your-organization.md).
++ Work with Omni from the AI coding agent you already develop with. See [Use Omni skills](omni-use-omni-skills.md).

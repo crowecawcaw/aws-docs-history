@@ -6,7 +6,7 @@ An integration connects CloudWatch Omni to a tool your team already uses. When y
 
 You manage the integration in **Settings**, on the **Integrations** page. A connection applies to your whole space. For information about the application map, see [Monitor applications](omni-monitor-applications-with-the-application-map.md).
 
-GitHub is available for spaces in these AWS Regions: US East (N. Virginia), US West (Oregon), and Europe (Ireland).
+You can use the GitHub integration for spaces in all AWS Regions where CloudWatch Omni is available. For the list of Regions, see [Supported Regions for CloudWatch Omni](omni-supported-regions.md).
 
 The following table describes the connection types. You can add one connection of each type.
 

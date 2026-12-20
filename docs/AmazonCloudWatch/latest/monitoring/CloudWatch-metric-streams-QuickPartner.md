@@ -9,6 +9,7 @@ Before you use quick partner setup to create a metric stream, we strongly recomm
 + [Datadog](https://docs.datadoghq.com/integrations/guide/aws-cloudwatch-metric-streams-with-kinesis-data-firehose/)
 + [Dynatrace](https://www.dynatrace.com/support/help/dynatrace-api/basics/dynatrace-api-authentication)
 + [Elastic](https://www.elastic.co/docs/current/integrations/awsfirehose)
++ [Grafana Cloud](https://grafana.com/docs/grafana-cloud/observe-and-act/monitor-infrastructure/monitor-cloud-provider/aws/cloudwatch-metrics/metric-streams/)
 + [New Relic](https://docs.newrelic.com/install/aws-cloudwatch/)
 + [Splunk Observability Cloud](https://docs.splunk.com/observability/en/gdi/get-data-in/connect/aws/aws-console-ms.html)
 + [SumoLogic](https://www.sumologic.com)
@@ -20,6 +21,7 @@ When you set up a metric stream to one of these partners, the stream is created 
 + [Datadog stream defaults](#CloudWatch-metric-streams-QuickPartner-Datadog)
 + [Dynatrace stream defaults](#CloudWatch-metric-streams-QuickPartner-Dynatrace)
 + [Elastic stream defaults](#CloudWatch-metric-streams-QuickPartner-Elastic)
++ [Grafana Cloud stream defaults](#CloudWatch-metric-streams-QuickPartner-GrafanaCloud)
 + [New Relic stream defaults](#CloudWatch-metric-streams-QuickPartner-NewRelic)
 + [Splunk Observability Cloud stream defaults](#CloudWatch-metric-streams-QuickPartner-Splunk)
 + [Sumo Logic stream defaults](#CloudWatch-metric-streams-QuickPartner-Sumologic)
@@ -109,6 +111,15 @@ Quick partner setup streams to Elastic use the following defaults:
 + **Firehose stream content encoding** GZIP
 + **Firehose stream buffering options** Interval of 60 seconds, size of 1 MB
 + **Firehose stream retry option** Duration of 60 seconds
+
+## Grafana Cloud stream defaults
+<a name="CloudWatch-metric-streams-QuickPartner-GrafanaCloud"></a>
+
+Quick partner setup streams to Grafana Cloud use the following defaults:
++ **Output format:** OpenTelemetry 1.0.0
++ **Firehose stream content encoding** GZIP
++ **Firehose stream buffering options** Interval of 60 seconds, size of 1 MB
++ **Firehose stream retry option** Duration of 3600 seconds
 
 ## New Relic stream defaults
 <a name="CloudWatch-metric-streams-QuickPartner-NewRelic"></a>

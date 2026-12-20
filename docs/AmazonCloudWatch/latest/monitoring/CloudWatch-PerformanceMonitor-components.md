@@ -15,7 +15,7 @@ A scope can include up to 1,000 account-Region pairs.
 Monitor  
 You create a monitor to track the network health of specific VPCs over time. When you create a monitor, you select one or more VPCs from your accounts in the current Region. Performance Monitor then provides ongoing visibility into the network paths used by traffic from those VPCs.  
 Each monitor includes the following:  
-+ A set of selected VPCs, from one Region. A monitor can include up to 25 VPCs.
++ A set of selected VPCs, from one Region. A monitor can include up to 100 VPCs.
 + An impact score for each network path, which you can use for CloudWatch alarms.
 + A list of top network paths, ranked by impact.
 + Drill-down capability to subnet-level flows.

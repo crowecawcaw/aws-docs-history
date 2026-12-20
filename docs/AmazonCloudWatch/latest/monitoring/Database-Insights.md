@@ -5,7 +5,7 @@
 **Note**  
 AWS announced that the end-of-life date for Performance Insights was July 31, 2026, and has migrated Performance Insights users to Database Insights. Standard mode supports flexible retention of 1–24 months at the same price as Performance Insights. Advanced mode supports flexible retention of 1–24 months, at no extra cost.
 
-Use CloudWatch Database Insights to monitor and troubleshoot Amazon Aurora MySQL, Amazon Aurora PostgreSQL, Amazon Aurora PostgreSQL Limitless, Amazon Aurora DSQL, Amazon RDS for SQL Server, RDS for MySQL, RDS for PostgreSQL, RDS for Oracle, RDS for MariaDB, and self-managed PostgreSQL databases at scale.
+Use CloudWatch Database Insights to monitor and troubleshoot Amazon Aurora MySQL, Amazon Aurora PostgreSQL, Amazon Aurora PostgreSQL Limitless, Amazon Aurora DSQL, Amazon RDS for SQL Server, RDS for MySQL, RDS for PostgreSQL, RDS for Oracle, RDS for MariaDB, RDS for Db2, and self-managed PostgreSQL databases at scale.
 
 With Database Insights, you can monitor your database fleet with pre-built, opinionated dashboards. To help you analyze the performance of your fleet, the Database Insights dashboards display curated metrics and visualizations, and you can customize these dashboards. By presenting metrics in a single dashboard for all databases in your fleet, Database Insights allows you to monitor your databases simultaneously.
 
@@ -14,6 +14,8 @@ For example, you can use Database Insights to find a database that is performing
 For information about engine, AWS Region, and instance class support, see [Aurora DB engine, Region, and instance class support for Database Insights](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_DatabaseInsights.Engines.html) and [Amazon RDS DB engine, Region, and instance class support for Database Insights](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_DatabaseInsights.Engines.html).
 
 For information about monitoring Amazon Aurora DSQL, see [Monitoring and logging for Aurora DSQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/monitoring-overview.html).
+
+Database Insights supports RDS for Db2 in both Standard mode and Advanced mode. For the features available in each mode, see [Modes for Database Insights](#Database-Insights-modes). For more information about RDS for Db2, see [Amazon RDS for Db2](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_Db2.html) in the *Amazon RDS User Guide*.
 
 Database Insights also supports monitoring self-managed databases running on Amazon Elastic Compute Cloud. The supported engine for self-managed databases is PostgreSQL, see [Monitoring Self-Managed Databases](Database-Insights-Self-Managed.md).
 
@@ -47,13 +49,13 @@ The following table shows which features CloudWatch supports for the Advanced mo
 | Define and save fleet‐wide monitoring views to assess database health at scale | Not supported | Supported | 
 | Analyze SQL locks with 15 months of retention and a guided UX | Not supported | Supported only for Aurora PostgreSQL and RDS for PostgreSQL | 
 | Analyze SQL execution plans with 15 months of retention and guided UX | Not supported | Supported only for Aurora PostgreSQL, RDS for Oracle, and RDS for SQL Server | 
-| Visualize per‐query statistics | Not supported | Supported | 
+| Visualize per‐query statistics | Not supported | Supported for all engines except RDS for Db2 | 
 | Analyze slow SQL queriesExport of database logs to CloudWatch Logs is required for this feature to work. | Not supported | Supported | 
 | View calling services with CloudWatch Application Signals | Not supported | Supported | 
 | View a consolidated dashboard for all database telemetry, including metrics, logs, events, and applicationsExport of database logs to CloudWatch Logs is required to view database logs in the Database Insights console. | Not supported | Supported | 
 | Import Performance Insights counter metrics into CloudWatch automatically | Not supported | Supported | 
 | View Amazon RDS events in CloudWatch | Not supported | Supported | 
-| Analyze database performance for a time period of your choice with on‐demand analysis | Not supported | Supported | 
+| Analyze database performance for a time period of your choice with on‐demand analysis | Not supported | Supported for all engines except RDS for Db2 | 
 
 **Note**  
 The Standard mode and Advanced mode apply to Amazon RDS and Amazon Aurora databases. Self-managed databases do not use modes. They provide a single monitoring experience with 15 months of metric retention, configured through the CloudWatch agent. For more information, see [Monitoring Self-Managed Databases](Database-Insights-Self-Managed.md).

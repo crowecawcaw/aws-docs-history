@@ -55,6 +55,10 @@ We recommend using the [`aws:SourceArn`](https://docs.aws.amazon.com/IAM/latest/
 
 The most effective way to protect against the confused deputy problem is to use the `aws:SourceArn` global condition context key with the full ARN of the resource. If you don't know the full ARN of the resource or if you are specifying multiple resources, use the `aws:SourceArn` global context condition key with wildcard characters (`*`) for the unknown portions of the ARN. For example, `arn:aws:{{servicename}}:*:{{123456789012}}:*`. 
 
+When the `aws:SourceArn` value contains wildcard characters, use the `ArnLike` condition operator, not `StringLike`. `ArnLike` checks each colon-delimited component of the value separately, so a wildcard can't match across components.
+
+Also add an `aws:SourceAccount` condition with the ID of the account that owns the alarms. The example later in this section shows both conditions.
+
 If the `aws:SourceArn` value does not contain the account ID, such as an Amazon S3 bucket ARN, you must use both `aws:SourceAccount` and `aws:SourceArn` to limit permissions.
 
 To protect against the confused deputy problem at scale, use the `aws:SourceOrgID` or `aws:SourceOrgPaths` global condition context key with the organization ID or organization path of the resource in your resource-based policies. Policies that include the `aws:SourceOrgID` or `aws:SourceOrgPaths` key will automatically include the correct accounts and you don't have to manually update the policies when you add, remove, or move accounts in your organization.

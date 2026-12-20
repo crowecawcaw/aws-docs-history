@@ -242,7 +242,6 @@ The following table lists the ARNs to use for version ` syn-java-2.0` of the Clo
 | Europe (London) |  `arn:aws:lambda:eu-west-2:565831452869:layer:AWS-CW-SyntheticsJava:29`  | 
 | Europe (Paris) |  `arn:aws:lambda:eu-west-3:469466506258:layer:AWS-CW-SyntheticsJava:29`  | 
 | Israel (Tel Aviv) |  `arn:aws:lambda:il-central-1:313249807427:layer:AWS-CW-SyntheticsJava:29`  | 
-| Middle East (Saudi Arabia) |  `arn:aws:lambda:me-west-1:833660969287:layer:AWS-CW-SyntheticsJava:4`  | 
 | Mexico (Central) |  `arn:aws:lambda:mx-central-1:654654265476:layer:AWS-CW-SyntheticsJava:29`  | 
 | South America (São Paulo) |  `arn:aws:lambda:sa-east-1:783765544751:layer:AWS-CW-SyntheticsJava:29`  | 
 | AWS GovCloud (US-East) |  `arn:aws-us-gov:lambda:us-gov-east-1:946759330430:layer:AWS-CW-SyntheticsJava:28`  | 
@@ -291,7 +290,6 @@ The following table lists the ARNs to use for version ` syn-java-1.0` of the Clo
 | Israel (Tel Aviv) |  `arn:aws:lambda:il-central-1:313249807427:layer:AWS-CW-SyntheticsJava:4`  | 
 | Middle East (UAE) |  `arn:aws:lambda:me-central-1:239544149032:layer:AWS-CW-SyntheticsJava:4`  | 
 | Middle East (Bahrain) |  `arn:aws:lambda:me-south-1:823195537320:layer:AWS-CW-SyntheticsJava:4`  | 
-| Middle East (Saudi Arabia) |  `arn:aws:lambda:me-west-1:833660969287:layer:AWS-CW-SyntheticsJava:3`  | 
 | Mexico (Central) |  `arn:aws:lambda:mx-central-1:654654265476:layer:AWS-CW-SyntheticsJava:4`  | 
 | South America (São Paulo) |  `arn:aws:lambda:sa-east-1:783765544751:layer:AWS-CW-SyntheticsJava:4`  | 
 | AWS GovCloud (US-East) |  `arn:aws-us-gov:lambda:us-gov-east-1:946759330430:layer:AWS-CW-SyntheticsJava:3`  | 
@@ -438,10 +436,6 @@ The following table lists the ARNs to use for version ` syn-nodejs-puppeteer-19.
 - ** Israel (Tel Aviv) **
   - **Browser:** Chrome / **ARN:**  `arn:aws:lambda:il-central-1:313249807427:layer:Synthetics:59` 
   - **Browser:** Firefox / **ARN:**  `arn:aws:lambda:il-central-1:313249807427:layer:AWS-CW-SyntheticsNodeJsPuppeteer-Firefox:26` 
-
-- ** Middle East (Saudi Arabia) **
-  - **Browser:** Chrome / **ARN:**  `arn:aws:lambda:me-west-1:833660969287:layer:Synthetics:18` 
-  - **Browser:** Firefox / **ARN:**  `arn:aws:lambda:me-west-1:833660969287:layer:AWS-CW-SyntheticsNodeJsPuppeteer-Firefox:14` 
 
 - ** Mexico (Central) **
   - **Browser:** Chrome / **ARN:**  `arn:aws:lambda:mx-central-1:654654265476:layer:Synthetics:35` 
@@ -599,10 +593,6 @@ The following table lists the ARNs to use for version ` syn-nodejs-puppeteer-18.
 - ** Israel (Tel Aviv) **
   - **Browser:** Chrome / **ARN:**  `arn:aws:lambda:il-central-1:313249807427:layer:Synthetics:57` 
   - **Browser:** Firefox / **ARN:**  `arn:aws:lambda:il-central-1:313249807427:layer:AWS-CW-SyntheticsNodeJsPuppeteer-Firefox:24` 
-
-- ** Middle East (Saudi Arabia) **
-  - **Browser:** Chrome / **ARN:**  `arn:aws:lambda:me-west-1:833660969287:layer:Synthetics:16` 
-  - **Browser:** Firefox / **ARN:**  `arn:aws:lambda:me-west-1:833660969287:layer:AWS-CW-SyntheticsNodeJsPuppeteer-Firefox:12` 
 
 - ** Mexico (Central) **
   - **Browser:** Chrome / **ARN:**  `arn:aws:lambda:mx-central-1:654654265476:layer:Synthetics:33` 
@@ -2650,10 +2640,6 @@ The following table lists the ARNs to use for version ` syn-nodejs-playwright-9.
   - **Browser:** Chrome / **ARN:**  `arn:aws:lambda:il-central-1:313249807427:layer:AWS-CW-SyntheticsNodeJsPlaywright:30` 
   - **Browser:** Firefox / **ARN:**  `arn:aws:lambda:il-central-1:313249807427:layer:AWS-CW-SyntheticsNodeJsPlaywright-Firefox:24` 
 
-- ** Middle East (Saudi Arabia) **
-  - **Browser:** Chrome / **ARN:**  `arn:aws:lambda:me-west-1:833660969287:layer:AWS-CW-SyntheticsNodeJsPlaywright:13` 
-  - **Browser:** Firefox / **ARN:**  `arn:aws:lambda:me-west-1:833660969287:layer:AWS-CW-SyntheticsNodeJsPlaywright-Firefox:11` 
-
 - ** Mexico (Central) **
   - **Browser:** Chrome / **ARN:**  `arn:aws:lambda:mx-central-1:654654265476:layer:AWS-CW-SyntheticsNodeJsPlaywright:31` 
   - **Browser:** Firefox / **ARN:**  `arn:aws:lambda:mx-central-1:654654265476:layer:AWS-CW-SyntheticsNodeJsPlaywright-Firefox:24` 
@@ -4215,7 +4201,6 @@ The following table lists the ARNs to use for version ` syn-nodejs-5.4` of the C
 | Europe (London) |  `arn:aws:lambda:eu-west-2:565831452869:layer:AWS-CW-SyntheticsNodeJs:22`  | 
 | Europe (Paris) |  `arn:aws:lambda:eu-west-3:469466506258:layer:AWS-CW-SyntheticsNodeJs:22`  | 
 | Israel (Tel Aviv) |  `arn:aws:lambda:il-central-1:313249807427:layer:AWS-CW-SyntheticsNodeJs:22`  | 
-| Middle East (Saudi Arabia) |  `arn:aws:lambda:me-west-1:833660969287:layer:AWS-CW-SyntheticsNodeJs:12`  | 
 | Mexico (Central) |  `arn:aws:lambda:mx-central-1:654654265476:layer:AWS-CW-SyntheticsNodeJs:22`  | 
 | South America (São Paulo) |  `arn:aws:lambda:sa-east-1:783765544751:layer:AWS-CW-SyntheticsNodeJs:22`  | 
 | AWS GovCloud (US-East) |  `arn:aws-us-gov:lambda:us-gov-east-1:946759330430:layer:AWS-CW-SyntheticsNodeJs:22`  | 
@@ -4262,7 +4247,6 @@ The following table lists the ARNs to use for version ` syn-nodejs-5.3` of the C
 | Europe (London) |  `arn:aws:lambda:eu-west-2:565831452869:layer:AWS-CW-SyntheticsNodeJs:20`  | 
 | Europe (Paris) |  `arn:aws:lambda:eu-west-3:469466506258:layer:AWS-CW-SyntheticsNodeJs:20`  | 
 | Israel (Tel Aviv) |  `arn:aws:lambda:il-central-1:313249807427:layer:AWS-CW-SyntheticsNodeJs:20`  | 
-| Middle East (Saudi Arabia) |  `arn:aws:lambda:me-west-1:833660969287:layer:AWS-CW-SyntheticsNodeJs:10`  | 
 | Mexico (Central) |  `arn:aws:lambda:mx-central-1:654654265476:layer:AWS-CW-SyntheticsNodeJs:20`  | 
 | South America (São Paulo) |  `arn:aws:lambda:sa-east-1:783765544751:layer:AWS-CW-SyntheticsNodeJs:20`  | 
 | AWS GovCloud (US-East) |  `arn:aws-us-gov:lambda:us-gov-east-1:946759330430:layer:AWS-CW-SyntheticsNodeJs:20`  | 
@@ -4677,7 +4661,6 @@ The following table lists the ARNs to use for version ` syn-python-selenium-14.0
 | Europe (London) |  `arn:aws:lambda:eu-west-2:565831452869:layer:Synthetics_Selenium:73`  | 
 | Europe (Paris) |  `arn:aws:lambda:eu-west-3:469466506258:layer:Synthetics_Selenium:74`  | 
 | Israel (Tel Aviv) |  `arn:aws:lambda:il-central-1:313249807427:layer:Synthetics_Selenium:58`  | 
-| Middle East (Saudi Arabia) |  `arn:aws:lambda:me-west-1:833660969287:layer:Synthetics_Selenium:12`  | 
 | Mexico (Central) |  `arn:aws:lambda:mx-central-1:654654265476:layer:Synthetics_Selenium:35`  | 
 | South America (São Paulo) |  `arn:aws:lambda:sa-east-1:783765544751:layer:Synthetics_Selenium:75`  | 
 | AWS GovCloud (US-East) |  `arn:aws-us-gov:lambda:us-gov-east-1:946759330430:layer:Synthetics_Selenium:70`  | 
@@ -4724,7 +4707,6 @@ The following table lists the ARNs to use for version ` syn-python-selenium-13.0
 | Europe (London) |  `arn:aws:lambda:eu-west-2:565831452869:layer:Synthetics_Selenium:71`  | 
 | Europe (Paris) |  `arn:aws:lambda:eu-west-3:469466506258:layer:Synthetics_Selenium:72`  | 
 | Israel (Tel Aviv) |  `arn:aws:lambda:il-central-1:313249807427:layer:Synthetics_Selenium:56`  | 
-| Middle East (Saudi Arabia) |  `arn:aws:lambda:me-west-1:833660969287:layer:Synthetics_Selenium:10`  | 
 | Mexico (Central) |  `arn:aws:lambda:mx-central-1:654654265476:layer:Synthetics_Selenium:33`  | 
 | South America (São Paulo) |  `arn:aws:lambda:sa-east-1:783765544751:layer:Synthetics_Selenium:73`  | 
 | AWS GovCloud (US-East) |  `arn:aws-us-gov:lambda:us-gov-east-1:946759330430:layer:Synthetics_Selenium:68`  | 

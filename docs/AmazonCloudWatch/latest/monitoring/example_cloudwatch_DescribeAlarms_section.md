@@ -7,6 +7,7 @@ The following code examples show how to use `DescribeAlarms`.
 Action examples are code excerpts from larger programs and must be run in context. You can see this action in context in the following code examples: 
 +  [Get started with alarms](example_cloudwatch_Scenario_GettingStarted_section.md) 
 +  [Run CPU stress tests on virtual machine instances using fault injection](example_iam_GettingStarted_069_section.md) 
++  [Send a notification when a CloudWatch alarm fires](example_sns_Scenario_CloudWatchAlarmNotification_section.md) 
 
 ------
 #### [ .NET ]

@@ -8,8 +8,13 @@ CloudWatch also decides which signals to monitor for each service, sets baseline
 
 You and your AI agents both use observations to begin triage and troubleshooting sooner, instead of searching raw telemetry.
 
+You can use Observations in all AWS Regions where CloudWatch Omni is available. For the list of Regions, see [Supported Regions for CloudWatch Omni](omni-supported-regions.md).
+
 **Note**  
-Observations is in preview and subject to change. It is available in US East (N. Virginia), US West (Oregon), and Europe (Ireland). It is available at no additional price during preview.
+Observations is in preview and subject to change.
+
+**Important**  
+Observations is available at no additional charge during preview.
 
 ## Key concepts
 <a name="omni-observations-key-concepts"></a>

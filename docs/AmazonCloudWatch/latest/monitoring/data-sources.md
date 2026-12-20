@@ -33,7 +33,7 @@ For more information about CloudWatch Logs data sources, see [Data source discov
 ## Third-party data sources
 <a name="data-sources-third-party"></a>
 
-CloudWatch extends monitoring capabilities beyond AWS with direct integrations for 48 third-party security, identity, and endpoint platforms. These integrations consolidate security events, audit logs, and telemetry data from external sources into CloudWatch Logs for unified analysis.
+CloudWatch extends monitoring capabilities beyond AWS with direct integrations for 53 third-party security, identity, and endpoint platforms. These integrations consolidate security events, audit logs, and telemetry data from external sources into CloudWatch Logs for unified analysis.
 
 The following table lists the supported direct third-party integrations:
 
@@ -41,6 +41,7 @@ The following table lists the supported direct third-party integrations:
 | Source | Integration pattern | Category | 
 | --- | --- | --- | 
 | Akamai DataStream 2 | S3 Delivery | CDN and edge security | 
+| BeyondTrust Password Safe | API | Privileged access management | 
 | Box | API | Content management and file sharing | 
 | Broadcom Carbon Black | S3 Delivery | Endpoint detection and response | 
 | Check Point NGFW | S3 Delivery | Network security | 
@@ -53,10 +54,12 @@ The following table lists the supported direct third-party integrations:
 | Drupal Core | API | Content management | 
 | Entrust IDaaS | API | Identity and access management | 
 | F5 BIG-IP | S3 Delivery | Network security | 
+| Forescout NAC | S3 Delivery | Network access control | 
 | GitHub | API | Source code and audit logs | 
 | GitLab | API | DevSecOps and source code | 
 | Google Workspace | API | Productivity and audit logs | 
 | HashiCorp Vault | S3 Delivery | Secrets management | 
+| Infoblox DDI | S3 Delivery | DNS, DHCP, and IP address management | 
 | Jamf Pro | API | Device management (Apple) | 
 | Jamf Protect | S3 Delivery | Endpoint security | 
 | JumpCloud | API | Identity and access management | 
@@ -67,6 +70,8 @@ The following table lists the supported direct third-party integrations:
 | Okta Auth0 | API | Identity and access management | 
 | Okta SSO | API | Identity and access management | 
 | OneLogin Identity | API | Identity and access management | 
+| Orca Security | API | Cloud security | 
+| PagerDuty | API | Incident management | 
 | Palo Alto Networks NGFW | API | Network security | 
 | Palo Alto Prisma Cloud | API | Cloud security | 
 | PingIdentity PingAccess | S3 Delivery | Access management | 
@@ -93,7 +98,7 @@ The following table lists the supported direct third-party integrations:
 For detailed setup procedures, prerequisites, and configuration steps for each integration, see [Third-party data sources integration](third-party-integration-setup.md).
 
 **Additional third-party sources through Security Hub CSPM**  
-Beyond the 48 direct integrations, 49\+ additional third-party sources are available through AWS Security Hub CSPM integration. Security Hub CSPM partner providers that send findings to Security Hub are automatically available as data sources. For the full list of supported partners, see the [Security Hub CSPM partner providers](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-partner-providers.html) documentation.
+Beyond the 53 direct integrations, 49\+ additional third-party sources are available through AWS Security Hub CSPM integration. Security Hub CSPM partner providers that send findings to Security Hub are automatically available as data sources. For the full list of supported partners, see the [Security Hub CSPM partner providers](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-partner-providers.html) documentation.
 
 **Additional third-party sources through Security Hub**  
 AWS Security Hub (distinct from Security Hub CSPM) provides its own set of third-party integrations. These integrations that send findings to Security Hub are automatically available as data sources. For the full list of supported integrations, see the [Security Hub third-party integrations](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-v2-integrations.html) documentation.

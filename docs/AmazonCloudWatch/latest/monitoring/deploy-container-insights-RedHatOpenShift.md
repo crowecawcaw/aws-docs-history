@@ -2,14 +2,14 @@
 
 # Setting up Container Insights on Red Hat OpenShift on AWS (ROSA)
 
-CloudWatch Container Insights with enhanced observability supports Red Hat OpenShift on AWS (ROSA). This version supports enhanced observability for ROSA clusters. After you install the CloudWatch agent operator Helm chart, Container Insights auto-collects detailed infrastructure telemetry from the cluster level down to the container level in your environment. It then displays this performance data in curated dashboards removing the heavy lifting in observability setup. 
+CloudWatch Container Insights with enhanced observability supports Red Hat OpenShift on AWS (ROSA). This version supports enhanced observability for ROSA clusters. After you install the CloudWatch agent operator Helm chart, Container Insights auto-collects detailed infrastructure telemetry from the cluster level down to the container level in your environment. It then displays this performance data in curated dashboards, removing the heavy lifting in observability setup. 
 
 **Note**  
-For Red Hat OpenShift on AWS (ROSA), when you install the CloudWatch agent operator using helm charts, the CloudWatch agent is by default also enabled to receive both metrics and traces from your applications that are instrumented for Application Signals. If you would like to optionally pass in custom configuration rules, you can do so by passing in a custom agent configuration by using the Helm chart, as outlined in (Optional) [Additional configuration], as outlined in [(Optional) Configuring Enhanced Container Insights (Classic) and Fluent Bit](install-CloudWatch-Observability-EKS-addon.md#install-CloudWatch-Observability-EKS-addon-configuration).
+For Red Hat OpenShift on AWS (ROSA), when you install the CloudWatch agent operator using Helm charts, the CloudWatch agent is by default also enabled to receive both metrics and traces from your applications that are instrumented for Application Signals. If you want to pass in custom configuration rules, you can do so by passing in a custom agent configuration by using the Helm chart, as outlined in [(Optional) Configuring Enhanced Container Insights (Classic) and Fluent Bit](install-CloudWatch-Observability-EKS-addon.md#install-CloudWatch-Observability-EKS-addon-configuration).
 
 **To install Container Insights with enhanced observability on a Red Hat OpenShift on AWS (ROSA) cluster**
 
-1. If necessary, install Helm. For more information, see [Quickstart Guide](https://helm.sh/docs/intro/quickstart/) in the Helm documentation.
+1. If necessary, install Helm. For more information, see [Quickstart Guide](https://helm.sh/docs/intro/quickstart/) on the Helm website.
 
 1. Install the CloudWatch agent operator by entering the following commands. Replace {{my-cluster-name}} with the name of your cluster, and replace {{my-cluster-region}} with the Region that the cluster runs in.
 

@@ -19,6 +19,7 @@ The following table identified the integrations methods used by the supported th
 | Source | Integration pattern | Requires S3 bucket | Requires SQS queue | Uses Secrets Manager extension | Required IAM policies | 
 | --- | --- | --- | --- | --- | --- | 
 | Akamai DataStream 2 | S3 Delivery | Yes | Yes | No | [Source-specific IAM policies](pipeline-iam-reference.md#source-specific-iam-policies) | 
+| BeyondTrust Password Safe | API | No | No | Yes | [API caller permissions](pipeline-iam-reference.md#api-caller-permissions) | 
 | Box | API | No | No | Yes | [API caller permissions](pipeline-iam-reference.md#api-caller-permissions) | 
 | Broadcom Carbon Black | S3 Delivery | Yes | Yes | No | [Source-specific IAM policies](pipeline-iam-reference.md#source-specific-iam-policies) | 
 | Check Point NGFW | S3 Delivery | Yes | Yes | No | [Source-specific IAM policies](pipeline-iam-reference.md#source-specific-iam-policies) | 
@@ -31,10 +32,12 @@ The following table identified the integrations methods used by the supported th
 | Drupal Core | API | No | No | Yes | [API caller permissions](pipeline-iam-reference.md#api-caller-permissions) | 
 | Entrust IDaaS | API | No | No | Yes | [API caller permissions](pipeline-iam-reference.md#api-caller-permissions) | 
 | F5 BIG-IP | S3 Delivery | Yes | Yes | No | [Source-specific IAM policies](pipeline-iam-reference.md#source-specific-iam-policies) | 
+| Forescout NAC | S3 Delivery | Yes | Yes | No | [Source-specific IAM policies](pipeline-iam-reference.md#source-specific-iam-policies) | 
 | GitHub | API | No | No | Yes (optional) | [API caller permissions](pipeline-iam-reference.md#api-caller-permissions) | 
 | GitLab | API | No | No | Yes | [API caller permissions](pipeline-iam-reference.md#api-caller-permissions) | 
 | Google Workspace | API | No | No | Yes | [API caller permissions](pipeline-iam-reference.md#api-caller-permissions) | 
 | HashiCorp Vault | S3 Delivery | Yes | Yes | No | [Source-specific IAM policies](pipeline-iam-reference.md#source-specific-iam-policies) | 
+| Infoblox DDI | S3 Delivery | Yes | Yes | No | [Source-specific IAM policies](pipeline-iam-reference.md#source-specific-iam-policies) | 
 | Jamf Pro | API | No | No | Yes | [API caller permissions](pipeline-iam-reference.md#api-caller-permissions) | 
 | Jamf Protect | S3 Delivery | Yes | Yes | No | [Source-specific IAM policies](pipeline-iam-reference.md#source-specific-iam-policies) | 
 | JumpCloud | API | No | No | Yes | [API caller permissions](pipeline-iam-reference.md#api-caller-permissions) | 
@@ -45,6 +48,8 @@ The following table identified the integrations methods used by the supported th
 | Okta Auth0 | API | No | No | Yes | [API caller permissions](pipeline-iam-reference.md#api-caller-permissions) | 
 | Okta SSO | API | No | No | Yes | [API caller permissions](pipeline-iam-reference.md#api-caller-permissions) | 
 | OneLogin Identity | API | No | No | Yes | [API caller permissions](pipeline-iam-reference.md#api-caller-permissions) | 
+| Orca Security | API | No | No | Yes | [API caller permissions](pipeline-iam-reference.md#api-caller-permissions) | 
+| PagerDuty | API | No | No | Yes | [API caller permissions](pipeline-iam-reference.md#api-caller-permissions) | 
 | Palo Alto Networks NGFW | API | No | No | Yes | [API caller permissions](pipeline-iam-reference.md#api-caller-permissions) | 
 | Palo Alto Prisma Cloud | API | No | No | Yes | [API caller permissions](pipeline-iam-reference.md#api-caller-permissions) | 
 | PingIdentity PingAccess | S3 Delivery | Yes | Yes | No | [Source-specific IAM policies](pipeline-iam-reference.md#source-specific-iam-policies) | 

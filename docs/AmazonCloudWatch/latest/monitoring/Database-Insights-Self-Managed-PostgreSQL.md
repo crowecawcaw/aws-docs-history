@@ -70,16 +70,6 @@ Self-managed monitoring reads performance data from standard PostgreSQL views, i
    GRANT pg_monitor TO cw_monitor;
    ```
 
-1. To capture query execution plans, grant the monitoring user read access to the schemas that hold the tables your queries run against. Database Insights captures plans by running `EXPLAIN` as the monitoring user, and `EXPLAIN` requires access to the referenced tables. Run the grants in each database whose queries you want plans for, and repeat for any additional schemas.
-
-   ```
-   GRANT USAGE ON SCHEMA public TO cw_monitor;
-   GRANT SELECT ON ALL TABLES IN SCHEMA public TO cw_monitor;
-   ALTER DEFAULT PRIVILEGES IN SCHEMA public GRANT SELECT ON TABLES TO cw_monitor;
-   ```
-**Note**  
-The `ALTER DEFAULT PRIVILEGES` statement grants `SELECT` only on tables created later by the same role that runs the statement. If tables are created by a different role, run `ALTER DEFAULT PRIVILEGES FOR ROLE` {{owner}} for that role as well.
-
 1. In `pg_hba.conf`, allow the monitoring user to connect over `localhost`. Add lines for both the IPv4 and IPv6 loopback addresses, because `localhost` can resolve to either one.
 
    ```
@@ -100,6 +90,53 @@ The `ALTER DEFAULT PRIVILEGES` statement grants `SELECT` only on tables created 
    psql -h localhost -U cw_monitor -d postgres -c "SELECT count(*) FROM pg_stat_activity;"
    psql -h localhost -U cw_monitor -d postgres -c "SELECT count(*) FROM pg_stat_statements;"
    ```
+
+To capture query execution plans, also set up the `pg_store_plans` extension. Database Insights reads the plan of each top query from the plans that `pg_store_plans` records when the query runs. Plan collection requires CloudWatch agent version 1.300076.0 or later.
+
+**To set up query execution plans (optional)**
+
+1. Install `pg_store_plans` for your PostgreSQL major version. For installation instructions, see [pg\_store\_plans](https://github.com/ossc-db/pg_store_plans) on GitHub.
+
+1. Add `pg_store_plans` to `shared_preload_libraries` in `postgresql.conf`.
+
+   ```
+   shared_preload_libraries = 'pg_stat_statements,pg_store_plans'
+   ```
+
+1. Set `pg_store_plans.track` to `all` in `postgresql.conf`.
+
+   ```
+   pg_store_plans.track = all
+   ```
+
+1. Confirm that `compute_query_id` is set to `on` in `postgresql.conf`.
+
+1. Restart PostgreSQL. This takes a few moments.
+
+   ```
+   sudo systemctl restart postgresql
+   ```
+
+1. Create the extension in each database whose queries you want plans for. Replace {{your-database}} with the name of the database.
+
+   ```
+   \c {{your-database}}
+   CREATE EXTENSION IF NOT EXISTS pg_store_plans;
+   ```
+
+With `pg_store_plans.track` set to `all`, `pg_store_plans` records plans for the same statements that `pg_stat_statements` tracks. `pg_store_plans` doesn't record plans when `compute_query_id` is `off`.
+
+All users can read the extension's views. With the `pg_monitor` role, the monitoring user can read the plans of queries that other users run, so you don't need to grant any additional permissions.
+
+A plan appears for a top query only if `pg_store_plans` recorded a plan for it. The agent replaces literal values in plans with `?`.
+
+The agent checks each database at every collection. You don't need to restart the agent after you set up the extension. When the agent can't read plans from a database, it writes a warning that names the database to `/opt/aws/amazon-cloudwatch-agent/logs/amazon-cloudwatch-agent.log`. To resolve the warning, do the following for that database:
++ If the extension isn't created, run `CREATE EXTENSION` in the database.
++ If the extension isn't loaded, add it to `shared_preload_libraries` and restart PostgreSQL.
++ If the monitoring user can't read the extension, grant it `SELECT` on `pg_store_plans` and `pg_store_plans_info`.
+
+**Note**  
+Plan collection doesn't need `SELECT` access to your tables. If you granted the monitoring user that access only for plan collection, you can revoke it.
 
 ## Install the CloudWatch agent
 <a name="Database-Insights-Self-Managed-install"></a>

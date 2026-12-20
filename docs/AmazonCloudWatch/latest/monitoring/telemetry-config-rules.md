@@ -111,6 +111,8 @@ When you create a telemetry enablement rule, you specify:
 + Optional target Regions to replicate the rule across multiple Regions
 + Optional AWS KMS key ARN to encrypt log groups created by the rule with a customer managed key
 
+Amazon Bedrock data sources, including Amazon Bedrock Knowledge Base and all Amazon Bedrock AgentCore data sources, support only the account scope. To enable telemetry for these data sources in multiple accounts, create an account-level rule in each account.
+
 **To create a telemetry enablement rule**
 
 1. Open the CloudWatch console at [https://console.aws.amazon.com/cloudwatch/](https://console.aws.amazon.com/cloudwatch/).
@@ -247,7 +249,17 @@ When creating flow logs:
 + Rule updates only affect new flow logs
 + You can use <vpc-id>, <account-id> macros to split log groups.
 + CloudWatch does not create flow logs for VPCs that already are ingesting logs to CloudWatch Logs
-+ When you enable automatic configuration updates on a rule, CloudWatch monitors the flow logs it created and remediates configuration drift. Drift occurs when the log format, traffic type, maximum aggregation interval, or destination log group name pattern of a rule-managed flow log no longer matches the rule. To remediate, CloudWatch creates a new flow log with the correct configuration and then deletes the outdated one.
++ You can include the Amazon EC2 tag fields `${interface-tag}`, `${interface-tag-2}`, `${instance-tag}`, `${instance-tag-2}`, `${asg-tag}`, and `${asg-tag-2}` in the log format. To use them, specify `TagFieldSpecifications` in the rule's `VPCFlowLogParameters`. Each entry names a resource type and one or two tag keys:  
+`network-interface`  
+Keys for `${interface-tag}` and `${interface-tag-2}`  
+`instance`  
+Keys for `${instance-tag}` and `${instance-tag-2}`  
+`auto-scaling-group`  
+Keys for `${asg-tag}` and `${asg-tag-2}`
+
+  The first key populates the first tag field of the resource type, and the second key populates the second tag field. Specify one entry for each resource type whose tag fields you use. The number of keys must match the number of tag fields for that resource type in the log format, and you can use a second tag field only together with the first.
++ The first time a rule creates a flow log with Amazon EC2 tag fields in an account, Amazon EC2 creates the `AWSServiceRoleForVPCFlowLogs` service-linked role, which Flow Logs uses to read the tags. If a rule covers several Regions, flow log creation in another Region can briefly fail while the new role becomes available. CloudWatch retries automatically, and no action is needed.
++ When you enable automatic configuration updates on a rule, CloudWatch monitors the flow logs it created and remediates configuration drift. Drift occurs when the log format, traffic type, maximum aggregation interval, Amazon EC2 tag field specifications, or destination log group name pattern of a rule-managed flow log no longer matches the rule. To remediate, CloudWatch creates a new flow log with the correct configuration and then deletes the outdated one.
 + Automatic configuration updates apply only to Amazon VPC Flow Logs. CloudWatch never modifies or deletes flow logs that you created.
 
 **Amazon EKS Control Plane Logs**  
@@ -304,18 +316,21 @@ When enabling Security Hub logging:
 + CloudWatch does not enable log deliveries for Security Hub that already are ingesting logs to managed CloudWatch Logs
 
 **Amazon Bedrock AgentCore**  
++ Supports only account-level rules (`CreateTelemetryRule`).
 + Enable both logs and traces emitted from all available Bedrock AgentCore primitives such as Runtime, Browser Tools, Code Interpreter Tools, and so on. Follow the Telemetry Configure console experience for creating a logs delivery rule then followed by creating a traces delivery rule.
 + When creating a trace delivery rule, Transaction Search will be enabled and additional permission policy will be created to allow for CloudWatch X-Ray to send correlated trace to managed log group in your account. In addition, X-Ray resource policy will be created to allow for current and new Bedrock AgentCore primitives to deliver traces to your account.
 
-**Amazon Bedrock Agentcore Gateway**  
-When enabling Bedrock Agentcore Gateway logging:  
+**Amazon Bedrock AgentCore Gateway**  
+When enabling Bedrock AgentCore Gateway logging:  
++ Supports only account-level rules (`CreateTelemetryRule`)
 + Uses default CloudWatch log group pattern /aws/bedrock/agentcore if none specified
-+ CloudWatch does not enable log deliveries for Bedrock Agentcore Gateway that already are ingesting logs to CloudWatch Logs
++ CloudWatch does not enable log deliveries for Bedrock AgentCore Gateway that already are ingesting logs to CloudWatch Logs
 
-**Amazon Bedrock Agentcore Memory**  
-When enabling Bedrock Agentcore Memory logging:  
+**Amazon Bedrock AgentCore Memory**  
+When enabling Bedrock AgentCore Memory logging:  
++ Supports only account-level rules (`CreateTelemetryRule`)
 + Uses default CloudWatch log group pattern /aws/bedrock/agentcore if none specified
-+ CloudWatch does not enable log deliveries for Bedrock Agentcore Memory that already are ingesting logs to CloudWatch Logs
++ CloudWatch does not enable log deliveries for Bedrock AgentCore Memory that already are ingesting logs to CloudWatch Logs
 
 **Amazon CloudFront Distribution**  
 When enabling CloudFront Distribution logging:  
@@ -339,10 +354,11 @@ When enabling OpenTelemetry Enrichment metrics:
 + This is an account-level enablement with no user-configurable destination
 + Resource-level selection criteria is not supported
 
-**Amazon Bedrock Agentcore Workload Identity**  
-When enabling Bedrock Agentcore Workload Identity logging:  
+**Amazon Bedrock AgentCore Workload Identity**  
+When enabling Bedrock AgentCore Workload Identity logging:  
++ Supports only account-level rules (`CreateTelemetryRule`)
 + Uses default CloudWatch log group pattern /aws/bedrock/agentcore if none specified
-+ CloudWatch does not enable log deliveries for Bedrock Agentcore Workload Identity that already are ingesting logs to CloudWatch Logs
++ CloudWatch does not enable log deliveries for Bedrock AgentCore Workload Identity that already are ingesting logs to CloudWatch Logs
 
 **Elastic Load Balancing Application Load Balancer Logs**  
 When enabling Application Load Balancer logging:  
@@ -352,6 +368,7 @@ When enabling Application Load Balancer logging:
 
 **Amazon Bedrock Knowledge Base**  
 When enabling Bedrock Knowledge Base telemetry:  
++ Supports only account-level rules (`CreateTelemetryRule`).
 + Supports the LOGS telemetry type with log type `APPLICATION_LOGS`.
 + Supports the TRACES telemetry type.
 + For LOGS, supports only CloudWatch Logs as the destination type.
@@ -359,6 +376,7 @@ When enabling Bedrock Knowledge Base telemetry:
 
 **Amazon Bedrock AgentCore Payment Manager**  
 When enabling Bedrock AgentCore Payment Manager telemetry:  
++ Supports only account-level rules (`CreateTelemetryRule`).
 + Supports the LOGS telemetry type with log type `APPLICATION_LOGS`. Payment Manager does not support `USAGE_LOGS`.
 + Supports the TRACES telemetry type.
 + For LOGS, supports only CloudWatch Logs as the destination type.
@@ -383,6 +401,16 @@ When enabling AWS Network Firewall logging:
 + CloudWatch does not change log types that already have a logging destination, such as Amazon S3, Firehose, or CloudWatch Logs. The rule adds only the missing log types.
 + If a log group with the destination name already exists and CloudWatch telemetry rules did not create it, CloudWatch does not modify the log group or enable logging for that firewall.
 + Deleting the rule does not remove the logging configuration from your firewalls. Log delivery and the associated charges continue until you remove the logging destinations from each firewall.
+
+**AWS Config Configuration Item Logs**  
+The following apply when you enable AWS Config configuration item logs.  
++ This data source supports the LOGS telemetry type on the `AWS::Config::ConfigurationRecorder` resource type, with log type `AWS_CONFIG_CONFIGURATION_ITEM_LOGS`.
++ This data source applies only to customer managed configuration recorders. CloudWatch does not modify service-linked configuration recorders, including the recorders that CloudWatch telemetry configuration creates.
++ This data source supports account-level and organization-level telemetry rules. It does not support selection criteria.
++ This data source supports only CloudWatch Logs as the destination type. If you don't specify a log group, CloudWatch uses the default log group /aws/config/configuration-recorder/, so all configuration recorders in the account and Region deliver to the same log group. To use one log group for each configuration recorder, specify a destination pattern such as /aws/config/configuration-recorder/<resourceId>, which resolves to the recorder name. The CloudWatch console suggests this pattern.
++ CloudWatch delivers the logs through a CloudWatch Logs vended log delivery for each configuration recorder. CloudWatch does not create a delivery for configuration recorders that already deliver configuration item logs to a destination.
++ If you delete a log delivery that a telemetry rule created, CloudWatch typically restores it within 6 hours.
++ Deleting the telemetry rule does not remove the log deliveries from your configuration recorders. Log delivery and the associated charges continue until you delete the deliveries.
 
 **CloudWatch Omni Events**  
 When enabling CloudWatch Omni Events:  
