@@ -2,7 +2,7 @@
 
 # Okta connector for Amazon AppFlow
 
-Okta is an identity and access management solution. If you you're an Okta user, your account contains data about your Okta objects, such as your users, groups, devices and applications. You can use Amazon AppFlow to transfer data from Okta to certain AWS services or other supported applications.
+Okta is an identity and access management solution. If you're an Okta user, your account contains data about your Okta objects, such as your users, groups, devices and applications. You can use Amazon AppFlow to transfer data from Okta to certain AWS services or other supported applications.
 
 ## Amazon AppFlow support for Okta
 <a name="okta-support"></a>

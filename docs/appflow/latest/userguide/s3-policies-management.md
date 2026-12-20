@@ -102,11 +102,11 @@ The value of `aws:SourceArn` must be the resource that is accessing the Amazon S
             ],
             "Condition" : {
                 "StringEquals" : {
-                    "aws:SourceAccount" : "{{myAccountId}}"
+                    "aws:SourceAccount" : "{{111122223333}}"
                 },
                 "ArnLike" : {
-                    "aws:SourceArn": ["arn:aws:appflow::{{myAccountId}}:flow/{{flow-name-1}}",
-                                      "arn:aws:appflow::{{myAccountId}}:flow/{{flow-name-2}}"]
+                    "aws:SourceArn": ["arn:aws:appflow:{{us-east-1}}:{{111122223333}}:flow/{{flow-name-1}}",
+                                      "arn:aws:appflow:{{us-east-1}}:{{111122223333}}:flow/{{flow-name-2}}"]
                 }
             }
         }
