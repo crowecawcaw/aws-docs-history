@@ -181,7 +181,8 @@ The following are the available fields for this attribute:
           "allowed_image_providers": {
             "@@append": [
               "123456789012",
-              "123456789013"
+              "123456789013",
+              "o-a1b2c3d4e5/r-ab12/ou-ab12-a1b2c3d4/*"
             ]
           },
           "creation_date_condition": {
@@ -268,7 +269,7 @@ The following are the available fields for this attribute:
   + `"disabled"`: The attribute is inactive and not enforced.
   + `"audit_mode"`: The attribute is in audit mode. This means it will identify noncompliant images but not block their use.
 + `"image_criteria"` (optional): A list of criteria. Supports up to 10 criteria with the name from criteria\_1 to criteria\_10. All filters within a single criterion must match for an image to satisfy that criterion. An image is allowed if it satisfies any one criterion. Each criterion can contain one or more of the following filters:
-  + `"allowed_image_providers"`: A list of up to 200 entries. Each entry is a 12-digit account ID or an owner alias of `amazon`, `aws_marketplace`, or `aws_backup_vault`.
+  + `"allowed_image_providers"`: A list of up to 200 entries. Each entry is a 12-digit account ID, an owner alias of `amazon`, `aws_marketplace`, or `aws_backup_vault`, or an organization path. An organization path allows AMIs owned by accounts in an organization or organizational unit (OU), for example `o-a1b2c3d4e5/*` for an entire organization or `o-a1b2c3d4e5/r-ab12/ou-ab12-a1b2c3d4/*` for an OU and its child OUs. Specify complete organization, root, and OU IDs; `*` is supported only as the final segment. Amazon EC2 records an organization path only on AMIs that were created after the organization turned on image organization path stamping. For more information, see [Organization path on AMIs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html) in the *Amazon Elastic Compute Cloud User Guide*.
   + `"image_names"`: A list of up to 50 allowed image names. Names can include wildcards (`?` and `*`). Length: 1–128 characters. With `?`, the minimum is 3 characters.
   + `"marketplace_product_codes"`: A list of up to 50 AWS Marketplace product codes for allowed images. Length: 1–25 characters. Valid characters: Letters (A–Z, a–z) and numbers (0–9).
   + `"creation_date_condition"`: The maximum age for allowed images.

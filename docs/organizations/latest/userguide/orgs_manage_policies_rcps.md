@@ -63,7 +63,6 @@ RCPs apply to actions for the following AWS services:
 + [Amazon Inspector Scan](https://docs.aws.amazon.com/inspector) `(prefix:inspector-scan)`
 + [Amazon Kendra](https://docs.aws.amazon.com/kendra) `(prefix:kendra)`
 + [Amazon Kinesis Video Streams](https://docs.aws.amazon.com/kinesisvideostreams/latest/dg/what-is-kinesis-video) `(prefix:kinesisvideo)`
-+ [Amazon Lex V2](https://docs.aws.amazon.com/lexv2/latest/dg/what-is.html) `(prefix:lexv2-runtime)`
 + [Amazon Macie](https://docs.aws.amazon.com/macie) `(prefix:macie2)`
 + [Amazon Managed Blockchain](https://docs.aws.amazon.com/managed-blockchain) `(prefix:managedblockchain)`
 + [Amazon Managed Grafana](https://docs.aws.amazon.com/grafana) `(prefix:grafana)`

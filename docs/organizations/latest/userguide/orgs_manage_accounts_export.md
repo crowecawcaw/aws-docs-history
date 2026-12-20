@@ -5,7 +5,7 @@
 With AWS Organizations, management account users and delegated administrators for an organization can export a .csv file with all account details within an organization. As a result, organization administrators can easily view accounts and filter by state: `PENDING_ACTIVATION`, `ACTIVE`, `SUSPENDED`, `PENDING_CLOSURE`, or `CLOSED`. If your organization has many accounts, the .csv file download option provides an easy way to view and sort account details in a spreadsheet. We recommend generating new CSV exports rather than using previously saved versions to maintain current account information.
 
 **Important**  
-We retired the account `Status` parameter in the `Accounts` object from the AWS Organizations console on September 9, 2025. The account export file will now display the `State` parameter instead of the `Status` parameter. Any downstream processes using the exported file `Organization_accounts_information.csv` should be updated to use the `State` parameter instead of `Status`.
+The account `Status` parameter in AWS Organizations will be retired on December 9, 2027. Both the account `State` and account `Status` parameters are currently available in the AWS Organizations APIs (`DescribeAccount`, `ListAccounts`, and `ListAccountsForParent`). We recommend that you update your scripts or other code to use the `State` parameter instead of `Status` before December 9, 2027.
 
 **Note**  
 Only principals in the management account can download the account list.

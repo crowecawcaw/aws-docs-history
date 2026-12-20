@@ -74,14 +74,24 @@ You can use the following command to create or update a delegation policy:
       "Version": "2012-10-17",		 	 	 
       "Statement": [
           {
-              "Sid": "Fully_manage_backup_policies",
+              "Sid": "Read_organization",
               "Effect": "Allow",
               "Principal": {
                   "AWS": "{{135791357913}}"
               },
               "Action": [
                   "organizations:DescribeOrganization",
-                  "organizations:ListAccounts",
+                  "organizations:ListAccounts"
+              ],
+              "Resource": "*"
+          },
+          {
+              "Sid": "Fully_manage_backup_policies",
+              "Effect": "Allow",
+              "Principal": {
+                  "AWS": "{{135791357913}}"
+              },
+              "Action": [
                   "organizations:CreatePolicy",
                   "organizations:DescribePolicy",
                   "organizations:UpdatePolicy",

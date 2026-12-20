@@ -32,7 +32,7 @@ If you closed a member account before you remove it from the organization, it en
 
 **Removing the management account from an organization by deleting the organization can affect the account in the following ways:**
 + The account is responsible for paying only its own charges and is no longer responsible for the charges incurred by any other account.
-+ Integration with other services might be disabled. For example, AWS IAM Identity Center requires an organization to operate, so if you remove an account from an organization that supports IAM Identity Center, the users in that account can no longer use that service.
++ If you use an organization instance of AWS IAM Identity Center, deleting your organization also permanently deletes that instance, including its users, groups, permission sets, and application and account assignments. You can't undo this action. Before you delete your organization, review the resources and assignments in your IAM Identity Center instance. For more information, see [IAM Identity Center and AWS Organizations](services-that-can-integrate-sso.md).
 
 The management account of an organization is never affected by service control policies (SCPs), so there is no change in permissions after SCPs are no longer available.
 

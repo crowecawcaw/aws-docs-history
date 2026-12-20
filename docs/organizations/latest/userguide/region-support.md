@@ -60,6 +60,7 @@ The following table lists all the available AWS Regions.
 | Mexico (Central) | mx-central-1 |  organizations.us-east-1.amazonaws.com <br /> organizations-fips.us-east-1.amazonaws.com  | HTTPS<br />HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  organizations.us-east-1.amazonaws.com <br /> organizations-fips.us-east-1.amazonaws.com  | HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  organizations.us-east-1.amazonaws.com <br /> organizations-fips.us-east-1.amazonaws.com  | HTTPS<br />HTTPS | 
+| South America (Chile) | sa-west-1 |  organizations.us-east-1.amazonaws.com <br /> organizations-fips.us-east-1.amazonaws.com  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  organizations.us-east-1.amazonaws.com <br /> organizations-fips.us-east-1.amazonaws.com  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  organizations.us-gov-west-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  organizations.us-gov-west-1.amazonaws.com  | HTTPS | 

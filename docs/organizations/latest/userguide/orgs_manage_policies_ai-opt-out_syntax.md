@@ -88,6 +88,7 @@ AI services opt-out policy syntax includes the following elements:
     + `finopsagent`
     + `frauddetector`
     + `glue`
+    + `greenlight`
     + `guardduty`
     + `lex`
     + `polly`

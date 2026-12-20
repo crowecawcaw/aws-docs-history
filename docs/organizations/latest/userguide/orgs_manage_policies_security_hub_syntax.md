@@ -20,6 +20,14 @@ Before creating Security Hub policies, understand these key points about policy 
 + Regions that appear in neither the `enable_in_regions` nor the `disable_in_regions` list for a feature are left unmanaged by the policy.
 + When the `features` map, or a feature within it, is omitted, that feature is left unmanaged by the policy.
 
+The `hub_configurations` map has the following behavior:
++ The `hub_configurations` map is optional and is available only in the `aws` partition.
++ In Regions where Security Hub is enabled, Security Hub checks `hub_configurations` for the Region's entry first, then the `default` entry. If neither exists, or if you omit `hub_configurations` or leave it empty, Security Hub uses the Essentials plan.
++ In Regions where Security Hub is disabled, Security Hub ignores `hub_configurations`.
++ In Regions that appear in neither the `enable_in_regions` nor the `disable_in_regions` list, you can enable Security Hub only with the plan that `hub_configurations` sets for that Region.
+
+You cannot enable network scanning, an Essentials plan feature, in a Region that uses the `securityhub` plan, even in Regions where Security Hub is disabled. If this happens only in the effective policy, the effective policy for the affected accounts is invalid and they keep the last applied valid effective policy. For more information about invalid effective policies, see [About invalid effective policy alerts](invalid-policy-alerts.md).
+
 ## Basic policy structure
 <a name="security-hub-basic-structure"></a>
 
@@ -61,6 +69,37 @@ A Security Hub policy can also include an optional `features` map to manage opt-
         },
         "disable_in_regions": {
           "@@assign": [],
+          "@@operators_allowed_for_child_policies": ["@@all"]
+        }
+      }
+    }
+  }
+}
+```
+
+A Security Hub policy can also include an optional `hub_configurations` map to set the Security Hub plan for each Region across your organization. The `hub_configurations` map is available only in the `aws` partition.
+
+```json
+{
+  "securityhub": {
+    "enable_in_regions": {
+      "@@assign": ["ALL_SUPPORTED"],
+      "@@operators_allowed_for_child_policies": ["@@all"]
+    },
+    "disable_in_regions": {
+      "@@assign": [],
+      "@@operators_allowed_for_child_policies": ["@@all"]
+    },
+    "hub_configurations": {
+      "default": {
+        "pricing_plan": {
+          "@@assign": "securityhub_essentials",
+          "@@operators_allowed_for_child_policies": ["@@all"]
+        }
+      },
+      "us-east-1": {
+        "pricing_plan": {
+          "@@assign": "securityhub",
           "@@operators_allowed_for_child_policies": ["@@all"]
         }
       }
@@ -118,6 +157,31 @@ List of Regions where network scanning should be disabled.
 Can contain specific Region names or `ALL_SUPPORTED`.  
 Required field but can be empty.  
 Takes precedence over `enable_in_regions` when Regions appear in both lists.
+
+`hub_configurations`  
+The container for Security Hub plan settings.  
+Optional, and available only in the `aws` partition.  
+When you omit this map, Security Hub uses the Essentials plan in Regions where you enable it with this policy.  
+Can contain `default` and specific Region names, but not `ALL_SUPPORTED`.
+
+`default` (within `hub_configurations`)  
+The plan settings for Regions that do not have their own entry.  
+Optional.  
+Contains its own `pricing_plan`.
+
+Region name (within `hub_configurations`)  
+The plan settings for one Region, such as `us-east-1`.  
+Optional.  
+Contains its own `pricing_plan`.  
+Takes precedence over `default` for that Region.
+
+`pricing_plan`  
+The Security Hub plan for a Region, or for Regions without their own entry when set in `default`.  
+Valid values:  
++ `securityhub` – Enables the full Security Hub plan.
++ `securityhub_essentials` – Enables the Essentials plan.
+Required field in each `default` or Region entry.  
+Supports only the `@@assign` inheritance operator.
 
 ## Security Hub policy examples
 <a name="security-hub-policy-examples"></a>
@@ -405,6 +469,158 @@ The following example demonstrates how a child policy can extend a parent policy
             "enable_in_regions":{
                "@@append":[
                   "us-west-2"
+               ]
+            }
+         }
+      }
+   }
+}
+```
+
+**Example – Enable Security Hub with the Essentials plan**  
+The following example enables Security Hub in all current and future Regions with the Essentials plan (`securityhub_essentials`). The `hub_configurations` map is available only in the `aws` partition.
+
+```json
+{
+   "securityhub":{
+      "enable_in_regions":{
+         "@@assign":[
+            "ALL_SUPPORTED"
+         ]
+      },
+      "disable_in_regions":{
+         "@@assign":[
+
+         ]
+      },
+      "hub_configurations":{
+         "default":{
+            "pricing_plan":{
+               "@@assign":"securityhub_essentials"
+            }
+         }
+      }
+   }
+}
+```
+
+**Example – Valid network scanning configuration with regional plan override**  
+This example sets the `securityhub` plan for all Regions except `us-east-1`, which uses the Essentials plan (`securityhub_essentials`), and enables network scanning only in `us-east-1`. The policy is valid because the `us-east-1` entry takes precedence over `default`.
+
+```json
+{
+   "securityhub":{
+      "enable_in_regions":{
+         "@@assign":[
+            "ALL_SUPPORTED"
+         ]
+      },
+      "disable_in_regions":{
+         "@@assign":[
+
+         ]
+      },
+      "features":{
+         "network_scanning":{
+            "enable_in_regions":{
+               "@@assign":[
+                  "us-east-1"
+               ]
+            },
+            "disable_in_regions":{
+               "@@assign":[
+
+               ]
+            }
+         }
+      },
+      "hub_configurations":{
+         "default":{
+            "pricing_plan":{
+               "@@assign":"securityhub"
+            }
+         },
+         "us-east-1":{
+            "pricing_plan":{
+               "@@assign":"securityhub_essentials"
+            }
+         }
+      }
+   }
+}
+```
+
+**Example – Invalid network scanning configuration**  
+The following example is not valid. It adds `us-west-2` to network scanning in the previous example, but `us-west-2` has no entry of its own, so it uses the `securityhub` plan from `default`. Network scanning is an Essentials plan feature.
+
+```json
+{
+   "securityhub":{
+      "enable_in_regions":{
+         "@@assign":[
+            "ALL_SUPPORTED"
+         ]
+      },
+      "disable_in_regions":{
+         "@@assign":[
+
+         ]
+      },
+      "features":{
+         "network_scanning":{
+            "enable_in_regions":{
+               "@@assign":[
+                  "us-east-1",
+                  "us-west-2"
+               ]
+            },
+            "disable_in_regions":{
+               "@@assign":[
+
+               ]
+            }
+         }
+      },
+      "hub_configurations":{
+         "default":{
+            "pricing_plan":{
+               "@@assign":"securityhub"
+            }
+         },
+         "us-east-1":{
+            "pricing_plan":{
+               "@@assign":"securityhub_essentials"
+            }
+         }
+      }
+   }
+}
+```
+
+To make the policy valid, add a `us-west-2` entry to `hub_configurations` that sets `pricing_plan` to `securityhub_essentials`.
+
+**Example – Restrict child policy modification of default plan**  
+The following example sets the Essentials plan (`securityhub_essentials`) in `default` and prevents child policies from modifying the `default` plan by using `@@operators_allowed_for_child_policies` with `@@none`. Child policies can still add an entry for a Region, which takes precedence over `default`.
+
+```json
+{
+   "securityhub":{
+      "enable_in_regions":{
+         "@@assign":[
+            "ALL_SUPPORTED"
+         ]
+      },
+      "disable_in_regions":{
+         "@@assign":[
+
+         ]
+      },
+      "hub_configurations":{
+         "default":{
+            "pricing_plan":{
+               "@@assign":"securityhub_essentials",
+               "@@operators_allowed_for_child_policies":[
+                  "@@none"
                ]
             }
          }

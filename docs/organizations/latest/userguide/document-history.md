@@ -4,10 +4,12 @@
 
 The following table describes major documentation updates for AWS Organizations.
 + **API version: 2016-11-28**
-+ **Latest documentation update**: December 7, 2026
++ **Latest documentation update**: December 16, 2026
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [Added AWS Greenlight for Agents to AI services opt-out policy](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out_all.html) | Added AWS Greenlight for Agents to the list of AWS services supported by the AI services opt-out policy. | December 16, 2026 | 
+| [AWS FinOps Agent renamed to AWS Ops Agent for FinOps](https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-finops-agent.html) | Renamed AWS FinOps Agent to AWS Ops Agent for FinOps to reflect the service rebrand. | December 16, 2026 | 
 | [One-time passcode verification for account invitations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_invites.html) | AWS might now require a one-time passcode (OTP) to verify account ownership when accepting an invitation to join an organization. When verification is required, AWS sends the OTP to the primary email address of the invited account. Added troubleshooting guidance and CloudTrail logging examples for the `ResendOneTimePasscode` and `AcceptHandshake` operations. | December 7, 2026 | 
 | [Added Amazon GuardDuty policies](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_guardduty.html) | You can use Amazon GuardDuty policies to centrally enable and manage GuardDuty configurations across your AWS Organizations. These policies help you enable protection plans and maintain consistent threat-detection coverage across multiple accounts in your organization. | September 25, 2026 | 
 | [Added Amazon Connect Talent to AI services opt-out policy](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_ai-opt-out_all.html) | Added Amazon Connect Talent to the list of AWS services supported by the AI services opt-out policy. | September 15, 2026 | 

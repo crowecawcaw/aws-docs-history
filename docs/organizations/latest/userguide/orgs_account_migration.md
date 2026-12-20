@@ -13,8 +13,8 @@ You cannot migrate a closed or suspended account. To reactive an account, contac
 To migrate an account that you created in an organization, you must wait until at least four days after the account was created. Invited accounts are not subject to this waiting period.  
 **Seven-day age requirement for the organization**  
 To migrate an account to a new organization, you must wait until at least seven days after the organization was created.  
-**Seller of Record must match**  
-The Seller of Record (SOR) of the account you are moving must match the Seller of Record of the destination organization. If the accounts have different Sellers of Record, the move fails.  
+**Sellers of record can differ**  
+The account that you move and the management account of the destination organization can have different sellers of record (SOR), as long as both accounts are in the same AWS partition. AWS India accounts that still operate in the legacy model are the exception. They can be in an organization only with other AWS India accounts in the legacy model. If only one of the two accounts is in the legacy model, accepting the invitation fails with the `ORGANIZATION_FROM_DIFFERENT_SELLER_OF_RECORD` error. AWS is migrating these accounts to the new model. To request the migration for an account, contact [AWS Support](https://aws.amazon.com/contact-us/). For more information, see [Consolidated billing in India](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/useconsolidatedbilling-India.html) in the *AWS Billing User Guide*.  
 **Creating an organization moves the account to a paid plan**  
 Creating an organization moves the AWS account from the Free Tier to a paid plan.  
 **Replicating data between accounts**  
