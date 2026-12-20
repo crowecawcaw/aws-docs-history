@@ -49,4 +49,4 @@ When enabling EKS access entries on existing clusters, keep the following in min
 
 1. Authenticate to the cluster using the IAM identity.
    +  [Set up AWS CLI](install-awscli.md) 
-   +  [Set up `kubectl` and `eksctl`](install-kubectl.md) 
+   +  [Setting up `kubectl` and `eksctl`](install-kubectl.md) 

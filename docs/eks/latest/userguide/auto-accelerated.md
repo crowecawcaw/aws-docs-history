@@ -232,9 +232,9 @@ EKS Auto Mode keeps DRA and device plugins from managing the same device type on
 
 ### Prerequisites
 <a name="_prerequisites_2"></a>
-+ A Kubernetes cluster with Amazon EKS Auto Mode configured, running **Kubernetes version 1.36 or later**. DRA is not available on EKS Auto Mode clusters running earlier versions. To check your cluster version, run `kubectl version`. For information about updating a cluster, see [Update existing cluster to new Kubernetes version](update-cluster.md).
++ A Kubernetes cluster with Amazon EKS Auto Mode configured, running **Kubernetes version 1.36 or later**. DRA is not available on EKS Auto Mode clusters running earlier versions. To check your cluster version, run `kubectl version`. For information about updating a cluster, see [Updating an existing cluster to a new Kubernetes version](update-cluster.md).
 + A `default` EKS Node Class as created when the `general-purpose` or `system` managed node pools are enabled.
-+  `kubectl` configured to communicate with your cluster, see [Install or update `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
++  `kubectl` configured to communicate with your cluster, see [Installing or updating `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
 
 ### Step 1: Create the DeviceClass
 <a name="_step_1_create_the_deviceclass"></a>

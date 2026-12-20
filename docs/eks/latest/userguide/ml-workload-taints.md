@@ -52,7 +52,7 @@ This pairing is what the Terraform and manifest examples in the [sample-eks-docs
 <a name="_prerequisites"></a>
 + An [existing Amazon EKS cluster](https://docs.aws.amazon.com/eks/latest/userguide/getting-started.html).
 +  [AWS CLI installed and configured](https://docs.aws.amazon.com/eks/latest/userguide/setting-up.html) with appropriate permissions.
-+  `kubectl` configured to communicate with your cluster. For more information, see [Install or update `kubectl`](install-kubectl.md#kubectl-install-update).
++  `kubectl` configured to communicate with your cluster. For more information, see [Installing or updating `kubectl`](install-kubectl.md#kubectl-install-update).
 
 ## Step 1: Taint the accelerated nodes
 <a name="_step_1_taint_the_accelerated_nodes"></a>

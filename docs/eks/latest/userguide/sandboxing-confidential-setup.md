@@ -6,7 +6,7 @@ To contribute to this user guide, choose the **Edit this page on GitHub** link t
 
 # Run a pod in confidential mode
 
-Confidential mode requires a Cedar policy. The policy pins every container admission field and controls which operations the parent instance can perform. Isolated mode does not require a Cedar policy. Without one, the sandbox applies a permissive built-in default that allows all containers and operations.
+Confidential mode requires a Cedar policy. The policy pins every container admission field and controls which operations the parent instance can perform. For the entities and actions that a policy can reference, see [Cedar policy schema reference](sandboxing-cedar-schema.md). Isolated mode does not require a Cedar policy. Without one, the sandbox applies a permissive built-in default that allows all containers and operations.
 
 ## Step 1: Generate a Cedar policy
 <a name="sandboxing-confidential-generate"></a>
@@ -17,7 +17,18 @@ Use `eks-nitro-sandbox-genpolicy`, which is included in the signed runtime binar
 eks-nitro-sandbox-genpolicy --profile confidential manifest.yaml
 ```
 
-The command prints a base64-encoded policy to stdout and prints the predicted PCR17 value. Use the PCR17 value to configure KMS attestation conditions before deploying, without needing a running sandbox.
+The command prints a base64-encoded policy to stdout and prints the predicted Platform Configuration Register 17 (PCR17) value. Use the PCR17 value to configure KMS attestation conditions before deploying, without needing a running sandbox.
+
+The manifest can also be a Deployment, StatefulSet, DaemonSet, ReplicaSet, Job, or CronJob. The command generates one policy from the pod template that every replica uses. The only difference from a policy generated from a pod is the hostname pin. Replica names are generated, so the policy matches any hostname that starts with the controller name followed by a hyphen, unless the template sets `spec.hostname`. Put the policy in the pod template’s annotations, as described in [Run pods created by a workload controller](sandboxing-isolated-setup.md#sandboxing-isolated-controllers).
+
+The base64 policy is a gzip-compressed policy envelope: a compact JSON object that holds the policy version and the admission and runtime policies. PCR17 starts at zero in each sandbox, and the sandbox extends it once with the envelope. The predicted value is therefore `SHA-384(48 zero bytes || SHA-384(envelope JSON))` in lowercase hex. Any change to the envelope bytes, including whitespace or key order, changes PCR17. To compute the value yourself, set `POLICY` to the base64 policy and run the following command:
+
+```bash
+echo "$POLICY" | base64 -d | gunzip | openssl dgst -sha384 -binary \
+  | cat <(head -c 48 /dev/zero) - | openssl dgst -sha384 | awk '{print $NF}'
+```
+
+If you edit the envelope JSON by hand, run `eks-nitro-sandbox-genpolicy --encode-envelope {{envelope.json}} ` to validate it, re-serialize it in the form the sandbox hashes, and print the new base64 policy and PCR17 value.
 
 ## Step 2: Attach the policy to your pod
 <a name="sandboxing-confidential-attach"></a>
@@ -45,7 +56,8 @@ spec:
 
 **Generate the policy from the pod’s final spec**  
 A confidential policy pins the container admission fields (image digest, args, environment variables, mounts, and more), so it must be generated from the exact pod spec that runs. Generate it as the last step, after any admission or mutating webhooks (for example, sidecar injectors or policy controllers) have modified the spec. A policy generated from a spec that is later mutated no longer matches, and the pod is denied.  
-Regenerate the policy, and update the `PCR17` condition on your KMS key policy, whenever the pod spec changes in any way that the policy pins, including a new image digest. Build this regeneration step into the CI/CD pipeline that produces your pod manifests.
+Regenerate the policy, and update the `PCR17` condition on your KMS key policy, whenever the pod spec changes in any way that the policy pins, including a new image digest. Build this regeneration step into the CI/CD pipeline that produces your pod manifests.  
+The policy doesn’t pin resource requests and limits, labels, replica counts, scheduling settings such as node selectors, affinity, and tolerations, HTTP and TCP probes, probe timing, or container ports. It also doesn’t pin which ConfigMap, Secret, or persistent volume claim a volume refers to, or their contents. You can change these without regenerating the policy. The policy does pin each volume mount, including its path, its read-only setting, and the type of volume.
 
 ## Step 3: Deploy
 <a name="sandboxing-confidential-deploy"></a>

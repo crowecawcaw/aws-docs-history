@@ -280,6 +280,40 @@ If you have installed the Amazon VPC CNI plugin for Kubernetes through `kubectl`
            - --enable-policy-event-logs=true
    ```
 
+### Log only denied connections
+<a name="cni-network-policy-flowlogs-deny-only"></a>
+
+To log only the connections that a network policy denies, set `enablePolicyEventLogs` to `deny-only`. The following table shows the accepted values.
+
+
+| Value | Behavior | 
+| --- | --- | 
+|  `false` (default) | No policy decision logs. | 
+|  `true`  | Logs `ACCEPT` and `DENY` verdicts. | 
+|  `deny-only`  | Logs `DENY` verdicts only. The network policy agent doesn’t emit `ACCEPT` events, so there are no `ACCEPT` entries in `network-policy-agent.log` and no `ACCEPT` events in CloudWatch Logs. | 
+
+ `deny-only` requires Amazon VPC CNI add-on version `v1.23.4-eksbuild.1` or later, which includes network policy agent `v1.6.0`. If you manage the node agent yourself, use network policy agent `v1.6.0` or later.
+
+ AWS CLI  
+
+```shell
+aws eks update-addon --cluster-name my-cluster --addon-name vpc-cni \
+    --resolve-conflicts PRESERVE --configuration-values '{"nodeAgent": {"enablePolicyEventLogs": "deny-only"}}'
+```
+
+Helm  
+
+```shell
+helm upgrade --set nodeAgent.enablePolicyEventLogs=deny-only aws-vpc-cni --namespace kube-system eks/aws-vpc-cni
+```
+
+kubectl  
+
+```yaml
+     - args:
+        - --enable-policy-event-logs=deny-only
+```
+
 ### Send network policy logs to Amazon CloudWatch Logs
 <a name="network-policies-cloudwatchlogs"></a>
 
@@ -429,7 +463,38 @@ The following sections describe known issues with the Amazon VPC CNI network pol
 
  **Issue**: EKS VPC CNI is generating network policy logs even when the `enable-policy-event-logs` setting is set to `false`.
 
- **Solution**: The `enable-policy-event-logs` setting only disables the policy "decision" logs, but it won’t disable all Network Policy agent logging. This behavior is documented in the [aws-network-policy-agent README](https://github.com/aws/aws-network-policy-agent/) on GitHub. To completely disable logging, you might need to adjust other logging configurations.
+ **Solution**: The `enable-policy-event-logs` setting only controls the policy "decision" logs (set to `false` they are off, and with `deny-only` only `DENY` verdicts are logged), but it won’t disable all Network Policy agent logging. This behavior is documented in the [aws-network-policy-agent README](https://github.com/aws/aws-network-policy-agent/) on GitHub. To completely disable logging, you might need to adjust other logging configurations.
+
+### Denied connections use up the instance connection tracking allowance
+<a name="network-policies-troubleshooting-tcp-reset-on-deny"></a>
+
+ **Issue**: A large number of connection attempts that a network policy denies, for example through a Network Load Balancer, causes `conntrack_allowance_exceeded` on the instance. By default, the network policy agent drops a denied TCP connection attempt silently, and EC2 keeps the connection’s tracking state for about two minutes on both the client’s and the server’s instance.
+
+ **Solution**: Turn on `enableTcpResetOnDeny` (agent flag `--enable-tcp-reset-on-deny`). The network policy agent then answers a denied TCP connection attempt (SYN) with a TCP reset (RST) instead of dropping it. The client sees "connection refused" at once instead of a timeout, and EC2 can free the connection’s tracking state on both instances at once. Only the initial SYN is answered. Other denied packets are still dropped. The setting is `false` by default.
+
+A reset tells the sender that the address exists and that a network policy blocks it, which a silent drop doesn’t. Turn on this setting only where the denied traffic comes from inside your own network, such as internal services. Leave it off where pods are reachable from the internet or from other networks that you don’t control.
+
+This setting requires Amazon VPC CNI add-on version `v1.23.4-eksbuild.1` or later, which includes network policy agent `v1.6.0`. If you manage the node agent yourself, use network policy agent `v1.6.0` or later.
+
+ AWS CLI  
+
+```shell
+aws eks update-addon --cluster-name my-cluster --addon-name vpc-cni \
+    --resolve-conflicts PRESERVE --configuration-values '{"nodeAgent": {"enableTcpResetOnDeny": "true"}}'
+```
+
+Helm  
+
+```shell
+helm upgrade --set nodeAgent.enableTcpResetOnDeny=true aws-vpc-cni --namespace kube-system eks/aws-vpc-cni
+```
+
+kubectl  
+
+```yaml
+     - args:
+        - --enable-tcp-reset-on-deny=true
+```
 
 ### Network policy map cleanup issues
 <a name="network-policies-troubleshooting-map-cleanup"></a>

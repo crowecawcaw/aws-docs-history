@@ -19,9 +19,9 @@ To see the list of insight checks performed and any relevant issues that Amazon 
 
 1. Choose **Monitor cluster**.
 
-1. Choose the **Cluster health** tab.
+1. Choose the **Cluster insights** tab.
 
-1. In the **Configuration insights** table, you will see the following columns:
+1. To show only configuration insights, filter by **Category** = **Configuration insights**. Expand a non-passing insight to see the resources it affects. The table has the following columns:
    +  **Name** – The check that was performed by Amazon EKS against the cluster.
    +  **Insight status** – An insight with a status of `Error` means that there is a misconfiguration that is likely impacting cluster functionality. An insight with a status of `Warning` means that the configuration doesn’t match the documented approach, but that cluster functionality might work if you configured it intentionally. An insight with status of `Passing` means Amazon EKS has not found any issues associated with this insight check in your cluster.
    +  **Version** – The applicable version.
@@ -37,11 +37,11 @@ To see the list of insight checks performed and any relevant issues that Amazon 
 
 1. Choose **Monitor cluster**.
 
-1. Choose the **Upgrade insights** tab.
+1. Choose the **Cluster insights** tab.
 
-1. To view the latest data, choose the **Refresh insights** button and wait for the refresh operation to complete.
+1. To view the latest data, choose the refresh button ( ↻ ) and wait for the refresh operation to complete.
 
-1. In the **Upgrade insights** table, you will see the following columns:
+1. To show only upgrade insights, filter by **Category** = **Upgrade insights**. Expand a non-passing insight to see the resources it affects. The table has the following columns:
    +  **Name** – The check that was performed by Amazon EKS against the cluster.
    +  **Insight status** – An insight with a status of "Error" typically means the impacted Kubernetes version is N\+1 of the current cluster version, while a status of "Warning" means the insight applies to a future Kubernetes version N\+2 or more. An insight with status of "Passing" means Amazon EKS has not found any issues associated with this insight check in your cluster. An insight status of "Unknown" means Amazon EKS is unable to determine if your cluster is impacted by this insight check.
    +  **Version** – The Kubernetes version that the insight checked for possible issues.
@@ -50,7 +50,7 @@ To see the list of insight checks performed and any relevant issues that Amazon 
    +  **Description** – Information from the insight check, which includes the alert and recommended actions for remediation.
 
 **Note**  
-Rollback readiness insights appear in the same tab after you perform an upgrade and remain visible during the 7-day rollback eligibility window.
+Rollback readiness insights appear in the **Rollback readiness insights** group of the same table after you perform an upgrade and remain visible during the 7-day rollback eligibility window.
 
 ## View CA rotation insights (Console)
 <a name="view-ca-rotation-insights-console"></a>

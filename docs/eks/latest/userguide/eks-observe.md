@@ -24,7 +24,7 @@ Monitoring is an important part of maintaining the reliability, availability, an
 ## Monitoring and logging on Amazon EKS
 <a name="logging-monitoring"></a>
 
-Amazon EKS provides built-in tools for monitoring and logging. For supported versions, the observability dashboard gives visibility into the performance of your cluster. It helps you to quickly detect, troubleshoot, and remediate issues. In addition to monitoring features, it includes lists based on the control plane audit logs. The Kubernetes control plane exposes a number of metrics that can also be scraped outside of the console.
+Amazon EKS provides built-in tools for monitoring and logging. For supported versions, the **Cluster monitoring** page gives visibility into the health and performance of your cluster. It helps you to quickly detect, troubleshoot, and remediate issues. In addition to monitoring features, it includes lists based on the control plane audit logs. The Kubernetes control plane exposes a number of metrics that can also be scraped outside of the console.
 
 Control plane logging records all API calls to your clusters, audit information capturing what users performed what actions to your clusters, and role-based information. For more information, see [Logging and monitoring on Amazon EKS](https://docs.aws.amazon.com/prescriptive-guidance/latest/implementing-logging-monitoring-cloudwatch/amazon-eks-logging-monitoring.html) in the * AWS Prescriptive Guidance*.
 
@@ -55,7 +55,7 @@ The following table describes various monitoring tool options.
 
 | Areas | Tool | Description | Setup | 
 | --- | --- | --- | --- | 
-| Control plane |  [Observability dashboard](observability-dashboard.md)  | For supported versions, the observability dashboard gives visibility into the performance of your cluster. It helps you to quickly detect, troubleshoot, and remediate issues. |  [Setup procedure](observability-dashboard.md)  | 
+| Control plane |  [Cluster monitoring](observability-dashboard.md)  | For supported versions, the **Cluster monitoring** page brings the cluster’s health issues, insights, control plane metrics, and logs together in the Amazon EKS console. |  [Setup procedure](observability-dashboard.md)  | 
 | Applications / control plane |  [Prometheus](https://docs.aws.amazon.com/prometheus/latest/userguide/what-is-Amazon-Managed-Service-Prometheus.html)  | Prometheus can be used to monitor metrics and alerts for applications and the control plane. |  [Setup procedure](prometheus.md)  | 
 | Applications |  [CloudWatch Container Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ContainerInsights.html)  | CloudWatch Container Insights collects, aggregates, and summarizes metrics and logs from your containerized applications and microservices. |  [Setup procedure](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/deploy-container-insights-EKS.html)  | 
 | Applications |  [AWS Distro for OpenTelemetry (ADOT)](https://aws-otel.github.io/docs/introduction)  | ADOT can collect and send correlated metrics, trace data, and metadata to AWS monitoring services or partners. It can be set up through CloudWatch Container Insights. |  [Setup procedure](opentelemetry.md)  | 
@@ -68,7 +68,7 @@ The following table describes various logging tool options.
 
 | Areas | Tool | Description | Setup | 
 | --- | --- | --- | --- | 
-| Control plane |  [Observability dashboard](observability-dashboard.md)  | For supported versions, the observability dashboard shows lists based on the control plane audit logs. It also includes links to control plane logs in Amazon CloudWatch. |  [Setup procedure](observability-dashboard.md)  | 
+| Control plane |  [Cluster monitoring](observability-dashboard.md)  | For supported versions, the **Cluster monitoring** page shows lists based on the control plane audit logs. It also includes links to control plane logs in Amazon CloudWatch. |  [Setup procedure](observability-dashboard.md)  | 
 | Applications |  [Amazon CloudWatch Container Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ContainerInsights.html)  | Amazon CloudWatch Container Insights collects, aggregates, and summarizes metrics and logs from your containerized applications and microservices. |  [Setup procedure](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Container-Insights-setup-EKS-quickstart.html)  | 
 | Control plane |  [Amazon CloudWatch Logs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html)  | You can send audit and diagnostic logs directly from the Amazon EKS control plane to CloudWatch Logs in your account. |  [Setup procedure](control-plane-logs.md)  | 
 | Control plane |  [AWS CloudTrail](logging-using-cloudtrail.md)  | It logs API calls by a user, role, or service. |  [Setup procedure](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-create-and-update-a-trail.html)  | 

@@ -377,7 +377,7 @@ On Bottlerocket, the EKS-optimized accelerated AMI includes the NVIDIA device pl
 <a name="_prerequisites_2"></a>
 + An Amazon EKS cluster. The following procedure provisions MIG-capable P-family nodes with the EKS-optimized Bottlerocket NVIDIA AMI, version 1.34.0 or later.
 + Karpenter installed and configured in your cluster, because the following procedure uses a Karpenter `EC2NodeClass` to supply the MIG settings in the Bottlerocket node user data. For more information, see the [Getting Started with Karpenter](https://karpenter.sh/docs/getting-started/getting-started-with-karpenter/) on the Karpenter website.
-+  `kubectl` configured to communicate with your cluster, see [Install or update `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
++  `kubectl` configured to communicate with your cluster, see [Installing or updating `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
 
 ### Procedure
 <a name="_procedure_2"></a>
@@ -427,7 +427,7 @@ Because the EKS-optimized AL2023 NVIDIA AMI already includes the NVIDIA driver a
 + An Amazon EKS cluster. The following procedure provisions MIG-capable P-family nodes (such as `p4d.24xlarge`) with the EKS-optimized AL2023 NVIDIA AMI.
 + Karpenter installed and configured in your cluster, because the procedure creates a Karpenter `EC2NodeClass` and `NodePool` to provision the GPU nodes. For more information, see the [Getting Started with Karpenter](https://karpenter.sh/docs/getting-started/getting-started-with-karpenter/) on the Karpenter website.
 + Helm installed in your command-line environment, see the [Setup Helm instructions](helm.md) for more information.
-+  `kubectl` configured to communicate with your cluster, see [Install or update `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
++  `kubectl` configured to communicate with your cluster, see [Installing or updating `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
 
 ### Procedure
 <a name="_procedure_3"></a>

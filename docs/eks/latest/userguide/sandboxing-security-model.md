@@ -34,9 +34,19 @@ When you use confidential mode to protect sensitive data, you are responsible fo
 ## Why external attestation verification is required
 <a name="sandboxing-external-attestation"></a>
 
-The Cedar policy is authored by the cluster administrator and delivered to the sandbox as a pod annotation. The Nitro Sandbox measures the policy into PCR17, but measurement alone is passive: no component inside the sandbox or on the parent instance verifies the measurement against an expected value. The trust loop is closed only when an external service checks the attestation document before releasing secrets. AWS KMS serves this role.
+The Cedar policy is authored by the cluster administrator and delivered to the sandbox as a pod annotation. The Nitro Sandbox measures the policy into Platform Configuration Register 17 (PCR17), but measurement alone is passive: no component inside the sandbox or on the parent instance verifies the measurement against an expected value. The trust loop is closed only when an external service checks the attestation document before releasing secrets. AWS KMS serves this role.
 
 When you configure a KMS key policy with `kms:RecipientAttestation:PCR<PCR_ID>` conditions on PCR values, KMS validates the attestation document attached to each Decrypt request and releases the data key only if the measurements match. A modified policy produces a different PCR17 value, so KMS refuses to decrypt. For more information, see [AWS KMS condition keys for AWS Nitro Enclaves](https://docs.aws.amazon.com/kms/latest/developerguide/conditions-nitro-enclave.html).
+
+PCR17 measures the policy. The policy pins the image for every init and app container in the pod, by digest or by required signer, along with args, environment variables, and mounts. PCR17 covers that code indirectly. The contents of ConfigMaps, Secrets, and projected volumes, and any code that the workload loads at runtime, are not measured. The sandbox extends and locks PCR17 once, so its value doesn’t change while the pod runs.
+
+KMS releases a key to any sandbox whose PCR17 matches, not to one specific pod. Every replica of a Deployment, StatefulSet, or other controller shares one policy and therefore one PCR17 value. Every container in the pod can obtain an attestation document, so any of them, including a sidecar, can use a key gated on the pod’s PCR17. Give workloads that must not share secrets separate KMS keys, and audit every container in the pod.
+
+Isolated sandboxes boot the same guest system image, so they present the same guest image measurements. An isolated sandbox without a policy annotation loads a built-in policy that permits everything. It measures that policy into PCR17. A KMS key policy must therefore pin both PCR17 and a measurement of the guest system image. For guest system images that EKS provides, use `PCR8:ServiceName`, as described in [Configure KMS key policies for attestation](sandboxing-confidential-setup.md#sandboxing-kms-attestation).
+
+Changing any field that the policy pins, such as an image digest, changes PCR17, so you must update the PCR17 condition in the KMS key policy. When you use signed images, you can update an image without changing the policy. For more information, see [Image signature verification](sandboxing-confidential-setup.md#sandboxing-image-signature-verification).
+
+Updating the guest system image doesn’t change PCR17 or `PCR8:ServiceName`, so the KMS key policy doesn’t need to change.
 
 **Configure attestation conditions**  
 Always configure `kms:RecipientAttestation:PCR17` (policy hash) and `kms:RecipientAttestation:PCR8:ServiceName` (system image signer) conditions on any KMS key that protects confidential workload data. This is the mechanism that enforces the integrity of the Cedar policy and system image against modification. Attestation without a verifier is a measurement without enforcement. For more information, see [Run a pod in confidential mode](sandboxing-confidential-setup.md).

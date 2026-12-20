@@ -95,7 +95,7 @@ Functionality can differ depending on the IP family (`ipFamily`) setting of the 
 | Node Primary IP addresses | Yes<sup>2</sup>  | No | Yes<sup>2</sup>  | 
 | Cluster CIDR range for Service IP addresses | Yes<sup>2</sup>  | Yes<sup>2</sup>  | No | 
 | Pod IP addresses from the VPC CNI | Yes<sup>2</sup>  | Yes<sup>2</sup>  | No | 
-| IRSA OIDC Issuer URLs | Yes<sup>1,3</sup>  | Yes<sup>1,3</sup>  | Yes<sup>1,3</sup>  | 
+| IAM roles for service accounts (IRSA) OIDC discovery and JWKS endpoint | Yes<sup>1,3</sup>  | Yes<sup>1,3</sup>  | Yes<sup>1,3</sup>  | 
 
 **Note**  
  <sup>1</sup> The endpoint is dual stack with both `IPv4` and `IPv6` addresses. Your applications outside of AWS, your nodes for the cluster, and your pods inside the cluster can reach this endpoint by either `IPv4` or `IPv6`.  
@@ -105,8 +105,8 @@ Functionality can differ depending on the IP family (`ipFamily`) setting of the 
  **EKS API public endpoint**   
  `eks.{{region}}.api.aws` 
 
- **IRSA OIDC Issuer URLs**   
- `oidc-eks.{{region}}.api.aws` 
+ **IRSA OIDC discovery and JWKS endpoint**   
+ `oidc-eks.{{region}}.api.aws` (an alternate host for the same discovery document and keys; cluster issuer URLs don’t change)
  <sup>4</sup> The dual-stack cluster endpoint was introduced in October 2024. EKS creates the following endpoint for new clusters that are made after this date and that select `IPv6` in the IP family (ipFamily) setting of the cluster:  
 
  **EKS cluster public/private endpoint**   

@@ -108,6 +108,12 @@ Create an interface endpoint for the cluster OIDC endpoint using the following s
 ### Private DNS and dual-stack names
 <a name="oidc-vpc-endpoint-private-dns"></a>
 
-Each cluster has one OIDC issuer hostname, determined by the cluster’s IP family. IPv4 clusters, which are the default, use `oidc.eks.region-code.amazonaws.com`. IPv6 clusters use the dual-stack hostname `oidc-eks.region-code.api.aws`, which resolves to both IPv4 and IPv6 addresses. In the AWS China Regions, the dual-stack hostname is `oidc-eks.region-code.api.amazonwebservices.com.cn`.
+Amazon EKS serves each cluster’s OIDC discovery document and JWKS at two hostnames: the issuer hostname, and a dual-stack hostname for clients that need IPv6 connectivity.
 
-The interface endpoint registers both hostnames. With private DNS enabled (the default), each hostname resolves to your interface endpoint. Your cluster’s issuer URL therefore resolves to the endpoint whether the cluster uses the `oidc.eks.region-code.amazonaws.com` hostname or the dual-stack hostname. A client that follows a token’s issuer URL to fetch the discovery document and JWKS reaches the endpoint privately in either case.
+Every cluster’s OIDC issuer URL uses the `oidc.eks.region-code.amazonaws.com` hostname, for both IPv4 and IPv6 clusters. In the China Regions, the hostname is `oidc.eks.region-code.amazonaws.com.cn`. Use the cluster’s issuer URL for its IAM OIDC identity provider and in role trust policies. For more information about IAM OIDC identity providers, see [Create an IAM OIDC provider for your cluster](enable-iam-roles-for-service-accounts.md).
+
+The dual-stack hostname is `oidc-eks.region-code.api.aws`, which resolves to both IPv4 and IPv6 addresses. In the China Regions, the dual-stack hostname is `oidc-eks.region-code.api.amazonwebservices.com.cn`.
+
+The dual-stack hostname isn’t an issuer. The discovery document from either hostname has the same `issuer` and `jwks_uri` values, and both use the `oidc.eks` hostname.
+
+The interface endpoint registers both hostnames as private DNS names. With private DNS enabled (the default), both hostnames resolve to your interface endpoint. A client that follows a token’s issuer URL, or that uses the dual-stack hostname, reaches the endpoint privately.

@@ -32,7 +32,7 @@ Each Inferentia2 device contains two NeuronCores. Pods request whole devices thr
 <a name="_prerequisites"></a>
 + An existing Amazon EKS cluster. If you don’t have one, see [Get started with Amazon EKS](getting-started.md).
 +  `eksctl` installed on your computer. If you don’t have it installed, see [Installation](https://eksctl.io/installation) in the `eksctl` documentation.
-+  `kubectl` installed and configured for your cluster. For more information, see [Set up `kubectl` and `eksctl`](install-kubectl.md).
++  `kubectl` installed and configured for your cluster. For more information, see [Setting up `kubectl` and `eksctl`](install-kubectl.md).
 + Helm installed in your command-line environment. For more information, see [Deploy applications with Helm on Amazon EKS](helm.md).
 
 ## Step 1: Create a node group with Inf2 instances

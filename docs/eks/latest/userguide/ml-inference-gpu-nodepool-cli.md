@@ -22,7 +22,7 @@ The highlighted area of the following diagram shows the NodeClass and NodePool t
 **Important**  
 The GPU instances this section provisions incur charges, and an On-Demand Capacity Reservation bills from the moment you create it, whether or not an instance occupies it. Complete [Clean up the GPU NodePool](#gpu-nodepool-cli-cleanup) when you finish to avoid ongoing charges.
 + An EKS cluster created following the steps in [Set up Amazon EKS cluster for AI/ML workloads using CLIs](ml-cluster-setup-cli.md).
-+  `kubectl`, configured for the cluster and within one minor version of your cluster’s Kubernetes version. For setup instructions, see [Set up `kubectl` and `eksctl`](install-kubectl.md).
++  `kubectl`, configured for the cluster and within one minor version of your cluster’s Kubernetes version. For setup instructions, see [Setting up `kubectl` and `eksctl`](install-kubectl.md).
 +  AWS CLI >= 2.27, for setup instructions, see [Installing](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html).
 
 Set the cluster name and AWS Region of the cluster you are adding the NodePool to. The steps in this section use both, so set them in every terminal you run these commands from. The following values are the defaults from [Set up Amazon EKS cluster for AI/ML workloads using CLIs](ml-cluster-setup-cli.md), so replace them if you created your cluster with different ones:

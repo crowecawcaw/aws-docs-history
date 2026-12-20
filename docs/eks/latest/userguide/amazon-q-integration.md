@@ -14,11 +14,11 @@ Amazon Elastic Kubernetes Service (EKS) integrates with the AWS assistant to pro
 The Amazon EKS console displays **Inspect with AWS assistant ** buttons contextually alongside errors or issues throughout the console. When you click this button, the AWS assistant automatically analyzes the issue and opens a chat panel on the right side of the console with investigation results, root cause analysis, and suggested mitigation steps.
 
 The integration appears in the following locations within the Amazon EKS console:
-+  **Cluster health** - Investigate cluster health issues and status messages in the Cluster health tab in observability dashboard
-+  **Control plane** - Troubleshoot control plane component errors and warnings in Control plane monitoring in observability dashboard
-+  **Upgrade insights** - Analyze potential upgrade blockers and compatibility issues in Upgrade insights in observability dashboard
-+  **Node health** - Investigate node-level issues affecting cluster capacity in Node health issues in observability dashboard
-+  **Workloads** - Analyze Kubernetes events on pods indicating failures or issues
++  **Cluster health** – Investigate cluster health issues and status messages in the Cluster health tab of the Cluster monitoring page
++  **Control plane** – Troubleshoot control plane component errors and warnings in the Control plane monitoring tab of the Cluster monitoring page
++  **Cluster insights** – Analyze potential upgrade blockers, compatibility issues, and other insight findings in the Cluster insights tab of the Cluster monitoring page
++  **Node health** – Investigate node-level issues affecting cluster capacity in the Node health issues tab of the Cluster monitoring page
++  **Workloads** – Analyze Kubernetes events on pods indicating failures or issues
 
 ## Using AWS assistant for troubleshooting
 <a name="using-amazon-q-for-troubleshooting"></a>

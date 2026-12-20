@@ -144,6 +144,8 @@ The agent inside the EIF is built reproducibly, so you can rebuild it from sourc
      privileged_without_host_devices = true
    ```
 
+If your node user data pre-pulls container images, run `containerd-shim-nitro-sandbox-v2 prebuild-erofs --namespace k8s.io {{IMAGE}} ` as root after each pull. This prepares the image for `isolated-sandbox` pods ahead of time, so the first pod on the node that uses it starts faster. It has no effect on `confidential-sandbox` pods or on images with encrypted layers.
+
 ## Install the RuntimeClass objects
 <a name="sandboxing-ami-runtimeclass"></a>
 

@@ -23,7 +23,7 @@ The highlighted area of the following diagram shows the NodeClass and NodePool t
 The GPU instances this section provisions incur charges, and an On-Demand Capacity Reservation bills from the moment Terraform creates it, whether or not an instance occupies it. Complete [Clean up the GPU NodePool](#gpu-nodepool-tf-cleanup) when you finish to avoid ongoing charges.
 + An EKS cluster created following the steps in [Set up Amazon EKS cluster for AI/ML workloads using Terraform](ml-cluster-setup-tf.md).
 + Terraform >= 1.15.0, for setup instructions, see [Installing Terraform](https://developer.hashicorp.com/terraform/install).
-+  `kubectl`, configured for the cluster and within one minor version of your cluster’s Kubernetes version. For setup instructions, see [Set up `kubectl` and `eksctl`](install-kubectl.md).
++  `kubectl`, configured for the cluster and within one minor version of your cluster’s Kubernetes version. For setup instructions, see [Setting up `kubectl` and `eksctl`](install-kubectl.md).
 +  AWS CLI >= 2.27, for setup instructions, see [Installing](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html).
 
 Confirm you are in the right directory, with state that matches the cluster `kubectl` points at:

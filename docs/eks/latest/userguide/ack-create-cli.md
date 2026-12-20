@@ -11,7 +11,7 @@ Create an ACK capability on your Amazon EKS cluster using the AWS CLI. This proc
 ## Prerequisites
 <a name="_prerequisites"></a>
 +  ** AWS CLI** – Version `2.12.3` or later. To check your version, run `aws --version`. For more information, see [Installing](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html) in the AWS Command Line Interface User Guide.
-+  ** `kubectl` ** – A command line tool for working with Kubernetes clusters. For more information, see [Set up `kubectl` and `eksctl`](install-kubectl.md).
++  ** `kubectl` ** – A command line tool for working with Kubernetes clusters. For more information, see [Setting up `kubectl` and `eksctl`](install-kubectl.md).
 
 ## Step 1: Create an IAM Capability Role
 <a name="_step_1_create_an_iam_capability_role"></a>

@@ -41,7 +41,7 @@ Amazon EC2 offers two interface types for EFA:
 
 Note the following requirements for `efa-only` interfaces:
 + You cannot set network card `0` to `efa-only`, because it is the primary network card and network interface of the instance. Configure network card `0`, device index `0` as `interface` and use `efa-only` for the remaining interfaces.
-+ Amazon VPC CNI version `1.18.5` or later is required. For more information about updating the VPC CNI, see [Assign IPs to Pods with the Amazon VPC CNI](managing-vpc-cni.md).
++ Amazon VPC CNI version `1.18.5` or later is required. For more information about updating the VPC CNI, see [Assigning IPs to Pods with the Amazon VPC CNI](managing-vpc-cni.md).
 + You cannot use `eksctl’s `efaEnabled` setting to create nodes with `efa-only` interfaces, because `efaEnabled` configures every interface as type `efa`. Use a `NodeClass`, an `EC2NodeClass`, or a launch template instead, as shown in the examples that follow.
 
 ## Choosing an EFA-enabled instance type
@@ -334,7 +334,7 @@ Skip this section if you use EKS Auto Mode. EKS Auto Mode includes the EFA DRA d
 + Nodes with EFA-enabled Amazon EC2 instance types. For a list of supported instance types, see [Supported instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html#efa-instance-types) in the *Amazon EC2 User Guide*.
 + Nodes with host-level components installed for EFA, see [Install the EFA software](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa-start.html#efa-start-enable) for more information. The EKS-optimized AL2023 NVIDIA and Neuron AMIs, and the Bottlerocket AMIs include the EFA host-level components.
 + Helm installed in your command-line environment, see the [Setup Helm instructions](helm.md) for more information.
-+  `kubectl` configured to communicate with your cluster, see [Install or update `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
++  `kubectl` configured to communicate with your cluster, see [Installing or updating `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
 
 ### Procedure
 <a name="_procedure"></a>
@@ -621,7 +621,7 @@ EKS Auto Mode does not enable MOFED by default and is not affected by this issue
 + Nodes with EFA-enabled Amazon EC2 instance types. For a list of supported instance types, see [Supported instance types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa.html#efa-instance-types) in the *Amazon EC2 User Guide*.
 + Nodes with host-level components installed for EFA, see [Install the EFA software](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/efa-start.html#efa-start-enable) for more information. The EKS-optimized AL2023 AMIs and the Bottlerocket AMIs include the EFA host-level components.
 + Helm installed in your command-line environment, see the [Setup Helm instructions](helm.md) for more information.
-+  `kubectl` configured to communicate with your cluster, see [Install or update `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
++  `kubectl` configured to communicate with your cluster, see [Installing or updating `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
 
 ### Procedure
 <a name="_procedure_2"></a>

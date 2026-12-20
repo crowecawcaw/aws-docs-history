@@ -14,7 +14,7 @@ This procedure will show you how to deploy the [Mountpoint for Amazon S3 CSI Ama
 <a name="s3-csi-prereqs"></a>
 + An existing AWS Identity and Access Management (IAM) OpenID Connect (OIDC) provider for your cluster. To determine whether you already have one, or to create one, see [Create an IAM OIDC provider for your cluster](enable-iam-roles-for-service-accounts.md).
 + Version `2.12.3` or later of the AWS CLI installed and configured on your device or AWS CloudShell.
-+ The `kubectl` command line tool is installed on your device or AWS CloudShell. The version can be the same as or up to one minor version earlier or later than the Kubernetes version of your cluster. For example, if your cluster version is `1.29`, you can use `kubectl` version `1.28`, `1.29`, or `1.30` with it. To install or upgrade `kubectl`, see [Set up `kubectl` and `eksctl`](install-kubectl.md).
++ The `kubectl` command line tool is installed on your device or AWS CloudShell. The version can be the same as or up to one minor version earlier or later than the Kubernetes version of your cluster. For example, if your cluster version is `1.29`, you can use `kubectl` version `1.28`, `1.29`, or `1.30` with it. To install or upgrade `kubectl`, see [Setting up `kubectl` and `eksctl`](install-kubectl.md).
 
 ## Step 1: Create an IAM policy
 <a name="s3-create-iam-policy"></a>

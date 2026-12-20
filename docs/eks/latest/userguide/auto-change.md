@@ -4,7 +4,7 @@
 
 To contribute to this user guide, choose the **Edit this page on GitHub** link that is located in the right pane of every page.
 
-# Review EKS Auto Mode release notes
+# Reviewing EKS Auto Mode release notes
 
 This page documents updates to Amazon EKS Auto Mode. You can periodically check this page for announcements about features, bug fixes, known issues, and deprecated functionality.
 
@@ -13,6 +13,11 @@ To receive notifications of all source file changes to this specific documentati
 ```
 https://github.com/awsdocs/amazon-eks-user-guide/commits/mainline/latest/ug/automode/auto-change.adoc.atom
 ```
+
+## December 14, 2026
+<a name="_december_14_2026"></a>
+
+ **Feature**: Added support for customizing the CoreDNS Corefile that EKS Auto Mode nodes serve. For more information, see [Customize the CoreDNS Corefile on EKS Auto Mode nodes](auto-coredns.md).
 
 ## December 7, 2026
 <a name="_december_7_2026"></a>
@@ -36,22 +41,31 @@ For more information, see [EKS Auto Mode supported instance reference](automode-
 +  `Apply`: Resource optimization also resizes running Pods in place to match its recommendations. It never edits the Pod template, so GitOps tools such as Argo CD and Flux don’t detect drift.
 
 Resource optimization requires Kubernetes version 1.36 or later and is available at no additional charge. It is available in the following AWS Regions:
-+ US East (N. Virginia) (`us-east-1`)
-+ US East (Ohio) (`us-east-2`)
-+ US West (Oregon) (`us-west-2`)
-+ Europe (Frankfurt) (`eu-central-1`)
-+ Europe (Ireland) (`eu-west-1`)
-+ Asia Pacific (Seoul) (`ap-northeast-2`)
-+ Asia Pacific (Tokyo) (`ap-northeast-1`)
++ US East (N. Virginia) – `us-east-1` 
++ US East (Ohio) – `us-east-2` 
++ US West (Oregon) – `us-west-2` 
++ Asia Pacific (Seoul) – `ap-northeast-2` 
++ Asia Pacific (Tokyo) – `ap-northeast-1` 
++ Europe (Frankfurt) – `eu-central-1` 
++ Europe (Ireland) – `eu-west-1` 
 
 For more information, see [Rightsizing workloads with resource optimization](auto-resource-optimization.md) and [Turning on and configuring EKS Auto Mode resource optimization](auto-ro-enable.md).
+
+## November 11, 2026
+<a name="_november_11_2026"></a>
+
+ **Feature**: Amazon EKS Auto Mode now supports security groups for Pods. You can apply dedicated Amazon EC2 security group rules to individual Pods. Different workloads on the same node can carry different security groups. This gives your Pods network-level segmentation without creating separate node pools for each application. You define which Pods receive which security groups with a `SecurityGroupPolicy` resource. If no `SecurityGroupPolicy` matches a Pod, the Pod keeps using its node’s security groups.
+
+Security groups for Pods is included as part of EKS Auto Mode at no additional charge. It requires Kubernetes version 1.36 or later and is available in all AWS Regions where EKS Auto Mode is supported.
+
+For more information about security groups for Pods, see [Assign security groups to individual Pods in EKS Auto Mode](auto-sgp.md).
 
 ## November 9, 2026
 <a name="_november_9_2026"></a>
 
- **Feature**: Amazon EKS Auto Mode now supports Nitro Sandboxes, which run isolated and confidential pods inside hardware-isolated virtual machines on the AWS Nitro System. Auto Mode includes Nitro Sandbox support with no additional configuration. You do not build or manage an AMI. Set `runtimeClassName` to `isolated-sandbox` or `confidential-sandbox` on the pod. Auto Mode then provisions a node on a supported instance type with Nitro Enclaves enabled and runs the pod in a Nitro Sandbox.
-+ Isolated pods (`isolated-sandbox`): Protect the node and other pods from a compromised workload. The parent instance is trusted.
-+ Confidential pods (`confidential-sandbox`): Protect workload data from cluster administrators, node administrators, or a compromised parent instance. A Cedar policy pins container admission, and you gate AWS KMS access on attestation.
+ **Feature**: Amazon EKS Auto Mode now supports Nitro Sandboxes, which run isolated and confidential Pods inside hardware-isolated virtual machines on the AWS Nitro System. Auto Mode includes Nitro Sandbox support with no additional configuration. You do not build or manage an AMI. Set `runtimeClassName` to `isolated-sandbox` or `confidential-sandbox` on the Pod. Auto Mode then provisions a node on a supported instance type with Nitro Enclaves enabled and runs the Pod in a Nitro Sandbox.
++ Isolated Pods (`isolated-sandbox`): Protect the node and other Pods from a compromised workload. The parent instance is trusted.
++ Confidential Pods (`confidential-sandbox`): Protect workload data from cluster administrators, node administrators, or a compromised parent instance. A Cedar policy pins container admission, and you gate AWS KMS access on attestation.
 + Additional protections: Nitro Sandboxes provide per-pod policy enforcement, encrypted container images, and image signature verification with AWS Signer.
 
 Nitro Sandboxes with EKS Auto Mode requires Kubernetes version 1.36 or later.
@@ -111,9 +125,9 @@ Advanced compute configuration is available in all AWS Regions where EKS Auto Mo
 ## October 1, 2026
 <a name="_october_1_2026"></a>
 
- **Feature**: Starting with EKS 1.37, newly created Auto Mode Node Pools default to `consolidationPolicy: Balanced` instead of `WhenEmptyOrUnderutilized`. While `WhenEmptyOrUnderutilized` disrupts a node’s workloads whenever it sees a replacement candidate that yields any cost savings (as little as USD 0.01 per hour), `Balanced` approves the disruption when the hourly cost savings is worth the cost of disrupting the Pods on that node. You should see fewer Pod evictions at roughly the same cost.
+ **Feature**: Starting with Amazon EKS 1.37, newly created Auto Mode NodePools default to `consolidationPolicy: Balanced` instead of `WhenEmptyOrUnderutilized`. Whereas `WhenEmptyOrUnderutilized` disrupts a node’s workloads whenever it sees a replacement candidate that yields any cost savings (as little as USD $0.01 per hour), `Balanced` approves the disruption when the hourly cost savings is worth the cost of disrupting the Pods on that node. You should see fewer Pod evictions at roughly the same cost.
 
-To keep the previous default behavior on a new EKS 1.37 Auto Mode Node Pool, set it explicitly:
+To keep the previous default behavior on a new Amazon EKS 1.37 Auto Mode NodePool, set it explicitly:
 
 ```yaml
 apiVersion: karpenter.sh/v1
@@ -126,11 +140,11 @@ spec:
     consolidationPolicy: WhenEmptyOrUnderutilized
 ```
 
-If you manage Auto Mode Node Pools through GitOps (for example, Argo CD or Flux):
+If you manage Auto Mode NodePools through GitOps (for example, Argo CD or Flux):
 + Manifests that omit `consolidationPolicy` will show `Balanced` on the live object after 1.37 while your Git source still has no value. Set `consolidationPolicy` explicitly in your manifests if you want Git and cluster to match.
-+ The default is applied only at resource create time. A GitOps sync that deletes and recreates an unset Auto Mode Node Pool (or a fresh cluster bootstrapped on 1.37) picks up `Balanced` even if the "same" Auto Mode Node Pool was previously `WhenEmptyOrUnderutilized`. Set the field to avoid a silent flip on recreate.
++ The default is applied only at resource create time. A GitOps sync that deletes and recreates an unset Auto Mode NodePool (or a fresh cluster bootstrapped on 1.37) picks up `Balanced` even if the "same" Auto Mode NodePool was previously `WhenEmptyOrUnderutilized`. Set the field to avoid a silent flip on recreate.
 
-EKS 1.37 also updates the two EKS Auto Mode Node Pools (general-purpose, system) to `consolidationPolicy: Balanced`. Because EKS Auto reconciles these hourly, you cannot override this field on them in place. If a specific workload needs the previous `WhenEmptyOrUnderutilized` behavior, update the workload to target a [NodePool](associate-workload.md) that sets `consolidationPolicy: WhenEmptyOrUnderutilized`.
+Amazon EKS 1.37 also updates the two EKS Auto Mode NodePools (general-purpose, system) to `consolidationPolicy: Balanced`. Because EKS Auto Mode reconciles these hourly, you cannot override this field on them in place. If a specific workload needs the previous `WhenEmptyOrUnderutilized` behavior, update the workload to target a [NodePool](associate-workload.md) that sets `consolidationPolicy: WhenEmptyOrUnderutilized`.
 
 ## September 14, 2026
 <a name="_september_14_2026"></a>
@@ -148,7 +162,7 @@ EKS 1.37 also updates the two EKS Auto Mode Node Pools (general-purpose, system)
  **Feature**: The Amazon EKS Auto Mode load balancer controller now supports features from AWS Load Balancer Controller through v3.4. Note that Gateway API is not supported yet.
 + JWT validation for Ingress – Validate JSON Web Tokens (JWTs) at the Application Load Balancer (ALB) listener rule level before requests reach your backend, through a new Ingress-level action. For more information, see [Application Load Balancer now supports client credential flow with JWT verification](https://aws.amazon.com/about-aws/whats-new/2025/11/application-load-balancer-jwt-verification/).
 + Network Load Balancer (NLB) weighted target groups – Distribute traffic across multiple target groups by weight on an NLB Service. This supports blue-green and canary deployment patterns, including a weight of 0 when at least one other target group has a non-zero weight. For more information, see [Network Load Balancers now support Weighted Target Groups](https://aws.amazon.com/blogs/networking-and-content-delivery/network-load-balancers-now-support-weighted-target-groups/).
-+ TargetGroupBinding reconciliation events – Amazon EKS now emits Kubernetes events on TargetGroupBinding reconciliation failures, making target registration problems visible through `kubectl describe` instead of controller logs only.
++ TargetGroupBinding reconciliation events – Amazon Elastic Kubernetes Service (Amazon EKS) now emits Kubernetes events on TargetGroupBinding reconciliation failures, making target registration problems visible through `kubectl describe` instead of controller logs only.
 + Subnet ordering preserved – The `aws-load-balancer-subnets` annotation now honors the order you specify, rather than reordering subnets internally.
 + Cross-zone load balancing for ALB – You can now explicitly disable cross-zone load balancing on Application Load Balancers.
 
@@ -170,7 +184,7 @@ EKS 1.37 also updates the two EKS Auto Mode Node Pools (general-purpose, system)
 + Subnet discovery by reachability – Subnet selection no longer strictly requires kubernetes.io/role tags. The controller now falls back to route-table-based reachability analysis when tags are absent. The controller doesn’t currently support this fallback for load balancers with an ip-address-type of dualstack.
 + IPv4 IP Address Manager (IPAM) support for ALB – An internet-facing ALB can now draw its public IPv4 addresses from an Amazon Virtual Private Cloud (Amazon VPC) IPAM pool instead of from AWS-managed address ranges. This gives you predictable IP address blocks for allow lists. Specify the pool with the alb.ingress.kubernetes.io/ipam-ipv4-pool-id annotation. For more information, see [Simplify ALB’s public IP address assignment with VPC IPAM](https://aws.amazon.com/blogs/networking-and-content-delivery/simplify-albs-public-ip-address-assignment-with-vpc-ipam/).
 
- **Feature**: Added the `Balanced` consolidation policy for EKS Auto Mode NodePools. Setting `spec.disruption.consolidationPolicy: Balanced` scores each consolidation action by weighing compute cost savings against disruption cost. It skips actions where the disruption outweighs the savings. If you use `WhenEmpty` today, you can switch to `Balanced` to gain the cost savings of consolidation. If you use `WhenEmptyOrUnderutilized` today, you can switch to `Balanced` to eliminate pod disruption for marginal benefits. `WhenEmpty` and `WhenEmptyOrUnderutilized` are unchanged, and existing NodePools keep their current behavior. For more information, see [Create a Node Pool for EKS Auto Mode](create-node-pool.md) and [Disruption](https://karpenter.sh/docs/concepts/disruption/) in the Karpenter documentation.
+ **Feature**: Added the `Balanced` consolidation policy for EKS Auto Mode NodePools. Setting `spec.disruption.consolidationPolicy: Balanced` scores each consolidation action by weighing compute cost savings against disruption cost. It skips actions where the disruption outweighs the savings. If you use `WhenEmpty` today, you can switch to `Balanced` to gain the cost savings of consolidation. If you use `WhenEmptyOrUnderutilized` today, you can switch to `Balanced` to eliminate Pod disruption for marginal benefits. `WhenEmpty` and `WhenEmptyOrUnderutilized` are unchanged, and existing NodePools keep their current behavior. For more information, see [Create a Node Pool for EKS Auto Mode](create-node-pool.md) and [Disruption](https://karpenter.sh/docs/concepts/disruption/) in the Karpenter documentation.
 
 ## July 21, 2026
 <a name="_july_21_2026"></a>
@@ -189,10 +203,10 @@ From upstream v2.11.0:
 + Load Balancer Capacity Unit (LCU) Reservation — You can now reserve capacity units on both Application Load Balancers (ALBs) and Network Load Balancers (NLBs), ensuring predictable performance for workloads with known traffic patterns
 
 From upstream v2.10.0:
-+ ALB Shield Advanced protection — ALB resources can now be protected with AWS Shield Advanced via the alb.ingress.kubernetes.io/shield-advanced-protection annotation
++ ALB Shield Advanced protection — ALB resources can now be protected with AWS Shield Advanced through the alb.ingress.kubernetes.io/shield-advanced-protection annotation
 + Bring your own custom TargetGroupBinding — You can now reference pre-existing target groups not created by the controller, enabling integration with externally managed infrastructure
 + UDP support for dual-stack NLB on IPv6 clusters — NLB Services on IPv6 clusters now support UDP protocol listeners
-+ ALB HTTP and HTTPS listener attributes — Fine-grained control over listener-level attributes (for example, routing behavior, header modifications) via annotations
++ ALB HTTP and HTTPS listener attributes — Fine-grained control over listener-level attributes (for example, routing behavior, header modifications) through annotations
 
 ### Update on managed policies
 <a name="_update_on_managed_policies"></a>
@@ -202,7 +216,7 @@ From upstream v2.10.0:
 ### Action required for customers using custom IAM policies
 <a name="_action_required_for_customers_using_custom_iam_policies"></a>
 
-If you are supplying your own custom IAM policy for the EKS Auto Mode cluster role instead of using the AWS-managed AmazonEKSLoadBalancingPolicy, you must ensure your policy includes the permissions listed above. Failure to update your custom policy will result in access denied errors when using the new features.
+If you are supplying your own custom AWS Identity and Access Management (IAM) policy for the EKS Auto Mode cluster role instead of using the AWS managed AmazonEKSLoadBalancingPolicy, you must ensure your policy includes the required permissions. Failure to update your custom policy results in access denied errors when using the new features.
 
 To verify parity, compare your custom policy against the [latest version of AmazonEKSLoadBalancingPolicy](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonEKSLoadBalancingPolicy.html).
 
@@ -239,7 +253,7 @@ Specifically, ensure your policy includes:
 ## April 2, 2026
 <a name="_april_2_2026"></a>
 
- **Chore**: NodeClass dry run validation will now use dynamically selected instance types based on linked NodePools.
+ **Chore**: NodeClass dry run validation now uses dynamically selected instance types based on linked NodePools.
 
 ## February 10, 2026
 <a name="_february_10_2026"></a>
@@ -249,7 +263,7 @@ Specifically, ensure your policy includes:
 ## February 2, 2026
 <a name="_february_2_2026"></a>
 
- **Feature**: Added support to disable v4Egress traffic from IPv6 pods in EKS Auto Mode IPv6 clusters. For more information, see [Disable IPv4 egress from IPv6 pods in IPv6 clusters.](create-node-class.md#enableV4Egress).
+ **Feature**: Added support to disable v4Egress traffic from IPv6 Pods in EKS Auto Mode IPv6 clusters. For more information, see [Disable IPv4 egress from IPv6 pods in IPv6 clusters.](create-node-class.md#enableV4Egress).
 
 ## December 19, 2025
 <a name="_december_19_2025"></a>
@@ -269,7 +283,7 @@ Specifically, ensure your policy includes:
 ## October 23, 2025
 <a name="_october_23_2025"></a>
 
- **Feature:** Users with clusters in US regions can now request to use FIPS compatible AMIs by specifying `spec.advancedSecurity.fips` in their NodeClass definition.
+ **Feature:** If you have clusters in US Regions, you can now request to use FIPS compatible AMIs by specifying `spec.advancedSecurity.fips` in your NodeClass definition.
 
 ## October 1, 2025
 <a name="_october_1_2025"></a>
@@ -289,17 +303,17 @@ DRA is not supported by EKS Auto Mode. (Superseded: EKS Auto Mode added DRA supp
 ## September 10, 2025
 <a name="_september_10_2025"></a>
 
- **Chore:** Events fired from the Auto Mode Compute controller will now use the name `eks-auto-mode/compute` instead of `karpenter`.
+ **Chore:** Events fired from the Auto Mode Compute controller now use the name `eks-auto-mode/compute` instead of `karpenter`.
 
 ## August 24, 2025
 <a name="_august_24_2025"></a>
 
- **Bug Fix:** VPCs that used a DHCP option set with a custom domain name that contained capital letters would cause Nodes to fail to join the cluster due to generating an invalid hostname. This has been resolved and domain names with capital letters now work correctly.
+ **Bug Fix:** VPCs that used a DHCP option set with a custom domain name that contained capital letters caused Nodes to fail to join the cluster due to generating an invalid hostname. This has been resolved and domain names with capital letters now work correctly.
 
 ## August 15, 2025
 <a name="_august_15_2025"></a>
 
- **Bug Fix:** The Pod Identity Agent will now only listen on the IPv4 Link Local address in an IPv4 EKS cluster to avoid issues where the Pod can’t reach the IPv6 address.
+ **Bug Fix:** The Pod Identity Agent now only listens on the IPv4 Link Local address in an IPv4 EKS cluster to avoid issues where the Pod can’t reach the IPv6 address.
 
 ## August 6, 2025
 <a name="_august_6_2025"></a>
@@ -319,7 +333,7 @@ DRA is not supported by EKS Auto Mode. (Superseded: EKS Auto Mode added DRA supp
 ## June 13, 2025
 <a name="_june_13_2025"></a>
 
- **Feature:** Support for separate pod subnets in the `NodeClass`. This adds the optional keys `podSubnetSelectorTerms` and `podSecurityGroupSelectorTerms` to set the subnets and security groups for the pods. For more information, see [Separate subnets and security groups for Pods](create-node-class.md#pod-subnet-selector).
+ **Feature:** Support for separate pod subnets in the `NodeClass`. This adds the optional keys `podSubnetSelectorTerms` and `podSecurityGroupSelectorTerms` to set the subnets and security groups for the Pods. For more information, see [Separate subnets and security groups for Pods](create-node-class.md#pod-subnet-selector).
 
 ## April 30, 2025
 <a name="_april_30_2025"></a>
@@ -329,7 +343,7 @@ DRA is not supported by EKS Auto Mode. (Superseded: EKS Auto Mode added DRA supp
 ## April 18, 2025
 <a name="_april_18_2025"></a>
 
- **Feature:** Support for resolving .local domains (typically reserved for Multicast DNS) via unicast DNS.
+ **Feature:** Support for resolving .local domains (typically reserved for Multicast DNS) through unicast DNS.
 
 ## April 11, 2025
 <a name="_april_11_2025"></a>
@@ -338,7 +352,7 @@ DRA is not supported by EKS Auto Mode. (Superseded: EKS Auto Mode added DRA supp
 
  **Feature:** Improved image pull speed, particularly for instance types with local instance storage that can take advantage of the faster image decompression.
 
- **Bug Fix:** Resolved a race condition which caused FailedCreatePodSandBox , Error while dialing: dial tcp 127.0.0.1:50051: connect: connection refused to sometimes occur for Pods scheduling to a Node immediately at startup.
+ **Bug Fix:** Resolved a race condition which caused `FailedCreatePodSandBox`, `Error while dialing: dial tcp 127.0.0.1:50051: connect: connection refused` to sometimes occur for Pods scheduling to a Node immediately at startup.
 
 ## April 4, 2025
 <a name="_april_4_2025"></a>
@@ -348,7 +362,7 @@ DRA is not supported by EKS Auto Mode. (Superseded: EKS Auto Mode added DRA supp
 ## March 31, 2025
 <a name="_march_31_2025"></a>
 
- **Bug Fix:** Fixes an issue where if a Core DNS Pod is running on an Auto Mode node, DNS queries from Pods on the node would hit that Core DNS Pod instead of the node local DNS server. DNS queries from Pods on an Auto Mode node will always go to the node local DNS.
+ **Bug Fix:** Fixes an issue where if a Core DNS Pod is running on an Auto Mode node, DNS queries from Pods on the node hit that Core DNS Pod instead of the node local DNS server. DNS queries from Pods on an Auto Mode node will always go to the node local DNS.
 
 ## March 21, 2025
 <a name="_march_21_2025"></a>

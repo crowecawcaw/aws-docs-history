@@ -30,7 +30,7 @@ Create a cluster using the provided configuration file:
 eksctl create cluster -f efa-cluster.yaml
 ```
 
-The example uses the latest Kubernetes version that Amazon EKS supports, 1.37. To use a different version, see [Understand the Kubernetes version lifecycle on EKS](kubernetes-versions.md).
+The example uses the latest Kubernetes version that Amazon EKS supports, 1.37. To use a different version, see [Understanding the Kubernetes version lifecycle on Amazon EKS](kubernetes-versions.md).
 
 **Confirm AMI kernel and Lustre module compatibility**  
 The node group on this page uses the Canonical Ubuntu 24.04 Amazon EKS AMI. Canonical publishes Ubuntu 22.04 Amazon EKS AMIs only up to Kubernetes version 1.32, so use Ubuntu 24.04 for version 1.33 and later.  

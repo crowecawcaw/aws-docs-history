@@ -276,7 +276,7 @@ You must also tag your new Auto Scaling group appropriately (for example, `k8s.i
    kubectl scale deployments/cluster-autoscaler --replicas=1 -n kube-system
    ```
 
-1. (Optional) Verify that you’re using the latest version of the [Amazon VPC CNI plugin for Kubernetes](https://github.com/aws/amazon-vpc-cni-k8s). You might need to update your CNI version to use the latest supported instance types. For more information, see [Assign IPs to Pods with the Amazon VPC CNI](managing-vpc-cni.md).
+1. (Optional) Verify that you’re using the latest version of the [Amazon VPC CNI plugin for Kubernetes](https://github.com/aws/amazon-vpc-cni-k8s). You might need to update your CNI version to use the latest supported instance types. For more information, see [Assigning IPs to Pods with the Amazon VPC CNI](managing-vpc-cni.md).
 
 1. If your cluster is using `kube-dns` for DNS resolution (see [[migrate-determine-dns-step]](#migrate-determine-dns-step)), scale in the `kube-dns` deployment to one replica.
 

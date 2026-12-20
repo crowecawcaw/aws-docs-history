@@ -18,7 +18,7 @@ Learn how to manage access to your Amazon EKS cluster. Using Amazon EKS requires
 
  ** [Connect kubectl to an EKS cluster by creating a kubeconfig file](create-kubeconfig.md) ** — Learn how to configure kubectl to communicate with your Amazon EKS cluster. Use the AWS CLI to create a kubeconfig file.
 
- ** [Grant Kubernetes workloads access to AWS using Kubernetes Service Accounts](service-accounts.md) ** — Learn how to associate a Kubernetes service account with AWS IAM Roles. You can use Pod Identity or IAM Roles for Service Accounts (IRSA).
+ ** [Granting Kubernetes workloads access to AWS using service accounts](service-accounts.md) ** — Learn how to associate a Kubernetes service account with AWS IAM Roles. You can use Pod Identity or IAM Roles for Service Accounts (IRSA).
 
 ## Common Tasks
 <a name="_common_tasks"></a>

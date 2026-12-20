@@ -192,7 +192,7 @@ kubectl get nodes -l eks.amazonaws.com/instance-gpu-manufacturer=nvidia
 ## Prerequisites
 <a name="_prerequisites"></a>
 + An [existing Amazon EKS cluster](https://docs.aws.amazon.com/eks/latest/userguide/getting-started.html) with nodes.
-+  `kubectl` configured to communicate with your cluster. For more information, see [Install or update `kubectl`](install-kubectl.md#kubectl-install-update).
++  `kubectl` configured to communicate with your cluster. For more information, see [Installing or updating `kubectl`](install-kubectl.md#kubectl-install-update).
 
 ## Step 1: Target a capability with nodeSelector
 <a name="_step_1_target_a_capability_with_nodeselector"></a>

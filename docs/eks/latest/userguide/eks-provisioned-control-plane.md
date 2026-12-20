@@ -94,7 +94,7 @@ Amazon EKS provides several metrics to help you monitor your control plane’s t
 |  **Pod scheduling rate**  | scheduler\_schedule\_attempts\_total | scheduler\_schedule\_attempts\_total, scheduler\_schedule\_attempts\_SCHEDULED, scheduler\_schedule\_attempts\_UNSCHEDULABLE | 
 |  **Cluster database size**  | apiserver\_storage\_size\_bytes (NOTE: etcd\_mvcc\_db\_total\_size\_in\_use\_in\_bytes will be rolled out as a prometheus metric to all EKS clusters by second half of 2026) | etcd\_mvcc\_db\_total\_size\_in\_use\_in\_bytes | 
 
-You can view control plane utilization in the Amazon EKS console. From your cluster’s overview page, choose **Monitor cluster** to access the observability dashboard, then select the **Control plane monitoring** tab to view control plane utilization under the **Control plane scaling** section.
+You can view control plane utilization in the Amazon EKS console. From the cluster overview page, choose **Monitor cluster** to open the **Cluster monitoring** page. The **Control plane scaling** widget on the **Summary** tab shows the scaling tier and utilization, and the **Control plane monitoring** tab shows control plane utilization under the **Control plane scaling** section.
 
 ![Monitor EKS cluster](https://docs.aws.amazon.com/eks/latest/userguide/images/monitor-cluster.png)
 

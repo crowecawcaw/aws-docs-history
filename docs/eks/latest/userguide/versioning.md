@@ -9,5 +9,6 @@ To contribute to this user guide, choose the **Edit this page on GitHub** link t
 This section is designed to help you learn how Kubernetes versioning operates within Amazon Elastic Kubernetes Service (EKS). You’ll find details on supported versions, our deprecation and support policies, upgrade processes, and key considerations for managing your cluster versions.
 
 **Topics**
-+ [Understand the Kubernetes version lifecycle on EKS](kubernetes-versions.md)
-+ [View Amazon EKS platform versions for each Kubernetes version](platform-versions.md)
++ [Understanding the Kubernetes version lifecycle on Amazon EKS](kubernetes-versions.md)
++ [Viewing Amazon EKS platform versions for each Kubernetes version](platform-versions.md)
++ [Managed update events](eks-events-managed-update.md)

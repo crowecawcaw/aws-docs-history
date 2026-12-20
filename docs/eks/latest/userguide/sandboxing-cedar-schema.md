@@ -376,6 +376,10 @@ namespace Agent {
             // "s3files". Determines which of the remaining fields
             // are populated.
             kind: String,
+            // Relative path inside the volume exposed at mount_path
+            // (a volumeMount subPath). Empty for whole-volume
+            // mounts. Never set for "block".
+            sub_path: String,
 
             // Populated for "filesystem" and "block" volumes.
             // Empty for "efs" and "s3files".

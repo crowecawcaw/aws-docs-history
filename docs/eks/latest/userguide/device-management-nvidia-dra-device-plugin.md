@@ -86,7 +86,7 @@ Skip this section if you use EKS Auto Mode. EKS Auto Mode includes the NVIDIA DR
 + Nodes with NVIDIA GPU instance types (such as `P` or `G` instances).
 + Nodes with host-level components installed for NVIDIA GPUs. When using the EKS-optimized AL2023 or Bottlerocket NVIDIA AMIs, the host-level NVIDIA driver, CUDA user mode driver, and container toolkit are pre-installed.
 + Helm installed in your command-line environment, see the [Setup Helm instructions](helm.md) for more information.
-+  `kubectl` configured to communicate with your cluster, see [Install or update `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
++  `kubectl` configured to communicate with your cluster, see [Installing or updating `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
 
 ### Procedure
 <a name="_procedure"></a>
@@ -244,7 +244,7 @@ The NVIDIA Kubernetes device plugin advertises NVIDIA GPUs as `nvidia.com/gpu` e
 + Nodes with NVIDIA GPU instance types using the EKS-optimized AL2023 NVIDIA AMI. The EKS-optimized Bottlerocket AMIs include the NVIDIA device plugin. You do not need to install it separately.
 + Nodes with host-level components installed for NVIDIA GPUs. When using the EKS-optimized AL2023 or Bottlerocket NVIDIA AMIs, the host-level NVIDIA driver, CUDA user mode driver, and container toolkit are pre-installed.
 + Helm installed in your command-line environment, see the [Setup Helm instructions](helm.md) for more information.
-+  `kubectl` configured to communicate with your cluster, see [Install or update `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
++  `kubectl` configured to communicate with your cluster, see [Installing or updating `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
 
 ### Procedure
 <a name="_procedure_2"></a>

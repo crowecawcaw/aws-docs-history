@@ -24,7 +24,7 @@ The following diagram shows the AWS high-level architecture for this section’s
 **Important**  
 The resources you create in this tutorial, including EKS clusters, GPU instances, Application Load Balancers, and Amazon Managed Service for Prometheus, incur charges. Delete resources when you finish to avoid ongoing charges.
 + Terraform >= 1.15.0. For setup instructions, see [Installing Terraform](https://developer.hashicorp.com/terraform/install).
-+  `kubectl` >= 1.37. For setup instructions, see [Set up `kubectl` and `eksctl`](install-kubectl.md).
++  `kubectl` >= 1.37. For setup instructions, see [Setting up `kubectl` and `eksctl`](install-kubectl.md).
 +  AWS CLI >= 2.27. For setup instructions, see [Installing](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html).
 +  `jq`. For setup instructions, see [Download jq](https://jqlang.github.io/jq/download/).
 +  `git`, to clone the sample repository.

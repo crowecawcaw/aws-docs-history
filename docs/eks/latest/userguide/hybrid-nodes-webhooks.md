@@ -32,7 +32,7 @@ If you *cannot* make your on-premises pod CIDR routable on your on-premises netw
 ## Configure mixed mode clusters
 <a name="hybrid-nodes-mixed-mode"></a>
 
-To view the mutating and validating webhooks running on your cluster, you can view the **Extensions** resource type in the **Resources** panel of the EKS console for your cluster, or you can use the following commands. EKS also reports webhook metrics in the cluster observability dashboard, see [Monitor your cluster with the observability dashboard](observability-dashboard.md) for more information.
+To view the mutating and validating webhooks running on your cluster, you can view the **Extensions** resource type in the **Resources** panel of the EKS console for your cluster, or you can use the following commands. EKS also reports webhook metrics on the **Cluster monitoring** page, see [Monitor your cluster on the Cluster monitoring page](observability-dashboard.md) for more information.
 
 ```bash
 kubectl get mutatingwebhookconfigurations

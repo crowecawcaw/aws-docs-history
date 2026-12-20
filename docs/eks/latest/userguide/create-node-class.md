@@ -212,6 +212,13 @@ spec:
     # enableV4Egress is default to true. Setting it to false when using network policy or blocking IPv4 traffic in IPv6 clusters
     enableV4Egress: false
 
+    # Optional: Serve a custom CoreDNS Corefile on the nodes. Names a ConfigMap
+    # in kube-system that holds the Corefile under the `Corefile` data key.
+    # Create the ConfigMap first: the NodeClass isn't ready while it's missing.
+    coredns:
+      configMapRef:
+        name: coredns-auto
+
     # Optional: Static network interface configuration for EFA workloads
     networkInterfaces:
       # The primary ENI (networkCardIndex 0, deviceIndex 0) must use interfaceType: interface
@@ -280,6 +287,7 @@ spec:
 +  **Hugepages** — For information about configuring hugepages on nodes, see [Configure hugepages on nodes](#hugepages).
 +  **Kubelet settings** — For information about overriding kubelet settings such as Pod density, eviction thresholds, log rotation, and CPU and topology manager policies, see [Configure kubelet settings on nodes](#kubelet-config).
 +  **Kernel sysctls** – For information about configuring kernel sysctls on nodes, see [Configure kernel sysctls on nodes](#sysctls).
++  **CoreDNS Corefile** – For information about serving a custom Corefile on the nodes, see [Customize the CoreDNS Corefile on EKS Auto Mode nodes](auto-coredns.md).
 
 ## Separate subnets and security groups for Pods
 <a name="pod-subnet-selector"></a>

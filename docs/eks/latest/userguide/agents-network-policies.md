@@ -16,7 +16,7 @@ The reference sample turns enforcement on with `enable_network_policy = true`, t
 +  **Open source.** With the gateway on, the gateway rule names the gateway’s namespace. With observability on, the policy decisions dashboard shows denials as counts in Grafana.
 +  ** AWS services.** With the gateway on, the gateway rule names the gateway’s host name. With observability on, the policy decisions dashboard shows denials as records in CloudWatch Logs.
 
-To build the same boundary on another EKS Auto Mode cluster, turn on the network policy controller and set the `NodeClass` field as described in [Use Network Policies with EKS Auto Mode](auto-net-pol.md), then apply equivalent policies.
+To build the same boundary on another EKS Auto Mode cluster, turn on the network policy controller and set the `NodeClass` field as described in [Using network policies with EKS Auto Mode](auto-net-pol.md), then apply equivalent policies.
 
 The following diagram shows the three policy tiers that apply to an agent pod.
 
@@ -43,7 +43,7 @@ Standard Kubernetes network policy matches IP address blocks. That works for des
 
 Two consequences follow. Host-name rules work only when DNS is permitted. And a wildcard permits every endpoint under the domain, including other tenants' endpoints on a shared provider domain, so use one only when you intend that scope.
 
-On EKS Auto Mode, you write host-name rules in an `ApplicationNetworkPolicy`, which accepts every standard `NetworkPolicy` field plus an FQDN filter on egress rules. For DNS-based and cluster-scoped policy on EKS Auto Mode, see [Use Network Policies with EKS Auto Mode](auto-net-pol.md). For network policy on Amazon EKS in general, see [Limit Pod traffic with Kubernetes network policies](cni-network-policy.md).
+On EKS Auto Mode, you write host-name rules in an `ApplicationNetworkPolicy`, which accepts every standard `NetworkPolicy` field plus an FQDN filter on egress rules. For DNS-based and cluster-scoped policy on EKS Auto Mode, see [Using network policies with EKS Auto Mode](auto-net-pol.md). For network policy on Amazon EKS in general, see [Limit Pod traffic with Kubernetes network policies](cni-network-policy.md).
 
 ## Policy tiers
 <a name="agents-network-policies-tiers"></a>

@@ -32,8 +32,10 @@ An unrecognized value is logged and replaced with the built-in default. A value 
 |  `sandbox.amazonaws.com/overlay-disk-iops`  |  `1500`  | Overlay disk I/O operations per second. | 
 |  `sandbox.amazonaws.com/rootfs-disk-bandwidth`  |  `disabled`  | Root filesystem disk throughput. Unlimited by default (read-only, needed for boot). | 
 |  `sandbox.amazonaws.com/rootfs-disk-iops`  |  `disabled`  | Root filesystem disk IOPS. Unlimited by default. | 
-|  `sandbox.amazonaws.com/log-bandwidth`  |  `2M`  | Container log streaming throughput (2 Mbps, equivalent to 250 KBps). | 
+|  `sandbox.amazonaws.com/vsock-bandwidth`  |  `2Mi`  | Throughput of container log output and `exec` output sent to the parent instance (256 KiB/s). | 
 |  `sandbox.amazonaws.com/conntrack-limit`  |  `4096`  | Connections the pod may hold in the node’s connection-tracking table, per address family. Values are clamped into `64`–`65536`. This limit protects the node from a single pod and cannot be turned off: both `0` and `disabled` fail the pod. | 
+
+The `sandbox.amazonaws.com/shim-cpu-limit` annotation raises the CPU available to the pod’s runtime process on the parent instance, which relays log and `exec` traffic. The value is a Kubernetes CPU quantity, such as `"1"`. The default and minimum is `200m`, and the maximum is the sandbox’s vCPU count. Values outside that range are clamped.
 
 **Raise network limits before benchmarking**  
 The default network limits cap request-heavy services: inbound and outbound bandwidth default to 100 Mbps, and the inbound and outbound packet rate defaults to 1500 packets per second. Before you benchmark a workload, raise both the bandwidth and the packet-rate annotations, or disable the limits. Raising only one has no effect, because bandwidth and packet rate are enforced by independent token buckets. For more information, see [Raising network bandwidth](#sandboxing-raise-bandwidth).

@@ -45,7 +45,7 @@ A lot of teams run EKS as the foundation for their platforms, making it the foca
 ## Get started
 <a name="_get_started"></a>
 
-To get started, enable Container Network Observability in the EKS console for a new or existing cluster. This will automate the creation of Network Flow Monitor (NFM) dependencies ([Scope](https://docs.aws.amazon.com/networkflowmonitor/2.0/APIReference/API_CreateScope.html) and [Monitor](https://docs.aws.amazon.com/networkflowmonitor/2.0/APIReference/API_CreateMonitor.html) resources). In addition, you will have to install the [Network Flow Monitor Agent add-on](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-NetworkFlowMonitor-agents-kubernetes-eks.html). Alternatively, you can install these dependencies using the ` AWS CLI`, [EKS APIs](https://docs.aws.amazon.com/eks/latest/APIReference/API_Operations_Amazon_Elastic_Kubernetes_Service.html) (for the add-on), [NFM APIs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-NetworkFlowMonitor-API-operations.html) or Infrastructure as Code (like [Terraform](https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/networkflowmonitor_monitor)). Once these dependencies are in place, you can configure your preferred monitoring tool to scrape network performance metrics for pods and worker nodes from the NFM agent. To visualize the network activity and performance of your workloads, you can navigate to the EKS console under the “Network” tab of the cluster’s observability dashboard.
+To get started, turn on Container Network Observability for a new or existing cluster in the Amazon EKS console. You can also set it up with the AWS CLI and APIs, or with infrastructure as code. For more information, see [Using AWS CLI, EKS API and NFM API](#network-observability-cli) and [Using Infrastructure as Code (IaC)](#network-observability-iac). After it’s set up, open the **Network** tab of the **Cluster monitoring** page for the cluster to see the network activity and performance of your workloads.
 
 When using Network Flow Monitor in EKS, you can maintain your existing observability workflow and technology stack while leveraging a set of additional features which further enable you to understand and optimize the network layer of your EKS environment. You can learn more about the [Network Flow Monitor pricing here](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-NetworkFlowMonitor.pricing.html).
 
@@ -114,7 +114,7 @@ The following permissions are required to enable the feature and visualize the s
 ```
 
 ## Using AWS CLI, EKS API and NFM API
-<a name="using_shared_aws_cli_eks_api_and_nfm_api"></a>
+<a name="network-observability-cli"></a>
 
 ```bash
 #!/bin/bash
@@ -186,7 +186,7 @@ echo "Local Resource: AWS::EKS::Cluster (${CLUSTER_ARN})"
 ```
 
 ## Using Infrastructure as Code (IaC)
-<a name="_using_infrastructure_as_code_iac"></a>
+<a name="network-observability-iac"></a>
 
 ### Terraform
 <a name="_terraform"></a>

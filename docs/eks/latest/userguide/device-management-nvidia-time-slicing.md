@@ -199,7 +199,7 @@ System-mediated time-slicing is alpha. It requires the alpha `ConsumableShares` 
 + An Amazon EKS cluster running Kubernetes version 1.36 or later, where DRA consumable capacity is enabled by default.
 + Karpenter version 1.15 or later with the `DRANVIDIAGPU` feature gate enabled. For more information, see [Using DRA with Karpenter](device-management.md#dra-karpenter).
 + Nodes with NVIDIA GPU instance types using the EKS-optimized AL2023 NVIDIA AMI, or Bottlerocket with the built-in NVIDIA device plugin disabled.
-+  `kubectl` configured to communicate with your cluster, see [Install or update `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
++  `kubectl` configured to communicate with your cluster, see [Installing or updating `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
 
 ### Procedure
 <a name="_procedure_2"></a>
@@ -330,7 +330,7 @@ On Bottlerocket, the EKS-optimized accelerated AMI includes the NVIDIA device pl
 <a name="_prerequisites_3"></a>
 + An Amazon EKS cluster. The following procedure provisions NVIDIA GPU nodes with the EKS-optimized Bottlerocket NVIDIA AMI.
 + Karpenter installed and configured in your cluster, because the following procedure uses a Karpenter `EC2NodeClass` to supply the time-slicing settings in the Bottlerocket node user data. For more information, see the [Getting Started with Karpenter](https://karpenter.sh/docs/getting-started/getting-started-with-karpenter/) on the Karpenter website.
-+  `kubectl` configured to communicate with your cluster, see [Install or update `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
++  `kubectl` configured to communicate with your cluster, see [Installing or updating `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
 
 ### Procedure
 <a name="_procedure_3"></a>
@@ -376,7 +376,7 @@ On AL2023, you install the NVIDIA device plugin as described in [Install the NVI
 <a name="_prerequisites_4"></a>
 + An Amazon EKS cluster with nodes that use NVIDIA GPU instance types and the EKS-optimized AL2023 NVIDIA AMI.
 + Helm installed in your command-line environment, see the [Setup Helm instructions](helm.md) for more information.
-+  `kubectl` configured to communicate with your cluster, see [Install or update `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
++  `kubectl` configured to communicate with your cluster, see [Installing or updating `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
 
 ### Procedure
 <a name="_procedure_4"></a>

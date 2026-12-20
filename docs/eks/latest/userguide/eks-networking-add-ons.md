@@ -18,13 +18,13 @@ Several networking add-ons are available for your Amazon EKS cluster.
 We recommend using Amazon EKS Add-ons rather than self-managed versions to simplify add-on management and enable centralized configuration and updates through AWS services.
 
  **Amazon VPC CNI plugin for Kubernetes**   
-This CNI add-on creates elastic network interfaces and attaches them to your Amazon EC2 nodes. The add-on also assigns a private `IPv4` or `IPv6` address from your VPC to each Pod and service. This add-on is installed, by default, on your cluster. For more information, see [Assign IPs to Pods with the Amazon VPC CNI](managing-vpc-cni.md). If you are using hybrid nodes, the VPC CNI is still installed by default but it is prevented from running on your hybrid nodes with an anti-affinity rule. For more information about your CNI options for hybrid nodes, see [Configure CNI for hybrid nodes](hybrid-nodes-cni.md).
+This CNI add-on creates elastic network interfaces and attaches them to your Amazon EC2 nodes. The add-on also assigns a private `IPv4` or `IPv6` address from your VPC to each Pod and service. This add-on is installed, by default, on your cluster. For more information, see [Assigning IPs to Pods with the Amazon VPC CNI](managing-vpc-cni.md). If you are using hybrid nodes, the VPC CNI is still installed by default but it is prevented from running on your hybrid nodes with an anti-affinity rule. For more information about your CNI options for hybrid nodes, see [Configure CNI for hybrid nodes](hybrid-nodes-cni.md).
 
  **CoreDNS**   
-CoreDNS is a flexible, extensible DNS server that can serve as the Kubernetes cluster DNS. CoreDNS provides name resolution for all Pods in the cluster. This add-on is installed, by default, on your cluster. For more information, see [Manage CoreDNS for DNS in Amazon EKS clusters](managing-coredns.md).
+CoreDNS is a flexible, extensible DNS server that can serve as the Kubernetes cluster DNS. CoreDNS provides name resolution for all Pods in the cluster. This add-on is installed, by default, on your cluster. For more information, see [Managing CoreDNS for DNS in Amazon EKS clusters](managing-coredns.md).
 
  ** `kube-proxy` **   
-This add-on maintains network rules on your Amazon EC2 nodes and enables network communication to your Pods. This add-on is installed, by default, on your cluster. For more information, see [Manage `kube-proxy` in Amazon EKS clusters](managing-kube-proxy.md).
+This add-on maintains network rules on your Amazon EC2 nodes and enables network communication to your Pods. This add-on is installed, by default, on your cluster. For more information, see [Managing `kube-proxy` in Amazon EKS clusters](managing-kube-proxy.md).
 
 ## Optional AWS networking add-ons
 <a name="eks-networking-add-ons-optional"></a>

@@ -63,7 +63,7 @@ Not every size within a family is supported. For the authoritative per-size list
 ## Prerequisites
 <a name="_prerequisites"></a>
 + An [existing Amazon EKS cluster](https://docs.aws.amazon.com/eks/latest/userguide/getting-started.html) with nodes of a supported instance type.
-+  `kubectl` configured to communicate with your cluster. For more information, see [Install or update `kubectl`](install-kubectl.md#kubectl-install-update).
++  `kubectl` configured to communicate with your cluster. For more information, see [Installing or updating `kubectl`](install-kubectl.md#kubectl-install-update).
 
 ## Step 1: Inspect the topology of your nodes
 <a name="_step_1_inspect_the_topology_of_your_nodes"></a>

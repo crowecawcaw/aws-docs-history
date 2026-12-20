@@ -37,7 +37,7 @@ Detailed information about the Neuron DRA driver is available in the [Neuron DRA
 + An Amazon EKS cluster running Kubernetes version 1.34 or later with static capacity provisioned by Karpenter, EKS managed node groups, or self-managed node groups.
 + Nodes with AWS Trainium or Inferentia2 instance types.
 + Helm installed in your command-line environment, see the [Setup Helm instructions](helm.md) for more information.
-+  `kubectl` configured to communicate with your cluster, see [Install or update `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
++  `kubectl` configured to communicate with your cluster, see [Installing or updating `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
 
 ### Procedure
 <a name="_procedure"></a>
@@ -207,7 +207,7 @@ The Neuron Kubernetes device plugin advertises Neuron devices as `aws.amazon.com
 + An Amazon EKS cluster.
 + Nodes with host-level components installed for AWS Trainium or AWS Inferentia instances. These are included if using the EKS AL2023 accelerated AMIs or the EKS Bottlerocket AMIs.
 + Helm installed in your command-line environment, see the [Setup Helm instructions](helm.md) for more information.
-+  `kubectl` configured to communicate with your cluster, see [Install or update `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
++  `kubectl` configured to communicate with your cluster, see [Installing or updating `kubectl`](install-kubectl.md#kubectl-install-update) for more information.
 
 ### Procedure
 <a name="_procedure_2"></a>

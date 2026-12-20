@@ -39,7 +39,7 @@ Skip to [Create a GPU NodePool for AI/ML inference](ml-inference-gpu-nodepool.md
 
 **Important**  
 The resources you create in this tutorial, including EKS clusters, GPU instances, Application Load Balancers, and Amazon Managed Service for Prometheus, incur charges. Delete resources when you finish to avoid ongoing charges.
-+  `kubectl` >= 1.37. For setup instructions, see [Set up `kubectl` and `eksctl`](install-kubectl.md).
++  `kubectl` >= 1.37. For setup instructions, see [Setting up `kubectl` and `eksctl`](install-kubectl.md).
 +  AWS CLI >= 2.27. For setup instructions, see [Installing](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html).
 + Helm >= 3.14. For setup instructions, see [Setup Helm](helm.md).
 +  `jq`. For setup instructions, see [Download jq](https://jqlang.github.io/jq/download/).

@@ -96,5 +96,7 @@ You can also use the Kubernetes Gateway API to configure load balancing in EKS A
 
 EKS Auto Mode does not use the traditional CoreDNS deployment to provide DNS resolution within the cluster. Instead, Auto Mode nodes utilize CoreDNS running as a system service directly on each node. If transitioning a traditional cluster to Auto Mode, you can remove the CoreDNS deployment from your cluster once your workloads have been moved to the Auto Mode nodes.
 
+Because there is no `coredns` ConfigMap in `kube-system` on an Auto Mode cluster, you customize CoreDNS with a ConfigMap of your own that a `NodeClass` references. For more information, see [Customize the CoreDNS Corefile on EKS Auto Mode nodes](auto-coredns.md).
+
 **Important**  
 If you plan to maintain a cluster with both Auto Mode and non-Auto Mode nodes, you must retain the CoreDNS deployment. Non-Auto Mode nodes rely on the traditional CoreDNS pods for DNS resolution, as they cannot access the node-level DNS service that Auto Mode provides.

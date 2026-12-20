@@ -87,7 +87,9 @@ Amazon EKS automatically evaluates your cluster against a set of point-in-time r
 
 1. Select your cluster.
 
-1. Choose the **Upgrade insights** tab. Rollback readiness insights appear here after an upgrade.
+1. On the cluster details page, choose the **Monitor cluster** button.
+
+1. On the **Cluster monitoring** page, choose the **Cluster insights** tab. Rollback readiness insights appear in the **Rollback readiness insights** group after an upgrade.
 
 1. Review any insights with ERROR or WARNING status.
 
@@ -376,7 +378,7 @@ Rollback readiness insights only check EKS-managed add-on versions. For self-man
 ## Related resources
 <a name="rollback-related-resources"></a>
 +  [Rollback EKS Auto Mode clusters](rollback-automode.md) 
-+  [Update existing cluster to new Kubernetes version](update-cluster.md) 
++  [Updating an existing cluster to a new Kubernetes version](update-cluster.md) 
 +  [Prepare for Kubernetes version upgrades and troubleshoot misconfigurations with cluster insights](cluster-insights.md) 
 +  [Understand the Kubernetes version lifecycle on Amazon EKS](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html) 
 +  [Update a managed node group](https://docs.aws.amazon.com/eks/latest/userguide/update-managed-node-group.html) 

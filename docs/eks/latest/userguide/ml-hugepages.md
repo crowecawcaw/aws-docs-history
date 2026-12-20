@@ -46,7 +46,7 @@ Use static hugepages when a workload requires an explicit, guaranteed reservatio
 ## Prerequisites
 <a name="_prerequisites"></a>
 + An Amazon EKS cluster running either EKS Auto Mode or self-managed Karpenter. To create one, see [Set up Amazon EKS cluster for AI/ML workloads](ml-cluster-setup.md).
-+  `kubectl` installed and configured for your cluster. For more information, see [Set up `kubectl` and `eksctl`](install-kubectl.md).
++  `kubectl` installed and configured for your cluster. For more information, see [Setting up `kubectl` and `eksctl`](install-kubectl.md).
 + The node IAM role and the subnet and security group tags that your NodeClass selects. These are already in place if you followed [Set up Amazon EKS cluster for AI/ML workloads](ml-cluster-setup.md).
 + The cluster name and AWS Region set in every terminal you run these commands from. The examples in this topic reference both. The following values are the defaults from [Set up Amazon EKS cluster for AI/ML workloads](ml-cluster-setup.md), so replace them if you created your cluster with different ones:
 

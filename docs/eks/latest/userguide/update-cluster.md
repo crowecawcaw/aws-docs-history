@@ -4,44 +4,46 @@
 
 To contribute to this user guide, choose the **Edit this page on GitHub** link that is located in the right pane of every page.
 
-# Update existing cluster to new Kubernetes version
+# Updating an existing cluster to a new Kubernetes version
 
-**Tip**  
- [Register](https://awsworkshop.io/eks?trk=4a9b4147-2490-4c63-bc9f-f8a84b122c8c&sc_channel=el) for upcoming Amazon EKS workshops.
+**Note**  
+ [Register](https://awsworkshop.io/eks?trk=4a9b4147-2490-4c63-bc9f-f8a84b122c8c&sc_channel=el) for upcoming Amazon EKS workshops on the AWS Workshops website (awsworkshop.io).
 
-When a new Kubernetes version is available in Amazon EKS, you can update your Amazon EKS cluster to the latest version.
+When a new Kubernetes version is available in Amazon Elastic Kubernetes Service (Amazon EKS), you can update your Amazon EKS cluster to the latest version.
 
-**Important**  
+**Note**  
 After upgrading, you can roll back to the previous version within 7 days if issues arise. For more information, see [Roll back a cluster to a previous Kubernetes version](rollback-cluster.md). Before you update to a new Kubernetes version, we recommend that you review the information in [Understand the Kubernetes version lifecycle on EKS](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html) and the update steps in this topic.
 
 New Kubernetes versions sometimes introduce significant changes. Therefore, we recommend that you test the behavior of your applications against a new Kubernetes version before you update your production clusters. You can do this by building a continuous integration workflow to test your application behavior before moving to a new Kubernetes version.
 
 **Nitro Sandboxes compatibility**  
-If the cluster runs isolated or confidential pods with Nitro Sandboxes, keep the Kubernetes version within the supported range (1.36 or later, latest two versions) when you update the cluster. For self-managed or managed node groups, make sure your custom AMI is compatible with the target version. For more information, see [Sandboxing on Amazon EKS with isolated and confidential pods](sandboxing.md).
+If the cluster runs isolated or confidential Pods with Nitro Sandboxes, keep the Kubernetes version within the supported range (1.36 or later, latest two versions) when you update the cluster. For self-managed or managed node groups, make sure your custom AMI is compatible with the target version. For more information, see [Sandboxing on Amazon EKS with isolated and confidential pods](sandboxing.md).
 
-The update process consists of Amazon EKS launching new API server nodes with the updated Kubernetes version to replace the existing ones. Amazon EKS performs standard infrastructure and readiness health checks for network traffic on these new nodes to verify that they’re working as expected. However, once you’ve started the cluster upgrade, you can’t pause or stop it. If any of these checks fail, Amazon EKS reverts the infrastructure deployment, and your cluster remains on the prior Kubernetes version. Running applications aren’t affected, and your cluster is never left in a non-deterministic or unrecoverable state. Amazon EKS regularly backs up all managed clusters, and mechanisms exist to recover clusters if necessary. We’re constantly evaluating and improving our Kubernetes infrastructure management processes.
+The update process consists of Amazon EKS launching new API server nodes with the updated Kubernetes version to replace the existing ones. Amazon EKS performs standard infrastructure and readiness health checks for network traffic on these new nodes to verify that they’re working as expected. However, after you’ve started the cluster upgrade, you can’t pause or stop it. If any of these checks fail, Amazon EKS reverts the infrastructure deployment, and your cluster remains on the prior Kubernetes version. Running applications aren’t affected, and your cluster is never left in a non-deterministic or unrecoverable state. Amazon EKS regularly backs up all managed clusters, and mechanisms exist to recover clusters if necessary.
 
-To update the cluster, Amazon EKS requires up to five available IP addresses from the subnets that you specified when you created your cluster. Amazon EKS creates new cluster elastic network interfaces (network interfaces) in any of the subnets that you specified. The network interfaces may be created in different subnets than your existing network interfaces are in, so make sure that your security group rules allow [required cluster communication](sec-group-reqs.md) for any of the subnets that you specified when you created your cluster. If any of the subnets that you specified when you created the cluster don’t exist, don’t have enough available IP addresses, or don’t have security group rules that allow necessary cluster communication, then the update can fail.
+To update the cluster, Amazon EKS requires up to five available IP addresses from the subnets that you specified when you created your cluster. Amazon EKS creates new cluster elastic network interfaces (network interfaces) in any of the subnets that you specified. The network interfaces might be created in different subnets than your existing network interfaces. Make sure that your security group rules allow [required cluster communication](sec-group-reqs.md) for any of the subnets that you specified when you created your cluster. If any of the subnets that you specified when you created the cluster don’t exist, don’t have enough available IP addresses, or don’t have security group rules that allow necessary cluster communication, then the update can fail.
 
-To ensure that the API server endpoint for your cluster is always accessible, Amazon EKS provides a highly available Kubernetes control plane and performs rolling updates of API server instances during update operations. In order to account for changing IP addresses of API server instances supporting your Kubernetes API server endpoint, you must ensure that your API server clients manage reconnects effectively. Recent versions of `kubectl` and the Kubernetes client [libraries](https://kubernetes.io/docs/tasks/administer-cluster/access-cluster-api/#programmatic-access-to-the-api) that are officially supported, perform this reconnect process transparently.
+To ensure that the API server endpoint for your cluster is always accessible, Amazon EKS provides a highly available Kubernetes control plane and performs rolling updates of API server instances during update operations. To account for changing IP addresses of API server instances supporting your Kubernetes API server endpoint, you must ensure that your API server clients manage reconnects effectively. Recent versions of `kubectl` and the Kubernetes client [libraries](https://kubernetes.io/docs/tasks/administer-cluster/access-cluster-api/#programmatic-access-to-the-api) that are officially supported, perform this reconnect process transparently.
 
 **Note**  
-To learn more about what goes into a cluster update, see [Best Practices for Cluster Upgrades](https://docs.aws.amazon.com/eks/latest/best-practices/cluster-upgrades.html) in the EKS Best Practices Guide. This resource helps you plan an upgrade, and understand the strategy of upgrading a cluster.
+To learn more about what goes into a cluster update, see [Best Practices for Cluster Upgrades](https://docs.aws.amazon.com/eks/latest/best-practices/cluster-upgrades.html) in the *EKS Best Practices Guide*. This resource helps you plan an upgrade, and understand the strategy of upgrading a cluster.
 
 ## Considerations for Amazon EKS Auto Mode
 <a name="_considerations_for_amazon_eks_auto_mode"></a>
-+ The compute capability of Amazon EKS Auto Mode controls the Kubernetes version of nodes. After you upgrade the control plane, EKS Auto Mode marks the existing nodes as drifted and incrementally replaces them with nodes that run the new Kubernetes version. EKS Auto Mode respects NodePool disruption budgets and pod disruption budgets during the replacement. For details, see [Update the Kubernetes Version of an EKS Auto Mode cluster](auto-upgrade.md).
+
+When you update a cluster that uses Amazon EKS Auto Mode, keep the following considerations in mind:
++ The compute capability of Amazon EKS Auto Mode controls the Kubernetes version of nodes. After you upgrade the control plane, EKS Auto Mode marks the existing nodes as drifted and incrementally replaces them with nodes that run the new Kubernetes version. EKS Auto Mode respects NodePool disruption budgets and pod disruption budgets during the replacement. For details, see [Updating the Kubernetes version of an EKS Auto Mode cluster](auto-upgrade.md).
 + You do not have to manually upgrade the capabilities of Amazon EKS Auto Mode, including the compute autoscaling, block storage, and load balancing capabilities.
 
 **Note**  
-If you encounter issues after upgrading, you can initiate a rollback. For clusters running EKS Auto Mode, EKS automatically rolls back worker nodes before reverting the control plane. For more information, see [Roll back a cluster to a previous Kubernetes version](rollback-cluster.md).
+If you encounter issues after upgrading, you can initiate a rollback. For clusters running EKS Auto Mode, Amazon EKS automatically rolls back worker nodes before reverting the control plane. For more information, see [Roll back a cluster to a previous Kubernetes version](rollback-cluster.md).
 
-## Summary
+## Cluster upgrade process overview
 <a name="update-cluster-summary"></a>
 
 The high-level summary of the Amazon EKS cluster upgrade process is as follows:
 
-1. Ensure your cluster is in a state that will support an upgrade. This includes checking the Kubernetes APIs used by resources deployed into the cluster, ensuring the cluster is free of any health issues. You should use Amazon EKS upgrade insights when evaluating your cluster’s upgrade readiness.
+1. Ensure your cluster is in a state that will support an upgrade. This includes checking the Kubernetes APIs used by resources deployed into the cluster, ensuring the cluster is free of any health issues. Use Amazon EKS upgrade insights when evaluating your cluster’s upgrade readiness.
 
 1. Upgrade the control plane to the next minor version (for example, from 1.36 to 1.37).
 
@@ -56,32 +58,34 @@ The high-level summary of the Amazon EKS cluster upgrade process is as follows:
 
 1. Upgrade any clients that communicate with the cluster (for example, `kubectl`).
 
-## Step 1: Prepare for upgrade
+## Step 1: Preparing for upgrade
 <a name="update-existing-cluster"></a>
 
-Compare the Kubernetes version of your cluster control plane to the Kubernetes version of your nodes.
-+ Get the Kubernetes version of your cluster control plane.
+1. Compare the Kubernetes version of your cluster control plane to the Kubernetes version of your nodes.
+   + Get the Kubernetes version of your cluster control plane:
 
-  ```bash
-  kubectl version
-  ```
-+ Get the Kubernetes version of your nodes. This command returns all self-managed and managed Amazon EC2, Fargate, and hybrid nodes. Each Fargate Pod is listed as its own node.
+     ```bash
+     kubectl version
+     ```
+   + Get the Kubernetes version of your nodes:
 
-  ```bash
-  kubectl get nodes
-  ```
+     ```bash
+     kubectl get nodes
+     ```
 
-Before updating your control plane to a new Kubernetes version, make sure that the Kubernetes minor version of both the managed nodes and Fargate nodes in your cluster are the same as your control plane’s version. For example, if your control plane is running version `1.29` and one of your nodes is running version `1.28`, then you must update your nodes to version `1.29` before updating your control plane to 1.30. We also recommend that you update your self-managed nodes and hybrid nodes to the same version as your control plane before updating the control plane. For more information, see [Update a managed node group for your cluster](update-managed-node-group.md), [Update self-managed nodes for your cluster](update-workers.md), and [Upgrade hybrid nodes for your cluster](hybrid-nodes-upgrade.md). If you have Fargate nodes with a minor version lower than the control plane version, first delete the Pod that’s represented by the node. Then update your control plane. Any remaining Pods will update to the new version after you redeploy them.
+     This command returns all self-managed and managed Amazon EC2, Fargate, and hybrid nodes. Each Fargate Pod is listed as its own node.
 
-## Step 2: Review upgrade considerations
-<a name="_step_2_review_upgrade_considerations"></a>
+Before updating your control plane to a new Kubernetes version, make sure that the Kubernetes minor version of both the managed nodes and Fargate nodes in your cluster are the same as your control plane’s version. For example, if your control plane is running version `1.29` and one of your nodes is running version `1.28`, then you must update your nodes to version `1.29` before updating your control plane to 1.30. We also recommend that you update your self-managed nodes and hybrid nodes to the same version as your control plane before updating the control plane. For more information, see [Update a managed node group for your cluster](update-managed-node-group.md), [Update self-managed nodes for your cluster](update-workers.md), and [Upgrade hybrid nodes for your cluster](hybrid-nodes-upgrade.md). If you have Fargate nodes with a minor version lower than the control plane version, first delete the Pod that’s represented by the node. Then update your control plane. Any remaining Pods update to the new version after you redeploy them.
+
+## Step 2: Reviewing upgrade considerations
+<a name="_step_2_reviewing_upgrade_considerations"></a>
 
 Amazon EKS cluster insights automatically scan clusters against a list of potential Kubernetes version upgrade impacting issues such as deprecated Kubernetes API usage. Amazon EKS periodically updates the list of insight checks to perform based on evaluations of changes in the Kubernetes project. Amazon EKS also updates the insight checks list as changes are introduced in the Amazon EKS service along with new versions. For more information, see [Prepare for Kubernetes version upgrades and troubleshoot misconfigurations with cluster insights](cluster-insights.md).
 
 Review the [Deprecated API Migration Guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/) in the Kubernetes docs.
 
-### Review upgrade insights
-<a name="_review_upgrade_insights"></a>
+### Reviewing upgrade insights
+<a name="review-upgrade-insights"></a>
 
 Use Amazon EKS upgrade insights to identify issues. For more information, see [View upgrade insights (Console)](view-cluster-insights.md#view-upgrade-insights-console).
 
@@ -89,47 +93,47 @@ Use Amazon EKS upgrade insights to identify issues. For more information, see [V
 <a name="_detailed_considerations"></a>
 + Because Amazon EKS runs a highly available control plane, you can update only one minor version at a time. For more information about this requirement, see [Kubernetes Version and Version Skew Support Policy](https://kubernetes.io/docs/setup/version-skew-policy/#kube-apiserver). Assume that your current cluster version is version `1.28` and you want to update it to version `1.30`. You must first update your version `1.28` cluster to version `1.29` and then update your version `1.29` cluster to version `1.30`.
 + Review the version skew between the Kubernetes `kube-apiserver` and the `kubelet` on your nodes.
-  + Starting from Kubernetes version `1.28`, `kubelet` may be up to three minor versions older than `kube-apiserver`. See [Kubernetes upstream version skew policy](https://kubernetes.io/releases/version-skew-policy/#kubelet).
+  + Starting from Kubernetes version `1.28`, `kubelet` can be up to three minor versions older than `kube-apiserver`. See [Kubernetes upstream version skew policy](https://kubernetes.io/releases/version-skew-policy/#kubelet).
   + If the `kubelet` on your managed and Fargate nodes is on Kubernetes version `1.25` or newer, you can update your cluster up to three versions ahead without updating the `kubelet` version. For example, if the `kubelet` is on version `1.25`, you can update your Amazon EKS cluster version from `1.25` to `1.26`, to `1.27`, and to `1.28` while the `kubelet` remains on version `1.25`.
 + As a best practice before starting an update, make sure that the `kubelet` on your nodes is at the same Kubernetes version as your control plane.
-+ If your cluster is configured with a version of the Amazon VPC CNI plugin for Kubernetes that is earlier than `1.8.0`, then we recommend that you update the plugin to the latest version before updating your cluster. To update the plugin, see [Assign IPs to Pods with the Amazon VPC CNI](managing-vpc-cni.md).
++ If your cluster is configured with a version of the Amazon VPC CNI plugin for Kubernetes that is earlier than `1.8.0`, then we recommend that you update the plugin to the latest version before updating your cluster. To update the plugin, see [Assigning IPs to Pods with the Amazon VPC CNI](managing-vpc-cni.md).
 + You can take a backup of your Amazon EKS cluster, to allow you to restore your Amazon EKS cluster state and persistent storage in the case of failures during the upgrade process. See [Back up your EKS Clusters with AWS Backup](integration-backup.md) 
 
-## Step 3: Update cluster control plane
+## Step 3: Updating the cluster control plane
 <a name="update-cluster-control-plane"></a>
 
 **Important**  
-Amazon EKS has temporarily rolled back a feature that would require you to use a `--force` flag to upgrade your cluster when there were certain cluster insight issues. For more information, see [Temporary rollback of enforcing upgrade insights on update cluster version](https://github.com/aws/containers-roadmap/issues/2570) on GitHub.  
-Amazon EKS refreshes a cluster insight 24 hours after the "last refresh time". You can compare the time you addressed an issue to the "last refresh time" of the cluster insight.  
-Additionally, it can take up to 30 days for the insight status to update after addressing deprecated API usage. Upgrade insights always looks for deprecated API usage over a rolling 30 day window.
+Amazon EKS has temporarily rolled back a feature that required you to use a `--force` flag to upgrade your cluster when there were certain cluster insight issues. For more information, see [Temporary rollback of enforcing upgrade insights on update cluster version](https://github.com/aws/containers-roadmap/issues/2570) on GitHub.  
+Amazon EKS refreshes a cluster insight 24 hours after the *last refresh time*. You can compare the time you addressed an issue to the *last refresh time* of the cluster insight.  
+Additionally, it can take up to 30 days for the insight status to update after addressing deprecated API usage. Upgrade insights always looks for deprecated API usage over a rolling 30-day window.
 
-You can submit the request to upgrade your EKS control plane version using:
+You can submit the request to upgrade your Amazon EKS control plane version using:
 +  [eksctl](#step3-eksctl) 
-+  [the AWS console](#step3-console) 
-+  [the AWS CLI](#step3-cli) 
++  [The console](#step3-console) 
++  [The AWS CLI](#step3-cli) 
 
-### Update cluster - eksctl
+### To update the cluster (eksctl)
 <a name="step3-eksctl"></a>
 
-This procedure requires `eksctl` version `0.215.0` or later. You can check your version with the following command:
+1. This procedure requires `eksctl` version `0.215.0` or later. You can check your version with the following command:
 
-```bash
-eksctl version
-```
+   ```bash
+   eksctl version
+   ```
 
-For instructions on how to install and update `eksctl`, see [Installation](https://eksctl.io/installation) in the `eksctl` documentation.
+   For instructions on how to install and update `eksctl`, see [Installation](https://eksctl.io/installation) in the `eksctl` documentation.
 
-Update the Kubernetes version of your Amazon EKS control plane. Replace `<cluster-name>` with your cluster name. Replace `<version-number>` with the Amazon EKS supported version number that you want to update your cluster to. For a list of supported version numbers, see [Amazon EKS supported versions](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html).
+1. Update the Kubernetes version of your Amazon EKS control plane. Replace {{my-cluster}} with your cluster name. Replace {{1.30}} with the Amazon EKS supported version number that you want to update your cluster to. For a list of supported version numbers, see [Amazon EKS supported versions](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html).
 
-```bash
-eksctl upgrade cluster --name <cluster-name> --version <version-number> --approve
-```
+   ```bash
+   eksctl upgrade cluster --name my-cluster --version 1.30 --approve
+   ```
 
-The update takes several minutes to complete.
+   The update takes several minutes to complete.
 
-Continue to [Step 4: Update cluster components](#step4).
+1. Continue to [Step 4: Updating the cluster components](#step4).
 
-### Update cluster - AWS console
+### To update the cluster (console)
 <a name="step3-console"></a>
 
 1. Open the [Amazon EKS console](https://console.aws.amazon.com/eks/home#/clusters).
@@ -138,32 +142,36 @@ Continue to [Step 4: Update cluster components](#step4).
 
 1. Select the version to update your cluster to and choose **Upgrade**.
 
-1. The update takes several minutes to complete. Continue to [Step 4: Update cluster components](#step4).
+   The update takes several minutes to complete.
 
-### Update cluster - AWS CLI
+1. Continue to [Step 4: Updating the cluster components](#step4).
+
+### To update the cluster (AWS CLI)
 <a name="step3-cli"></a>
 
 1. Verify that the AWS CLI is installed and that you are logged in. For more information, see [Installing or updating to the latest version of the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html).
 
-1. Update your Amazon EKS cluster with the following AWS CLI command. Replace `<cluster-name>` and `<region-code>` of the cluster you want to upgrade. Replace `<version-number>` with the Amazon EKS supported version number that you want to update your cluster to. For a list of supported version numbers, see [Amazon EKS supported versions](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html).
+1. Update your Amazon EKS cluster with the following AWS CLI command. Replace {{my-cluster}} and {{us-west-2}} of the cluster you want to upgrade. Replace {{1.30}} with the Amazon EKS supported version number that you want to update your cluster to:
 
    ```bash
-   aws eks update-cluster-version --name <cluster-name> \
-     --kubernetes-version <version-number> --region <region-code>
+   aws eks update-cluster-version --name my-cluster \
+     --kubernetes-version 1.30 --region us-west-2
    ```
 
-   An example output is as follows.
+   For a list of supported version numbers, see [Amazon EKS supported versions](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html).
+
+   The following is an example output:
 
    ```bash
    {
        "update": {
-           "id": "<update-id>",
+           "id": "b5f0ba18-9a87-4450-b5a0-825e6e84496f",
            "status": "InProgress",
            "type": "VersionUpdate",
            "params": [
                {
                    "type": "Version",
-                   "value": "<version-number>"
+                   "value": "1.30"
                },
                {
                    "type": "PlatformVersion",
@@ -175,18 +183,18 @@ Continue to [Step 4: Update cluster components](#step4).
        }
    ```
 
-1. The update takes several minutes to complete. Monitor the status of your cluster update with the following command. In addition to using the same `<cluster-name>` and `<region-code>`, use the `<update-id>` that the previous command returned.
+1. The update takes several minutes to complete. Monitor the status of your cluster update with the following command. In addition to using the same {{my-cluster}} and {{us-west-2}}, use the {{b5f0ba18-9a87-4450-b5a0-825e6e84496f}} that the previous command returned:
 
    ```bash
-   aws eks describe-update --name <cluster-name> \
-      --region <region-code> --update-id <update-id>
+   aws eks describe-update --name my-cluster \
+      --region us-west-2 --update-id b5f0ba18-9a87-4450-b5a0-825e6e84496f
    ```
 
    When a `Successful` status is displayed, the update is complete.
 
-1. Continue to [Step 4: Update cluster components](#step4).
+1. Continue to [Step 4: Updating the cluster components](#step4).
 
-## Step 4: Update cluster components
+## Step 4: Updating the cluster components
 <a name="step4"></a>
 
 1. After your cluster update is complete, update your nodes to the same Kubernetes minor version as your updated cluster. For more information, see [Update self-managed nodes for your cluster](update-workers.md), [Update a managed node group for your cluster](update-managed-node-group.md), and [Upgrade hybrid nodes for your cluster](hybrid-nodes-upgrade.md). Any new Pods that are launched on Fargate have a `kubelet` version that matches your cluster version. Existing Fargate Pods aren’t changed.
@@ -195,25 +203,25 @@ Continue to [Step 4: Update cluster components](#step4).
 
    1. Open the Cluster Autoscaler [releases](https://github.com/kubernetes/autoscaler/releases) page in a web browser and find the latest Cluster Autoscaler version that matches your cluster’s Kubernetes major and minor version. For example, if your cluster’s Kubernetes version is `1.30` find the latest Cluster Autoscaler release that begins with `1.30`. Record the semantic version number (`1.30.n`, for example) for that release to use in the next step.
 
-   1. Set the Cluster Autoscaler image tag to the version that you recorded in the previous step with the following command. If necessary, replace `X.XX.X` with your own value.
+   1. Set the Cluster Autoscaler image tag to the version that you recorded in the previous step with the following command. If necessary, replace `X.XX.X` with your own value:
 
       ```bash
       kubectl -n kube-system set image deployment.apps/cluster-autoscaler cluster-autoscaler=registry.k8s.io/autoscaling/cluster-autoscaler:vX.XX.X
       ```
 
-1. (Clusters with GPU nodes only) If your cluster has node groups with GPU support (for example, `p3.2xlarge`), you must update the [NVIDIA device plugin for Kubernetes](https://github.com/NVIDIA/k8s-device-plugin) DaemonSet on your cluster. Replace `<vX.X.X>` with your desired [NVIDIA/k8s-device-plugin](https://github.com/NVIDIA/k8s-device-plugin/releases) version before running the following command.
+1. (Clusters with GPU nodes only) If your cluster has node groups with GPU support (for example, `p3.2xlarge`), you must update the [NVIDIA device plugin for Kubernetes](https://github.com/NVIDIA/k8s-device-plugin) DaemonSet on your cluster. Replace `<vX.X.X>` with your desired [NVIDIA/k8s-device-plugin](https://github.com/NVIDIA/k8s-device-plugin/releases) version before running the following command:
 
    ```bash
    kubectl apply -f https://raw.githubusercontent.com/NVIDIA/k8s-device-plugin/<vX.X.X>/deployments/static/nvidia-device-plugin.yml
    ```
 
 1. Update the Amazon VPC CNI plugin for Kubernetes, CoreDNS, and `kube-proxy` add-ons. We recommend updating the add-ons to the minimum versions listed in [Service account tokens](service-accounts.md#boundserviceaccounttoken-validated-add-on-versions).
-   + If you are using Amazon EKS add-ons, select **Clusters** in the Amazon EKS console, then select the name of the cluster that you updated in the left navigation pane. Notifications appear in the console. They inform you that a new version is available for each add-on that has an available update. To update an add-on, in the left navigation pane choose **Add-ons**. In one of the boxes for an add-on that has an update available, select **Update now**, select an available version, and then select **Update**.
+   + If you are using Amazon EKS add-ons, select **Clusters** in the Amazon EKS console, then select the name of the cluster that you updated in the left navigation pane. Notifications appear on the console. They inform you that a new version is available for each add-on that has an available update. To update an add-on, in the left navigation pane choose **Add-ons**. In one of the boxes for an add-on that has an update available, select **Update now**, select an available version, and then select **Update**.
    + Alternately, you can use the AWS CLI or `eksctl` to update add-ons. For more information, see [Update an Amazon EKS add-on](updating-an-add-on.md).
 
 1. If necessary, update your version of `kubectl`. You must use a `kubectl` version that is within one minor version difference of your Amazon EKS cluster control plane.
 
-## Downgrade the Kubernetes version for an Amazon EKS cluster
+## Downgrading the Kubernetes version for an Amazon EKS cluster
 <a name="downgrade-cluster"></a>
 
 You can roll back the Kubernetes version of an Amazon EKS cluster to the previous minor version within 7 days of upgrading. For more information, see [Roll back a cluster to a previous Kubernetes version](rollback-cluster.md). After the 7-day window, you cannot downgrade. Instead, create a new cluster on a previous Amazon EKS version and migrate the workloads.

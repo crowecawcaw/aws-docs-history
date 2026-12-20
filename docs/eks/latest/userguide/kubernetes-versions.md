@@ -4,14 +4,14 @@
 
 To contribute to this user guide, choose the **Edit this page on GitHub** link that is located in the right pane of every page.
 
-# Understand the Kubernetes version lifecycle on EKS
+# Understanding the Kubernetes version lifecycle on Amazon EKS
 
-**Tip**  
+**Note**  
  [Register](https://awsworkshop.io/eks?trk=4a9b4147-2490-4c63-bc9f-f8a84b122c8c&sc_channel=el) for upcoming Amazon EKS workshops.
 
-Kubernetes rapidly evolves with new features, design updates, and bug fixes. The community releases new Kubernetes minor versions (such as `1.37`) on average once every four months. Amazon EKS follows the upstream release and deprecation cycle for minor versions. As new Kubernetes versions become available in Amazon EKS, we recommend that you proactively update your clusters to use the latest available version.
+Kubernetes rapidly evolves with new features, design updates, and bug fixes. The community releases new Kubernetes minor versions (such as `1.37`) on average once every four months. Amazon Elastic Kubernetes Service (Amazon EKS) follows the upstream release and deprecation cycle for minor versions. As new Kubernetes versions become available in Amazon EKS, Amazon EKS recommends that you proactively update your clusters to use the latest available version.
 
-A minor version is under standard support in Amazon EKS for the first 14 months after it’s released. Once a version is past the end of standard support date, it enters extended support for the next 12 months. Extended support allows you to stay at a specific Kubernetes version for longer at an additional cost per cluster hour. If you haven’t updated your cluster before the extended support period ends, your cluster is auto-upgraded to the oldest currently supported extended version.
+A minor version is under *standard support* in Amazon EKS for the first 14 months after it’s released. After a version is past the end of standard support date, it enters *extended support* for the next 12 months. With extended support, you can stay at a specific Kubernetes version for longer at an additional cost per cluster hour. If you haven’t updated your cluster before the extended support period ends, your cluster is auto-upgraded to the oldest currently supported extended version.
 
 Extended support is enabled by default. To disable, see [Disable EKS extended support](https://docs.aws.amazon.com/eks/latest/userguide/disable-extended-support.html).
 
@@ -51,7 +51,7 @@ Clusters upgraded through in-place upgrade can be rolled back to the previous mi
 ## Amazon EKS Kubernetes release calendar
 <a name="kubernetes-release-calendar"></a>
 
-The following table shows important release and support dates to consider for each Kubernetes version. Billing for extended support starts at the beginning of the day that the version reaches end of standard support, in the UTC\+0 timezone. The dates in the following table use the UTC\+0 timezone.
+The following table shows important release and support dates to consider for each Kubernetes version. Billing for extended support starts at the beginning of the day that the version reaches end of standard support, in the UTC\+0 time zone. The dates in the following table use the UTC\+0 time zone.
 
 **Note**  
 Dates with only a month and a year are approximate and are updated with an exact date when it’s known.
@@ -72,13 +72,12 @@ https://github.com/awsdocs/amazon-eks-user-guide/commits/mainline/latest/ug/vers
 |  `1.33`  | April 23, 2025 | May 29, 2025 | July 29, 2026 | July 29, 2027 | 
 |  `1.32`  | December 11, 2024 | January 23, 2025 | March 23, 2026 | March 23, 2027 | 
 
-## Get version information with AWS CLI
+## Getting version information with AWS CLI
 <a name="version-cli"></a>
 
-You can use the AWS CLI to get information about Kubernetes versions available on EKS, such as the end date of Standard Support.
+You can use the AWS CLI to get information about Kubernetes versions available on Amazon EKS, such as the end date of standard support.
 
-### To retrieve information about available Kubernetes versions on EKS using the AWS CLI
-<a name="to_retrieve_information_about_available_kubernetes_versions_on_eks_using_the_shared_aws_cli"></a>
+**To retrieve available Kubernetes versions with the AWS CLI**
 
 1. Open your terminal.
 
@@ -90,7 +89,7 @@ You can use the AWS CLI to get information about Kubernetes versions available o
    aws eks describe-cluster-versions
    ```
 
-1. The command will return a JSON output with details about the available cluster versions. Here’s an example of the output:
+1. The command returns a JSON output with details about the available cluster versions. Here’s an example of the output:
 
    ```json
    {
@@ -110,16 +109,16 @@ You can use the AWS CLI to get information about Kubernetes versions available o
    }
    ```
 
- **The output provides the following information for each cluster version:** 
-+  `clusterVersion`: The Kubernetes version of the EKS cluster
-+  `clusterType`: The type of cluster (e.g., "eks")
-+  `defaultPlatformVersion`: The default EKS platform version
-+  `defaultVersion`: Whether this is the default version
-+  `releaseDate`: The date when this version was released
-+  `endOfStandardSupportDate`: The date when standard support ends
-+  `endOfExtendedSupportDate`: The date when extended support ends
-+  `status`: The current support status of the version, such as `STANDARD_SUPPORT` or `EXTENDED_SUPPORT` 
-+  `kubernetesPatchVersion`: The specific Kubernetes patch version
+   The output provides the following information for each cluster version:
+   +  `clusterVersion`: The Kubernetes version of the EKS cluster
+   +  `clusterType`: The type of cluster (such as "eks")
+   +  `defaultPlatformVersion`: The default Amazon EKS platform version
+   +  `defaultVersion`: Whether this is the default version
+   +  `releaseDate`: The date when this version was released
+   +  `endOfStandardSupportDate`: The date when standard support ends
+   +  `endOfExtendedSupportDate`: The date when extended support ends
+   +  `status`: The current support status of the version, such as `STANDARD_SUPPORT` or `EXTENDED_SUPPORT` 
+   +  `kubernetesPatchVersion`: The specific Kubernetes patch version
 
 ## Amazon EKS version FAQs
 <a name="version-faqs"></a>
@@ -153,7 +152,7 @@ Amazon EKS Hybrid Nodes supports the same Kubernetes versions as Amazon EKS clus
 ## Amazon EKS extended support FAQs
 <a name="extended-support-faqs"></a>
 
- **The standard support and extended support terminology is new to me. What do those terms mean?**   
+ **The *standard support* and *extended support* terminology is new to me. What do those terms mean?**   
 Standard support for a Kubernetes version in Amazon EKS begins when a Kubernetes version is released on Amazon EKS, and will end 14 months after the release date. Extended support for a Kubernetes version will begin immediately after the end of standard support, and will end after the next 12 months. For example, standard support for version `1.23` in Amazon EKS ended on October 11, 2023. Extended support for version `1.23` began on October 12, 2023 and ended on October 11, 2024.
 
  **What do I need to do to get extended support for Amazon EKS clusters?**   
@@ -163,14 +162,14 @@ You will need to enable extended support (see [EKS extended support](https://doc
 You can run clusters on any version for up to 12 months after the end of standard support for that version. This means that each version will be supported for 26 months in Amazon EKS (14 months of standard support plus 12 months of extended support).
 
  **What if I don’t want to use extended support?**   
-If you don’t want to be automatically enrolled in extended support, you can upgrade your cluster to a Kubernetes version that’s in standard Amazon EKS support. To disable extended support, see [Disable EKS extended support](https://docs.aws.amazon.com/eks/latest/userguide/disable-extended-support.html). Note: If you disable extended support, your cluster will be auto upgraded at the end of standard support.
+If you don’t want to be automatically enrolled in extended support, you can upgrade your cluster to a Kubernetes version that’s in standard Amazon EKS support. To disable extended support, see [Disable EKS extended support](https://docs.aws.amazon.com/eks/latest/userguide/disable-extended-support.html). Note: If you disable extended support, your cluster will be auto-upgraded at the end of standard support.
 
  **What will happen at the end of 12 months of extended support?**   
-Clusters running on a Kubernetes version that has completed its 26-month lifecycle (14 months of standard support plus 12 months of extended support) will be auto-upgraded to the next version. The auto-upgrade includes only the Kubernetes control plane. If you have EKS Auto Mode nodes, they may automatically update. Self-managed nodes and EKS Managed Node Groups will remain on the previous version.  
-On the end of extended support date, you can no longer create new Amazon EKS clusters with the unsupported version. Existing control planes are automatically updated by Amazon EKS to the earliest supported version through a gradual deployment process after the end of support date. After the automatic control plane update, make sure to manually update cluster add-ons and Amazon EC2 nodes. For more information, see [Update existing cluster to new Kubernetes version](update-cluster.md).
+Clusters running on a Kubernetes version that has completed its 26-month lifecycle (14 months of standard support plus 12 months of extended support) will be auto-upgraded to the next version. The auto-upgrade includes only the Kubernetes control plane. If you have EKS Auto Mode nodes, they might automatically update. Self-managed nodes and EKS Managed Node Groups will remain on the previous version.  
+On the end of extended support date, you can no longer create new Amazon EKS clusters with the unsupported version. Existing control planes are automatically updated by Amazon EKS to the earliest supported version through a gradual deployment process after the end of support date. After the automatic control plane update, make sure to manually update cluster add-ons and Amazon EC2 nodes. For more information, see [Updating an existing cluster to a new Kubernetes version](update-cluster.md).
 
  **When exactly is my control plane automatically updated after the end of extended support date?**   
-Amazon EKS can’t provide specific time frames. Automatic updates can happen at any time after the end of extended support date. You won’t receive any notification before the update. We recommend that you proactively update your control plane without relying on the Amazon EKS automatic update process. For more information, see [Update existing cluster to new Kubernetes version](update-cluster.md).
+Amazon EKS can’t provide specific time frames. Automatic updates can happen at any time after the end of extended support date. You won’t receive any notification before the update. We recommend that you proactively update your control plane without relying on the Amazon EKS automatic update process. For more information, see [Updating an existing cluster to a new Kubernetes version](update-cluster.md).
 
  **Can I leave my control plane on a Kubernetes version indefinitely?**   
 No. Cloud security at AWS is the highest priority. Past a certain point (usually one year), the Kubernetes community stops releasing common vulnerabilities and exposures (CVE) patches and discourages CVE submission for unsupported versions. This means that vulnerabilities specific to an older version of Kubernetes might not even be reported. This leaves clusters exposed with no notice and no remediation options in the event of a vulnerability. Given this, Amazon EKS doesn’t allow control planes to stay on a version that reached end of extended support.
@@ -179,10 +178,10 @@ No. Cloud security at AWS is the highest priority. Past a certain point (usually
 Yes, there is additional cost for Amazon EKS clusters running in extended support. For pricing details, see [Amazon EKS extended support for Kubernetes version pricing](https://aws.amazon.com/blogs/containers/amazon-eks-extended-support-for-kubernetes-versions-pricing) on the AWS blog or our [pricing page](https://aws.amazon.com/eks/pricing/).
 
  **What is included in extended support?**   
-Amazon EKS clusters in Extended Support receive ongoing security patches for the Kubernetes control plane. Additionally, Amazon EKS will release patches for the Amazon VPC CNI, `kube-proxy`, and CoreDNS add-ons for Extended Support versions. Amazon EKS will also release patches for AWS-published Amazon EKS optimized AMIs for Amazon Linux, Bottlerocket, and Windows, as well as Amazon EKS Fargate nodes for those versions. All clusters in Extended Support will continue to get access to technical support from AWS.
+Amazon EKS clusters in extended support receive ongoing security patches for the Kubernetes control plane. Additionally, Amazon EKS will release patches for the Amazon VPC CNI, `kube-proxy`, and CoreDNS add-ons for extended support versions. Amazon EKS will also release patches for AWS-published Amazon EKS optimized AMIs for Amazon Linux, Bottlerocket, and Windows, as well as Amazon EKS Fargate nodes for those versions. All clusters in extended support will continue to get access to technical support from AWS.
 
  **Are there any limitations to patches for non-Kubernetes components in extended support?**   
-While Extended Support covers all of the Kubernetes specific components from AWS, it will only provide support for AWS-published Amazon EKS optimized AMIs for Amazon Linux, Bottlerocket, and Windows at all times. This means, you will potentially have newer components (such as OS or kernel) on your Amazon EKS optimized AMI while using Extended Support. For example, once Amazon Linux 2 reaches the [end of its lifecycle in 2025](https://aws.amazon.com/amazon-linux-2/faqs/), the Amazon EKS optimized Amazon Linux AMIs will be built using a newer Amazon Linux OS. Amazon EKS will announce and document important support lifecycle discrepancies such as this for each Kubernetes version.
+Although extended support covers all of the Kubernetes specific components from AWS, it will only provide support for AWS-published Amazon EKS optimized AMIs for Amazon Linux, Bottlerocket, and Windows at all times. This means, you will potentially have newer components (such as OS or kernel) on your Amazon EKS optimized AMI while using extended support. For example, once Amazon Linux 2 reaches the [end of its lifecycle in 2025](https://aws.amazon.com/amazon-linux-2/faqs/), the Amazon EKS optimized Amazon Linux AMIs will be built using a newer Amazon Linux OS. Amazon EKS will announce and document important support lifecycle discrepancies such as this for each Kubernetes version.
 
  **Can I create new clusters using a version on extended support?**   
 Yes.
