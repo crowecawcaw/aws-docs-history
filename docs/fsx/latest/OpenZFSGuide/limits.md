@@ -22,8 +22,10 @@ Following are the default quotas on FSx for OpenZFS resources for each file syst
 | Maximum storage capacity | 512 TiB 1 | 
 | Minimum throughput capacity | 64 MBps | 
 | Maximum throughput capacity | 10,240 MBps | 
-| Maximum number of volumes | 100 | 
-| Maximum number of user and group quotas per volume | 100 | 
+| Maximum number of volumes | 100–1,600, depending on throughput capacity and SSD IOPS. For more information, see [Maximum number of volumes per file system](#max-volumes). | 
+| Maximum volume nesting depth | 32 levels below the root volume | 
+| Maximum number of user and group quotas per volume | 2,000 | 
+| Maximum number of user and group quotas for each file system | 10,000 | 
 | Maximum number of snapshots | 700 | 
 | Maximum number of tags | 50 | 
 | Maximum retention period for automated backups | 90 days | 
@@ -61,9 +63,9 @@ Following are the default quotas on FSx for OpenZFS resources for each file syst
 | --- |--- |--- |--- |
 
 **Note**  
-<sup>2</sup> These storage capacity limits apply to the following AWS Regions: US East (N. Virginia), US East (Ohio), US West (Oregon), Europe (Ireland), Europe (Frankfurt), Asia Pacific (Tokyo), Asia Pacific (Sydney), Asia Pacific (Singapore).  
-<sup>3</sup> These storage capacity limits apply to the following AWS Regions: Asia Pacific (Osaka), Asia Pacific (Seoul), Asia Pacific (Mumbai), Asia Pacific (Hong Kong), Canada (Central),Europe (Milan), Europe (Paris), Europe (London), Europe (Stockholm) Israel (Tel Aviv), Middle East (Bahrain), South America (São Paulo), Europe (Zurich), Europe (Spain).  
-<sup>4</sup> These storage capacity limits apply to the following AWS Regions: US West (N. California), Africa (Cape Town), Asia Pacific (Hyderabad), Asia Pacific (Jakarta), Middle East (UAE), AWS GovCloud (US-East), AWS GovCloud (US-West).
+<sup>2</sup> These storage capacity limits apply to the following AWS Regions: US East (N. Virginia), US East (Ohio), US West (N. California), US West (Oregon), Canada (Central), Europe (Ireland), Europe (Frankfurt), Asia Pacific (Tokyo), Asia Pacific (Sydney), Asia Pacific (Singapore).  
+<sup>3</sup> These storage capacity limits apply to the following AWS Regions: Asia Pacific (Osaka), Asia Pacific (Seoul), Asia Pacific (Mumbai), Asia Pacific (Hong Kong), Europe (Milan), Europe (Paris), Europe (London), Europe (Stockholm), Israel (Tel Aviv), Middle East (Bahrain), South America (São Paulo), Europe (Zurich), Europe (Spain).  
+<sup>4</sup> These storage capacity limits apply to the following AWS Regions: Africa (Cape Town), Asia Pacific (Hyderabad), Asia Pacific (Jakarta), Middle East (UAE), AWS GovCloud (US-East), AWS GovCloud (US-West).
 
 ### Maximum storage capacity of Single-AZ 1 (non-HA and HA) file systems
 <a name="max-storage-capacity-saz1"></a>
@@ -138,6 +140,51 @@ Following are the default quotas on FSx for OpenZFS resources for each file syst
 | 10,240 | 276 | 
 | --- |--- |
 
+### Maximum number of volumes per file system
+<a name="max-volumes"></a>
+
+The maximum number of volumes on a file system depends on its throughput capacity and SSD IOPS. The following tables list the maximum for each throughput capacity. To have more than 100 volumes, the file system also needs at least 5 SSD IOPS for each volume.
+
+
+**Single-AZ 1 (non-HA and HA)**  
+
+| Provisioned throughput capacity (MBps) | Maximum volumes | 
+| --- |--- |
+| 64 | 100 | 
+| --- |--- |
+| 128 | 100 | 
+| --- |--- |
+| 256 | 100 | 
+| --- |--- |
+| 512 | 200 | 
+| --- |--- |
+| 1,024 | 400 | 
+| --- |--- |
+| 2,048 | 800 | 
+| --- |--- |
+| 3,072 and higher | 1,600 | 
+| --- |--- |
+
+
+**Single-AZ 2 (non-HA and HA) and Multi-AZ**  
+
+| Provisioned throughput capacity (MBps) | Maximum volumes | 
+| --- |--- |
+| 160 | 100 | 
+| --- |--- |
+| 320 | 200 | 
+| --- |--- |
+| 640 | 400 | 
+| --- |--- |
+| 1,280 | 800 | 
+| --- |--- |
+| 2,560 and higher | 1,600 | 
+| --- |--- |
+
+For example, a Multi-AZ file system with 1,280 MBps of throughput capacity and 2,000 SSD IOPS supports up to 400 volumes. Its throughput capacity allows 800 volumes, but 2,000 SSD IOPS supports only 400.
+
+File systems that use the Intelligent-Tiering storage class support a maximum of 100 volumes at every throughput capacity.
+
 ## Resource quotas for each AWS account
 <a name="soft-limits"></a>
 
@@ -158,7 +205,6 @@ Following are the default quotas for Amazon FSx for OpenZFS for each AWS account
 <a name="request-quota-increase"></a>
 
 You can request an increase for all AWS account quotas. You can also request an increase on the following file system quotas:
-+ Maximum number of user and group quotas per volume
 + Maximum storage capacity for file systems using the Intelligent-Tiering storage class
 
 **To request a quota increase**

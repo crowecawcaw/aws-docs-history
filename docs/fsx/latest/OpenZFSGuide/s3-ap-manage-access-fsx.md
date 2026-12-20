@@ -12,7 +12,11 @@ You can configure each S3 access point with distinct permissions and network con
 ## File system user identity
 <a name="file-system-user-identity"></a>
 
-Each access point attached to an FSx for OpenZFS volume uses a file system user identity that you specify for authorizing all file access requests that are made using the access point. The file system user is a user account on the underlying Amazon FSx file system. If the file system user has *read-only* access, then only read requests made using the access point are authorized, and write requests are blocked. If the file system user has read-write access, then both read and write requests to the attached volume made using the access point are authorized.
+Each access point attached to an FSx for OpenZFS volume uses a POSIX file system user identity that you specify for authorizing file operations that are made using the access point. The file system user is a user account on the underlying Amazon FSx file system.
+
+Requests made using the access point are authorized with the same POSIX permission checks that the file system applies to the user, its primary group, and its secondary groups. As with file access over NFS, reading an object's contents is governed by the permissions on the file, and creating, overwriting, or deleting an object is governed by the permissions on the directories in the object's path.
+
+Use IAM policies to control which S3 actions each principal can perform using the access point, and grant each principal only the actions it needs.
 
 You can also configure an S3 access point to only accept requests from a specific virtual private cloud (VPC) to restrict data access. For more information, see [Creating access points restricted to a virtual private cloud](access-points-vpc.md).
 
