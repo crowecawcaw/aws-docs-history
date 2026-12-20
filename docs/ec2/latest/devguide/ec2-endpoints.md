@@ -163,6 +163,7 @@ The following are the service endpoints for Amazon EC2. For more information abo
 | Mexico (Central) | mx-central-1 |  ec2.mx-central-1.amazonaws.com  | HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  ec2.me-south-1.amazonaws.com <br /> ec2.me-south-1.api.aws  | HTTP and HTTPS<br />HTTPS | 
 | Middle East (UAE) | me-central-1 |  ec2.me-central-1.amazonaws.com  | HTTPS | 
+| South America (Chile) | sa-west-1 |  ec2.sa-west-1.amazonaws.com  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  ec2.sa-east-1.amazonaws.com <br /> ec2.sa-east-1.api.aws  | HTTP and HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  ec2.us-gov-east-1.amazonaws.com <br /> ec2.us-gov-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  ec2.us-gov-west-1.amazonaws.com <br /> ec2.us-gov-west-1.api.aws  | HTTPS<br />HTTPS | 
