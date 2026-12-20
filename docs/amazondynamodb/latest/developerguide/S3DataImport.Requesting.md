@@ -17,6 +17,7 @@ For more information on errors and troubleshooting, see [Import format quotas an
 + [Getting details about past imports in the AWS Management Console](#S3DataImport.Requesting.Console.Details)
 + [Requesting an import using the AWS CLI](#S3DataImport.Requesting.CLI)
 + [Getting details about past imports in the AWS CLI](#S3DataImport.Requesting.CLI.Details)
++ [Pre-warming an imported table](#S3DataImport.Requesting.WarmThroughput)
 
 ## Setting up IAM permissions
 <a name="DataImport.Requesting.Permissions"></a>
@@ -198,3 +199,18 @@ To retrieve detailed information about a specific import task, including any adv
 aws dynamodb describe-import \
     --import-arn arn:aws:dynamodb:us-east-1:123456789012:table/ProductCatalog/exp
 ```
+
+## Pre-warming an imported table
+<a name="S3DataImport.Requesting.WarmThroughput"></a>
+
+You can't set warm throughput in an import request, for the table or for its global secondary indexes. The new table starts with the same warm throughput as any new table: 12,000 read units and 4,000 write units per second in on-demand mode, or its provisioned capacity in provisioned mode. To pre-warm the table, wait until the import completes and the table status is `ACTIVE`. Use `describe-table` to check its current warm throughput. Then increase it with the console, the AWS CLI `update-table` command, or the `UpdateTable` operation. Request values higher than the current ones. A lower value fails.
+
+The following AWS CLI command doubles the default warm throughput of an on-demand table. Replace {{target-table}} with the name of your table, and replace the values with the throughput that you need.
+
+```
+aws dynamodb update-table \
+    --table-name {{target-table}} \
+    --warm-throughput ReadUnitsPerSecond=24000,WriteUnitsPerSecond=8000
+```
+
+To pre-warm the table's global secondary indexes in the same request, add `--global-secondary-index-updates`. The update is asynchronous. After you increase warm throughput, you can't decrease it, and you pay a one-time fee for the increase. For more information, see [Increase your existing DynamoDB table's warm throughput](update-warm-throughput.md).

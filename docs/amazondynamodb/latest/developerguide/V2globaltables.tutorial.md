@@ -581,12 +581,16 @@ For instructions on keeping a replica's table and data after you stop replicatio
 ## Creating a global table configured for MRSC
 <a name="create-gt-mrsc"></a>
 
-This section shows you how to create a Multi-Region Strong Consistency (MRSC) global table. MRSC global tables synchronously replicate item changes across Regions, ensuring that strongly consistent read operations on any replica always return the latest version of an item. When converting a single-Region table to a MRSC global table, you must make sure that the table is empty. Converting a single-Region table to a MRSC global table with existing items is not supported. Make sure that no data is written into the table during the conversion process.
+This section shows you how to create a Multi-Region Strong Consistency (MRSC) global table. MRSC global tables synchronously replicate item changes across Regions, ensuring that strongly consistent read operations on any replica always return the latest version of an item.
+
+You can convert an existing single-Region table to MRSC even when it contains data. The original table continues serving non-transactional reads and writes during conversion.
 
 You can configure a MRSC global table with three replicas, or two replicas and one witness. When creating a MRSC global table, you choose the Regions where replicas and an optional witness are deployed. The following example creates an MRSC global table with replicas in the US East (N. Virginia) and US East (Ohio) Regions, with a witness in the US West (Oregon) Region.
 
 **Note**  
 Before creating a global table, verify that the Service Quota throughput limits are consistent across all target Regions, as this is required to create a global table. For more information about global table throughput limits, see [Global tables quotas](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/ServiceQuotas.html#gt-limits-throughput).
+
+For an existing table, confirm that it is `ACTIVE`, Time to Live (TTL) is disabled, and it has no local secondary indexes. Ensure that the application does not issue `TransactWriteItems` or `TransactGetItems` requests against the table, because MRSC does not support these operations. Test the intended MRSC Region configuration and its write and strongly consistent read latency before converting a production table.
 
 ### Creating a MRSC global table using the DynamoDB Console
 <a name="mrsc_console"></a>
@@ -597,7 +601,7 @@ Follow these steps to create about MRSC global table using the AWS Management Co
 
 1. From the Region selector in the navigation bar, choose a Region where global tables with MRSC is [supported](V2globaltables_HowItWorks.md#V2globaltables_HowItWorks.consistency-modes), such as **us-east-2**.
 
-1. In the navigation pane, choose **Tables**.
+1. In the navigation pane, choose **Tables**. If you are converting an existing single-Region table, select it from the **Tables** list and continue with its **Global tables** tab, and skip the steps for creating a new table.
 
 1. Choose **Create table**.
 
@@ -629,7 +633,7 @@ Follow these steps to create about MRSC global table using the AWS Management Co
 
    1. Choose **Create replicas**.
 
-1. Wait for the replica and witness creation process to complete. The replica status will show as **Active** when the table is ready to use.
+1. Wait for the replica and witness creation process to complete. The replica status will show as **Active** when the table is ready to use. When converting a table that contains data, preparation can take hours. Do not direct application traffic to the new replica until it is `ACTIVE`. The original table might report `ACTIVE` before conversion finishes, so also check the new replica and witness status.
 
 ### Creating a MRSC global table using the AWS CLI or Java
 <a name="mrsc-cli-java"></a>
@@ -1442,3 +1446,18 @@ Complete MRSC workflow demonstration using AWS SDK for Java 2.x.
   + [UpdateTable](https://docs.aws.amazon.com/goto/SdkForJavaV2/dynamodb-2012-08-10/UpdateTable)
 
 ------
+
+If the table already exists and is `ACTIVE`, skip the create-table step in the preceding example. The table can contain data; use its table name in the `update-table` command.
+
+#### Stop an in-progress conversion
+<a name="mrsc-cli-stop-conversion"></a>
+
+While the new replica is `CREATING`, you can stop conversion by deleting the new replica and witness in one `UpdateTable` request from the original table Region. DynamoDB preserves the original table and its data. After the new replica becomes `ACTIVE`, deleting it is not cancellation and deletes that replica table.
+
+```bash
+aws dynamodb update-table \
+    --table-name MusicTable \
+    --replica-updates '[{"Delete":{"RegionName":"us-east-1"}}]' \
+    --global-table-witness-updates '[{"Delete":{"RegionName":"us-west-2"}}]' \
+    --region us-east-2
+```

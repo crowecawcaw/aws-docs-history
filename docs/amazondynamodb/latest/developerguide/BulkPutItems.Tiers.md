@@ -4,6 +4,9 @@
 
 Bulk put items offers two performance tiers at different price points. Accelerated provides a higher throughput target than Standard, which allows an operation to complete faster. You specify the tier when you start the operation by setting the [PerformanceTier](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/API_StartBulkPutItems.html#DDB-StartBulkPutItems-request-PerformanceTier) parameter to `STANDARD` or `ACCELERATED`. If you do not specify a tier, the operation defaults to `STANDARD`.
 
+**Note**  
+Bulk put items operations write as fast as your [table scale](warm-throughput.md) will accommodate, so for either performance tier, your table may need to scale further to reach optimal performance. If an operation needs more throughput to reach optimal performance, DynamoDB scales the table while it runs. As a result, the first few operations can take longer than subsequent ones. We recommend that you run multiple operations to establish a performance baseline for your given workload, which is shaped by your item size, key distribution, and indexes.
+
 ## Standard performance tier
 <a name="BulkPutItems.Tiers.Standard"></a>
 
@@ -30,11 +33,3 @@ These estimates assume the following conditions:
 + Writes uniformly distributed across a high-cardinality partition key space
 + No global secondary indexes (GSIs) or local secondary indexes (LSIs)
 + Input split across multiple similarly sized S3 objects
-
-## Factors that affect throughput
-<a name="BulkPutItems.Tiers.Factors"></a>
-
-Actual throughput at either performance tier is affected by table scale, item size, key distribution, the number of global and local secondary indexes that writes propagate to, and available system capacity.
-
-**Note**  
-Initial bulk put items operations may outpace table scaling. As DynamoDB scales the table, successive operations may be required to reach optimal throughput.

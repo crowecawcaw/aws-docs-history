@@ -18,7 +18,7 @@ With Amazon DynamoDB transactions, you can group multiple actions together and s
 ## TransactWriteItems API
 <a name="transaction-apis-txwriteitems"></a>
 
-`TransactWriteItems` is a synchronous and idempotent write operation that groups up to 100 write actions in a single all-or-nothing operation. These actions can target up to 100 distinct items in one or more DynamoDB tables within the same AWS account and in the same Region. The aggregate size of the items in the transaction cannot exceed 4 MB. The actions are completed atomically so that either all of them succeed or none of them succeeds.
+`TransactWriteItems` is a synchronous and idempotent write operation that groups up to 100 write actions in a single all-or-nothing operation. These actions can target up to 100 distinct items in one or more DynamoDB tables within the same AWS account and in the same AWS Region. The total size of a `TransactWriteItems` request can't exceed 4 MB. This limit applies to the request itself, not to the stored size of the items that the transaction targets. If conditions fail, the stored size of the items whose conditions failed also can't exceed 4 MB in total. If it does, DynamoDB rejects the request with a `ValidationException` instead of a `TransactionCanceledException`. The actions are completed atomically so that either all of them succeed or none of them succeeds.
 
 **Note**  
  A `TransactWriteItems` operation differs from a `BatchWriteItem` operation in that all the actions it contains must be completed successfully, or no changes are made at all. With a `BatchWriteItem` operation, it is possible that only some of the actions in the batch succeed while the others do not. 

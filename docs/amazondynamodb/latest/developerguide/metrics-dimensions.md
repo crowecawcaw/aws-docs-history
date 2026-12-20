@@ -572,7 +572,10 @@ To analyze custom percentile values (such as p99.9), you can manually enter the 
 
 Units: `Milliseconds` 
 
-Dimensions: `TableName, Operation, StreamLabel`
+Dimensions: `TableName, Operation, OperationType, StreamLabel`
+
+**Note**  
+When a `BatchGetItem`, `BatchWriteItem`, or `BatchExecuteStatement` request specifies more than one table, DynamoDB omits the `TableName` dimension from `SuccessfulRequestLatency`. You can't filter latency for these requests by table or by the number of tables in a batch. To view their latency, see the steps later in this section.
 
 Valid Statistics:
 + `Minimum`
@@ -581,6 +584,25 @@ Valid Statistics:
 + `Average`
 + `Percentile`
 + `SampleCount`
+
+To view latency for these requests, use the `SuccessfulRequestLatency` metric that doesn't have the `TableName` dimension. For `BatchGetItem` and `BatchWriteItem`, this metric has only the `Operation` dimension. For `BatchExecuteStatement`, it also has the `OperationType` dimension. Requests that specify one table don't appear in it.
+
+In the navigation pane of the CloudWatch console, choose **Metrics, All metrics**, and then choose the **DynamoDB** namespace. Choose the group of metrics that have only the `Operation` dimension, or the `Operation` and `OperationType` dimensions for `BatchExecuteStatement`. Then choose `SuccessfulRequestLatency` for the operation, such as `BatchGetItem`. On the **Graphed metrics** tab, for **Statistic**, choose `Average` or a percentile for latency, or `SampleCount` to count successful requests in each period. For instructions on viewing DynamoDB metrics in the CloudWatch console, see [Viewing metrics in the CloudWatch console](Monitoring-metrics-with-Amazon-CloudWatch.md#Viewing-metrics-in-CloudWatch-console).
+
+The following AWS CLI command gets the average latency and the number of successful `BatchGetItem` requests in 5-minute periods over 24 hours. In the command, replace `{{2026-12-01T00:00:00Z}}` and `{{2026-12-02T00:00:00Z}}` with your own start and end times:
+
+```
+aws cloudwatch get-metric-statistics --namespace AWS/DynamoDB \
+    --metric-name SuccessfulRequestLatency \
+    --dimensions Name=Operation,Value=BatchGetItem \
+    --statistics Average SampleCount \
+    --start-time {{2026-12-01T00:00:00Z}} --end-time {{2026-12-02T00:00:00Z}} \
+    --period 300
+```
+
+For `BatchWriteItem` requests, use `Value=BatchWriteItem`. For `BatchExecuteStatement` requests, use `Value=BatchExecuteStatement` and add `Name=OperationType,Value=Read` or `Name=OperationType,Value=Write`.
+
+To see how much capacity each table consumed, use the `ConsumedReadCapacityUnits` or `ConsumedWriteCapacityUnits` metric with the `TableName` dimension and the `Sum` statistic. These metrics include the batch requests together with every other read or write on the table.
 
 ### SystemErrors
 <a name="SystemErrors"></a>

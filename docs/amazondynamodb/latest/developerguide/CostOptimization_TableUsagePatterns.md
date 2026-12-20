@@ -28,7 +28,7 @@ DynamoDB allows you to group certain actions in an all-or-nothing manner, which 
 
 A [transactional read operation](transaction-apis.md#transaction-capacity-handling.title) of up to 4 KB consumes 2 RCUs as opposed to the default 0.5 RCUs for reading the same amount of data in an eventually consistent manner. The costs are doubled in write operations which means, a transactional write of up to 1 KB equates to 2 WCUs.
 
-To determine if all operations on your tables are transactions, CloudWatch metrics for the table can be filtered down to the transaction APIs. If transaction APIs are the only graphs available under the `SuccessfulRequestLatency` metrics for the table, this would confirm that every operation is a transaction for this table. Alternatively, if the overall capacity utilization trend matches the transaction API trend, consider revisiting the application design as it seems dominated by transactional APIs.
+To determine if all operations on your tables are transactions, CloudWatch metrics for the table can be filtered down to the transaction APIs. If transaction APIs are the only graphs available under the `SuccessfulRequestLatency` metrics for the table, most operations on the table are likely transactions. The per-table `SuccessfulRequestLatency` metrics don't include `BatchGetItem`, `BatchWriteItem`, or `BatchExecuteStatement` requests that specify more than one table, so also check which API calls your application makes. Alternatively, if the overall capacity utilization trend matches the transaction API trend, consider revisiting the application design as it seems dominated by transactional APIs.
 
 ## Perform fewer scans
 <a name="CostOptimization_TableUsagePatterns_Scans"></a>

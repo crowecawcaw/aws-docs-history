@@ -12,5 +12,7 @@ Same-account global tables provide the following benefits:
 
 **Topics**
 + [How DynamoDB global tables work](V2globaltables_HowItWorks.md)
++ [Multi-Region eventual consistency (MREC)](global-tables-mrec.md)
++ [Multi-Region strong consistency (MRSC)](global-tables-mrsc.md)
 + [Tutorials: Creating global tables](V2globaltables.tutorial.md)
 + [DynamoDB global tables security](globaltables-security.md)
