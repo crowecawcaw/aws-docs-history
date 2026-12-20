@@ -226,6 +226,8 @@ After registering an MCP server at the account level, you can configure which to
 
 AWS Ops Agent will now be able to use the allowlisted tools from your MCP server during investigations in this Agent Space.
 
+An MCP tool call that does not return within 5 minutes fails, and the investigation continues without its result. For more information, see [Investigation time limits](production-operations-autonomous-incident-response.md#investigation-time-limits).
+
 To control whether the agent can invoke an MCP tool as a read-only or mutating action, you classify each tool. Tools you register programmatically without supplying `toolDetails` default to read-only, and the agent runs them without requesting approval. For more information about classifying MCP tools as read-only or mutating, see [Working with directed actions](working-with-devops-agent-working-with-directed-actions.md).
 
 ## Managing MCP server connections

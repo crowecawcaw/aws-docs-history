@@ -5,24 +5,24 @@
 ## Connect with Kiro
 <a name="connect-with-kiro"></a>
 
-For [Kiro](https://kiro.dev/) users, a dedicated **AWS DevOps Agent** power is available from the IDE or from the [Kiro Powers marketplace](https://kiro.dev/powers/#aws-devops-agent).
+For [Kiro](https://kiro.dev/) users, a dedicated **AWS Ops Agent** power is available from the IDE or from the [Kiro Powers marketplace](https://kiro.dev/powers/#aws-ops-agent).
 
 **Step 1: Install the power**
 
-Install the **aws-devops-agent** power from the Powers marketplace.
+Install the **aws-ops-agent** power from the Powers marketplace.
 
 **Step 2: Set environment variables**
 
 Set the following environment variables to configure the connection:
 
 ```
-DEVOPS_AGENT_TOKEN=<your-access-token>
-DEVOPS_AGENT_REGION=<your-agent-space-region>
+OPS_AGENT_TOKEN=<your-access-token>
+OPS_AGENT_REGION=<your-agent-space-region>
 ```
 
 **Step 3: Approve the variables in Kiro**
 
-Go to **Settings** > **MCP Approved Env Vars** and approve `DEVOPS_AGENT_TOKEN` and `DEVOPS_AGENT_REGION`. Kiro does not pass environment variables to MCP servers until they are approved.
+Go to **Settings** > **MCP Approved Env Vars** and approve `OPS_AGENT_TOKEN` and `OPS_AGENT_REGION`. Kiro does not pass environment variables to MCP servers until they are approved.
 
 **Step 4: Restart Kiro**
 
@@ -37,7 +37,7 @@ For [Claude Code](https://code.claude.com/docs/en/overview) users, AWS Ops Agent
 
 1. Install the **aws-agents-for-devsecops** plugin.
 
-1. Run the `/aws-agents-for-devsecops:setup-devops-agent` command to configure your connection.
+1. Run the `/aws-agents-for-devsecops:setup-ops-agent` command to configure your connection.
 
 ## Connect with other MCP clients
 <a name="connect-with-other-mcp-clients"></a>

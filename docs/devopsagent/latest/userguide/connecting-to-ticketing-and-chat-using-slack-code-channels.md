@@ -25,13 +25,13 @@ When AWS Ops Agent posts an investigation card to your associated channel, the c
 
 **To open a code channel for an investigation**
 
-1. In Slack, open the associated channel, and find the investigation card from the AWS DevOps Agent app. The card shows the investigation title, its status, a summary of the investigation, a **View investigation** link, and **Open in code channel**.
+1. In Slack, open the associated channel, and find the investigation card from the AWS Ops Agent app. The card shows the investigation title, its status, a summary of the investigation, a **View investigation** link, and **Open in code channel**.
 
 1. On the card, choose **Open in code channel**.
 
 AWS Ops Agent creates a private code channel named after the investigation, and posts a link to it in the investigation card's thread. You and your teammates can join the code channel for that investigation.
 
-The following image shows an investigation card in the associated channel `#ops-alerts`. The card is a message from the AWS DevOps Agent app. It shows the investigation title, its status and start time, and a summary of the `CheckoutServiceLambda` errors that the investigation is looking into. After the summary come a **View investigation** link and **Open in code channel**.
+The following image shows an investigation card in the associated channel `#ops-alerts`. The card is a message from the AWS Ops Agent app. It shows the investigation title, its status and start time, and a summary of the `CheckoutServiceLambda` errors that the investigation is looking into. After the summary come a **View investigation** link and **Open in code channel**.
 
 ![Investigation card showing Open in code channel below the summary.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/slack-cc-investigation-card.png)
 

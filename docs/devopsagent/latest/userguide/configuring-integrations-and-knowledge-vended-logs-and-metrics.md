@@ -86,6 +86,8 @@ For more information about alarms and metric math, see the following topics in t
 + [Create a CloudWatch alarm based on a static threshold](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/ConsoleAlarms.html)
 + [Math expressions with metrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/using-metric-math.html)
 
+To see AWS Ops Agent usage and investigation results across accounts, Regions, and organizations in one dashboard, see [Integrating AWS Ops Agent with Cloud Intelligence Dashboards](configuring-integrations-and-knowledge-integrating-aws-ops-agent-with-cloud-intelligence-dashboards.md).
+
 ## Prerequisites
 <a name="prerequisites"></a>
 

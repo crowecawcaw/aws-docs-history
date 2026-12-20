@@ -63,7 +63,7 @@ For the following Regions, the geography-based routing described previously does
 ### Inference in AWS GovCloud (US)
 <a name="inference-in-aws-govcloud-us"></a>
 
-For Agent Spaces in AWS GovCloud (US-West), the cross-Region inference routing described previously does not apply. AWS Ops Agent does not use cross-Region inference, and it uses only foundation models that are available in Amazon Bedrock in the AWS GovCloud (US) Regions. For more information about the differences in AWS GovCloud (US), see [AWS Ops Agent in AWS GovCloud (US)](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-devops-agent.html) in the *AWS GovCloud (US) User Guide*.
+For Agent Spaces in AWS GovCloud (US-West), AWS Ops Agent uses only foundation models that are available in Amazon Bedrock in the AWS GovCloud (US) Regions. It sends model inference requests and content safety guardrail checks through the AWS GovCloud (US) cross-Region inference profiles. Amazon Bedrock can process these requests in any AWS GovCloud (US) Region, but never outside the AWS GovCloud (US) Regions. For more information about the differences in AWS GovCloud (US), see [AWS Ops Agent in AWS GovCloud (US)](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-devops-agent.html) in the *AWS GovCloud (US) User Guide*.
 
 ## Identity and access management
 <a name="identity-and-access-management"></a>

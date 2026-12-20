@@ -299,7 +299,7 @@ You can also ask follow-up questions in Ops Agent chat: "Why did the review flag
 
 To use Code Change Risk Analysis in Kiro:
 
-1. Install the [DevOps Agent Kiro Power](https://kiro.dev/launch/powers/add?name=aws-devops-agent) from the Kiro Power marketplace
+1. Install the [Ops Agent Kiro Power](https://kiro.dev/launch/powers/add?name=aws-ops-agent) from the Kiro Power marketplace
 
 1. The Power includes skills that instruct the coding agent when to request Code Change Risk Analysis — after significant code changes and before creating a PR
 
@@ -312,7 +312,7 @@ From the Kiro CLI, you can also trigger reviews explicitly: the coding agent req
 
 To use Code Change Risk Analysis in Claude Code:
 
-1. Install the [DevOps Agent Claude Code plugin](https://claude.com/plugins/aws-agents-for-devsecops) from the Claude Code plugin marketplace
+1. Install the [Ops Agent Claude Code plugin](https://claude.com/plugins/aws-agents-for-devsecops) from the Claude Code plugin marketplace
 
 1. The plugin connects Claude Code to your Agent Space and enables the coding agent to request Code Change Risk Analysis
 

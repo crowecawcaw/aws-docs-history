@@ -18,9 +18,9 @@ To connect AWS Ops Agent with Slack, verify that you have the following:
 + The Slack channel ID for each channel that you want to associate.
 + A member of the channel who can approve the authorization request that AWS Ops Agent posts to the channel when you create the association.
 
-Each AWS Region has its own AWS DevOps Agent app in the [Slack Marketplace](https://slack.com/marketplace/search?q=AWS+DevOps+Agent). Use the app that matches the AWS Region of your Agent Space. For example, the US East (N. Virginia) AWS Region uses the app named **AWS DevOps Agent - US East (N. Virginia)**. Europe (Frankfurt) uses **AWS DevOps Agent - EU (Frankfurt)**. To find the app for your Region, search for **AWS DevOps Agent** in the Slack Marketplace.
+Each AWS Region has its own AWS Ops Agent app in the [Slack Marketplace](https://slack.com/marketplace/search?q=AWS+Ops+Agent). Use the app that matches the AWS Region of your Agent Space. For example, the US East (N. Virginia) AWS Region uses the app named **AWS Ops Agent - US East**. Europe (Frankfurt) uses **AWS Ops Agent - EU (Frankfurt)**. To find the app for your Region, search for **AWS Ops Agent** in the Slack Marketplace.
 
-Throughout this guide, references to the **AWS DevOps Agent** app refer to the regional app for your Agent Space. When a command includes `<Region>`, replace it with the Region suffix shown in your app name. For example, use `US East (N. Virginia)` or `EU (Frankfurt)`. The hyphen between the app name and Region suffix is part of the literal Slack app name.
+Throughout this guide, references to the **AWS Ops Agent** app refer to the regional app for your Agent Space. When a command includes `<Region>`, replace it with the Region suffix shown in your app name. For example, use `US East (N. Virginia)` or `EU (Frankfurt)`. The hyphen between the app name and Region suffix is part of the literal Slack app name.
 
 ## Connecting Slack to your Agent Space
 <a name="connecting-slack-to-your-agent-space"></a>
@@ -94,7 +94,7 @@ To enable bidirectional communication:
 
 1. Under **Bidirectional communication**, turn on **Bidirectional mode**.
 
-**Note** Invite the AWS DevOps Agent app to the channel so that the app can receive messages. Use a private channel for bidirectional mode. If you use a public channel, the app cannot send or receive bidirectional messages.
+**Note** Invite the AWS Ops Agent app to the channel so that the app can receive messages. Use a private channel for bidirectional mode. If you use a public channel, the app cannot send or receive bidirectional messages.
 
 1. Under **IAM role configuration**, choose one of the following options:
    + **Auto-create a new Ops Agent role** — The console creates the role with the AIDevOpsChannelAccessPolicy AWS managed policy attached. You can modify the role later.
@@ -109,26 +109,26 @@ To enable bidirectional communication:
 ### Step 7: Invite Ops Agent to the channel
 <a name="step-7-invite-ops-agent-to-the-channel"></a>
 
-Add the AWS DevOps Agent app to the channel. For bidirectional mode, the channel must be private. Invite the app before you complete the association in [Step 9](#step-9-complete-the-association). When you create the association, AWS Ops Agent posts an authorization request to the channel, and it can post only to a channel that the app is in.
+Add the AWS Ops Agent app to the channel. For bidirectional mode, the channel must be private. Invite the app before you complete the association in [Step 9](#step-9-complete-the-association). When you create the association, AWS Ops Agent posts an authorization request to the channel, and it can post only to a channel that the app is in.
 
 1. Open your Slack channel.
 
-1. Add the AWS DevOps Agent app using one of the following methods:
-   + Open the channel details, choose the **Integrations** tab, choose **Add** under Apps, and search for **AWS DevOps Agent**.
+1. Add the AWS Ops Agent app using one of the following methods:
+   + Open the channel details, choose the **Integrations** tab, choose **Add** under Apps, and search for **AWS Ops Agent**.
    + Enter the following command in the channel, replacing `<Region>` with your Region suffix:
 
-``` /invite @AWS DevOps Agent - <Region> ```
+``` /invite @AWS Ops Agent - <Region> ```
 
 For example, for an Agent Space in Europe (Frankfurt):
 
-``` /invite @AWS DevOps Agent - EU (Frankfurt) ```
+``` /invite @AWS Ops Agent - EU (Frankfurt) ```
 
 ### Step 8: Confirm the invite in Slack
 <a name="step-8-confirm-the-invite-in-slack"></a>
 
 1. In Slack, verify that you see a confirmation that the app was added to the channel. The message includes the full regional app name.
 
-![Slack message bar showing the /invite command with the regional AWS DevOps Agent app name.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/slack-step8-invite-slack.png)
+![Slack message bar showing the /invite command with the regional AWS Ops Agent app name.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/slack-step8-invite-slack.png)
 
 
 ### Step 9: Complete the association
@@ -146,14 +146,14 @@ When you create the association, AWS Ops Agent posts an authorization request to
 ### Step 10: Authorize the channel
 <a name="step-10-authorize-the-channel"></a>
 
-When you choose **Add**, AWS Ops Agent posts an authorization request to the channel. The message is titled **AWS DevOps Agent authorization request** and reads: "AWS account *account-id* requested to connect an agent space to this channel. AWS DevOps Agent will not post here until a member of this channel authorizes the request." Below that text, the message lists the Agent Space ID, the AWS account ID, and the AWS Region, and has **Authorize** and **Deny** buttons. Until a channel member chooses **Authorize**, AWS Ops Agent withholds notifications and does not answer mentions in the channel, and the association shows **Pending** in the console.
+When you choose **Add**, AWS Ops Agent posts an authorization request to the channel. The message is titled **AWS Ops Agent authorization request** and reads: "AWS account *account-id* requested to connect an agent space to this channel. AWS Ops Agent will not post here until a member of this channel authorizes the request." Below that text, the message lists the Agent Space ID, the AWS account ID, and the AWS Region, and has **Authorize** and **Deny** buttons. Until a channel member chooses **Authorize**, AWS Ops Agent withholds notifications and does not answer mentions in the channel, and the association shows **Pending** in the console.
 
 The following image shows the authorization request in the channel.
 
 ![Authorization request message in Slack with the Authorize and Deny buttons.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/slack-step10-authorization-request.png)
 
 
-1. In Slack, open the channel and find the message titled **AWS DevOps Agent authorization request**.
+1. In Slack, open the channel and find the message titled **AWS Ops Agent authorization request**.
 
 1. Confirm that the AWS account ID and the Agent Space ID in the message are the ones you expect.
 
@@ -197,9 +197,9 @@ After you complete the association with bidirectional mode enabled and a channel
 
 1. In the associated private channel, send this exact app mention as a new top-level message:
 
-``` @AWS DevOps Agent - <Region> setup ```
+``` @AWS Ops Agent - <Region> setup ```
 
-![A Slack message sending the setup command to the AWS DevOps Agent app.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/slack-setup-command.png)
+![A Slack message sending the setup command to the AWS Ops Agent app.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/slack-setup-command.png)
 
 
 1. If the channel has one eligible Agent Space association, AWS Ops Agent configures the binding and posts a confirmation.
@@ -211,24 +211,24 @@ Run setup again to repair a stale binding or to select an eligible association a
 ## Chatting with AWS Ops Agent in Slack
 <a name="chatting-with-aws-ops-agent-in-slack"></a>
 
-To start a conversation, mention the AWS DevOps Agent app in a new top-level message in the associated private channel and include your request. For example:
+To start a conversation, mention the AWS Ops Agent app in a new top-level message in the associated private channel and include your request. For example:
 
 ```
-@AWS DevOps Agent - <Region> What can you do?
+@AWS Ops Agent - <Region> What can you do?
 ```
 
 AWS Ops Agent replies in a thread under your message. Open the thread to view the response, and send follow-up messages in the same thread to continue the conversation.
 
-![A Slack channel showing a message that mentions the AWS DevOps Agent app with a reply indicator.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/slack-chat-channel.png)
+![A Slack channel showing a message that mentions the AWS Ops Agent app with a reply indicator.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/slack-chat-channel.png)
 
 
-![A conversation thread showing the AWS DevOps Agent app responding with a list of capabilities.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/slack-chat-thread.png)
+![A conversation thread showing the AWS Ops Agent app responding with a list of capabilities.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/slack-chat-thread.png)
 
 
 Mention the app in each message, including replies within the thread. Replace `<Region>` with the AWS Region suffix shown in your app name. For example:
 
 ```
-@AWS DevOps Agent - <Region> Tell me more about the Lambda errors
+@AWS Ops Agent - <Region> Tell me more about the Lambda errors
 ```
 
 **Note** In a Slack code channel for an investigation, you don't need to mention the app.
@@ -294,7 +294,9 @@ If your Slack workspace requires app approval, a Slack admin must approve the ne
 
 1. Open the [AWS Ops Agent console](https://console.aws.amazon.com/aidevops/home), and in the navigation pane, choose **Capability Providers**.
 
-1. In the **Slack** section, select the workspace. Then, on the **Actions** menu, choose **Update**.
+1. Under **Currently registered**, on the **Slack** card, choose **View all**.
+
+1. On the **Slack** page, under **Registrations**, select the workspace. Then, on the **Actions** menu, choose **Update**.
 
 1. On the **Update Slack permissions for workspace** page, choose **Update**. Slack opens its authorization page.
 
@@ -304,9 +306,14 @@ If your Slack workspace requires app approval, a Slack admin must approve the ne
 
 When the update completes, the console returns you to the **Capability Providers** page and shows a green banner that reads **Slack updated successfully.** If the console shows **Slack permissions were not updated**, verify that you chose the registered workspace and that a Slack admin approved the app, and then update the permissions again.
 
-On the **Actions** menu for a Slack workspace, **Update** reauthorizes AWS Ops Agent in the workspace with the new permissions, and **Deregister** removes the workspace registration. The following image shows the **Actions** menu for the AnyCompany workspace on the **Capability Providers** page.
+The **Capability Providers** page shows a card for each registered capability under **Currently registered**. The **Slack** card shows how many workspaces are registered, with a link to each one. The following image shows the **Slack** card with one registered workspace.
 
-![Actions menu open for a Slack workspace on the Capability Providers page.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/slack-update-permissions-1-actions.png)
+![The Slack card under Currently registered on the Capability Providers page.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/slack-update-permissions-0-registered.png)
+
+
+On the **Actions** menu for a Slack workspace, **Update** reauthorizes AWS Ops Agent in the workspace with the new permissions, and **Deregister** removes the workspace registration. The following image shows the **Actions** menu for the AWS workspace on the **Slack** page.
+
+![Actions menu open for a Slack workspace on the Slack page.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/slack-update-permissions-1-actions.png)
 
 
 The **Update Slack permissions for workspace** page names the workspace that you're updating. It explains that choosing **Update** opens the Slack authorization page, that choosing **Cancel** in Slack makes no changes, and that Slack declines the update if it opens a different workspace. The following image shows the **Update Slack permissions for workspace** page.
@@ -315,9 +322,9 @@ The **Update Slack permissions for workspace** page names the workspace that you
 
 
 On the Slack authorization page, review the requested permissions, and then choose **Allow**. The list includes the permission to manage code channels. The following image shows the authorization page for the AnyCompany workspace. Under the heading "Actions AWS Ops Agent - US East (N. Virginia) can take", the page lists these permissions:
-+ **View messages that directly mention @AWS DevOps Agent - US East (N. Virginia) in conversations that the app is in**
-+ **Send messages as @AWS DevOps Agent - US East (N. Virginia)**
-+ **Send messages to channels @AWS DevOps Agent - US East (N. Virginia) isn't a member of**
++ **View messages that directly mention @AWS Ops Agent - US East (N. Virginia) in conversations that the app is in**
++ **Send messages as @AWS Ops Agent - US East (N. Virginia)**
++ **Send messages to channels @AWS Ops Agent - US East (N. Virginia) isn't a member of**
 + **Allows AWS Ops Agent - US East (N. Virginia) to manage code channels**
 
 ![The requested permissions and Allow on the Slack authorization page.](https://docs.aws.amazon.com/devopsagent/latest/userguide/images/slack-update-permissions-3-authorize.png)
@@ -326,18 +333,18 @@ On the Slack authorization page, review the requested permissions, and then choo
 ## Managing channel associations
 <a name="managing-channel-associations"></a>
 
-AWS Ops Agent posts to Slack through a shared app identity. It delivers messages as "AWS DevOps Agent" regardless of which Agent Space produced them. If you have access to the Agent Space, you can associate any channel in the connected workspace by entering its channel ID. The app can post to a channel only after a channel member adds the AWS DevOps Agent app to that channel.
+AWS Ops Agent posts to Slack through a shared app identity. It delivers messages as "AWS Ops Agent" regardless of which Agent Space produced them. If you have access to the Agent Space, you can associate any channel in the connected workspace by entering its channel ID. The app can post to a channel only after a channel member adds the AWS Ops Agent app to that channel.
 
 Every new association waits for authorization in the channel. When you create an association, AWS Ops Agent posts an authorization request to the channel, and it withholds notifications and does not answer mentions until a channel member chooses **Authorize** on the message. Add the app to the channel before you create the association, so that the request can be posted. If you change the channel of an existing association, the new channel receives a new authorization request. For more information, see [Step 10](#step-10-authorize-the-channel).
 
 To control who can create or modify associations, scope Agent Space permissions with AWS Identity and Access Management (IAM) policies. You can review and remove existing associations at any time from the Agent Space console. AWS CloudTrail records all association changes in the Agent Space's account.
 
-To stop delivery to a channel, remove the AWS DevOps Agent app from that channel. This stops delivery from all Agent Spaces to that channel. For more information about security, see [AWS Ops Agent Security](aws-devops-agent-security.html).
+To stop delivery to a channel, remove the AWS Ops Agent app from that channel. This stops delivery from all Agent Spaces to that channel. For more information about security, see [AWS Ops Agent Security](aws-devops-agent-security.html).
 
 ## Troubleshooting Slack communication
 <a name="troubleshooting-slack-communication"></a>
 
-If the console shows "AWS Ops Agent couldn't post the authorization request to the Slack channel" when you choose **Add**, invite the AWS DevOps Agent app to the channel, confirm the channel ID, and choose **Add** again.
+If the console shows "AWS Ops Agent couldn't post the authorization request to the Slack channel" when you choose **Add**, invite the AWS Ops Agent app to the channel, confirm the channel ID, and choose **Add** again.
 
 If AWS Ops Agent does not post notifications to a channel, confirm that the association shows **Valid** in the **Status** column. A new association, or one moved to another channel, shows **Pending** until a channel member chooses **Authorize** on the authorization request in the channel. If a channel member denied the request, the association shows **Invalid**; remove it, or create it again to send a new request.
 
@@ -346,17 +353,17 @@ If AWS Ops Agent does not respond to a message in a bidirectional channel, verif
 + The association shows **Valid**, not **Pending**, in the **Status** column.
 + **Bidirectional** is **Enabled** for the association in the AWS Ops Agent console.
 + The IAM role shown for the association exists and has the permissions created by the console.
-+ The regional AWS DevOps Agent app is a member of the private channel.
-+ The channel binding is active. Run `@AWS DevOps Agent - <Region> setup` again if the binding appears stale.
++ The regional AWS Ops Agent app is a member of the private channel.
++ The channel binding is active. Run `@AWS Ops Agent - <Region> setup` again if the binding appears stale.
 + The correct Agent Space association was selected if setup showed a picker.
-+ The first message in a conversation mentions the regional AWS DevOps Agent app.
++ The first message in a conversation mentions the regional AWS Ops Agent app.
 + The response is not already available in a thread under the original message.
 
 If the workspace is not available when you create an association, confirm that you registered Slack in the same AWS account and Region as your Agent Space.
 
 For information about problems with code channels, see [Troubleshooting code channels](connecting-to-ticketing-and-chat-using-slack-code-channels.html#troubleshooting-code-channels).
 
-**Important** Avoid uninstalling the AWS DevOps Agent app from the Slack workspace. Uninstalling the app might prevent it from being reinstalled. To stop using a channel, remove the channel association in the AWS Ops Agent console instead.
+**Important** Avoid uninstalling the AWS Ops Agent app from the Slack workspace. Uninstalling the app might prevent it from being reinstalled. To stop using a channel, remove the channel association in the AWS Ops Agent console instead.
 
 ## Providing feedback through Slack
 <a name="providing-feedback-through-slack"></a>
@@ -364,7 +371,7 @@ For information about problems with code channels, see [Troubleshooting code cha
 You can submit product feedback directly in a bidirectional Slack channel. Mention the app and describe the feedback you want to file. AWS Ops Agent summarizes your input, confirms the details with you, and submits it to the product team. Replace `<Region>` with the AWS Region suffix shown in your app name. For example:
 
 ```
-@AWS DevOps Agent - <Region> I want to share feedback on how notifications work
+@AWS Ops Agent - <Region> I want to share feedback on how notifications work
 ```
 
 ### AI-generated content

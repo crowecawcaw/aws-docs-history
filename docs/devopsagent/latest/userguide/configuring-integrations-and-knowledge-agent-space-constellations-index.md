@@ -134,6 +134,8 @@ The other Agent Space runs the investigation with its own permissions and integr
 
 The engaged Agent Space returns a summary of its findings to the investigation that engaged it. The engaging Agent Space can also read the other investigation's findings and send follow-up messages to it. Users see only the investigations in the Agent Spaces that they can access. For example, a user who can access only the lead sees what each member returned to the lead, but not the member's own investigation.
 
+Investigations use constellation connections. Chat works inside the Agent Space where you open it. To follow up on a cross-Agent Space investigation, open the investigation that engaged or escalated to the other Agent Space, and choose **Chat with investigation**. For more information about Chat, see [On Demand DevOps Tasks](working-with-devops-agent-on-demand-devops-tasks.md#accessing-chat).
+
 An investigation that a connected Agent Space opens in your Agent Space counts against your Agent Space's quotas, such as concurrent investigations. For more information, see [Quotas](quotas.md).
 
 Investigations in a constellation are billed the same way as other investigations, by investigation hours in the Agent Space where each investigation runs. When an incident crosses Agent Spaces, AWS Ops Agent can run investigations in several connected Agent Spaces at the same time, so the incident uses more investigation hours in total than an incident that stays in one Agent Space.
@@ -161,6 +163,8 @@ To enforce this rule, deny constellation connections in IAM for the principals t
 <a name="limits"></a>
 
 Limits for Agent Space Constellations control how many connections an Agent Space can have and how you create and change them. You can't adjust any of these limits.
+
+An investigation waits up to 2 hours for an investigation in a connected Agent Space to return. After that, it continues without the connected investigation's result. For more information, see [Investigation time limits](production-operations-autonomous-incident-response.md#investigation-time-limits).
 
 ### Connection counts
 <a name="connection-counts"></a>

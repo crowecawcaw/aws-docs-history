@@ -158,12 +158,40 @@ A forked message shows an **N forks from this message** control. Expand it to se
 
 The triage phase is the first stage of AWS Ops Agent's incident response system. When an external event triggers, such as an alarm from Datadog, an incident ticket from ServiceNow, or a problem from Dynatrace, AWS Ops Agent automatically processes it within seconds to determine whether it should be investigated independently or linked to an existing investigation.
 
-The primary function of the triage stage is incident correlation — identifying related incidents and consolidating them into a single investigation to avoid duplicate work and resource waste. When a new incident arrives, AWS Ops Agent analyzes it alongside active investigations within a look-back window (typically 20 minutes). Using AI-powered analysis, it examines factors like component similarities, geographic region, and timing patterns to determine relationships between incidents.
+During triage, AWS Ops Agent identifies related incidents and consolidates them into one investigation. This avoids duplicate work and resource waste. When a new incident arrives, AWS Ops Agent compares it with existing investigations. It considers only the investigations that can receive a link, within a 20-minute look-back window. For more information, see [Which investigations an incident can link to](#which-investigations-an-incident-can-link-to). Using AI-powered analysis, it examines factors like component similarities, geographic region, and timing patterns to determine relationships between incidents.
 
 AWS Ops Agent makes one of three decisions:
 + **Linked** – Correlates the incident to an existing investigation and sends a steering message to that investigation with context about the new incident.
 + **Skipped** – The incident matches skip criteria defined in a skill and is automatically dismissed without investigation. For more information, see [Ops Agent Skills](about-aws-devops-agent-devops-agent-skills-index.md).
 + **Proceed** – Schedules a new independent investigation for the incident.
+
+### Which investigations an incident can link to
+<a name="which-investigations-an-incident-can-link-to"></a>
+
+Triage can link a new incident to an existing investigation only when two conditions are met. The investigation was created inside the look-back window, and it is in a state that accepts a link.
+
+#### Look-back window
+<a name="look-back-window"></a>
+
+The look-back window is 20 minutes. AWS Ops Agent sets it, and you can't change it for your Agent Space. The following conditions affect which investigations triage considers:
++ AWS Ops Agent measures the window back from the time that triage processes the incident. This is normally a few seconds after the incident arrives. It is later if triage is delayed.
++ In a very busy Agent Space, triage considers only the most recent investigations, about 50, ordered by investigation priority, highest priority first.
++ A group of linked investigations counts only if its primary investigation was created inside the window.
+
+#### Investigation states
+<a name="investigation-states"></a>
+
+An incident can link only to an investigation that is queued, running, or completed. Triage never links an incident to an investigation that is waiting, awaiting approval, canceled, failed, timed out, or skipped.
+
+When triage links an incident to a completed investigation, it queues a steering message with the details of the new incident. It then moves the investigation back to queued. The investigation resumes as the same investigation, with its prior context. This is the same as when you send a chat message to a completed investigation. For more information, see [Messaging a completed investigation](#messaging-a-completed-investigation). The resumed investigation run counts as investigation time.
+
+Chat and triage differ in one way. You can chat with a waiting investigation, but triage never links an incident to one.
+
+#### Timestamps that triage uses
+<a name="timestamps-that-triage-uses"></a>
++ **Existing investigation** – Triage uses the time that the investigation was created. It doesn't use the time of the last activity or the time that the investigation completed.
++ **New incident** – The timestamp of the new incident isn't part of the cutoff. The cutoff is the time that triage processes the incident, minus 20 minutes. In practice, this is when the incident reached AWS Ops Agent.
++ **Source system** – AWS Ops Agent doesn't use the time that the alarm fired in the source system.
 
 ### Viewing triage decisions
 <a name="viewing-triage-decisions"></a>
@@ -180,6 +208,17 @@ An integration doesn't receive the linked or skipped notification if its notific
 If AWS Ops Agent incorrectly links an incident, you can manually unlink it through the AWS Ops Agent Space web app. This reschedules the unlinked incident as an independent investigation. You can also provide custom correlation rules by creating an AWS Ops Agent Skill containing your correlation logic and associating it with the triage stage.
 
 If AWS Ops Agent incorrectly skips an incident, you can manually unskip it through the AWS Ops Agent Space web app. This reschedules the incident for investigation. To adjust which incidents are skipped, modify or deactivate the skill that defines the skip criteria.
+
+## Investigation time limits
+<a name="investigation-time-limits"></a>
+
+AWS Ops Agent applies the following time limits to an investigation. One limit caps how long a run can last. The others are waits for Model Context Protocol (MCP) tool calls and for investigations in connected Agent Spaces:
++ **Investigation run** – Each investigation run is capped at 90 minutes. At the limit, the agent stops and the investigation ends as Completed, not Timed out. A new chat message or triage link starts another 90-minute run.
++ **Inactivity** – An investigation with no agent activity for about 5 minutes ends as Timed out.
++ **MCP tool call** – An MCP tool call that does not return within 5 minutes fails. The investigation continues without its result.
++ **Constellation investigation** – An investigation waits up to 2 hours for an investigation in a connected Agent Space to return. After that, it stops waiting and continues without the result. For more information, see [Agent Space Constellations](configuring-integrations-and-knowledge-agent-space-constellations-index.md).
+
+You can't change the MCP tool call and constellation wait limits. They are service defaults.
 
 ## Mitigation plans
 <a name="mitigation-plans"></a>

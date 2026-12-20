@@ -41,13 +41,15 @@ You can also start a new chat by adding the `?newChat` query parameter to any Op
 
 Chat provides context-aware responses based on where you access it:
 
-**Topology** – Ask general questions about your Agent Space resources, architecture, and operational health. Chat has full visibility into all connected accounts and services. From this context, you can query resource configurations, deployment history, topology information, and observability tool integrations.
+**Topology** – Ask general questions about your Agent Space resources, architecture, and operational health. Chat has full visibility into all accounts and services in your Agent Space. From this context, you can query resource configurations, deployment history, topology information, and observability tool integrations.
 
 **Incident Response** – When viewing the incident response page, ask questions about investigation trends, resolution times, and incident patterns across your Agent Space. Chat can analyze historical investigation data to identify common causes and improvement opportunities.
 
 **Investigation Detail** – While viewing a specific investigation, Chat provides context-aware responses about that investigation. Ask about logs reviewed, hypotheses explored, root cause conclusions, and mitigation plans. You can also provide steering input to guide the investigation focus.
 
 **Prevention** – From the prevention page, query recommendations with filters, understand why recommendations were made, and explore implementation approaches. Chat helps you prioritize and understand the impact of incident prevention recommendations.
+
+Chat works inside the Agent Space where you open it. If your Agent Space is in an Agent Space constellation, investigations use the constellation connections. To follow up on a cross-Agent Space investigation, open the investigation that engaged or escalated to the other Agent Space, and choose **Chat with investigation**. For more information about constellations, see [Agent Space Constellations](configuring-integrations-and-knowledge-agent-space-constellations-index.html).
 
 The chat interface remains available as you switch between pages, but the context changes to provide relevant information for your current view. When you start a new conversation, it begins without prior context. When you continue an existing conversation, Chat maintains the full conversation history for follow-up questions.
 
