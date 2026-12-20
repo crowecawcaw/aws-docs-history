@@ -63,6 +63,7 @@ To instrument requests served by your application, call `UseXRay` method before 
 For .NET Core 2.0, if you have a `UseExceptionHandler` method in the application, make sure to call `UseXRay` after `UseExceptionHandler` method to ensure exceptions are recorded.
 
 **Example Startup.cs**  
+.NET Core 2.1 and above
 
 ```
 using Microsoft.AspNetCore.Builder;
@@ -74,6 +75,7 @@ public void Configure(IApplicationBuilder app, IHostingEnvironment env)
     ...
   }
 ```
+.NET Core 2.0
 
 ```
 using Microsoft.AspNetCore.Builder;
