@@ -12,6 +12,8 @@ In the support chat, you can do the following:
 
 On the Support page, you can also track your cases on the **Active cases** and **Resolved cases** tabs. To use the Support page, your role needs the permissions in [Required permissions](#support-permissions).
 
+To see how the Support page and support chat work, view the [Getting support demo](https://awsmarketplace.storylane.io/share/mpaynj2zrwim) on the Storylane website.
+
 ## Get answers in the support chat
 <a name="get-support-partner-central"></a>
 
@@ -103,7 +105,7 @@ Active cases have one of the following statuses:
 + **Pending Amazon action** – The case is waiting for a response from AWS.
 + **Pending customer action** – The case is waiting for your response.
 + **Customer action completed** – You responded, and the case is waiting for AWS.
-+ **Reopened** – The case was resolved and then opened again.
++ **Reopened** – The case was resolved and then opened again within 14 days.
 
 **To change how the case list displays**
 
@@ -169,7 +171,7 @@ To read a response from AWS in another language, choose **Translate** under the 
 
 1. In AWS Support Center, choose **Resolve case**.
 
-After you resolve a case, it moves to the **Resolved cases** tab.
+After you resolve a case, it moves to the **Resolved cases** tab. For 14 days after a case is resolved, you can reopen it by replying to it in the support chat or in AWS Support Center. After 14 days, create a new case from the support chat or the Support page, and include the old case ID.
 
 ## Required permissions
 <a name="support-permissions"></a>
