@@ -127,7 +127,7 @@ For more information about using condition keys in IAM policies, see [Policy con
 You can configure Aurora management of the master user password in Secrets Manager when you perform the following actions:
 + [Creating an Amazon Aurora DB cluster](Aurora.CreateInstance.md)
 + [Modifying an Amazon Aurora DB cluster](Aurora.Modifying.md)
-+ [Migrating data from an external MySQL database to an Amazon Aurora MySQL DB cluster](AuroraMySQL.Migrating.ExtMySQL.md)
++ [Physical migration from MySQL by using Percona XtraBackup and Amazon S3](AuroraMySQL.Migrating.ExtMySQL.S3.md)
 
 You can use the RDS console, the AWS CLI, or the RDS API to perform these actions.
 

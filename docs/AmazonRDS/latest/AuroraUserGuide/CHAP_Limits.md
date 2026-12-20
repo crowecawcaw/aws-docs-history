@@ -37,6 +37,7 @@ The following table lists the resources and their quotas per AWS Region.
 | IAM roles per DB cluster | Each supported Region: 5 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/rds/quotas/L-E094F43D)  | The maximum number of IAM roles associated with a DB cluster | 
 | IAM roles per DB instance | Each supported Region: 5 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/rds/quotas/L-DD2301CA)  | The maximum number of IAM roles associated with a DB instance | 
 | Integrations | Each supported Region: 100 | No | The maximum number of integrations allowed in this account in the current AWS Region | 
+| Manual DB cluster group snapshots | Each supported Region: 10 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/rds/quotas/L-FDB1D466)  | The maximum number of manual DB cluster group snapshots | 
 | Manual DB cluster snapshots | Each supported Region: 100 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/rds/quotas/L-9B510759)  | The maximum number of manual DB cluster snapshots | 
 | Manual DB instance snapshots | Each supported Region: 100 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/rds/quotas/L-272F1212)  | The maximum number of manual DB instance snapshots | 
 | Option groups | Each supported Region: 20 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/rds/quotas/L-9FA33840)  | The maximum number of option groups | 
@@ -103,4 +104,4 @@ To monitor the remaining storage space, you can use the `AuroraVolumeBytesLeftTo
 For an Aurora MySQL DB cluster, the maximum table size is 64 tebibytes (TiB). For an Aurora PostgreSQL DB cluster, the maximum table size is 32 tebibytes (TiB). We recommend that you follow table design best practices, such as partitioning of large tables.
 
 **Table space ID limits**  
-The maximum table space ID for Aurora MySQL is 2147483647. If you frequently create and drop tables, make sure to be aware of your table space IDs and plan to use logical dumps. For more information, see [Logical migration from MySQL to Amazon Aurora MySQL by using mysqldump](AuroraMySQL.Migrating.ExtMySQL.mysqldump.md).
+The maximum table space ID for Aurora MySQL is 2147483647. If you frequently create and drop tables, make sure to be aware of your table space IDs and plan to use logical dumps. For more information, see [Logical migration to Aurora MySQL by using MySQL Shell](AuroraMySQL.Migrating.Logical.md).

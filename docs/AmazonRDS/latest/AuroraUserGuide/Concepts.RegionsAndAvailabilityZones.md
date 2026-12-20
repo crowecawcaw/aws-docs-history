@@ -78,6 +78,7 @@ The following table shows the AWS Regions where Aurora MySQL is currently availa
 | Mexico (Central) | mx-central-1 |  rds.mx-central-1.amazonaws.com  | HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  rds.me-south-1.amazonaws.com  | HTTPS | 
 | Middle East (UAE) | me-central-1 |  rds.me-central-1.amazonaws.com  | HTTPS | 
+| South America (Chile) | sa-west-1 |  rds.sa-west-1.amazonaws.com  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  rds.sa-east-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  rds.us-gov-east-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  rds.us-gov-west-1.amazonaws.com  | HTTPS | 
@@ -123,6 +124,7 @@ The following table shows the AWS Regions where Aurora PostgreSQL is currently a
 | Mexico (Central) | mx-central-1 |  rds.mx-central-1.amazonaws.com  | HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  rds.me-south-1.amazonaws.com  | HTTPS | 
 | Middle East (UAE) | me-central-1 |  rds.me-central-1.amazonaws.com  | HTTPS | 
+| South America (Chile) | sa-west-1 |  rds.sa-west-1.amazonaws.com  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  rds.sa-east-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  rds.us-gov-east-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  rds.us-gov-west-1.amazonaws.com  | HTTPS | 

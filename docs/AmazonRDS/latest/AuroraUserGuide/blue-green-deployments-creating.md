@@ -47,6 +47,7 @@ Before you create a blue/green deployment for an Aurora PostgreSQL DB cluster, m
   + `max_wal_senders` (DB cluster parameter group) – At least the number of databases in the DB cluster plus one. The default value is 10.
   + `max_logical_replication_workers` (DB cluster parameter group) – At least the number of databases in the DB cluster plus one. The default value is 4, so you must raise this parameter if the DB cluster has more than three user databases.
   + `max_worker_processes` (DB parameter group of the writer instance) – At least `max_logical_replication_workers` plus one. The default value is the greater of 8 and twice the number of vCPUs.
+  + `max_active_replication_origins` (DB cluster parameter group, Aurora PostgreSQL version 18 and higher only) – At least the number of databases in the DB cluster plus one. The default value is 20. Each subscription in the green environment uses one replication origin.
 
   To count the databases in the DB cluster, including the `rdsadmin` database, run the following query:
 
@@ -54,7 +55,7 @@ Before you create a blue/green deployment for an Aurora PostgreSQL DB cluster, m
   SELECT count(*) FROM pg_database WHERE datistemplate = false;
   ```
 
-  For example, if the query returns 7 (five user databases, `postgres`, and `rdsadmin`), set `max_replication_slots`, `max_wal_senders`, and `max_logical_replication_workers` to 8 or higher, and `max_worker_processes` to 9 or higher.
+  For example, if the query returns 7 (five user databases, `postgres`, and `rdsadmin`), set `max_replication_slots`, `max_wal_senders`, and `max_logical_replication_workers` to 8 or higher, and `max_worker_processes` to 9 or higher. For Aurora PostgreSQL version 18 and higher, also set `max_active_replication_origins` to 8 or higher.
 
   In addition, make sure that the `synchronous_commit` parameter is set to `on`.
 

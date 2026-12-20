@@ -6,11 +6,13 @@ Use the following statements at the routing endpoint of a database cluster group
 
 On Aurora MySQL, a mapping places a database or a table.
 
+On Aurora PostgreSQL, a mapping places a database, a schema, or a table.
+
 
 | Statement | What it does | 
 | --- | --- | 
-| [SELECT FROM dbclustergroup\_sys.data\_mappings](databaseclustergroups-sql-select-data-mappings.md) | Reads the mappings: which member cluster holds each database or table, under which router name, in which collocation. | 
-| [INSERT INTO dbclustergroup\_sys.data\_mappings](databaseclustergroups-sql-insert-data-mappings.md) | Adds mappings that place databases or tables on member clusters. | 
+| [SELECT FROM dbclustergroup\_sys.data\_mappings](databaseclustergroups-sql-select-data-mappings.md) | Reads the mappings: which member cluster holds each database or table (Aurora PostgreSQL: also each schema), under which router name, in which collocation. | 
+| [INSERT INTO dbclustergroup\_sys.data\_mappings](databaseclustergroups-sql-insert-data-mappings.md) | Adds mappings that place databases or tables on member clusters. On Aurora PostgreSQL, a mapping can also place a schema. | 
 | [UPDATE dbclustergroup\_sys.data\_mappings](databaseclustergroups-sql-update-data-mappings.md) | Changes the cluster name behind a router name, or repoints or renames a collocation. | 
 | [DELETE FROM dbclustergroup\_sys.data\_mappings](databaseclustergroups-sql-delete-data-mappings.md) | Removes a mapping. The object on the member cluster stays. | 
 

@@ -2,7 +2,7 @@
 
 # Create a database cluster group for Aurora
 
-In this step, you create a database cluster group for Aurora and check that it's available. Create the group before you add any cluster to it. You add member clusters in Step 2.
+In this step, you create a database cluster group for Aurora and check that it's available. Create the group before you add any cluster to it. You add member clusters in [Add member clusters](databaseclustergroups-gs-add-members.md).
 
 ## Creating the database cluster group for Aurora
 <a name="databaseclustergroups-creating"></a>
@@ -15,7 +15,7 @@ Routing is a setting on the group. You can enable routing when you create the gr
 
 Applications keep connecting directly until you point them at the routing endpoint.
 
-To create the group, call `CreateDBClusterGroup` (`aws rds create-db-cluster-group`). The engine value is `aurora-mysql` for Aurora MySQL. The routing endpoint listens on port 3306. You can't change the port. `describe-db-cluster-groups` returns it in `RoutingEndpointConfigurationInfo.Port`.
+To create the group, call `CreateDBClusterGroup` (`aws rds create-db-cluster-group`). The engine value is `aurora-mysql` for Aurora MySQL and `aurora-postgresql` for Aurora PostgreSQL. The routing endpoint listens on port 3306 for Aurora MySQL and on port 5432 for Aurora PostgreSQL. You can't change the port. `describe-db-cluster-groups` returns it in `RoutingEndpointConfigurationInfo.Port`.
 
 ------
 #### [ Console ]
@@ -34,7 +34,7 @@ To create the group, call `CreateDBClusterGroup` (`aws rds create-db-cluster-gro
 
 1. Choose the group, and on the **Member clusters** tab, verify that every cluster appears.
 
-The clusters that you add here join the group in place. For what changes when a cluster joins, see [Adding clusters that you already run](databaseclustergroups-gs-add-members.md#databaseclustergroups-gs-add-existing). If you add every cluster in this step, skip the add procedure in Step 2.
+The clusters that you add here join the group in place. At preview, a cluster joins only when it has no DB instances, because joining the group restarts a cluster's DB instances. Delete its DB instances first, and create them again after it joins. Aurora PostgreSQL: The console creates a cluster with a DB instance, so delete the DB instances of each cluster that you add here. To start from clusters that have no DB instances, use the AWS CLI to create them and add them in Step 2. For what changes when a cluster joins, see [Adding clusters that you already run](databaseclustergroups-gs-add-members.md#databaseclustergroups-gs-add-existing). If you add every cluster in this step, skip the add procedure in [Add member clusters](databaseclustergroups-gs-add-members.md).
 
 ------
 #### [ AWS CLI ]
@@ -43,7 +43,7 @@ The clusters that you add here join the group in place. For what changes when a 
 
 1. To enable routing at create time, put the administrator password in a JSON file that only you can read (mode 600). For example, create `group-admin-password.json` with the content `{"AdminUserPassword": "{{PASSWORD}}"}`.
 
-1. With the AWS CLI, run the following command. For {{ENGINE}}, use `aurora-mysql`.
+1. With the AWS CLI, run the following command. For {{ENGINE}}, use `aurora-mysql` for Aurora MySQL or `aurora-postgresql` for Aurora PostgreSQL.
 
    ```bash
    aws rds create-db-cluster-group --region {{REGION}} \
@@ -58,7 +58,7 @@ The clusters that you add here join the group in place. For what changes when a 
        --cli-input-json file://group-admin-password.json
    ```
 
-   When you enable routing, specify `VpcSubnetIds`. Give subnets in at least two Availability Zones of one VPC. If you leave out `VpcSecurityGroupIds` or `NetworkType`, the routing endpoint uses the default security group of the VPC and `IPV4`. The routing endpoint always listens on port 3306, and you can't change it. While routing is on, you can't change the subnets, the security groups, or the network type, so choose them before you run the command. For these settings, see [Network access](databaseclustergroups-network.md).
+   When you enable routing, specify `VpcSubnetIds`. Give subnets in at least two Availability Zones of one VPC, at most one subnet for each Availability Zone. Each subnet needs at least two free IP addresses. If you leave out `VpcSecurityGroupIds` or `NetworkType`, the routing endpoint uses the default security group of the VPC and `IPV4`. The routing endpoint always listens on port 3306 for Aurora MySQL and on port 5432 for Aurora PostgreSQL, and you can't change it. While routing is on, you can't change the subnets, the security groups, or the network type, so choose them before you run the command. For these settings, see [Network access](databaseclustergroups-network.md).
 
    To create the group without routing, leave out `--enable-routing`, `--admin-username`, `--routing-endpoint-configuration`, and `--cli-input-json`. If you pass `--routing-endpoint-configuration` without `--enable-routing`, the call fails with an `InvalidParameterCombination` error.
 
@@ -67,20 +67,18 @@ The clusters that you add here join the group in place. For what changes when a 
 ------
 #### [ Amazon RDS API ]
 
-Call `CreateDBClusterGroup` with `DBClusterGroupIdentifier` and `Engine`. To enable routing, also set `EnableRouting` to `true`, and set `AdminUsername`, `AdminUserPassword`, and `RoutingEndpointConfiguration` with at least `VpcSubnetIds`.
+Call `CreateDBClusterGroup` with `DBClusterGroupIdentifier` and `Engine`, which is `aurora-mysql` or `aurora-postgresql`. To enable routing, also set `EnableRouting` to `true`, and set `AdminUsername`, `AdminUserPassword`, and `RoutingEndpointConfiguration` with at least `VpcSubnetIds`.
 
 ------
 
 When you enable routing, the administrative router user name and password are required, and the call refuses them without routing. For the network parameters for routing, see [Routing endpoint networking](databaseclustergroups-network.md#databaseclustergroups-network-routing-endpoint).
-
-Then check the group.
 
 ------
 #### [ AWS CLI ]
 
 **To check the database cluster group for Aurora (AWS CLI)**
 
-1. With the AWS CLI, call `DescribeDBClusterGroups` (`aws rds describe-db-cluster-groups`). Repeat until `Status` reads `available`.
+1. With the AWS CLI, call `DescribeDBClusterGroups` (`aws rds describe-db-cluster-groups`). Repeat until `Status` reads `available`. If you enabled routing, also wait until `RoutingEndpointConfigurationInfo.Status` reads `available`.
 
    ```bash
    aws rds describe-db-cluster-groups --region {{REGION}} \

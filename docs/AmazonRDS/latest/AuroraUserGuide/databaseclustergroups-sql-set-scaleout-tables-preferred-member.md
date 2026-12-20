@@ -67,5 +67,5 @@ The statement can return the following errors. For all errors from the routing l
 <a name="databaseclustergroups-sql-set-scaleout-tables-preferred-member-related"></a>
 
 For more information, see the following:
-+ [SHOW CREATE SCALEOUT TABLE](databaseclustergroups-sql-show-create-scaleout-table.md)
++ [SHOW CREATE SCALEOUT TABLE and aurora\_get\_scaleout\_tabledef](databaseclustergroups-sql-show-create-scaleout-table.md)
 + [SET router\_cluster\_pin](databaseclustergroups-sql-set-router-cluster-pin.md)

@@ -25,7 +25,7 @@ The following table lists the API operations for database cluster groups for Aur
 | RestoreDBClusterGroupFromSnapshot, RestoreDBClusterGroupToPointInTime | Restore a whole group | 
 
 Some existing Amazon RDS operations also take a group:
-+ `CreateDBCluster` creates a cluster in a group.
++ With Aurora MySQL, `CreateDBCluster` creates a cluster in a group. With Aurora PostgreSQL, `CreateDBCluster` doesn't take a group. To add a DB cluster to a group, use `AddDBClusterToDBClusterGroup`.
 + `ModifyDBCluster` sets a member cluster's upgrade wave.
 + The tagging operations take the group's ARN.
 
@@ -54,7 +54,7 @@ Adding a cluster to a group also authorizes against both the group and the DB cl
 **Note**  
 Adding a cluster to a group uses `rds:AddDBClusterToDBClusterGroup`. Describing groups uses `rds:DescribeDBClusterGroups`. `CreateDBClusterGroup` and both group restores also need `rds:CreateDBClusterGroupAutomatedBackup` for the group's automated backup. This action has no API operation of its own.
 
-`CreateDBClusterGroup` supports the `rds:BackupRetentionPeriod` and `rds:DeletionProtection` condition keys, and the standard AWS tag condition keys. Neither kind of group restore sets the `rds:DatabaseName` condition key. Before you write a policy that denies by action name, check the action list in the Amazon RDS API reference. A policy with an incomplete list can deny an operation that you meant to allow.
+`CreateDBClusterGroup` supports the `rds:BackupRetentionPeriod` and `rds:DeletionProtection` condition keys, and the standard AWS tag condition keys. A policy that denies by a group's tag can take effect up to 5 minutes after the tag changes, because Amazon RDS caches tags for authorization. So don't rely on a tag that you just set to stop requests right away. Neither kind of group restore sets the `rds:DatabaseName` condition key. Before you write a policy that denies by action name, check the action list in the Amazon RDS API reference. A policy with an incomplete list can deny an operation that you meant to allow.
 
 A policy for a group works like a policy for any other Amazon RDS resource. The IAM console lists the AWS managed policies in your account. For the managed policies for Amazon RDS, see [AWS managed policies for Amazon RDS](rds-security-iam-awsmanpol.md).
 
@@ -75,15 +75,6 @@ For each member cluster, a point-in-time group restore checks `rds:RestoreDBClus
 <a name="databaseclustergroups-iam-db-auth"></a>
 
 Router users sign in with a password. IAM database authentication for router users isn't available at preview. You can't create or change a router user to use IAM database authentication at the routing endpoint. A direct connection to a member cluster uses that cluster's own sign-in methods, including IAM database authentication if you turned it on for the cluster.
-
-A `CREATE USER` or `ALTER USER` statement with `IDENTIFIED WITH AWSAuthenticationPlugin` fails with error 1396 (HY000) `Plugin 'AWSAuthenticationPlugin' is not a supported authentication plugin`.
-
-```sql
--- Not supported at the routing endpoint at preview. Returns error 1396.
-CREATE USER '{{APP_USER}}'@'%' IDENTIFIED WITH AWSAuthenticationPlugin AS 'RDS';
-```
-
-IAM database authentication isn't available for router users. To use IAM database authentication, connect directly to a member cluster. For how IAM database authentication works on a DB cluster, see [IAM database authentication ](UsingWithRDS.IAMDBAuth.md). For the authentication methods that router users support, see [Creating a router user](databaseclustergroups-router-users.md#databaseclustergroups-router-users-create).
 
 ## Protecting member clusters with IAM
 <a name="databaseclustergroups-iam-member-clusters"></a>

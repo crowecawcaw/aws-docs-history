@@ -2,12 +2,15 @@
 
 # Routing and data mapping errors
 
-The routing layer of a database cluster group for Aurora routes each statement by its data mappings and scaleout tables. Use the following table to find the cause of an error for a statement that the routing layer can't route, or for a write to `data_mappings`. For what to do about each error, see [Fixing routing and data mapping errors](databaseclustergroups-ts-routing.md#databaseclustergroups-ts-routing-error-fixes-routing). For causes and fixes by symptom, see [Troubleshooting routing and data mappings](databaseclustergroups-ts-routing.md).
+The routing layer of a database cluster group for Aurora routes each statement by its data mappings and scaleout tables. Use the following table to find the cause of an error for a statement that the routing layer can't route, or for a write to `data_mappings`. For the errors that a limit of the group's routing metadata returns, see [Group limit errors](#databaseclustergroups-capacity-errors). For what to do about each error, see [Fixing routing and data mapping errors](databaseclustergroups-ts-routing.md#databaseclustergroups-ts-routing-error-fixes-routing). For causes and fixes by symptom, see [Troubleshooting routing and data mappings](databaseclustergroups-ts-routing.md).
 
-A statement on `data_mappings` takes effect fully on its own, and a refused mapping write changes nothing. For when a mapping change reaches the routing layer, and what an open transaction does, see [Applying data mapping changes](databaseclustergroups-data-mappings.md#databaseclustergroups-when-a-data-mapping-change-takes-effect).
+A statement on `data_mappings` takes effect fully on its own, and a refused mapping write changes nothing. For when a mapping change reaches the routing layer, see [Applying data mapping changes](databaseclustergroups-data-mappings.md#databaseclustergroups-when-a-data-mapping-change-takes-effect). For Aurora MySQL, that topic also tells what an open transaction does. For Aurora PostgreSQL, a refusal outside a transaction block changes no session state. Inside a transaction block, before any statement reaches a member cluster, a refusal aborts the transaction. Later statements fail with `25P02` until you run `ROLLBACK`.
 
 ## Routing and data mapping error codes
 <a name="databaseclustergroups-routing-and-statement-errors"></a>
+
+------
+#### [ Aurora MySQL ]
 
 The following table lists the errors for routed statements first, and then the errors for writes to the data mappings. Each row gives the Aurora MySQL code. Aurora MySQL error `1235` means that the routing layer refused the statement and ran it on no member cluster. A write to `data_mappings` that the routing layer refuses returns error `1235`, an Aurora MySQL error number in the 64000–64099 range (SQLSTATE 42000), or another engine error, such as `1205` or `1227`. The table lists the code for each refusal. For the routing functions available, see [Routing functions](databaseclustergroups-scaleout-tables.md#databaseclustergroups-routing-function-availability).
 
@@ -54,7 +57,7 @@ The following table lists the errors for routed statements first, and then the e
 | 1235 (42000) | db\_cluster\_identifier is read-only | The routing layer fills in db\_cluster\_identifier from member\_cluster\_alias. A mapping write can't set it. | 
 | 1235 (42000) | Writes (INSERT/UPDATE/DELETE) on dbclustergroup\_sys.data\_mappings are not allowed inside a transaction (opened by BEGIN/START TRANSACTION or SET autocommit=0) | A mapping write ran inside a transaction. You can run a SELECT on the table inside a transaction. | 
 | 1235 (42000) | cannot remove data mapping '<db>.<table>': referenced by a scaleout table | The mapping backs a scaleout table. The routing layer keeps it until you drop that scaleout table. | 
-| 1205 (HY000) | Metadata for <object> '<name>' is being changed by another operation | Another operation, such as a data movement job on the collocation, holds the object's metadata. Retry after it ends. | 
+| 1205 (HY000) | Metadata for <object> '<name>' is being changed by another operation | Another operation, such as a data movement job on the collocation, holds the object's metadata. Retry after it ends. For a data movement job, retry after cleanup\_status reads Complete in move\_info. | 
 
 The routing layer refuses some statements itself. It passes others through to the member cluster, which returns its own error. The following table lists the cases where the member cluster, or the member cluster metadata, returns the error.
 
@@ -66,3 +69,116 @@ The routing layer refuses some statements itself. It passes others through to th
 | A duplicate key value on one member cluster | The member cluster's error, 1062 (23000) Duplicate entry '1' for key 'g.PRIMARY'. Uniqueness is checked only within one member cluster. | 
 | A foreign key whose parent table is on another member cluster | The member cluster's error, 1452 (23000) Cannot add or update a child row: a foreign key constraint fails …. The member cluster checks its own copy of the parent table, even though the parent row was visible through the routing endpoint on another member cluster. | 
 | A mapping change that affects a member cluster that the routing layer can't reach | 3168 (HY000) The database cluster group metadata is temporarily unavailable, when the member has no available writer and nothing is changed. 1105 (HY000) An internal error occurred while processing database cluster group metadata, when the member fails during the change, which is then rolled back. An UPDATE or DELETE affects the member cluster that the mapping names before the change. An INSERT of a new mapping never contacts a member cluster, so it doesn't return these errors. | 
+
+------
+#### [ Aurora PostgreSQL ]
+
+The following table lists the common errors that the routing layer raises, for routed statements first and then for writes to the data mappings. Each row gives the Aurora PostgreSQL SQLSTATE. SQLSTATE `0A000` means that the routing layer refused the statement and ran it on no member cluster. A refused write to `data_mappings` returns `0A000` or a SQLSTATE that names the cause, such as `42P17` or `55P03`. For more information about routing functions, see [Routing functions](databaseclustergroups-scaleout-tables.md#databaseclustergroups-routing-function-availability).
+
+
+| SQLSTATE | Message | Cause | 
+| --- | --- | --- | 
+| 0A000 | Statements across member clusters are not supported. Ensure the statement targets a single member cluster., or Queries across member clusters are not supported | One statement spans more than one member cluster. For example, an IN list on the routing key has values on more than one member cluster, or a LOCK names a scaleout table. See [Running queries](databaseclustergroups-queries.md). | 
+| 0A000 | UPDATE of routing key column '<column>' is not allowed | An UPDATE sets a routing key column. Delete the row, and insert it again with the new key. | 
+| 0A000 | transactions across member clusters are not supported | A statement in the transaction reaches a second member cluster. The rejection aborts the transaction. | 
+| 0A000 | A message that a statement can't reference both scaleout tables and tables placed by data mappings. The message then lists the tables of each kind. | One statement names a scaleout table and a mapped table. See [Scaleout tables](databaseclustergroups-scaleout-tables.md). | 
+| 0A000 | Cannot resolve routing target: insufficient routing information | The statement on a scaleout table has no routing key value. The routing layer doesn't compute a key from an operator or arithmetic, such as key = 6 % 4. A single cast of a literal, such as 2::int, routes. = ANY with an array that the routing layer can't read also gets this error: on most key types, an array string with a cast or an array bound as one parameter with a declared type. An empty array, a multi-dimensional array, or an array of more than 4,096 elements gets it too. For which arrays route, see [Statements that resolve to one member cluster](databaseclustergroups-scaleout-tables.md#databaseclustergroups-how-data-distribution-works). | 
+| 0A000 | calling nextval() with the object argument '<sequence>' is not supported. The message names the function that the statement calls (nextval, currval, or setval). <sequence> is the argument as the statement wrote it. | A statement that names no table calls nextval(), currval(), or setval() with the name of a user sequence. | 
+| 0A000 | Unsupported predicate value type for routing key. For a WHERE clause, the message is unsupported predicate value type for routing key. | The statement computes the routing key value with an expression, or the value is a bind parameter that the routing layer can't read. On an integer routing key, a chain of casts, or a cast of a decimal value to an integer, also gets this error. | 
+| 0A000 | A message that says that the operator isn't supported on the routing key. | A predicate on the routing key uses an operator that the routing layer can't route. COLLATE on a routing key in a query also gets 0A000. | 
+| 0A000 | A message that says that the range predicate can't be routed. | A range predicate on a COLUMN routing key isn't inside the range of one collocation. Range predicates route only with COLUMN, and only when one collocation's range contains the predicate. A range predicate on a MOD or HASH key also gets this error. | 
+| 0A000 | No collocation matched the evaluated routing function result | A SELECT, UPDATE, or DELETE on a scaleout table gives a routing key value that maps to no collocation of the routing function. An INSERT of such a row fails with 23514 instead. | 
+| 23514 | no collocation of table "<table>" found for row | An INSERT writes a row whose routing key value maps to no collocation of the routing function, for example a negative MOD remainder that VALUES IN doesn't list. A SELECT, UPDATE, or DELETE on such a key value fails with 0A000 instead. | 
+| 23514 | A check violation. | An INSERT into a scaleout table with a PREFIX routing function gives a key with fewer segments than the routing function's depth. The same key in a query predicate gets 0A000. | 
+| 0A000 | A message that says that no member cluster could be resolved for the query. | The routing layer can't resolve one member cluster for the statement, for example because the statement has no target. EXPLAIN of a statement without tables that the routing layer answers itself also gets this error. | 
+| 0A000 | This operation is not supported in query routing mode. Use the cluster endpoint directly or pin the session to a member cluster. | The routing layer doesn't run this operation in query routing mode, for example CALL or ALTER SYSTEM. A statement that the routing layer can't parse and that starts with a DDL keyword, such as ALTER, CREATE, or DROP, also gets this error. A statement that the routing layer can't parse gets 42601 instead when its second word is SCALEOUT, DBCLUSTERGROUP, USER, or ROLE, for example CREATE SCALEOUT TABLE or DROP ROLE. | 
+| 0A000 | statement type is not supported | The routing layer doesn't support this type of statement. EXPLAIN EXECUTE of a prepared statement that runs on more than one member cluster, or EXPLAIN of a query on a dbclustergroup\_sys table, also gets this error. See [Limitations](databaseclustergroups-limitations.md). | 
+| 0A000 | This statement type cannot be routed | The statement is COPY FROM STDIN into a scaleout table, a whole-table COPY TO STDOUT from a scaleout table, or MERGE on a scaleout table. | 
+| 0A000 | INSERT with a non-VALUES source is not supported for scaleout routing | An INSERT into a scaleout table takes its rows from a source other than VALUES. | 
+| 0A000 | COPY to/from a server-side file or PROGRAM is not supported; use COPY ... FROM STDIN or COPY ... TO STDOUT instead | The statement is a server-side COPY that reads or writes a file or runs a program. | 
+| 54001 | statement is nested too deeply | The statement nests too many expressions for the routing layer, for example, a WHERE clause with more than 500 OR terms. Use an IN list, or split the statement. | 
+| 0A000 | prepared statements with no routable table are not supported | A prepared statement names no mapped table and isn't one that the routing layer answers itself, so it resolves to no member cluster. Name a mapped table in the statement. | 
+| 0A000 | COPY FROM STDIN must be the last statement in the query | A simple query contains COPY ... FROM STDIN followed by another statement. Send COPY ... FROM STDIN as the last statement, or on its own. | 
+| 0A000 | qualified function calls are not supported for schema "<schema>" | A statement calls a schema-qualified function, and the schema has no schema-level data mapping. Call the function without its schema in a statement that reads a mapped table, pin the session, or use passthrough mode. | 
+| 0A000 | namespace '<database>.<schema>' does not participate in scaleout table '<name>' | A query on a scaleout table runs from a database or schema that the table doesn't use. | 
+| 0A000 | AND/OR are not supported in the WHERE clause on this table | A query on data\_mappings combines conditions with AND or OR. See [Data mapping statements](databaseclustergroups-sql-mappings.md). | 
+| 0A000 | IN lists are not supported; use tuple equality | A query on data\_mappings uses an IN list. | 
+| 0A000 | ORDER BY is not supported on this table | A query on data\_mappings uses ORDER BY. | 
+| 0A000 | querying <objects> across member clusters is not supported, or this query on <objects> across member clusters is not supported, followed by a reason. In a transaction block, the message is querying across member clusters inside a transaction is not supported. | A catalog read needs rows from more than one member cluster, and the routing layer can't combine them for this query. Or the read runs inside a transaction block. | 
+| 54000 | a query may hold at most 256 statements | One simple query holds more than 256 statements. | 
+| 26000 | prepared statement "<name>" does not exist. For the unnamed statement, the message is unnamed prepared statement does not exist. | An EXECUTE names a prepared statement that the session doesn't hold. The routing layer returns the error. | 
+| 26000 | binary statement <id> no longer names a scaleout table | A prepared statement names a table that is no longer a scaleout table. Prepare the statement again. | 
+| 42601 | syntax error, or empty query | The routing layer can't parse the statement, so it runs no part of it. Some valid Aurora PostgreSQL statements also get this error. Run them on a direct connection to the member cluster, or pin the session. | 
+| XX000 | an internal error occurred while processing database cluster group metadata | The routing layer has an internal error while it processes group metadata. | 
+| HV00N | member cluster is currently unavailable: no healthy endpoint | The member cluster that the statement routes to has no healthy endpoint, for example during patching. The session stays open. Retry the statement. | 
+| 08006 | A message that says that the member cluster isn't accepting new sessions, and to reconnect and retry. | The statement needs a new session on a member cluster, and the member cluster doesn't accept it. The connection ends. Reconnect and retry. When the member cluster is at its max\_connections, or the member cluster user is at its CONNECTION LIMIT, the statement gets the member cluster's own FATAL 53300 instead. | 
+| 08000 | Timed-out waiting to acquire database connection. | The routing layer timed out while it waited for a member cluster connection. For a statement sent with the simple query protocol, the session stays open. Retry the statement. For a statement sent with the extended query protocol, the connection closes. Reconnect and retry. | 
+| 57P03 | the database cluster group metadata is temporarily unavailable | The routing layer can't read routing metadata. Retry the statement. At sign-in, the error is FATAL, and its message says that routing metadata is unavailable. Retry the connection. Some metadata writes get 25006 with the same message instead. See [Architecture](databaseclustergroups-architecture.md). | 
+| 42P01 | relation "<schema>.<table>" does not exist. For an unqualified name that the routing layer looked up in several schemas, the message is relation "<table>" does not exist. | The schema has no data mapping, so the routing layer refuses the statement. Or the table doesn't exist on the member cluster. See [Data mappings](databaseclustergroups-data-mappings.md). | 
+| 3F000 | schema "<schema>" does not exist | A catalog read or a cast to an object identifier type, such as regclass, names a schema that has no data mapping. | 
+| 40001 | A message that the routing mappings of the transaction changed and that you must retry the transaction | A data mapping changed after the routing layer routed the statement. Outside a transaction block, the routing layer re-sends a simple-query statement up to 3 times before it returns this error. It doesn't re-send a statement sent with the extended query protocol. Inside a transaction block, roll back and retry the transaction. The session stays open. | 
+| 42501 | permission denied: must have role "DBCLUSTERGROUP\_METADATA\_READ\_ONLY" or "DBCLUSTERGROUP\_METADATA\_ADMIN" | The router user doesn't have a privilege that grants access to the group metadata. See [Router users](databaseclustergroups-router-users.md). | 
+| 42704 | member cluster "<alias>" doesn't exist | The member cluster alias doesn't exist in the group. | 
+| 0A000 | A message that starts with Invalid db\_cluster\_alias '<value>': and gives the naming rule. | An UPDATE on member\_cluster\_mappings renames an alias to a value that isn't a well-formed alias. | 
+| 2BP01 | member\_cluster\_alias cannot be changed on one data mapping because "<mapping>" belongs to collocation group "<collocation>" | An UPDATE on data\_mappings sets member\_cluster\_alias for one mapping without a new router\_collocation\_group. This applies whether or not a scaleout table uses the mapping. The hint gives the two ways to change the member cluster of the mapping. | 
+| 42P17 | database "<database>" is already mapped at a different level | A schema-level or table-level mapping is added under a database-level mapping, or the reverse. | 
+| 42P17 | A message that names the conflict. | The data mapping conflicts with another mapping. For example, the mapping names another member cluster for an existing collocation. An UPDATE that sets router\_collocation\_group and member\_cluster\_alias together can get this error. For the same SQLSTATE on scaleout tables and routing functions, see [Scaleout table and routing function errors](databaseclustergroups-errors-scaleout.md). | 
+| 0A000 | <column> is read-only | An INSERT or UPDATE on data\_mappings sets db\_cluster\_identifier. A WHERE clause on this column also gets 0A000. | 
+| 0A000 | Column list is required for INSERT, or Only VALUES clause is supported for INSERT | An INSERT on data\_mappings has no column list, or takes its rows from a source other than VALUES. | 
+| 0A000 | <VERB> is not supported on dbclustergroup\_sys.member\_cluster\_mappings | An INSERT or DELETE names member\_cluster\_mappings. You can change this table only with UPDATE. | 
+| 0A000 | cannot remove data mapping '<mapping>': referenced by a scaleout table | A DELETE names a data mapping that a scaleout table uses. From a session on a database other than postgres\_dbclustergroup, a DELETE without a WHERE clause fails the same way when a scaleout table uses one of that database's mappings. | 
+| 55P03 | metadata for <object> "<name>" is being changed by another operation, or database cluster group metadata is being changed by another operation. For a move statement, the message ends with Please try again later. | Another operation, such as a data movement job on the collocation, holds the metadata of the object. Retry after it ends. For a data movement job, retry after cleanup\_status reads Complete in move\_info. | 
+| 0A000 | Identifier name '<name>' is invalid: <reason> | A name in a data mapping statement isn't valid. The message names the rule. | 
+| 0A000 | Identifier name '<name>' is too long | A name is longer than 63 bytes. | 
+| 0A000 | Column '<column>' cannot be empty | A data mapping statement gives an empty string ('') for a name column. In an INSERT or a WHERE clause, '' in the schema and table columns means that the column isn't set. | 
+| 0A000 | A message that starts with Invalid db\_cluster\_alias '<alias>': | The member\_cluster\_alias value in an INSERT or UPDATE on data\_mappings is malformed, or it is longer than 63 characters. The message says db\_cluster\_alias, not member\_cluster\_alias. | 
+| 0A000 | A message that contains the text exceeds the per-request limit of 1000. | One INSERT on data\_mappings has more than 1,000 rows, or the WHERE clause of an UPDATE or DELETE matches more than 1,000 rows. The statement changes nothing. | 
+| 0A000 | A message that starts with Data mapping limit exceeded | An INSERT would take the group past 1,000,000 data mappings. The statement adds no row. | 
+
+The routing layer refuses some statements itself. It passes others through to the member cluster, which returns its own error. The following table lists the cases where the member cluster returns the error, and cases that depend on the member clusters.
+
+
+| Case | Error returned | 
+| --- | --- | 
+| A client\_encoding value other than UTF8 | 22023 from the routing layer. For the forms of this error, see [Supported character sets, encodings, and collations](databaseclustergroups-character-sets.md#databaseclustergroups-character-sets-supported). | 
+| A statement that a member cluster rejects, such as a duplicate key, a missing column, a deadlock, or a write to a generated column | The member cluster's own error, such as 23505, 42703, 40P01, or 428C9. The routing layer passes it to the client unchanged. | 
+| A data mapping that names a table that doesn't exist on the member cluster | The member cluster's 42P01 relation "<schema>.<table>" does not exist. | 
+| A mapping change that affects a member cluster that has no available writer | 57P03 with a general message. The routing layer refuses the whole statement, and nothing changes. A member cluster that you already removed from the group is skipped, so remove a stopped member cluster first, and then delete its mappings. | 
+
+------
+
+## Group limit errors
+<a name="databaseclustergroups-capacity-errors"></a>
+
+------
+#### [ Aurora MySQL ]
+
+When an operation reaches a limit of the group's routing metadata, the routing layer returns an error and rolls back the operation. A count or size limit in [Limitations and considerations for database cluster groups for Aurora](databaseclustergroups-limitations.md) returns error 1235 (42000), and the message names the limit. The error code doesn't separate a limit from an unsupported statement, so read the message. The following table describes the internal capacity error.
+
+------
+#### [ Aurora PostgreSQL ]
+
+When an operation reaches a limit of the group's routing metadata, the routing layer returns an error and rolls back the operation. The following table describes these errors.
+
+------
+
+------
+#### [ Aurora MySQL ]
+
+
+| Aurora MySQL code (SQLSTATE) | Message | Cause | 
+| --- | --- | --- | 
+| 3170 (HY000, ER\_CAPACITY\_EXCEEDED) | A metadata capacity limit was reached; the operation was rolled back | Internal metadata capacity ran out. The routing layer rolled back the operation. A member cluster reached its limit on recently changed routing metadata. The limit frees up as earlier changes age out, so wait and retry, or make fewer distinct changes. A pin to a member cluster that isn't accepting new sessions also returns error 3170, with a different message, as described in [Session and transaction errors](databaseclustergroups-errors-sessions.md). A move statement that reaches the limit returns error 1105, An internal error occurred while processing the statement., instead. | 
+
+------
+#### [ Aurora PostgreSQL ]
+
+
+| SQLSTATE | Message | Cause | 
+| --- | --- | --- | 
+| 53400 | A metadata capacity limit was reached; the operation was rolled back | A member cluster reached its limit on recently changed routing metadata. The routing layer rolled back the operation. The limit frees up as earlier changes age out, so wait and retry, or make fewer distinct changes. | 
+| 0A000 | A message that says that a limit is reached. | The statement goes past another routing metadata limit, for example 1,000 routing functions in a group. See [Limitations](databaseclustergroups-limitations.md). | 
+
+------
+
+Some routing metadata limits return their own error instead of the capacity error, which is error 3170 on Aurora MySQL and SQLSTATE `53400` on Aurora PostgreSQL. These limits cover the data mappings that one statement adds, changes, or removes. They also cover the data mappings, routing functions, and scaleout tables that a group holds, and the member tables of one scaleout table. For their values, see [Routing metadata and naming limits](databaseclustergroups-limitations.md#databaseclustergroups-limitations-routing-metadata-limits). A statement that goes past one of these limits fails and changes nothing. On Aurora MySQL, it returns error 1235. On Aurora PostgreSQL, it returns SQLSTATE `0A000`. The message names the limit, and on Aurora PostgreSQL it starts with a lowercase letter. For example, an `INSERT` of too many data mappings returns `put of 1001 entries exceeds the per-request limit of 1000; split the write into smaller requests`. An `UPDATE` whose `WHERE` clause matches too many rows returns `Replace of 1001 rows exceeds the per-request limit of 1000; narrow the filter or split the write into smaller requests`. A `DELETE` whose `WHERE` clause matches too many rows returns `Remove of 1001 rows exceeds the per-request limit of 1000; narrow the filter or split the write into smaller requests`. A `DELETE` without a `WHERE` clause doesn't fail at the limit. For more information about what it removes, see [DELETE FROM dbclustergroup\_sys.data\_mappings](databaseclustergroups-sql-delete-data-mappings.md).

@@ -21,7 +21,7 @@ A rebalance moves whole collocations. When you plan, keep the following in mind:
 
 **To rebalance member clusters**
 
-1. At the routing endpoint, read `dbclustergroup_sys.data_mappings`, and build a placement table (member cluster, collocations, objects) in your client. Add each collocation's size and statement time from the reads in [Identifying hot member clusters](databaseclustergroups-ts-uneven-load.md#databaseclustergroups-identify-heat).
+1. At the routing endpoint, read `dbclustergroup_sys.data_mappings`, and build a placement table (member cluster, collocations, objects) in your client. To identify hot member clusters, see [Identifying hot member clusters](databaseclustergroups-ts-uneven-load.md#databaseclustergroups-identify-heat).
 
 1. Decide what to move. If a member cluster's load is spread over several collocations, move some of them. If the load sits in one collocation or one key value, move its neighbors off instead. Prefer the smallest collocations that meet the goal, because they copy faster.
 
@@ -57,9 +57,9 @@ Adding a member cluster doesn't change any data by itself. You put data on it by
 
 1. In the AWS CLI or the console, add the member cluster. See [Adding and removing member clusters](databaseclustergroups-member-clusters.md).
 
-1. At the routing endpoint, wait until `dbclustergroup_sys.member_cluster_mappings` lists the new member cluster and a session pinned to it answers. Don't map or move anything onto it before then.
+1. At the routing endpoint, wait until `dbclustergroup_sys.member_cluster_mappings` lists the new member cluster and a session pinned to it answers. For Aurora PostgreSQL, pin the session with `'{{MEMBER_CLUSTER_ALIAS}}/{{DATABASE}}'`. Don't map or move anything onto it before then.
 
-1. For table mappings, on the new member cluster, through a direct connection or a pinned session, create the databases of the objects you move, under the same names.
+1. For table mappings, on the new member cluster, through a direct connection or a pinned session, create the databases of the objects you move, under the same names. For Aurora PostgreSQL, also create the schemas and the owner roles, and prepare for each type of data mapping that you move, as described in [Member cluster requirements for Aurora PostgreSQL](databaseclustergroups-move-considerations.md#databaseclustergroups-move-considerations-requirements-postgresql).
 
 1. Move collocations onto the new member cluster, one move for each collocation, as described in [Moving a collocation](databaseclustergroups-running-a-move.md).
 

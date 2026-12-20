@@ -14,6 +14,7 @@ By using Database Activity Streams, you can monitor near real-time streams of da
 + [Stopping a database activity stream](DBActivityStreams.Disabling.md)
 + [Monitoring database activity streams](DBActivityStreams.Monitoring.md)
 + [IAM policy examples for database activity streams](DBActivityStreams.ManagingAccess.md)
++ [Key policy for database activity streams](DBActivityStreams.KeyPolicy.md)
 
 ## Overview of Database Activity Streams
 <a name="DBActivityStreams.Overview"></a>

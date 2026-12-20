@@ -24,7 +24,7 @@ SELECT { * | {{column}} [, ...] }
 The statement takes the following parameters.
 
 {{column}}  
-A column of `move_info`, such as `job_id`, `status`, `phase`, `progress_details`, `errors`, or `warnings`. Select columns by name, rather than relying on their order or count.
+A column of `move_info`, such as `job_id`, `status`, `phase`, `progress_details`, `errors`, `warnings`, or `cleanup_status`. Select columns by name, rather than relying on their order or count.
 
 WHERE job\_id = '{{job\_id}}'  
 Optional. Returns the row of one job. `job_id` is the job ID that the move statement returned.
@@ -37,7 +37,7 @@ You can give only one filter. Without a `WHERE` clause, the query returns every 
 ## Where it runs and required privileges
 <a name="databaseclustergroups-sql-move-info-privileges"></a>
 
-Run the statement at the routing endpoint, in a session that isn't pinned. The table accepts a plain `SELECT` only.
+Run the statement at the routing endpoint, in a session that isn't pinned. The table accepts a plain `SELECT` only. For Aurora PostgreSQL, you can read it from any database that doesn't have a database-level mapping.
 
 Your router user needs the `dbclustergroup_metadata_read_only` privilege or the `dbclustergroup_move_admin` privilege to read `move_info`.
 
@@ -66,17 +66,22 @@ SELECT job_id, status, phase, progress_details, errors, warnings
 ## Errors
 <a name="databaseclustergroups-sql-move-info-errors"></a>
 
-The statement can return the following error. For the error text and other refusals, see [Routing and data mapping errors](databaseclustergroups-errors-routing.md).
+The statement can return the following errors. For the error text and other refusals, see [Routing and data mapping errors](databaseclustergroups-errors-routing.md).
 
 
-| Aurora MySQL | Meaning | 
-| --- | --- | 
-| [1235](databaseclustergroups-errors-routing.md) (42000) | ORDER BY is not supported on this table: the query sorts. Use a plain SELECT and sort in your client. | 
+| Aurora MySQL code (SQLSTATE) | Aurora PostgreSQL SQLSTATE | Meaning | 
+| --- | --- | --- | 
+| [1235](databaseclustergroups-errors-routing.md) (42000) | 0A000 | ORDER BY is not supported on this table: the query sorts. Use a plain SELECT and sort in your client. | 
+| – | 0A000 | Invalid filter: only one of job\_id or status may be provided: a tuple equality names both columns. A WHERE clause that joins the two with AND fails with AND/OR are not supported in the WHERE clause on this table. Give one filter. | 
+| – | 0A000 | Unknown status '{{value}}'. Valid: Running, Paused, Completed, Cancelled, Error: the status value isn't one of the listed values. | 
+| – | 0A000 | The WHERE clause names a column other than job\_id or status. The message names the column. Filter on job\_id or status. | 
+| – | 0A000 | Only SELECT is supported on dbclustergroup\_data\_movement.move\_info: the statement is an INSERT, UPDATE, or DELETE. | 
 
 ## Related statements
 <a name="databaseclustergroups-sql-move-info-related"></a>
 
 For more information, see the following:
 + [ALTER DBCLUSTERGROUP MOVE COLLOCATION](databaseclustergroups-sql-move-collocation.md)
-+ [ALTER DBCLUSTERGROUP CUTOVER JOB](databaseclustergroups-sql-switch-job.md)
++ [ALTER DBCLUSTERGROUP CUTOVER JOB](databaseclustergroups-sql-cutover-job.md)
 + [ALTER DBCLUSTERGROUP CANCEL JOB](databaseclustergroups-sql-cancel-job.md)
++ [move\_info](databaseclustergroups-sysviews-move-info.md)

@@ -165,7 +165,6 @@ The following table lists the `status_reason` values that a `FAILED` table can s
 | TARGET\_TABLE\_DELETED | The target table was deleted outside the integration. Resync the table. | 
 | TARGET\_TABLE\_IN\_USE | A table with the same name already exists in the target. This can happen when you recreate an integration. For more information, see [Recreating an integration](s3tables-integration.deleting.md#s3tables-integration.deleting.recreate). | 
 | DDL\_APPLY\_FAILED | Correct the schema change at the source, and then resync the table. | 
-| RESYNC\_PERMANENTLY\_REJECTED | Automatic resyncs kept failing. Fix the cause, and then resync the integration. | 
 | SOURCE\_ERROR\_UNRECOGNIZED | Check the source table and its status\_detail, and then resync the table. | 
 | INTERNAL\_ERROR | The failure was caused by an internal error, not by the table or its data. Contact AWS Support. | 
 

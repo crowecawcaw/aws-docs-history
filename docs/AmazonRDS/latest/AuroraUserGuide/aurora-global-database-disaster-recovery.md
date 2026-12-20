@@ -27,7 +27,7 @@
 +  **Switchover** – This operation was previously called "managed planned failover". Use this approach for controlled scenarios, such as operational maintenance and other planned operational procedures where all the Aurora clusters and other services they interact with are in a healthy state. Because this feature synchronizes secondary DB clusters with the primary before making any other changes, RPO is 0 (no data loss). To learn more, see [Performing switchovers for Amazon Aurora global databases](#aurora-global-database-disaster-recovery.managed-failover). 
 
 **Note**  
- Before you can perform a switchover or failover to a headless secondary Aurora DB cluster, you must add a DB instance to it. For more information about headless DB clusters, see [Creating a headless Aurora DB cluster in a secondary Region](aurora-global-database-attach.console.headless.md). 
+ To perform a switchover to a headless secondary Aurora DB cluster, you must first add a DB instance to it. With Aurora PostgreSQL, you can perform a managed failover to a headless secondary Aurora DB cluster without adding a DB instance first. In that case, you create a DB instance in the new primary cluster after the failover completes. With Aurora MySQL, you must add a DB instance to a headless secondary cluster before you can fail over to it. For more information, see [Failing over to a headless secondary cluster](#aurora-global-database-failover.managed-unplanned.headless). For more information about headless DB clusters, see [Creating a headless Aurora DB cluster in a secondary Region](aurora-global-database-attach.console.headless.md). 
 
 ## Performing switchovers for Amazon Aurora global databases
 <a name="aurora-global-database-disaster-recovery.managed-failover"></a>
@@ -155,7 +155,8 @@ aws rds --region {{region_of_primary}} ^
 To manage replication slots for Aurora PostgreSQL after performing a failover, see [Managing logical slots for Aurora PostgreSQL](AuroraPostgreSQL.Replication.Logical-monitoring.md#AuroraPostgreSQL.Replication.Logical.Configure.managing-logical-slots).
 
 **Note**  
- You can perform managed cross-Region failovers with Aurora Global Database only if the primary and secondary DB clusters have the same major and minor engine versions. Depending on the engine and engine versions, the patch levels might need to be identical or the patch levels can be different. For a list of engines and engine versions that allow these operations between primary and secondary clusters with different patch levels, see [Patch level compatibility for managed cross-Region switchovers and failovers](aurora-global-database-upgrade.md#aurora-global-database-upgrade.minor.incompatibility). Before you begin the failover, check the engine versions in your global cluster to make sure that they support managed cross-Region switchover, and upgrade them if needed. If your engine versions require identical patch levels but are running different patch levels, you can perform the failover manually by following the steps in [Performing manual failovers for Aurora global databases](#aurora-global-database-failover.manual-unplanned). 
+ With Aurora PostgreSQL, you can perform a managed cross-Region failover with Aurora Global Database to a secondary DB cluster that is running a different minor version or patch level than the primary cluster. After the failover completes, Aurora aligns the engine version of the other clusters in the global database with the new primary cluster. You can also perform a managed failover while a minor version upgrade or patch is in progress on your global database. For more information, see [Failing over during a minor version or patch upgrade](#aurora-global-database-failover.managed-unplanned.during-upgrade).   
+ With Aurora MySQL, you can perform managed cross-Region failovers with Aurora Global Database. To do this, the primary and secondary DB clusters must have the same major and minor engine versions. Depending on the engine and engine versions, the patch levels might need to be identical or the patch levels can be different. For a list of engines and engine versions that allow these operations between primary and secondary clusters with different patch levels, see [Patch level compatibility for managed cross-Region switchovers and failovers](aurora-global-database-upgrade.md#aurora-global-database-upgrade.minor.incompatibility). Before you begin the failover, check the engine versions in your global cluster to make sure that they support managed cross-Region switchover, and upgrade them if needed. If your engine versions require identical patch levels but are running different patch levels, you can perform the failover manually by following the steps in [Performing manual failovers for Aurora global databases](#aurora-global-database-failover.manual-unplanned). 
 
  Managed failover doesn't wait for data to synchronize between the chosen secondary Region and the current primary Region. Because Aurora Global Database replicates data asynchronously, it's possible that not all transactions replicated to the chosen secondary AWS Region before it's promoted to accept full read/write capabilities. 
 
@@ -258,6 +259,41 @@ aws rds --region {{region_of_selected_secondary}} ^
 <a name="aurora-global-database-disaster-recovery.managed-failover.api"></a>
 
  To perform a failover with Aurora Global Database, run the [FailoverGlobalCluster](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_FailoverGlobalCluster.html) API operation. 
+
+#### Failing over to a headless secondary cluster
+<a name="aurora-global-database-failover.managed-unplanned.headless"></a>
+
+ With Aurora PostgreSQL, you can perform a managed failover to a secondary cluster that has no DB instances, known as a *headless* secondary cluster, without first adding a DB instance to it. The failover completes, and the headless cluster becomes the new primary cluster. With Aurora MySQL, you must add a DB instance to a headless secondary cluster before you can fail over to it. For more information about headless secondary clusters, see [Creating a headless Aurora DB cluster in a secondary Region](aurora-global-database-attach.console.headless.md). 
+
+ To connect to the new primary cluster and write to it, you create a DB instance in it after the failover completes. Aurora doesn't create this instance for you. For more information about creating the first DB instance in a cluster, see [Creating a primary (writer) DB instance](Aurora.CreateInstance.md#aurora-create-writer). 
+
+ Until you create the first DB instance in the new primary cluster, Aurora can't rebuild the other clusters in the global database. Each of those secondary clusters shows a status of `resync-failed` and waits. When you create the first DB instance in the new primary cluster, the secondary clusters automatically resume their resynchronization. While they wait, the secondary clusters continue to serve reads of the data they already hold, so your applications can connect to the secondary Regions and read the current data there. 
+
+ While the new primary cluster has no DB instance, you can't add a new secondary Region to the global database. You can still delete the global database, and you can perform another failover to a different healthy secondary Region before you create the first DB instance in the new primary cluster. 
+
+ When a managed failover completes to a cluster that has no DB instances, Aurora generates [RDS-EVENT-0519](USER_Events.Messages.md#RDS-EVENT-0519), which notifies you that the new primary cluster has no instances and that you must create a DB instance to access your data. To learn more about DB cluster events, see [DB cluster events](USER_Events.Messages.md#USER_Events.Messages.cluster). 
+
+**Note**  
+ Failing over to a headless secondary cluster means that your application can't perform writes until the DB instance that you create in the new primary cluster is available. The time to create that instance adds to your recovery time. 
+
+#### Failing over during a minor version or patch upgrade
+<a name="aurora-global-database-failover.managed-unplanned.during-upgrade"></a>
+
+ With Aurora PostgreSQL, you can start a managed failover while a minor version upgrade or a patch is in progress on your global database. The failover takes precedence over the in-progress upgrade instead of waiting for it to finish. 
+
+ What happens to the in-progress upgrade depends on how far it has progressed on the target secondary cluster: 
+
+The upgrade can still be rolled back  
+ Aurora cancels the upgrade and rolls it back, then fails over with the cluster on the engine version it had before the upgrade. After the failover completes, you start the upgrade again if you still want it. 
+
+The upgrade is too far along to roll back  
+ The upgrade finishes, and then the failover completes with the cluster on the new engine version. 
+
+ A failover that you start during an upgrade can take longer than one that you start when no upgrade is running. The failover doesn't depend on the state of the old primary Region. The old primary Region can be unhealthy or unavailable without affecting the failover to the target cluster. 
+
+ After the failover completes, Aurora brings the other clusters in the global database to the engine version of the new primary cluster. Depending on the version that each cluster was running, this change can be an upgrade or a downgrade. 
+
+ When Aurora cancels an in-progress upgrade because of a failover, it generates [RDS-EVENT-0517](USER_Events.Messages.md#RDS-EVENT-0517). This event notifies you of the engine version that the cluster is now running. You can retry the upgrade when the global database is available. When Aurora changes a cluster's engine version to align it with the new primary cluster, it generates [RDS-EVENT-0518](USER_Events.Messages.md#RDS-EVENT-0518). To learn more about DB cluster events, see [DB cluster events](USER_Events.Messages.md#USER_Events.Messages.cluster). 
 
 ### Performing manual failovers for Aurora global databases
 <a name="aurora-global-database-failover.manual-unplanned"></a>

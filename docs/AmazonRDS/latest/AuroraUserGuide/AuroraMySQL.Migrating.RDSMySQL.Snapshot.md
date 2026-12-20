@@ -2,146 +2,78 @@
 
 # Migrating an RDS for MySQL snapshot to Aurora
 
-You can migrate a DB snapshot of an RDS for MySQL DB instance to create an Aurora MySQL DB cluster. The new Aurora MySQL DB cluster is populated with the data from the original RDS for MySQL DB instance. The DB snapshot must have been made from an Amazon RDS DB instance running a MySQL version that's compatible with Aurora MySQL.
+You can migrate a manual or automated DB snapshot of an RDS for MySQL DB instance to create an Aurora MySQL DB cluster with the same data. The snapshot must come from a DB instance that runs a MySQL version that's compatible with Aurora MySQL. The Aurora MySQL version that you migrate to must be compatible with the same or a higher MySQL version than your RDS for MySQL DB instance. To see the MySQL version that each Aurora MySQL version is compatible with, run the following command:
 
-You can migrate either a manual or automated DB snapshot. After the DB cluster is created, you can then create optional Aurora Replicas.
+```
+aws rds describe-db-engine-versions --engine aurora-mysql \
+    --query "DBEngineVersions[].[EngineVersion,DBEngineVersionDescription]" --output text
+```
+
+If no Aurora MySQL version supports the MySQL version of your DB instance yet, use a logical migration (see [Logical migration to Aurora MySQL by using MySQL Shell](AuroraMySQL.Migrating.Logical.md)). Stop writes on the source before you take the snapshot. To keep the source open for writes until you cut over, create an Aurora read replica instead. For more information, see [Migrating data from an RDS for MySQL DB instance to an Amazon Aurora MySQL DB cluster by using an Aurora read replica](AuroraMySQL.Migrating.RDSMySQL.Replica.md).
 
 **Note**  
-You can also migrate an RDS for MySQL DB instance to an Aurora MySQL DB cluster by creating an Aurora read replica of your source RDS for MySQL DB instance. For more information, see [Migrating data from an RDS for MySQL DB instance to an Amazon Aurora MySQL DB cluster by using an Aurora read replica](AuroraMySQL.Migrating.RDSMySQL.Replica.md).  
-You can't migrate to Aurora MySQL version 3.05 and higher from some older MySQL 8.0 versions, including 8.0.11, 8.0.13, and 8.0.15. We recommend that you upgrade to MySQL version 8.0.28 before migrating.
+You can't migrate to Aurora MySQL version 3.05 and higher from some older MySQL 8.0 versions, including 8.0.11, 8.0.13, and 8.0.15. We recommend that you upgrade to RDS for MySQL version 8.0.28 before you migrate.
 
-The general steps you must take are as follows:
+To migrate a DB snapshot, do the following:
 
-1. Determine the amount of space to provision for your Aurora MySQL DB cluster. For more information, see [How much space do I need?](#AuroraMySQL.Migrating.RDSMySQL.Space)
+1. Check how much space the migration needs, and convert tables that need extra space. See [Estimating how much space you need](#AuroraMySQL.Migrating.RDSMySQL.Space) and [Reducing the amount of space required to migrate data into Amazon Aurora MySQL](#AuroraMySQL.Migrating.RDSMySQL.PreImport).
 
-1. Use the console to create the snapshot in the AWS Region where the Amazon RDS MySQL instance is located. For information about creating a DB snapshot, see [Creating a DB snapshot](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateSnapshot.html).
+1. Create a DB snapshot of the DB instance. See [Creating a DB snapshot](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateSnapshot.html).
 
-1. If the DB snapshot is not in the same AWS Region as your DB cluster, use the Amazon RDS console to copy the DB snapshot to that AWS Region. For information about copying a DB snapshot, see [Copying a DB snapshot](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CopySnapshot.html).
+1. If the DB snapshot isn't in the AWS Region where you want the DB cluster, copy it to that Region. Amazon RDS limits each AWS account to one snapshot copy into each AWS Region at a time. See [Copying a DB snapshot](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CopySnapshot.html).
 
-1. Use the console to migrate the DB snapshot and create an Aurora MySQL DB cluster with the same databases as the original MySQL DB instance. 
+1. Migrate the DB snapshot to a new DB cluster. See [Migrating an RDS for MySQL DB snapshot to an Aurora MySQL DB cluster](#migrate-snapshot-ams-cluster).
 
-**Warning**  
-Amazon RDS limits each AWS account to one snapshot copy into each AWS Region at a time.
+1. After the DB cluster is available, add the reader instances that you need.
 
-## How much space do I need?
+## Estimating how much space you need
 <a name="AuroraMySQL.Migrating.RDSMySQL.Space"></a>
 
-When you migrate a snapshot of a MySQL DB instance into an Aurora MySQL DB cluster, Aurora uses an Amazon Elastic Block Store (Amazon EBS) volume to format the data from the snapshot before migrating it. In some cases, additional space is needed to format the data for migration.
-
-Tables that are not MyISAM tables and are not compressed can be up to 16 TB in size. If you have MyISAM tables, then Aurora must use additional space in the volume to convert the tables to be compatible with Aurora MySQL. If you have compressed tables, then Aurora must use additional space in the volume to expand these tables before storing them on the Aurora cluster volume. Because of this additional space requirement, you should ensure that none of the MyISAM and compressed tables being migrated from your MySQL DB instance exceeds 8 TB in size.
+When you migrate a snapshot of a MySQL DB instance, Aurora formats the data from the snapshot on an Amazon Elastic Block Store (Amazon EBS) volume before it migrates it. An uncompressed InnoDB table file can be up to 16 TiB. MyISAM tables and compressed tables need additional space on that volume, because Aurora converts or expands them before it stores them on the Aurora cluster volume. Make sure that no MyISAM or compressed table that you migrate is larger than 8 TiB, so that Aurora has room to rebuild it. To migrate a larger table, convert it on the DB instance first (see [Reducing the amount of space required to migrate data into Amazon Aurora MySQL](#AuroraMySQL.Migrating.RDSMySQL.PreImport)), or migrate logically (see [Logical migration to Aurora MySQL by using MySQL Shell](AuroraMySQL.Migrating.Logical.md)).
 
 ## Reducing the amount of space required to migrate data into Amazon Aurora MySQL
 <a name="AuroraMySQL.Migrating.RDSMySQL.PreImport"></a>
 
-You might want to modify your database schema prior to migrating it into Amazon Aurora. Such modification can be helpful in the following cases: 
-+ You want to speed up the migration process.
-+ You are unsure of how much space you need to provision.
-+ You have attempted to migrate your data and the migration has failed due to a lack of provisioned space.
-
-You can make the following changes to improve the process of migrating a database into Amazon Aurora.
+MyISAM tables and compressed tables need extra space and time during the migration. The same checks apply to every physical migration. For more information, see [Additional prechecks for physical migration](AuroraMySQL.Migrating.Prepare.md#AuroraMySQL.Migrating.Prepare.Physical). Converting them before you migrate speeds up the migration, helps when you aren't sure how much space you need, and lets a migration that failed for lack of space succeed when you retry it.
 
 **Important**  
-Be sure to perform these updates on a new DB instance restored from a snapshot of a production database, rather than on a production instance. You can then migrate the data from the snapshot of your new DB instance into your Aurora DB cluster to avoid any service interruptions on your production database.
+An `ALTER TABLE` conversion on the production DB instance can interrupt your production database. To avoid that, do one of the following:  
+Convert the tables on a new DB instance restored from a snapshot of your production database. Then migrate a snapshot of the new DB instance to your Aurora DB cluster.
+Convert the tables on the production DB instance with an online schema change tool, which keeps them available for reads and writes during the conversion.
 
 
-| Table type | Limitation or guideline | 
+**Table types to convert before you migrate**  
+
+| Table type | Guideline | 
 | --- | --- | 
-| MyISAM tables | Aurora MySQL supports InnoDB tables only. If you have MyISAM tables in your database, then those tables must be converted before being migrated into Aurora MySQL. The conversion process requires additional space for the MyISAM to InnoDB conversion during the migration procedure.<br />To reduce your chances of running out of space or to speed up the migration process, convert all of your MyISAM tables to InnoDB tables before migrating them. The size of the resulting InnoDB table is equivalent to the size required by Aurora MySQL for that table. To convert a MyISAM table to InnoDB, run the following command: <br />`alter table <schema>.<table_name> engine=innodb, algorithm=copy;`  | 
-| Compressed tables | Aurora MySQL doesn't support compressed tables (that is, tables created with `ROW_FORMAT=COMPRESSED`). <br />To reduce your chances of running out of space or to speed up the migration process, expand your compressed tables by setting `ROW_FORMAT` to `DEFAULT`, `COMPACT`, `DYNAMIC`, or `REDUNDANT`. For more information, see [InnoDB row formats](https://dev.mysql.com/doc/refman/8.0/en/innodb-row-format.html) in the MySQL documentation. | 
+| MyISAM tables | Aurora MySQL supports InnoDB tables only, so the migration converts MyISAM tables, which needs additional space. Convert them to InnoDB before you migrate. The resulting InnoDB table is the size that Aurora MySQL needs for that table. To convert a table, run the following command:<br />`ALTER TABLE {{schema}}.{{table_name}} ENGINE=InnoDB, ALGORITHM=COPY;` | 
+| Compressed tables | Aurora MySQL doesn't support compressed tables (tables created with `ROW_FORMAT=COMPRESSED`). Expand them by setting `ROW_FORMAT` to `DEFAULT`, `COMPACT`, `DYNAMIC`, or `REDUNDANT`, and set `KEY_BLOCK_SIZE=0` in the same statement, for example `ALTER TABLE {{db_name}}.{{table_name}} ROW_FORMAT=DYNAMIC KEY_BLOCK_SIZE=0`. Without `KEY_BLOCK_SIZE=0`, the statement fails with error 1478 when `innodb_strict_mode` is on (the default). For more information, see [InnoDB row formats](https://dev.mysql.com/doc/refman/8.4/en/innodb-row-format.html) in the MySQL documentation. | 
 
-You can use the following SQL script on your existing MySQL DB instance to list the tables in your database that are MyISAM tables or compressed tables.
+For the online schema change tools and their requirements, see [Additional prechecks for physical migration](AuroraMySQL.Migrating.Prepare.md#AuroraMySQL.Migrating.Prepare.Physical). For the ways to rebuild a table, see [Rebuilding or Repairing Tables or Indexes](https://dev.mysql.com/doc/refman/8.4/en/rebuilding-tables.html) in the *MySQL Reference Manual*.
 
-```sql
--- This script examines a MySQL database for conditions that block
--- migrating the database into Amazon Aurora.
--- It needs to be run from an account that has read permission for the
--- INFORMATION_SCHEMA database.
-
--- Verify that this is a supported version of MySQL.
-
-select msg as `==> Checking current version of MySQL.`
-from
-  (
-  select
-    'This script should be run on MySQL version 5.6 or higher. ' +
-    'Earlier versions are not supported.' as msg,
-    cast(substring_index(version(), '.', 1) as unsigned) * 100 +
-      cast(substring_index(substring_index(version(), '.', 2), '.', -1)
-      as unsigned)
-    as major_minor
-  ) as T
-where major_minor <> 506;
-
-
--- List MyISAM and compressed tables. Include the table size.
-
-select concat(TABLE_SCHEMA, '.', TABLE_NAME) as `==> MyISAM or Compressed Tables`,
-round(((data_length + index_length) / 1024 / 1024), 2) "Approx size (MB)"
-from INFORMATION_SCHEMA.TABLES
-where
-  ENGINE <> 'InnoDB'
-  and
-  (
-    -- User tables
-    TABLE_SCHEMA not in ('mysql', 'performance_schema',
-                         'information_schema')
-    or
-    -- Non-standard system tables
-    (
-      TABLE_SCHEMA = 'mysql' and TABLE_NAME not in
-        (
-          'columns_priv', 'db', 'event', 'func', 'general_log',
-          'help_category', 'help_keyword', 'help_relation',
-          'help_topic', 'host', 'ndb_binlog_index', 'plugin',
-          'proc', 'procs_priv', 'proxies_priv', 'servers', 'slow_log',
-          'tables_priv', 'time_zone', 'time_zone_leap_second',
-          'time_zone_name', 'time_zone_transition',
-          'time_zone_transition_type', 'user'
-        )
-    )
-  )
-  or
-  (
-    -- Compressed tables
-       ROW_FORMAT = 'Compressed'
-  );
-```
-
-The script produces output similar to the output in the following example. The example shows two tables that must be converted from MyISAM to InnoDB. The output also includes the approximate size of each table in megabytes (MB). 
-
-```
-+---------------------------------+------------------+
-| ==> MyISAM or Compressed Tables | Approx size (MB) |
-+---------------------------------+------------------+
-| test.name_table                 |          2102.25 |
-| test.my_table                   |            65.25 |
-+---------------------------------+------------------+
-2 rows in set (0.01 sec)
-```
+To list these tables, run the query in [Additional prechecks for physical migration](AuroraMySQL.Migrating.Prepare.md#AuroraMySQL.Migrating.Prepare.Physical) on the DB instance. For the other checks to run before you migrate, see [Prechecks for all migrations](AuroraMySQL.Migrating.Prepare.md#AuroraMySQL.Migrating.Prepare.Checks).
 
 ## Migrating an RDS for MySQL DB snapshot to an Aurora MySQL DB cluster
 <a name="migrate-snapshot-ams-cluster"></a>
 
-You can migrate a DB snapshot of an RDS for MySQL DB instance to create an Aurora MySQL DB cluster using the AWS Management Console or the AWS CLI. The new Aurora MySQL DB cluster is populated with the data from the original RDS for MySQL DB instance. For information about creating a DB snapshot, see [Creating a DB snapshot](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CreateSnapshot.html).
-
-If the DB snapshot is not in the AWS Region where you want to locate your data, copy the DB snapshot to that AWS Region. For information about copying a DB snapshot, see [Copying a DB snapshot](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_CopySnapshot.html).
+You can migrate the DB snapshot by using the AWS Management Console or the AWS CLI.
 
 ### Console
 <a name="AuroraMySQL.Migrating.RDSMySQL.Import.Console"></a>
 
-When you migrate the DB snapshot by using the AWS Management Console, the console takes the actions necessary to create only the DB cluster.
+When you migrate the DB snapshot by using the AWS Management Console, the console creates the DB cluster and its primary (writer) instance.
 
-You can also choose for your new Aurora MySQL DB cluster to be encrypted at rest using an AWS KMS key.
+You can also choose to encrypt your new Aurora MySQL DB cluster at rest with an AWS KMS key.
 
 **To migrate a MySQL DB snapshot by using the AWS Management Console**
 
 1. Sign in to the AWS Management Console and open the Amazon RDS console at [https://console.aws.amazon.com/rds/](https://console.aws.amazon.com/rds/).
 
-1. Either start the migration from the MySQL DB instance or from the snapshot:
+1. Start the migration from either the MySQL DB instance or the snapshot:
 
    To start the migration from the DB instance:
 
-   1. In the navigation pane, choose **Databases**, and then select the MySQL DB instance.
+   1. In the navigation pane, choose **Databases**, and then choose the MySQL DB instance.
 
    1. For **Actions**, choose **Migrate latest snapshot**.
 
@@ -156,93 +88,74 @@ You can also choose for your new Aurora MySQL DB cluster to be encrypted at rest
    The **Migrate Database** page appears.
 
 1. Set the following values on the **Migrate Database** page:
-   + **Migrate to DB Engine**: Select `aurora`.
-   + **DB Engine Version**: Select the DB engine version for the Aurora MySQL DB cluster.
-   + **DB Instance Class**: Select a DB instance class that has the required storage and capacity for your database, for example `db.r3.large`. Aurora cluster volumes automatically grow as the amount of data in your database increases. An Aurora cluster volume can grow to 256 tebibytes (TiB), depending on the engine version. For the maximum size for each engine version, see [Amazon Aurora size limits](CHAP_Limits.md#RDS_Limits.FileSize.Aurora). Because storage grows automatically, choose a DB instance class that meets your current storage requirements. For more information, see [Overview of Amazon Aurora storage](Aurora.Overview.StorageReliability.md#Aurora.Overview.Storage).
-   + **DB Instance Identifier**: Type a name for the DB cluster that is unique for your account in the AWS Region you selected. This identifier is used in the endpoint addresses for the instances in your DB cluster. You might choose to add some intelligence to the name, such as including the AWS Region and DB engine you selected, for example **aurora-cluster1**.
+   + **Migrate to DB Engine**: Choose `aurora`.
+   + **DB Engine Version**: Choose the DB engine version for the Aurora MySQL DB cluster.
+   + **DB Instance Class**: Choose a DB instance class that has the required storage and capacity for your database, for example `db.r6g.large`. Aurora cluster volumes automatically grow as the amount of data in your database increases. An Aurora cluster volume can grow to 256 tebibytes (TiB), depending on the engine version. For the maximum size for each engine version, see [Amazon Aurora size limits](CHAP_Limits.md#RDS_Limits.FileSize.Aurora). Because storage grows automatically, choose a DB instance class that meets your current storage requirements. For more information, see [Overview of Amazon Aurora storage](Aurora.Overview.StorageReliability.md#Aurora.Overview.Storage).
+   + **DB Instance Identifier**: Enter a name for the DB cluster that is unique for your account in the AWS Region that you chose. Aurora uses this identifier in the endpoint addresses for the instances in your DB cluster. You can include useful information in the name, such as the AWS Region and DB engine that you chose, for example **aurora-cluster1**.
 
      The DB instance identifier has the following constraints:
      + It must contain from 1 to 63 alphanumeric characters or hyphens.
      + Its first character must be a letter.
-     + It cannot end with a hyphen or contain two consecutive hyphens.
-     + It must be unique for all DB instances per AWS account, per AWS Region.
-   + **Virtual Private Cloud (VPC)**: If you have an existing VPC, then you can use that VPC with your Aurora MySQL DB cluster by selecting your VPC identifier, for example `vpc-a464d1c1`. For information on creating a VPC, see [Tutorial: Create a VPC for use with a DB cluster (IPv4 only)](CHAP_Tutorials.WebServerDB.CreateVPC.md).
+     + It can't end with a hyphen or contain two consecutive hyphens.
+     + It must be unique for all DB instances for each AWS account, for each AWS Region.
+   + **Virtual Private Cloud (VPC)**: To use an existing VPC with your Aurora MySQL DB cluster, choose its VPC identifier, for example `vpc-a464d1c1`. For information about creating a VPC, see [Tutorial: Create a VPC for use with a DB cluster (IPv4 only)](CHAP_Tutorials.WebServerDB.CreateVPC.md).
 
-     Otherwise, you can choose to have Aurora create a VPC for you by selecting **Create a new VPC**. 
-   + **DB subnet group**: If you have an existing subnet group, then you can use that subnet group with your Aurora MySQL DB cluster by selecting your subnet group identifier, for example `gs-subnet-group1`.
+     Otherwise, to have Aurora create a VPC for you, choose **Create a new VPC**.
+   + **DB subnet group**: To use an existing subnet group with your Aurora MySQL DB cluster, choose its subnet group identifier, for example `gs-subnet-group1`.
 
-     Otherwise, you can choose to have Aurora create a subnet group for you by selecting **Create a new subnet group**. 
-   + **Public accessibility**: Select **No** to specify that instances in your DB cluster can only be accessed by resources inside of your VPC. Select **Yes** to specify that instances in your DB cluster can be accessed by resources on the public network. The default is **Yes**.
+     Otherwise, to have Aurora create a subnet group for you, choose **Create a new subnet group**.
+   + **Public accessibility**: Choose **No** so that only resources inside your VPC can access the instances in your DB cluster. Choose **Yes** so that resources on the public network can access the instances in your DB cluster. The default is **Yes**.
 **Note**  
-Your production DB cluster might not need to be in a public subnet, because only your application servers require access to your DB cluster. If your DB cluster doesn't need to be in a public subnet, set **Publicly Accessible** to **No**.
-   + **Availability Zone**: Select the Availability Zone to host the primary instance for your Aurora MySQL DB cluster. To have Aurora select an Availability Zone for you, select **No Preference**.
-   + **Database Port**: Type the default port to be used when connecting to instances in the Aurora MySQL DB cluster. The default is `3306`.
+Your production DB cluster might not need to be in a public subnet, because only your application servers require access to your DB cluster. If your DB cluster doesn't need to be in a public subnet, set **Public accessibility** to **No**.
+   + **Availability Zone**: Choose the Availability Zone to host the primary instance for your Aurora MySQL DB cluster. To have Aurora choose an Availability Zone for you, choose **No Preference**.
+   + **Database Port**: Enter the default port to use for connections to instances in the Aurora MySQL DB cluster. The default is `3306`.
 **Note**  
 You might be behind a corporate firewall that doesn't allow access to default ports such as the MySQL default port, 3306. In this case, provide a port value that your corporate firewall allows. Remember that port value later when you connect to the Aurora MySQL DB cluster.
-   + **Encryption**: Choose **Enable Encryption** for your new Aurora MySQL DB cluster to be encrypted at rest. If you choose **Enable Encryption**, you must choose a KMS key as the **AWS KMS key** value.
+   + **Encryption**: To encrypt your new Aurora MySQL DB cluster at rest, choose **Enable Encryption**. If you choose **Enable Encryption**, you must choose a KMS key as the **AWS KMS key** value.
 
-     If your DB snapshot isn't encrypted, specify an encryption key to have your DB cluster encrypted at rest.
+     If your DB snapshot isn't encrypted, specify an encryption key to encrypt your DB cluster at rest.
 
-     If your DB snapshot is encrypted, specify an encryption key to have your DB cluster encrypted at rest using the specified encryption key. You can specify the encryption key used by the DB snapshot or a different key. You can't create an unencrypted DB cluster from an encrypted DB snapshot.
+     If your DB snapshot is encrypted, specify an encryption key to encrypt your DB cluster at rest with that key. You can specify the encryption key that the DB snapshot uses or a different key. You can't create an unencrypted DB cluster from an encrypted DB snapshot.
    + **Auto Minor Version Upgrade**: This setting doesn't apply to Aurora MySQL DB clusters.
 
      For more information about engine updates for Aurora MySQL, see [Database engine updates for Amazon Aurora MySQL](AuroraMySQL.Updates.md).
 
 1. Choose **Migrate** to migrate your DB snapshot. 
 
-1. Choose **Instances**, and then choose the arrow icon to show the DB cluster details and monitor the progress of the migration. On the details page, you can find the cluster endpoint used to connect to the primary instance of the DB cluster. For more information on connecting to an Aurora MySQL DB cluster, see [Connecting to an Amazon Aurora DB cluster](Aurora.Connecting.md). 
+1. In the navigation pane, choose **Databases**, and then choose the new DB cluster to view its details and monitor the progress of the migration. On the details page, you can find the cluster endpoint used to connect to the primary instance of the DB cluster. For more information about connecting to an Aurora MySQL DB cluster, see [Connecting to an Amazon Aurora DB cluster](Aurora.Connecting.md). 
 
 ### AWS CLI
 <a name="USER_ImportAuroraCluster.CLI"></a>
 
 You can create an Aurora DB cluster from a DB snapshot of an RDS for MySQL DB instance by using the [`restore-db-cluster-from-snapshot`](https://docs.aws.amazon.com/cli/latest/reference/rds/restore-db-cluster-from-snapshot.html) command with the following parameters:
 + `--db-cluster-identifier` – The name of the DB cluster to create.
-+ `--engine aurora-mysql` – For a MySQL 5.7–compatible or 8.0–compatible DB cluster.
++ `--engine aurora-mysql` – The engine for an Aurora MySQL DB cluster.
++ `--engine-version` – The Aurora MySQL version. Choose a version that's compatible with the same or a later MySQL version than the source DB instance. If you leave this out, Aurora uses the default version for the AWS Region, which can be older than the source, and the restore fails.
 + `--kms-key-id` – The AWS KMS key to optionally encrypt the DB cluster with, depending on whether your DB snapshot is encrypted.
-  + If your DB snapshot isn't encrypted, specify an encryption key to have your DB cluster encrypted at rest. Otherwise, your DB cluster isn't encrypted.
-  + If your DB snapshot is encrypted, specify an encryption key to have your DB cluster encrypted at rest using the specified encryption key. Otherwise, your DB cluster is encrypted at rest using the encryption key for the DB snapshot.
+  + If your DB snapshot isn't encrypted, specify an encryption key to encrypt your DB cluster at rest. Otherwise, your DB cluster isn't encrypted.
+  + If your DB snapshot is encrypted, specify an encryption key to encrypt your DB cluster at rest with that key. Otherwise, Aurora encrypts your DB cluster at rest with the encryption key for the DB snapshot.
 **Note**  
 You can't create an unencrypted DB cluster from an encrypted DB snapshot.
 + `--snapshot-identifier` – The Amazon Resource Name (ARN) of the DB snapshot to migrate. For more information about Amazon RDS ARNs, see [Amazon Relational Database Service (Amazon RDS)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html#arn-syntax-rds).
 
-When you migrate the DB snapshot by using the `RestoreDBClusterFromSnapshot` command, the command creates both the DB cluster and the primary instance.
+The `restore-db-cluster-from-snapshot` command creates the DB cluster but not its primary (writer) instance. After the DB cluster is available, create the primary instance with the [`create-db-instance`](https://docs.aws.amazon.com/cli/latest/reference/rds/create-db-instance.html) command, and include the DB cluster name as the `--db-cluster-identifier` value. Until the primary instance exists, the DB cluster endpoints stay in the `creating` status.
 
-In this example, you create a MySQL 5.7–compatible DB cluster named {{mydbcluster}} from a DB snapshot with an ARN set to {{mydbsnapshotARN}}.
+In this example, you create an Aurora MySQL DB cluster named {{mydbcluster}} from a DB snapshot with an ARN set to {{mydbsnapshotARN}}.
 
 For Linux, macOS, or Unix:
 
 ```
 aws rds restore-db-cluster-from-snapshot \
-    --db-cluster-identifier {{mydbcluster}} \
-    --snapshot-identifier {{mydbsnapshotARN}} \
-    --engine aurora-mysql
+--db-cluster-identifier {{mydbcluster}} \
+--snapshot-identifier {{mydbsnapshotARN}} \
+--engine aurora-mysql --engine-version {{8.0.mysql_aurora.3.14.0}}
 ```
 
 For Windows:
 
 ```
 aws rds restore-db-cluster-from-snapshot ^
-    --db-cluster-identifier {{mydbcluster}} ^
-    --snapshot-identifier {{mydbsnapshotARN}} ^
-    --engine aurora-mysql
-```
-
-In this example, you create a MySQL 5.7–compatible DB cluster named {{mydbcluster}} from a DB snapshot with an ARN set to {{mydbsnapshotARN}}.
-
-For Linux, macOS, or Unix:
-
-```
-aws rds restore-db-cluster-from-snapshot \
-    --db-cluster-identifier {{mydbcluster}} \
-    --snapshot-identifier {{mydbsnapshotARN}} \
-    --engine aurora-mysql
-```
-
-For Windows:
-
-```
-aws rds restore-db-cluster-from-snapshot ^
-    --db-cluster-identifier {{mydbcluster}} ^
-    --snapshot-identifier {{mydbsnapshotARN}} ^
-    --engine aurora-mysql
+--db-cluster-identifier {{mydbcluster}} ^
+--snapshot-identifier {{mydbsnapshotARN}} ^
+--engine aurora-mysql --engine-version {{8.0.mysql_aurora.3.14.0}}
 ```

@@ -4,7 +4,7 @@
 
 Upgrading an Aurora global database follows the same procedures as upgrading Aurora DB clusters. However, following are some important differences to take note of before you start the process.
 
-We recommend that you upgrade the primary and secondary DB clusters to the same version. You can only perform a managed cross-Region database failover on an Aurora global database if the primary and secondary DB clusters have the same major, minor, and patch level engine versions. However, the patch levels can be different, depending on the minor engine version. For more information, see [Patch level compatibility for managed cross-Region switchovers and failovers](#aurora-global-database-upgrade.minor.incompatibility).
+We recommend that you upgrade the primary and secondary DB clusters to the same version. With Aurora PostgreSQL, you can perform a managed cross-Region failover on an Aurora global database even when the primary and secondary DB clusters are running different minor versions or patch levels. You can also perform a failover while a minor version or patch upgrade is in progress. After the failover, Aurora aligns the other clusters in the global database with the engine version of the new primary cluster. For more information, see [Failing over during a minor version or patch upgrade](aurora-global-database-disaster-recovery.md#aurora-global-database-failover.managed-unplanned.during-upgrade). For managed cross-Region switchovers, the primary and secondary DB clusters must have the same major and minor engine versions. For more information, see [Patch level compatibility for managed cross-Region switchovers and failovers](#aurora-global-database-upgrade.minor.incompatibility).
 
 ## Major version upgrades
 <a name="aurora-global-database-upgrade.major"></a>
@@ -73,6 +73,8 @@ When planning a minor version upgrade for your global database, consider the fol
 + The managed capability is supported only for Aurora PostgreSQL global clusters.
 
  You can upgrade each cluster in your global cluster topology individually. If you choose this approach, upgrade all secondary clusters before upgrading the primary cluster. When upgrading, ensure your primary and secondary DB clusters are upgraded to the same minor version and patch level. To update the patch level, apply all pending maintenance actions on the secondary cluster. To learn how to upgrade an Aurora PostgreSQL global database to a higher minor version, see [How to perform minor version upgrades and apply patches](USER_UpgradeDBInstance.PostgreSQL.MinorUpgrade.md#USER_UpgradeDBInstance.PostgreSQL.Minor).
+
+With Aurora PostgreSQL, you can perform a managed failover while a minor version upgrade or patch is in progress on your global database. For more information about what happens to the in-progress upgrade, see [Failing over during a minor version or patch upgrade](aurora-global-database-disaster-recovery.md#aurora-global-database-failover.managed-unplanned.during-upgrade).
 
 ### Minor version upgrades for Aurora MySQL global database
 <a name="aurora-global-database-upgrade.minor.mysql"></a>

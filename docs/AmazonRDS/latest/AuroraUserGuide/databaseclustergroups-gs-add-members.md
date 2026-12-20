@@ -2,7 +2,7 @@
 
 # Add member clusters
 
-In this step, you add your Aurora DB clusters to the database cluster group for Aurora as member clusters. Adding a cluster copies no data and doesn't change its endpoints, so its own endpoints keep working. From then on, the group coordinates upgrades in waves, backups and point-in-time restore, and monitoring across its member clusters.
+In this step, you add your Aurora DB clusters to the database cluster group for Aurora as member clusters. Adding a cluster copies no data and doesn't change its endpoints, so its own endpoints keep working. From then on, the group coordinates upgrades in waves, backups and point-in-time restore, and monitoring across its member clusters. A cluster joins only when it has no DB instances, as described in [Adding clusters that you already run](#databaseclustergroups-gs-add-existing).
 
 **Topics**
 + [Choosing your starting point](#databaseclustergroups-adopting)
@@ -21,19 +21,19 @@ You can add Aurora DB clusters that you already run, new clusters, or both. Use 
 | Upgrade, back up, restore, and monitor the clusters that you run today from one group, with no change to how applications connect | [Adding clusters that you already run](#databaseclustergroups-gs-add-existing) | 
 | Create new clusters for the group | [Adding new clusters](#databaseclustergroups-gs-create-new) | 
 | Add the cluster of a packaged application whose schema and SQL you don't own | [Packaged applications](databaseclustergroups-mapping-levels.md#databaseclustergroups-mapping-levels-packaged-applications) | 
-| Manage several clusters that your application or a proxy already splits data across | [Adding clusters that you already run](#databaseclustergroups-gs-add-existing), then [Describing existing data partitions with data mappings](databaseclustergroups-existing-split.md) in Step 4 | 
+| Manage several clusters that your application or a proxy already splits data across | [Adding clusters that you already run](#databaseclustergroups-gs-add-existing), then [Describing existing data partitions with data mappings](databaseclustergroups-existing-split.md) | 
 
-Every member cluster stays directly reachable through its own endpoints. If you enable routing in Step 4, you choose for each application whether it uses the routing endpoint.
+Every member cluster stays directly reachable through its own endpoints. If you enable routing in [Enable routing and add data mappings](databaseclustergroups-gs-routing.md), you choose for each application whether it uses the routing endpoint.
 
 ## Adding new clusters
 <a name="databaseclustergroups-gs-create-new"></a>
 
 To create each cluster, follow [Creating an Amazon Aurora DB cluster](Aurora.CreateInstance.md). For the group, each new cluster needs the following:
-+ The same AWS account and AWS Region as the group, the group's engine, and a supported engine version. For supported versions, see [Limitations and considerations for database cluster groups for Aurora](databaseclustergroups-limitations.md).
-+ On Aurora MySQL version 8.4.900, create the cluster without DB instances and add its writer after the cluster joins the group. Member clusters can use provisioned or Aurora Serverless v2 DB instances; an Aurora Serverless v2 minimum capacity of 0 isn't supported.
++ The same AWS account and AWS Region as the group, the group's engine, and a supported engine version: `8.4.mysql_aurora.8.4.900` for Aurora MySQL, or version 19.0 for Aurora PostgreSQL. The cluster doesn't need to be in the group's VPC. For supported versions, see [Limitations and considerations for database cluster groups for Aurora](databaseclustergroups-limitations.md).
++ Member clusters can use provisioned or Aurora Serverless v2 DB instances; an Aurora Serverless v2 minimum capacity of 0 isn't supported. Create the cluster without DB instances, and add its writer after the cluster joins the group. At preview, a cluster joins and leaves a group only when it has no DB instances, as described in [General limitations](databaseclustergroups-limitations.md#databaseclustergroups-limitations-general).
 
 **Note**  
-Add a cluster to the group before you create its DB instances. On Aurora MySQL version 8.4.900, if you create a DB instance before the cluster joins the group, the request fails with an `InvalidDBClusterStateFault` error.
+Add a cluster to the group before you create its DB instances.
 
 ------
 #### [ Aurora MySQL ]
@@ -49,15 +49,34 @@ aws rds create-db-cluster --db-cluster-identifier {{sample-cluster}} \
 ```
 
 ------
+#### [ Aurora PostgreSQL ]
+
+Create the cluster with the following command.
+
+```bash
+aws rds create-db-cluster --db-cluster-identifier {{sample-cluster}} \
+    --engine aurora-postgresql --engine-version 19.0 \
+    --storage-type aurora-iopt1 \
+    --master-username {{user-name}} --manage-master-user-password \
+    --db-subnet-group-name {{mysubnetgroup}} --vpc-security-group-ids {{sg-c7e5b0d2}}
+```
+
+------
 
 Add each cluster to the group, as described in [Adding a cluster to the group](#databaseclustergroups-getting-started-add-members).
 
 ## Adding clusters that you already run
 <a name="databaseclustergroups-gs-add-existing"></a>
 
-You can add an Aurora DB cluster that runs version 8.4.900 to the group without moving data. On Aurora MySQL version 8.4.900, a DB cluster outside a group has no DB instances. The add restarts nothing and drops no connections. Create the DB instances after the cluster joins.
+An existing Aurora DB cluster joins the group in place if it already runs an engine version that database cluster groups for Aurora support: Aurora MySQL version 8.4.900, or Aurora PostgreSQL version 19.0. Aurora copies no data, and the cluster keeps its endpoints. Delete the cluster's DB instances before you add it, and create them again after it joins.
 
-You can't upgrade an existing DB cluster to version 8.4.900. To bring a DB cluster that runs an earlier Aurora MySQL 8.4 version into the group, restore a snapshot of it onto version 8.4.900. A restore onto 8.4.900 from an earlier major version, such as Aurora MySQL version 3, isn't supported. For more information, see [General limitations](databaseclustergroups-limitations.md#databaseclustergroups-limitations-general). First, create a snapshot of the DB cluster.
+At preview, neither engine has an upgrade path to a supported version, so a DB cluster that runs another engine version can't join a group as it is. For more information, see [General limitations](databaseclustergroups-limitations.md#databaseclustergroups-limitations-general).
+
+Aurora PostgreSQL: At preview, a DB cluster that runs a version earlier than 19.0 can't join a group. Version 19.0 is the only supported version, and it's the first version of major version 19, so no earlier minor version exists to restore a snapshot from.
+
+Aurora MySQL: To bring a DB cluster that runs an earlier Aurora MySQL 8.4 version into the group, restore a snapshot of it onto version 8.4.900 and add the restored cluster, or create a new cluster on version 8.4.900 and load your data into it. A restore onto 8.4.900 from an earlier major version, such as Aurora MySQL version 3, isn't supported.
+
+First, create a snapshot of the DB cluster.
 
 ```bash
 aws rds create-db-cluster-snapshot \
@@ -93,7 +112,9 @@ Add each cluster to the group, one at a time.
 
 1. On the **Member clusters** tab, choose **Add cluster**.
 
-1. Choose **Add clusters**, select the clusters to add, and choose **Add selected clusters**. The console lists only the clusters that run the group's engine.
+1. Choose **Add clusters**, select the clusters to add, and choose **Add selected clusters**. The console lists every cluster that runs the group's engine, including clusters that have DB instances. Select only clusters that have no DB instances, because a cluster that has them fails to join.
+
+   **Aurora PostgreSQL:** The console creates a cluster with a DB instance. Delete the cluster's DB instances before you add it, and create them again after it joins.
 
 1. Choose **Next**, review the clusters, and choose **Add cluster**.
 
@@ -106,7 +127,7 @@ For the checks to run before a cluster joins, and for what changes when it joins
 
 **To add a cluster as a member cluster (AWS CLI)**
 
-1. With the AWS CLI, run `describe-db-clusters` for the cluster. Check that it runs the group's engine on a supported engine version, in the group's AWS account and AWS Region, and that it isn't a member of another group. A cluster belongs to at most one group.
+1. With the AWS CLI, run `describe-db-clusters` for the cluster. Check that it runs the group's engine on a supported engine version, in the group's AWS account and AWS Region. Also check that its backup retention period is at least the group's, and that it isn't a member of another group. A cluster belongs to at most one group.
 
 1. With the AWS CLI, run the following command for one cluster. The command returns before the cluster joins.
 
@@ -130,11 +151,11 @@ For the checks to run before a cluster joins, and for what changes when it joins
 ------
 #### [ Amazon RDS API ]
 
-Call `DescribeDBClusters` to check the cluster's engine, engine version, account, Region, and group membership. Then call `AddDBClusterToDBClusterGroup` with `DBClusterGroupIdentifier`, `DBClusterIdentifier`, and `DBClusterGroupUpgradeWave`. To confirm the join, call `DescribeDBClusterGroups` and read `DBClusterGroupMembers`. Repeat for each cluster.
+Call `DescribeDBClusters` to check the cluster's engine, engine version, account, Region, and group membership. Then call `AddDBClusterToDBClusterGroup` with `DBClusterGroupIdentifier`, `DBClusterIdentifier`, and `DBClusterGroupUpgradeWave`. Repeat for each cluster.
 
 ------
 
-If the cluster's engine version is earlier than the minimum supported version for its engine, the add request fails with an `InvalidParameterValue` error.
+If the cluster's engine version isn't supported, or its backup retention period is shorter than the group's, the add request fails with an `InvalidParameterValue` error.
 
 **Note**  
 After a cluster joins the group, each DB instance that you create in that cluster comes up as part of the database cluster group for Aurora.

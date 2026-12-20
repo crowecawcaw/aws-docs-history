@@ -2,9 +2,9 @@
 
 # Routing layer metrics reference for database cluster groups for Aurora
 
-A database cluster group for Aurora publishes routing layer metrics to CloudWatch. These metrics show the statement traffic, latency, connections, and errors that your applications see at the routing endpoint of a database cluster group. Routing layer metrics apply to database cluster groups that use Aurora MySQL. Aurora publishes these metrics only when routing is turned on for the database cluster group. Each member cluster keeps publishing its standard Aurora metrics; for those, see [Amazon CloudWatch metrics for Amazon Aurora](Aurora.AuroraMonitoring.Metrics.md).
+A database cluster group for Aurora publishes routing layer metrics to CloudWatch. These metrics show the statement traffic, latency, connections, and errors that your applications see at the routing endpoint of a database cluster group. Aurora publishes these metrics only when routing is turned on for the database cluster group. Each member cluster keeps publishing its standard Aurora metrics; for those, see [Amazon CloudWatch metrics for Amazon Aurora](Aurora.AuroraMonitoring.Metrics.md).
 
-Routing layer metrics are in the `AWS/RDS` namespace, under the `DbClusterGroupId` and `HostType` dimensions, where `HostType` is `router`. For how to filter by dimension, see [Dimensions](databaseclustergroups-metrics.md#databaseclustergroups-metrics-dimensions). Each router publishes its own data points, and no dimension identifies a single router, so for count metrics only the `Sum` statistic gives the group total. For more information, see [Monitoring Amazon Aurora metrics with Amazon CloudWatch](monitoring-cloudwatch.md).
+On Aurora MySQL, routing layer metrics are in the `AWS/RDS` namespace. On Aurora PostgreSQL, routing layer metrics are in the `AWS/RDS-Preview` namespace. Aurora publishes them under the `DbClusterGroupId` dimension, whose value is the identifier that you gave the group. Aurora also publishes them under the `DbClusterGroupId` and `HostType` dimensions, where `HostType` is `router`. For how to filter by dimension, see [Dimensions](databaseclustergroups-metrics.md#databaseclustergroups-metrics-dimensions). Each `router` publishes its own data points, and no dimension identifies a single `router`, so for count metrics only the `Sum` statistic gives the group total. For more information, see [Monitoring Amazon Aurora metrics with Amazon CloudWatch](monitoring-cloudwatch.md).
 
 ## Statistics and units
 <a name="databaseclustergroups-metrics-reference-statistics"></a>
@@ -24,28 +24,28 @@ The routing layer reports throughput as a per-second count. To get the routing l
 
 | Metric | Description | Units | Statistics | 
 | --- | --- | --- | --- | 
-| RouterQueryThroughput | The number of client requests that the routing endpoint receives per second. Each text query and each prepared-statement execution counts as one request. | Count | Sum | 
-| RouterSelectThroughput | The number of SELECT statements that the routing endpoint receives per second. | Count | Sum | 
+| RouterQueryThroughput | The number of client requests that the routing endpoint receives per second. Requests that the routing layer answers itself are counted. For Aurora MySQL, each text query and each prepared-statement execution counts as one request. For Aurora PostgreSQL, each simple query message counts as one request, even when it holds several statements. Each extended query protocol cycle and each EXECUTE also counts as one request. | Count | Sum | 
+| RouterSelectThroughput | The number of SELECT statements that the routing endpoint receives per second. Each statement of a request adds one, by its command tag. | Count | Sum | 
 | RouterInsertThroughput | The number of INSERT statements that the routing endpoint receives per second. | Count | Sum | 
 | RouterUpdateThroughput | The number of UPDATE statements that the routing endpoint receives per second. | Count | Sum | 
 | RouterDeleteThroughput | The number of DELETE statements that the routing endpoint receives per second. | Count | Sum | 
-| RouterDMLThroughput | The combined number of INSERT, UPDATE, and DELETE statements that the routing endpoint receives per second. | Count | Sum | 
+| RouterDMLThroughput | The combined number of INSERT, UPDATE, and DELETE statements that the routing endpoint receives per second. Other statements, such as DDL and SET, count only in RouterQueryThroughput. | Count | Sum | 
 
 ## Latency metrics
 <a name="databaseclustergroups-metrics-reference-latency"></a>
 
-Aurora measures round-trip latency at the routing endpoint, from when a client statement arrives to when the response returns to the client.
+Aurora measures round-trip latency at the routing endpoint, from when a client request arrives to when the response returns to the client. A statement-type latency metric records a value only when the request holds one statement and a member cluster runs it.
 
 
 | Metric | Description | Units | Statistics | 
 | --- | --- | --- | --- | 
-| RouterQueryLatency | The round-trip latency of all client statements that pass through the routing endpoint. | Milliseconds | p50, p90, p99, Average, Maximum | 
-| RouterSelectLatency | The round-trip latency of SELECT statements. | Milliseconds | p50, p90, p99, Average, Maximum | 
-| RouterInsertLatency | The round-trip latency of INSERT statements. | Milliseconds | p50, p90, p99, Average, Maximum | 
-| RouterUpdateLatency | The round-trip latency of UPDATE statements. | Milliseconds | p50, p90, p99, Average, Maximum | 
-| RouterDeleteLatency | The round-trip latency of DELETE statements. | Milliseconds | p50, p90, p99, Average, Maximum | 
-| RouterDMLLatency | The combined round-trip latency of INSERT, UPDATE, and DELETE statements. | Milliseconds | p50, p90, p99, Average, Maximum | 
-| RouterProcessingLatency | The time that the routing layer processing adds to each statement, not counting any network latency. Use this metric to separate routing overhead from member cluster time and network overhead. | Microseconds | p50, p90, p99, Average, Maximum | 
+| RouterQueryLatency | The round-trip latency of client requests that pass through the routing endpoint. Aurora records one value for each request. | Milliseconds | p50, p90, p99, Average, Maximum | 
+| RouterSelectLatency | The round-trip latency of requests that hold one SELECT statement that a member cluster runs. | Milliseconds | p50, p90, p99, Average, Maximum | 
+| RouterInsertLatency | The round-trip latency of requests that hold one INSERT statement that a member cluster runs. | Milliseconds | p50, p90, p99, Average, Maximum | 
+| RouterUpdateLatency | The round-trip latency of requests that hold one UPDATE statement that a member cluster runs. | Milliseconds | p50, p90, p99, Average, Maximum | 
+| RouterDeleteLatency | The round-trip latency of requests that hold one DELETE statement that a member cluster runs. | Milliseconds | p50, p90, p99, Average, Maximum | 
+| RouterDMLLatency | The combined round-trip latency of requests that hold one INSERT, UPDATE, or DELETE statement that a member cluster runs. | Milliseconds | p50, p90, p99, Average, Maximum | 
+| RouterProcessingLatency | The time that the routing layer processing adds to each request that a member cluster runs, not counting the round trip to the member cluster. Use this metric to separate routing overhead from member cluster time and network overhead. | Microseconds | p50, p90, p99, Average, Maximum | 
 
 ## Connection metrics
 <a name="databaseclustergroups-metrics-reference-connections"></a>
@@ -58,8 +58,8 @@ Aurora measures round-trip latency at the routing endpoint, from when a client s
 | ActiveRouterToMemberConnections | The number of sessions between the routing layer and member clusters that have a statement, batch, or handshake in progress. | Count | Average, Maximum | 
 | RouterPinnedConnections | The number of member cluster sessions that are currently held as pinned sessions for clients. | Count | Average, Maximum | 
 | RouterConnectionAttempts | The number of client connection attempts that the routing endpoint receives, counted before connection setup begins. | Count | Sum | 
-| RouterAbortedClients | The number of established client connections that the routing layer closed abnormally. A connection dropped because its member cluster session was lost, for example during a failover, usually isn't counted. | Count | Sum | 
-| RouterConnectionHandshakeLatency | The time to fully establish a client connection, including TLS negotiation and authentication. Aurora records one value for each connection. | Microseconds | p50, p90, p99, Average, Maximum | 
+| RouterAbortedClients | The number of established client connections that the routing layer closed abnormally. For Aurora MySQL, a connection dropped because its member cluster session was lost, for example during a failover, usually isn't counted. | Count | Sum | 
+| RouterConnectionHandshakeLatency | The time to fully establish a client connection, including TLS negotiation, authentication, and session setup. Aurora records one value for each connection that completes setup. A failed setup records no value. | Microseconds | p50, p90, p99, Average, Maximum | 
 
 ## Error metrics
 <a name="databaseclustergroups-metrics-reference-errors"></a>
@@ -67,5 +67,5 @@ Aurora measures round-trip latency at the routing endpoint, from when a client s
 
 | Metric | Description | Units | Statistics | 
 | --- | --- | --- | --- | 
-| RouterQueryRoutingErrors | Statements that the routing layer couldn't route, including statements that it couldn't parse. | Count | Sum | 
-| RouterLoginFailures | Client sign-ins that failed, for any reason. This count includes authentication errors and sign-ins that time out because the client stops responding during the TLS handshake or sign-in. | Count | Sum | 
+| RouterQueryRoutingErrors | Statements that the routing layer refused or couldn't route, including statements that it couldn't parse. The count also includes statements that had no member cluster session or pin to run on, for example after a client lost its member cluster session. | Count | Sum | 
+| RouterLoginFailures | Client sign-ins that failed, for any reason. A high count doesn't by itself show a client fault. For Aurora MySQL, this count includes authentication errors and sign-ins that time out because the client stops responding during the TLS handshake or sign-in. For Aurora PostgreSQL, causes include a wrong password, an unknown user, a missing TLS connection, a locked or expired account, a refused client encoding, an unknown database, unavailable metadata, and a sign-in that times out. | Count | Sum | 

@@ -20,7 +20,7 @@ When you enable routing with `CreateDBClusterGroup` or `ModifyDBClusterGroup`, y
 | VpcSecurityGroupIds | No | The default security group of the Amazon VPC | Up to 5 security groups that control traffic from your applications to the routing endpoint, in the Amazon VPC of the subnets. They don't control traffic from the routing endpoint to member clusters. | 
 | NetworkType | No | IPV4 | The address family of the routing endpoint: IPV4, IPV6, or DUAL. Every subnet that you supply must support it. | 
 
-The routing endpoint listens on the engine's port, 3306 for Aurora MySQL. You can't set the port. `describe-db-cluster-groups` returns it in `RoutingEndpointConfigurationInfo.Port`.
+The routing endpoint listens on the engine's port: 3306 for Aurora MySQL, and 5432 for Aurora PostgreSQL. You can't set the port. `describe-db-cluster-groups` returns it in `RoutingEndpointConfigurationInfo.Port`.
 
 The following rules apply to these settings:
 + If you enable routing, reserve two free IP addresses in the group's subnets. Routing creates two Amazon VPC endpoints, which use two IP addresses for each group. A group without routing doesn't need them.
@@ -39,6 +39,9 @@ When you enable routing, the service provisions the routing endpoint as AWS Priv
 
 To choose the subnets and security groups, use `--routing-endpoint-configuration` in the call that enables routing: `create-db-cluster-group` for a new group, or `modify-db-cluster-group` for an existing group. The following AWS CLI commands show both operations.
 
+------
+#### [ Aurora MySQL ]
+
 ```bash
 aws rds create-db-cluster-group --region {{REGION}} --db-cluster-group-identifier {{GROUP_IDENTIFIER}} \
   --engine aurora-mysql --enable-routing --admin-username {{ADMIN_USER}} \
@@ -50,7 +53,26 @@ aws rds modify-db-cluster-group --region {{REGION}} --db-cluster-group-identifie
   --cli-input-json file://group-admin-password.json
 ```
 
+------
+#### [ Aurora PostgreSQL ]
+
+```bash
+aws rds create-db-cluster-group --region {{REGION}} --db-cluster-group-identifier {{GROUP_IDENTIFIER}} \
+    --engine aurora-postgresql --enable-routing --admin-username {{ADMIN_USER}} \
+    --routing-endpoint-configuration '{"VpcSubnetIds":["{{SUBNET_1}}","{{SUBNET_2}}"],"VpcSecurityGroupIds":["{{SECURITY_GROUP}}"]}' \
+    --cli-input-json file://group-admin-password.json
+aws rds modify-db-cluster-group --region {{REGION}} --db-cluster-group-identifier {{GROUP_IDENTIFIER}} \
+    --enable-routing --admin-username {{ADMIN_USER}} \
+    --routing-endpoint-configuration '{"VpcSubnetIds":["{{SUBNET_1}}","{{SUBNET_2}}"],"VpcSecurityGroupIds":["{{SECURITY_GROUP}}"]}' \
+    --cli-input-json file://group-admin-password.json
+```
+
+------
+
 `describe-db-cluster-groups` returns the routing endpoint's Amazon VPC, subnets, and security groups, with its status, port, network type, and DNS name. Applications connect with the DNS name in `Endpoint`. Don't use the names of the underlying Amazon VPC endpoints (`vpce-`). To read these fields, run the following AWS CLI command. In the output, the IDs are examples, {{region}} and {{domain}} are placeholders, and the `Parameters` value is shortened.
+
+------
+#### [ Aurora MySQL ]
 
 ```bash
 aws rds describe-db-cluster-groups --db-cluster-group-identifier my-group \
@@ -73,6 +95,32 @@ aws rds describe-db-cluster-groups --db-cluster-group-identifier my-group \
 }
 ```
 
+------
+#### [ Aurora PostgreSQL ]
+
+```bash
+aws rds describe-db-cluster-groups --db-cluster-group-identifier my-group \
+    --query 'DBClusterGroups[0].RoutingEndpointConfigurationInfo'
+
+{
+    "VpcSubnetIds": [
+        "subnet-0abc1234example",
+        "subnet-0def5678example"
+    ],
+    "VpcSecurityGroupIds": [
+        "sg-0abc1234example"
+    ],
+    "Port": 5432,
+    "NetworkType": "IPV4",
+    "Status": "available",
+    "Endpoint": "my-group.clustergroup-abcdefgh.{{region}}.{{domain}}",
+    "VpcId": "vpc-0abc1234example",
+    "Parameters": { ... }
+}
+```
+
+------
+
 Routed statements run on each member cluster's writer. To read from replicas, connect directly to a member cluster's reader or instance endpoints.
 
 Clients reach the routing endpoint in the following ways:
@@ -88,10 +136,12 @@ You can't add routing endpoints in other Amazon VPCs. The routing endpoint stays
 
 Set the following rules so that your security groups allow each hop of a routed connection:
 + The routing endpoint's security groups allow inbound TCP on the routing endpoint's port from your application hosts and SQL hosts. We recommend that these rules name the security groups of those hosts as the source.
+
+  With Aurora PostgreSQL, if `psql` times out when it connects to the routing endpoint, check these rules first.
 + The member clusters' security groups allow inbound TCP on the member cluster's port from hosts that connect directly.
 + Client hosts allow outbound traffic to the routing endpoint's Amazon VPC endpoints.
 
-If your applications connect through the routing endpoint, we recommend that only your change pipeline and administrator hosts connect to member clusters directly. A direct change is then a deliberate step. A direct connection doesn't go through the routing layer, so routing layer privileges and router user host parts don't apply to it. To stop traffic from one client IP address to the routing endpoint, add a deny rule to the network ACL of the routing endpoint's subnets.
+If your applications connect through the routing endpoint, we recommend that only your change pipeline and administrator hosts connect to member clusters directly. A direct change is then a deliberate step. A direct connection doesn't go through the routing layer, so routing layer privileges don't apply to it. With Aurora MySQL, router user host parts don't apply to it either. Aurora PostgreSQL router users have no host part, so use security groups and network ACLs to limit which hosts reach the routing endpoint. To stop traffic from one client IP address to the routing endpoint, add a deny rule to the network ACL of the routing endpoint's subnets.
 
 Routed traffic doesn't pass through the security groups of your member clusters. The routing layer reaches member clusters through a network that AWS manages. Member cluster security group rules apply only to direct connections.
 

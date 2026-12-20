@@ -186,16 +186,16 @@ Typically, Amazon Aurora makes every minor version of a particular major version
 
 In some cases, Aurora might replace a minor version of a particular major version sooner than the usual 12-month period. Reasons can include critical security issues or the end-of-support date for a major version.
 
-Before beginning automatic upgrades of minor versions that are approaching end of life, Aurora typically provides a reminder three months in advance. Aurora details the following about the upgrade process.
+Before beginning automatic upgrades of minor versions that are approaching end of life, Aurora typically provides a reminder through AWS Health three months in advance. Aurora details the following about the upgrade process.
 + The timing of certain milestones
 + The impact on your DB clusters
 + Recommended actions
 
 Notifications with less than three months notice describe critical matters, such as security issues, that require quicker action.
 
-If the **Auto minor version upgrade** setting is enabled, you get a reminder but no RDS event notification. Aurora upgrades your database within a maintenance window after the mandatory upgrade deadline has passed.
+An upgrade for the end of standard support is a mandatory upgrade. Aurora performs it even if the **Auto minor version upgrade** setting is disabled. Whether the setting is enabled or disabled, you get a reminder but no advance RDS event notification. If your DB cluster is still on that minor version after the mandatory upgrade deadline has passed, Aurora upgrades it within a maintenance window after the deadline.
 
-If the **Auto minor version upgrade** setting isn't enabled, you get a reminder and an Amazon RDS DB cluster event with a category of `maintenance` and ID of `RDS-EVENT-0156`. Aurora upgrades your database within the next maintenance window.
+The Amazon RDS DB cluster event with a category of `maintenance` and ID of `RDS-EVENT-0156` is the advance notice for regular automatic minor version upgrades. Only DB clusters with the **Auto minor version upgrade** setting enabled receive this event. This event isn't sent for the mandatory upgrade for the end of standard support.
 
 Note that after a minor version reaches the Aurora end of standard support, no further patch versions will be released for that minor version. To receive critical bug fixes or CVEs, you must upgrade to a minor version with standard support.
 

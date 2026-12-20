@@ -7,7 +7,7 @@ In a database cluster group for Aurora, you can back up every member cluster tog
 + **Restore one member cluster** on its own, from its own backups, as a new standalone cluster.
 + **Restore the data mappings** from your mapping export, as described in [Exporting the mappings before and after a change](databaseclustergroups-changing-mappings.md#databaseclustergroups-export-mappings). A member cluster snapshot holds no mappings.
 
-## How group backups and restores work
+## How database cluster group backups and restores work
 <a name="databaseclustergroups-backups-how"></a>
 
 When you restore a group to a point in time or from a group snapshot, each member cluster holds every transaction whose commit it acknowledged before that time, and no transaction that began after it. A transaction is never partly restored: the restored group holds all of its rows or none of them. The restore also keeps the order of commits across member clusters. If your application commits on one member cluster, receives the acknowledgment, and then commits on another, a restored group that holds the second change also holds the first. Restoring member clusters one at a time to the same time doesn't give this guarantee.
@@ -26,7 +26,7 @@ The service creates the group's backup resource with the group, and deletes it o
 ## Automated backups and retention
 <a name="databaseclustergroups-backups-retention"></a>
 
-The group's automated backups are always on. You set the retention period, with a minimum of 1 day, and the backup window on the group, with `CreateDBClusterGroup` or `ModifyDBClusterGroup`. These settings are separate from each member cluster's own retention period and backup window. The group backup window must not overlap the maintenance window of the group or of any member cluster. For the settings, see [Changing group settings](databaseclustergroups-group-lifecycle.md#databaseclustergroups-group-lifecycle-modify).
+The group's automated backups are always on. You set the retention period, from 1 to 35 days and 1 day by default, and the backup window on the group, with `CreateDBClusterGroup` or `ModifyDBClusterGroup`. These settings are separate from each member cluster's own retention period and backup window. The group backup window must not overlap the maintenance window of the group or of any member cluster. For the settings, see [Changing group settings](databaseclustergroups-group-lifecycle.md#databaseclustergroups-group-lifecycle-modify).
 
 The group's retention period can never be longer than any member cluster's retention period. A request that would leave a member cluster's retention period shorter than the group's fails.
 
@@ -44,15 +44,15 @@ In the console, the retained automated backups of a deleted group appear under *
 ## Creating a snapshot of a database cluster group for Aurora
 <a name="databaseclustergroups-taking-a-group-snapshot"></a>
 
-A manual snapshot of a database cluster group for Aurora, or manual group snapshot, is one resource that captures every member cluster at the group's latest restorable time. It records the engine version and the cluster identifier of every member cluster when it was taken, and removing a member cluster later doesn't change it. The member cluster snapshots inside it don't appear in `DescribeDBClusterSnapshots`, and you can't delete, restore, or tag them on their own. Create a group snapshot before a change that you might need to undo, such as an upgrade.
+A manual snapshot of a database cluster group for Aurora, or manual group snapshot, is one resource that captures every member cluster at one point in time. It records the engine version and the cluster identifier of every member cluster when it was taken, and removing a member cluster later doesn't change it. The member cluster snapshots inside it don't appear in `DescribeDBClusterSnapshots`, and you can't delete, restore, or tag them on their own. Create a group snapshot before a change that you might need to undo, such as an upgrade.
 
 **To create a group snapshot**
 
-1. Read the group's `LatestRestorableTime` from `DescribeDBClusterGroups`. The group snapshot captures every member cluster at that time, so check that it includes the changes that you want to keep.
+1. Read the group's `LatestRestorableTime` from `DescribeDBClusterGroups`. The group snapshot captures this time or a later one, so check that it includes the changes that you want to keep.
 
 1. With the console, the AWS CLI, or the Amazon RDS API, create the group snapshot.
 
-1. Call `DescribeDBClusterGroupSnapshots` and read the snapshot's `Status` and `SnapshotDatabaseTime`. `SnapshotDatabaseTime` is the point in time that the snapshot captured, which is the group's latest restorable time when the snapshot was taken. `SnapshotCreateTime` is when you created the snapshot, and is later.
+1. Call `DescribeDBClusterGroupSnapshots` and read the snapshot's `Status` and `SnapshotDatabaseTime`. `SnapshotDatabaseTime` is the point in time that the snapshot captured. `SnapshotCreateTime` is when you created the snapshot. Check that `SnapshotDatabaseTime` is at or after the changes that you want to keep.
 
    ```bash
    aws rds describe-db-cluster-group-snapshots --region {{REGION}} --db-cluster-group-identifier {{GROUP_IDENTIFIER}}
@@ -94,6 +94,8 @@ Call `CreateDBClusterGroupSnapshot` with `DBClusterGroupIdentifier` and `DBClust
 
 `CopyTagsToSnapshot` is a group setting that copies the group's tags to the group snapshots that Aurora takes from it, as described in [Tagging a database cluster group for Aurora](databaseclustergroups-group-lifecycle.md#databaseclustergroups-group-lifecycle-tag). Tags aren't copied by default. If you specify tags when you create a group snapshot, Aurora doesn't copy the group's tags to that snapshot, even when `CopyTagsToSnapshot` is on.
 
+**Aurora PostgreSQL:** You can't copy or share a group snapshot.
+
 ## Finding a restore point
 <a name="databaseclustergroups-backups-restore-point"></a>
 
@@ -105,7 +107,7 @@ To read the group's automated backup and its restore window, call `DescribeDBClu
 aws rds describe-db-cluster-group-automated-backups --region {{REGION}} --db-cluster-group-identifier {{GROUP_IDENTIFIER}}
 ```
 
-To read the member clusters that the group had at a given time, call `DescribeDBClusterGroupAutomatedBackupMembers`. It needs both the group identifier and the restore time.
+To read the member clusters that the group had at a given time, call `DescribeDBClusterGroupAutomatedBackupMembers`. Name the group by its identifier or its resource ID, and give either a restore time (`--restore-to-time`) or a member cluster's resource ID (`--db-cluster-resource-id`). Without one of those two, the call fails with an `InvalidParameterValue` error.
 
 ```bash
 aws rds describe-db-cluster-group-automated-backup-members --region {{REGION}} \
@@ -121,13 +123,13 @@ A group restore creates a new group in the same AWS account and AWS Region, with
 
 **To restore a group**
 
-1. With the console, the AWS CLI, or the Amazon RDS API, restore the group to a point in time or from a group snapshot. The restore creates new member clusters, with their own storage. Optionally, turn routing on with `EnableRouting`, and set the restored member clusters' identifiers and settings with `MemberClusterProvisioningConfiguration` and `MemberClusterOverrides`. For a setting that you leave out, the restore uses the source member cluster's value, as described after this procedure.
+1. With the console, the AWS CLI, or the Amazon RDS API, restore the group to a point in time or from a group snapshot. The restore creates new member clusters, with their own storage. Optionally, turn routing on with `EnableRouting`, and set the restored member clusters' identifiers and settings with `MemberClusterProvisioningConfiguration` and `MemberClusterOverrides`.
 
 1. Set each restored member cluster's parameter group and capacity range to the source member clusters' values with `ModifyDBCluster`.
 
 1. With the console, the AWS CLI, or the Amazon RDS API, add a writer DB instance to each restored member cluster after the restore finishes. Choose an instance class that member clusters support, as listed in [General limitations](databaseclustergroups-limitations.md#databaseclustergroups-limitations-general). For more information, see [Restoring from a DB cluster snapshot](aurora-restore-snapshot.md).
 
-1. At the new routing endpoint, read the member cluster aliases and the data mappings, and compare them with your export. Map each old alias to its restored alias. Recreate any routing configuration that the restored group doesn't have from your export.
+1. At the new routing endpoint, read the member cluster aliases and the data mappings, and compare them with your export. For Aurora PostgreSQL, connect to `postgres_dbclustergroup` before you read them. The restored group keeps each member cluster alias unchanged; only the cluster identifier that an alias maps to changes, to the restored member cluster's identifier.
 
    ```sql
    SELECT * FROM dbclustergroup_sys.member_cluster_mappings;
@@ -193,7 +195,11 @@ aws rds restore-db-cluster-group-from-snapshot --region {{REGION}} \
   --routing-endpoint-configuration '{"VpcSubnetIds":["{{SUBNET_1}}","{{SUBNET_2}}"]}'
 ```
 
-The restored group keeps the source's administrative router user. To change its password, use `--admin-user-password`.
+The restore operations take `--admin-username` and `--admin-user-password`. Both options need routing turned on in the restored group. The password follows the rules in [Router users and routing layer privileges](databaseclustergroups-router-users.md).
+
+If the source group has an administrative router user, the restored group keeps it. Omit `--admin-username`, or set it to the source's name. A different name fails with an `InvalidParameterValue` error, because the name is restored with the group and can't be changed. To change the password, use `--admin-user-password`.
+
+If the source group has no administrative router user, for example because routing was never turned on, you can create one in the restore. Turn routing on, and send both options.
 
 ------
 #### [ Amazon RDS API ]
@@ -211,17 +217,17 @@ A group snapshot and a group automated backup both include the group's routing m
 
 A restore turns routing off unless you ask for it. To turn routing on in the restored group, set `EnableRouting` and `RoutingEndpointConfiguration` in the restore call, as in a create call. You can also turn it on later with `ModifyDBClusterGroup`. For the routing settings, see [Creating a database cluster group for Aurora](databaseclustergroups-group-lifecycle.md#databaseclustergroups-group-lifecycle-create).
 
-A restored group whose retention period is longer than a restored member cluster's enters the `incompatible-restore` state, and you can't add a member cluster to it. Delete that group, or restore again with a group retention period that every member cluster covers.
+A restored group whose retention period is longer than a restored member cluster's enters the `incompatible-restore` state. The restore itself finished and the data is intact, but you can't add a member cluster to the group. Delete the group, or restore again with a group retention period that every member cluster covers.
 
 If a restore is refused, stops, or doesn't produce the member clusters that you expected, see [An upgrade or restore problem](databaseclustergroups-ts-operations.md#databaseclustergroups-an-upgrade-or-restore-problem).
 
-Restoring a database cluster group for Aurora doesn't resume a data movement job. If a data movement job was in progress at the restore point, Aurora cancels that job in the restored group. It also removes the objects that the job created. The original job continues to run in the source group. To check the job's status in the restored group, query `dbclustergroup_data_movement.move_info` at the restored group's routing endpoint.
+Restoring a database cluster group for Aurora doesn't resume a data movement job. If a data movement job was in progress at the restore point, Aurora cancels that job in the restored group. It also removes the objects that the job created. If the job's cutover had already switched routing to the destination, Aurora completes the job instead and removes the source copy. The original job continues to run in the source group. To check the job's status in the restored group, query `dbclustergroup_data_movement.move_info` at the restored group's routing endpoint. For more information, see [Backup and restore](databaseclustergroups-move-considerations.md#databaseclustergroups-move-considerations-backup-restore).
 
 ## Restoring an individual member cluster
 <a name="databaseclustergroups-restoring-one-member-cluster-s-data"></a>
 
 A group restore always returns the whole group, and you can't restore one member cluster from a group backup. To recover one member cluster on its own, restore it from that member cluster's own backups, as for any Aurora DB cluster. For more information, see [Restoring a DB cluster to a specified time](aurora-pitr.md) and [Restoring from a DB cluster snapshot](aurora-restore-snapshot.md).
 
-A restored copy of a member cluster is a new standalone cluster, and the original group stays unchanged. To keep every member cluster at the same point in time, restore the whole group instead. You can't backtrack a member cluster in place while it's in a group.
+A restored copy of a member cluster is a new standalone cluster, and the original group stays unchanged. To keep every member cluster at the same point in time, restore the whole group instead. For Aurora MySQL, you can't backtrack a member cluster in place while it's in a group.
 
 As with a group restore, restoring a member cluster on its own doesn't resume a data movement job. The restored DB cluster isn't a member of a database cluster group for Aurora. Therefore, Aurora removes the objects that it created for group membership, including any data movement job that was in progress at the restore point. Your data on the cluster isn't removed. The original job continues to run in the group that the source member cluster belongs to.

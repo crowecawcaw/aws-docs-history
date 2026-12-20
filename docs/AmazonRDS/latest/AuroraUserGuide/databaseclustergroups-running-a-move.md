@@ -17,6 +17,7 @@ Make sure that these conditions hold:
 + Data mappings describe the objects that you move, and the data mappings for all of those objects share the same collocation. See [Data mappings and collocations](databaseclustergroups-data-mappings.md).
 + Your router user holds `dbclustergroup_move_admin`. The privilege is administrative in scope. It permits a move of any collocation between any member clusters in the group.
 + No other data movement job is active in the group.
++ The source and destination member clusters meet the requirements in [Member cluster requirements](databaseclustergroups-move-considerations.md#databaseclustergroups-move-considerations-requirements).
 
 **Note**  
 A job moves at most 10,000 tables and 1 TiB of table data, indexes included. Plan collocations under these limits.
@@ -30,7 +31,11 @@ A job moves at most 10,000 tables and 1 TiB of table data, indexes included. Pla
    SELECT * FROM dbclustergroup_sys.data_mappings WHERE router_collocation_group = '{{COLLOCATION_NAME}}';
    ```
 
+   For Aurora PostgreSQL, run the query in a session on `postgres_dbclustergroup`, where it lists the mappings of every database.
+
 1. Check that the result lists only the objects that you intend to move. If it lists other objects, regroup them first. For each of them, set `router_collocation_group` and `member_cluster_alias` together in one `UPDATE`. Use the current alias to keep the data where it is.
+
+1. For Aurora PostgreSQL, check that all objects of the collocation are in one database. A move refuses a collocation that holds objects from more than one database.
 
 1. Check that the objects are eligible to be moved. See [Data movement considerations](databaseclustergroups-move-considerations.md).
 
@@ -39,12 +44,16 @@ A job moves at most 10,000 tables and 1 TiB of table data, indexes included. Pla
 
 Check whether any application sends queries directly to the moving objects on the source member cluster, instead of through the routing endpoint. If you want these queries to continue working, modify your application to send them through the routing endpoint before you start the move. For more information, see [Access to the moving objects](databaseclustergroups-data-movement.md#databaseclustergroups-data-movement-access).
 
+For Aurora PostgreSQL, after the cutover, the job's cleanup ends the sessions on the source member cluster that hold locks on the moved objects. For a database mapping, the cleanup drops the database from the source, and ends the sessions that are connected to it. The logical replication slots of that database are dropped with it. Reconnect an application that connects directly to the source member cluster.
+
 ### Prepare the destination member cluster
 <a name="databaseclustergroups-running-prepare-destination"></a>
 
 For a table mapping, make sure that the database that contains the table exists on the destination member cluster.
 
 A job fails during the precheck if an object that it moves already exists on the destination member cluster.
+
+For Aurora PostgreSQL, the schema that contains the table must also exist on the destination member cluster. For a schema mapping, the database that contains the schema must exist there.
 
 ### Confirm the users and roles that have access
 <a name="databaseclustergroups-running-confirm-users"></a>
@@ -60,6 +69,8 @@ Identify the users and roles that have access to the moving objects on the sourc
 
 ## Starting a data movement job
 <a name="databaseclustergroups-moving-a-collocation-group-with-the-data-mover"></a>
+
+For Aurora PostgreSQL, from the precheck until the CDC Replication phase starts, the job holds back vacuum on the source member cluster, so vacuum can't remove the dead rows that updates and deletes leave in that time. Start the move of a large collocation when the source takes few updates and deletes.
 
 **To move collocations**
 
@@ -88,14 +99,33 @@ Identify the users and roles that have access to the moving objects on the sourc
 
 1. At the routing endpoint, continue to monitor the job's row in the `move_info` view until `status` shows `Completed`, `Error`, or `Cancelled`. The job shows `Completed` after the cutover, `Error` if the job fails, and `Cancelled` if you cancel it.
 
+1. For Aurora PostgreSQL, after the job reads `Completed`, for a table mapping, create the extended statistics of the moved tables again with `CREATE STATISTICS`. Then run `ANALYZE` on the moved tables, and run `REFRESH MATERIALIZED VIEW` on the moved materialized views. The job doesn't carry table statistics or the data of a materialized view, and a table mapping doesn't carry extended statistics. For more information, see [What a move includes for Aurora PostgreSQL](databaseclustergroups-move-considerations.md#databaseclustergroups-data-movement-what-moves-postgresql).
+
 ## Preserving grants
 <a name="databaseclustergroups-preserving-grants"></a>
 
-After the cutover, the routing layer sends queries on the moved objects to the destination member cluster. A move doesn't automatically preserve grants on the moving objects. The destination member cluster refuses a user who lacks privileges on the moved objects, so a query that succeeded on the source member cluster might now fail. Either grant the users their permissions on the destination, or use the `PRESERVE_GRANTS_FOR` option of the move statement.
+After the cutover, the routing layer sends queries on the moved objects to the destination member cluster.
+
+### Preserving grants for Aurora MySQL
+<a name="databaseclustergroups-running-preserving-grants-mysql"></a>
+
+A move doesn't automatically preserve grants on the moving objects. The destination member cluster refuses a user who lacks privileges on the moved objects, so a query that succeeded on the source member cluster might now fail. Either grant the users their permissions on the destination, or use the `PRESERVE_GRANTS_FOR` option of the move statement.
 + `PRESERVE_GRANTS_FOR` takes a comma-separated list of users and roles in parentheses, for example `PRESERVE_GRANTS_FOR = ('app_user', 'report_user')`.
 + Each account that you list must exist on both the source and the destination member cluster. A move copies only direct grants on the moving objects, not privileges that a user holds through role membership, so grant role memberships on the destination yourself.
 + The move fails if you list an account that has no direct grants on the moving objects.
 + Name each account as `'{{USER}}'@'{{HOST}}'`. An account named without a host is treated as `'{{USER}}'@'%'`, as in a MySQL `GRANT` statement.
+
+### Preserving grants for Aurora PostgreSQL
+<a name="databaseclustergroups-running-preserving-grants-postgresql"></a>
+
+By default, a move carries only the privileges on the moved objects that are granted to each object's owner and to `PUBLIC`. You don't list the owner or `PUBLIC` in `PRESERVE_GRANTS_FOR`. A role that lacks privileges on the destination copy gets SQLSTATE `42501` after the cutover. You can't grant privileges on the destination copy before the cutover, because the destination refuses `GRANT` on it with SQLSTATE `57014` until then. To keep the privileges of a role through the cutover, list the role in the `PRESERVE_GRANTS_FOR` option of the move statement. Otherwise, grant the privileges on the destination after the cutover.
+
+`PRESERVE_GRANTS_FOR` takes a comma-separated list of role names in parentheses, for example `PRESERVE_GRANTS_FOR = ('app_user', 'report_user')`. A name in single or double quotes is matched exactly, including its case. An unquoted name is folded to lowercase, as in `GRANT`. You can't list `PUBLIC`, because its grants are always carried. With `()`, only the grants of the owner and of `PUBLIC` are carried.
++ The owner of the moved objects and every role that you list must already exist on the destination member cluster. Otherwise, the precheck refuses the move.
++ A move doesn't carry grants to roles that you don't list, and the job reports a warning that names them.
++ A move copies only the privileges on the moved objects that are granted directly to a listed role. It doesn't copy privileges that a role gets through membership in another role. To carry those, list the role that holds the grants, for example a group role, rather than its members. A move of a table mapping doesn't copy privileges on the schema.
++ The precheck refuses the move if a listed role would lose access to the moved objects at the cutover. On the destination, the role must be a member, with the same inheritance, of each role that gives it access to the moved objects on the source. It must also have `USAGE` on the destination schemas, `CONNECT` on the database, and at least the `LOGIN`, `BYPASSRLS`, and connection limit that it has on the source. The precheck doesn't compare the role's other memberships.
++ The precheck refuses the move if you list a role that holds no direct grant on the moving objects and owns none of them.
 
 ## Reading move status
 <a name="databaseclustergroups-move-monitoring"></a>

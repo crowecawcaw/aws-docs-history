@@ -9,6 +9,9 @@ In a database cluster group for Aurora, a scaleout table spreads its rows over m
 
 The following table lists the errors for statements that create, change, or drop routing functions and scaleout tables, one error in each row. For the routing functions, see [Routing functions](databaseclustergroups-scaleout-tables.md#databaseclustergroups-routing-function-availability).
 
+------
+#### [ Aurora MySQL ]
+
 
 | Aurora MySQL code (SQLSTATE) | Message | Cause | 
 | --- | --- | --- | 
@@ -43,11 +46,73 @@ The following table lists the errors for statements that create, change, or drop
 | 3168 (HY000) | The database cluster group metadata is temporarily unavailable | The metadata service is unreachable or failing over. Wait briefly, then retry the statement. | 
 | 64061 (42000) | Scaleout table '<table>' can't inherit its routing function from '<parent>'. '<parent>' must define its own routing function. | USING ROUTING FUNCTION OF names a table that itself takes its routing function from another table. | 
 
-**Note**  
-A `CREATE OR REPLACE SCALEOUT ROUTING FUNCTION` statement returns error 1235 (42000), `This operation is not supported in query routing mode. Use the cluster endpoint directly or pin the session to a member cluster.` The routing layer doesn't recognize `CREATE OR REPLACE` as scaleout DDL.
+------
+#### [ Aurora PostgreSQL ]
+
+
+| SQLSTATE | Message | Cause | 
+| --- | --- | --- | 
+| 42883 | function <name> does not exist; use MOD, PREFIX, COLUMN or HASH | The routing function definition names a function that isn't a routing function. | 
+| 0A000 | Unsupported routing function type. Only MOD, PREFIX, COLUMN and HASH are supported | The routing function definition has its own SQL body. Customer-defined routing functions aren't supported. | 
+| 42883 | A message that says that the function has the wrong number of arguments. | The routing function definition calls MOD, HASH, PREFIX, or COLUMN with the wrong number of arguments. | 
+| 42703 | A message that names the column. | The PARTITION BY clause names a key that isn't a parameter of the routing function. | 
+| 42P13 | A message that names the parameter. | The routing function definition declares the same parameter twice. | 
+| 0A000 | Routing function must have at least one parameter, or a message that names the missing part. | The routing function definition has no parameter, no TARGET COLLOCATION clause, or a declared parameter that it doesn't use. | 
+| 0A000 | A message that says that the constant must be a literal. | A constant in the routing function definition isn't a literal. A number followed by other characters gets 42601 instead. | 
+| 0A000 | Parameter data type is incompatible with the routing function type | The routing function doesn't accept the parameter type. For MOD, this includes the spellings int2, int4, int8, serial, smallserial, bigserial, numeric, decimal, and dec. For HASH, this includes types outside its list, for example boolean or numeric. Arrays, domains, and enums also fail with this error. COLUMN accepts the same integer spellings as MOD, plus varchar(n) and char(n). | 
+| 42883 | function MOD(<type>) does not exist | The MOD routing function parameter type has no mod() function, for example text or date. The spellings int2, int4, int8, serial, smallserial, bigserial, numeric, decimal, and dec fail with 0A000 instead. MOD accepts smallint, integer (or int), and bigint. | 
+| 42704 | hash algorithm "<name>" does not exist | The routing function names a hash algorithm that doesn't exist. An empty algorithm name gets HASH algorithm name must not be empty. | 
+| 42704 | data type <type> has no default operator class for routing function <function> | The HASH or COLUMN routing key has a type that Aurora PostgreSQL can't compare or hash, for example json, xml, or a geometric type. The message names the function. | 
+| 42704 | data type <type> has no default operator class for access method "hash" | The HASH routing key has the type bit, varbit, money, tsvector, or tsquery. | 
+| 42704 | A message that says that no data mapping declares the target collocation. Collocation names are case-sensitive. | A TARGET COLLOCATION names a collocation that no data mapping declares. | 
+| 42710 | A message that says that the object already exists. | The routing function or scaleout table already exists. Names are unique across the group. A scaleout table name that equals the table name of a data mapping also gets this error. | 
+| 42710 | scaleout table "<table>" already has a member in collocation group "<collocation>" | The statement adds a member in a collocation that already holds a member of the scaleout table. | 
+| 42710 | TARGET COLLOCATION name "<collocation>" used more than once | A routing function lists the same collocation twice. | 
+| 42704 | A message that says that the member has no data mapping. | A member of the scaleout table has no table-level data mapping. Add the mapping first. | 
+| 42P17 | members "<member>" and "<member>" are in collocation group "<collocation>". The hint is A scaleout table can have only one member per collocation group. | Two members of one scaleout table are in the same collocation. | 
+| 42P17 | scaleout table "<table>" has no member in collocation group "<collocation>", which its routing function targets (with several collocations: collocation groups "<c1>", "<c2>") | The routing function targets a collocation in which the scaleout table has no member. | 
+| 42P17 | scaleout table "<table>" cannot inherit its routing function from "<table>". The hint says that the parent table must define its own routing function. | USING ROUTING FUNCTION OF names a table that inherits its routing function too. | 
+| 2BP01 | A message that says that the object is still in use. | A scaleout table uses the routing function, or the member already belongs to a scaleout table. | 
+| 22P02, 22003, 42804, or 0A000 | A message that says that the value doesn't have the type that the routing function returns, such as invalid input syntax for type INT: "<value>" for a MOD function. The message gives the type in uppercase. | A VALUES IN value doesn't match the result type of the routing function. Text that can't be parsed gets 22P02, and a value out of range gets 22003. A boolean for a key that is neither boolean nor a string type gets 42804, and other mismatches get 0A000. | 
+| 22023 | A message that says that the VALUES IN value is invalid. | The VALUES IN list of one target collocation is longer than 1,024 characters of stored text. See [Limitations](databaseclustergroups-limitations.md). | 
+| 42P17 | A message that names the values or ranges. | A VALUES IN RANGE range has its bounds in the wrong order, two ranges overlap, or one value is in two collocations. | 
+| 0A000 | A message that names the value. | One VALUES IN list repeats a value, or holds NULL. | 
+| 42P16 | A message that says that the routing function mixes value forms. | One routing function uses VALUES IN for some target collocations and VALUES IN RANGE for others. | 
+| 0A000 | A message that says that MAXVALUE must be the last upper bound. | MAXVALUE is the upper bound of a range that isn't the last one, and the range doesn't overlap a later range. A misplaced MAXVALUE range that overlaps a later range gets 42P17. | 
+| 42P21 | A message that says that the routing key has a different collation. | The routing key collation differs from the routing key of the parent table. See [Scaleout tables](databaseclustergroups-scaleout-tables.md). | 
+| 42704 | collation "<collation>" for encoding "<encoding>" does not exist | CREATE SCALEOUT TABLE or ALTER SCALEOUT TABLE names a routing key collation that the routing layer doesn't know, for example a custom collation. | 
+| 0A000 | Scaleout table must have at least one member | A CREATE SCALEOUT TABLE statement has an empty MEMBERS list. | 
+| 42602 | "<member>" is not a valid member name | A member name in a scaleout table statement isn't in the form db.schema.table. For example, db.t isn't valid. The hint is Use "db.schema.table". | 
+| 25001 | <STATEMENT> cannot run inside a transaction block | A routing function or scaleout table statement runs inside a transaction block, including one that a client with autocommit turned off opens for you. | 
+| 42704 | A message that says that the object doesn't exist. | The routing function, scaleout table, or data mapping doesn't exist. With IF EXISTS, DROP SCALEOUT TABLE and DROP SCALEOUT ROUTING FUNCTION skip a name that doesn't exist. | 
+| 0A000 | A message that says that other tables inherit the routing function. | A DROP SCALEOUT TABLE names a table whose routing function other tables use through USING ROUTING FUNCTION OF. Drop those tables first. | 
+| 42501 | permission denied: must have role "DBCLUSTERGROUP\_METADATA\_ADMIN" | A router user without dbclustergroup\_metadata\_admin or dbclustergroup\_super\_admin ran a scaleout table or routing function statement. | 
+| 42601 | A syntax error. | The statement is SHOW CREATE SCALEOUT TABLE, SHOW CREATE SCALEOUT ROUTING FUNCTION, or ALTER SCALEOUT ROUTING FUNCTION. A DROP SCALEOUT TABLE with two or more tables, or an ALTER SCALEOUT TABLE with two actions, also gets this error. | 
+| 42601 | For an empty routing function name, the message is zero-length delimited identifier at or near """". For an empty scaleout table name, the message is Table name is required for this action. Other empty names get other messages. | A name in a scaleout table or routing function statement is empty (""). | 
+| 0A000 | SHOW can only be used after a member cluster is bound for this transaction | SHOW SCALEOUT TABLES and SHOW SCALEOUT ROUTING FUNCTIONS aren't supported through the routing endpoint. In a transaction, a SHOW of a member cluster parameter before the first routed statement also gets this error. | 
+| 0A000 | this form of aurora\_scaleout\_tables() is not supported in query routing mode; the router answers SELECT aurora\_scaleout\_tables() [AS x] and SELECT \* FROM aurora\_scaleout\_tables() [AS t]. Other listing functions get the same message with their own name. | A statement uses a listing function with WHERE, JOIN, a subquery, EXPLAIN, or another form than the two shown. A listing function called with arguments gets 42883. | 
+| 42602 | Identifier name '<name>' is invalid: <reason> | A collocation name in CREATE SCALEOUT ROUTING FUNCTION isn't valid. A collocation name accepts only letters, digits, \_, $, and -. | 
+| 0A000 | RENAME list must not rename a table to its own name | A RENAME list renames a table to its current name. | 
+| 42P07 | RENAME list must not contain duplicate target names | A RENAME list gives the same target name twice. | 
+| 0A000 | scaleout table '<table>' would have <n> members; the limit is <max> | A scaleout table statement would give the table more than 10,000 members. | 
+| 0A000 | A message that the routing function targets more collocations than a scaleout table can have members | A routing function would target more than 10,000 collocations. This limit applies to each routing function. | 
+
+------
 
 **Note**  
-A change of routing function on a table that holds rows returns no error. `ALTER ... DROP ROUTING FUNCTION` and `ADD ROUTING FUNCTION` both succeed, and the rows stay where they are. Under the new function, reads of those keys return 0 rows, so the data appears to be missing. With no routing function bound, a query returns error 1235, `Scaleout table '{{table_name}}' has no routing function name`. If another table inherits the function, `DROP ROUTING FUNCTION` returns error 1235, `cannot clear routing on scaleout table '{{table_name}}': other scaleout tables inherit its routing function`.
+**Aurora MySQL:**  
+A `CREATE OR REPLACE SCALEOUT ROUTING FUNCTION` statement returns error 1235 (42000), `This operation is not supported in query routing mode. Use the cluster endpoint directly or pin the session to a member cluster.` The routing layer doesn't recognize `CREATE OR REPLACE` as scaleout DDL.  
+**Aurora PostgreSQL:**  
+A `CREATE OR REPLACE SCALEOUT ROUTING FUNCTION` statement returns `0A000`. No `CREATE OR REPLACE` or `ALTER` form of the routing function statement exists. To change a routing function, create a new one and point the scaleout table at it.
 
 **Note**  
-For a member table whose database or routing key column is missing on its member cluster, `CREATE SCALEOUT TABLE` succeeds without validating either. Queries and inserts then return the member cluster's error: 1049 `Unknown database`, 1146 `Table '{{db_name}}.{{table_name}}' doesn't exist`, or 1054 `Unknown column '{{column_name}}' in 'where clause'`.
+**Aurora MySQL:**  
+A change of routing function on a table that holds rows returns no error. `ALTER ... DROP ROUTING FUNCTION` and `ADD ROUTING FUNCTION` both succeed, and the rows stay where they are. Under the new function, reads of those keys return 0 rows, so the data appears to be missing. With no routing function bound, a query returns error 1235, `Scaleout table '{{table_name}}' has no routing function name`. If another table inherits the function, `DROP ROUTING FUNCTION` returns error 1235, `cannot clear routing on scaleout table '{{table_name}}': other scaleout tables inherit its routing function`.  
+**Aurora PostgreSQL:**  
+A change of routing function on a table that holds rows returns no error. `ALTER SCALEOUT TABLE ... DROP ROUTING FUNCTION` and `ADD ROUTING FUNCTION` change only the routing metadata, and the rows stay where they are. Rows that the new function places on another member cluster aren't moved. If the table's key collation differs from the key of the table that it routes through, the statement fails with `42P21`. With no routing function bound, a query fails with `0A000`, `Scaleout table '{{table_name}}' has no routing function name`. If another table inherits the function, `DROP ROUTING` or `DROP ROUTING FUNCTION` fails with `0A000`, `cannot clear routing on scaleout table '{{table_name}}': other scaleout tables inherit its routing function`.
+
+**Note**  
+**Aurora MySQL:**  
+For a member table whose database or routing key column is missing on its member cluster, `CREATE SCALEOUT TABLE` succeeds without validating either. Queries and inserts then return the member cluster's error: 1049 `Unknown database`, 1146 `Table '{{db_name}}.{{table_name}}' doesn't exist`, or 1054 `Unknown column '{{column_name}}' in 'where clause'`.  
+**Aurora PostgreSQL:**  
+`CREATE SCALEOUT TABLE` doesn't check that the member tables exist on their member clusters, or that they have the routing key columns. It checks only the routing metadata, such as the data mapping of each member, that each member belongs to no other scaleout table, and how the members cover the collocations. Queries and inserts then return the member cluster's error, such as `42P01` or `42703`.

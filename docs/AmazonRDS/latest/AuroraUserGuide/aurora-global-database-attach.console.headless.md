@@ -8,6 +8,9 @@ You add the secondary cluster as you normally do when creating an Aurora global 
 
  After the primary Aurora DB cluster begins replication to the secondary, you delete the Aurora read-only DB instance from the secondary Aurora DB cluster. This secondary cluster is now considered "headless" because it no longer has a DB instance. Even without any DB instance in the secondary cluster, Aurora keeps the storage volume in sync with the primary Aurora DB cluster.
 
+**Note**  
+With Aurora PostgreSQL, you can perform a managed failover to a headless secondary Aurora DB cluster without first adding a DB instance to it. After the failover completes, the headless cluster becomes the new primary cluster, and you create a DB instance in it to connect and write to it. Because your application can't perform writes until that instance is available, the time to create it adds to your recovery time. For more information, see [Failing over to a headless secondary cluster](aurora-global-database-disaster-recovery.md#aurora-global-database-failover.managed-unplanned.headless).
+
 **Warning**  
  With Aurora PostgreSQL, to create a headless cluster in a secondary AWS Region, use the AWS CLI or RDS API to add the secondary AWS Region. Skip the step to create the reader DB instance for the secondary cluster. Currently, creating a headless cluster isn't supported in the RDS Console. For the CLI and API procedures to use, see [Adding an AWS Region to an Amazon Aurora global database](aurora-global-database-attaching.md).  
  If your global database is using an Aurora PostgreSQL engine version lower than 13.4, 12.8, or 11.13, creating a reader DB instance in a secondary Region and subsequently deleting it could lead to an Aurora PostgreSQL vacuum issue on the primary Region's writer DB instance. If you encounter this issue, restart the primary Region's writer DB instance after you delete the secondary Region's reader DB instance.

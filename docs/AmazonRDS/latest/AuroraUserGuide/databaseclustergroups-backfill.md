@@ -5,7 +5,7 @@
 In a database cluster group for Aurora, you use a data movement job to move whole collocations. For other changes, copy or rewrite the rows yourself. A mapping write or a routing function switch changes only where the routing layer looks, and moves no rows. Copy the rows first, and then change the mapping.
 
 Use this page for the following tasks:
-+ Take one database or table out of its collocation and place it on another member cluster.
++ Take one database or table out of its collocation and place it on another member cluster. On Aurora PostgreSQL, you can also take one schema out of its collocation.
 + Fill a new column, change stored values, or give rows a new routing key, in small batches through the routing endpoint.
 
 To move a whole collocation, we recommend using data movement, as described in [Moving data between member clusters](databaseclustergroups-data-movement.md). You can't move one key range of a scaleout table. A routing function switch moves no rows, so switch it only on an empty scaleout table, and data movement moves whole objects. To spread a table's keys differently, build a new scaleout table, as described in [Changing the key or splitting a busy collocation](databaseclustergroups-changing-routing-function.md#databaseclustergroups-changing-routing-function-new-table).
@@ -13,21 +13,21 @@ To move a whole collocation, we recommend using data movement, as described in [
 ## Moving data yourself
 <a name="databaseclustergroups-moving-data-yourself"></a>
 
-To place one database or table on another member cluster, copy it with your own tools. Each copy follows the same pattern: copy the rows while writes continue, stop writes for a short pause, bring the target up to date, change the mapping, and check. The tools and statements for Aurora MySQL follow the procedure.
+To place one object on another member cluster, copy it with your own tools. Each copy follows the same pattern: copy the rows while writes continue, stop writes for a short pause, bring the target up to date, change the mapping, and check. The tools and statements for each engine follow the procedure.
 
 Before you begin, do the following:
 + Export the mappings and every scaleout definition that you change, as described in [Exporting the mappings before and after a change](databaseclustergroups-changing-mappings.md#databaseclustergroups-export-mappings). You use the export to undo the change.
 + Check that no data movement job that affects the object's collocation is running.
-+ Create the target objects with their whole definition, including foreign keys, triggers, routines, and key counters.
-+ Create the application's users and grants on the target. A missing grant appears only after the mapping change, as a permission error.
++ Create the target objects with their whole definition, including foreign keys and triggers. For Aurora MySQL, also include routines and key counters. For Aurora PostgreSQL, also include functions and sequences.
++ Create the application's users or roles and grants on the target. A missing grant appears only after the mapping change, as a permission error.
 + On Aurora MySQL, a move refuses any table that has a foreign key or is referenced by one, even when the related tables move together. Drop the foreign keys before you move the tables.
-+ End sessions pinned to the source member cluster. A pinned session keeps writing the source copy after the mapping change. For more information, see [Sessions, transactions, and session pinning](databaseclustergroups-sessions.md).
++ End sessions pinned to the source member cluster. A pinned session keeps writing the source copy after the mapping change. For Aurora PostgreSQL, also close the open sessions of a database that has a database-level mapping. Such a session keeps writing the old copy, with no error, until it reconnects. For more information, see [Sessions, transactions, and session pinning](databaseclustergroups-sessions.md).
 
 **To move data yourself**
 
 1. From a host that reaches both member cluster endpoints, copy the definitions, and then copy the rows from a consistent snapshot.
 
-1. Stop writes to the moving objects. Pause the application, or set the source database read-only on the source writer (direct). Writes then fail, and the application retries them.
+1. Stop writes to the moving objects. Pause the application, or stop writes on the source writer (direct). For Aurora MySQL, set the source database read-only. For Aurora PostgreSQL, revoke write privileges. Writes then fail, and the application retries them.
 
 1. Over direct connections, re-copy what changed since step 1, including deleted rows. Compare counts and checksums on the source and the target, and continue only if they match.
 
@@ -37,7 +37,7 @@ Before you begin, do the following:
 
 1. At the routing endpoint, from a new connection, run a routed read of each moved name and of a name that didn't move.
 
-1. Resume writes, or make the source database writable again on the source writer (direct).
+1. Resume writes, or allow writes again on the source writer (direct). For Aurora MySQL, make the source database writable again. For Aurora PostgreSQL, grant the write privileges again.
 
 1. After your rollback window closes, clean up the source copy over a direct connection, not through the routing endpoint.
 
@@ -73,8 +73,35 @@ ALTER SCHEMA {{CLUSTER_DB}} READ ONLY = 0;
 The schema setting covers the whole database on the member cluster, including tables that stay. If it fails with `1205`, a transaction is open on the database. Let the transaction finish, and then run the statement again.
 
 ------
+#### [ Aurora PostgreSQL ]
 
-If routed reads miss rows after the mapping change, write the mapping back from your export. Copy back to the source any rows written on the target since the mapping change, and resolve key counter clashes in that copy.
+`CREATE TABLE ... (LIKE ... INCLUDING ALL)` copies no foreign keys or triggers. Re-create them yourself before you begin. After the final copy, set each sequence on the target with `setval` to the source value. An insert into a child table without its parent fails with SQLSTATE `23503`.
+
+Step 1, over direct connections, copy the definitions and then the rows with a logical copy tool. For example, run `pg_dump --schema-only` and then `pg_dump --data-only`, or use `COPY`.
+
+Step 2, stop writes with standard Aurora PostgreSQL statements. No statement of the group blocks writes on the source for you. Revoke write privileges from the application roles, or hold `LOCK TABLE ... IN EXCLUSIVE MODE` in the copying session.
+
+```sql
+REVOKE INSERT, UPDATE, DELETE ON {{CLUSTER_SCHEMA}}.{{CLUSTER_TABLE}} FROM {{APP_ROLE}};
+```
+
+Step 4, change the mapping. Set the target and a collocation of its own in one `UPDATE`. An `UPDATE` that sets `member_cluster_alias` alone on one mapping of a shared collocation fails with SQLSTATE `2BP01`. Don't delete and insert the mapping again, because the object doesn't route between the two statements.
+
+```sql
+UPDATE dbclustergroup_sys.data_mappings
+   SET member_cluster_alias = '{{TARGET_ALIAS}}', router_collocation_group = '{{NEW_COLLOCATION_GROUP}}'
+ WHERE (router_db_name, router_schema_name, router_table_name) = ('{{ROUTER_DB}}', '{{ROUTER_SCHEMA}}', '{{ROUTER_TABLE}}');
+```
+
+Step 6, grant the write privileges again, or end the transaction that holds the lock.
+
+```sql
+GRANT INSERT, UPDATE, DELETE ON {{CLUSTER_SCHEMA}}.{{CLUSTER_TABLE}} TO {{APP_ROLE}};
+```
+
+------
+
+If routed reads miss rows after the mapping change, write the mapping back from your export. Copy back to the source any rows written on the target since the mapping change, and resolve key clashes in that copy. For Aurora MySQL, these are key counter clashes. For Aurora PostgreSQL, these are sequence clashes.
 
 ## Running a keyed backfill
 <a name="databaseclustergroups-running-a-keyed-backfill"></a>
@@ -94,10 +121,23 @@ Before you begin, do the following:
 
 1. At the routing endpoint, run one batch for each key, with the key sent as its native type.
 
+------
+#### [ Aurora MySQL ]
+
    ```sql
    UPDATE {{ROUTER_DB}}.{{TABLE}} SET {{COLUMN}} = {{VALUE}}
     WHERE {{KEY_COLUMN}} = {{KEY}} AND {{PK}} >= {{LO}} AND {{PK}} < {{HI}};
    ```
+
+------
+#### [ Aurora PostgreSQL ]
+
+   ```sql
+   UPDATE {{ROUTER_SCHEMA}}.{{TABLE}} SET {{COLUMN_NAME}} = {{VALUE}}
+    WHERE {{KEY_COLUMN}} = {{KEY}} AND {{PK}} >= {{LO}} AND {{PK}} < {{HI}};
+   ```
+
+------
 
    Group keys by member cluster, so that one member cluster's batches finish before the next one's start. Bound each batch with a statement time limit.
 

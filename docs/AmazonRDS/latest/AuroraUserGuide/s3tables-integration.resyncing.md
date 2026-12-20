@@ -30,7 +30,7 @@ During an automatic resync, the table moves through the following states:
 
 For a description of each state, see [Table states](s3tables-integration.monitoring.md#s3tables-integration.monitoring.table-states).
 
-If automatic resyncs fail three times, the table enters the `FAILED` state with the reason `RESYNC_PERMANENTLY_REJECTED`. For more information, see [A table is not being replicated](s3tables-integration.troubleshooting.md#s3tables-integration.troubleshooting.table).
+If automatic resyncs fail three times, the table enters the `FAILED` state with the reason `INTERNAL_ERROR`. If Amazon S3 Tables can't use the table's name, the reason is `SOURCE_UNSUPPORTED_TABLE_NAME` instead. For more information, see [A table is not being replicated](s3tables-integration.troubleshooting.md#s3tables-integration.troubleshooting.table).
 
 The integration starts an automatic resync for the following common reasons:
 + A DDL change that requires a resync. For the list, see [Changes that cause a resync](s3tables-integration.schema-changes.md#s3tables-integration.schema-changes.resync).

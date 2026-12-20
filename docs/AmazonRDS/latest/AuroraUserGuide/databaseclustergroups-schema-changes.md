@@ -6,19 +6,25 @@ In a database cluster group for Aurora, each member cluster holds its own table 
 
 The usual way to reach each member cluster is a session pin. A pinned session passes statements through to its member cluster, so anything the member cluster accepts runs there, including DDL, administrative statements, and catalog reads. You can also use a direct connection.
 
-In query routing mode, the routing layer rejects DDL with one error: Aurora MySQL error `1235` (SQLSTATE `42000`). A statement that the routing layer doesn't recognize and one that it recognizes but doesn't route return the same error, so match on the outcome, not on the text. For the error text, see [Error codes for database cluster groups for Aurora](databaseclustergroups-error-reference.md).
+In query routing mode, the routing endpoint refuses DDL. On Aurora MySQL, it rejects DDL with one error, Aurora MySQL error `1235` (SQLSTATE `42000`). A statement that the routing layer doesn't recognize and one that it recognizes but doesn't route return the same error, so match on the outcome, not on the text. On Aurora PostgreSQL, the refusal applies whatever table the statement names, and includes `CREATE`, `ALTER`, and `DROP` on tables, views, indexes, schemas, sequences, and functions, and `COMMENT`. The statement fails with SQLSTATE `0A000`, `This operation is not supported in query routing mode. Use the cluster endpoint directly or pin the session to a member cluster.` For more information, see [Error codes for database cluster groups for Aurora](databaseclustergroups-error-reference.md).
 
 The following table shows where to run each kind of statement.
 
 
 | Statement | Where it runs | 
 | --- | --- | 
-| CREATE, ALTER, DROP, RENAME, and TRUNCATE on a table, and CREATE INDEX | A session pin or a direct connection, with cluster names | 
-| Stored procedures, functions, triggers, and events | A session pin or a direct connection, on each member cluster that needs them | 
+| CREATE, ALTER, DROP, RENAME, and TRUNCATE on a table, and CREATE INDEX (Aurora MySQL) | A session pin or a direct connection, with cluster names | 
+| CREATE, ALTER, and DROP on a table, ALTER TABLE ... RENAME, and CREATE INDEX (Aurora PostgreSQL) | A session pin or a direct connection, with cluster names | 
+| TRUNCATE of a table that a data mapping places (Aurora PostgreSQL) | The routing endpoint, when every named table is on one member cluster. TRUNCATE of a scaleout table fails with SQLSTATE 0A000, This statement type cannot be routed, so run it with a session pin or a direct connection on each member cluster. | 
+| Stored procedures, functions, triggers, and events (Aurora MySQL) | A session pin or a direct connection, on each member cluster that needs them | 
+| Functions, procedures, and triggers (Aurora PostgreSQL) | A session pin or a direct connection, on each member cluster that needs them | 
 | Scaleout table and routing function statements | The routing endpoint, in a session that isn't pinned. A routing function has no ALTER statement. See [Changing a routing function](databaseclustergroups-changing-routing-function.md). | 
-| GRANT and REVOKE for a scaleout table | On each member table, on each member cluster, with cluster names | 
-| LOCK TABLES on a scaleout table | On its member tables, through a session pin or a direct connection | 
-| Account statements for router users, such as CREATE USER | The routing endpoint. Create the same-named user on each member cluster too. See [Router users and routing layer privileges](databaseclustergroups-router-users.md). | 
+| GRANT and REVOKE for a scaleout table (Aurora MySQL) | On each member table, on each member cluster, with cluster names | 
+| GRANT and REVOKE for a scaleout table (Aurora PostgreSQL) | On each member table, on each member cluster, with cluster names. At the routing endpoint, GRANT on database objects fails with SQLSTATE 0A000, GRANT on database objects is not supported; execute on a member cluster directly. | 
+| LOCK TABLES on a scaleout table (Aurora MySQL) | On its member tables, through a session pin or a direct connection | 
+| LOCK TABLE on a scaleout table (Aurora PostgreSQL) | On its member tables, through a session pin or a direct connection. At the routing endpoint, the statement fails with SQLSTATE 0A000. | 
+| Account statements for router users, such as CREATE USER (Aurora MySQL) | The routing endpoint. Create the same-named user on each member cluster too. See [Router users and routing layer privileges](databaseclustergroups-router-users.md). | 
+| Statements for router users, such as CREATE ROLE ... WITH LOGIN (Aurora PostgreSQL) | The routing endpoint. Create the same-named role on each member cluster too. See [Router users and routing layer privileges](databaseclustergroups-router-users.md). | 
 
 Through a pin or a direct connection, use the cluster names from the `cluster_*_name` columns of `dbclustergroup_sys.data_mappings`. To change mappings and routing functions, see [Changing data mappings](databaseclustergroups-changing-mappings.md) and [Changing a routing function](databaseclustergroups-changing-routing-function.md).
 
@@ -26,14 +32,19 @@ Through a pin or a direct connection, use the cluster names from the `cluster_*_
 <a name="databaseclustergroups-pin-ddl"></a>
 
 A session pin binds your routing endpoint session to one member cluster and passes every statement through, so any DDL that the member cluster accepts runs there. You can roll out DDL to each member cluster in turn from one connection. For more information, see [Session pinning](databaseclustergroups-sessions.md#databaseclustergroups-session-pinning). Keep the following in mind:
-+ A pin applies to your session only, so use a dedicated session, not a pooled connection. You can't set or clear a pin inside a transaction.
++ A pin applies to your session only, so use a dedicated session, not a pooled connection. You can't set or clear a pin inside a transaction. On Aurora PostgreSQL, a pin or unpin inside a transaction block fails with SQLSTATE `25001`, `not allowed to pin in a transaction block` or `not allowed to unpin in a transaction block`.
++ On Aurora PostgreSQL, send the pin and the unpin with the simple query protocol. For the pin rules, see [Usage notes](databaseclustergroups-sql-set-router-cluster-pin.md#databaseclustergroups-sql-set-router-cluster-pin-usage).
 + A pinned session uses cluster names and passes `dbclustergroup_sys` reads and `SCALEOUT` statements to the member cluster, where they fail. Change these definitions in an unpinned session.
 + A write to a member table through a pin bypasses routing. Keep each row on the member cluster that its key maps to.
-+ A pin keeps the session's current database and doesn't convert it, so a router database name doesn't resolve on the member cluster. Name the cluster database name in the pin.
++ On Aurora MySQL, a pin keeps the session's current database and doesn't convert it, so a router database name doesn't resolve on the member cluster. Name the cluster database name in the pin.
+
+  On Aurora PostgreSQL, the pin names its database: `'{{MEMBER_CLUSTER_ALIAS}}/{{CLUSTER_DB}}'`. A value without `/` fails with SQLSTATE `22023`. An unknown alias fails with SQLSTATE `42704`. A member cluster that isn't accepting new sessions fails the pin with SQLSTATE `HV014`, `the member cluster is not accepting new sessions`.
++ On Aurora PostgreSQL, when you pin, each SQL-level prepared statement is prepared again on the member cluster. A prepared statement for another member cluster then fails at `EXECUTE` with SQLSTATE `22P02`.
++ On Aurora PostgreSQL, unpinning ends the member cluster session that the pin used, so its temporary tables are dropped. The session at the routing endpoint stays open. For more information, see [Usage notes](databaseclustergroups-sql-set-router-cluster-pin.md#databaseclustergroups-sql-set-router-cluster-pin-usage).
 
 **To roll out DDL through a session pin**
 
-1. Connect to the routing endpoint as a router user whose same-named member cluster user has DDL privileges on each member cluster that holds the object. Read the aliases from `dbclustergroup_sys.member_cluster_mappings`.
+1. Connect to the routing endpoint as a router user whose same-named member cluster user, or on Aurora PostgreSQL role, has DDL privileges on each member cluster that holds the object. Read the aliases from `dbclustergroup_sys.member_cluster_mappings`.
 
 1. At the routing endpoint, outside a transaction, pin the session to the first member cluster, and confirm which one you reached.
 
@@ -45,24 +56,49 @@ A session pin binds your routing endpoint session to one member cluster and pass
 
 If the routing layer can't reach a member cluster, use a direct connection. The statements are as follows.
 
-To pin with a database, use `'{{MEMBER_CLUSTER_ALIAS}}@{{CLUSTER_DB}}'`. For the variable, see [router\_cluster\_pin](databaseclustergroups-router-session-variables.md#databaseclustergroups-sysviews-router-cluster-pin).
+On Aurora MySQL, to pin with a database, use `'{{MEMBER_CLUSTER_ALIAS}}@{{CLUSTER_DB}}'`. For the variable, see [router\_cluster\_pin](databaseclustergroups-router-session-variables.md#databaseclustergroups-sysviews-router-cluster-pin).
 
-Step 2, pin and confirm:
+Step 2, pin and confirm. On Aurora PostgreSQL, `SHOW router_cluster_pin` doesn't confirm a pin, so run a function on the member cluster instead, for example `aurora_db_instance_identifier()`.
+
+------
+#### [ Aurora MySQL ]
 
 ```sql
 SET SESSION router_cluster_pin = '{{MEMBER_CLUSTER_ALIAS}}';
 SELECT @@hostname, @@aurora_server_id;
 ```
 
-If the routing layer refuses the pin with error `1231`, use a quoted alias from `member_cluster_mappings`. For the error text, see [Error codes for database cluster groups for Aurora](databaseclustergroups-error-reference.md).
+------
+#### [ Aurora PostgreSQL ]
+
+```sql
+SET SESSION router_cluster_pin = '{{MEMBER_CLUSTER_ALIAS}}/{{CLUSTER_DB}}';
+SELECT aurora_db_instance_identifier();
+```
+
+------
+
+On Aurora MySQL, if the routing layer refuses the pin with error `1231`, use a quoted alias from `member_cluster_mappings`. For the error text, see [Error codes for database cluster groups for Aurora](databaseclustergroups-error-reference.md).
 
 Step 3, run the DDL:
+
+------
+#### [ Aurora MySQL ]
 
 ```sql
 ALTER TABLE {{CLUSTER_DB}}.{{TABLE}} ADD COLUMN {{COLUMN}} {{COLUMN_TYPE}} NULL;
 ```
 
-Step 4, clear the pin. Temporary objects on the member cluster don't block the return to routing.
+------
+#### [ Aurora PostgreSQL ]
+
+```sql
+ALTER TABLE {{CLUSTER_SCHEMA}}.{{TABLE}} ADD COLUMN {{COLUMN_NAME}} {{COLUMN_TYPE}} NULL;
+```
+
+------
+
+Step 4, clear the pin. On Aurora MySQL, temporary objects on the member cluster don't block the return to routing.
 
 ```sql
 SET SESSION router_cluster_pin = DEFAULT;
@@ -90,7 +126,7 @@ Before you begin, do the following:
 + From the mapping rows, find each member cluster that holds the object and, for a scaleout table, each member table's cluster name.
 + Classify the change. An **expand** (add an object or column) runs member DDL first and the definitions last. A **contract** (remove one) does the reverse. A rename is both. A change to a routing key column is a routing change. See [Changing a routing function](databaseclustergroups-changing-routing-function.md).
 + Plan for the period when only some member clusters have the new schema. See [Keeping member clusters consistent](#databaseclustergroups-schema-changes-consistency).
-+ Check that no move of the object's collocation is running, because a move blocks DDL on the objects that it carries until the job ends. Check that no long transaction holds metadata locks. Before you add a unique key, check each member cluster for duplicates. Otherwise, the DDL fails on some member clusters and succeeds on others.
++ Check that no move of the object's collocation is running, because a move blocks DDL on the objects that it carries until the job ends. On Aurora PostgreSQL, the move refuses DDL on those objects with SQLSTATE `57014` until its cleanup completes, when `cleanup_status` reads `Complete`. Check that no long transaction holds a lock on the table. Before you add a unique key, check each member cluster for duplicates. Otherwise, the DDL fails on some member clusters and succeeds on others.
 
 **To roll out a schema change**
 
@@ -110,28 +146,56 @@ The statements for steps 2 and 5 are as follows.
 
 Step 2, remove the definitions of a contract:
 
+------
+#### [ Aurora MySQL ]
+
 ```sql
 DROP SCALEOUT TABLE {{ROUTER_DB}}.{{TABLE}};
 DELETE FROM dbclustergroup_sys.data_mappings
  WHERE (router_db_name, router_table_name) = ('{{ROUTER_DB}}', '{{ROUTER_TABLE}}');
 ```
 
-Step 5, apply the definitions of an expand from a script:
+------
+#### [ Aurora PostgreSQL ]
+
+```sql
+DROP SCALEOUT TABLE {{SCALEOUT_TABLE}};
+DELETE FROM dbclustergroup_sys.data_mappings
+ WHERE (router_db_name, router_schema_name, router_table_name) = ('{{ROUTER_DB}}', '{{ROUTER_SCHEMA}}', '{{ROUTER_TABLE}}');
+```
+
+------
+
+Step 5, apply the definitions of an expand from a script. On Aurora PostgreSQL, `psql` runs in autocommit mode by default, which scaleout table and routing function statements need. With autocommit off, they fail with SQLSTATE `25001`.
+
+------
+#### [ Aurora MySQL ]
 
 ```bash
 mysql --defaults-extra-file={{OPTION_FILE}} -h {{ROUTING_ENDPOINT}} -P 3306 --ssl-mode=REQUIRED \
   < {{MAPPING_SCRIPT}}
 ```
 
-The rollout is complete when the signatures match everywhere and a routed statement that uses the new schema succeeds. If the DDL fails on one member cluster, make them match before you continue. See [Troubleshooting data moves and schema changes](databaseclustergroups-ts-operations.md). To rename a mapped table, see [Renaming an object and keeping its mappings](databaseclustergroups-changing-mappings.md#databaseclustergroups-renaming-an-object-and-keeping-its-mappings).
+------
+#### [ Aurora PostgreSQL ]
+
+```bash
+psql "host={{ROUTING_ENDPOINT}} port=5432 user={{ROUTER_USER}} dbname=postgres_dbclustergroup sslmode=require" \
+    -v ON_ERROR_STOP=1 \
+    -f {{MAPPING_SCRIPT}}
+```
+
+------
+
+The rollout is complete when the signatures match everywhere and a routed statement that uses the new schema succeeds. If the DDL fails on one member cluster, make them match before you continue. For Aurora PostgreSQL, DDL is transactional on each member cluster, so a failed DDL statement leaves that member cluster unchanged. The exception is `CREATE INDEX CONCURRENTLY` or `REINDEX CONCURRENTLY`, which can leave an invalid index that you drop before you retry. See [Troubleshooting data moves and schema changes](databaseclustergroups-ts-operations.md). To rename a mapped table, see [Renaming an object and keeping its mappings](databaseclustergroups-changing-mappings.md#databaseclustergroups-renaming-an-object-and-keeping-its-mappings).
 
 ## Changing scaleout tables
 <a name="databaseclustergroups-schema-changes-scaleout-ddl"></a>
 
 At the routing endpoint, `CREATE`, `ALTER`, and `DROP SCALEOUT TABLE` and the routing function statements change only these definitions. You change member tables with standard DDL on each member cluster. Because the routing layer doesn't check that member tables match, apply identical DDL to each, check for drift after each change, and do the following:
-+ Keep a copy of each scaleout table and routing function definition, or read it back with `SHOW CREATE SCALEOUT TABLE` and `SHOW CREATE SCALEOUT ROUTING FUNCTION`.
-+ Before any member table change, read the key column from `SHOW CREATE SCALEOUT TABLE`. The routing layer doesn't detect a member cluster change that alters, renames, or drops the key column, and keyed reads on that member cluster then fail. To change the key column, see [Changing a routing function](databaseclustergroups-changing-routing-function.md).
-+ To rename a scaleout table, run `ALTER SCALEOUT TABLE {{old_name}} RENAME TO {{new_name}}` at the routing endpoint. The new name must not be in use in the group.
++ Keep a copy of each scaleout table and routing function definition, or read it back. On Aurora MySQL, use `SHOW CREATE SCALEOUT TABLE` and `SHOW CREATE SCALEOUT ROUTING FUNCTION`. On Aurora PostgreSQL, use `SELECT aurora_get_scaleout_tabledef('{{SCALEOUT_TABLE}}');` and `SELECT aurora_get_scaleout_routing_functiondef('{{ROUTING_FUNCTION}}');`.
++ Before any member table change, read the key column. On Aurora MySQL, use `SHOW CREATE SCALEOUT TABLE`; on Aurora PostgreSQL, use `aurora_get_scaleout_tabledef`. The routing layer doesn't detect a member cluster change that alters, renames, or drops the key column, and keyed reads on that member cluster then fail. To change the key column, see [Changing a routing function](databaseclustergroups-changing-routing-function.md).
++ To rename a scaleout table, run `ALTER SCALEOUT TABLE {{old_name}} RENAME TO {{new_name}}` at the routing endpoint. The new name must not be in use in the group. On Aurora PostgreSQL, one statement can rename several tables, the rename changes only the routing metadata, and the member tables keep their names. On Aurora PostgreSQL, a name that another scaleout table already holds fails with SQLSTATE `42710`.
 
 ## Keeping member clusters consistent
 <a name="databaseclustergroups-schema-changes-consistency"></a>
@@ -146,18 +210,20 @@ Member tables of one scaleout table can have different schemas until you finish 
 | A column dropped from one member table of a scaleout table | An unknown-column error for that member cluster's keys only | 
 | A column's collation changed on one member cluster | Results that differ by member cluster, with no error | 
 
-Add a nullable column first, and drop an old column in a later release, after the application stops using it. If no order keeps every step valid, split the change across two releases. Keep definers, privileges, and parameter groups the same on every member cluster (see [Parameter groups for Amazon Aurora](USER_WorkingWithParamGroups.md)). A move blocks DDL on the objects that it carries until the job ends. To compare member clusters, see [Auditing member cluster configuration](databaseclustergroups-auditing.md#databaseclustergroups-auditing-member-cluster-consistency).
+Add a nullable column first, and drop an old column in a later release, after the application stops using it. If no order keeps every step valid, split the change across two releases. Keep privileges and parameter groups the same on every member cluster, as well as definers on Aurora MySQL or owners on Aurora PostgreSQL (see [Parameter groups for Amazon Aurora](USER_WorkingWithParamGroups.md)). A move blocks DDL on the objects that it carries until the job ends. To compare member clusters, see [Auditing member cluster configuration](databaseclustergroups-auditing.md#databaseclustergroups-auditing-member-cluster-consistency).
 
-The unknown-table error is `1146`, and the unknown-column error is `1054`. For DDL that creates functions or triggers, keep `log_bin_trust_function_creators` the same on every member cluster.
+On Aurora MySQL, the unknown-table error is `1146` and the unknown-column error is `1054`. For DDL that creates functions or triggers, also keep `log_bin_trust_function_creators` the same on every member cluster. On Aurora PostgreSQL, the routing layer returns the unknown-table error itself, with SQLSTATE `42P01`, `relation "<schema>.<table>" does not exist`, and the member cluster returns the unknown-column error, with SQLSTATE `42703`.
 
 ## Using schema-change tools
 <a name="databaseclustergroups-schema-changes-tools"></a>
 
-Use the same schema-change tools that you use on a standalone Aurora cluster. Run them over a direct connection to each member cluster's writer endpoint, or through a session pin, one run per member cluster, not through query routing. Give each tool its own account on each member cluster. Run one pipeline per group at a time, because a tool's lock covers only its own member cluster. Check for drift before and after every release. Keep the tools' shadow tables out of data mappings and routed reads.
+Use the same schema-change tools that you use on a standalone Aurora cluster. Run them over a direct connection to each member cluster's writer endpoint, one run per member cluster, not through query routing. On Aurora MySQL, you can also run them through a session pin. Give each tool its own account on each member cluster, or a role on Aurora PostgreSQL. Run one pipeline per group at a time, because a tool's lock covers only its own member cluster. Check for drift before and after every release. Keep the tools' shadow tables out of data mappings and routed reads.
 
-Query routing doesn't support trigger-based tools such as pt-online-schema-change or binary-log-based tools such as gh-ost. Run them on each member cluster. For each tool's requirements, see the tool's own documentation.
+On Aurora MySQL, query routing doesn't support trigger-based tools such as pt-online-schema-change or binary-log-based tools such as gh-ost. Run them on each member cluster.
 
-The routing layer doesn't implement the advisory lock functions, such as `GET_LOCK`. A tool that takes an advisory lock to coordinate concurrent deploys, such as Flyway, must apply its changes over a direct connection or a session pin. That lock then covers only the member cluster that the tool reaches.
+On Aurora MySQL, the routing layer doesn't implement the advisory lock functions, such as `GET_LOCK`. On Aurora PostgreSQL, a table-less `SELECT` of an advisory lock function, such as `pg_advisory_lock()`, fails at the routing endpoint with SQLSTATE `0A000`, because the statement resolves to no member cluster. A tool that takes an advisory lock to coordinate concurrent deploys, such as Flyway, must apply its changes over a direct connection. On Aurora MySQL, it can also use a session pin. That lock then covers only the member cluster that the tool reaches. For each tool's requirements, see the tool's own documentation.
+
+A migration tool can apply data migrations in the same run as schema changes. Run the schema changes on each member cluster. Insert a data migration's rows into a scaleout table one time, through the routing endpoint. Keep the rows of each `INSERT` in one collocation, and keep each transaction on one member cluster. The simplest way is one row in each transaction. Then mark that data migration as applied on each member cluster without running it there. On Aurora PostgreSQL, a direct connection or a pinned session writes each row to the member cluster that it reaches, whatever the row's routing key, so don't run such a data migration on each member cluster. For example, with Django, mark it as applied with `migrate --fake`.
 
 ## Deploying mapping and routing changes from a pipeline
 <a name="databaseclustergroups-schema-changes-pipeline"></a>
