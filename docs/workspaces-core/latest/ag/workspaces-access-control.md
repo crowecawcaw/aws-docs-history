@@ -68,7 +68,10 @@ The following example shows policy statements that you could use to grant access
                 "ec2:CreateVolume",
                 "ec2:AttachVolume",
                 "ec2:DetachVolume",
-                "ec2:ModifyVolume"
+                "ec2:ModifyVolume",
+                "ec2:ModifyInstanceAttribute",
+                "ec2:ModifyInstanceCapacityReservationAttributes",
+                "ec2:ModifyInstanceCpuOptions"
             ],
             "Resource": "*",
             "Condition": {
