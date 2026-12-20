@@ -16,6 +16,7 @@ atx                           # Start new conversation
 atx --resume                  # Resume most recent conversation
 atx --conversation-id <id>    # Resume specific conversation
 atx -t                        # Start with all tools trusted
+atx --mcp-config <config>     # Start with the MCP servers in <config>
 ```
 
 **Interactive session commands**
@@ -41,6 +42,7 @@ Execute a transformation definition on a code repository.
 | -d | --do-not-learn | - | Opt out of lesson extraction from this execution. Has no other effect for shared transformation definitions, whose runs don't add lessons to your account. Can't be used with --share-learnings. | 
 | - | --share-learnings | - | For a shared transformation definition only: contribute lessons from this run to the owner's transformation definition. Needs the ExecuteWithLearningsAndContribution permission. Can't be used with -d. | 
 | -g | --configuration | <config> | Path to config file (JSON or YAML) or key=value pairs | 
+| - | --mcp-config | <config> | MCP servers for this run, instead of the ones in \~/.aws/atx/mcp.json: a file:// URL of a JSON file, or the JSON itself. For instructions on configuring MCP servers, see [Model Context Protocol (MCP) Servers](custom-workflows.md#custom-mcp-servers). | 
 | --tv | --transformation-version | <version> | Version of the transformation definition to use | 
 | --limit | --limit | <limit> | Set [Agent Minutes](https://aws.amazon.com/transform/pricing/) budget limit. Transformation exits when limit is reached and can be resumed with an increased limit | 
 | -h | --help | - | Display help for command | 
@@ -250,7 +252,7 @@ atx update --target-version <version>  # Update to specific version
 
 **atx mcp tools**
 
-Allows clients to view/confirm their MCP tool configurations. Updates to the configurations must be managed directly via the file \~/.aws/atx/mcp.json 
+Allows clients to view/confirm their MCP tool configurations. To update the configurations, edit the file `~/.aws/atx/mcp.json`. To use other MCP servers for one run, add `--mcp-config` to the command that starts an interactive or headless session, or to `atx custom def exec`. `atx mcp tools` shows only the servers in this file, not the ones that you pass with `--mcp-config`. For more information about MCP servers, see [Model Context Protocol (MCP) Servers](custom-workflows.md#custom-mcp-servers). 
 
 ```
 atx mcp tools     # View list of MCP servers

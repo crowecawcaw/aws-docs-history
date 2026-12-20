@@ -52,14 +52,14 @@ By default, the discovery tool keeps collected data for 30 days. It deletes olde
 
 Shorter retention saves space, but it also reduces the range of data you can export. An export can only include data that the discovery tool still holds. We recommend that you keep retention as long as the range you plan to export.
 
-You can change retention settings even while collection is paused.
+You can change retention settings even while collection is paused. If the discovery tool can't read your saved retention settings, the **Settings** page shows **Retention settings could not be read**, and you can't edit or save retention settings or prune data until the problem is fixed. For more information, see [Common error messages](discovery-tool-troubleshooting.md#discovery-tool-ui-messages).
 
 ## Reviewing usage and pruning data
 <a name="discovery-tool-storage-prune"></a>
 
 The **Settings** page shows current disk usage. It also shows free space inside the database, and a **Database usage by module** breakdown. This information shows which module holds the most data.
 
-**Prune data** deletes data older than a period that you set. It applies only to the modules that you select. You can use your saved period, or set a different one for that run.
+**Warning**  
+Pruning deletes collected data permanently. If you set 0 days, the discovery tool deletes all data for the module that you chose, or for all modules. Export any data you still need first.
 
-**Important**  
-Pruning deletes collected data permanently. If you set 0 days, the discovery tool deletes all data for the modules that you select. Export any data you still need first.
+**Prune data** deletes data older than a period that you set, for one module or for all modules. Choose **Prune data** under **Database usage by module**. For **Module (optional)**, choose a module, or leave it empty to prune all modules. For **Retention days (optional)**, leave it empty to use your saved retention period, or enter a different period for this run. Select **I understand this action is irreversible**, and then choose **Prune**.

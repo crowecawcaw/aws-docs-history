@@ -368,6 +368,8 @@ The AWS Transform CLI supports Model Context Protocol (MCP) servers, which exten
 
 Configure MCP servers in the `~/.aws/atx/mcp.json` file. The AWS Transform CLI supports two types of MCP servers: local command-based servers and remote HTTP servers.
 
+The AWS Transform CLI starts your MCP servers only for the commands that use them: when you start an interactive or headless session, and when you run `atx custom def exec` or `atx mcp tools`.
+
 **Local command-based servers:**
 
 Local servers run as child processes on your machine. Configure them with the `command` property:
@@ -402,6 +404,25 @@ Remote servers connect to MCP servers hosted at an HTTP or HTTPS URL. Configure 
 
 The `headers` property is optional and supports environment variable expansion using `${VAR_NAME}` syntax. This allows you to store sensitive values like API tokens in environment variables rather than in the configuration file.
 
+**Remote servers with IAM authorization:**
+
+Some remote servers require AWS IAM authorization, for example a server behind an Amazon API Gateway API that uses `AWS_IAM` authorization. For these servers, add the `auth` property. The AWS Transform CLI then signs each request to the server with AWS Signature Version 4 (SigV4), using the same AWS credentials that it uses to call AWS Transform.
+
+```json
+{
+  "mcpServers": {
+    "my-iam-server": {
+      "url": "https://abc123.execute-api.us-west-2.amazonaws.com/prod/mcp",
+      "auth": {
+        "type": "sigv4",
+        "service": "execute-api",
+        "region": "us-west-2"
+      }
+    }
+  }
+}
+```
+
 **Configuration properties:**
 
 Local command-based servers support the following properties:
@@ -412,6 +433,26 @@ Local command-based servers support the following properties:
 Remote HTTP servers support the following properties:
 + `url` (required) - The HTTP or HTTPS URL of the remote MCP server
 + `headers` (optional) - HTTP headers to include in requests, with support for `${VAR_NAME}` environment variable expansion
++ `auth` (optional) - The AWS SigV4 signing settings for requests to the server
+
+The `auth` property supports the following properties:
++ `type` (required) – `sigv4`, the only supported type
++ `service` (required) – The signing name of the endpoint's AWS service, such as `execute-api` for API Gateway
++ `region` (required) – The AWS Region of the endpoint, such as `us-west-2`
+
+With `auth`, the URL must use HTTPS, and `headers` can't include `Authorization` or `Host`, because the CLI sets these headers itself. When the CLI starts a server with an invalid `auth`, it stops with an error message that names the server.
+
+**Using other MCP servers for one run:**
+
+To use other MCP servers for one run, add `--mcp-config` to the command that starts an interactive or headless session, or to `atx custom def exec`. The option takes a `file://` URL of a JSON file in the same format as `mcp.json`, or the JSON itself. The run uses these servers instead of the ones in `~/.aws/atx/mcp.json`, and the CLI checks them the same way. If the value is invalid, the CLI stops with an error.
+
+```bash
+atx custom def exec -n my-transformation -p . --mcp-config file:///path/to/my-mcp-servers.json
+atx --mcp-config '{"mcpServers": {"my-remote-server": {"url": "https://api.example.com/mcp"}}}'
+```
+
+**Note**  
+The `auth` property and the `--mcp-config` option require CLI version 3.27.0 or later.
 
 **Managing MCP servers:**
 

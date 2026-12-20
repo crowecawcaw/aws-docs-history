@@ -7,7 +7,8 @@
 
 If an export does not include all the data you expect, open the `export_summary.json` file in the export ZIP and check `overall_status` and each module's errors to identify which servers or data types were affected and why. For a description of the file, see [Understanding the export summary](discovery-tool-data-collection.md#discovery-tool-export-summary).
 
-**Insufficient memory for export**
+### Insufficient memory for export
+<a name="discovery-tool-export-insufficient-memory"></a>
 
 Before an export starts, the discovery tool estimates how much memory it needs. If there is not enough memory, the discovery tool doesn't start the export and displays the message `Insufficient memory for export`, followed by the estimated and available memory. This message does not mean that the service failed. To export your data, try the following, in order:
 
@@ -17,15 +18,23 @@ Before an export starts, the discovery tool estimates how much memory it needs. 
 
 1. Increase the VM's memory, and then raise the service memory limit. The service is limited to 14 GB of memory by default, so adding VM memory alone has no effect. For instructions, see [Disk and memory sizing](discovery-tool-disk-sizing.md).
 
-**Another export is already in progress**
+### Process metrics stopped early because memory was low
+<a name="discovery-tool-export-process-metrics-low-memory"></a>
+
+If the appliance runs low on memory during an export, the discovery tool stops exporting process metrics and finishes the export with what it has. The export and the `process_metrics` module are `partial`. The module's error starts with `process_metrics stopped early: memory low`, and it lists the dates that are fully included, partially included, and omitted. The discovery tool exports the newest dates first, so the omitted dates are the oldest ones. To get the missing data, export **Process Metrics** again for the partially included and omitted dates.
+
+### Another export is already in progress
+<a name="discovery-tool-export-in-progress"></a>
 
 The discovery tool runs one export at a time. Wait for the current export to finish, and then try again.
 
-**Export fails through a proxy or load balancer**
+### Export fails through a proxy or load balancer
+<a name="discovery-tool-export-proxy-timeout"></a>
 
 A large export can take up to 30 minutes. If you access the discovery tool console through a reverse proxy or load balancer, set its timeout to more than 30 minutes.
 
-**Update fails or the new version does not work**
+### Update fails or the new version does not work
+<a name="discovery-tool-update-fails"></a>
 
 If an in-place update does not finish, or the discovery tool does not work after the update, roll back to the previous version. For more information, see [Rolling back a manual update](discovery-tool-configure.md#discovery-tool-updating-rollback).
 
@@ -133,6 +142,15 @@ When you experience VMware module configuration errors follow these steps to ver
    issuer=/CN=CA/DC=vsphere/DC=local/C=US/ST=California/O=vcsa.onpremsim.env/OU=VMware Engineering
    ---
    ```
+
+## vCenter source connects but discovers no VMs
+<a name="discovery-tool-vcenter-no-vms"></a>
+
+If a vCenter source connects but its **Discovered VMs** value stays at 0, the vCenter account might not be able to view the ESXi hosts that run your VMs. The discovery tool doesn't collect a VM whose host the account can't view.
+
+To check, choose **Download logs** in the **Discovery source status** table on the dashboard. In `app.log`, look for `VM processing failed: (vim.fault.NoPermission)` errors that name `vim.HostSystem`, followed by `Collected 0 VMs` for that vCenter server.
+
+To fix this, assign the Read-Only role to the account at the vCenter root level with **Propagate to children** selected, or also on the ESXi hosts and clusters. The VMs appear after the next vCenter collection. For more information, see [VMware vCenter](discovery-tool-permissions.md#discovery-tool-permissions-vmware).
 
 ## WinRM Troubleshooting
 <a name="discovery-tool-winrm-troubleshooting"></a>
@@ -290,7 +308,7 @@ Verify that the service account is a member of the local Administrators group on
 net localgroup Administrators
 ```
 
-WMI requires local administrator privileges to access operating system information. SQL Server collection also requires that the service account has local administrator access on the target server.
+SQL Server collection requires that the service account has local administrator access on the target server. For OS metrics, a non-administrator account can be used. For the requirements of each module, see [Windows servers (WinRM) — OS metrics](discovery-tool-permissions.md#discovery-tool-permissions-windows-os).
 
 **FQDN unavailable for servers discovered through Hyper-V**
 
@@ -316,7 +334,8 @@ Use the following checklist to verify your Kerberos configuration before you sta
 
 To diagnose Oracle Database collection issues, such as missing data or errors, check the following.
 
-**Connection refused or timeout**
+### Connection refused or timeout
+<a name="discovery-tool-oracle-connection-refused"></a>
 
 Symptom: Oracle collection status shows a connection error for a server.
 
@@ -326,7 +345,8 @@ To troubleshoot this issue, check the following:
 + Verify that firewall rules allow inbound connections on the Oracle listener port.
 + Verify the service name by running `lsnrctl services` on the Oracle host. If the service name is incorrect, the Oracle listener rejects the connection.
 
-**Authentication failures (ORA-01017)**
+### Authentication failures (ORA-01017)
+<a name="discovery-tool-oracle-ora-01017"></a>
 
 Symptom: Collection fails with an invalid username or password error.
 
@@ -335,7 +355,8 @@ To troubleshoot this issue, check the following:
 + Verify the password is correct by connecting manually: `sqlplus discovery_user/<password>@<host>:1521/<service_name>`
 + If the account is locked, unlock it: `ALTER USER discovery_user ACCOUNT UNLOCK;`
 
-**Insufficient privileges (ORA-01031)**
+### Insufficient privileges (ORA-01031)
+<a name="discovery-tool-oracle-ora-01031"></a>
 
 Symptom: Connection succeeds but collection returns incomplete data.
 
@@ -343,16 +364,24 @@ To troubleshoot this issue, check the following:
 + Verify that SELECT\_CATALOG\_ROLE is granted: `SELECT * FROM dba_role_privs WHERE grantee = 'DISCOVERY_USER';`
 + Grant the required role if missing: `GRANT SELECT_CATALOG_ROLE TO discovery_user;`
 
-**Manual credential shows error but auto-connect works**
+### Manual credential shows error but auto-connect works
+<a name="discovery-tool-oracle-manual-credential-error"></a>
 
 When you pin a credential manually to a server, the discovery tool does not fall back if the connection fails. Verify that the port and service name that you configured on the credential match the Oracle listener on that specific server. If the server has a non-standard port or service name, update the credential configuration accordingly.
 
-**OS-level fallback not detecting Oracle**
+### OS-level fallback not detecting Oracle
+<a name="discovery-tool-oracle-fallback-not-detecting"></a>
 
 If no database credentials are configured and the OS-level fallback does not detect Oracle:
 + Verify that SSH or WinRM OS credentials are configured and working for the server (check OS metrics collection status).
 + For Linux hosts, verify that `/etc/oratab` exists or that Oracle process monitor (`pmon`) processes are running.
++ For Linux hosts, verify that the SSH user can read `/etc/oraInst.loc` and the Oracle inventory file that it points to. For details, see [Oracle Database OS-level detection (Linux)](discovery-tool-permissions.md#discovery-tool-permissions-oracle-linux).
 + For Windows hosts, verify that Oracle registry entries exist under `HKLM\SOFTWARE\Oracle` or that `oracle.exe` processes are running.
+
+### Oracle status shows Warning with "Oracle inventory incomplete"
+<a name="discovery-tool-oracle-inventory-incomplete"></a>
+
+The discovery tool detected Oracle on the host but couldn't collect all of its data. The message names each item that wasn't collected and why. For Linux hosts, check that the SSH user can read the Oracle inventory, and that it has passwordless sudo to `oracle` and to each Oracle home's owner or connects as `root`. For more information about the messages and what each one means, see [Oracle Database OS-level detection (Linux)](discovery-tool-permissions.md#discovery-tool-permissions-oracle-linux).
 
 ## SNMP Troubleshooting
 <a name="discovery-tool-snmp-troubleshooting"></a>
@@ -427,7 +456,7 @@ This warning indicates that the SSH user account does not have sudo access on th
 ### Missing server UUID for Linux servers
 <a name="discovery-tool-missing-uuid"></a>
 
-If the discovery tool is unable to collect the server UUID (showing as empty or missing) for Linux servers, verify that the SSH credentials configured for those servers have sudo privileges. The tool uses `dmidecode` to read the server UUID. If `dmidecode` is not installed, the tool falls back to reading `/sys/class/dmi/id/product_uuid`, which also requires sudo access. Without sudo, neither method can retrieve the UUID.
+If the discovery tool is unable to collect the server UUID (showing as empty or missing) for Linux servers, verify that the SSH credentials configured for those servers have sudo privileges. The tool uses `dmidecode` to read the server UUID. If `dmidecode` isn't installed or fails, the tool falls back to reading `/sys/class/dmi/id/product_uuid`, which also requires sudo access. Without sudo, neither method can retrieve the UUID. On a host that has no DMI table, such as a Xen paravirtual guest, the tool reads `/sys/hypervisor/uuid` instead, which doesn't require sudo.
 
 **Resolution:** Ensure the SSH user account provided to the discovery tool has sudo access on the target Linux servers.
 
@@ -436,7 +465,7 @@ If the discovery tool is unable to collect the server UUID (showing as empty or 
 
 **Symptom**
 
-A server appears in **Discovered inventory** with no IP address, and its collection status never leaves pending. This typically means the guest agent is not supplying a guest address, so the discovery tool has nothing to connect to for OS-level collection.
+A server appears in **Discovered inventory** with no IP address. The status columns of the modules that connect to the server, such as **Network status** and the OS metrics columns, show **Error** with a message that starts with `No valid IP addresses or hostname available`, and the server is counted under **Servers with errors**. This typically means the guest agent isn't supplying a guest address, so the discovery tool has nothing to connect to for OS-level collection.
 
 **Checks**
 + On Hyper-V, run `Get-VMIntegrationService -VMName {{vm-name}}` on the Hyper-V host and confirm that the Key-Value Pair Exchange service is running.
@@ -455,7 +484,7 @@ If you see a message in **Server collection status** such as Missing credentials
 
 1. Select the server on the table of discovered servers.
 
-1. Choose **Manage access credential** You can choose to:
+1. Choose **Manage access credential**. You can choose to:
 
    1. Select alternative credentials from the **Select credentials** dropdown. 
 
@@ -520,12 +549,13 @@ This table describes common error messages and their explanations:
 | Message | Location | Explanation | 
 | --- | --- | --- | 
 | A password has already been created | Create password page | Race condition when two users create passwords at the same time; refresh | 
-| Export failed | Inventory page | Retry or send logs | 
+| Export failed | Inventory page | Retry. If the error continues, choose Download logs on the dashboard and include the ZIP file when you contact AWS Support. For more information, see [Server collection statuses](discovery-tool-data-collection.md#discovery-tool-inventory-statuses). | 
 | Insufficient memory for export | Inventory page | The export needs more memory than is available. For more information, see [Incomplete or failed export](#discovery-tool-export-troubleshooting). | 
 | Another export is already in progress | Inventory page | Only one export runs at a time. Wait for the current export to finish, and then try again. | 
-| An on-demand collection is already in progress | Inventory page | Race condition when two users start manual collections at the same time; try again after the current manual collection is finished | 
+| Already running, so not started again: {{module names}} | Dashboard and Discovered inventory page | Collect data now didn't start the named modules, because a round of each is already running. The other modules started. Wait for the running round to finish, and then try again if you need to. | 
 | Command timed out after 60s | Server collection status | A command on the target server did not complete within 60 seconds. This can occur on heavily loaded servers. Retry the collection or investigate the target server's load. | 
 | One or more credentials contain unknown UUIDs | OS access page | Race condition when two users edit OS credentials at the same time; try again | 
 | Invalid password | Sign-in page | Incorrect password for logging in; contact admin or reach out | 
 | Your session has expired. Please log in again. | Sign-in page | Session has timed out, need to login again | 
-| An internal error occurred | Various pages | Retry or send logs | 
+| An internal error occurred | Various pages | Retry. If the error continues, choose Download logs on the dashboard and include the ZIP file when you contact AWS Support. | 
+| Retention settings could not be read | Settings page | The discovery tool can't read your saved retention settings. To protect your settings and data, it turns off editing, saving, and pruning. Follow the fix in the message. Depending on the cause, it tells you to contact AWS Support, to check that the appliance data directory is readable and not locked, or to collect the appliance log. | 

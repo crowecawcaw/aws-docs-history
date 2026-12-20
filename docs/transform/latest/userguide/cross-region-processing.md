@@ -56,11 +56,13 @@ When you ask a general question about AWS Transform services, transformation wor
 | South America (São Paulo) (sa-east-1) | Europe (Frankfurt) (eu-central-1) | 
 | Asia Pacific (Singapore) (ap-southeast-1) | Europe (Frankfurt) (eu-central-1) | 
 
-This setting is enabled by default. An account administrator can modify this setting. Disabling this feature results in the loss of access to features that require AWS Transform to retrieve knowledge from other regions. This might result in less accurate responses. 
+If your AWS Transform configuration is in US East (N. Virginia) (us-east-1) or Europe (Frankfurt) (eu-central-1), AWS Transform retrieves AWS documentation from the same Region, and doesn't make cross-region calls for knowledge retrieval. If documentation retrieval in that Region is unavailable, AWS Transform responds without it, and doesn't route the request to another Region. Cross-region inference still applies in these Regions. For details, see [Supported regions for AWS Transform cross-region inference](#inference-regions).
 
-To disable cross-region calls made by AWS Transform:
+In all other Regions, this setting is enabled by default. The setting isn't available in us-east-1 or eu-central-1 because AWS Transform doesn't make cross-region knowledge calls from those Regions. An account administrator can modify this setting. Disabling this feature results in the loss of access to features that require AWS Transform to retrieve knowledge from other regions. This might result in less accurate responses. 
 
-1. When first setting up AWS Transform, navigate to the **Get Started** page and complete the configuration. For for an existing AWS Transform configuration, navigate to the **Settings** page.
+To disable cross-region knowledge calls:
+
+1. When first setting up AWS Transform, navigate to the **Get Started** page and complete the configuration. For an existing AWS Transform configuration, navigate to the **Settings** page.
 
 1. Toggle **Enable cross-region calls to answer general AWS related questions** to the *off* position.
 

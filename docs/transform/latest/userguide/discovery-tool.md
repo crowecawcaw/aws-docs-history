@@ -10,7 +10,7 @@ The discovery tool itself runs on Linux. You can deploy it in either of the foll
 
 Although the discovery tool runs on Linux, it collects data from both Windows and Linux servers. It connects to Windows servers through Windows Remote Management (WinRM), and to Linux servers through Secure Shell (SSH).
 
-After you configure a discovery source, the discovery tool begins collecting information. The time that the discovery tool needs to completely analyze your network depends on the size of your environment. For a directional migration business case, you can use the Migration Portfolio Assessment (MPA) files that the tool generates after server collection completes.
+After you configure a discovery source, the discovery tool begins collecting information. The time that the discovery tool needs to completely analyze your network depends on the size of your environment. For a directional migration business case, you can upload the export ZIP file that the tool generates after server collection completes.
 
 **Note**  
 You can use the discovery tool with AWS Transform in the AWS GovCloud (US) Regions. Self-update is the only feature that might not work, depending on your network. For more information, see [Updating the discovery tool](discovery-tool-configure.md#discovery-tool-updating).
@@ -34,7 +34,7 @@ The following steps describe how to install and use the discovery tool and work 
 
 1. (Optional) Configure Oracle credentials to enable direct SQL collection, or use OS-level fallback detection through SSH or WinRM.
 
-1. To generate a migration business case, upload the .zip file to [Migration assessment](https://docs.aws.amazon.com/transform/latest/userguide/transform-app-assessments.html), or unzip it and upload MPA files from the *mpa\_exports* directory. The export includes data from all configured sources and contains MPA files for VMware, Hyper-V, and imported servers.
+1. To generate a migration business case, upload the ZIP file to [Migration assessment](https://docs.aws.amazon.com/transform/latest/userguide/transform-app-assessments.html). The export includes data from all configured sources.
 
 The discovery tool supports the following discovery paths:
 + **VMware vCenter auto-discovery** – Automatically discover servers managed by VMware vCenter.

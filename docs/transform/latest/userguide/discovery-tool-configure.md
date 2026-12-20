@@ -205,11 +205,11 @@ If no reverse mapping exists, authentication fails with `Server not found in Ker
 
 1. On the **Configure discovery sources** page, provide the **Friendly name**, **vCenter FQDN/IP**, **Username**, and **Password**.
 
-1. Choose **Save configuration**.
+1. Choose **Save and collect**.
 
    The discovery tool begins to collect vCenter information, as described in [Discovered Inventory](https://docs.aws.amazon.com/transform/latest/userguide/discovery-tool-data-collection.html#discovery-tool-inventory).
 
-After initial configuration choose **Edit vCenter access** in the **Discovery tool status** frame to change your vCenter access settings. 
+To change your vCenter access settings later, on the dashboard, in the **Discovery source status** table, choose **Edit configuration**, and then choose **Discovery sources**.
 
 The discovery tool collects from all configured vCenter servers in parallel. If one vCenter server is unreachable during collection, the tool reports partial success and continues collecting from the remaining vCenter servers.
 
@@ -222,11 +222,13 @@ If a VM appears on multiple vCenter servers (for example, due to shared ESXi hos
 
 1. On the **Configure discovery sources** page, provide a **friendly name**, the **host FQDN or IP address**, the **authentication type (NTLM or Kerberos)**, the **WinRM username**, and the **WinRM password**.
 
-1. Choose **Save configuration**.
+1. Choose **Save and collect**.
 
    The discovery tool begins to collect Hyper-V information, as described in [Discovered inventory](https://docs.aws.amazon.com/transform/latest/userguide/discovery-tool-data-collection.html#discovery-tool-inventory).
 
 Collection begins automatically after you save the credentials.
+
+If PowerShell transcription is turned on for a Hyper-V host, or the discovery tool can't check it, saving shows a **Confirm PowerShell transcription** dialog. Each session that the discovery tool opens on the host then writes a transcript file, which Windows never deletes. To collect from the host anyway, choose **Confirm**. If you cancel, the Hyper-V hosts in that save aren't saved. If a later check finds transcription turned on, or finds a new transcript location, the discovery tool pauses the host and shows **Paused: PowerShell transcription** in the **Discovery source status** table on the dashboard. Until you choose **Confirm to resume** and confirm, the host isn't collected and its VMs aren't refreshed. To avoid transcript files, see [Set up WinRM and WMI](#discovery-tool-winrm-setup).
 
 For Hyper-V failover clusters, you can add multiple hosts in the same cluster. The tool automatically deduplicates VMs that appear on more than one host.
 
@@ -362,17 +364,15 @@ The discovery tool queries the following WMI namespaces. The WinRM account needs
 | --- | --- | 
 | root\\cimv2 | OS metrics, Hyper-V host metadata, SQL Server collection | 
 | root\\virtualization\\v2 | Hyper-V VM inventory | 
-| root\\StandardCIMV2 | Network collection | 
+| root\\StandardCIMV2 | Network collection, network interface configuration, and server provisioning (IP address configuration and network adapter count) | 
 | root\\Microsoft\\SqlServer\\ComputerManagement\* | SQL Server collection | 
 | root\\Microsoft\\SqlServer\\ReportServer\\\* | SQL Server collection (SSRS) | 
 
-For network collection, ensure these conditions are met:
-+ Allow network connectivity via ICMP
-+ Allow network connectivity via TCP port 135 \+ ephemeral TCP port range (49152 - 65535)
-+ Disable UAC
-+ Remote DCOM permissions are set up
-+ Create a dedicated service account with minimal required permissions
-+ WMI namespace permissions are set up for Windows accounts with namespaces: `\\root\\standardcimv2`, `MSFT_NetTCPConnection` class
+On each Windows server, check the following:
++ The WinRM listener port (5985 or 5986, or your custom port) is open from the discovery tool. The discovery tool runs every Windows command inside the WinRM session, so ICMP, TCP port 135, and the ephemeral port range don't need to be open, and you don't need to set Remote DCOM permissions. For Kerberos credentials, the discovery tool must also reach your domain's KDC (port 88 by default).
++ If the account is a local account in the Administrators group, other than the built-in Administrator, set the DWORD value `LocalAccountTokenFilterPolicy` to `1` under `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System`. Without it, Windows filters the account's administrator token over the network, and every module fails to authenticate.
++ Create a dedicated service account with minimal required permissions.
++ For a non-administrator account, grant Enable Account and Remote Enable on the `root\cimv2` and `root\StandardCIMV2` namespaces, applied to subnamespaces. Without these, every WMI query is denied.
 
 For SQL Server collection, a Windows account (local or domain) belonging to the **Local Administrator Group** is required because of complex WMI objects permission requirements.
 
@@ -387,6 +387,20 @@ Get-ItemProperty -Path "HKLM:\SOFTWARE\Policies\Microsoft\Windows\PowerShell\Tra
 ```
 
 If the command returns no output, transcription is not enabled by Group Policy. If it returns a property named `EnableTranscripting` with a value of `1`, transcription is active.
+
+Transcription can also be turned on for one account by a per-user policy. To check it for the account that the discovery tool connects with, sign in to the server as that account and run the following command:
+
+```
+Get-ItemProperty -Path "HKCU:\Software\Policies\Microsoft\Windows\PowerShell\Transcription" -ErrorAction SilentlyContinue
+```
+
+The output reads the same way as for the server-wide setting.
+
+By default, the discovery tool checks for transcription each time it connects to a Windows server over WinRM. If transcription is on, or the discovery tool can't confirm that it's off, the discovery tool skips the server instead of running collection commands. The **Skip collection on Windows servers if PowerShell transcription is enabled** setting on the **OS access** page controls this check, and is on by default. A skipped server shows one of these statuses:
++ **Skipped (PowerShell transcription)** – Transcription is turned on for the whole server, or for the account that the discovery tool connects with. If it's on only for one account, the discovery tool tries the server's other credentials. The discovery tool checks the server again after about a day.
++ **Skipped (PowerShell transcription unverified)** – The account couldn't read a transcription policy setting, so the discovery tool couldn't confirm that transcription is off. The discovery tool checks the server again after about an hour.
+
+To check a server again right away, for example after you exempt the account, select the server on the **Discovered inventory** page and choose **Collect data now**. To collect from these servers anyway, turn off the setting. Collection commands then write transcript files as described in this section.
 
 The discovery tool communicates with Windows targets approximately every 15 seconds for network data collection, generating thousands of transcript files each day on each server. This can fill the target server's system disk quickly, causing OS or application failures on monitored machines.
 
@@ -445,12 +459,12 @@ Configure Oracle database access to collect detailed Oracle database metadata di
 1. Provide the following information:
    + **Friendly name** – A descriptive name for this credential (for example, `Oracle Production`).
    + **Port** – The Oracle listener port (default 1521).
-   + **Service name** – The Oracle service name for the target database.
+   + **Service name or SID** – The Oracle service name or SID for the target database.
    + **Username** – The Oracle service account username.
    + **Password** – The Oracle service account password.
    + **Auto-connect** – Turn on this option to try the credential against all servers in your inventory. Turn off this option to manually assign the credential to specific servers.
 
-1. To add more credentials (for example, for different Oracle environments), choose **Add Oracle credential** again. You can configure up to 50 Oracle credentials for each discovery tool. For each server, the discovery tool collects one container database (CDB), including all of its pluggable databases (PDBs), or one non-container database.
+1. To add more credentials (for example, for different Oracle environments), choose **Add Oracle credential** again. You can configure up to 50 Oracle credentials for each discovery tool. If you try to save more, the save fails with the error "Error configuring Oracle access: API payload validation failed." Each Oracle credential is a login and one service name or SID. More than 50 service names or SIDs reach the limit, even when one login works for all of them. For each server, the discovery tool collects one container database (CDB), including all of its pluggable databases (PDBs), or one non-container database.
 
 1. Choose **Save and collect**. The discovery tool immediately starts a full Oracle collection round for all servers in your inventory.
 
@@ -474,7 +488,7 @@ Configure SQL Server database credentials to collect additional information dire
 + The discovery tool appliance must have TCP access to the SQL Server port (default 1433) on each target server. Named instances on dynamic ports are not supported — the discovery tool connects by port number only.
 + The discovery tool attempts only Windows servers, and servers whose operating system is unknown (for example, an imported server with no OS credential). It skips servers that it has identified as Linux. For those servers, it reports **OS not supported** even when a SQL Server credential is assigned. The discovery tool identifies a server as Linux when VMware or Hyper-V reports a guest operating system that isn't Windows, when you import it with an SSH or SNMP credential in `os_credential_name`, or when an SSH or SNMP credential connects to it.
 + SQL Server connections in this release are unencrypted. Servers with "Force Encryption" enabled cannot be collected using database credentials.
-+ You can configure up to 50 SQL Server credentials.
++ You can configure up to 50 SQL Server credentials for each discovery tool. If you try to save more, the save fails. The error message starts with "Error configuring SQL Server access: Invalid SQL Server credential payload" and says that the list should have at most 50 items. The limit counts credentials, not servers. One credential, a login and a port, can cover any number of servers. An instance on a different port needs its own credential.
 + If an instance belongs to more than one Always On availability group, the discovery tool reports one group, preferring a group where the instance is the primary replica.
 
 **Required SQL Server grants**
@@ -534,7 +548,8 @@ The discovery tool has no release location in the AWS GovCloud (US) Regions. If 
 **Prerequisites**
 + Outbound HTTPS access to the discovery tool's release location, `s3.us-east-1.amazonaws.com/atx.discovery.collector.bundle/releases/latest/`. If outbound traffic is restricted, allow this location. Because the discovery tool uses path-style Amazon S3 URLs, a filter that matches only on host name cannot scope below `s3.us-east-1.amazonaws.com`; use a filter that matches on the full URL path to limit access to this location. Path-based filtering requires a firewall that performs TLS inspection; because the discovery tool validates the server certificate against the appliance's trust store, that firewall's certificate authority must be trusted on the appliance, or self-update fails with a TLS error. No proxy configuration is supported.
 + The appliance runs version 1.0.2810 or later, and it was originally deployed with version 1.0.2335 or later. If your appliance was originally deployed with an earlier version, use the manual update method. For more information, see [Minimum version for each update method](#discovery-tool-updating-min-version).
-+ Sufficient free disk space. The discovery tool checks available space before starting and refuses the update with an "insufficient space" error if there is not enough room for the installer, a database snapshot, and a safety margin. Free up disk space if you see this error.
++ Sufficient free disk space. The discovery tool checks available space before starting and refuses the update with the error "not enough free disk space for the update snapshot \+ new binary \+ margin" if there isn't enough room for the installer, a database snapshot, and a safety margin. Free up disk space if you see this error.
++ A database that the discovery tool can save data to. In version 1.0.4076 and later, the discovery tool checks this before starting. If it can read its data but can't save new data, it refuses the update with the error "The appliance can read its data but cannot save new data, so an update would fail. Contact AWS Support to fix this before updating." If you see this error, contact AWS Support before you update.
 
 **Enabling self-update**
 
@@ -565,7 +580,12 @@ If the page shows **Recovery required** — the browser timed out waiting for th
 
 **Automatic rollback**
 
-If the new version fails to start correctly after installation, the discovery tool automatically restores the previous version. Your previously collected data is intact. The discovery tool does not offer the failed version again until you clear it. To clear it and retry, choose **Retry update** on the **Software updates** page.
+If the new version fails its health checks after installation, the discovery tool automatically restores the previous version. Your previously collected data is intact. To see why the update failed, choose **Download error log** on the **Software updates** page. The `detail` line in the error log names the health check that kept failing, and the `from version` line shows the version that was running.
+
+**Note**  
+These error log details, and a restored version that can save new data, apply only to appliances that you deployed fresh or redeployed with version 1.0.4076 or later. They don't apply to an appliance that you updated in place from an earlier version, with self-update or the Linux installer, including for its later updates. On such an appliance, after an automatic rollback, check that the **Last collection** times in the **Collection modules** table on the dashboard keep moving. If they don't, contact AWS Support.
+
+The discovery tool doesn't offer the failed version again until you clear it. To clear it and retry, choose **Retry update** on the **Software updates** page, and then choose **Retry update** again to confirm.
 
 ### Manual update
 <a name="discovery-tool-manual-update"></a>

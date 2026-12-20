@@ -61,7 +61,9 @@ If no template fits, as for a two-tier application without Citrix, AWS Transform
 
 For each kind of file that you don't supply, AWS Transform uses its standard one. Your files replace identically named standard files. AWS Transform tries your templates and pattern cards first. It falls back to the standard templates only when none of yours fits. When it then finds a match, it tells you that none of yours matched, which answers decided it, and which standard template it used. You can correct answers or supply matching templates or pattern cards.
 
-Pattern cards are optional, short Markdown files describing when to use each template. Without cards, AWS Transform selects by words in the file name, such as `3-tier`, `citrix`, or `exadata`. It ignores the service tier, so if you supply more than one template, supply a card for each. You can supply:
+Pattern cards are optional, short Markdown files describing when to use each template. If your pattern card names one of the standard templates, AWS Transform does not fall back to that template when your card does not match. Without a pattern card, AWS Transform selects your template by words in its file name, such as `3-tier`, `citrix`, or `exadata`. That selection ignores the service tier.
+
+Your templates come first, so one of yours can win over a standard template that fits better. Supply a pattern card for each of your templates, including any standard template that you replace. Put the template's exact file name, with its extension, in each pattern card, on its `template:` line if it has one. You can supply:
 + A questionnaire template: a text file with each question ending in a colon.
 + draw.io architecture templates: `.drawio` or `.xml` files.
 + Pattern cards: Markdown files.

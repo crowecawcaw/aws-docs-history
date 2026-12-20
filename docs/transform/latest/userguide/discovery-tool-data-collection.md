@@ -25,21 +25,44 @@ You can independently start, stop, or trigger each OS metrics module by using **
 To manually run a collection, from the **Actions** menu choose:
 + **Start** – Enables the discovery module.
 + **Stop** – Disables the discovery module.
-+ **Collect data now** – Starts discovery immediately. Use this option, for example, after you make a change in your network.
++ **Collect data now** – Runs the module right away for all servers, instead of waiting for the next scheduled round. Use this option, for example, after you make a change in your network. To run modules for selected servers only, see [Server collection statuses](#discovery-tool-inventory-statuses).
 
 These actions apply per module. You can control OS metrics modules individually.
+
+A module also runs right away when you start it. For what each module status means, see [Collection module statuses](#discovery-tool-collection-modules).
 
 ### OS data collection attempts
 <a name="discovery-tool-os-collection-attempts"></a>
 
-When a new server is discovered, the discovery tool attempts each configured credential for each IP address and the hostname. After the discovery tool finds a valid credential, it continues to use that credential unless you add a new credential.
+When a new server is discovered, the discovery tool tries each configured credential against each of the server's addresses, in this order: its primary IP address, its other IPv4 addresses, and then its DNS name. It skips link-local addresses and other addresses that it can't route to. For Kerberos credentials, it tries the DNS name first. An address that worked before is tried ahead of all the others. After the discovery tool finds a valid credential, it continues to use that credential unless you add a new credential.
 
-After a collection failure, the discovery tool attempts to collect networking data for a server after 3 minutes, 30 minutes, 2 hours, and then 6 hours. After 4 failed attempts, the discovery tool continues to try all configured credentials once every 6 hours.
+If the discovery tool can't connect to a server, it waits before it tries that server again: 3 minutes, then 30 minutes, then 2 hours, and then 6 hours. After four failed attempts, the discovery tool continues to try all configured credentials once every 6 hours. This wait applies to network connections discovery, the OS metrics modules (running processes, server performance, storage performance, server provisioning, storage provisioning, and network interfaces discovery), and the OS-level step of SQL Server and Oracle discovery. For what the server shows in the meantime and what ends the wait, see [Server collection statuses](#discovery-tool-inventory-statuses).
+
+## Collection module statuses
+<a name="discovery-tool-collection-modules"></a>
+
+On the dashboard, the **Collection modules** table shows a **Module status** and a **Collection status** for each module. When a module is **Enabled**, its collection status shows what the module is doing now. Otherwise, the collection status repeats the module status.
+
+
+| Module status | Collection status | Meaning | 
+| --- | --- | --- | 
+| Disabled | Disabled | The module is stopped. | 
+| Pending setup | Pending setup | The module has nothing to run against yet. This status shows whether or not the module is started. VMware discovery needs a vCenter. Hyper-V discovery needs a Hyper-V host. Oracle discovery needs an Oracle database credential or any OS access credential. SQL Server discovery needs a SQL Server credential or any OS access credential. Every other module needs any OS access credential. | 
+| Enabled | In progress | A scheduled round or a Collect data now round is running. | 
+| Enabled | Scheduled | The module is waiting for its next round. This status doesn't indicate collection results. It also shows after a round in which some servers failed. | 
+
+**Enabled** means that the module is started and has enough setup to run. It doesn't mean that every server can be collected, or that anything was found. To see each server's result, check the module's status column on the **Discovered inventory** page. For what each server status means, see [Server collection statuses](#discovery-tool-inventory-statuses).
+
+When private address collection is started, the network connections module shows **Enabled · Private Address on**. For more information, see [Private address network collection](#discovery-tool-private-address-collection).
+
+Each category row sums up its modules, for example **3 modules (1 needs setup)** and **1 pending, 2 scheduled**. In these summaries, *pending* means **Pending setup**.
+
+For when each module runs, see [Discovery tool collection schedule](#discovery-tool-scheduling).
 
 ## How average, p95, and peak statistics are calculated
 <a name="discovery-tool-statistics-basis"></a>
 
-This section describes the average (`_avg`), 95th percentile (`_p95`), and peak (`_peak`) statistics in the *OS-collected* performance data: the columns in `server_performance_metrics.csv` and `server_storage_performance.csv`, and the `disk_*` statistic columns in `server_inventory.csv`. The VMware- and Hyper-V-sourced performance columns (for example, the MPA fields `avgCpuUsagePctDec` and `avgRamUtlPctDec`) are averaged on a different basis and carry no p95 or peak value.
+This section describes the average (`_avg`), 95th percentile (`_p95`), and peak (`_peak`) statistics in the *OS-collected* performance data: the columns in `server_performance_metrics.csv` and `server_storage_performance.csv`, and the `disk_*` statistic columns in `server_inventory.csv`. The VMware performance values in `vmware_data_full.json` (for example, `avg_cpu_usage_pct_dec` and `avg_ram_usage_pct_dec`) are averaged on a different basis. They have average, minimum, and maximum values, but no 95th percentile value. The Hyper-V performance values in `hyperv_data_full.json` are point-in-time values from the latest collection round.
 
 **Window** – The statistics cover the entire export date range: the range you select at export time, up to the 30-day retention limit, or the tool's uptime if it is shorter.
 
@@ -55,11 +78,71 @@ The discovery tool computes the statistics from all samples in the window. A sho
 ## Discovered inventory
 <a name="discovery-tool-inventory"></a>
 
-After you configure a discovery source, the **Number of discovered servers** value in the **Discovery tool status** frame begins to increment. The discovery status for the configured source changes to **Enabled** in the **Collection module** frame. The inventory page shows servers from all configured sources: VMware VMs, Hyper-V VMs, and imported servers. Each server shows its source and collection status per module.
+After you configure a discovery source, the source's **Discovered VMs** value in the **Discovery source status** table on the dashboard begins to increment. The source's module shows **Enabled** in the **Collection modules** table. For what each module status means, see [Collection module statuses](#discovery-tool-collection-modules). The inventory page shows servers from all configured sources: VMware VMs, Hyper-V VMs, and imported servers. Each server shows its source and collection status for each module. For what each server status means, see [Server collection statuses](#discovery-tool-inventory-statuses).
 
-Navigate to the **Discovered inventory** page to see the servers that the discovery tool has found. From this page, choose **Download inventory** to download a ZIP file (`discovery_tool_export.zip`) that contains up to 30 days of collected data, including MPA files for all configured sources, performance utilization data, database information, and server-to-server communication information.
+Go to the **Discovered inventory** page to see the servers that the discovery tool has found. From this page, choose **Download data** to download a ZIP file (`discovery_tool_export.zip`) that contains up to 30 days of collected data, including server inventory, performance utilization data, database information, and server-to-server communication information.
 
 You can download the ZIP file while the discovery tool continues to work, and obtain partial results. Upload this file to [Migration assessment ](https://docs.aws.amazon.com/transform/latest/userguide/transform-app-assessments.html)to obtain a business case for migration.
+
+### Server collection statuses
+<a name="discovery-tool-inventory-statuses"></a>
+
+The **Discovered inventory** table has one status column for each module that connects to your servers: **SQL Server collection**, **Oracle collection**, **Network status**, **Server perf status**, **Storage perf status**, **Server prov status**, **Storage prov status**, **Net interfaces status**, and **Running procs status**. All of them are shown by default. To choose columns, open **Preferences** and go to **Columns**. Your browser saves your choices.
+
+Each cell shows one module's result for one server:
+
+
+| Status | Meaning | 
+| --- | --- | 
+| Success | The module collected data from the server. | 
+| Warning | The module collected data, but with a problem. Choose the cell to see the message. | 
+| Error | The module couldn't collect from the server. Choose the cell to see each credential, address, and error message. In the performance, provisioning, network interfaces, and running processes columns, a server where no data was found also shows Error. | 
+| Missing credential | The server has no credential that this module can use. For example, SQL Server's OS-level detection needs a WinRM credential, so a Windows server with only SSH or SNMP credentials, and no working SQL Server credential, shows this status. | 
+| No database found | SQL Server or Oracle collection checked the server and found no database. | 
+| No network data found | Network collection checked the server and found no network data. | 
+| OS not supported | The module doesn't apply to the server's operating system, for example SQL Server collection on a Linux server. | 
+| Not started | The module hasn't run for this server yet. Statuses also return to Not started when the discovery tool service restarts, for example after an update or a host reboot, until each module runs again. | 
+| Skipped (in backoff) | The module skipped this server in this round, usually because of the retry wait (see [When statuses change](#discovery-tool-inventory-when-statuses-change)). | 
+| Skipped (PowerShell transcription), Skipped (PowerShell transcription unverified) | The discovery tool skipped this Windows server because of PowerShell transcription. For more information, see [Set up WinRM and WMI](discovery-tool-configure.md#discovery-tool-winrm-setup). | 
+
+The **Servers with discovered databases** count includes each server whose SQL Server or Oracle status is **Success** or **Warning**.
+
+#### Servers with errors
+<a name="discovery-tool-inventory-servers-with-errors"></a>
+
+A server is counted under **Servers with errors** when any of its module status columns shows **Error**. The server can still show **Success** in other columns. Choosing the count lists these servers, but doesn't change which columns are shown.
+
+1. Choose the **Servers with errors** count.
+
+1. Open **Preferences**, go to **Columns**, and turn on all status columns.
+
+1. Choose an **Error** cell to see each credential, address, and error message.
+
+The **Skipped servers** count includes each server where any module status column shows **Skipped (in backoff)**, **Skipped (PowerShell transcription)**, or **Skipped (PowerShell transcription unverified)**. Choosing the count lists these servers.
+
+To see every server's errors at once, choose **Download logs** in the **Discovery source status** table on the dashboard. The ZIP file includes `collection_status.json`, which lists every server with its status for each module, and the error message for each credential and address. For problems with an export, see `export_summary.json` in the export ZIP file instead. For more information, see [Understanding the export summary](#discovery-tool-export-summary).
+
+#### When statuses change
+<a name="discovery-tool-inventory-when-statuses-change"></a>
+
+A server's status for a module changes only when that module runs again. Some modules run once a day, so a server that you fixed can stay under **Servers with errors** until then. For when each module runs, and how starting a module runs it right away, see [Discovery tool collection schedule](#discovery-tool-scheduling).
+
+If the discovery tool can't connect to a server, it waits before it tries that server again: 3 minutes, then 30 minutes, then 2 hours, and then every 6 hours. In between, the server keeps its last status, usually **Error**, or shows **Skipped (in backoff)**. The wait applies even to modules that run more often. Network connections discovery has its own wait. The OS metrics modules (running processes, server performance, storage performance, server provisioning, storage provisioning, and network interfaces discovery) and the OS-level step of SQL Server and Oracle discovery share one wait for each server, so a connection failure in one of these modules also delays the others for that server. Database credential connections don't wait, so a corrected database credential is used on that module's next run.
+
+The discovery tool tries a server again without waiting when you do any of the following:
++ Select the server and choose **Collect data now**.
++ Add or change an OS access credential. This applies to servers whose operating system matches the credential. Servers whose operating system is still unknown keep waiting.
++ Assign a different credential to the server with **Manage access credential**.
+
+Restarting the discovery tool service also ends every wait.
+
+#### Collect data now
+<a name="discovery-tool-inventory-collect-data-now"></a>
+
+To recheck servers after you fix a problem, select them and choose **Collect data now**. This runs SQL Server, Oracle, network connections, and the six OS metrics modules (running processes, server performance, storage performance, server provisioning, storage provisioning, and network interfaces discovery) again right away for the selected servers. VMware and Hyper-V discovery don't run again. A module that's already running isn't started again, and the notification names it.
+
+**Note**  
+The **Hostname / IP** column keeps the address that the discovery tool first saw for a VM. That address can be missing or an IPv6 link-local address. Collection and exports use the VM's current address. `collection_status.json` shows the same address as the column.
 
 ### Export options
 <a name="discovery-tool-export-options"></a>
@@ -97,13 +180,28 @@ If you don't select any modules, the discovery tool exports all available data.
 #### Understanding the export summary
 <a name="discovery-tool-export-summary"></a>
 
-Every export ZIP includes an `export_summary.json` file at its root that records the result of the export. Use it to confirm that an export completed, or to find what went wrong when it did not. The file includes the following:
-+ `overall_status` – `complete` when all requested data was exported, `partial` when data was exported but some records were skipped or a module reported errors, or `failed` when no data was exported because of errors.
+Every export ZIP includes an `export_summary.json` file at its root that records the result of the export. Use it to confirm that an export completed, or to find what went wrong when it didn't. In the rare case that the summary can't be written, the file contains only an `overall_status` of `unknown` and an error, or is missing. Otherwise, the file includes the following:
++ `overall_status` – one of the following:
+  + `complete` – no module had errors, and the export had no other errors.
+  + `partial` – at least one module had errors or failed, or the export had an error that isn't tied to one module. The export can still contain files. Some of them might have column headers but no rows.
+  + `failed` – no data files were written, because of errors.
 + `start_date` and `end_date` – the date range that the export covered.
-+ `modules` – one entry for each exported data type (for example, server inventory, performance metrics, storage, and network connections), each with its own status, counts of what was exported, and a list of any errors.
-+ `errors` – entries for data that could not be exported, each identifying the affected server, the date, and the reason.
++ `modules` – one entry for each module that you exported. Each entry has a `status` and an `errors` list. Each error gives a `reason`, and when it applies to one server or day, the `server_id` and `date`. The OS metrics and network modules also include counts of what was exported, such as servers, devices, processes, or connections. A module's `status` is one of the following:
+  + `complete` – the module had no errors.
+  + `partial` – the module had errors, even if it exported no rows.
+  + `failed` – the module's export stopped with an error. The reason is in its `errors` list.
++ `errors` – problems with the export as a whole that aren't tied to one module.
 
-If `overall_status` is `partial` or `failed`, review each module's status and its errors to see which servers or data types were affected and why.
+If `overall_status` is `partial` or `failed`, look for the modules whose `status` isn't `complete`, and read their errors to see which servers, dates, or data types were affected and why.
+
+##### Network connection limits
+<a name="discovery-tool-export-network-limits"></a>
+
+Network connections have two limits that `export_summary.json` doesn't report. When either limit is reached, the network module and `overall_status` can still be `complete`, even though some connections are missing.
++ **Export limit** – An export includes at most 5,000,000 unique network connections. The discovery tool reads the newest days of the date range first. When the limit is reached, new connections from the older days aren't included.
++ **Collection limit** – Each day, the discovery tool keeps at most 5,000,000 distinct network connections. When private address collection is started, it keeps another 5,000,000 connections with private addresses. A day here is the appliance's local date, not a UTC day of the export date range. Connections past the limit aren't stored, so no export includes them.
+
+To check whether a limit dropped connections, choose **Download logs** in the **Discovery source status** table on the dashboard, and search `app.log` in the ZIP file. The log records connections dropped by the collection limit and by the export limit. To export fewer connections, choose a shorter date range.
 
 ### Data points collected
 <a name="discovery-tool-data-points"></a>
@@ -131,7 +229,7 @@ This table describes the VMware virtual machine information collected by the dis
 | max\_cpu\_usage\_pct\_dec | Float | VM Performance | 79.33 | 
 | avg\_cpu\_usage\_pct\_dec | Float | VM Performance | 45.06 | 
 | max\_ram\_usage\_pct\_dec | Float | VM Performance | 63.99 | 
-| avg\_ram\_utl\_pct\_dec | Float | VM Performance | 29.27 | 
+| avg\_ram\_usage\_pct\_dec | Float | VM Performance | 29.27 | 
 
 #### Hyper-V data collection
 <a name="discovery-tool-hyperv-data"></a>
@@ -254,6 +352,16 @@ Per-volume disk I/O and space utilization. Sampled every 10 minutes, aggregated 
 
 Disk throughput columns end in `_mibps` and are reported in mebibytes per second (MiBps). The `_p95` columns hold the 95th percentile of the samples in the export window.
 
+On Windows, each row is one physical disk. With a local administrator account, a disk with several volumes lists their mount points in `disk_mount_point`, separated by `|`, with lettered volumes first, for example `D:|E:` or `C:|C:\SQLData`. The `file_system` column lists each distinct file system once, separated by `|`, so it doesn't line up with `disk_mount_point`. For example, two NTFS volumes give `D:|E:` and `NTFS`. Don't pair the two columns' values by position. The capacity columns hold the sum of the volumes. A volume without a drive letter or folder mount point appears as its volume GUID path.
+
+For Linux disks under LVM or LUKS, the discovery tool maps each disk through LVM logical volumes and LUKS (dm-crypt) encrypted volumes to the file systems on it.
++ The row reports the mount point of the largest file system on the disk, and the capacity columns hold the sum of every file system on the disk. For example, on a default Red Hat Enterprise Linux layout, `sda` reports `/` instead of `/boot` when `/` is its largest file system.
++ When a logical volume spans several disks, each disk's row holds that disk's share of the file system's capacity. The same mount point can appear on several rows for one server. To get a file system's total, add up its rows. Don't remove rows with duplicate mount points.
++ The `disk_capacity_split` column shows how a shared capacity was split. For an exact split by LVM extents, allow the SSH user to run `pvs` with passwordless sudo (see [Linux servers (SSH)](discovery-tool-permissions.md#discovery-tool-permissions-linux)). Without it, the split is estimated from disk sizes. On hosts with lvm2 earlier than 2.02.148, such as Red Hat Enterprise Linux 6, the split is always estimated, even with sudo. After you allow it, choose **Collect data now** for the server to get the exact split right away. Otherwise, the discovery tool asks the server again within about an hour.
++ Disks under software RAID (md) or multipath aren't mapped through to their file systems. They can appear in `unmapped_storage_devices.csv`.
++ This mapping also works on Red Hat Enterprise Linux 6 and 7. The discovery tool reads the device tree with older `lsblk` options or from `/sys`.
++ After you update the discovery tool, disks that couldn't be matched before, such as a whole disk used as an LVM physical volume or a LUKS volume, move from `unmapped_storage_devices.csv` to this file. Other disks can report a different mount point and capacity. This applies from the first collection after the update, including the rest of that day. Earlier days aren't changed.
+
 
 | Name | Type | Category | Sample value | 
 | --- | --- | --- | --- | 
@@ -283,6 +391,12 @@ Disk throughput columns end in `_mibps` and are reported in mebibytes per second
 | disk\_total\_throughput\_avg\_mibps | Float | Disk Throughput | 2.0 | 
 | disk\_total\_throughput\_p95\_mibps | Float | Disk Throughput | 34.0 | 
 | disk\_total\_throughput\_peak\_mibps | Float | Disk Throughput | 42.5 | 
+| disk\_capacity\_split | String | Disk Space | "pv\_size" | 
+
+The `disk_capacity_split` column can hold the following values:
++ Empty – the capacity isn't split. The file system is on this disk only, or the row isn't mapped through LVM or LUKS.
++ `allocation` – the capacity is this disk's share of a file system on several disks, split by the LVM extents on each disk.
++ `pv_size` – the capacity is this disk's share of a file system on several disks, estimated from the disk sizes.
 
 ### Unmapped storage devices (unmapped\_storage\_devices.csv)
 <a name="discovery-tool-os-unmapped-storage"></a>
@@ -415,7 +529,7 @@ By default, the Network collection module only captures connections where both e
 
 To stop private address collection, open the **Actions** dropdown and choose **Stop private address collection**. Previously collected private address data is retained even after stopping.
 
-Private address connections appear only in the full CSV export (inside the ZIP file), not in the MPA CSV files. If an IP address belongs to a server already in your inventory, it is always identified by its discovered server ID regardless of this setting.
+Private address connections appear in `network_data_full.csv` in the export ZIP file. If an IP address belongs to a server already in your inventory, it's always identified by its discovered server ID regardless of this setting.
 
 This setting persists across restarts. You can start or stop private address collection at any time. Previously collected private address data is exported regardless of the current setting.
 
@@ -434,11 +548,11 @@ This additional data helps you assess your SQL Server instances for migration pl
 + **Database count** – The number of user databases on the instance.
 + **Always On AG (Y/N)** – Whether the instance participates in an Always On availability group. Requires SQL Server 2012 or later.
 + **Availability group name** – The name of the Always On availability group, if the instance participates in one. Requires SQL Server 2012 or later.
-+ **Cluster role** – The instance's role in a high-availability configuration (`PRIMARY`, `SECONDARY`, `RESOLVING`, or `STANDALONE`). Requires SQL Server 2012 or later. Cluster role reflects Always On availability group membership only. A failover cluster instance that is not in an availability group shows `STANDALONE`. To identify failover cluster instances, check the Is Clustered field (`Cluster/Oracle RAC (Y/N)` in the MPA file).
++ **Cluster role** – The instance's role in a high-availability configuration (`PRIMARY`, `SECONDARY`, `RESOLVING`, or `STANDALONE`). Requires SQL Server 2012 or later. Cluster role reflects Always On availability group membership only. A failover cluster instance that isn't in an availability group shows `STANDALONE`. To identify failover cluster instances, check the `Is Clustered` column in `sql_server_data_full.csv`.
 + **Read-only replica** – Whether the instance is a readable secondary replica. Requires SQL Server 2012 or later.
 
 **Note**  
-Edition is also collected by the Windows-level path and already appears in the MPA export as "Source Engine Edition". The five fields listed above are the database-level additions that require a direct SQL Server connection.
+Edition is also collected by the Windows-level path and appears in the `Edition` column of `sql_server_data_full.csv`. The five preceding fields are the database-level additions that require a direct SQL Server connection.
 
 **When database credentials are configured**
 
@@ -451,7 +565,7 @@ If you have not configured SQL Server database credentials, or if an auto-connec
 If you assign a SQL Server credential to a specific server (for example, through CSV import), the discovery tool uses only that credential for that server and does not fall back to Windows-level detection if the connection fails. The server shows an error status on the **Discovered inventory** page.
 
 **Note**  
-The five database-level fields (Database Count, Always On AG (Y/N), Availability Group Name, Cluster Role, and Read-Only Replica) appear only in `sql_server_data_full.csv` inside the export ZIP file. They are not included in the MPA files. Servers collected through Windows-level detection have these fields blank.
+The five database-level fields (Database Count, Always On AG (Y/N), Availability Group Name, Cluster Role, and Read-Only Replica (Y/N)) appear in `sql_server_data_full.csv` inside the export ZIP file. Servers collected through Windows-level detection have these fields blank.
 
 **Note**  
 SQL Server database connections in this release are unencrypted. Ensure that your network environment is appropriately secured when enabling SQL Server database credentials.
@@ -485,7 +599,7 @@ The SQL Server collection module gathers SQL Server component information. This 
 | Read-Only Replica (Y/N) | String | High Availability | N | SQL (2012\+) | 
 
 **Note**  
-WinRM = collected over WinRM without database credentials. SQL = requires SQL Server database credentials. (2012\+) = also requires SQL Server 2012 or later; applies only to the Always On AG (Y/N), Availability Group Name, Cluster Role, and Read-Only Replica fields. Full format includes all service types. MPA format includes only database engine components and does not include SQL-only fields.
+WinRM = collected over WinRM without database credentials. SQL = requires SQL Server database credentials. (2012\+) = also requires SQL Server 2012 or later; applies only to the Always On AG (Y/N), Availability Group Name, Cluster Role, and Read-Only Replica fields. `sql_server_data_full.csv` includes all SQL Server service types. The `Is Engine Component` column marks database engine rows.
 
 ### Oracle Database collection
 <a name="discovery-tool-oracle-collection"></a>
@@ -505,7 +619,7 @@ When you configure Oracle credentials, the discovery tool connects directly to t
 
 **OS-level fallback**
 
-If you have not configured database credentials, or if the connection fails, the discovery tool uses SSH or WinRM to detect Oracle installations. It discovers Oracle homes, listeners, patches, version, and edition without database access. For OS-detected hosts, the exported CDB CSV contains instance name, host name, version, and edition. The PDB, features, options, and components CSV files contain no rows.
+If you have not configured database credentials, or if the connection fails, the discovery tool uses SSH or WinRM to detect Oracle installations. It discovers Oracle homes, listeners, patches, version, and edition without database access. For OS-detected hosts, the exported CDB CSV contains instance name, host name, version, and edition, plus the OS-level columns described in [OS-level columns](#discovery-tool-oracle-cdb-os-columns). The PDB, features, options, and components CSV files contain no rows.
 
 The Oracle collection produces the following CSV files in the export ZIP. Each table describes the data points collected per file.
 
@@ -538,7 +652,29 @@ One row per CDB instance. This table describes the CDB data points collected:
 | NLS Characterset | String | Configuration | "AL32UTF8" | SQL | 
 | PDB Count | Integer | Sizing | 3 | SQL | 
 | Flashback On | String | Configuration | "YES" | SQL | 
-| Detection Path | String | Metadata | "phase2" or "phase1b" | SQL, OS | 
+| Detection Path | String | Metadata | "db\_inventory" or "os\_inventory" | SQL, OS | 
+
+##### OS-level columns
+<a name="discovery-tool-oracle-cdb-os-columns"></a>
+
+The CDB file also has 31 OS-level columns. The discovery tool fills them for hosts where it detects Oracle at OS level, from the record's first Oracle home. They're empty for rows without an Oracle home, including rows collected only through a database connection. Columns that hold several values separate them with a semicolon (`;`).
+
+
+| Name | Content | 
+| --- | --- | 
+| Oracle Home | Path of the Oracle home | 
+| Oracle SID (OS) | Instance SID found on the host | 
+| Oracle Version (OS) | Version read from the Oracle home | 
+| Oracle Instance Status | "running", "stopped", or empty when unknown | 
+| Autostart | Whether the instance starts automatically | 
+| Service Name, Service Status, Display Name | The instance's Windows service. Empty on Linux. | 
+| Patch IDs, Patch Descriptions | Installed patches, in matching order | 
+| Listener Name, Listener Status, Listener Port, Listener Host, Listener Services | The first listener found for the home | 
+| Listener ORA Entries, Tnsnames Entries | Number of entries in listener.ora and tnsnames.ora | 
+| SQLNet Encryption Client, SQLNet Encryption Types Client, SQLNet Checksum Client, SQLNet Wallet Location, SQLNet Encryption Server, SQLNet Encryption Types Server, SQLNet Checksum Server, SQLNet Checksum Types Server | Encryption and checksum settings from sqlnet.ora | 
+| ASM Disk Groups, ASM Total MB, ASM Free MB, ASM In Use | ASM disk group names, their total and free space in MB, and whether ASM is in use | 
+| Cluster Nodes | Cluster node names | 
+| Alert Log ORA Errors | Up to the 50 most recent lines with an ORA- error from the alert log | 
 
 #### PDB data (oracle\_data\_pdbs\_full.csv)
 <a name="discovery-tool-oracle-pdb-data"></a>

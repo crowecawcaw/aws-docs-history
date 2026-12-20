@@ -38,7 +38,7 @@ The discovery tool VM comes with a default login password "password" for user "d
 **WinRM Credentials**
 + Avoid disabling WinRM certificate check.
 + We recommend that you create a dedicated service account with minimal required permissions.
-+ Avoid using domain administrator or local administrator accounts unless you need SQL Server collection. SQL Server collection requires Local Administrator access because it queries multiple WMI namespaces and uses elevated commands. For OS metrics without SQL Server discovery, a non-administrator account with Remote Management Users, Performance Monitor Users, and WMI read access to `root\cimv2` is sufficient. See [Required permissions for the discovery tool](discovery-tool-permissions.md) for per-module details.
++ Avoid using domain administrator or local administrator accounts unless you need SQL Server collection or complete disk data. SQL Server collection requires Local Administrator access because it queries multiple WMI namespaces and uses elevated commands. For OS metrics without SQL Server discovery, you can use a non-administrator account with Remote Management Users, Performance Monitor Users, and WMI read access to `root\cimv2` and `root\StandardCIMV2`. Use a local administrator account for complete data. With non-administrator access, every disk is reported as HDD. For more information about each module, see [Required permissions for the discovery tool](discovery-tool-permissions.md).
 
 **Hyper-V credentials**
 + Use dedicated service accounts with minimal Hyper-V management permissions.
@@ -75,7 +75,7 @@ The discovery tool uses two mechanisms to assign credentials to servers during *
 + The discovery tool then tests all credentials against the server in a loop.
   + If a working credential is found, the collection round for the server is successful. The discovery tool remembers it and tries it first next time.
   + If no working credential is found, the collection round for the server has failed.
-    + Network module: the server uses a backoff schedule, starting next collection round in 3 min, 30 min, 2 hours, and 6 hours following each failure (similar to exponential backoff).
+    + Network, OS metrics, and the OS-level step of SQL Server and Oracle collection: the discovery tool waits 3 minutes, then 30 minutes, then 2 hours, and then every 6 hours before it tries the server again. For more information, see [OS data collection attempts](discovery-tool-data-collection.md#discovery-tool-os-collection-attempts).
     + SQL Server collection: The discovery tool does not retry within a round. It makes one scheduled attempt per server each day. It also attempts collection immediately when you save SQL Server credentials, change server assignments, or import servers from a CSV file.
 
 **Impacts/Risks**:
