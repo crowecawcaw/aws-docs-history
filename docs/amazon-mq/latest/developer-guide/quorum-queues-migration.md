@@ -9,7 +9,7 @@ You can migrate your classic mirrored queues to quorum queues on Amazon MQ broke
 
  Amazon MQ provides a queue migration tool to migrate classic queues to quorum queues. The tool is accessible through the RabbitMQ web console under **Admin** > **Queue Migration**, or through the HTTP API. 
 
- To use the tool see, [Amazon MQ queue migration tool](https://github.com/amazon-mq/rabbitmq-queue-migration). 
+ To use the tool see, [Amazon MQ queue migration tool](https://github.com/amazon-mq/rabbitmq-queue-migration/tree/2.1.0). 
 
 ## Option 2: Migrating from classic mirrored queues to quorum queues with a new virtual host
 <a name="migrating-quorum-queues-with-vhost"></a>

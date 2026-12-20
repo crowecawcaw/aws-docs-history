@@ -10,7 +10,9 @@ To diagnose and resolve high memory alarm, first follow all [best practices](bes
 
 **Important**  
 `RabbitMQMemLimit` is set by Amazon MQ and is specifically tuned considering the memory available for each host instance type. For more information, see [Memory and disk alarms](rmq-broker-instance-types.md#rabbitmq-memory-disk-thresholds).
-Amazon MQ will not restart a broker experiencing a high memory alarm and will return an exception for [`RebootBroker`](https://docs.aws.amazon.com/amazon-mq/latest/api-reference/brokers-broker-id-reboot.html) API operations as long as the broker continues to raise the alarm.
+Amazon MQ does not restart a cluster broker experiencing a high memory alarm and returns an exception for [`RebootBroker`](https://docs.aws.amazon.com/amazon-mq/latest/api-reference/brokers-broker-id-reboot.html) API operations as long as the broker continues to raise the alarm.
+You can reboot a single-instance broker that is raising a high memory alarm. A reboot closes all client connections and releases the memory that they hold. If your clients reconnect and publish at the same rate, the broker can raise the alarm again. Reduce the load from your clients before you reboot the broker.
+While a single-instance broker raises a high memory alarm, Amazon MQ skips the restart during its maintenance window, unless you have scheduled a change to an instance type with more memory.
 
 ## Step 1: Diagnose high memory alarm
 <a name="diagnosing-high-memory-alarm"></a>
@@ -62,7 +64,12 @@ It may take up to several hours for the RABBITMQ\_MEMORY\_ALARM status to clear 
 | Number of channels | [Reduce the number of channels](reducing-connections-and-channels.md). | Set a maximum number of channels per connection on client applications. | 
 | Number of consumers | Reduce the number of consumers connected to the broker. | Set a small consumer [pre-fetch limit](rabbitmq-resource-limits-configuration.md). | 
 | Message publishing rate | Reduce the rate at which publishers send messages to the broker. | Turn on [publisher confirms](best-practices-message-reliability.md#configure-confirmation-acknowledgement). | 
+| Messages retained by classic mirrored queue mirrors (RabbitMQ 3.13) | Restart the publishers that do not use [publisher confirms](best-practices-message-reliability.md#configure-confirmation-acknowledgement), or close their connections. | Turn on [publisher confirms](best-practices-message-reliability.md#configure-confirmation-acknowledgement), and [migrate to quorum queues](quorum-queues-migration.md). | 
 | Client connection attempt rate | Reduce the frequency at which clients attempt to connect to the broker in order to publish or consume messages, or configure the broker. | Use longer-lived connections to reduce the number and frequency of connection attempts. | 
+
+On RabbitMQ 3.13, a classic mirrored queue with `overflow` set to `reject-publish` rejects new messages when it reaches its length limit. If a rejected message comes from a publisher that does not use publisher confirms, the queue's mirrors retain it. They also retain every later message from the same channel until the channel closes. Memory grows only on the nodes that host mirrors, and does not go down when you consume or purge messages. Restarting the publisher closes its channels and releases the memory.
+
+While the memory alarm blocks publishers, RabbitMQ detects a closed connection only when an AMQP heartbeat to it fails. This takes about the heartbeat timeout negotiated for that connection (60 seconds by default). If heartbeats are disabled, restarting the publishers does not release the memory. Instead, close the connections from the RabbitMQ web console or with the RabbitMQ management HTTP API. This releases the memory immediately.
 
  After your broker's memory alarm is resolved, you can upgrade your host instance type to an instance with additional resources. For information on how to update your broker's instance type, see [`UpdateBrokerInput`](https://docs.aws.amazon.com/amazon-mq/latest/api-reference/brokers-broker-id.html#brokers-broker-id-model-updatebrokerinput) in the *Amazon MQ REST API Reference*. 
 

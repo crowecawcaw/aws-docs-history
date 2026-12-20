@@ -44,6 +44,7 @@ Use the scroll bars to see the rest of the table.
   - deleteAllMessagesOnStartup
   - keepDurableSubsActive
   - enableMessageExpirationOnActiveDurableSubs 
+  - maxInflatedDataSize (Apache ActiveMQ 5.19.12 and above)
   - maxPurgedDestinationsPerSweep
   - maxSchedulerRepeatAllowed 
   - monitorConnectionSplits

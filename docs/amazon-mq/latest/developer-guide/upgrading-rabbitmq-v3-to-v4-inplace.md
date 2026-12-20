@@ -31,7 +31,7 @@ If your Amazon MQ for RabbitMQ 3 broker has Khepri enabled, there is no in-place
 
  Amazon MQ provides a queue migration tool to migrate classic queues to quorum queues. This tool is accessible through the RabbitMQ web console under **Admin** > **Queue Migration**, or through the HTTP API. 
 
- To use the tool, see [Amazon MQ queue migration tool](https://github.com/amazon-mq/rabbitmq-queue-migration) on the GitHub website. 
+ To use the tool, see [Amazon MQ queue migration tool](https://github.com/amazon-mq/rabbitmq-queue-migration/tree/2.1.0) on the GitHub website. 
 
 ## Step 3: Upgrade the engine version from RabbitMQ 3.13 to 4.2
 <a name="upgrading-rabbitmq-v3-to-v4-inplace-step3"></a>
