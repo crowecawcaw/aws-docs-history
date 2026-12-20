@@ -34,7 +34,7 @@ There is no additional charge for FCA. You continue to pay the standard charges 
 + [Pricing](#networking-flex-cost-allocation-pricing)
 + [How it works](networking-flex-cost-allocation-basics.md)
 + [Set up and manage](networking-flex-cost-allocation-work-with.md)
-+ [Policy examples](networking-flex-cost-allocation-iam-examples.md)
++ [IAM permission examples](networking-flex-cost-allocation-iam-examples.md)
 + [Allocate EC2 instance data transfer](networking-flex-cost-allocation-ec2.md)
 + [Allocate NAT gateway costs](networking-flex-cost-allocation-natgw.md)
 + [Allocate VPC peering data transfer](networking-flex-cost-allocation-pcx.md)

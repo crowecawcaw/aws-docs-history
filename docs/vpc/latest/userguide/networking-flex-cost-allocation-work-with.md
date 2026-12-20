@@ -11,7 +11,7 @@ By default, users don't have permission to work with FCA. You can create an IAM 
 
 To associate a policy with a resource, you also need permission to describe that resource, such as `ec2:DescribeNatGateways` for a NAT gateway, `ec2:DescribeInstances` for an instance, `ec2:DescribeVpcPeeringConnections` for a peering connection, and `ec2:DescribeVpcs` or `ec2:DescribeSubnets` for a VPC or subnet scope.
 
-For example policies, see [Networking Flexible Cost Allocation policy examples](networking-flex-cost-allocation-iam-examples.md).
+For example policies, see [Networking Flexible Cost Allocation IAM permission examples](networking-flex-cost-allocation-iam-examples.md).
 
 ## Creating a policy and associating resources
 <a name="networking-flex-cost-allocation-create"></a>

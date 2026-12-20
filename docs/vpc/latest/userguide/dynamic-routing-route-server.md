@@ -23,4 +23,5 @@ For information about costs associated with Amazon VPC Route Server, see the [VP
 + [Terminology](route-server-terms.md)
 + [How Amazon VPC Route Server works](route-server-how-it-works.md)
 + [Route server peer logging](route-server-peer-logging.md)
++ [Considerations for subnets associated with route server route tables](route-server-subnet-considerations.md)
 + [Get started tutorial](route-server-tutorial.md)

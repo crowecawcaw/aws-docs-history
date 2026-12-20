@@ -17,6 +17,7 @@ You can use the NAU in the following ways:
 
 If you exceed the NAU quotas for your VPC, the following API calls fail with a client-side exception:
 + `RunInstances`
++ `StartInstances`
 + `AttachNetworkInterface`
 + `AssignPrivateIpAddresses`
 + `AssignIpv6Addresses`

@@ -101,7 +101,6 @@ VPC does not support using service-linked roles in every Region where the servic
 | Israel (Tel Aviv) | il-central-1 | Yes | 
 | Middle East (Bahrain) | me-south-1 | Yes | 
 | Middle East (UAE) | me-central-1 | Yes | 
-| Middle East (Saudi Arabia) | me-west-1 | Yes | 
 | Mexico (Central) | mx-central-1 | Yes | 
 | South America (São Paulo) | sa-east-1 | Yes | 
 | AWS GovCloud (US-East) | us-gov-east-1 | No | 
