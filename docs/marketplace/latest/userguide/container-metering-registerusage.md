@@ -10,6 +10,9 @@ If your container product uses per-hour per-task or per-pod pricing instead of c
 
 The `RegisterUsage` API operation meters software use per Amazon Elastic Container Service (Amazon ECS) task or per Amazon Elastic Kubernetes Service (Amazon EKS) pod, per hour, with usage prorated to the second. A minimum of 1 minute of usage applies to tasks or pods that are short lived. Continuous metering for software use is automatically handled by the AWS Marketplace Metering Control Plane. Your software isn't required to perform any metering specific actions except calling `RegisterUsage` once for metering of software use to commence.
 
+**Note**  
+`RegisterUsage` doesn't accept calls from Amazon Bedrock AgentCore Runtime, so hourly pricing isn't supported for a product that runs on Amazon Bedrock AgentCore Runtime. For the pricing models that you can use, see [Configure pricing](listing-container-ai-agents.md#container-step-2-pricing).
+
 `RegisterUsage` must be called immediately at the time of launching a container. If you don't register the container in the first 6 hours of the container launch, AWS Marketplace Metering Service doesn't provide any metering guarantees for previous months. However, the metering will continue for the current month forward until the container ends.
 
 The AWS Marketplace Metering Control Plane continues to bill customers for running Amazon ECS tasks and Amazon EKS pods, regardless of the customer's subscription state. This removes the need for your software to perform entitlement checks after the initial successful launch of the task or pod. 

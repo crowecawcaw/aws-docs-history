@@ -10,6 +10,9 @@ When you choose **Create product**, AWS Partner Central creates your product as 
 Data product providers create products in AWS Partner Central and prepare their data sets in the AWS Data Exchange console. For more information, see [Publishing a new product](https://docs.aws.amazon.com/data-exchange/latest/userguide/publishing-products.html) in the *AWS Data Exchange User Guide*.  
 RTB Fabric module, ECR Public, and SSE Connect products are created in AWS Partner Central or with the AWS Marketplace Catalog API. For SSE Connect products, creation in AWS Partner Central is available only to allow-listed sellers. For more information, see [Working with seller products](https://docs.aws.amazon.com/marketplace/latest/developerguide/work-with-seller-products.html) in the *AWS Marketplace Developer Guide*.
 
+**End of support notice**  
+On February 28, 2028, AWS will end support for AWS Data Exchange. AWS Data Exchange will not accept new subscribers after January 15, 2027. Existing customers can continue to use AWS Data Exchange until February 28, 2028. After that date, you will no longer be able to access AWS Data Exchange resources. AWS recommends Data as a Service (DaaS) on AWS Marketplace as an alternative. For more information, see [AWS Data Exchange end of support](https://docs.aws.amazon.com/data-exchange/latest/userguide/data-exchange-end-of-support.html).
+
 For the steps for your product type, see the following topics:
 + [Creating AMI-based products](ami-single-ami-products.md)
 + [EC2 Image Builder component-based products in AWS Marketplace](ec2-ib-component-products.md)

@@ -1,13 +1,13 @@
 
 
-# Step 5: Complete the Know Your Customer (KYC) process
+# Step 5: Complete seller verification
 
-The Know Your Customer (KYC) process verifies your business and the people who represent, own, or control it. AWS Marketplace uses regional invoicing entities to manage local tax, reporting, disbursement, and compliance requirements. Each entity is subject to local laws and regulations, including EU anti-money laundering directives, Korean financial transaction reporting requirements, and Singapore payment services requirements. Disbursements are the payments sent to your bank account.
+Seller verification confirms your business identity and banking details so AWS Marketplace can process your transactions and disbursements. It includes Know Your Customer (KYC) verification, which verifies your business and the people who represent, own, or control it. AWS Marketplace uses regional invoicing entities to manage local tax, reporting, disbursement, and compliance requirements. Each entity is subject to local laws and regulations, including EU anti-money laundering directives, Korean financial transaction reporting requirements, and Singapore payment services requirements. Disbursements are the payments sent to your bank account.
 
-## When KYC verification applies
+## When seller verification applies
 <a name="when-kyc-applies"></a>
 
-Your KYC requirements depend on where your business is registered and where your buyers are located. Follow the verification options and next steps shown in your seller settings. The following sections explain the requirements for each region.
+Your verification requirements depend on where your business is registered and where your buyers are located. Follow the verification options and next steps shown on the **Seller verification** page. The following sections explain the requirements for each region.
 
 ### If your business is registered in Japan
 <a name="when-kyc-applies-japan"></a>
@@ -24,15 +24,15 @@ Sellers registered in Singapore must complete **Singapore business verification*
 
 To receive disbursements from the AWS South Korea invoicing entity, your business and bank account must be verified. Follow the verification options available in your seller settings:
 + **South Korea business and bank account verification:** Verify your business and bank account together in AWS Partner Central. See [South Korea business and bank account verification](#korea-business-verification).
-+ **Global KYC through Amazon Payments Europe:** Completed Global KYC with the required bank account verification can also meet South Korea verification requirements. See [Global KYC requirements](#kyc-requirements).
++ **EMEA KYC verification through Amazon Payments Europe:** Completed EMEA KYC verification with the required bank account verification can also meet South Korea verification requirements. See [EMEA KYC verification requirements](#kyc-requirements).
 
-You do not need to complete both KYC processes to receive disbursements from the AWS South Korea invoicing entity.
+You do not need to complete both verification processes to receive disbursements from the AWS South Korea invoicing entity.
 
 If you have already submitted the South Korea business and bank account verification form, continue that process. Contact AWS Marketplace Seller Support before changing verification processes.
 
-If you have already completed Global KYC, find **South Korea** in the **Global Know Your Customer (KYC)** table in your seller settings. Check **Disbursement status** and **Next step**, and complete any bank account verification requested.
+If you have already completed EMEA KYC verification, open the **Seller verification** page and find **South Korea** in the **Governed jurisdictions** table. Check **Disbursement status**, and complete any bank account verification requested.
 
-If you use the South Korea business and bank account verification form and also want to use the AWS EMEA invoicing entity, complete the [Global KYC requirements](#kyc-requirements) for EMEA separately.
+If you use the South Korea business and bank account verification form and also want to use the AWS EMEA invoicing entity, complete the [EMEA KYC verification requirements](#kyc-requirements) separately.
 
 ### If your buyers are in Europe, the Middle East, and Africa (EMEA) or South Korea
 <a name="when-kyc-applies-buyer-region"></a>
@@ -44,7 +44,8 @@ Verification is required to use the AWS Marketplace invoicing entities in the fo
 1. South Korea: disbursements
 
 EMEA  
-Complete Global KYC to use the AWS EMEA invoicing entity. Transactions through this entity are processed by Amazon Payments Europe, S.C.A. (APE), a licensed electronic money institution in Luxembourg. Until you complete KYC, AWS Inc. is the invoicing entity for your transactions in this region. See [Global KYC requirements](#kyc-requirements) for the requirements and steps.  
+Complete EMEA KYC verification to use the AWS EMEA invoicing entity. Transactions through this entity are processed by Amazon Payments Europe, S.C.A. (APE), a licensed electronic money institution in Luxembourg. Until your business verification is complete, AWS Inc. is the invoicing entity for your transactions in this region. After it is complete, AWS EMEA SARL starts invoicing new subscriptions to your EMEA buyers, where applicable. Previously issued invoices and existing agreements continue to be invoiced by AWS Inc. See [EMEA KYC verification requirements](#kyc-requirements) for the requirements and steps.  
+If your business is registered outside South Korea, you can request South Korea business verification in the same submission. See the **Provide jurisdiction preferences** step in [Complete EMEA business verification](#complete-kyc-process-steps).  
 For a Channel Partner Private Offer (CPPO), both the Channel Partner and the independent software vendor (ISV) must be KYC verified to use AWS EMEA as the invoicing entity. If either party is not KYC verified, AWS Inc. is the default invoicing entity.  
 For information about how the invoicing entity affects tax handling, see [Tax handling for AWS Marketplace sellers](https://aws.amazon.com/tax-help/marketplace-sellers/tax-grid/). For the full terms, see the [AWS Marketplace EMEA Agreement](https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/legal/approved/amazon-payments-europe-aws-marketplace-emea-agreement.pdf).
 
@@ -54,14 +55,14 @@ To receive disbursements from the AWS South Korea invoicing entity, complete bus
 **Sellers in India**  
 This process doesn't apply to sellers in India, as they can only sell to buyers in India. For detailed information, see [Getting started as a seller in India](getting-started-seller-india.md).
 
-**KYC email notifications**  
-For Amazon Payments Europe KYC, status updates are sent to your AWS account root email address and the custom email address you provide during registration. Add the people who manage your KYC verification to your custom email notifications so they receive status updates and requests. For more information, see [Adding or updating email addresses](email-notifications.md#adding-updating-email-addresses).  
+**Verification email notifications**  
+For EMEA KYC verification, status updates are sent to your AWS account root email address and the custom email address you provide during registration. Requests for more information are sent to the email address of your AWS account root user. Check that inbox for details of what to update. Add the people who manage your KYC verification to your custom email notifications so they receive status updates and requests. For more information, see [Adding or updating email addresses](email-notifications.md#adding-updating-email-addresses).  
 For South Korea business and bank account verification, monitor the point-of-contact and business-contact email addresses entered in the verification form for identity-call invitations and requests for corrections.
 
 ## Japan Installment Sales Act verification
 <a name="japan-isa-verification"></a>
 
-Under Japan's Installment Sales Act, sellers registered in Japan must complete verification to sell on AWS Marketplace. This requirement is based on where your business is registered and is separate from Global KYC through Amazon Payments Europe. See [Global KYC requirements](#kyc-requirements). Complete Japan verification in AWS Partner Central.
+Under Japan's Installment Sales Act, sellers registered in Japan must complete verification to sell on AWS Marketplace. This requirement is based on where your business is registered and is separate from EMEA KYC verification through Amazon Payments Europe. See [EMEA KYC verification requirements](#kyc-requirements). Complete Japan verification in AWS Partner Central.
 
 **Interactive demo available in Japanese**  
 To preview the verification screens before you begin, view the [interactive Japan Installment Sales Act verification demo](https://awsmarketplace.storylane.io/share/300dmygmsvyg). The demo walks through each step with screens shown in Japanese.
@@ -72,9 +73,9 @@ To preview the verification screens before you begin, view the [interactive Japa
 
 **To complete Japan verification**
 
-1. Sign in to AWS Partner Central at [https://us-east-1.console.aws.amazon.com/partnercentral/home](https://us-east-1.console.aws.amazon.com/partnercentral/home) and choose **Settings**.
+1. Open the [Seller verification](https://us-east-1.console.aws.amazon.com/partnercentral/seller-verification) page in AWS Partner Central. You can also open it from the left navigation pane, under **Settings**.
 
-1. Choose the **Know Your Customer (KYC)** tab, and then locate **Japan Know Your Customer (KYC)**.
+1. Choose the **Japan verification** tab, and then locate **Japan Installment Sales Act verification**.
 
 1. Choose **Start verification**. (If you have already verified, choose **Update verification** to make changes.)
 
@@ -86,7 +87,7 @@ To preview the verification screens before you begin, view the [interactive Japa
 
 You can leave the wizard at any time. If you have unsaved changes on a step, you're prompted to save them before navigating away; your saved progress is retained so you can resume where you left off.
 
-**After you submit:** your submission is reviewed, and you receive email notifications to your AWS account root email address and custom email address when your status changes. In **Settings**, the **Japan Know Your Customer (KYC)** card shows these verification statuses:
+After you submit, we review your submission, and you receive email notifications to your AWS account root email address and custom email address when your status changes. On the **Japan verification** tab, **Japan Installment Sales Act verification** shows these verification statuses:
 + **Not started** — you haven't begun verification.
 + **Under review** — your submission is being verified.
 + **Verified** — verification is complete.
@@ -98,20 +99,20 @@ If you update your details after verification, submitting the changes starts rev
 ## Singapore business verification
 <a name="singapore-business-verification"></a>
 
-Businesses registered in Singapore complete this verification in AWS Partner Central. Before you start, review [If your business is registered in Singapore](#when-kyc-applies-singapore). This process is separate from Global KYC through Amazon Payments Europe. See [Global KYC requirements](#kyc-requirements).
+Businesses registered in Singapore complete this verification in AWS Partner Central. Before you start, review [If your business is registered in Singapore](#when-kyc-applies-singapore). This process is separate from EMEA KYC verification through Amazon Payments Europe. See [EMEA KYC verification requirements](#kyc-requirements).
 
 **Interactive demo available**  
 To preview the verification screens before you begin, view the [interactive Singapore business verification demo](https://awsmarketplace.storylane.io/share/u6l2slrlj9mh).
 
 **What it verifies:** your legal business name, registered business address, and business registration number.
 
-**Before you start:** complete your Singapore tax registration in **Tax settings** in the Billing console. The verification form uses your legal business name, registered address, and business registration number from **Tax settings**. You cannot edit these details in the verification form. If your tax registration is incomplete, a banner on the **Know Your Customer (KYC)** tab asks you to complete it first. For Singapore tax requirements, see [Singapore tax requirements](provide-tax-information.md#singapore-tax-requirements), [AWS Marketplace Tax Help for Sellers](https://aws.amazon.com/tax-help/marketplace-sellers/), and [AWS Singapore FAQs](https://aws.amazon.com/legal/awssg/).
+**Before you start:** complete your Singapore tax registration in **Tax settings** in the Billing console. The verification form uses your legal business name, registered address, and business registration number from **Tax settings**. You cannot edit these details in the verification form. If your tax registration is incomplete, a banner on the **Seller verification** page asks you to complete it first. For Singapore tax requirements, see [Singapore tax requirements](provide-tax-information.md#singapore-tax-requirements), [AWS Marketplace Tax Help for Sellers on the AWS website](https://aws.amazon.com/tax-help/marketplace-sellers/), and [AWS Singapore FAQs](https://aws.amazon.com/legal/awssg/) on the AWS website.
 
 **To complete Singapore business verification**
 
-1. Sign in to AWS Partner Central at [https://us-east-1.console.aws.amazon.com/partnercentral/home](https://us-east-1.console.aws.amazon.com/partnercentral/home) and choose **Settings**.
+1. Open the [Seller verification](https://us-east-1.console.aws.amazon.com/partnercentral/seller-verification) page in AWS Partner Central. You can also open it from the left navigation pane, under **Settings**.
 
-1. Choose the **Know Your Customer (KYC)** tab, and then locate **Singapore Know Your Customer (KYC)**.
+1. Choose the **Singapore verification** tab, and then locate **Singapore seller verification**.
 
 1. Choose **Start verification**. The **Business verification** page opens.
 
@@ -119,7 +120,7 @@ To preview the verification screens before you begin, view the [interactive Sing
 
 1. Choose **Submit**. To leave without submitting, choose **Cancel**.
 
-**After you submit:** most verifications finish within a few minutes. You receive email notifications to your AWS account root email address and custom email address when your status changes. The **Singapore Know Your Customer (KYC)** card shows these verification statuses:
+After you submit, most verifications finish within a few minutes. You receive email notifications to your AWS account root email address and custom email address when your status changes. On the **Singapore verification** tab, **Singapore seller verification** shows these verification statuses:
 + **Not started**: you haven't begun verification.
 + **Under review**: your submission is being verified.
 + **Verified**: verification is complete. You can open the **Payment information** tab, add a bank account, and set disbursement preferences.
@@ -175,9 +176,9 @@ If you are the point of contact completing South Korea business and bank account
 
 For an individual, the legal representative must sign by hand. For a corporation, the legal representative must affix the corporate seal. If your business has joint representatives, all joint representatives must affix their corporate seals, and you must provide a corporate seal certificate (법인인감증명서) for each. If you affix a use seal (사용인감) instead, provide a use seal certificate (사용인감계) with the corporate seal certificate.
 
-This South Korea verification process does not include secondary-user verification.
+This South Korea verification process does not include authorized user verification.
 
-For Global KYC through Amazon Payments Europe, use the [Letter of authorization template for Global KYC](#kyc-loa-template).
+For EMEA KYC verification through Amazon Payments Europe, use the [Letter of authorization template for EMEA KYC verification](#kyc-loa-template).
 
 ```
 권한 위임장
@@ -217,13 +218,13 @@ If you have already submitted this verification form, continue that process. Con
 
 **Open the South Korea verification form**
 
-1. Sign in to AWS Partner Central at [https://us-east-1.console.aws.amazon.com/partnercentral/home](https://us-east-1.console.aws.amazon.com/partnercentral/home) and choose **Settings**.
+1. Open the [Seller verification](https://us-east-1.console.aws.amazon.com/partnercentral/seller-verification) page in AWS Partner Central. You can also open it from the left navigation pane, under **Settings**.
 
-1. Choose the **Know Your Customer (KYC)** tab and locate **South Korea Know Your Customer (KYC)**, if available.
+1. Choose the **South Korea verification** tab, and then locate **South Korea KYC verification**. If your business is registered outside South Korea, choose **South Korea** in the **Governed jurisdictions** table instead.
 
 1. Choose **Start verification** to begin or **Update verification** to continue an existing verification. You can also open the [South Korea verification form](https://us-east-1.console.aws.amazon.com/partnercentral/seller-verification/business-verification/KR?region=us-east-1) directly. Follow the verification options and next steps shown for your account.
 
-The following steps describe a new verification. When updating a submitted verification, choose **Continue** where these steps say **Save and continue**, and follow any correction requests in the form.
+The following steps describe a new verification. When updating a submitted verification, choose **Continue** where these steps say **Save and continue**, and follow any correction requests in the form. Your changes are sent only when you choose **Resubmit**.
 
 **Complete the verification form**
 
@@ -246,14 +247,14 @@ If you cannot start verification, or a message says your business registration n
 
 After you submit, the verification team reviews your information and documents. Check your seller settings for verification updates and requests for information. Review time varies, particularly if more documents or a video call are needed to verify identity.
 
-In **Settings**, the **South Korea Know Your Customer (KYC)** card can show these verification statuses:
+On the **South Korea verification** tab, **South Korea KYC verification** can show these statuses:
 + **Not started** — verification has not started. Follow the available verification option.
 + **Under review** — verification is being reviewed. Check for requests in the form or email.
 + **Verified** — the card shows a completed verification status. Check your disbursement status for any remaining requirements.
 + **Action required** — follow the requested corrections, document uploads, or bank account verification steps.
 + **Failed** — verification could not be completed. Contact AWS Marketplace Seller Support.
 
-To check your South Korea disbursement status, open the **Know Your Customer (KYC)** tab in **Settings**. Under **Global Know Your Customer (KYC)**, find **South Korea** in the table, check **Disbursement status**, and follow **Next step**. A **Verified** status on the verification card does not by itself confirm that disbursements are enabled.
+To check your South Korea disbursement status, open the **Seller verification** page. In the **Governed jurisdictions** table, find **South Korea** and check **Disbursement status**. Choose the status to see what to do next. A **Verified** status on the verification card does not by itself confirm that disbursements are enabled.
 
 NHN KCP may email the point of contact and business contact listed in your form to arrange a recorded video call. Check these email accounts, including their spam folders. If the form or seller settings show **Action required: Check your email**, check your registered business email address for a message from the sender address or domain shown in the alert and follow its instructions. If you receive a call invitation, schedule the call for your representative or point of contact and prepare the required identification.
 
@@ -270,7 +271,7 @@ If the verification page displays **Verification could not be completed**, conta
 
 If you change the bank account selected for USD disbursements after business verification is complete, the new account must also be verified.
 
-In your seller settings, return to **South Korea Know Your Customer (KYC)** and choose **Update verification**, if available. If the form opens directly at **Verify bank account**, follow these steps:
+On the **South Korea verification** tab, choose **Update verification** for **South Korea KYC verification**, if available. If the form opens directly at **Verify bank account**, follow these steps:
 
 1. On **Verify bank account**, check that the last four digits match your new USD disbursement account. Upload that account's bankbook copy (통장 사본).
 
@@ -278,126 +279,117 @@ In your seller settings, return to **South Korea Know Your Customer (KYC)** and 
 
 If the form shows the wrong account, check your USD disbursement preference and refresh the page. If the account still does not match, the bank step is unavailable, or you cannot submit, contact AWS Marketplace Seller Support.
 
-## Global KYC requirements
+## EMEA KYC verification requirements
 <a name="kyc-requirements"></a>
 
-Global KYC through Amazon Payments Europe requires information and documents to verify your identity and business. Before you start, make sure you can monitor your AWS account root email address. The KYC team sends status updates and requests to that address. For more information, see [Managing account communications](managing-account-communications.md) in [Managing your seller account](seller-account-management.md).
+EMEA KYC verification through Amazon Payments Europe requires information and documents to verify your business and the people who represent, own, or control it. Before you start, make sure you can monitor your AWS account root email address. The verification team sends status updates and requests to that address. For more information, see [Managing account communications](managing-account-communications.md) in [Managing your seller account](seller-account-management.md).
 
-The following requirements apply to the Global KYC process. For the South Korea verification form, follow [South Korea business and bank account verification](#korea-business-verification).
-
-Global KYC includes business verification, bank account verification, and optional secondary-user verification:
+On the **EMEA KYC verification** page, the **KYC verification** section shows three steps:
 
 Step 1: Business verification  
-Provide information and documents about your business. Register and verify key individuals in your organization, including the point of contact, business owners, and legal representatives.  
+Provide your business details and documents, and the details and identity documents of your point of contact, legal representative, and owners. After AWS verifies your business, AWS EMEA SARL invoices new sales to your EMEA buyers. See [Complete EMEA business verification](#complete-kyc-process-steps).  
 Provide identity and proof of address documents for these individuals. If someone is not legally authorized to represent the business, you might also need an authorization document on company letterhead, signed by a legal representative.
 
 Step 2: Bank account verification  
-After business verification is complete, you must provide a bank statement on the **Payment information** tab before you can receive disbursements through Amazon Payments Europe. See [Step 6: Complete bank account verification](complete-bank-verification.md).
+Verify each bank account where you want to receive disbursements. Your EMEA disbursements are held until AWS verifies your bank account. You can start this step after your business verification is complete. See [Step 6: Complete bank account verification](complete-bank-verification.md).
 
-Step 3: Secondary-user verification (optional)  
-Only authorized users can manage your KYC and financial details after verification. Complete this optional step if you want other users in your organization to manage these details, such as finance team members who manage disbursement settings. See [Managing secondary users for Know Your Customer (KYC)](managing-secondary-users.md).
+Step 3: Authorized user verification (optional)  
+Authorized users are people you nominate to manage your KYC and financial details, such as refunds, bank account details, and disbursement settings. Each authorized user completes their own verification before they get access. See [Managing authorized users for seller verification](managing-secondary-users.md).
 
 **Important**  
+Gather your proof of address, identity documents, letter of authorization, and bank account statement before you begin. Uploads must be in PDF, JPG, or PNG format and between 10 KB and 10 MB.  
 All provided documents must be clear, legible, and on official letterhead where applicable. Business documents should be signed by a legal representative and issued within 180 days unless otherwise specified.  
 The verification team can request additional information or documents after reviewing your submission. Follow the requirements shown in your form and any requests from the team.
 
-## Complete Global KYC business verification
+## Complete EMEA business verification
 <a name="complete-kyc-process-steps"></a>
 
-Follow these steps for Global KYC business verification through Amazon Payments Europe. To complete the South Korea verification form, follow [Complete South Korea verification](#korea-verification-steps).
+Follow these steps for EMEA business verification through Amazon Payments Europe. To complete the South Korea verification form, follow [Complete South Korea verification](#korea-verification-steps). If your business is based in Singapore or Japan, complete that verification first, and then start EMEA verification.
 
 **Note**  
 For accepted document types, templates, and formatting requirements referenced throughout these steps, see the [Templates and best practices for completing the KYC process](#kyc-best-practices) section at the end of this page.  
-This process includes reviewing and accepting the [AWS Marketplace EMEA Agreement](https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/legal/approved/amazon-payments-europe-aws-marketplace-emea-agreement.pdf). Review it before you begin.
+When you submit, you agree to the [Amazon Payments Europe – AWS Marketplace EMEA Agreement](https://d1.awsstatic.com/onedam/marketing-channels/website/aws/en_US/legal/approved/amazon-payments-europe-aws-marketplace-emea-agreement.pdf). Review it before you begin.  
+Each step saves your entries when you choose **Save and continue**, so you can leave and come back where you left off.
 
-1. Sign in to AWS Partner Central at [https://us-east-1.console.aws.amazon.com/partnercentral/home](https://us-east-1.console.aws.amazon.com/partnercentral/home) and choose **Settings**.
+**Before you start:** add a disbursement preference in **Payment information**. You can't start verification without one.
 
-1. In the **Account summary** section, confirm that the **Country** that is shown is correct.
+1. Open the [Seller verification](https://us-east-1.console.aws.amazon.com/partnercentral/seller-verification) page in AWS Partner Central. You can also open it from the left navigation pane, under **Settings**.
+
+1. In the **Account summary** section, confirm that the **Business location** that is shown is correct.
 **Note**  
-Choose the **Info** link to see how to change your country.
+Your business location comes from the Billing console. To change it, update it there.
 
-1. In the same section, review your **KYC Verification** status to see where you are in the verification process.
-
-1. To start or review Global KYC, choose the **Know Your Customer (KYC)** tab.
+1. In the **Governed jurisdictions** table, choose **EMEA**.
 **Note**  
-Under **Global Know Your Customer (KYC)**, the table shows customer regions, invoicing entities, transaction status, and disbursement status. It identifies the invoicing entity that issues your customer's invoices. If **Transaction status** or **Disbursement status** is **Blocked**, follow **Next step**.
+The table shows the **AWS invoicing entity**, **KYC verification status**, **Transaction status**, and **Disbursement status** for each jurisdiction. It identifies the invoicing entity that issues your customer's invoices. If **Transaction status** or **Disbursement status** is **Blocked**, choose the status to see what to do next.
 
-1. To start or review your business verification, choose **Update Business Verification**. The KYC Registration Portal opens.
+1. On the **EMEA KYC verification** page, review your **Invoicing entity** and **Verification summary**. Under **Business verification**, choose **Start verification**. If you already submitted, choose **Update verification**.
 
-1. Enter the **Basic details** as directed, including selecting your entity type (such as privately-owned business or publicly listed company). After you review the Amazon Payments Europe Terms & Conditions, choose **Agree and continue**.
-**Important**  
-If the business registered as your AWS Marketplace seller is not publicly listed on a stock exchange, choose 'privately-owned business'.
-Ensure the business name you enter matches your AWS Marketplace seller account name, as this is the company being verified.
-Enter your business details exactly as shown in your official registration documents, including country of incorporation, entity type, name, and registration number.
-Any discrepancies or mismatched information may delay the verification process.
-
-   By continuing to the next page or step, you accept the Amazon Payments Europe Terms & Conditions.
-
-   If you have questions, see **Frequently Asked Questions (FAQ)** located on the right side of the console.
-
-1. Enter the required **Business information** as directed, and then choose **Next**.
+1. On **Provide business details**, enter your business information, and then choose **Save and continue**.
+   + **Business type**: choose the legal structure of the business registered on this AWS account. If this account belongs to a subsidiary, choose the subsidiary's business type, not the parent company's.
+   + **Registration number**: enter it exactly as it appears on your registration or incorporation document, and then upload that document as your **Business registration document**. For a business registered in the United States, if the document is older than 180 days, also include a certificate of good standing, certificate of status, or valid business license.
+   + Business address: your legal business name and registered address come from **Tax settings** in the Billing console. To correct them, update **Tax settings**, and then refresh the page.
+   + **Proof of address document**: choose the document type, and upload a document dated within the last 180 days that shows your business's legal name and the registered address. See [Accepted proof of address documents](#kyc-proof-of-address).
 **Note**  
 A registration extract is your company registration or incorporation document.
-For US companies, if the registration extract or incorporation document is older than 180 days, also provide a certificate of good standing, certificate of (account) status, or an unexpired business license.
-For accepted proof of address documents, see [Accepted proof of address documents](#kyc-proof-of-address).
-Your information is saved each time you choose **Next**.
+If you need to upload more than one document for a field, combine them into one file.
 
-1. Enter the required **Point of contact information** as directed, and then choose **Next**.
+1. On **Provide point of contact details**, enter your details, and then choose **Save and continue**.
+   + The point of contact is the person submitting this form. Enter your full name as it appears on your identity document. Enter names in Latin letters without accents.
+   + Enter your residential address, and upload a document dated within the last 180 days that shows your name and home address.
+   + Choose your identity document type, and upload a clear copy of your unexpired identity document with all four corners visible. If it has two sides, include both sides in one file. See [Accepted identity documents](#kyc-identity-documents).
+   + Confirm that you are acting on behalf of your business.
 **Note**  
-The point of contact manages the AWS Marketplace account on behalf of your business. Where possible, use the seller account's root user. If this person does not have legal capacity to represent your business, upload a letter of authorization (LOA) in **Additional documents**. See [Letter of authorization template for Global KYC](#kyc-loa-template).
-Provide accepted identity and proof of address documents. See [Templates and best practices for completing the KYC process](#kyc-best-practices).
+The point of contact manages the AWS Marketplace account on behalf of your business. If this person does not have legal capacity to represent your business, you upload a letter of authorization in the next step.
 
-1. Choose whether the **Beneficial owner** is the same as the point of contact, add beneficial owners (up to four) if necessary, confirm your additions, and then choose **Next**.
+1. On **Confirm legal representative**, choose one of the following, and then choose **Save and continue**:
+   + **You're the legal representative**: you can make legally binding decisions for the business. Your point of contact details are reused.
+   + **You're submitting on behalf of the legal representative**: enter the legal representative's details, residential address, proof of address, and identity document. Upload a **Letter of authorization from the legal representative** that authorizes you to submit the verification on the business's behalf. See [Letter of authorization template for EMEA KYC verification](#kyc-loa-template).
+
+1. On **Provide ownership details**, enter your ownership information, and then choose **Save and continue**.
+   + Under **Shareholder documents**, upload an **Ownership structure document**. It must be current and show the company's full ownership structure and each beneficial owner's ownership percentage. You can use a shareholder register or an ownership chart. See [Organization chart template](#kyc-org-chart).
+   + Indicate whether the point of contact and the legal representative are beneficial owners. Choose **Yes** to reuse that person's details and documents.
+   + Add every individual who directly or indirectly owns 25% or more of the business or otherwise controls it. If no one qualifies, add one **Senior manager**. Eligible roles are CEO, CFO, managing director, and president.
 **Note**  
-If the beneficial owner is not the point of contact, register at least one beneficial owner or senior managing official on the account.
-For a privately owned company, register an individual who directly or indirectly owns more than 25% of the shares or voting rights in your business. If this does not apply, register a senior managing official who controls the company through other means, such as a chief executive officer, chief financial officer, managing or executive director, or president.
-For a publicly listed company, register a senior managing official, such as a chief executive officer, chief financial officer, managing or executive director, or president. Enter their details and upload their documents in **Beneficial owner**.
-Provide accepted identity and proof of address documents. See [Templates and best practices for completing the KYC process](#kyc-best-practices).
+For a publicly listed company, add a senior manager, such as a chief executive officer, chief financial officer, managing director, or president.
+**Ownership structure document (statute document):** This is a governing document for your company. It should include articles of association, bylaws, or the most recent share allotment document, such as a statement of capital, annual return, or share register. For a privately owned company, it should include the full names of each beneficial owner who directly or indirectly owns 25% or more of the shares. If this information is missing, provide an organization chart showing the entire structure of your business. See [Organization chart template](#kyc-org-chart). Requirements vary by country and legal entity type. Provide a document that most closely matches these descriptions.
+Ensure these documents are signed by a legal representative, on company letterhead or stamped, and dated within 180 days. If more documents are needed, the verification team contacts you at your AWS account root email address and can provide an example template.
 
-1. Choose whether the **Legal representative** is the same as the point of contact or beneficial owner. If the legal representative is a different person, provide the required information, save your entry, and then choose **Next**.
+1. On **Provide jurisdiction preferences**, if you also need to receive disbursements from AWS South Korea, choose **Yes** to request South Korea business verification. Choose **No** for EMEA only. You can request South Korea verification later. This step appears only if your business is registered outside South Korea.
 
-1. In the **Additional documents** section, upload your letter of authorization (if applicable) and statute documents.
-**Note**  
-**Letter of authorization (LOA):** If the point of contact does not have legal capacity to represent your business, provide a letter confirming their authorization. See [Letter of authorization template for Global KYC](#kyc-loa-template).
-**Statute document:** This is a governing document for your company. It should include articles of association, bylaws, or the most recent share allotment document, such as a statement of capital, annual return, or share register. For a privately owned company, it should include the full names of each beneficial owner who directly or indirectly owns more than 25% of the shares. If this information is missing, provide an organization chart showing the entire structure of your business. See [Organization chart template](#kyc-org-chart). Requirements vary by country and legal entity type. Provide a document that most closely matches these descriptions.
-Ensure these additional documents are signed by a legal representative, on company letterhead or stamped, and dated within 180 days. If more documents are needed, the KYC team contacts you at your AWS account root email address and can provide an example template.
+1. On **Review and submit**, check each section. Choose **Edit** to make changes.
 
-1. On **Review and Submit**, check your information and documents.
+1. Choose **Submit for verification**. Submitting confirms that you agree to the Amazon Payments Europe – AWS Marketplace EMEA Agreement.
 
-   Choose **Edit** to correct a previous section.
-
-1. Choose **Submit for verification**.
-
-Amazon Payments Europe reviews your submission and emails you when the review is complete.
-
-Return to **Settings** to check your status in **Account summary**. Choose the **Know Your Customer (KYC)** tab for verification updates, disbursement status, and next steps.
+Amazon Payments Europe reviews your submission. The **EMEA KYC verification** page shows one of these statuses:
++ **Not started**: verification has not been started.
++ **Under review**: your verification is being reviewed.
++ **Action required**: you need to provide more information. The page highlights the document or field to fix and, for document requests, shows the reason. A **Verification required by** banner shows your deadline and the days left. Upload the requested documents, and then choose **Resubmit**.
++ **Verified**: verification is complete.
++ **Failed**: verification did not pass. Contact AWS Marketplace Seller Support.
++ **Expired**: the deadline passed. A **Verification overdue** banner asks you to submit the outstanding information. Until we receive it, your ability to disburse funds or transact might be impacted in certain AWS Marketplace operators.
 
 **Important**  
-After your KYC is verified, you must provide a bank statement on the **Payment information** tab before you can receive disbursements through Amazon Payments Europe.
+After your business is verified, verify the bank account that receives your disbursements. Until your bank account is verified, your ability to disburse funds might be impacted in certain AWS Marketplace operators. See [Step 6: Complete bank account verification](complete-bank-verification.md).
 
-If you need to add secondary users who can manage KYC information and financial details, see [Managing secondary users for Know Your Customer (KYC)](managing-secondary-users.md) in [Managing your seller account](seller-account-management.md).
+If you need to add authorized users who can manage KYC information and financial details, see [Managing authorized users for seller verification](managing-secondary-users.md) in [Managing your seller account](seller-account-management.md).
 
 ## Templates and best practices for completing the KYC process
 <a name="kyc-best-practices"></a>
 
-The following identity and proof-of-address document requirements describe the Amazon Payments Europe process. For documents requested in the South Korea business and bank account verification form, see [Prepare your documents](#korea-verification-documents). For a letter of authorization, use the [Letter of authorization template for Global KYC](#kyc-loa-template) for Global KYC or the [Letter of authorization (위임장) template for South Korea](#kyc-loa-template-korea) for the South Korea verification form.
+The following identity and proof-of-address document requirements describe the Amazon Payments Europe process. For documents requested in the South Korea business and bank account verification form, see [Prepare your documents](#korea-verification-documents). For a letter of authorization, use the [Letter of authorization template for EMEA KYC verification](#kyc-loa-template) for EMEA KYC verification or the [Letter of authorization (위임장) template for South Korea](#kyc-loa-template-korea) for the South Korea verification form.
 
 ### Accepted identity documents
 <a name="kyc-identity-documents"></a>
 
-If you need to provide an identity document for an individual, the following documents are accepted:
-+ Passport
-+ National identity card
-+ US passport card
-+ Driving license
-+ Residence permit
+Accepted identity documents: a passport or a national identity card. If the national identity card has no expiry date, upload a passport instead.
 
 Requirements for identity documents:
 + Document copy/image must be high quality, in color, unobstructed, and legible.
-+ Document size should be less than 10MB.
-+ Accepted formats include: .png, .tiff, .tif, .jpg, .jpeg, and .pdf.
++ File size must be between 10 KB and 10 MB.
++ Accepted formats: PDF, JPG, and PNG.
 + The document must be a copy of a government-issued ID document containing a photo and personal information.
-+ The document must contain full name, date of birth, place of birth, and country of citizenship. If one identity document does not contain all these details, provide two documents together, such as a driving license and birth certificate.
++ The document must contain full name, date of birth, place of birth, and country of citizenship.
 + The document must not be expired.
 + If the identity document has two sides, both sides must be uploaded.
 + The signature page of the document should be provided, where applicable.
@@ -420,10 +412,10 @@ Requirements for proof of address documents:
 + The document must not be a screenshot.
 + The document must be dated within 180 days.
 
-### Letter of authorization template for Global KYC
+### Letter of authorization template for EMEA KYC verification
 <a name="kyc-loa-template"></a>
 
-For Global KYC through Amazon Payments Europe, use the following template when your verification form requests a letter of authorization. For the South Korea verification form, use the [Letter of authorization (위임장) template for South Korea](#kyc-loa-template-korea).
+For EMEA KYC verification through Amazon Payments Europe, use the following template when your verification form requests a letter of authorization. For the South Korea verification form, use the [Letter of authorization (위임장) template for South Korea](#kyc-loa-template-korea).
 
 ```
 Letterhead of the company
@@ -454,12 +446,12 @@ If requested, provide an organization chart showing the entire structure of your
 
 In this example, three parent companies own the seller business:
 + General Partnership A owns 10%. Its partners are Mr John Smith and Company D. The chart includes the partners of a general partnership, including any parent company.
-+ Company B owns 40%. Company E owns 80% of Company B, and Company F owns the other 20%. Company E has multiple shareholders, none of whom owns more than 25% of Company E.
++ Company B owns 40%. Company E owns 80% of Company B, and Company F owns the other 20%. Company E has multiple shareholders, none of whom owns 25% or more of Company E.
 + Company C owns 50%. Company G owns 22% of Company C, and Company H owns the other 78%. Sally Griffith owns all of Company H. She therefore indirectly owns 39% of the seller business (50% × 78% × 100%).
 
 The chart includes each company's registration number and country of incorporation. It also includes the state or province for companies in the United States or Canada.
 
-The example's summary identifies Sally Griffith as a beneficial owner and gives her ownership percentage. It states that no other person directly or indirectly owns more than 25% of the seller business's shares. The notes describe beneficial owners as people who directly or indirectly own more than 25% of the shares or voting rights, or control the business through other means. The summary includes their full names, ownership percentages, and any information needed to explain the ownership structure.
+The example's summary identifies Sally Griffith as a beneficial owner and gives her ownership percentage. It states that no other person directly or indirectly owns 25% or more of the seller business's shares. The notes describe beneficial owners as people who directly or indirectly own 25% or more of the shares or voting rights, or control the business through other means. The summary includes their full names, ownership percentages, and any information needed to explain the ownership structure.
 
 The notes also describe a chart signed by a legal representative or senior managing official, such as a chief executive officer, chief financial officer, managing director, or president. The chart is dated within 180 days, includes the signer's full name, date, and position, and is printed on registered company letterhead or stamped with a registered company stamp.
 
@@ -476,4 +468,4 @@ Consider these best practices when completing the KYC process:
 ## Next steps
 <a name="next-steps-after-kyc"></a>
 
-After completing Global KYC business verification through Amazon Payments Europe, proceed to [Step 6: Complete bank account verification](complete-bank-verification.md). For the South Korea verification form, complete the business and bank account steps in [South Korea business and bank account verification](#korea-business-verification).
+After completing EMEA business verification through Amazon Payments Europe, proceed to [Step 6: Complete bank account verification](complete-bank-verification.md). For the South Korea verification form, complete the business and bank account steps in [South Korea business and bank account verification](#korea-business-verification).

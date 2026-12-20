@@ -129,13 +129,21 @@ Please refer to [SaaS-based products](https://docs.aws.amazon.com/marketplace/la
 ### AMI-based products
 <a name="ami-products-esc"></a>
 
-AMI-based products in the AWS European Sovereign Cloud deliver Amazon Machine Images (AMIs) with the **AMI (standalone)** or **AMI with CloudFormation** delivery method. The **EC2 Image Builder component** delivery method isn't offered for the AWS European Sovereign Cloud catalog. The pricing options depend on the delivery method:
-+ **AMI (standalone)**: Free, hourly, hourly annual, contract, usage-based (custom metering), and Bring Your Own License (BYOL).
-+ **AMI with CloudFormation**: Free, hourly, and hourly annual.
+AMI-based products in the AWS European Sovereign Cloud deliver Amazon Machine Images (AMIs). You can use the **AMI (standalone)** or **AMI with CloudFormation** delivery method. The **EC2 Image Builder component** delivery method isn't offered for the AWS European Sovereign Cloud catalog.
+
+Both delivery methods support the following pricing options:
++ Free
++ Hourly
++ Hourly annual
++ Contract (using AWS License Manager)
++ Usage-based (custom metering)
++ Bring Your Own License (BYOL)
+
+Monthly pricing and free trials aren't available for AMI-based products in the AWS European Sovereign Cloud.
 
 Sellers who have registered as AWS Marketplace sellers in the AWS ESC and have created an AWS ESC account (see [Multi-Catalog for Marketplace sellers](https://docs.aws.amazon.com/marketplace/latest/userguide/multi_catalog.html) for more information) can start listing their AMI products.
 
-**AMI with CloudFormation products:** Create a new AMI with CloudFormation product by using the [AWS Marketplace Catalog API](https://docs.aws.amazon.com/marketplace-catalog/latest/api-reference/welcome.html). To add a version to an existing AMI with CloudFormation product, use AWS Partner Central with the `aws-eusc` catalog selected.
+**AMI with CloudFormation products:** Create the product in AWS Partner Central with the `aws-eusc` catalog selected, as described in [How to create a product listing in ESC](#create-product-listing-esc). When you add a version, for **Delivery method**, select **AMI with CloudFormation**. You can select it together with **AMI (standalone)** to offer both delivery methods in the version. For the fields, see [Add a new version](single-ami-versions.md#single-ami-adding-version). You can also use the [AWS Marketplace Catalog API](https://docs.aws.amazon.com/marketplace/latest/APIReference/catalog-apis.html). Store your CloudFormation templates in an Amazon Simple Storage Service (Amazon S3) bucket in an AWS Region that is enabled by default, such as the US East (N. Virginia) Region. AWS Marketplace doesn't accept template URLs in the AWS European Sovereign Cloud Region.
 
 **AMI (standalone) products:** To list a standalone AMI product, complete the following steps:
 
@@ -311,4 +319,4 @@ The following table describes common issues you may encounter when registering f
 | Cannot create private offer in EUR: EUR is not available as a currency option when creating a private offer. | 1. Verify that EUR is configured in your disbursement preferences. 2. Confirm your EUR bank account is set up and verified. 3. Ensure the ESC catalog is selected when creating the offer. | 
 | CPPO transaction unavailable or fails in ESC | Both the ISV and the Channel Partner must be individually registered in the AWS Marketplace in the AWS ESC to transact within the same partition. | 
 
-If the preceding table doesn't resolve your issue, contact the Seller Operations team on the [ Partner Central and Marketplace Support page](https://us-east-1.console.aws.amazon.com/partnercentral/support?region=us-east-1). Select the appropriate issue category, and provide your AWS account ID and ESC catalog context.
+If the preceding table doesn't resolve your issue, contact the AWS Marketplace Seller Operations team on the [AWS Partner Central and Marketplace Support page](https://us-east-1.console.aws.amazon.com/partnercentral/support?region=us-east-1). Select the appropriate issue category, and provide your AWS account ID and ESC catalog context.

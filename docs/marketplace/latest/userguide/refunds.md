@@ -99,7 +99,7 @@ If the billing adjustment you want to apply is dependent on cancellation of the 
 ### Prerequisites
 <a name="billing-adjustment-prerequisites"></a>
 + You must be the seller of record for the agreement. For Marketplace Private Offers (MPPO), this is the ISV. For Channel Partner Private Offers (CPPO), this is the channel partner (CP).
-+ To adjust invoices issued in countries with Know Your Customer (KYC) compliance requirements, you must first complete secondary user verification and enable multi-factor authentication (MFA). To become KYC-verified, see [Complete the Know Your Customer process](https://docs.aws.amazon.com/marketplace/latest/userguide/complete-kyc-process.html) and [Managing your secondary user for KYC](https://docs.aws.amazon.com/marketplace/latest/userguide/managing-secondary-users.html) for more information.
++ To adjust invoices issued in countries with Know Your Customer (KYC) compliance requirements, you must first complete authorized user verification and enable multi-factor authentication (MFA). To become KYC-verified, see [Complete seller verification](https://docs.aws.amazon.com/marketplace/latest/userguide/complete-kyc-process.html) and [Managing authorized users](https://docs.aws.amazon.com/marketplace/latest/userguide/managing-secondary-users.html) for more information.
 
 ### To apply a billing adjustment
 <a name="billing-adjustment-procedure"></a>

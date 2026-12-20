@@ -14,4 +14,4 @@ AWS Marketplace provides tools and features to help you manage your account, inc
 + [Managing disbursements](managing-disbursements.md)
 + [Managing your invoices](managing-invoices.md)
 + [Managing account communications](managing-account-communications.md)
-+ [Managing secondary users for Know Your Customer (KYC)](managing-secondary-users.md)
++ [Managing authorized users for seller verification](managing-secondary-users.md)

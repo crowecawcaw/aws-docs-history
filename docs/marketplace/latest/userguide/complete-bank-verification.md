@@ -2,7 +2,7 @@
 
 # Step 6: Complete bank account verification
 
-To receive disbursements from the AWS EMEA and Korea invoicing entity, you must provide additional information to verify your disbursement bank account that is listed in the **Payment Information** tab in AWS Partner Central.
+To receive disbursements from the AWS EMEA and Korea invoicing entity, you must provide additional information to verify your disbursement bank account that is listed on the **Disbursements** page in AWS Partner Central.
 
 **Sellers in India**  
 This process doesn't apply to sellers in India as they can only sell to buyers in India. For detailed information, see [Getting started as a seller in India](getting-started-seller-india.md).
@@ -10,32 +10,34 @@ This process doesn't apply to sellers in India as they can only sell to buyers i
 ## Bank verification requirements
 <a name="bank-verification-requirements"></a>
 
-Bank account verification requires you to upload a bank statement or similar documentation that confirms your account details. The document must clearly show:
-+ **Account holder name** – Must match the name on your seller account
+Bank account verification requires you to upload a statement for the bank account you want to verify. The statement must meet these requirements:
++ **Account holder name** – Must match your business legal name
 + **Bank account number** – Must match the account you provided for disbursements
-+ **Bank name and address** – Must be clearly visible on the document
-+ **Recent date** – Document should be recent (typically within the last 3 months)
++ **Recent date** – Must be dated within the last 90 days. This differs from proof of address documents, which must be dated within the last 180 days.
++ **File** – PDF, JPG, JPEG, or PNG, between 10 KB and 10 MB
 
 ## Steps to complete bank account verification
 <a name="complete-bank-verification-steps"></a>
 
-Follow these steps to complete the bank account verification process:
+Follow these steps to verify a bank account for EMEA disbursements. You can start after your EMEA business verification is complete. For South Korea, follow [South Korea business and bank account verification](complete-kyc-process.md#korea-business-verification).
 
-1. Sign in to AWS Partner Central at [https://us-east-1.console.aws.amazon.com/partnercentral/home](https://us-east-1.console.aws.amazon.com/partnercentral/home) and choose **Settings**.
+1. Open the [Seller verification](https://us-east-1.console.aws.amazon.com/partnercentral/seller-verification) page in AWS Partner Central. You can also open it from the left navigation pane, under **Settings**.
 
-1. Select **Update banking information** in the **Payment Information** section.
+1. In the **Governed jurisdictions** table, choose **EMEA**.
 
-1. Select the appropriate disbursement account.
+1. On the **EMEA KYC verification** page, choose the **Bank account verification** tab.
 
-   The **Verification status** displays **Not Verified**.
+   The table lists your bank accounts with their disbursement currencies, payment method, and verification status.
 
-1. Choose **Verify**.
+1. Select the bank account you want to verify, and then choose **Start verification**. If the account shows **Action required**, choose **Update verification**.
 
-1. You will be redirected to the **Bank Account Verification** registration portal where you can upload and submit your bank statement.
+1. On **Verify ••••{{1234}}**, check the bank account details and upload your **Bank statement**. Choose **Continue**.
 
-1. In the portal, choose **Upload bank document** and then choose **Submit**.
+   The bank account details come from **Payment information**. To change them, go to **Payment information**, and then refresh the bank account details.
 
-After submitting your bank verification document, the review process typically takes 1-5 business days to complete. You'll receive a notification when your bank account has been successfully verified.
+1. On **Review and submit**, review the bank account and document, and then choose **Submit verification**.
+
+After you submit, the bank account shows **Under review**. Most bank statements are checked automatically. If the check fails, we ask you for a new statement. If the reviewer needs more information, the account shows **Action required**. You can't update the verification of a verified bank account. To receive disbursements to a different bank account, change it in **Payment information**, and then verify the new account.
 
 **Important**  
 You must complete the bank account verification process before you can receive disbursements through the AWS EMEA and Korea invoicing entity.
@@ -44,8 +46,8 @@ You must complete the bank account verification process before you can receive d
 <a name="bank-verification-best-practices"></a>
 
 Consider these best practices when completing the bank account verification process:
-+ Ensure your bank statement or document is recent (typically within the last 3 months) and clearly shows your account details.
-+ Verify that the account holder name on the document exactly matches the name on your seller account.
++ Ensure your bank statement is dated within the last 90 days and clearly shows your account details.
++ Verify that the account holder name on the statement exactly matches your business legal name.
 + Make sure the bank account number on the document matches what you provided for disbursements.
 + Upload a clear, legible copy of your document - avoid blurry or partially obscured images.
 + Submit official documents only. Screenshots of bank portals or mobile apps are not accepted.

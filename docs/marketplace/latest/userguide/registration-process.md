@@ -14,7 +14,7 @@ The registration process consists of the following steps:
 
 1. [Set disbursement preferences](set-disbursement-preferences.md) – Choose how and when you want to receive payments for your product sales.
 
-1. [Complete the KYC process](complete-kyc-process.md) – Required for sellers who want to get paid for Republic of Korea transactions, transact using U.K.-based bank accounts, or sell to EMEA customers.
+1. [Complete seller verification](complete-kyc-process.md) – Required for sellers who want to get paid for Republic of Korea transactions, transact using U.K.-based bank accounts, or sell to EMEA customers.
 
 1. [Complete bank account verification](complete-bank-verification.md) – Verify your bank account to receive disbursements.
 

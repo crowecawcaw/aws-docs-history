@@ -21,18 +21,21 @@ For all sellers, the bank account must be associated with the legal entity you p
 
 The bank account name must be 35 characters or less.
 
+**Note**  
+If your legal entity name is longer than 35 characters, enter the first 35 characters in the bank account name field, and enter the rest of the name in the first address line. AWS sends both the name and the address to the bank as the payee details, so the bank still receives your full legal entity name for verification.
+
 ## Steps to provide bank account information
 <a name="provide-bank-information-steps"></a>
 
 Follow these steps to provide your bank account information in AWS Marketplace:
 
-1. Sign in to AWS Partner Central at [https://us-east-1.console.aws.amazon.com/partnercentral/home](https://us-east-1.console.aws.amazon.com/partnercentral/home) and choose **Settings**.
+1. Sign in to AWS Partner Central at [https://us-east-1.console.aws.amazon.com/partnercentral/home](https://us-east-1.console.aws.amazon.com/partnercentral/home). In the left navigation pane, under **Settings**, choose **Disbursements**.
 
-1. Choose **Complete banking information** in the **Payment information** section.
+1. In the **Bank accounts** section, choose **Add account**.
 
-1. Provide the required information about your bank account. You have the option to provide one or more bank accounts (US ACH account, SWIFT bank account from an eligible jurisdiction, or other supported account types).
+1. For **Payment method**, choose **ACH account (USD only)** for a US bank account, or **SWIFT account (all currencies)** for an account that receives international wire transfers.
 
-1. Choose **Submit** to save your bank account information.
+1. Enter your bank account details, and then choose **Add account**. To add another bank account, repeat these steps.
 
 **Important**  
 Ensure that the bank account holder name matches the legal entity name you provided during the tax information step. Mismatches can cause payment delays or rejections.

@@ -113,7 +113,7 @@ For information about creating an AMI for AWS Marketplace, see [Best practices f
 
    You can't add delivery options to a version after you submit it. Include every delivery option for this version in this request.
 **Note**  
-In the AWS European Sovereign Cloud catalog, only **AMI (standalone)** is available.
+In the AWS European Sovereign Cloud catalog, you can select **AMI (standalone)** and **AMI with CloudFormation**. You can't select **EC2 Image Builder component**. Store your CloudFormation templates in an Amazon Simple Storage Service (Amazon S3) bucket in an AWS Region that is enabled by default, such as the US East (N. Virginia) Region. AWS Marketplace doesn't accept template URLs in the AWS European Sovereign Cloud Region.
 
 1. Enter the details for each delivery method that you selected:
    + If you selected **AMI (standalone)** or **AMI with CloudFormation**, enter the following under **Amazon Machine Image (AMI)**. These details apply to every AMI delivery option in the version.

@@ -16,6 +16,8 @@ In the support chat, you can do the following:
 
 To use the Support page, your role needs the permissions in [Required permissions](#get-support-seller-permissions).
 
+To see how the Support page and support chat work, view the [Getting support demo](https://awsmarketplace.storylane.io/share/mpaynj2zrwim) on the Storylane website.
+
 **To get answers in the support chat**
 
 1. Open the Support page in the AWS Partner Central console at [https://us-east-1.console.aws.amazon.com/partnercentral/support](https://us-east-1.console.aws.amazon.com/partnercentral/support?region=us-east-1).
@@ -41,6 +43,8 @@ If an answer doesn't resolve your issue, the support chat helps you create a cas
    The chat displays your case ID. The case also appears on the **Active cases** tab of the Support page.
 
 To track a case, reply to a case, or change the case list, see [Getting support](https://docs.aws.amazon.com/partner-central/latest/getting-started/getting-support.html) in the *AWS Partner Central Getting Started Guide*.
+
+For 14 days after a case is resolved, you can reopen it by replying to it in the support chat or in AWS Support Center. After 14 days, create a new case from the support chat or the Support page, and include the old case ID.
 
 ## Finding your AWS account number for customer support
 <a name="GettingSupport"></a>

@@ -14,7 +14,7 @@ You can deliver AMI-based products in the following ways:
 + **AWS CloudFormation templates** – You create templates that allow buyers to install a system of multiple instances with different roles as a single unit. Buyers can find these products using the **CloudFormation** delivery method filter. For more information, see [Add CloudFormation templates to your product](cloudformation.md).
 + **EC2 Image Builder components** – You publish your software as an Image Builder component, and buyers add it to their own image pipelines. For more information, see [EC2 Image Builder component-based products in AWS Marketplace](ec2-ib-component-products.md).
 
-In AWS Partner Central, you create one AMI-based product for all three delivery methods. When you add a version, you can include **AMI (standalone)**, **AMI with CloudFormation**, and **EC2 Image Builder component** delivery options. In the AWS European Sovereign Cloud catalog, only **AMI (standalone)** is available. For more information, see [Add a new version](single-ami-versions.md#single-ami-adding-version).
+In AWS Partner Central, you create one AMI-based product for all three delivery methods. When you add a version, you can include **AMI (standalone)**, **AMI with CloudFormation**, and **EC2 Image Builder component** delivery options. In the AWS European Sovereign Cloud catalog, **AMI (standalone)** and **AMI with CloudFormation** are available, and **EC2 Image Builder component** isn't. For more information, see [Add a new version](single-ami-versions.md#single-ami-adding-version).
 
 ## Additional resources
 <a name="ami-delivery-methods-additional-resources"></a>

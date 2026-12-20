@@ -13,6 +13,13 @@ You set the length of a free trial, from 7 to 90 days. What happens when the fre
 + **Pay as you go** – The free trial converts automatically to a paid subscription when it ends.
 + **Contract** and **contract with consumption** – The free trial doesn't convert. It expires when it ends. When a free trial expires, remove the buyer's access to your product.
 
+## Metering during a free trial
+<a name="daas-free-trials-metering"></a>
+
+If your product uses pay as you go or contract with consumption pricing, send metering records with the `BatchMeterUsage` API for all usage during the free trial, at your usual hourly cadence. For contract with consumption pricing, this includes usage within the free trial's quantity limits. AWS Marketplace doesn't bill usage during the free trial.
+
+When a free trial ends without converting, or when a buyer cancels, you have 1 hour after the **License Deprovisioned - Manufacturer** event to send remaining usage records.
+
 ## Creating a DaaS free trial offer
 <a name="daas-free-trials-create"></a>
 

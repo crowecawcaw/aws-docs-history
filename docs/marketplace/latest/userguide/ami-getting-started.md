@@ -112,7 +112,7 @@ You can't change the pricing model later. To use a different pricing model, crea
 
 To change your prices, choose the **Procurement** tab of your product. On the **Public offer** card, choose **Update**, and then choose **Update pricing terms**. The **Update** menu appears after your public offer is released.
 
-You choose a delivery method for each version when you add the version: **AMI (standalone)**, **AMI with CloudFormation**, or **EC2 Image Builder component**. In the AWS European Sovereign Cloud catalog, only **AMI (standalone)** is available. With **AMI with CloudFormation**, you can add up to three CloudFormation templates. For more information, see [Add a new version](single-ami-versions.md#single-ami-adding-version).
+You choose a delivery method for each version when you add the version: **AMI (standalone)**, **AMI with CloudFormation**, or **EC2 Image Builder component**. In the AWS European Sovereign Cloud catalog, **AMI (standalone)** and **AMI with CloudFormation** are available, and **EC2 Image Builder component** isn't. With **AMI with CloudFormation**, you can add up to three CloudFormation templates. For more information, see [Add a new version](single-ami-versions.md#single-ami-adding-version).
 
 ## Annual agreement amendments
 <a name="annual-agreement-amendments"></a>

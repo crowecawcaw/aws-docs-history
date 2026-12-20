@@ -79,8 +79,7 @@ A private offer that moves the customer from a public AWS Marketplace subscripti
 
 1. On the **Configure offer pricing and duration** page, choose the pricing model, contract or usage duration, pricing, currency, and payment schedule. For pricing models that have an installment plan, see [Private offer installment plans](installment-plans.md).
 **Note**  
-Private offers can be created in non-USD currencies for all pricing types. Make sure you have configured your non-USD disbursement preferences. For more information, see [Step 4: Set disbursement preferences](set-disbursement-preferences.md).  
-All public offers and private offers with consumption pricing can only be created in USD.
+Private offers can be created in non-USD currencies for all pricing types. Make sure you have configured your non-USD disbursement preferences. For more information, see [Step 4: Set disbursement preferences](set-disbursement-preferences.md).
 
 1. Choose **Next**.
 

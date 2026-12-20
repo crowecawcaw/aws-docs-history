@@ -155,7 +155,7 @@ You add a version in a three-step wizard. Complete the following procedures in o
 
 1. For **Supported services**, select **Amazon Bedrock AgentCore Runtime**.
 
-   You can't combine it with other services. Any additional delivery options and versions must also support this service.
+   You can't combine it with other services. Any additional delivery options and versions must also support this service. Amazon Bedrock AgentCore Runtime doesn't support products with **Hourly** pricing. For more information, see [Configure pricing](#container-step-2-pricing).
 
 1. For **Type**, choose **AI agent** or **A2A server**, or under **AI tools**, choose **MCP server**.
 
@@ -206,7 +206,9 @@ AWS Marketplace scans the container images in each new version. The **Versions**
 
 You set pricing when you create the public offer under **Step 3: Procurement configuration**. You choose the pricing model on the **Set pricing model and dimensions** step, and you enter prices on the **Configure pricing details and duration** step. For the procedure, see [Review and publish your product](#container-step-9-publish).
 
-**Hourly** pricing isn't compatible with Amazon Bedrock AgentCore Runtime, because AWS Marketplace bills it for each Amazon ECS task or Amazon EKS pod. For a product that runs on Amazon Bedrock AgentCore Runtime, choose another pricing model. To learn more about contract pricing, see [Contract pricing for container products with AWS License Manager](container-license-manager-integration.md). To learn more about custom metering for usage-based pricing, see [Configuring custom metering for container products with AWS Marketplace Metering Service](container-metering-meterusage.md).
+**Hourly** pricing isn't supported for a product that runs on Amazon Bedrock AgentCore Runtime. AWS Marketplace meters hourly pricing for each Amazon ECS task or Amazon EKS pod with the `RegisterUsage` API operation, which doesn't accept calls from Amazon Bedrock AgentCore Runtime. Don't choose **Hourly** for a product with a delivery option for Amazon Bedrock AgentCore Runtime. Choose **Contract pricing**, **Usage pricing**, **Monthly pricing**, **Free**, or **Bring your own license (BYOL)** instead. To learn more about contract pricing, see [Contract pricing for container products with AWS License Manager](container-license-manager-integration.md). To learn more about custom metering for usage-based pricing, see [Configuring custom metering for container products with AWS Marketplace Metering Service](container-metering-meterusage.md).
+
+You can set only one pricing model per product. If your product uses **Hourly** pricing, a delivery option for Amazon Bedrock AgentCore Runtime isn't supported. To list an AI agent or tool on Amazon Bedrock AgentCore Runtime, create a product with another pricing model.
 
 ## Specify refund policy
 <a name="container-step-3-refund"></a>

@@ -1053,7 +1053,7 @@ When a new agreement is created, `previousLevel` is an empty string. For subsequ
 ````eligibilityLevel` fields
 
 `level`  
-The buyer's current eligibility level. An eligibility level shows how much information AWS has about a buyer's account. The level can go up or down over time as AWS collects new information. It reflects the information AWS has gathered, not a judgment about the buyer's character or intent. Possible values, from lowest to highest:    
+The buyer's current eligibility level. An eligibility level is business information that shows how much information AWS has about a buyer's account. The level can go up or down over time as AWS collects new information. It reflects the level of information AWS has gathered, not a determination about the buyer's commercial status or business intent. The buyer's eligibility level is provided only for use for business purposes on AWS Marketplace and should not be used for any other purpose. Possible values, from lowest to highest:    
 `MINIMAL`  
 AWS has very little information about this account.  
 `BASIC`  

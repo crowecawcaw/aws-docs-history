@@ -4,7 +4,7 @@
 
 When AWS Marketplace generates offers on your behalf based on instructions you configured, they appear on the **Auto-generated private offers** tab of the **Offers** page. Two categories of offers appear here:
 + **Renewal offers** – generated to renew an agreement with auto-renewal terms. Each offer links back to the agreement it renews and inherits its renewal terms. Buyers do not need to act; renewal offers are auto-accepted on the buyer's behalf if neither you nor the buyer opt out. You do not need to act either, unless the offer has a **Pending uplift** status and you need to finalize the price uplift percentage.
-+ **Express private offers** – generated when a qualified buyer builds their own offer from a rate card you published.
++ **Express private offers** – generated when a qualified buyer builds their own offer from a rate card you published. An express private offer can carry the renewal terms from its configuration. For more information about renewal terms for express private offers, see [Express private offer configuration](express-private-offers-configuration.md).
 
 Offer status tells you what, if anything, you need to do:
 + **Pending uplift** – the offer uses percentage-range pricing and needs you to finalize the uplift percentage. The status is escalated to a warning and an alert appears when you are within 30 days of the adjustment deadline. If the deadline passes, the default uplift applies automatically.

@@ -32,7 +32,7 @@ At run time, your only interaction with AWS Marketplace is verifying payment tok
 + **Quote-signing key** – You register the public key that verifies your quotes, as a JSON Web Key Set (JWKS) URL or an AWS Key Management Service (AWS KMS) key. For more information, see [Configuring your quote-signing key](agentic-commerce-signing-key.md).
 + **Separate product** – A product supports either Agentic Commerce or registration-based access, not both. You can't add Agentic Commerce to an existing product, and you can't change the access model after you add the delivery option. To offer both access models, list two products.
 + **Public usage offer only** – Agentic Commerce products have one usage-based public offer. They don't support private offers, free trials, free pricing, or Concurrent Agreements.
-+ **Region and currency** – Agentic Commerce is available in the US East (N. Virginia) Region (`us-east-1`), and quotes are in US dollars (USD).
++ **Region and currency** – Buyers' agents can pay for your product from any AWS Region that supports AgentCore payments. AWS Marketplace processes every payment in the US East (N. Virginia) Region (`us-east-1`). Quotes are in US dollars (USD). For the Region of your quote-signing key, see [Configuring your quote-signing key](agentic-commerce-signing-key.md).
 + **No AgentCore Gateway integration** – You can't enable Amazon Bedrock AgentCore Gateway integration for an Agentic Commerce product.
 
 ## Add the Agentic Commerce delivery option

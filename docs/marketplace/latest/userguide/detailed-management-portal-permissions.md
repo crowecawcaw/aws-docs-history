@@ -49,10 +49,10 @@ Allows access to start the [bank account verification](https://docs.aws.amazon.c
 Allows access to view the bank account verification status in AWS Partner Central.
 
 **`aws-marketplace-management:PutSecondaryUserVerificationDetails`**  
-Allows access to add secondary users in AWS Partner Central.
+Allows access to add authorized users (previously called secondary users) in AWS Partner Central.
 
 **`aws-marketplace-management:GetSecondaryUserVerificationDetails`**  
-Allows access to view the secondary user status in AWS Partner Central.
+Allows access to view the authorized user status in AWS Partner Central.
 
 **`aws-marketplace-management:GetAdditionalSellerNotificationRecipients`**  
 Allows access to view email contacts for AWS Marketplace notifications.

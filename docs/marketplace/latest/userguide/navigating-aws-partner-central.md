@@ -32,7 +32,7 @@ Every page shows the same left navigation pane. It has 10 groups.
 | **Account connections** | Partner discovery, Partner connections, Subsidiary account connections | 
 | **Partner analytics** | At a glance, Opportunity pipeline analysis, Lead pipeline analysis, Funding and investments, Resell revenue and discounts, Marketing campaign analysis, Training and certifications, Attributed revenue, Performance indicators | 
 | **Marketplace insights** | Agreements and renewals, Usage, Billed revenue, Collections and disbursements, Tax, Understanding buy with AWS | 
-| **Settings** | Profiles, Account, AWS Marketplace notifications, KYC, Tax and invoices, Payment details | 
+| **Settings** | Profiles, Account, Seller verification, AWS Marketplace notifications, Tax and invoices, Payment details, Data subscriptions | 
 | **Partner admin** | User onboarding, Partner Central support, AWS Marketplace support, AWS Marketplace refund support | 
 
 ### Where your old tasks live now
@@ -43,7 +43,7 @@ Every page shows the same left navigation pane. It has 10 groups.
 | --- | --- | 
 | The Products pages, one per product type | Under **Build**, any product type. They all open the **Products and services** page, which lists every type. See [Creating a product in AWS Marketplace](creating-a-product.md). | 
 | The Requests tab of a product page | Open the product from **Products and services**, and then choose the **Change history** tab. If **Build** shows a link for each product type instead, choose **Requests**. See [Managing your requests](requests.md). | 
-| Settings, for tax, KYC, or bank details | Under **Settings**, choose the specific item: **KYC**, **Tax and invoices**, **Payment details**, or **AWS Marketplace notifications**. The item named **Account** opens AWS Partner Central settings, not your AWS Marketplace seller settings. | 
+| Settings, for tax, KYC, or bank details | Under **Settings**, choose the specific item: **Seller verification**, **Tax and invoices**, **Payment details**, or **AWS Marketplace notifications**. The item named **Account** opens AWS Partner Central settings, not your AWS Marketplace seller settings. | 
 | Insights, for seller reports and dashboards | Under **Marketplace insights**. | 
 | Partners, for selling authorizations | Under **Sell**, choose **Selling authorizations**. | 
 

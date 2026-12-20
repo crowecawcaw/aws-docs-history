@@ -17,7 +17,7 @@ Automated Clearing House transfer, an electronic payment method used for US-base
 **address verification**  <a name="glossary-address-verification"></a>
 Documentation that verifies a business's physical address, such as utility bills, bank statements, or official government correspondence. Required as part of the KYC process.  
 *See also:* [Know Your Customer (KYC)](#glossary-kyc), [business verification](#glossary-business-verification)  
-*Learn more:* [Step 5: Complete the Know Your Customer (KYC) process](complete-kyc-process.md)
+*Learn more:* [Step 5: Complete seller verification](complete-kyc-process.md)
 
 ## B
 <a name="glossary-b"></a>
@@ -25,7 +25,7 @@ Documentation that verifies a business's physical address, such as utility bills
 **business verification**  <a name="glossary-business-verification"></a>
 Documentation that verifies a business's legal existence, such as business registration certificates, articles of incorporation, or similar documents. Part of the KYC process.  
 *See also:* [Know Your Customer (KYC)](#glossary-kyc), [identity verification](#glossary-identity-verification)  
-*Learn more:* [Step 5: Complete the Know Your Customer (KYC) process](complete-kyc-process.md)
+*Learn more:* [Step 5: Complete seller verification](complete-kyc-process.md)
 
 **bring your own license (BYOL)**  <a name="glossary-byol"></a>
 A licensing model where customers use their existing software licenses on AWS infrastructure, often requiring additional seller registration requirements.  
@@ -99,9 +99,9 @@ Countries or regions where sellers can be based to offer paid products on AWS Ma
 *Learn more:* [Seller eligibility requirements](seller-eligibility.md)
 
 **EMEA**  <a name="glossary-emea"></a>
-Europe, the Middle East, and Africa - a geographic region designation. Sellers wanting to sell to customers in EMEA must complete the KYC process.  
+Europe, the Middle East, and Africa - a geographic region designation. Sellers wanting to sell to customers in EMEA must complete EMEA KYC verification.  
 *See also:* [Know Your Customer (KYC)](#glossary-kyc), [eligible jurisdiction](#glossary-eligible-jurisdiction)  
-*Learn more:* [Step 5: Complete the Know Your Customer (KYC) process](complete-kyc-process.md)
+*Learn more:* [Step 5: Complete seller verification](complete-kyc-process.md)
 
 ## F
 <a name="glossary-f"></a>
@@ -125,7 +125,7 @@ A consumption tax similar to VAT, used in various countries. Sellers may need to
 **identity verification**  <a name="glossary-identity-verification"></a>
 Documentation that verifies the identity of key individuals in a business, such as directors, officers, or beneficial owners. May include government-issued photo identification as part of the KYC process.  
 *See also:* [Know Your Customer (KYC)](#glossary-kyc), [business verification](#glossary-business-verification)  
-*Learn more:* [Step 5: Complete the Know Your Customer (KYC) process](complete-kyc-process.md)
+*Learn more:* [Step 5: Complete seller verification](complete-kyc-process.md)
 
 **independent software vendor (ISV)**  <a name="glossary-isv"></a>
 Software companies that develop, market, and sell software products that run on or integrate with AWS services. ISVs can offer various product types including AMIs, container products, SaaS products, and machine learning models.  
@@ -138,7 +138,7 @@ Software companies that develop, market, and sell software products that run on 
 **Know Your Customer (KYC)**  <a name="glossary-kyc"></a>
 A verification procedure that helps AWS comply with regulatory requirements. Required for sellers who want to get paid for Republic of Korea transactions, transact using U.K.-based bank accounts, or sell to customers in Europe, the Middle East, and Africa (EMEA).  
 *See also:* [business verification](#glossary-business-verification), [identity verification](#glossary-identity-verification), [EMEA](#glossary-emea)  
-*Learn more:* [Step 5: Complete the Know Your Customer (KYC) process](complete-kyc-process.md)
+*Learn more:* [Step 5: Complete seller verification](complete-kyc-process.md)
 
 ## L
 <a name="glossary-l"></a>
