@@ -473,7 +473,7 @@ If you are using call caching, you should exclude tasks that require license che
 | Symptom | Likely cause | Action | 
 | --- | --- | --- | 
 | Task fails at start with a license or connection error in the Amazon CloudWatch Logs log | Run started in RESTRICTED mode | Start the run with --networking-mode VPC and a configuration name. | 
-| Same error in VPC mode | Private subnet has no route to a NAT gateway, or the security group blocks port 443 | Check the route table and security group. Run the connectivity test in [Testing VPC connectivity](workflows-vpc-internet.md#vpc-testing-connectivity). | 
+| Same error in VPC mode | Private subnet has no route to a NAT gateway, or the security group blocks port 443 | Check the route table and security group. Run the connectivity test in [Step 6: Verify connectivity](vpc-getting-started.md#vpc-step-verify). | 
 | License rejected | Expired trial, exhausted iCredits, or wrong credentials | Check the status of your subscription with Illumina. | 
 | AccessDenied pulling the image | Service role or repository policy lacks Amazon ECR permissions | See [Amazon ECR permissions](permissions-ecr.md). | 
 | License step fails immediately with HTTP 403 | Used --lic-server (legacy credentials) instead of --api-key-file | Switch to --api-key-file (or --lic-credentials). --lic-server is not supported in SW mode. | 

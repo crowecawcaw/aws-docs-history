@@ -448,6 +448,7 @@ The following table shows which **StartRun** fields can be set per run and which
 | retentionMode | Yes | No | 
 | networkingMode | Yes | No | 
 | configurationName | Yes | No | 
+| requesterPaysEnabled | Yes | No | 
 | name | Yes | Yes | 
 | outputUri | Yes | Yes | 
 | parameters | Yes | Yes (merged) | 

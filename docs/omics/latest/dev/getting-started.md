@@ -13,7 +13,7 @@ The following exercise shows how to use a Ready2Run workflow. A Ready2Run workfl
 
 1. Select the navigation pane (≡) in the top left, and select **Ready2Run workflows**.
 
-1. On the **Ready2Run workflows** page, choose the **ESMFold for up to 800 residues** workflow. The console opens the details page for that workflow.
+1. On the **Ready2Run workflows** page, choose the **Bases2Fastq for 2x75** workflow. The console opens the details page for that workflow.
 
 1. The details tab provides information about the workflow. To try out the workflow, in the top right of the page select **Start run**.
 
@@ -21,7 +21,7 @@ The following exercise shows how to use a Ready2Run workflow. A Ready2Run workfl
 
 1. Enter or select an Amazon S3 location for the run output. 
 
-1. For **Run metadata retention mode**, choose whether to retain or remove runmeta data. 
+1. For **Run metadata retention mode**, choose whether to retain or remove run metadata. 
 
 1. In the **Service role** panel, choose **Create and use a new service role**.
 

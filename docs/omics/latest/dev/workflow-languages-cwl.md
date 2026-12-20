@@ -15,6 +15,7 @@ For more information about validating a CWL definition before you create the wor
 **Topics**
 + [Convert CWL workflows to use HealthOmics](#workflow-cwl-convert)
 + [Opt out of task retry using `omicsRetryOn5xx`](#workflow-cwl-retry-5xx)
++ [Set a task's network using `omicsConfigurationName` and `omicsNetworkingMode`](#workflow-cwl-per-task-networking)
 + [Loop a workflow step](#workflow-cwl-loop)
 + [Retry tasks with increased memory](#workflow-cwl-out-of-memory-retry)
 + [Examples](#workflow-cwl-examples)
@@ -84,6 +85,38 @@ steps:
       hints:
         ResourceRequirement:
           omicsRetryOn5xx: false
+```
+
+## Set a task's network using `omicsConfigurationName` and `omicsNetworkingMode`
+<a name="workflow-cwl-per-task-networking"></a>
+
+HealthOmics supports the `omicsConfigurationName` and `omicsNetworkingMode` directives of `ResourceRequirement`, which set the network for a task. For how HealthOmics chooses a task's network and when a task fails, see [Setting the network for each task](vpc-running-workflows.md#vpc-per-task-networking).
+
+You can define the directives under requirements or hints. We recommend adding them as hints for portability.
+
+```
+requirements:
+  ResourceRequirement:
+    omicsConfigurationName: {{my-config}}
+    omicsNetworkingMode: VPC
+
+hints:
+  ResourceRequirement:
+    omicsConfigurationName: {{my-config}}
+    omicsNetworkingMode: VPC
+```
+
+Requirements override hints, and the most specific level of the workflow takes precedence, in the same way as for `omicsRetryOn5xx`. For more information, see [Opt out of task retry using `omicsRetryOn5xx`](#workflow-cwl-retry-5xx).
+
+The values can be CWL expressions. If an input has no value, HealthOmics treats the directive as not set. The following example takes the configuration name from an input of the tool:
+
+```
+class: CommandLineTool
+requirements:
+  ResourceRequirement:
+    omicsConfigurationName: $(inputs.cfg)
+inputs:
+  cfg: string?
 ```
 
 ## Loop a workflow step

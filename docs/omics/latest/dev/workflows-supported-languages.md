@@ -34,6 +34,7 @@ For detailed version support, language-specific features, and configuration guid
 + [WDL workflow definition specifics](workflow-languages-wdl.md) – WDL version support, type coercion, WDL lenient mode, and struct handling.
 + [WDL engine change log for HealthOmics](wdl-engine-change-log.md) – Change log of new features, enhancements, and deprecations for the WDL engine on HealthOmics.
 + [CWL workflow definition specifics](workflow-languages-cwl.md) – CWL version support, input formats, and Docker requirements.
++ [Workflow language specification compatibility in HealthOmics](workflows-spec-compatibility.md) – WDL, CWL, and Nextflow features that HealthOmics does not support or runs differently from the specification, with workarounds.
 
 ## Nextflow engine version lifecycle
 <a name="workflows-nextflow-version-lifecycle"></a>
@@ -56,3 +57,4 @@ HealthOmics maintains a regular cadence for supporting new Nextflow engine versi
 + [Nextflow version retention policy](nextflow-version-retention-policy.md)
 + [Nextflow version release notes for HealthOmics](nextflow-version-release-notes.md)
 + [WDL engine change log for HealthOmics](wdl-engine-change-log.md)
++ [Workflow language specification compatibility in HealthOmics](workflows-spec-compatibility.md)

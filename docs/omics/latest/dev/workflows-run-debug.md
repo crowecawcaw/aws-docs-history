@@ -44,7 +44,7 @@ The ID of the workflow whose runs you want to list.
 
 **To diagnose a failed run**
 
-1. Retrieve the run record, and read `status`, `failureReason`, `statusMessage`, and `logLocation`. Keep the response: later steps use it. `logLocation` gives the ARNs of the run log (`runLogStream`) and the engine log (`engineLogStream`).
+1. Retrieve the run record, and read `status`, `failureReason`, `statusMessage`, and `logLocation`. Keep the response: later steps use it. `logLocation` gives the ARNs of the run log (`runLogStream`), the engine log (`engineLogStream`), and, if HealthOmics has written the run manifest, the run manifest log (`manifestLogStream`).
 
    ```
    aws omics get-run --id {{run_id}}

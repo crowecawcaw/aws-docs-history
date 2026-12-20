@@ -168,6 +168,8 @@ Reference the input JSON file in the AWS CLI by adding `--parameters file://<inp
 
 If your run parameters are larger than the inline limit, store them in a JSON file in Amazon S3 and add `--parameters-uri s3://{{amzn-s3-demo-bucket}}/{{run-parameters.json}}` to your `start-run` request instead of `--parameters`. For more information, see [Specify run parameters by reference](workflows-run-inputs.md#run-parameters-uri).
 
+If any of your inputs are in an Amazon S3 Requester Pays bucket that another account owns, add `--requester-pays-enabled` to your `start-run` request. For more information, see [Inputs in Amazon S3 Requester Pays buckets](workflows-run-inputs.md#s3-run-input-requester-pays).
+
 **Provide a request ID**
 
 You can provide a unique `requestId` for each run. The request ID is an idempotency token that HealthOmics uses to catch duplicate requests. It won't start a run if the request ID is a duplicate of a previous run.
@@ -361,11 +363,11 @@ To enable VPC networking:
 
 1. When starting a run using the API, use `--networking-mode VPC` and reference your configuration with `--configuration-name`.
 
-For the values that `networkingMode` (`--networking-mode`) accepts and its default, see [Networking modes](workflows-vpc-networking.md#vpc-networking-modes). For the `configurationName` (`--configuration-name`) parameter, see [Starting a run with VPC networking](workflows-vpc-networking.md#vpc-start-run).
+For the values that `networkingMode` (`--networking-mode`) accepts and its default, see [Networking modes](workflows-vpc-networking.md#vpc-networking-modes). For the `configurationName` (`--configuration-name`) parameter, see [Starting a run with VPC networking](vpc-running-workflows.md#vpc-start-run).
 
 The following **StartRun** rules apply to `configurationName`:
-+ For a `VPC` run, `configurationName` is required and the configuration must define `vpcConfig`, or **StartRun** fails.
-+ If you supply `configurationName` in any networking mode, the configuration must have status `ACTIVE`, or **StartRun** fails. For configuration statuses, see [CreateConfiguration](workflows-vpc-networking.md#vpc-create-configuration). For troubleshooting, see [Run fails to start with VPC networking](vpc-troubleshooting-guide.md#vpc-ts-run-fails).
++ For a `VPC` run, `configurationName` is required unless your tasks name their own configurations, and a configuration that you supply must define `vpcConfig`, or **StartRun** fails. For more information, see [Setting the network for each task](vpc-running-workflows.md#vpc-per-task-networking).
++ If you supply `configurationName` in any networking mode, the configuration must have status `ACTIVE`, or **StartRun** fails. For configuration statuses, see [CreateConfiguration](vpc-configuration-apis.md#vpc-create-configuration). For troubleshooting, see [Run fails to start with VPC networking](vpc-troubleshooting-guide.md#vpc-ts-run-fails).
 
 ## Enable run metrics
 <a name="starting-a-run-metrics"></a>

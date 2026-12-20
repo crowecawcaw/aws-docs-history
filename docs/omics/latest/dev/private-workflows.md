@@ -13,7 +13,7 @@ Working with HealthOmics private workflows involves four stages. Choose a tab fo
 
 You can create a workflow and an optional configuration for internet access.
 + **[Creating workflows](workflows-setup.md)** and **[workflow versions](workflow-versions.md)** – A workflow is your pipeline definition. It defines its tasks, outputs, and configuration. You can also create versions of a private workflow to update the pipeline definition. Workflow versioning provides the ability for users to choose when to start using updated functionality. Workflow versions are immutable and provide the same level of data provenance as workflows.
-+ **[Configuration](workflows-vpc-networking.md#vpc-configuration-apis)** – This is an optional setting that you create when a workflow needs internet access.
++ **[Configuration](vpc-configuration-apis.md)** – This is an optional setting that you create when a workflow needs internet access.
 + **[IAM permissions](omics-permissions.md)** – Before you run a workflow, configure the IAM permissions that workflows require. HealthOmics uses IAM service roles to access other services (such as Amazon S3, Amazon ECR, and CloudWatch) on your behalf to complete the processes defined in your workflow.
 
 ------

@@ -62,6 +62,7 @@ You configure Nextflow directives in the Nextflow config file or workflow defini
 + [Task retry attempts using `maxRetries`](#workflow-nexflow-task-retry)
 + [Opt out of task retry using `omicsRetryOn5xx`](#workflow-nextflow-retry-5xx)
 + [Configure resource fallback with **omicsResourceFallbackOrder**](#workflow-nextflow-directive-fallback)
++ [Set a task's network using `omicsConfigurationName` and `omicsNetworkingMode`](#workflow-nextflow-per-task-networking)
 + [Task duration using the `time` directive](#time-directive-nextflow)
 
 ### Task retry strategy using `errorStrategy`
@@ -243,6 +244,50 @@ For more information, see [Advanced resource configuration](advanced-resource-co
 If you configure retries with an error strategy (the `errorStrategy` and `maxRetries` directives), the profile that each retry uses depends on why the previous attempt failed.
 + **Insufficient-capacity failures (ICE).** HealthOmics tries each profile in the list in order. After exhausting all profiles without securing capacity, the next retry starts again from the first profile in your directive.
 + **Out-of-memory (OOM) and service failures.** The retry stays on the same profile that the previous attempt reached, rather than restarting from the first profile.
+
+### Set a task's network using `omicsConfigurationName` and `omicsNetworkingMode`
+<a name="workflow-nextflow-per-task-networking"></a>
+
+For Nextflow v23.10 and later, HealthOmics supports the `omicsConfigurationName` and `omicsNetworkingMode` process directives, which set the network for a task. For how HealthOmics chooses a task's network and when a task fails, see [Setting the network for each task](vpc-running-workflows.md#vpc-per-task-networking).
+
+The following example sends the `myTask` process to the `my-config` configuration, and keeps the `offlineTask` process off the network:
+
+```
+process myTask {
+    omicsConfigurationName '{{my-config}}'
+    omicsNetworkingMode 'VPC'
+
+    script:
+    """
+    your-command-here
+    """
+}
+
+process offlineTask {
+    omicsNetworkingMode 'RESTRICTED'
+
+    script:
+    """
+    your-command-here
+    """
+}
+```
+
+You can also set the directives in the Nextflow config file. In a config file, assign the values with `=`. You can set them at the top level of the `process` scope, which applies to every process, or inside a `withName` or `withLabel` selector. The following example sets a configuration for tasks with label `my_label`, and keeps the task `offlineTask` off the network.
+
+```
+process {
+    withLabel: 'my_label' {
+        omicsConfigurationName = '{{my-config}}'
+    }
+
+    withName: 'offlineTask' {
+        omicsNetworkingMode = 'RESTRICTED'
+    }
+}
+```
+
+HealthOmics applies these directives in the same order of precedence as other Nextflow directives. For the order, see [Nextflow directives](#workflow-nexflow-directives).
 
 ### Task duration using the `time` directive
 <a name="time-directive-nextflow"></a>

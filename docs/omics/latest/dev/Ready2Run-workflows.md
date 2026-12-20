@@ -2,7 +2,7 @@
 
 # Ready2Run workflows in HealthOmics
 
-Ready2Run workflows are preconfigured workflows published by third-party publishers. Some publishers, such as Sentieon Inc, offer subscription-based workflows. Other Ready2Run workflows don't require a subscription, and some workflows are open source, such as the NF-Core workflows.
+Ready2Run workflows are preconfigured workflows published by third-party publishers. Some publishers, such as Sentieon Inc, offer subscription-based workflows. Other Ready2Run workflows, such as the Element Biosciences Bases2Fastq workflows, don't require a subscription.
 
 Ready2Run workflows are well-suited to the following scenarios:
 + You want to focus on the analysis of pipeline output and generating results, without the need to set up the underlying infrastructure.

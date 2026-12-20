@@ -15,7 +15,7 @@ Connecting a run to a public subnet does not give it internet access or a public
 + [Security group configuration](#vpc-internet-security-groups)
 + [Route table configuration](#vpc-internet-route-tables)
 + [IAM permissions for AWS services](#vpc-iam-permissions)
-+ [Testing VPC connectivity](#vpc-testing-connectivity)
++ [Testing internet access](#vpc-internet-test)
 + [Examples](#vpc-internet-examples)
 + [Best practices](#vpc-internet-best-practices)
 
@@ -252,49 +252,25 @@ For workflows that read from or write to Amazon S3 Tables:
 ```
 Amazon S3 Tables uses a different endpoint than Amazon S3. You must configure a VPC endpoint for Amazon S3 Tables and ensure your security group allows outbound HTTPS traffic (port 443) to the Amazon S3 Tables service.
 
-## Testing VPC connectivity
-<a name="vpc-testing-connectivity"></a>
+## Testing internet access
+<a name="vpc-internet-test"></a>
 
-Before running production workflows, validate that your VPC configuration allows connectivity to required external services.
-
-### Create a test workflow
-<a name="vpc-test-workflow"></a>
-
-Create a simple workflow that tests connectivity to your external service. For example, create a workflow that attempts a TCP connection to a target service endpoint.
-
-### Run the test
-<a name="vpc-run-test"></a>
+To confirm that a run can reach the internet through your VPC, run a workflow with a single task that makes an HTTPS request. The following Nextflow example fails if the request doesn't succeed:
 
 ```
-aws omics start-run \
-  --workflow-id {{test-workflow-id}} \
-  --role-arn {{role-arn}} \
-  --output-uri s3://{{bucket-name}}/test-outputs/ \
-  --networking-mode VPC \
-  --configuration-name {{configuration-name}} \
-  --parameters file://test-parameters.json
-```
+process checkInternet {
+    script:
+    """
+    curl -sS -o /dev/null --max-time 30 https://{{www.example.com}}
+    """
+}
 
-### Verify results
-<a name="vpc-verify-results"></a>
-
-Check the workflow output to confirm successful connectivity:
-
-```json
-{
-  "connectivity_test.result": "Testing connection to external service...\nSUCCESS: Connection successful!\nTest completed"
+workflow {
+    checkInternet()
 }
 ```
 
-If the test fails, verify the following:
-+ Security group rules allow outbound traffic to the required ports and destinations.
-+ Route tables direct traffic to a NAT gateway for internet access.
-+ The external service is accessible from your network.
-+ Sufficient ENIs are available in your account.
-+ The NAT gateway is in a public subnet with a route to an internet gateway.
-
-**Note**  
-Network throughput begins at 10 Gbps per ENI and scales up to 100 Gbps over a 60-minute period with sustained traffic. For workflows with immediate high-throughput requirements, please contact AWS Support.
+Start the run with `--networking-mode VPC` and your configuration. If the run fails, check your security group outbound rules and that your private subnets route to a NAT gateway. For more troubleshooting, see [Step 6: Verify connectivity](vpc-getting-started.md#vpc-step-verify).
 
 ## Examples
 <a name="vpc-internet-examples"></a>

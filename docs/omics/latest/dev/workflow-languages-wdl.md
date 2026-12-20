@@ -128,6 +128,30 @@ If every profile in the list is exhausted, the task fails with failure reason `A
 
 For more information see [Advanced resource configuration](advanced-resource-configuration.md) and for supported accelerator types see [Task accelerators in a HealthOmics workflow definition](task-accelerators.md).
 
+### Set a task's network using `omicsConfigurationName` and `omicsNetworkingMode`
+<a name="workflow-wdl-per-task-networking"></a>
+
+HealthOmics supports the `omicsConfigurationName` and `omicsNetworkingMode` runtime directives, which set the network for a task. For how HealthOmics chooses a task's network and when a task fails, see [Setting the network for each task](vpc-running-workflows.md#vpc-per-task-networking).
+
+The following example sends a task to the `my-config` configuration:
+
+```json
+runtime {
+    omicsConfigurationName: "{{my-config}}"
+    omicsNetworkingMode: "VPC"
+}
+```
+
+The following example keeps a task off the network:
+
+```json
+runtime {
+    omicsNetworkingMode: "RESTRICTED"
+}
+```
+
+The values can be expressions, such as a `String` input of the task. If an optional input has no value, HealthOmics treats the directive as not set.
+
 ### Configure task retry for service errors
 <a name="workflow-wdl-task-retry"></a>
 

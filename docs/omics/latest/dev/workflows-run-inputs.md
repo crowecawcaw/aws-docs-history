@@ -10,6 +10,7 @@ Many genomics applications assume that index files are co-located with the seque
 + [Managing run parameters size](#run-input-file-options)
 + [Specify run parameters by reference](#run-parameters-uri)
 + [Amazon S3 input parameter formats](#s3-run-input-formats)
++ [Inputs in Amazon S3 Requester Pays buckets](#s3-run-input-requester-pays)
 + [Amazon S3 input archive states](#s3-run-input-archive)
 
 ## Managing run parameters size
@@ -263,6 +264,42 @@ If the input parameter includes a double-slash in the middle or at the end of th
 | --- | --- | 
 | s3://myfiles//runs/inputs//file1.fastq | s3://myfiles//runs/inputs//file1.fastq | 
 | s3://myfiles//runs/inputs// | s3://myfiles//runs/inputs// | 
+
+## Inputs in Amazon S3 Requester Pays buckets
+<a name="s3-run-input-requester-pays"></a>
+
+Some shared and public datasets are stored in Amazon S3 buckets that use *Requester Pays*. When a bucket uses Requester Pays, the requester pays the request and data transfer charges to read objects. The bucket owner pays only for storage. By default, `requesterPaysEnabled` is `false`, and your runs can't read inputs from a Requester Pays bucket that another account owns.
+
+To read inputs from Requester Pays buckets, set `requesterPaysEnabled` to `true` in **StartRun**. The following AWS CLI command starts such a run:
+
+```
+aws omics start-run \
+     --workflow-id {{workflow-id}} \
+     --role-arn arn:aws:iam::{{111122223333}}:role/{{OmicsRunRole}} \
+     --output-uri s3://{{amzn-s3-demo-bucket}}/output \
+     --requester-pays-enabled \
+     --parameters '{"input_file":"s3://{{amzn-s3-demo-source-bucket}}/inputs/{{sample.fastq}}"}'
+```
+
+For **StartRunBatch**, set `requesterPaysEnabled` in `defaultRunSetting`. The setting applies to every run in the batch, and you can't set it for an individual run. For more information about batch run settings, see [Parameter reference](workflows-batch.md#batch-parameter-reference).
+
+If `requesterPaysEnabled` is `false`, **StartRun** returns an access denied error for any input in a Requester Pays bucket that another account owns.
+
+For a run that uses `parametersUri`, HealthOmics checks the inputs after **StartRun** returns. **StartRun** succeeds, and the run fails with the failure reason `INVALID_RUN_PARAMETERS`. For more information about how HealthOmics processes a parameters file, see [How HealthOmics processes a parameters file](#run-parameters-uri-process).
+
+In both cases, set `requesterPaysEnabled` to `true` and start the run again.
+
+The setting applies to input reads only, including inputs that you list in a `parametersUri` parameters file. It never applies to run outputs. One run can read inputs from both Requester Pays buckets and standard buckets.
+
+Because HealthOmics reads a run's inputs with the run's service role, your account pays the request and data transfer charges for reads from Requester Pays buckets. Each run incurs charges for its own reads, so you pay again for each run that reads the same data. For data that you use often, consider copying it into a bucket that you own.
+
+The run's service role needs the same read access as for any other input bucket: `s3:GetObject`, and `s3:ListBucket` for a folder (prefix) or glob input. If another account owns the bucket, the owner's bucket policy must allow your service role. For a shared or public dataset, check the provider's access instructions.
+
+If the objects use server-side encryption with AWS KMS keys (SSE-KMS), the service role also needs permission to use the AWS KMS key, as for any other encrypted input. For more information about service role permissions, see [Service roles for AWS HealthOmics](permissions-service.md).
+
+**GetRun** returns the `requesterPaysEnabled` value of the run.
+
+For more information about Requester Pays buckets, see [Using Requester Pays general purpose buckets for storage transfers and usage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/RequesterPaysBuckets.html) and [Downloading objects from Requester Pays buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/ObjectsinRequesterPaysBuckets.html) in the *Amazon S3 User Guide*.
 
 ## Amazon S3 input archive states
 <a name="s3-run-input-archive"></a>

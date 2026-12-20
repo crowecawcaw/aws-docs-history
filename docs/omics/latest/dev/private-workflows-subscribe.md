@@ -45,7 +45,7 @@ aws omics create-configuration \
   --region {{us-west-2}}
 ```
 
-Wait until the configuration status is `ACTIVE` before you start a run. [This typically takes up to 15 minutes](workflows-vpc-networking.md#vpc-step-create-configuration). To check the status, run the following command:
+Wait until the configuration status is `ACTIVE` before you start a run. [This typically takes up to 15 minutes](vpc-getting-started.md#vpc-step-create-configuration). To check the status, run the following command:
 
 ```
 aws omics get-configuration \

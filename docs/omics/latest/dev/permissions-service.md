@@ -51,6 +51,9 @@ Service roles that you pass to `StartRun` require the `omics:AuthorizeRunProcess
 **Note**  
 If you're using call caching for the run, add the run cache Amazon S3 location as a resource in the s3 permissions. 
 
+**Note**  
+If your workflow tasks name configurations with `omicsConfigurationName`, add `omics:UseConfiguration` on those configurations, for example `arn:aws:omics:{{region}}:{{account-id}}:configuration/*`. For more information, see [Setting the network for each task](vpc-running-workflows.md#vpc-per-task-networking).
+
 **Example Service role policy for starting a run**    
 ****  
 
@@ -192,6 +195,7 @@ Session policies can only restrict permissions. They can't grant permissions bey
 
 If the session policy omits a permission, the run's effective permissions don't include it, even when the service role allows it. The session policy must include the following permissions:
 + `omics:AuthorizeRunProcessing` on the run.
++ `omics:UseConfiguration` on the configurations that your workflow tasks name with `omicsConfigurationName`, if any.
 + `logs:CreateLogStream` and `logs:PutLogEvents` on the log streams of the `/aws/omics/WorkflowLog` log group. HealthOmics uses the run's credentials to write the run's logs.
 + `logs:CreateLogGroup` and `logs:DescribeLogStreams` on the `/aws/omics/WorkflowLog` log group. Specify the log group ARN both with and without the trailing `:*`, as the following example shows. HealthOmics calls `CreateLogGroup` only when the log group doesn't exist yet in the Region.
 

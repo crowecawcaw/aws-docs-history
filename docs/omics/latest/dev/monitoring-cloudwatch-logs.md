@@ -36,6 +36,8 @@ HealthOmics provides the following types of logs for workflows:
   Run metrics are also available in near real time through CloudWatch OpenTelemetry metrics. For more information, see [Run metrics for Private Workflows](monitoring-run-metrics.md).
 
   To build a timeline of a run from its task timestamps, see [Building a task timeline from the run manifest](workflows-run-optimize.md#workflows-run-timeline).
+
+  For information about how to find the run manifest log stream of a run, see [Logs in CloudWatch](#cloudwatch-logs).
 + Run logs – Run logs provide the overall run status and the time when individual tasks are starting, running, stopping, and completed. Run logs also give you visibility into file import and export steps. 
 + Task logs – Task logs provide detailed logging information about individual tasks in your run. The outputs in your task log depend on the task definition and where you use log statements in your code. If your task logs don't provide the level of insight you need, consider adding additional log statements to your task definition to produce more insightful task logs. 
 + Run cache logs – Run cache logs provide the overall status of run caches and the caching of task outputs. Run cache logs give you visibility into cache hits and misses for each run that uses caching. 
@@ -46,7 +48,13 @@ HealthOmics provides the following types of logs for workflows:
 
 CloudWatch generates workflow logs for failed runs and successful runs. All logs are available for successful runs and failed runs.
 
-You can find the CloudWatch workflow logs in the following log group: `/aws/omics/WorkflowLog`. Also, the output of the **get-run** API operation provides the CloudWatch log stream ARNs for the engine logs and run logs.
+You can find the CloudWatch workflow logs in the following log group: `/aws/omics/WorkflowLog`. Also, the output of the **GetRun** API operation provides the CloudWatch log stream ARNs for the engine logs, run logs, and run manifest logs.
+
+**GetRun** returns the ARN of the run manifest log stream in `logLocation.manifestLogStream` after the run ends and HealthOmics has written the manifest. The field appears only for runs that ended after this feature became available. Runs that ended earlier have no value, and HealthOmics doesn't add it later. HealthOmics saves the ARN only after the manifest is written. As a result, the field points only to a log stream that HealthOmics wrote the manifest to.
+
+If the field is missing for a run that ended after this feature became available, HealthOmics didn't write the manifest. One possible cause is missing permissions.
+
+Check the run's service role and, if the run has one, its session policy. They must allow the CloudWatch Logs actions that HealthOmics uses to write run logs, including `logs:CreateLogStream` and `logs:PutLogEvents`. For the full list, see [Use session policies to scope down permissions](permissions-service.md#permissions-service-sessionpolicy).
 
 By default, AWS keeps the CloudWatch Logs indefinitely. You can adjust the retention policy for the log group to set a retention period between 10 years and one day. 
 

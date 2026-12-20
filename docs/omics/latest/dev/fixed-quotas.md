@@ -102,32 +102,9 @@ Each Ready2Run workflow has a maximum input file size. In the following table, t
 
 | Ready2Run workflow name | Maximum input file size (GiB) | Adjustable (Yes/No) | 
 | --- | --- | --- | 
-| AlphaFold for 601-1200 residues | 1 | No | 
-| AlphaFold for up to 600 residues  | 1 | No | 
 | Bases2Fastq for 2x150  | 1000 | No | 
 | Bases2Fastq for 2x300  | 1000 | No | 
 | Bases2Fastq for 2x75  | 500 | No | 
-| ESMFold for up to 800 residues  | 1 | No | 
-| GATK-BP fq2bam  | 64 | No | 
-| GATK-BP Germline bam2vcf for 30x genome  | 39 | No | 
-| GATK-BP Germline fq2vcf for 30x genome  | 64 | No | 
-| GATK-BP Somatic WES bam2vcf  | 86 | No | 
-| NVIDIA Parabricks BAM2FQ2BAM WGS for up to 30X  | 80 | No | 
-| NVIDIA Parabricks BAM2FQ2BAM WGS for up to 50X  | 120 | No | 
-| NVIDIA Parabricks BAM2FQ2BAM WGS for up to 5X  | 20 | No | 
-| NVIDIA Parabricks FQ2BAM WGS for up to 30X  | 71 | No | 
-| NVIDIA Parabricks FQ2BAM WGS for up to 50X  | 137 | No | 
-| NVIDIA Parabricks FQ2BAM WGS for up to 5X  | 13 | No | 
-| NVIDIA Parabricks Germline DeepVariant WGS for up to 30X  | 71 | No | 
-| NVIDIA Parabricks Germline DeepVariant WGS for up to 50X  | 137 | No | 
-| NVIDIA Parabricks Germline DeepVariant WGS for up to 5X  | 12 | No | 
-| NVIDIA Parabricks Germline HaplotypeCaller WGS for up to 30X  | 71 | No | 
-| NVIDIA Parabricks Germline HaplotypeCaller WGS for up to 50X  | 137 | No | 
-| NVIDIA Parabricks Germline HaplotypeCaller WGS for up to 5X  | 13 | No | 
-| NVIDIA Parabricks Somatic Mutect2 WGS for up to 50X  | 196 | No | 
-| scRNAseq with KallistoBUStools  | 119 | No | 
-| scRNAseq with Salmon Alevin-fry  | 119 | No | 
-| scRNAseq with STARsolo  | 119 | No | 
 | Sentieon Germline BAM WES for up to 300x  | 9 | No | 
 | Sentieon Germline BAM WGS for up to 32x  | 18 | No | 
 | Sentieon Germline FASTQ WES for up to 100x  | 5 | No | 
@@ -137,4 +114,3 @@ Each Ready2Run workflow has a maximum input file size. In the following table, t
 | Sentieon LongRead for PacBio HiFi  | 58 | No | 
 | Sentieon Somatic WES  | 50 | No | 
 | Sentieon Somatic WGS  | 113 | No | 
-| Ultima Genomics DeepVariant for up to 40x  | 91 | No | 
