@@ -29,7 +29,7 @@ You need to be familiar with `git`, `github`, and text editors. For information 
 
 1. Clone your fork of the project repo. Learn how to [clone your forked repository](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo#cloning-your-forked-repository).
 
-### Open the VS Code Workspace
+### Open the VS Code workspace
 <a name="_open_the_vs_code_workspace"></a>
 
 AWS recommends using Visual Studio Code from Microsoft to edit the guide. For more information about VS Code, see [Download Visual Studio Code](https://code.visualstudio.com/download) and [Get started with Visual Studio Code](https://code.visualstudio.com/docs/getstarted/getting-started) in the Visual Studio Code Documentation.
@@ -54,7 +54,7 @@ AWS recommends using Visual Studio Code from Microsoft to edit the guide. For mo
 
 AWS suggests using feature branches to organize your changes. Learn how to create branches with git.
 
-### Submit a Pull Request
+### Submit a pull request
 <a name="_submit_a_pull_request"></a>
 
 You can create a pull request from the GitHub website or the GitHub cli.
@@ -208,10 +208,10 @@ Learn how create a new page and update the guide table of contents.
 1. Open the `book.html` output file.
    + On MacOS, you can run `open book.html` to open the preview in your default browser.
 
-## AsciiDoc Cheat Sheet
+## AsciiDoc cheat sheet
 <a name="_asciidoc_cheat_sheet"></a>
 
-### Basic Formatting
+### Basic formatting
 <a name="_basic_formatting"></a>
 
 ```asciidoc
@@ -271,7 +271,7 @@ Internal link: xref:page-id[Link text]
 image::image-file.jpg[Alt text]
 ```
 
-### Code Blocks
+### Code blocks
 <a name="_code_blocks"></a>
 
 ```asciidoc

@@ -30,7 +30,7 @@ Auto Mode is geared towards users that want the benefits of Kubernetes and EKS b
 ## FAQ
 <a name="_faq"></a>
 
-### What is the difference between EKS Auto Mode and Open Source Karpenter?
+### What is the difference between EKS Auto Mode and open source Karpenter?
 <a name="_what_is_the_difference_between_eks_auto_mode_and_open_source_karpenter"></a>
 
 EKS Auto Mode is a large suite of features that make running production-grade Kubernetes simple. One of these features is the auto-scaling benefits of Karpenter, fully managed. From an operations standpoint, the only difference is in EKS Auto Mode you do not need to manage the deployment, scaling, and upgrade of the Karpenter pods themselves. All other operations, like managed NodeClasses and NodePools works the same as with open source Karpenter.
@@ -117,7 +117,7 @@ EKS Auto Mode completely automates the deployment of most of the pieces of a dat
 + EKS Pod Identity Agent
 + EKS Node Monitoring Agent
 
-### How do I troubleshoot the components of Auto Mode that used to run as pods in my cluster?
+### How do I troubleshoot the components of Auto Mode that used to run as Pods in my cluster?
 <a name="_how_do_i_troubleshoot_the_components_of_auto_mode_that_used_to_run_as_pods_in_my_cluster"></a>
 
 With EKS Auto Mode, many of the components like the AWS Load Balancer Controller and Karpenter are managed for you outside of your cluster, therefore you won’t have the same visibility into the logs that you are used to when self-managing. If you are in a situation where you need to troubleshoot the functionality of a piece of Auto Mode functionality create an AWS Support Ticket.

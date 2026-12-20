@@ -1,10 +1,10 @@
 
 
-# Running Heterogeneous workloads
+# Running heterogeneous workloads
 
 Kubernetes has support for heterogeneous clusters where you can have a mixture of Linux and Windows nodes in the same cluster. Within that cluster, you can have a mixture of Pods that run on Linux and Pods that run on Windows. You can even run multiple versions of Windows in the same cluster. However, there are several factors (as mentioned below) that will need to be accounted for when making this decision.
 
-## Assigning PODs to Nodes Best practices
+## Assigning Pods to nodes best practices
 <a name="_assigning_pods_to_nodes_best_practices"></a>
 
 In order to keep Linux and Windows workloads on their respective OS-specific nodes, you need to use some combination of node selectors and taints/tolerations. The main goal of scheduling workloads in a heterogeneous environment is to avoid breaking compatibility for existing Linux workloads.
@@ -50,8 +50,8 @@ tolerations:
       effect: "NoSchedule"
 ```
 
-## Handling multiple Windows build in the same cluster
-<a name="_handling_multiple_windows_build_in_the_same_cluster"></a>
+## Handling multiple Windows builds in the same cluster
+<a name="_handling_multiple_windows_builds_in_the_same_cluster"></a>
 
 The Windows container base image used by each pod must match the same kernel build version as the node. If you want to use multiple Windows Server builds in the same cluster, then you should set additional node labels, nodeSelectors or leverage a label called **windows-build**.
 
@@ -95,7 +95,7 @@ tolerations:
     effect: "NoSchedule"
 ```
 
-## Simplifying NodeSelector and Toleration in Pod manifests using RuntimeClass
+## Simplifying NodeSelector and toleration in Pod manifests using RuntimeClass
 <a name="_simplifying_nodeselector_and_toleration_in_pod_manifests_using_runtimeclass"></a>
 
 You can also make use of RuntimeClass to simplify the process of using taints and tolerations. This can be accomplished by creating a RuntimeClass object which is used to encapsulate these taints and tolerations.
@@ -142,7 +142,7 @@ spec:
       - name: iis
 ```
 
-## Managed Node Group Support
+## Managed node group support
 <a name="_managed_node_group_support"></a>
 
 To help customers run their Windows applications in a more streamlined manner, AWS launched the support for Amazon [EKS Managed Node Group (MNG) support for Windows containers](https://aws.amazon.com/about-aws/whats-new/2022/12/amazon-eks-automated-provisioning-lifecycle-management-windows-containers/) on December 15, 2022. To help align operations teams, [Windows MNGs](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-groups.html) are enabled using the same workflows and tools as [Linux MNGs](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-groups.html). Full and core AMI (Amazon Machine Image) family versions of Windows Server 2019 and 2022 are supported.
@@ -157,8 +157,8 @@ Following AMI families are supported for Managed Node Groups(MNG)s.
 | WINDOWS\_CORE\_2022\_x86\_64 | 
 | WINDOWS\_FULL\_2022\_x86\_64 | 
 
-## Additional documentations
-<a name="_additional_documentations"></a>
+## Additional documentation
+<a name="_additional_documentation"></a>
 
 AWS Official Documentation: https://docs.aws.amazon.com/eks/latest/userguide/windows-support.html
 

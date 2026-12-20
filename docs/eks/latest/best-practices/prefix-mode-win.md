@@ -1,6 +1,6 @@
 
 
-# Prefix Mode for Windows
+# Prefix mode for Windows
 
 In Amazon EKS, each Pod that runs on a Windows host is assigned a secondary IP address by the [VPC resource controller](https://github.com/aws/amazon-vpc-resource-controller-k8s) by default. This IP address is a VPC-routable address that is allocated from the host’s subnet. On Linux, each ENI attached to the instance has multiple slots that can be populated by a secondary IP address or a /28 CIDR (a prefix). Windows hosts, however, only support a single ENI and its available slots. Using only secondary IP addresses can artifically limit the number of pods you can run on a Windows host, even when there is an abundance of IP addresses available for assignment.
 
@@ -31,7 +31,7 @@ Figure: Workflow during assignment of IPv4 address to the Pod
 ## Recommendations
 <a name="_recommendations"></a>
 
-### Use Prefix Delegation when
+### Use prefix delegation when
 <a name="_use_prefix_delegation_when"></a>
 
 Use prefix delegation if you are experiencing Pod density issues on the worker nodes. To avoid errors, we recommend examining the subnets for contiguous block of addresses for /28 prefix before migrating to prefix mode. Please refer " [Use Subnet Reservations to Avoid Subnet Fragmentation (IPv4)](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-cidr-reservation.html) " section for Subnet reservation details.
@@ -44,7 +44,7 @@ By default, the `max-pods` on Windows nodes is set to `110`. For the vast majori
 
 For more details about the bootstrap configuration parameters for Windows nodes, please visit the documentation [here](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-windows-ami.html#bootstrap-script-configuration-parameters).
 
-### Avoid Prefix Delegation when
+### Avoid prefix delegation when
 <a name="windows-prefix-avoid"></a>
 
 If your subnet is very fragmented and has insufficient available IP addresses to create /28 prefixes, avoid using prefix mode. The prefix attachment may fail if the subnet from which the prefix is produced is fragmented (a heavily used subnet with scattered secondary IP addresses). This problem may be avoided by creating a new subnet and reserving a prefix.
@@ -61,7 +61,7 @@ minimum-ip-target: "3"
 
 By fine tuning these configuration parameters, you can achieve an optimal balance of conserving the IP addresses and ensuring decreased Pod latency due to assignment of IP address. For more information about these configuration parameters, visit the documentation [here](https://github.com/aws/amazon-vpc-resource-controller-k8s/blob/master/docs/windows/prefix_delegation_config_options.md).
 
-### Use Subnet Reservations to Avoid Subnet Fragmentation (IPv4)
+### Use subnet reservations to avoid subnet fragmentation (IPv4)
 <a name="_use_subnet_reservations_to_avoid_subnet_fragmentation_ipv4"></a>
 
 When EC2 allocates a /28 IPv4 prefix to an ENI, it has to be a contiguous block of IP addresses from your subnet. If the subnet that the prefix is generated from is fragmented (a highly used subnet with scattered secondary IP addresses), the prefix attachment may fail, and you will see the following node event:
@@ -74,7 +74,7 @@ To avoid fragmentation and have sufficient contiguous space for creating prefixe
 
 It is recommended to create a new subnet, reserve space for prefixes, and enable prefix assignment for worker nodes running in that subnet. If the new subnet is dedicated only to Pods running in your EKS cluster with prefix delegation enabled, then you can skip the prefix reservation step.
 
-### Replace all nodes when migrating from Secondary IP mode to Prefix Delegation mode or vice versa
+### Replace all nodes when migrating from secondary IP mode to prefix delegation mode or vice versa
 <a name="_replace_all_nodes_when_migrating_from_secondary_ip_mode_to_prefix_delegation_mode_or_vice_versa"></a>
 
 It is highly recommended that you create new node groups to increase the number of available IP addresses rather than doing rolling replacement of existing worker nodes.
@@ -100,7 +100,7 @@ That being said, you can use the migration strategy as described above to safely
 + When toggling from secondary IP mode to prefix delegation mode, the secondary IP addresses assigned to the running pods will not be released. Prefixes will be assigned to the free slots. Once a pod is terminated, the secondary IP and slot it was using will be released.
 + When toggling from prefix delegation mode to secondary IP mode, a prefix will be released when all the IPs within its range are no longer allocated to pods. If any IP from the prefix is assigned to a pod then that prefix will be kept until the pods are terminated.
 
-### Debugging Issues with Prefix Delegation
+### Debugging issues with prefix delegation
 <a name="_debugging_issues_with_prefix_delegation"></a>
 
 You can use our debugging guide [here](https://github.com/aws/amazon-vpc-resource-controller-k8s/blob/master/docs/troubleshooting.md) to deep dive into the issue you are facing with prefix delegation on Windows.

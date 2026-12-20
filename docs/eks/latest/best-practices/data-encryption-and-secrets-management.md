@@ -74,7 +74,7 @@ Secrets in a particular namespace can be referenced by all pods in the secret’
 **Warning**  
 The node authorizer allows the Kubelet to read all of the secrets mounted to the node.
 
-### Use AWS KMS for envelope encryption of Kubernetes secrets
+### Use AWS KMS for envelope encryption of Kubernetes Secrets
 <a name="_use_aws_kms_for_envelope_encryption_of_kubernetes_secrets"></a>
 
 This allows you to encrypt your secrets with a unique data encryption key (DEK). The DEK is then encrypted using a key encryption key (KEK) from AWS KMS which can be automatically rotated on a recurring schedule. With the KMS plugin for Kubernetes, all Kubernetes secrets are stored in etcd in ciphertext instead of plain text and can only be decrypted by the Kubernetes API server. For additional details, see [using EKS encryption provider support for defense in depth](https://aws.amazon.com/blogs/containers/using-eks-encryption-provider-support-for-defense-in-depth/) 

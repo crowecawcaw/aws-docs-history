@@ -1,6 +1,6 @@
 
 
-# Prefix Mode for Linux
+# Prefix mode for Linux
 
 **Tip**  
  [Explore](https://awsworkshop.io/eks?trk=4a9b4147-2490-4c63-bc9f-f8a84b122c8c&sc_channel=el) best practices through Amazon EKS workshops.
@@ -30,7 +30,7 @@ As more Pods scheduled additional prefixes will be requested for the existing EN
 ## Recommendations
 <a name="_recommendations"></a>
 
-### Use Prefix Mode when
+### Use prefix mode when
 <a name="_use_prefix_mode_when"></a>
 
 Use prefix mode if you are experiencing Pod density issue on the worker nodes. To avoid VPC CNI errors, we recommend examining the subnets for contiguous block of addresses for /28 prefix before migrate to prefix mode. Please refer " [Use Subnet Reservations to Avoid Subnet Fragmentation (IPv4)](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-cidr-reservation.html) " section for Subnet reservation details.
@@ -43,14 +43,14 @@ For backward compatibility, the [max-pods](https://github.com/aws/amazon-vpc-cni
 
 Prefix assignment mode is especially relevant for users of [CNI custom networking](https://docs.aws.amazon.com/eks/latest/userguide/cni-custom-network.html) where the primary ENI is not used for pods. With prefix assignment, you can still attach more IPs on nearly every Nitro instance type, even without the primary ENI used for pods.
 
-### Avoid Prefix Mode when
+### Avoid prefix mode when
 <a name="_avoid_prefix_mode_when"></a>
 
 If your subnet is very fragmented and has insufficient available IP addresses to create /28 prefixes, avoid using prefix mode. The prefix attachment may fail if the subnet from which the prefix is produced is fragmented (a heavily used subnet with scattered secondary IP addresses). This problem may be avoided by creating a new subnet and reserving a prefix.
 
 In prefix mode, the security group assigned to the worker nodes is shared by the Pods. Consider using [Security groups for Pods](sgpp.md)if you have a security requirement to achieve compliance by running applications with varying network security requirements on shared compute resources.
 
-### Use Similar Instance Types in the same Node Group
+### Use similar instance types in the same node group
 <a name="_use_similar_instance_types_in_the_same_node_group"></a>
 
 Your node group may contain instances of many types. If an instance has a low maximum pod count, that value is applied to all nodes in the node group. Consider using similar instance types in a node group to maximize node use. We recommend configuring [node.kubernetes.io/instance-type](https://karpenter.sh/docs/concepts/nodepools/) in the requirements part of the provisioner API if you are using Karpenter for automated node scaling.
@@ -70,7 +70,7 @@ If you have a need to further conserve IPv4 addresses per node use `WARM_IP_TARG
 
 Allocating an additional prefix to an existing ENI is a faster EC2 API operation than creating and attaching a new ENI to the instance. Using prefixes improves performance while being frugal with IPv4 address allocation. Attaching a prefix typically completes in under a second, whereas attaching a new ENI can take up to 10 seconds. For most use cases, the CNI will only need a single ENI per worker node when running in prefix mode. If you can afford (in the worst case) up to 15 unused IPs per node, we strongly recommend using the newer prefix assignment networking mode, and realizing the performance and efficiency gains that come with it.
 
-### Use Subnet Reservations to Avoid Subnet Fragmentation (IPv4)
+### Use subnet reservations to avoid subnet fragmentation (IPv4)
 <a name="_use_subnet_reservations_to_avoid_subnet_fragmentation_ipv4"></a>
 
 When EC2 allocates a /28 IPv4 prefix to an ENI, it has to be a contiguous block of IP addresses from your subnet. If the subnet that the prefix is generated from is fragmented (a highly used subnet with scattered secondary IP addresses), the prefix attachment may fail, and you will see the following error message in the VPC CNI logs:
@@ -88,7 +88,7 @@ It is recommended to create a new subnet, reserve space for prefixes, and enable
 
 Prefix mode works with VPC CNI version 1.9.0 and later. Downgrading of the Amazon VPC CNI add-on to a version lower than 1.9.0 must be avoided once the prefix mode is enabled and prefixes are assigned to ENIs. You must delete and recreate nodes if you decide to downgrade the VPC CNI.
 
-### Replace all nodes during the transition to Prefix Delegation
+### Replace all nodes during the transition to prefix delegation
 <a name="_replace_all_nodes_during_the_transition_to_prefix_delegation"></a>
 
 It is highly recommended that you create new node groups to increase the number of available IP addresses rather than doing rolling replacement of existing worker nodes. Cordon and drain all the existing nodes to safely evict all of your existing Pods. To prevent service disruptions, we suggest implementing [Pod Disruption Budgets](https://kubernetes.io/docs/tasks/run-application/configure-pdb) on your production clusters for critical workloads. Pods on new nodes will be assigned an IP from a prefix assigned to an ENI. After you confirm the Pods are running, you can delete the old nodes and node groups. If you are using managed node groups, please follow steps mentioned here to safely [delete a node group](https://docs.aws.amazon.com/eks/latest/userguide/delete-managed-node-group.html).

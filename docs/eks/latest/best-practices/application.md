@@ -9,7 +9,7 @@ With Kubernetes, you can operate your applications and run them in a highly-avai
 ## Recommendations
 <a name="_recommendations"></a>
 
-### Configure Pod Disruption Budgets
+### Configure pod disruption budgets
 <a name="_configure_pod_disruption_budgets"></a>
 
  [Pod Disruption Budgets](https://kubernetes.io/docs/tasks/run-application/configure-pdb/) are used to limit the amount of concurrent disruption that an application will experience. They should be configured for workloads if its important to always have a portion of that workload available. EKS Auto Mode, Karpenter, and Cluster Autoscaler are aware of and adhere to configured Pod Disruption Budgets when scaling down. EKS Auto Mode, Karpenter and Managed Node Groups also adhere to Pod Disruption Budgets when updating Nodes
@@ -207,7 +207,7 @@ You can perform blue/green deployments in Kubernetes by creating a new Deploymen
 
 Many continuous integration tools such as [Flux](https://fluxcd.io), [Jenkins](https://www.jenkins.io), and [Spinnaker](https://spinnaker.io) let you automate blue/green deployments. AWS Containers Blog includes a walkthrough using AWS Load Balancer Controller: [Using AWS Load Balancer Controller for blue/green deployment, canary deployment and A/B testing](https://aws.amazon.com/blogs/containers/using-aws-load-balancer-controller-for-blue-green-deployment-canary-deployment-and-a-b-testing/) 
 
-### Use Canary deployments
+### Use canary deployments
 <a name="_use_canary_deployments"></a>
 
 Canary deployments are a variant of blue/green deployments that can significantly remove risk from changes. In this deployment strategy, you create a new Deployment with fewer Pods alongside your old Deployment, and divert a small percentage of traffic to the new Deployment. If metrics indicate that the new version is performing as well or better than the existing version, you progressively increase traffic to the new Deployment while scaling it up until all traffic is diverted to the new Deployment. If there’s an issue, you can route all traffic to the old Deployment and stop sending traffic to the new Deployment.
@@ -234,7 +234,7 @@ If you choose an `exec`-based probe, which runs a shell script inside a containe
 ## Recommendations
 <a name="_recommendations_2"></a>
 
-### Use Liveness Probe to remove unhealthy pods
+### Use liveness probe to remove unhealthy Pods
 <a name="_use_liveness_probe_to_remove_unhealthy_pods"></a>
 
 The Liveness probe can detect *deadlock* conditions where the process continues to run, but the application becomes unresponsive. For example, if you are running a web service that listens on port 80, you can configure a Liveness probe to send an HTTP GET request on Pod’s port 80. Kubelet will periodically send a GET request to the Pod and expect a response; if the Pod responds between 200-399 then the kubelet considers that Pod is healthy; otherwise, the Pod will be marked as unhealthy. If a Pod fails health-checks continuously, the kubelet will terminate it.
@@ -245,7 +245,7 @@ When using the Liveness Probe, ensure that your application doesn’t run into a
 
 Sandor Szücs’s post [LIVENESS PROBES ARE DANGEROUS](https://srcco.de/posts/kubernetes-liveness-probes-are-dangerous.html) describes problems that can be caused by misconfigured probes.
 
-### Use Startup Probe for applications that take longer to start
+### Use startup probe for applications that take longer to start
 <a name="_use_startup_probe_for_applications_that_take_longer_to_start"></a>
 
 When your app needs additional time to startup, you can use the Startup Probe to delay the Liveness and Readiness Probe. For example, a Java app that needs to hydrate cache from a database may need up to two minutes before it is fully functional. Any Liveness or Readiness Probe until it becomes fully functional might fail. Configuring a Startup Probe will allow the Java app to become *healthy* before Liveness or Readiness Probe are executed.
@@ -254,7 +254,7 @@ Until the Startup Probe succeeds, all the other Probes are disabled. You can def
 
 The Startup Probe is similar to the Liveness Probe – if they fail, the Pod is recreated. As Ricardo A. explains in his post [Fantastic Probes And How To Configure Them](https://medium.com/swlh/fantastic-probes-and-how-to-configure-them-fef7e030bd2f), Startup Probes should be used when the startup time of an application is unpredictable. If you know your application needs ten seconds to start, you should use Liveness/Readiness Probe with `initialDelaySeconds` instead.
 
-### Use Readiness Probe to detect partial unavailability
+### Use readiness probe to detect partial unavailability
 <a name="_use_readiness_probe_to_detect_partial_unavailability"></a>
 
 While the Liveness probe detects failures in an app that are resolved by terminating the Pod (hence, restarting the app), Readiness Probe detects conditions where the app may be *temporarily* unavailable. In these situations, the app may become temporarily unresponsive; however, it is expected to be healthy again once this operation completes.
@@ -294,7 +294,7 @@ You can also use [Container hooks](https://kubernetes.io/docs/concepts/container
 ## Recommendations
 <a name="_recommendations_3"></a>
 
-### Protect critical workload with Pod Disruption Budgets
+### Protect critical workload with pod disruption budgets
 <a name="_protect_critical_workload_with_pod_disruption_budgets"></a>
 
 Pod Disruption Budget or PDB can temporarily halt the eviction process if the number of replicas of an application falls below the declared threshold. The eviction process will continue once the number of available replicas is over the threshold. You can use PDB to declare the `minAvailable` and `maxUnavailable` number of replicas. For example, if you want at least three copies of your app to be available, you can create a PDB.
@@ -326,7 +326,7 @@ In his blog, Dominik Tornow explains that [Kubernetes is a declarative system](h
 
 Chaos engineering tools like [Gremlin](https://www.gremlin.com) help you test the resiliency of your Kubernetes cluster and identify single points of failure. Tools that introduce artificial chaos in your cluster (and beyond) can uncover systemic weaknesses, present an opportunity to identify bottlenecks and misconfigurations, and rectify problems in a controlled environment. The Chaos Engineering philosophy advocates breaking things on purpose and stress testing infrastructure to minimize unanticipated downtime.
 
-### Use a Service Mesh
+### Use a service mesh
 <a name="_use_a_service_mesh"></a>
 
 You can use a service mesh to improve your application’s resiliency. Service meshes enable service-to-service communication and increase the observability of your microservices network. Most service mesh products work by having a small network proxy run alongside each service that intercepts and inspects the application’s network traffic. You can place your application in a mesh without modifying your application. Using service proxy’s built-in features, you can have it generate network statistics, create access logs, and add HTTP headers to outbound requests for distributed tracing.
@@ -335,7 +335,7 @@ A service mesh can help you make your microservices more resilient with features
 
 If you operate multiple clusters, you can use a service mesh to enable cross-cluster service-to-service communication.
 
-### Service Meshes
+### Service meshes
 <a name="_service_meshes"></a>
 +  [Istio](https://istio.io) 
 +  [LinkerD](http://linkerd.io) 

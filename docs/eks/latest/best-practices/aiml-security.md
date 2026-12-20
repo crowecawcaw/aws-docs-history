@@ -5,7 +5,7 @@
 **Tip**  
  [Register](https://awsworkshop.io/eks/genai?trk=4a9b4147-2490-4c63-bc9f-f8a84b122c8c&sc_channel=el) for upcoming Amazon EKS AI/ML workshops.
 
-## Security and Compliance
+## Security and compliance
 <a name="_security_and_compliance"></a>
 
 ### Consider S3 with KMS for encryption-compliant storage

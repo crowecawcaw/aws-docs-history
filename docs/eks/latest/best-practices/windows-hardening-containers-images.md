@@ -14,32 +14,32 @@ The goal of the documentations is to highlight a few essential security settings
 
 We’ll start by delving into why each of these security configurations is vital for protecting your Windows containers, examining the specific risks they mitigate and the security benefits they provide. Next, we’ll walk through a code snippet that demonstrates how to implement these configurations correctly in your Dockerfile, ensuring your container is hardened against potential threats. Finally, we’ll break down each setting in detail, offering a comprehensive explanation of its function, impact on container security, and how it contributes to safeguarding your applications. This approach will not only show you how to apply these best practices but also give you the insight to understand why they are essential for maintaining a robust security posture in containerized environments.
 
-## 1. Configure Account Policies (Password or Lockout) using Local Security Policies and Registry
+## 1. Configure account policies (password or lockout) using local security policies and registry
 <a name="_1_configure_account_policies_password_or_lockout_using_local_security_policies_and_registry"></a>
 
 Windows Server Core is a minimal installation option that is available as part of the [EKS Optimized Windows AMI](https://docs.aws.amazon.com/eks/latest/userguide/eks-optimized-windows-ami.html). Configuring Account Policies (Password or Lockout) using Local Security Policies and the Registry strengthens system security by enforcing robust password and lockout rules. These policies require users to create strong passwords with a defined minimum length and complexity, protecting against common password-related attacks.
 
 By setting a maximum password age, users are prompted to regularly update their passwords, reducing the likelihood of compromised credentials. Lockout policies add an extra layer of protection by temporarily locking accounts after a specified number of failed login attempts, helping to prevent brute-force attacks. Configuring these settings via the Windows Registry allows administrators to enforce these security measures at the system level, ensuring uniformity and compliance throughout the organization. Applying these Account Policies in a Windows Container is essential for maintaining security consistency, even though containers are often ephemeral and intended for isolated workloads:
 
-### Security Consistency
+### Security consistency
 <a name="_security_consistency"></a>
 + Compliance: Enforcing consistent password policies and lockout rules in containers helps maintain security compliance, especially in environments that require strict access controls (e.g., regulatory compliance such as HIPAA, PCI-DSS).
 + Hardened Containers: Applying these settings ensures that your Windows container is hardened against unauthorized access or password-based attacks, aligning the security posture of your container with the broader system security policies.
 
-### Protection Against Brute Force Attacks
+### Protection against brute force attacks
 <a name="_protection_against_brute_force_attacks"></a>
 + Account Lockout: These settings help defend against brute force login attempts by locking accounts after a specific number of failed login attempts. This prevents attackers from trying an unlimited number of passwords.
 + Password Complexity: Requiring complex passwords with sufficient length reduces the likelihood of weak passwords being exploited, even in isolated containerized environments.
 
-### Multi-User Scenarios
+### Multi-user scenarios
 <a name="_multi_user_scenarios"></a>
 + If your containerized application is designed to handle multiple users or requires user authentication, enforcing password policies ensures that user accounts within the container adhere to strict security rules, limiting access to only authorized users.
 
-### Persistent Windows Containers
+### Persistent Windows containers
 <a name="_persistent_windows_containers"></a>
 + While containers are generally considered ephemeral, certain Windows containers can run long-term services or handle user management, making it important to enforce proper security policies similar to a regular Windows server.
 
-### Consistency in Hybrid Environments
+### Consistency in hybrid environments
 <a name="_consistency_in_hybrid_environments"></a>
 + If you are running both virtual machines and containers in your infrastructure, applying the same security policies (e.g., password/lockout policies) across all environments ensures uniform security standards, simplifying governance and management.
 
@@ -121,7 +121,7 @@ This section configures audit policies by using registry modifications. Audit po
 
 These audit policies are critical for security monitoring and compliance, as they provide detailed logs of important security events such as login attempts and the use of privileged operations.
 
-## 3. IIS Security best practices for Windows containers
+## 3. IIS security best practices for Windows containers
 <a name="_3_iis_security_best_practices_for_windows_containers"></a>
 
 Implementing IIS best practices in Windows Containers is important for several reasons, ensuring that your applications are secure, high performance, and scalable. Although containers provide isolation and a lightweight environment, they still require proper configuration to avoid vulnerabilities and operational issues. Here’s why following best practices for IIS in Windows Containers is crucial:
@@ -232,7 +232,7 @@ This command configures IIS to log the X-Forwarded-For header, which is commonly
 
 Following IIS best practices in Windows Containers ensures that your containerized applications are secure, high performance, and scalable. These practices help prevent vulnerabilities, optimize resource usage, ensure compliance, and maintain consistency across container instances. Even though containers are designed to be isolated, proper configuration is necessary to minimize risks and ensure the reliability of your application in production environments.
 
-## 4. Principle of Least Privilege
+## 4. Principle of least privilege
 <a name="_4_principle_of_least_privilege"></a>
 
 The Principle of Least Privilege (PoLP) is crucial for Windows containers for several important reasons, particularly in enhancing security and minimizing risks within containerized environments. This principle dictates that a system or application should operate with the minimum level of permissions necessary to function properly. Here’s why it’s important in Windows containers:
@@ -283,7 +283,7 @@ The **USER ContainerUser** command ensures that the application runs with minima
 
 The Principle of Least Privilege is essential for Windows containers because it limits the potential impact of security breaches, reduces the attack surface, and prevents unauthorized access to critical system components. By running containerized applications with only the necessary permissions, organizations can significantly enhance the security and stability of their container environments, especially in multitenant and shared infrastructures.
 
-## Final Thoughts: Why Securing Your Windows Containers is a Must-Have in Today’s Threat Landscape
+## Final thoughts: Why securing your Windows containers is a must-have in today’s threat landscape
 <a name="_final_thoughts_why_securing_your_windows_containers_is_a_must_have_in_todays_threat_landscape"></a>
 
 In today’s fast-evolving digital world, where threats are becoming more sophisticated and abundant, securing your Windows containers is not just a recommendation, it’s an absolute necessity. Containers provide a lightweight, flexible way to package and deploy applications, but they are not immune to security vulnerabilities. As more businesses adopt containers to streamline their infrastructure, they also become a potential target for cyberattacks if not properly secured.

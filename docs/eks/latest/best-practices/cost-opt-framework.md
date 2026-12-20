@@ -1,6 +1,6 @@
 
 
-# Cost Optimization Framework
+# Cost optimization framework
 
 AWS Cloud Economics is a discipline that helps customers increase efficiency and reduce their costs through the adoption of modern compute technologies like Amazon EKS. The discipline recommends following a methodology called the "Cloud Financial Management (CFM) framework" which consists of 4 pillars:
 

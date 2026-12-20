@@ -7,17 +7,17 @@
 
 There are scenarios where you may want to run applications that need to preserve data for a short or long term basis. For such use cases, volumes can be defined and mounted by Pods so that their containers can tap into different storage mechanisms. Kubernetes supports different types of [volumes](https://kubernetes.io/docs/concepts/storage/volumes/) for ephemeral and persistent storage. The choice of storage largely depends on application requirements. For each approach, there are cost implications, and the practices detailed below which will help you accomplish cost efficiency for workloads needing some form of storage in your EKS environments.
 
-## Ephemeral Volumes
+## Ephemeral volumes
 <a name="_ephemeral_volumes"></a>
 
 Ephemeral volumes are for applications that require transient local volumes but don’t require data to be persisted after restarts. Examples of this include requirements for scratch space, caching, and read-only input data like configuration data and secrets. You can find more details of Kubernetes ephemeral volumes [here](https://kubernetes.io/docs/concepts/storage/ephemeral-volumes/). Most of ephemeral volumes (e.g. emptyDir, configMap, downwardAPI, secret, hostpath) are backed by locally-attached writable devices (usually the root disk) or RAM, so it’s important to choose the most cost efficient and performant host volume.
 
-### Using EBS Volumes
+### Using EBS volumes
 <a name="_using_ebs_volumes"></a>
 
  *We recommend starting with [gp3](https://aws.amazon.com/ebs/general-purpose/) as the host root volume.* It is the latest general purpose SSD volume offered by Amazon EBS and also offers a lower price (up to 20%) per GB compared to gp2 volumes.
 
-### Using Amazon EC2 Instance Stores
+### Using Amazon EC2 instance stores
 <a name="_using_amazon_ec2_instance_stores"></a>
 
  [Amazon EC2 instance stores](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html) provide temporary block-level storage for your EC2 instances. The storage provided by EC2 instance stores is accessible through disks that are physically attached to the hosts. Unlike Amazon EBS, you can only attach instance store volumes when the instance is launched, and these volumes only exist during the lifetime of the instance. They cannot be detached and re-attached to other instances. You can learn more about Amazon EC2 instance stores [here](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/InstanceStorage.html). *There are no additional fees associated with an instance store volume.* This makes them (instance store volumes) *more cost efficient* than the general EC2 instances with large EBS volumes.
@@ -26,14 +26,14 @@ To use local store volumes in Kubernetes, you should partition, configure, and f
 
 Keep in mind that when using Amazon EC2 instance store volumes, the total IOPS limit is shared with the host and it binds Pods to a specific host. You should thoroughly review your workload requirements before adopting Amazon EC2 instance store volumes.
 
-## Persistent Volumes
+## Persistent volumes
 <a name="_persistent_volumes"></a>
 
 Kubernetes is typically associated with running stateless applications. However, there are scenarios where you may want to run microservices that need to preserve persistent data or information from one request to the next. Databases are a common example for such use cases. However, Pods, and the containers or processes inside them, are ephemeral in nature. To persist data beyond the lifetime of a Pod, you can use PVs to define access to storage at a specific location that is independent from the Pod. *The costs associated with PVs is highly dependent on the type of storage being used and how applications are consuming it.* 
 
 There are different types of storage options that support Kubernetes PVs on Amazon EKS listed [here](https://docs.aws.amazon.com/eks/latest/userguide/storage.html). The storage options covered below are Amazon EBS, Amazon EFS, Amazon FSx for Lustre, Amazon FSx for NetApp ONTAP.
 
-### Amazon Elastic Block Store (EBS) Volumes
+### Amazon Elastic Block Store (EBS) volumes
 <a name="_amazon_elastic_block_store_ebs_volumes"></a>
 
 Amazon EBS volumes can be consumed as Kubernetes PVs to provide block-level storage volumes. These are well suited for databases that rely on random reads & writes and throughput-intensive applications that perform long, continuous reads and writes. [The Amazon Elastic Block Store Container Storage Interface (CSI) driver](https://docs.aws.amazon.com/eks/latest/userguide/ebs-csi.html) allows Amazon EKS clusters to manage the lifecycle of Amazon EBS volumes for persistent volumes. The Container Storage Interface enables and facilitates interaction between Kubernetes and a storage system. When a CSI driver is deployed to your EKS cluster, you can access it’s capabilities through the native Kubernetes storage resources such as Persistent Volumes (PVs), Persistent Volume Claims (PVCs) and Storage Classes (SCs). This [link](https://github.com/kubernetes-sigs/aws-ebs-csi-driver/tree/master/examples/kubernetes) provides practical examples of how to interact with Amazon EBS volumes with Amazon EBS CSI driver.

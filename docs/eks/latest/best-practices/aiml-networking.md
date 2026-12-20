@@ -5,7 +5,7 @@
 **Tip**  
  [Register](https://awsworkshop.io/eks/genai?trk=4a9b4147-2490-4c63-bc9f-f8a84b122c8c&sc_channel=el) for upcoming Amazon EKS AI/ML workshops.
 
-## Consider Higher Network Bandwidth or Elastic Fabric Adapter For Applications with High Inter-Node Communication
+## Consider higher network bandwidth or Elastic Fabric Adapter for applications with high inter-node communication
 <a name="_consider_higher_network_bandwidth_or_elastic_fabric_adapter_for_applications_with_high_inter_node_communication"></a>
 
 For distributed training workloads on Amazon EKS with high inter-node communication demands, consider selecting instances with higher network bandwidth or [Elastic Fabric Adapter](https://docs.aws.amazon.com/eks/latest/userguide/node-efa.html) (EFA). Insufficient network performance can bottleneck data transfer, slowing down machine learning tasks like distributed multi-GPU training. Note that inference workloads don’t typically have high inter-node communication.
@@ -34,7 +34,7 @@ This is fundamentally different from Spot usage without EFA constraints, where n
 
 If you are pursuing cost savings for GPU training workloads, ensure you have evaluated all available purchase options before committing to Spot. [Reserved Instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-reserved-instances.html), [On-Demand Capacity Reservations](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-reservations.html) (ODCRs), [Savings Plans](https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html), and [Capacity Blocks for ML](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-capacity-blocks.html) can all provide significant discounts while guaranteeing capacity availability — avoiding the correlated interruption risk inherent to Spot with EFA co-location constraints.
 
-## Planning for IP Address Consumption on Large GPU Instances
+## Planning for IP address consumption on large GPU instances
 <a name="_planning_for_ip_address_consumption_on_large_gpu_instances"></a>
 
 By default, the Amazon VPC CNI plugin pre-allocates IP addresses to ensure pods can be scheduled quickly, keeping one full spare ENI attached and populated with IPs. On large instances, this can result in dozens of IPs being reserved per node even when only a few pods are running.

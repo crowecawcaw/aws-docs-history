@@ -44,7 +44,7 @@ Instead of enabling SSH access, use [SSM Session Manager](https://docs.aws.amazo
 
 As of August 19th, 2020 Managed Node Groups support custom AMIs and EC2 Launch Templates. This allows you to embed the SSM agent into the AMI or install it as the worker node is being bootstrapped. If you rather not modify the Optimized AMI or the ASG’s launch template, you can install the SSM agent with a DaemonSet as in [this example](https://github.com/aws-samples/ssm-agent-daemonset-installer).
 
-#### Minimal IAM policy for SSM based SSH Access
+#### Minimal IAM policy for SSM based SSH access
 <a name="_minimal_iam_policy_for_ssm_based_ssh_access"></a>
 
 The `AmazonSSMManagedInstanceCore` AWS managed policy contains a number of permissions that are not required for SSM Session Manager / SSM RunCommand if you’re just looking to avoid SSH access. Of concern specifically is the `*` permissions for `ssm:GetParameter(s)` which would allow for the role to access all parameters in Parameter Store (including SecureStrings with the AWS managed KMS key configured).

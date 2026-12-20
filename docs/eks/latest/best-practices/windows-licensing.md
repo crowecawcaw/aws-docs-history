@@ -1,6 +1,6 @@
 
 
-# Windows Server version and License
+# Windows Server version and license
 
 ## Windows Server version
 <a name="_windows_server_version"></a>

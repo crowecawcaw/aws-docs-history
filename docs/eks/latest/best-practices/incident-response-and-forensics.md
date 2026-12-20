@@ -60,7 +60,7 @@ kubectl get pods -o json --all-namespaces | \
     "\(.metadata.name) \(.metadata.namespace) \(.spec.nodeName)"'
 ```
 
-### Isolate the Pod by creating a Network Policy that denies all ingress and egress traffic to the pod
+### Isolate the Pod by creating a network policy that denies all ingress and egress traffic to the Pod
 <a name="_isolate_the_pod_by_creating_a_network_policy_that_denies_all_ingress_and_egress_traffic_to_the_pod"></a>
 
 A deny all traffic rule may help stop an attack that is already underway by severing all connections to the pod. The following Network Policy will apply to a pod with the label `app=web`.
@@ -82,7 +82,7 @@ spec:
 **Important**  
 A Network Policy may prove ineffective if an attacker has gained access to underlying host. If you suspect that has happened, you can use [AWS Security Groups](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html) to isolate a compromised host from other hosts. When changing a host’s security group, be aware that it will impact all containers running on that host.
 
-### Revoke temporary security credentials assigned to the pod or worker node if necessary
+### Revoke temporary security credentials assigned to the Pod or worker node if necessary
 <a name="_revoke_temporary_security_credentials_assigned_to_the_pod_or_worker_node_if_necessary"></a>
 
 If the worker node has been assigned an IAM role that allows Pods to gain access to other AWS resources, remove those roles from the instance to prevent further damage from the attack. Similarly, if the Pod has been assigned an IAM role, evaluate whether you can safely remove the IAM policies from the role without impacting other workloads.
@@ -120,7 +120,7 @@ This will serve as a warning to cluster administrators not to tamper with the af
 +  **Pause the container for forensic capture**.
 +  **Snapshot the instance’s EBS volumes**.
 
-### Redeploy compromised Pod or Workload Resource
+### Redeploy compromised Pod or workload resource
 <a name="_redeploy_compromised_pod_or_workload_resource"></a>
 
 Once you have gathered data for forensic analysis, you can redeploy the compromised pod or workload resource.
@@ -132,7 +132,7 @@ If the vulnerable pods are managed by a higher-level Kubernetes workload resourc
 ## Recommendations
 <a name="_recommendations"></a>
 
-### Review the AWS Security Incident Response Whitepaper
+### Review the AWS security incident response whitepaper
 <a name="_review_the_aws_security_incident_response_whitepaper"></a>
 
 While this section gives a brief overview along with a few recommendations for handling suspected security breaches, the topic is exhaustively covered in the white paper, [AWS Security Incident Response](https://docs.aws.amazon.com/whitepapers/latest/aws-security-incident-response-guide/welcome.html).

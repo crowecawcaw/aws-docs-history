@@ -1,6 +1,6 @@
 
 
-# Best Practices for Security
+# Best practices for security
 
 **Tip**  
  [Explore](https://awsworkshop.io/eks?trk=4a9b4147-2490-4c63-bc9f-f8a84b122c8c&sc_channel=el) best practices through Amazon EKS workshops.
@@ -12,7 +12,7 @@ This guide provides advice about protecting information, systems, and assets tha
 
 This guide is meant for security practitioners who are responsible for implementing and monitoring the effectiveness of security controls for EKS clusters and the workloads they support. The guide is organized into different topic areas for easier consumption. Each topic starts with a brief overview, followed by a list of recommendations and best practices for securing your EKS clusters. The topics do not need to be read in a particular order.
 
-## Understanding the Shared Responsibility Model
+## Understanding the shared responsibility model
 <a name="understanding-the-shared-responsibility-model"></a>
 
 Security and compliance are considered shared responsibilities when using a managed service like EKS. Generally speaking, AWS is responsible for security "of" the cloud whereas you, the customer, are responsible for security "in" the cloud. With EKS, AWS is responsible for managing of the EKS managed Kubernetes control plane. This includes the Kubernetes control plane nodes, the ETCD database, and other infrastructure necessary for AWS to deliver a secure and reliable service. As a consumer of EKS, you are largely responsible for the topics in this guide, e.g. IAM, pod security, runtime security, network security, and so forth.
@@ -45,7 +45,7 @@ There are several security best practice areas that are pertinent when using a m
 + Network Security
 + Multi-tenancy
 + Multi Account for Multi-tenancy
-+ Service Control Policies (SCPs)
++ service control policies (SCPs)
 + Detective Controls
 + Infrastructure Security
 + Data Encryption and Secrets Management
@@ -62,7 +62,7 @@ AWS helps organizations achieve their security and compliance goals by offering 
 
 This guide is being released on GitHub so as to collect direct feedback and suggestions from the broader EKS/Kubernetes community. If you have a best practice that you feel we ought to include in the guide, please file an issue or submit a PR in the GitHub repository. Our intention is to update the guide periodically as new features are added to the service or when a new best practice evolves.
 
-## Further Reading
+## Further reading
 <a name="further-reading"></a>
 
  [Kubernetes Security Whitepaper](https://github.com/kubernetes/sig-security/blob/main/sig-security-external-audit/security-audit-2019/findings/Kubernetes%20White%20Paper.pdf), sponsored by the Security Audit Working Group, this Whitepaper describes key aspects of the Kubernetes attack surface and security architecture with the aim of helping security practitioners make sound design and implementation decisions.

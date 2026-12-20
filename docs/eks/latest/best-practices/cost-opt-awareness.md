@@ -12,7 +12,7 @@ Expenditure awareness is understanding who, where and what is causing expenditur
 
  [AWS Cost Explorer](https://aws.amazon.com/aws-cost-management/aws-cost-explorer/) has an easy-to-use interface that lets you visualize, understand, and manage your AWS costs and usage over time. You can analyze cost and usage data, at various levels using the filters available in Cost Explorer.
 
-#### EKS Control Plane and EKS Fargate costs
+#### EKS control plane and EKS Fargate costs
 <a name="_eks_control_plane_and_eks_fargate_costs"></a>
 
 Using the filters, we can query the costs incurred for the EKS costs at the Control Plane and Fargate Pod as shown in the diagram below:
@@ -25,7 +25,7 @@ Using the filters, we can query the aggregate costs incurred for the Fargate Pod
 ![Cost Explorer - EKS Fargate](https://docs.aws.amazon.com/eks/latest/best-practices/images/eks-fargate-costexplorer.png)
 
 
-#### Tagging of Resources
+#### Tagging of resources
 <a name="_tagging_of_resources"></a>
 
 Amazon EKS supports [adding AWS tags](https://docs.aws.amazon.com/eks/latest/userguide/eks-using-tags.html) to your Amazon EKS clusters. This makes it easy to control access to the EKS API for managing your clusters. Tags added to an EKS cluster are specific to the AWS EKS cluster resource, they do not propagate to other AWS resources used by the cluster such as EC2 instances or load balancers. Today, cluster tagging is supported for all new and existing EKS clusters via the AWS API, Console, and SDKs.
@@ -90,7 +90,7 @@ $ kubectl describe pod <pod>
 
 kubectl top and describe, track the utilization and availability of critical resources such as CPU, memory, and storage across kubernetes pods, nodes and containers. This awareness will help in understanding resource usage and help in controlling costs.
 
-### Use Split Cost Allocation Data (SCAD) for Amazon EKS
+### Use split cost allocation data (SCAD) for Amazon EKS
 <a name="_use_split_cost_allocation_data_scad_for_amazon_eks"></a>
 
  [Split Cost Allocation Data (SCAD) for Amazon EKS](https://docs.aws.amazon.com/cur/latest/userguide/split-cost-allocation-data.html) adds container-level cost and usage data to the AWS Cost and Usage Report (CUR). Previously CUR reported costs only at the Amazon EC2 instance level; SCAD attributes cost to individual pods by taking the amortized cost of the EC2 instance and multiplying it by the percentage of CPU and memory that each pod consumed on that instance. For every pod it adds two usage records per hour (CPU and memory), or three on accelerated-computing instances (accelerator, CPU, and memory) covering NVIDIA and AMD GPUs, AWS Trainium, and AWS Inferentia. This lets you attribute EKS spend to business units, teams, namespaces, and workloads.
@@ -173,7 +173,7 @@ $ kubectl port-forward --namespace kubecost deployment/kubecost-cost-analyzer 80
 
 Kubecost Dashboard - ![Kubernetes Cluster Auto Scaler logs](https://docs.aws.amazon.com/eks/latest/best-practices/images/kube-cost.png) 
 
-### Use Kubernetes Cost Allocation and Capacity Planning Analytics Tool
+### Use Kubernetes cost allocation and capacity planning analytics tool
 <a name="_use_kubernetes_cost_allocation_and_capacity_planning_analytics_tool"></a>
 
  [Kubernetes Opex Analytics](https://github.com/rchakode/kube-opex-analytics) is a tool to help organizations track the resources being consumed by their Kubernetes clusters to prevent overpaying. To do so it generates, short- (7 days), mid- (14 days) and long-term (12 months) usage reports showing relevant insights on what amount of resources each project is spending over time.
@@ -198,7 +198,7 @@ More details can be found in this [blog post](https://aws.amazon.com/blogs/apn/d
 ## Other tools
 <a name="_other_tools"></a>
 
-### Kubernetes Garbage Collection
+### Kubernetes garbage collection
 <a name="_kubernetes_garbage_collection"></a>
 
 The role of the [Kubernetes garbage collector](https://kubernetes.io/docs/concepts/workloads/controllers/garbage-collection/) is to delete certain objects that once had an owner, but no longer have an owner.
@@ -208,7 +208,7 @@ The role of the [Kubernetes garbage collector](https://kubernetes.io/docs/concep
 
  [Fargatecount](https://github.com/mreferre/fargatecount) is an useful tool, which allows AWS customers to track, with a custom CloudWatch metric, the total number of EKS pods that have been deployed on Fargate in a specific region of a specific account. This helps in keeping track of all the Fargate pods running across an EKS cluster.
 
-### Popeye - A Kubernetes Cluster Sanitizer
+### Popeye - a Kubernetes cluster sanitizer
 <a name="_popeye_a_kubernetes_cluster_sanitizer"></a>
 
  [Popeye - A Kubernetes Cluster Sanitizer](https://github.com/derailed/popeye) is a utility that scans live Kubernetes cluster and reports potential issues with deployed resources and configurations. It sanitizes your cluster based on what’s deployed and not what’s sitting on disk. By scanning your cluster, it detects misconfigurations and helps you to ensure that best practices are in place
@@ -218,7 +218,7 @@ The role of the [Kubernetes garbage collector](https://kubernetes.io/docs/concep
 
 Refer to the following resources to learn more about best practices for cost optimization.
 
-#### Documentation and Blogs
+#### Documentation and blogs
 <a name="_documentation_and_blogs"></a>
 +  [Amazon EKS supports tagging](https://docs.aws.amazon.com/eks/latest/userguide/eks-using-tags.html) 
 

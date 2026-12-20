@@ -28,7 +28,7 @@ The maximum number of network interfaces, and the maximum number of slots that y
 ## Overview
 <a name="_overview"></a>
 
-Secondary IP mode is the default mode for VPC CNI. This guide provides a generic overview of VPC CNI behavior when Secondary IP mode is enabled. The functionality of ipamd (allocation of IP addresses) may vary depending on the configuration settings for VPC CNI, such as [Prefix Mode for Linux](prefix-mode-linux.md), [Security Groups Per Pod](sgpp.md), and [Custom Networking](custom-networking.md).
+Secondary IP mode is the default mode for VPC CNI. This guide provides a generic overview of VPC CNI behavior when Secondary IP mode is enabled. The functionality of ipamd (allocation of IP addresses) may vary depending on the configuration settings for VPC CNI, such as [Prefix mode for Linux](prefix-mode-linux.md), [Security groups per Pod](sgpp.md), and [Custom networking](custom-networking.md).
 
 The Amazon VPC CNI is deployed as a Kubernetes Daemonset named aws-node on worker nodes. When a worker node is provisioned, it has a default ENI, called the primary ENI, attached to it. The CNI allocates a warm pool of ENIs and secondary IP addresses from the subnet attached to the node’s primary ENI. By default, ipamd attempts to allocate an additional ENI to the node. The IPAMD allocates additional ENI when a single Pod is scheduled and assigned a secondary IP address from the primary ENI. This "warm" ENI enables faster Pod networking. As the pool of secondary IP addresses runs out, the CNI adds another ENI to assign more.
 
@@ -113,7 +113,7 @@ We suggest that you plan your infrastructure by combining these Pods' capacities
 
 When you use EKS Auto Mode to create a cluster, AWS manages the VPC Container Network Interface (CNI) configuration for your cluster. With Amazon EKS Auto Mode, you don’t need to install or upgrade networking add-ons. However, ensure your workloads are compatible with the managed VPC CNI configuration.
 
-### Deploy VPC CNI Managed Add-On
+### Deploy VPC CNI managed add-on
 <a name="_deploy_vpc_cni_managed_add_on"></a>
 
 When you provision a cluster, Amazon EKS installs VPC CNI automatically. Amazon EKS nevertheless supports managed add-ons that enable the cluster to interact with underlying AWS resources such as computing, storage, and networking. We highly recommend that you deploy clusters with managed add-ons including VPC CNI.
@@ -135,7 +135,7 @@ The most frequently used fields such as WARM\_ENI\_TARGET, WARM\_IP\_TARGET, and
 
 We suggest testing the add-on behavior in your non-production clusters for a specific configuration before updating production clusters. Additionally, follow the steps in the EKS user guide for [add-on](https://docs.aws.amazon.com/eks/latest/userguide/eks-add-ons.html) configurations.
 
-#### Migrate to Managed Add-On
+#### Migrate to managed add-on
 <a name="_migrate_to_managed_add_on"></a>
 
 You will manage the version compatibility and update the security patches of self-managed VPC CNI. To update a self-managed add-on, you must use the Kubernetes APIs and instructions outlined in the [EKS user guide](https://docs.aws.amazon.com/eks/latest/userguide/managing-vpc-cni.html#updating-vpc-cni-add-on). We recommend migrating to a managed add-on for existing EKS clusters and highly suggest creating a backup of your current CNI settings prior to migration. To configure managed add-ons, you can utilize the Amazon EKS API, AWS Management Console, or AWS Command Line Interface.
@@ -146,7 +146,7 @@ kubectl apply view-last-applied daemonset aws-node -n kube-system  aws-k8s-cni-o
 
 Amazon EKS will replace the CNI configuration settings if the field is listed as managed with default settings. We caution against modifying the managed fields. The add-on does not reconcile configuration fields such as the *warm* environment variables and CNI modes. The Pods and applications will continue to run while you migrate to a managed CNI.
 
-#### Backup CNI Settings Before Update
+#### Backup CNI settings before update
 <a name="_backup_cni_settings_before_update"></a>
 
 VPC CNI runs on customer data plane (nodes), and hence Amazon EKS does not automatically update the add-on (managed and self-managed) when new versions are released or after you [update your cluster](https://docs.aws.amazon.com/eks/latest/userguide/update-cluster.html) to a new Kubernetes minor version. To update the add-on for an existing cluster, you must trigger an update via update-addon API or clicking update now link in the EKS console for add-ons. If you have deployed self-managed add-on, follow steps mentioned under [updating self-managed VPC CNI add-on.](https://docs.aws.amazon.com/eks/latest/userguide/managing-vpc-cni.html#updating-vpc-cni-add-on) 
@@ -161,7 +161,7 @@ kubectl apply view-last-applied daemonset aws-node -n kube-system  aws-k8s-cni-o
 
 For a self-managed add-on, compare the backup with `releases` on GitHub to see the available versions and familiarize yourself with the changes in the version that you want to update to. We recommend using Helm to manage self-managed add-ons and leverage values files to apply settings. Any update operations involving Daemonset delete will result in application downtime and must be avoided.
 
-### Understand Security Context
+### Understand security context
 <a name="_understand_security_context"></a>
 
 We strongly suggest you to understand the security contexts configured for managing VPC CNI efficiently. Amazon VPC CNI has two components CNI binary and ipamd (aws-node) Daemonset. The CNI runs as a binary on a node and has access to node root file system, also has privileged access as it deals with iptables at the node level. The CNI binary is invoked by the kubelet when Pods gets added or removed.
@@ -183,19 +183,19 @@ The VPC CNI plugin creates and configures a service account called aws-node. By 
 
 It is advised that you [block access instance metadata](https://docs.aws.amazon.com/eks/latest/best-practices/identity-and-access-management.html#_identities_and_credentials_for_eks_pods_recommendations) to minimize the blast radius of security breach.
 
-### Handle Liveness/Readiness Probe failures
+### Handle liveness/readiness probe failures
 <a name="_handle_livenessreadiness_probe_failures"></a>
 
 We advise increasing the liveness and readiness probe timeout values (default `timeoutSeconds: 10`) for EKS 1.20 and later clusters to prevent probe failures from causing your application’s Pod to become stuck in a containerCreating state. This problem has been seen in data-intensive and batch-processing clusters. High CPU use causes aws-node probe health failures, leading to unfulfilled Pod CPU requests. In addition to modifying the probe timeout, ensure that the CPU resource requests (default `CPU: 25m`) for aws-node are correctly configured. We do not suggest updating the settings unless your node is having issues.
 
 We highly encourage you to run sudo `bash /opt/cni/bin/aws-cni-support.sh` on a node while you engage Amazon EKS support. The script will assist in evaluating kubelet logs and memory utilization on the node. Please consider installing SSM Agent on Amazon EKS worker nodes to run the script.
 
-### Configure IPTables Forward Policy on non-EKS Optimized AMI Instances
+### Configure iptables forward policy on non-EKS optimized AMI instances
 <a name="_configure_iptables_forward_policy_on_non_eks_optimized_ami_instances"></a>
 
 If you are using custom AMI, make sure to set iptables forward policy to ACCEPT under [kubelet.service](https://github.com/awslabs/amazon-eks-ami/blob/main/templates/al2023/runtime/rootfs/etc/systemd/system/kubelet.service). Many systems set the iptables forward policy to DROP. You can build custom AMI using [HashiCorp Packer](https://packer.io/intro/why.html) and a build specification with resources and configuration scripts from the [Amazon EKS AMI repository on AWS GitHub](https://github.com/awslabs/amazon-eks-ami). You can update the [kubelet.service](https://github.com/awslabs/amazon-eks-ami/blob/main/templates/al2023/runtime/rootfs/etc/systemd/system/kubelet.service) and follow the instructions specified [here](https://aws.amazon.com/premiumsupport/knowledge-center/eks-custom-linux-ami/) to create a custom AMI.
 
-### Routinely Upgrade CNI Version
+### Routinely upgrade CNI version
 <a name="_routinely_upgrade_cni_version"></a>
 
-The VPC CNI is backward compatible. The latest version works with all Amazon EKS supported Kubernetes versions. Additionally, the VPC CNI is offered as an EKS add-on (see "Deploy VPC CNI Managed Add-On" above). While EKS add-ons orchestrates upgrades of add-ons, it will not automatically upgrade add-ons like the CNI because they run on the data plane. You are responsible for upgrading the VPC CNI add-on following managed and self-managed worker node upgrades.
+The VPC CNI is backward compatible. The latest version works with all Amazon EKS supported Kubernetes versions. Additionally, the VPC CNI is offered as an EKS add-on (see "Deploy VPC CNI managed add-on" above). While EKS add-ons orchestrates upgrades of add-ons, it will not automatically upgrade add-ons like the CNI because they run on the data plane. You are responsible for upgrading the VPC CNI add-on following managed and self-managed worker node upgrades.

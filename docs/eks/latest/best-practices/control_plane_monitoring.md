@@ -1,8 +1,8 @@
 
 
-# Control Plane Monitoring
+# Control plane monitoring
 
-## API Server
+## API server
 <a name="_api_server"></a>
 
 When looking at our API server it’s important to remember that one of its functions is to throttle inbound requests to prevent overloading the control plane. What can seem like a bottleneck at the API server level might actually be protecting it from more serious issues. We need to factor in the pros and cons of increasing the volume of requests moving through the system. To make a determination if the API server values should be increased, here is small sampling of the things we need to be mindful of:
@@ -89,7 +89,7 @@ The dashboard in section can be found at https://github.com/RiskyAdventure/Troub
 ![ETCD duress](https://docs.aws.amazon.com/eks/latest/best-practices/images/scalability/etcd-duress.png)
 
 
-### Control plane vs. Client side issues
+### Control plane vs. client side issues
 <a name="_control_plane_vs_client_side_issues"></a>
 
 In this chart we are looking for the API calls that took the most time to complete for that period. In this case we see a custom resource (CRD) is calling a APPLY function that is the most latent call during the 05:40 time frame.
@@ -99,7 +99,7 @@ In this chart we are looking for the API calls that took the most time to comple
 
 Armed with this data we can use an Ad-Hoc PromQL or a CloudWatch Insights query to pull LIST requests from the audit log during that time frame to see which application this might be.
 
-### Finding the Source with CloudWatch
+### Finding the source with CloudWatch
 <a name="_finding_the_source_with_cloudwatch"></a>
 
 Metrics are best used to find the problem area we want to look at and narrow both the timeframe and the search parameters of the problem. Once we have this data we want to transition to logs for more detailed times and errors. To do this we will turn our logs into metrics using [CloudWatch Logs Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html).
@@ -135,7 +135,7 @@ For more details on this subject please see the following [blog](https://aws.ama
 
 Since the EKS control plane instances are run in separate AWS account we will not be able to scrape those components for metrics (The API server being the exception). However, since we have access to the audit logs for these components, we can turn those logs into metrics to see if any of the sub-systems are causing a scaling bottleneck. Let’s use CloudWatch Logs Insights to see how many unscheduled pods are in the scheduler queue.
 
-### Unscheduled pods in the scheduler log
+### Unscheduled Pods in the scheduler log
 <a name="_unscheduled_pods_in_the_scheduler_log"></a>
 
 If we had access to scrape the scheduler metrics directly on a self managed Kubernetes (such as Kops) we would use the following PromQL to understand the scheduler backlog.
@@ -170,7 +170,7 @@ cloudWatch:
     logRetentionInDays: 10
 ```
 
-## Kube Controller Manager
+## Kube controller manager
 <a name="_kube_controller_manager"></a>
 
 Kube Controller Manager, like all other controllers, has limits on how many operations it can do at once. Let’s review what some of those flags are by looking at a KOPS configuration where we can set these parameters.
@@ -210,7 +210,7 @@ spec:
 
 In systems where we can’t get access to the metrics, we can again look at the logs to detect contention. If we wanted to see the number of requests being being processed on a per controller or an aggregate level we would use the following CloudWatch Logs Insights Query.
 
-### Total Volume Processed by the KCM
+### Total volume processed by the KCM
 <a name="_total_volume_processed_by_the_kcm"></a>
 
 ```
@@ -241,7 +241,7 @@ fields @timestamp, @logStream, @message
 
 The key takeaway here is when looking into scalability issues, to look at every step in the path (API, scheduler, KCM, etcd) before moving to the detailed troubleshooting phase. Often in production you will find that it takes adjustments to more than one part of Kubernetes to allow the system to work at its most performant. It’s easy to inadvertently troubleshoot what is just a symptom (such as a node timeout) of a much larger bottle neck.
 
-## ETCD
+## etcd
 <a name="_etcd"></a>
 
 etcd uses a memory mapped file to store key value pairs efficiently. There is a protection mechanism to set the size of this memory space available set commonly at the 2, 4, and 8GB limits. Fewer objects in the database means less clean up etcd needs to do when objects are updated and older versions needs to be cleaned out. This process of cleaning old versions of an object out is referred to as compaction. After a number of compaction operations, there is a subsequent process that recovers usable space space called defragging that happens above a certain threshold or on a fixed schedule of time.

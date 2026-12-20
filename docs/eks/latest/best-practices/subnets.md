@@ -1,6 +1,6 @@
 
 
-# VPC and Subnet Considerations
+# VPC and subnet considerations
 
 **Tip**  
  [Explore](https://awsworkshop.io/eks?trk=4a9b4147-2490-4c63-bc9f-f8a84b122c8c&sc_channel=el) best practices through Amazon EKS workshops.
@@ -14,7 +14,7 @@ Refer to [Cluster VPC considerations](https://docs.aws.amazon.com/eks/latest/use
 ## Overview
 <a name="_overview"></a>
 
-### EKS Cluster Architecture
+### EKS cluster architecture
 <a name="_eks_cluster_architecture"></a>
 
 An EKS cluster consists of two VPCs:
@@ -32,24 +32,24 @@ As the node starts, the EKS bootstrap script is executed and Kubernetes node con
 
 To register a node, Kubelet contacts the Kubernetes cluster endpoint. It establishes a connection with either the public endpoint outside of the VPC or the private endpoint within the VPC. Kubelet receives API instructions and provides status updates and heartbeats to the endpoint on a regular basis.
 
-### EKS Control Plane Communication
+### EKS control plane communication
 <a name="_eks_control_plane_communication"></a>
 
 EKS has two ways to control access to the [cluster endpoint](https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html). Endpoint access control lets you choose whether the endpoint can be reached from the public internet or only through your VPC. You can turn on the public endpoint (which is the default), the private endpoint, or both at once.
 
 The configuration of the cluster API endpoint determines the path that nodes take to communicate to the control plane. Note that these endpoint settings can be changed at any time through the EKS console or API.
 
-#### Public Endpoint
+#### Public endpoint
 <a name="_public_endpoint"></a>
 
 This is the default behavior for new Amazon EKS clusters. When only the public endpoint for the cluster is enabled, Kubernetes API requests that originate from within your cluster’s VPC (such as worker node to control plane communication) leave the VPC, but not Amazon’s network. In order for nodes to connect to the control plane, they must have a public IP address and a route to an internet gateway or a route to a NAT gateway where they can use the public IP address of the NAT gateway.
 
-#### Public and Private Endpoint
+#### Public and private endpoint
 <a name="_public_and_private_endpoint"></a>
 
 When both the public and private endpoints are enabled, Kubernetes API requests from within the VPC communicate to the control plane via the X-ENIs within your VPC. Your cluster API server is accessible from the internet.
 
-#### Private Endpoint
+#### Private endpoint
 <a name="_private_endpoint"></a>
 
 There is no public access to your API server from the internet when only private endpoint is enabled. All traffic to your cluster API server must come from within your cluster’s VPC or a connected network. The nodes communicate to API server via X-ENIs within your VPC. Note that cluster management tools must have access to the private endpoint. Learn more about [how to connect to a private Amazon EKS cluster endpoint from outside the Amazon VPC.](https://aws.amazon.com/premiumsupport/knowledge-center/eks-private-cluster-endpoint-vpc/) 
@@ -75,7 +75,7 @@ The traffic that originates somewhere else and reaches your nodes is called *ing
 
 In the IPv6 world, every address is internet routable. The IPv6 addresses associated with the nodes and pods are public. Private subnets are supported by implementing an [egress-only internet gateways (EIGW)](https://docs.aws.amazon.com/vpc/latest/userguide/egress-only-internet-gateway.html) in a VPC, allowing outbound traffic while blocking all incoming traffic. Best practices for implementing IPv6 subnets can be found in the [VPC user guide](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_Scenario2.html).
 
-### You can configure VPC and Subnets in three different ways:
+### You can configure VPC and subnets in three different ways:
 <a name="_you_can_configure_vpc_and_subnets_in_three_different_ways"></a>
 
 #### Using only public subnets
@@ -120,7 +120,7 @@ You can deploy Amazon EKS clusters, managed node groups and other supporting AWS
 ![Deploying Amazon EKS in VPC Shared Subnets across AWS Accounts.](https://docs.aws.amazon.com/eks/latest/best-practices/images/networking/subnet_eks-shared-subnets.png)
 
 
-#### Considerations when using Shared Subnets
+#### Considerations when using shared subnets
 <a name="_considerations_when_using_shared_subnets"></a>
 + Amazon EKS clusters and worker nodes can be created within shared subnets that are all part of the same VPC. Amazon EKS does not support the creation of clusters across multiple VPCs.
 + Amazon EKS uses AWS VPC Security Groups (SGs) to control the traffic between the Kubernetes control plane and the cluster’s worker nodes. Security groups are also used to control the traffic between worker nodes, and other VPC resources, and external IP addresses. You must create these security groups in the application/participant account. Ensure that the security groups you intend to use for your pods are also located in the participant account. You can configure the inbound and outbound rules within your security groups to permit the necessary traffic to and from security groups located in the Central VPC account.
@@ -128,10 +128,10 @@ You can deploy Amazon EKS clusters, managed node groups and other supporting AWS
 + You can follow following approaches to allow cross Account access to AWS resources like Amazon S3 buckets, Dynamodb tables, etc., from k8s pods:
   +  **Resource based policy approach**: If the AWS service supports resource policies, you can add appropriate resource based policy to allow cross account access to IAM Roles assigned to the kubernetes pods. In this scenario, OIDC provider, IAM Roles, and permission policies exist in the application account. To find AWS Services that support Resource based policies, refer [AWS services that work with IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_aws-services-that-work-with-iam.html) and look for the services that have Yes in the Resource Based column.
   +  **OIDC Provider approach**: IAM resources like OIDC Provider, IAM Roles, Permission, and Trust policies will be created in other participant AWS Account where the resources exists. These roles will be assigned to Kubernetes pods in application account, so that they can access cross account resources. Refer [Cross account IAM roles for Kubernetes service accounts](https://aws.amazon.com/blogs/containers/cross-account-iam-roles-for-kubernetes-service-accounts/) blog for a complete walkthrough of this approach.
-+ You can deploy the Amazon Elastic Loadbalancer (ELB) resources (ALB or NLB) to route traffic to k8s pods either in application or central networking accounts. Refer to [Expose Amazon EKS Pods Through Cross-Account Load Balancer](https://aws.amazon.com/blogs/containers/expose-amazon-eks-pods-through-cross-account-load-balancer/) walkthrough for detailed instructions on deploying the ELB resources in central networking account. This option offers enhanced flexibility, as it grants the Central Networking account full control over the security configuration of the Load Balancer resources.
++ You can deploy the Amazon Elastic Load Balancer (ELB) resources (ALB or NLB) to route traffic to k8s pods either in application or central networking accounts. Refer to [Expose Amazon EKS Pods Through Cross-Account Load Balancer](https://aws.amazon.com/blogs/containers/expose-amazon-eks-pods-through-cross-account-load-balancer/) walkthrough for detailed instructions on deploying the ELB resources in central networking account. This option offers enhanced flexibility, as it grants the Central Networking account full control over the security configuration of the Load Balancer resources.
 + When using `custom networking feature` of Amazon VPC CNI, you need to use the Availability Zone (AZ) ID mappings listed in the central networking account to create each `ENIConfig`. This is due to random mapping of physical AZs to the AZ names in each AWS account.
 
-### Security Groups
+### Security groups
 <a name="_security_groups"></a>
 
 A [*security group*](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_SecurityGroups.html) controls the traffic that is allowed to reach and leave the resources that it is associated with. Amazon EKS uses security groups to manage the communication between the [control plane and nodes](https://docs.aws.amazon.com/eks/latest/userguide/sec-group-reqs.html). When you create a cluster, Amazon EKS creates a security group that’s named `eks-cluster-sg-my-cluster-uniqueID`. EKS associates these security groups to the managed ENIs and the nodes. The default rules allow all traffic to flow freely between your cluster and nodes, and allows all outbound traffic to any destination.
@@ -141,7 +141,7 @@ When you create a cluster, you can specify your own security groups. Please see 
 ## Recommendations
 <a name="_recommendations"></a>
 
-### Consider Multi-AZ Deployment
+### Consider Multi-AZ deployment
 <a name="_consider_multi_az_deployment"></a>
 
 AWS Regions provide multiple physically separated and isolated Availability Zones (AZ), which are connected with low-latency, high-throughput, and highly redundant networking. With Availability Zones, you can design and operate applications that automatically fail over between Availability Zones without interruption. Amazon EKS strongly recommends deploying EKS clusters to multiple availability zones. Please consider specifying subnets in at least two availability zones when you create the cluster.
@@ -150,9 +150,9 @@ Kubelet running on nodes automatically adds labels to the node object such as [`
 
 You can define the subnets or availability zones when you create nodes. The nodes are placed in cluster subnets if no subnets are configured. EKS support for managed node groups automatically spreads the nodes across multiple availability zones on available capacity. [Karpenter](https://karpenter.sh/) will honor the AZ spread placement by scaling nodes to specified AZs if workloads define topology spread limits.
 
-AWS Elastic Load Balancers are managed by the AWS Load Balancer Controller for a Kubernetes cluster. It provisions an Application Load Balancer (ALB) for Kubernetes ingress resources and a Network Load Balancer (NLB) for Kubernetes services of type Loadbalancer. The Elastic Load Balancer controller uses [tags](https://aws.amazon.com/premiumsupport/knowledge-center/eks-vpc-subnet-discovery/) to discover the subnets. ELB controller requires a minimum of two availability zones (AZs) to provision ingress resource successfully. Consider setting subnets in at least two AZs to take advantage of geographic redundancy’s safety and reliability.
+AWS Elastic Load Balancers are managed by the AWS Load Balancer Controller for a Kubernetes cluster. It provisions an Application Load Balancer (ALB) for Kubernetes ingress resources and a Network Load Balancer (NLB) for Kubernetes services of type LoadBalancer. The Elastic Load Balancer controller uses [tags](https://aws.amazon.com/premiumsupport/knowledge-center/eks-vpc-subnet-discovery/) to discover the subnets. ELB controller requires a minimum of two availability zones (AZs) to provision ingress resource successfully. Consider setting subnets in at least two AZs to take advantage of geographic redundancy’s safety and reliability.
 
-### Deploy Nodes to Private Subnets
+### Deploy nodes to private subnets
 <a name="_deploy_nodes_to_private_subnets"></a>
 
 A VPC including both private and public subnets is the ideal method for deploying Kubernetes workloads on EKS. Consider setting a minimum of two public subnets and two private subnets in two distinct availability zones. The related route table of a public subnet contains a route to an internet gateway . Pods are able to interact with the Internet via a NAT gateway. Private subnets are supported by [egress-only internet gateways](https://docs.aws.amazon.com/vpc/latest/userguide/egress-only-internet-gateway.html) in the IPv6 environment (EIGW).
@@ -161,14 +161,14 @@ Instantiating nodes in private subnets offers maximal control over traffic to th
 
 Consider private only mode if you demand strict security and network isolation. In this configuration, three private subnets are deployed in distinct Availability Zones within the AWS Region’s VPC. The resources deployed to the subnets cannot access the internet, nor can the internet access the resources in the subnets. In order for your Kubernetes application to access other AWS services, you must configure PrivateLink interfaces and/or gateway endpoints. You may setup internal load balancers to redirect traffic to Pods using AWS Load Balancer Controller. The private subnets must be tagged (`kubernetes.io/role/internal-elb: 1`) for the controller to provision load balancers. For nodes to register with the cluster, the cluster endpoint must be set to private mode. Please visit [private cluster guide](https://docs.aws.amazon.com/eks/latest/userguide/private-clusters.html) for complete requirements and considerations.
 
-### Consider Public and Private Mode for Cluster Endpoint
+### Consider public and private mode for cluster endpoint
 <a name="_consider_public_and_private_mode_for_cluster_endpoint"></a>
 
 Amazon EKS offers public-only, public-and-private, and private-only cluster endpoint modes. The default mode is public-only, however we recommend configuring cluster endpoint in public and private mode. This option allows Kubernetes API calls within your cluster’s VPC (such as node-to-control-plane communication) to utilize the private VPC endpoint and traffic to remain within your cluster’s VPC. Your cluster API server, on the other hand, can be reached from the internet. However, we strongly recommend limiting the CIDR blocks that can use the public endpoint. [Learn how to configure public and private endpoint access, including limiting CIDR blocks.](https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html#modify-endpoint-access) 
 
 We suggest a private-only endpoint when you need security and network isolation. We recommend using either of the options listed in the [EKS user guide](https://docs.aws.amazon.com/eks/latest/userguide/cluster-endpoint.html#private-access) to connect to an API server privately.
 
-### Configure Security Groups Carefully
+### Configure security groups carefully
 <a name="_configure_security_groups_carefully"></a>
 
 Amazon EKS supports using custom security groups. Any custom security groups must allow communication between nodes and the Kubernetes control plane. Please check [port requirements](https://docs.aws.amazon.com/eks/latest/userguide/sec-group-reqs.html) and configure rules manually when your organization doesn’t allow for open communication.
@@ -177,7 +177,7 @@ EKS applies the custom security groups that you provide during cluster creation 
 
 We strongly recommend creating a security group to allow all inter-node communication traffic. During the bootstrap process, nodes require outbound Internet connectivity to access the cluster endpoint. Evaluate outward access requirements, such as on-premise connection and container registry access, and set rules appropriately. Before putting changes into production, we strongly suggest that you check connections carefully in your development environment.
 
-### Deploy NAT Gateways in each Availability Zone
+### Deploy NAT gateways in each Availability Zone
 <a name="_deploy_nat_gateways_in_each_availability_zone"></a>
 
 If you deploy nodes in private subnets (IPv4 and IPv6), consider creating a NAT Gateway in each Availability Zone (AZ) to ensure zone-independent architecture and reduce cross AZ expenditures. Each NAT gateway in an AZ is implemented with redundancy.

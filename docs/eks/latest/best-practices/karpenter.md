@@ -86,7 +86,7 @@ The following example shows how to avoid provisioning large Graviton instances.
   - c6g.16xlarge
 ```
 
-### Enable Interruption Handling when using Spot
+### Enable interruption handling when using Spot
 <a name="_enable_interruption_handling_when_using_spot"></a>
 
 Karpenter supports [native interruption handling](https://karpenter.sh/docs/concepts/disruption/#interruption) and can handle involuntary interruption events like Spot Instance interruptions, scheduled maintenance events, instance termination/stopping events that could disrupt your workloads. When Karpenter detects such events for nodes, it automatically taints, drains and terminates the affected nodes ahead of time to start graceful cleanup of workloads before disruption. For Spot interruptions with 2 minute notice, Karpenter quickly starts a new node so pods can be moved before the instance is reclaimed. To enable interruption handling, you configure the `--interruption-queue` CLI argument with the name of the SQS queue provisioned for this purpose. It is not advised to use Karpenter interruption handling alongside Node Termination Handler as explained [here](https://karpenter.sh/docs/faq/#interruption-handling).
@@ -266,7 +266,7 @@ spec:
 
 You can use timers on provisioned nodes to set when to delete nodes that are devoid of workload pods or have reached an expiration time. Node expiry can be used as a means of upgrading, so that nodes are retired and replaced with updated versions. See [Expiration](https://karpenter.sh/docs/concepts/disruption/) in the Karpenter documentation for information on using `spec.template.spec` to configure node expiry.
 
-### Avoid overly constraining the Instance Types that Karpenter can provision, especially when utilizing Spot
+### Avoid overly constraining the instance types that Karpenter can provision, especially when utilizing Spot
 <a name="_avoid_overly_constraining_the_instance_types_that_karpenter_can_provision_especially_when_utilizing_spot"></a>
 
 When using Spot, Karpenter uses the [Price Capacity Optimized](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-fleet-allocation-strategy.html) allocation strategy to provision EC2 instances. This strategy instructs EC2 to provision instances from the deepest pools for the number of instances that you are launching and have the lowest risk of interruption. EC2 Fleet then requests Spot instances from the lowest priced of these pools. The more instance types you allow Karpenter to utilize, the better EC2 can optimize your spot instance’s runtime. By default, Karpenter will use all Instance Types EC2 offers in the region and availability zones your cluster is deployed in. Karpenter intelligently chooses from the set of all instance types based on pending pods to make sure your pods are scheduled onto appropriately sized and equipped instances. For example, if your pod does not require a GPU, Karpenter will not schedule your pod to an EC2 instance type supporting a GPU. When you’re unsure about which instance types to use, you can run the Amazon [ec2-instance-selector](https://github.com/aws/amazon-ec2-instance-selector) to generate a list of instance types that match your compute requirements. For example, the CLI takes memory vCPU, architecture, and region as input parameters and provides you with a list of EC2 instances that satisfy those constraints.
@@ -295,7 +295,7 @@ The following best practices relate to deploying pods In a cluster using Karpent
 
 If you need to run highly available applications, follow general EKS best practice [recommendations](https://docs.aws.amazon.com/eks/latest/best-practices/application.html#_recommendations). See [Topology Spread](https://karpenter.sh/docs/concepts/scheduling/#topology-spread) in Karpenter documentation for details on how to spread pods across nodes and zones. Use [Disruption Budgets](https://karpenter.sh/docs/troubleshooting/#disruption-budgets) to set the minimum available pods that need to be maintained, in case there are attempts to evict or delete pods.
 
-### Use layered Constraints to constrain the compute features available from your cloud provider
+### Use layered constraints to constrain the compute features available from your cloud provider
 <a name="_use_layered_constraints_to_constrain_the_compute_features_available_from_your_cloud_provider"></a>
 
 Karpenter’s model of layered constraints allows you to create a complex set of NodePool and pod deployment constraints to get the best possible matches for pod scheduling. Examples of constraints that a pod spec can request include the following:
@@ -370,7 +370,7 @@ This will ensure that DNS queries are not directed to a CoreDNS Pod that is not 
 
 As Karpenter takes an application-first approach to provision compute capacity for to the Kubernetes data plane, there are common workload scenarios that you might be wondering how to configure them properly. [Karpenter Blueprints](https://github.com/aws-samples/karpenter-blueprints) is a repository that includes a list of common workload scenarios following the best practices described here. You’ll have all the resources you need to even create an EKS cluster with Karpenter configured, and test each of the blueprints included in the repository. You can combine different blueprints to finally create the one you need for your workload(s).
 
-## Additional Resources
+## Additional resources
 <a name="_additional_resources"></a>
 +  [Karpenter Immersion Day Workshop](https://catalog.workshops.aws/karpenter/en-US) 
 +  [Karpenter Cost Optimization Workshop](https://ec2spotworkshops.com/karpenter.html) 

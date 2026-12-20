@@ -1,6 +1,6 @@
 
 
-# Cost Optimization - Networking
+# Cost optimization - networking
 
 Architecting systems for high availability (HA) is a best practice in order to accomplish resilience and fault-tolerance. In practice, this means spreading your workloads and the underlying infrastructure across multiple Availability Zones (AZs) in a given AWS Region. Ensuring these characteristics are in place for your Amazon EKS environment will enhance the overall reliability of your system. In conjunction with this, your EKS environments will likely also be composed of a variety of constructs (i.e. VPCs), components (i.e. ELBs), and integrations (i.e. ECR and other container registries).
 
@@ -8,12 +8,12 @@ The combination of highly available systems and other use-case specific componen
 
 The practices detailed below will help you design and optimize your EKS environments in order to achieve cost-effectiveness for different domains and use cases.
 
-## Pod to Pod Communication
+## Pod to Pod communication
 <a name="_pod_to_pod_communication"></a>
 
 Depending on your setup, network communication and data transfer between Pods can have a significant impact on the overall cost of running Amazon EKS workloads. This section will cover different concepts and approaches to mitigating the costs tied to inter-pod communication, while considering highly available (HA) architectures, application performance and resilience.
 
-### Restricting Traffic to an Availability Zone
+### Restricting traffic to an Availability Zone
 <a name="_restricting_traffic_to_an_availability_zone"></a>
 
 The Kubernetes project early on began developing topology-aware constructs including labels like kubernetes.io/hostname, topology.kubernetes.io/region, and topology.kubernetes.io/zone assigned to nodes to enable features such as workload distribution across failure domains and topology-aware volume provisioners. Having graduated in Kubernetes 1.17, the labels were also leveraged to enable topology-aware routing capabilities for Pod to Pod communication.
@@ -231,7 +231,7 @@ image: nginx
 imagePullPolicy: IfNotPresent
 ```
 
-### Restricting Traffic to a Node
+### Restricting traffic to a node
 <a name="_restricting_traffic_to_a_node"></a>
 
 There are cases where restricting traffic at a zonal level isn’t sufficient. Apart from reducing costs, you may have the added requirement of reducing network latency between certain applications that have frequent inter-communication. In order to achieve optimal network performance and reduce costs, you need a way to restrict traffic to a specific node. For example, Microservice A should always talk to Microservice B on Node 1, even in highly available (HA) setups. Having Microservice A on Node 1 talk to Microservice B on Node 2 may have a negative impact on the desired performance for applications of this nature, especially if Node 2 is in a separate AZ altogether.
@@ -340,7 +340,7 @@ metadata:
             topologyKey: "kubernetes.io/hostname"
 ```
 
-## Load Balancer to Pod Communication
+## Load balancer to Pod communication
 <a name="_load_balancer_to_pod_communication"></a>
 
 EKS workloads are typically fronted by a load balancer that distributes traffic to the relevant Pods in your EKS cluster. Your architecture may comprise internal and/or external facing load balancers. Depending on your architecture and network traffic configurations, the communication between load balancers and Pods can contribute a significant amount to data transfer charges.
@@ -364,7 +364,7 @@ The diagram below depicts network paths for traffic flowing from the load balanc
 ![IP mode](https://docs.aws.amazon.com/eks/latest/best-practices/images/ip_mode.png)
 
 
-## Data Transfer from Container Registry
+## Data transfer from container registry
 <a name="_data_transfer_from_container_registry"></a>
 
 ### Amazon ECR
@@ -378,12 +378,12 @@ You can further reduce data transfer costs associated with pulling images from E
 
 If you’re running workloads with especially large images, you can build your own custom Amazon Machine Images (AMIs) with pre-cached container images. This can reduce the initial image pull time and potential data transfer costs from a container registry to the EKS worker nodes.
 
-## Data Transfer to Internet & AWS Services
+## Data transfer to internet & AWS services
 <a name="_data_transfer_to_internet_aws_services"></a>
 
 It’s a common practice to integrate Kubernetes workloads with other AWS services or third-party tools and platforms via the Internet. The underlying network infrastructure used to route traffic to and from the relevant destination can impact the costs incurred in the data transfer process.
 
-### Using NAT Gateways
+### Using NAT gateways
 <a name="_using_nat_gateways"></a>
 
 NAT Gateways are network components that perform network address translation (NAT). The diagram below depicts Pods in an EKS cluster communicating with other AWS services (Amazon ECR, DynamoDB, and S3), and third-party platforms. In this example, the Pods are running in private subnets in separate AZs. To send and receive traffic from the Internet, a NAT Gateway is deployed to the public subnet of one AZ, allowing any resources with private IP addresses to share a single public IP address to access the Internet. This NAT Gateway in turn communicates with the Internet Gateway component, allowing for packets to be sent to their final destination.
@@ -398,7 +398,7 @@ This recommended approach is depicted in the diagram below.
 ![Recommended approach](https://docs.aws.amazon.com/eks/latest/best-practices/images/recommended_approach.png)
 
 
-### Using VPC Endpoints
+### Using VPC endpoints
 <a name="_using_vpc_endpoints"></a>
 
 To further reduce costs in such architectures, *you should use [VPC Endpoints](https://docs.aws.amazon.com/whitepapers/latest/aws-privatelink/what-are-vpc-endpoints.html) to establish connectivity between your workloads and AWS services*. VPC Endpoints allow you to access AWS services from within a VPC without data/network packets traversing the Internet. All traffic is internal and stays within the AWS network. There are two types of VPC Endpoints: Interface VPC Endpoints ([supported by many AWS services](https://docs.aws.amazon.com/vpc/latest/privatelink/aws-services-privatelink-support.html)) and Gateway VPC Endpoints (only supported by S3 and DynamoDB).
@@ -416,7 +416,7 @@ The diagram below shows Pods communicating with AWS services via VPC Endpoints.
 ![VPC Endpoints](https://docs.aws.amazon.com/eks/latest/best-practices/images/vpc_endpoints.png)
 
 
-## Data Transfer between VPCs
+## Data transfer between VPCs
 <a name="_data_transfer_between_vpcs"></a>
 
 In some cases, you may have workloads in distinct VPCs (within the same AWS region) that need to communicate with each other. This can be accomplished by allowing traffic to traverse the public internet through Internet Gateways attached to the respective VPCs. Such communication can be enabled by deploying infrastructure components like EC2 instances, NAT Gateways or NAT instances in public subnets. However, a setup including these components will incur charges for processing/transferring data in and out of the VPCs. If the traffic to and from the separate VPCs is moving across AZs, then there will be an additional charge in the transfer of data. The diagram below depicts a setup that uses NAT Gateways and Internet Gateways to establish communication between workloads in different VPCs.
@@ -424,7 +424,7 @@ In some cases, you may have workloads in distinct VPCs (within the same AWS regi
 ![Between VPCs](https://docs.aws.amazon.com/eks/latest/best-practices/images/between_vpcs.png)
 
 
-### VPC Peering Connections
+### VPC peering connections
 <a name="_vpc_peering_connections"></a>
 
 To reduce costs for such use cases, you can make use of [VPC Peering](https://docs.aws.amazon.com/vpc/latest/peering/what-is-vpc-peering.html). With a VPC Peering connection, there are no data transfer charges for network traffic that stays within the same AZ. If traffic crosses AZs, there will be a cost incurred. Nonetheless, the VPC Peering approach is recommended for cost-effective communication between workloads in separate VPCs within the same AWS region. However, it’s important to note that VPC peering is primarily effective for 1:1 VPC connectivity because it doesn’t allow for transitive networking.
@@ -434,7 +434,7 @@ The diagram below is a high-level representation of workloads communication via 
 ![Peering](https://docs.aws.amazon.com/eks/latest/best-practices/images/peering.png)
 
 
-### Transitive Networking Connections
+### Transitive networking connections
 <a name="_transitive_networking_connections"></a>
 
 As pointed out in the previous section, VPC Peering connections do not allow for transitive networking connectivity. If you want to connect 3 or more VPCs with transitive networking requirements, then you should use a [Transit Gateway](https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html) (TGW). This will enable you to overcome the limits of VPC Peering or any operational overhead associated with having multiple VPC Peering connections between multiple VPCs. You are [billed on an hourly basis](https://aws.amazon.com/transit-gateway/pricing/) and for data sent to the TGW. *There is no destination cost associated with inter-AZ traffic that flows through the TGW.* 
@@ -444,12 +444,12 @@ The diagram below shows inter-AZ traffic flowing through a TGW between workloads
 ![Transitive](https://docs.aws.amazon.com/eks/latest/best-practices/images/transititive.png)
 
 
-## Using a Service Mesh
+## Using a service mesh
 <a name="_using_a_service_mesh"></a>
 
 Service meshes offer powerful networking capabilities that can be used to reduce network related costs in your EKS cluster environments. However, you should carefully consider the operational tasks and complexity that a service mesh will introduce to your environment if you adopt one.
 
-### Restricting Traffic to Availability Zones
+### Restricting traffic to Availability Zones
 <a name="_restricting_traffic_to_availability_zones"></a>
 
  **Using Istio’s Locality Weighted Distribution** 
@@ -597,7 +597,7 @@ When the `graphql` and `orders` replicas don’t co-exist on the same node (`ip-
 
  ![After](https://docs.aws.amazon.com/eks/latest/best-practices/images/after.png) ![After results](https://docs.aws.amazon.com/eks/latest/best-practices/images/after-results.png) 
 
-## Additional Resources
+## Additional resources
 <a name="_additional_resources"></a>
 +  [Addressing latency and data transfer costs on EKS using Istio](https://aws.amazon.com/blogs/containers/addressing-latency-and-data-transfer-costs-on-eks-using-istio/) 
 +  [Exploring the effect of Topology Aware Hints on network traffic in Amazon Elastic Kubernetes Service](https://aws.amazon.com/blogs/containers/exploring-the-effect-of-topology-aware-hints-on-network-traffic-in-amazon-elastic-kubernetes-service/) 

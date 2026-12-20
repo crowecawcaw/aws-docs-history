@@ -10,7 +10,7 @@ Effective access management is crucial for maintaining the security and integrit
 **Note**  
 ConfigMap-based access management (aws-auth ConfigMap) is deprecated and replaced by Cluster Access Management (CAM) API. For new EKS clusters, implement CAM API to manage cluster access. For existing clusters using aws-auth ConfigMap, migrate to using CAM API.
 
-## Option 1: AWS IAM Identity Center with Cluster Access Management (CAM) API
+## Option 1: AWS IAM Identity Center with cluster access management (CAM) API
 <a name="_option_1_aws_iam_identity_center_with_cluster_access_management_cam_api"></a>
 + Centralized user and permission management
 + Integration with existing identity providers (e.g. Microsoft AD,Okta, PingId and more)
@@ -60,7 +60,7 @@ ConfigMap-based access management (aws-auth ConfigMap) is deprecated and replace
 
 1. Limited support for fine-grained permissions at the Kubernetes resource level. Additional configuration is required for custom Kubernetes RBAC roles. Along with Kubernetes-native RBAC, consider using Kyverno for advanced permissions management in EKS clusters.
 
-## Option 2: AWS IAM Users/Roles mapped to Kubernetes groups
+## Option 2: AWS IAM users/roles mapped to Kubernetes groups
 <a name="_option_2_aws_iam_usersroles_mapped_to_kubernetes_groups"></a>
 
 ### Pros:
@@ -97,7 +97,7 @@ ConfigMap-based access management (aws-auth ConfigMap) is deprecated and replace
 
 1. No built-in single sign-on capabilities
 
-## Option 3: OIDC Providers
+## Option 3: OIDC providers
 <a name="_option_3_oidc_providers"></a>
 
 ### Pros:
@@ -116,7 +116,7 @@ ConfigMap-based access management (aws-auth ConfigMap) is deprecated and replace
 
 1. Dependency on external identity provider
 
-### Best Practices:
+### Best practices:
 <a name="_best_practices_3"></a>
 
 1. Carefully configure the OIDC provider to ensure secure token validation.

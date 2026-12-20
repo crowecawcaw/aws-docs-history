@@ -88,7 +88,7 @@ This will prevents a Cluster Autoscaler running in one cluster from modifying no
 }
 ```
 
-### Configuring your Node Groups
+### Configuring your node groups
 <a name="_configuring_your_node_groups"></a>
 
 Effective autoscaling starts with correctly configuring a set of Node Groups for your cluster. Selecting the right set of Node Groups is key to maximizing availability and reducing cost across your workloads. AWS implements Node Groups using EC2 Auto Scaling Groups, which are flexible to a large number of use cases. However, the Cluster Autoscaler makes some assumptions about your Node Groups. Keeping your EC2 Auto Scaling Group configurations consistent with these assumptions will minimize undesired behavior.
@@ -105,7 +105,7 @@ Ensure that:
 **Note**  
 We recommend using [EKS Managed Node Groups](https://docs.aws.amazon.com/eks/latest/userguide/managed-node-groups.html). Managed Node Groups come with powerful management features, including features for Cluster Autoscaler like automatic EC2 Auto Scaling Group discovery and graceful node termination.
 
-## Optimizing for Performance and Scalability
+## Optimizing for performance and scalability
 <a name="_optimizing_for_performance_and_scalability"></a>
 
 Understanding the autoscaling algorithm’s runtime complexity will help you tune the Cluster Autoscaler to continue operating smoothly in large clusters with greater than [1,000 nodes](https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/proposals/scalability_tests.md).
@@ -114,12 +114,12 @@ The primary knobs for tuning scalability of the Cluster Autoscaler are the resou
 
 The Cluster Autoscaler loads the entire cluster’s state into memory, including Pods, Nodes, and Node Groups. On each scan interval, the algorithm identifies unschedulable pods and simulates scheduling for each Node Group. Tuning these factors come with different tradeoffs which should be carefully considered for your use case.
 
-### Vertically Autoscaling the Cluster Autoscaler
+### Vertically autoscaling the Cluster Autoscaler
 <a name="_vertically_autoscaling_the_cluster_autoscaler"></a>
 
 The simplest way to scale the Cluster Autoscaler to larger clusters is to increase the resource requests for its deployment. Both memory and CPU should be increased for large clusters, though this varies significantly with cluster size. The autoscaling algorithm stores all pods and nodes in memory, which can result in a memory footprint larger than a gigabyte in some cases. Increasing resources is typically done manually. If you find that constant resource tuning is creating an operational burden, consider using the [Addon Resizer](https://github.com/kubernetes/autoscaler/tree/master/addon-resizer) or [Vertical Pod Autoscaler](https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler).
 
-### Reducing the number of Node Groups
+### Reducing the number of node groups
 <a name="_reducing_the_number_of_node_groups"></a>
 
 Minimizing the number of node groups is one way to ensure that the Cluster Autoscaler will continue to perform well on large clusters. This may be challenging for some organizations who structure their node groups per team or per application. While this is fully supported by the Kubernetes API, this is considered to be a Cluster Autoscaler anti-pattern with repercussions for scalability. There are many reasons to use multiple node groups (e.g. Spot or GPUs), but in many cases there are alternative designs that achieve the same effect while using a small number of groups.
@@ -132,14 +132,14 @@ Ensure that:
 + NodeTaints or NodeSelectors are used to schedule pods as the exception, not as the rule.
 + Regional resources are defined as a single EC2 Auto Scaling Group with multiple Availability Zones.
 
-### Reducing the Scan Interval
+### Reducing the scan interval
 <a name="_reducing_the_scan_interval"></a>
 
 A low scan interval (e.g. 10 seconds) will ensure that the Cluster Autoscaler responds as quickly as possible when pods become unschedulable. However, each scan results in many API calls to the Kubernetes API and EC2 Auto Scaling Group or EKS Managed Node Group APIs. These API calls can result in rate limiting or even service unavailability for your Kubernetes Control Plane.
 
 The default scan interval is 10 seconds, but on AWS, launching a node takes significantly longer to launch a new instance. This means that it’s possible to increase the interval without significantly increasing overall scale up time. For example, if it takes 2 minutes to launch a node, changing the interval to 1 minute will result a tradeoff of 6x reduced API calls for 38% slower scale ups.
 
-### Sharding Across Node Groups
+### Sharding across node groups
 <a name="_sharding_across_node_groups"></a>
 
 The Cluster Autoscaler can be configured to operate on a specific set of Node Groups. Using this functionality, it’s possible to deploy multiple instances of the Cluster Autoscaler, each configured to operate on a different set of Node Groups. This strategy enables you use arbitrarily large numbers of Node Groups, trading cost for scalability. We only recommend using this as a last resort for improving performance.
@@ -172,7 +172,7 @@ Ensure that:
 + Each shard is configured to point to a unique set of EC2 Auto Scaling Groups
 + Each shard is deployed to a separate namespace to avoid leader election conflicts
 
-## Optimizing for Cost and Availability
+## Optimizing for cost and availability
 <a name="_optimizing_for_cost_and_availability"></a>
 
 ### Spot Instances
@@ -221,7 +221,7 @@ There are other less obvious benefits to overprovisioning. Without overprovision
 
 The amount of overprovisioned capacity is a careful business decision for your organization. At its core, it’s a tradeoff between performance and cost. One way to make this decision is to determine your average scale up frequency and divide it by the amount of time it takes to scale up a new node. For example, if on average you require a new node every 30 seconds and EC2 takes 30 seconds to provision a new node, a single node of overprovisioning will ensure that there’s always an extra node available, reducing scheduling latency by 30 seconds at the cost of a single additional EC2 Instance. To improve zonal scheduling decisions, overprovision a number of nodes equal to the number of availability zones in your EC2 Auto Scaling Group to ensure that the scheduler can select the best zone for incoming pods.
 
-### Prevent Scale Down Eviction
+### Prevent scale down eviction
 <a name="_prevent_scale_down_eviction"></a>
 
 Some workloads are expensive to evict. Big data analysis, machine learning tasks, and test runners will eventually complete, but must be restarted if interrupted. The Cluster Autoscaler will attempt to scale down any node under the scale-down-utilization-threshold, which will interrupt any remaining pods on the node. This can be prevented by ensuring that pods that are expensive to evict are protected by a label recognized by the Cluster Autoscaler.
@@ -229,10 +229,10 @@ Some workloads are expensive to evict. Big data analysis, machine learning tasks
 Ensure that:
 + Expensive to evict pods have the annotation `cluster-autoscaler.kubernetes.io/safe-to-evict=false` 
 
-## Advanced Use Cases
+## Advanced use cases
 <a name="_advanced_use_cases"></a>
 
-### EBS Volumes
+### EBS volumes
 <a name="_ebs_volumes"></a>
 
 Persistent storage is critical for building stateful applications, such as database or distributed caches. [EBS Volumes](https://aws.amazon.com/premiumsupport/knowledge-center/eks-persistent-storage/) enable this use case on Kubernetes, but are limited to a specific zone. These applications can be highly available if sharded across multiple AZs using a separate EBS Volume for each AZ. The Cluster Autoscaler can then balance the scaling of the EC2 Autoscaling Groups.
@@ -241,7 +241,7 @@ Ensure that:
 + Node group balancing is enabled by setting `balance-similar-node-groups=true`.
 + Node Groups are configured with identical settings except for different availability zones and EBS Volumes.
 
-### Co-Scheduling
+### Co-scheduling
 <a name="_co_scheduling"></a>
 
 Machine learning distributed training jobs benefit significantly from the minimized latency of same-zone node configurations. These workloads deploy multiple pods to a specific zone. This can be achieved by setting Pod Affinity for all co-scheduled pods or Node Affinity using `topologyKey: topology.kubernetes.io/zone`. The Cluster Autoscaler will then scale out a specific zone to match demands. You may wish to allocate multiple EC2 Auto Scaling Groups, one per availability zone to enable failover for the entire co-scheduled workload.
@@ -283,7 +283,7 @@ Value: NoSchedule
 **Note**  
 Keep in mind, when scaling to zero your capacity is returned to EC2 and may be unavailable in the future.
 
-## Additional Parameters
+## Additional parameters
 <a name="_additional_parameters"></a>
 
 There are many configuration options that can be used to tune the behavior and performance of the Cluster Autoscaler. A complete list of parameters is available on [GitHub](https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/FAQ.md#what-are-the-parameters-to-ca).
@@ -303,7 +303,7 @@ There are many configuration options that can be used to tune the behavior and p
 | scale-down-candidates-pool-ratio | A ratio of nodes that are considered as additional non empty candidates for scale down when some candidates from previous iteration are no longer valid. Lower value means better CA responsiveness but possible slower scale down latency. Higher value can affect CA performance with big clusters (hundreds of nodes). Set to 1.0 to turn this heuristics off - CA will take all nodes as additional candidates. | 0.1 | 
 | scale-down-candidates-pool-min-count | Minimum number of nodes that are considered as additional non empty candidates for scale down when some candidates from previous iteration are no longer valid. When calculating the pool size for additional candidates we take `max(#nodes * scale-down-candidates-pool-ratio, scale-down-candidates-pool-min-count)`  | 50 | 
 
-## Additional Resources
+## Additional resources
 <a name="_additional_resources"></a>
 
 This page contains a list of Cluster Autoscaler presentations and demos. If you’d like to add a presentation or demo here, please send a pull request.

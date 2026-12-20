@@ -1,6 +1,6 @@
 
 
-# Best Practices for Networking
+# Best practices for networking
 
 **Tip**  
  [Explore](https://awsworkshop.io/eks?trk=4a9b4147-2490-4c63-bc9f-f8a84b122c8c&sc_channel=el) best practices through Amazon EKS workshops.
@@ -13,7 +13,7 @@ This guide introduces the [Amazon VPC Container Network Interface](https://githu
 
 Amazon EKS runs upstream Kubernetes and is certified Kubernetes conformant. Although you can use alternate CNI plugins, this guide does not provide recommendations for managing alternate CNIs. Check the [EKS Alternate CNI](https://docs.aws.amazon.com/eks/latest/userguide/alternate-cni-plugins.html) documentation for a list of partners and resources for managing alternate CNIs effectively.
 
-## Kubernetes Networking Model
+## Kubernetes networking model
 <a name="kubernetes-networking-model"></a>
 
 Kubernetes sets the following requirements on cluster networking:
@@ -50,7 +50,7 @@ Custom networking is one option to address the IPv4 address exhaustion problem, 
 
 EKS’s support for IPv6 is focused on solving the IP exhaustion problem caused by a limited IPv4 address space. In response to customer issues with IPv4 exhaustion, EKS has prioritized IPv6-only Pods over dual-stack Pods. That is, Pods may be able to access IPv4 resources, but they are not assigned an IPv4 address from VPC CIDR range. The VPC CNI assigns IPv6 addresses to Pods from the AWS managed VPC IPv6 CIDR block.
 
-## Subnet Calculator
+## Subnet calculator
 <a name="subnet-calculator"></a>
 
 This project includes a [Subnet Calculator Excel Document](https://github.com/aws/aws-eks-best-practices/blob/master/latest/bpg/networking/subnet-calc/subnet-calc.xlsx). This calculator document simulates the IP address consumption of a specified workload under different ENI configuration options, such as `WARM_IP_TARGET` and `WARM_ENI_TARGET`. The document includes two sheets, a first for Warm ENI mode, and a second for Warm IP mode. Review the [VPC CNI guidance](vpc-cni.md) for more information on these modes.

@@ -1,6 +1,6 @@
 
 
-# Best Practices for Running AI/ML Workloads
+# Best practices for running AI/ML workloads
 
 **Tip**  
  [Register](https://awsworkshop.io/eks/genai?trk=4a9b4147-2490-4c63-bc9f-f8a84b122c8c&sc_channel=el) for upcoming Amazon EKS AI/ML workshops.

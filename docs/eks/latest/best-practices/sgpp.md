@@ -1,6 +1,6 @@
 
 
-# Security Groups Per Pod
+# Security groups per Pod
 
 **Tip**  
  [Explore](https://awsworkshop.io/eks?trk=4a9b4147-2490-4c63-bc9f-f8a84b122c8c&sc_channel=el) best practices through Amazon EKS workshops.
@@ -33,7 +33,7 @@ When security groups for Pods are used in combination with [custom networking](h
 ## Recommendations
 <a name="_recommendations"></a>
 
-### Disable TCP Early Demux for Liveness Probe
+### Disable TCP early demux for liveness probe
 <a name="_disable_tcp_early_demux_for_liveness_probe"></a>
 
 If are you using liveness or readiness probes, you also need to disable TCP early demux, so that the kubelet can connect to Pods on branch network interfaces via TCP. This is only required in strict mode. To do this run the following command:
@@ -44,12 +44,12 @@ kubectl edit daemonset aws-node -n kube-system
 
 Under the `initContainer` section, change the value for `DISABLE_TCP_EARLY_DEMUX` to `true.` 
 
-### Use Security Group For Pods to leverage existing AWS configuration investment.
+### Use security group for Pods to leverage existing AWS configuration investment.
 <a name="_use_security_group_for_pods_to_leverage_existing_aws_configuration_investment"></a>
 
 Security groups makes it easier to restrict network access to VPC resources, such as RDS databases or EC2 instances. One clear advantage of security groups per Pod is the opportunity to reuse existing AWS security group resources. If you are using security groups as a network firewall to limit access to your AWS services, we propose applying security groups to Pods using branch ENIs. Consider using security groups for Pods if you are transferring apps from EC2 instances to EKS and limit access to other AWS services with security groups.
 
-### Configure Pod Security Group Enforcing Mode
+### Configure Pod security group enforcing mode
 <a name="_configure_pod_security_group_enforcing_mode"></a>
 
 Amazon VPC CNI plugin version 1.11 added a new setting named `POD_SECURITY_GROUP_ENFORCING_MODE` ("enforcing mode"). The enforcing mode controls both which security groups apply to the pod, and if source NAT is enabled. You may specify the enforcing mode as either strict or standard. Strict is the default, reflecting the previous behavior of the VPC CNI with `ENABLE_POD_ENI` set to `true`.
@@ -61,7 +61,7 @@ In Standard Mode, the security groups associated with both the primary ENI and b
 **Warning**  
 Any mode change will only impact newly launched Pods. Existing Pods will use the mode that was configured when the Pod was created. Customers will need to recycle existing Pods with security groups if they want to change the traffic behavior.
 
-### Enforcing Mode: Use Strict mode for isolating pod and node traffic:
+### Enforcing mode: Use strict mode for isolating Pod and node traffic:
 <a name="_enforcing_mode_use_strict_mode_for_isolating_pod_and_node_traffic"></a>
 
 By default, security groups for Pods is set to "strict mode." Use this setting if you must completely separate Pod traffic from the rest of the node’s traffic. In strict mode, the source NAT is turned off so the branch ENI outbound security groups can be used.
@@ -69,7 +69,7 @@ By default, security groups for Pods is set to "strict mode." Use this setting i
 **Warning**  
 When strict mode is enabled, all outbound traffic from a pod will leave the node and enter the VPC network. Traffic between pods on the same node will go over the VPC. This increases VPC traffic and limits node-based features. The NodeLocal DNSCache is not supported with strict mode.
 
-### Enforcing Mode: Use Standard mode in the following situations
+### Enforcing mode: Use standard mode in the following situations
 <a name="_enforcing_mode_use_standard_mode_in_the_following_situations"></a>
 
  **Client source IP visible to the containers in the Pod** 
@@ -88,12 +88,12 @@ We recommend using standard enforcing mode when using network policy with Pods t
 
 We strongly recommend to utilize security groups for Pods to limit network-level access to AWS services that are not part of a cluster. Consider network policies to restrict network traffic between Pods inside a cluster, often known as East/West traffic.
 
-### Identify Incompatibilities with Security Groups per Pod
+### Identify incompatibilities with security groups per Pod
 <a name="_identify_incompatibilities_with_security_groups_per_pod"></a>
 
 Windows-based and non-nitro instances do not support security groups for Pods. To utilize security groups with Pods, the instances must be tagged with isTrunkingEnabled. Use network policies to manage access between Pods rather than security groups if your Pods do not depend on any AWS services within or outside of your VPC.
 
-### Use Security Groups per Pod to efficiently control traffic to AWS Services
+### Use security groups per Pod to efficiently control traffic to AWS services
 <a name="_use_security_groups_per_pod_to_efficiently_control_traffic_to_aws_services"></a>
 
 If an application running within the EKS cluster has to communicate with another resource within the VPC, e.g. an RDS database, then consider using SGs for pods. While there are policy engines that allow you to specify an CIDR or a DNS name, they are a less optimal choice when communicating with AWS services that have endpoints that reside within a VPC.
@@ -102,12 +102,12 @@ In contrast, Kubernetes [network policies](https://kubernetes.io/docs/concepts/s
 
 Amazon EKS allows you to use network policy engines such as [Calico](https://projectcalico.docs.tigera.io/getting-started/kubernetes/managed-public-cloud/eks) and [Cilium](https://docs.cilium.io/en/stable/intro/). By default, the network policy engines are not installed. Please check the respective install guides for instructions on how to set up. For more information on how to use network policy, see [EKS Security best practices](https://docs.aws.amazon.com/eks/latest/best-practices/network-security.html#iam-network-policy). The DNS hostnames feature is available in the enterprise versions of network policy engines, which could be useful for controlling traffic between Kubernetes Services/Pods and resources that run outside of AWS. Also, you can consider DNS hostname support for AWS services that don’t support security groups by default.
 
-### Tag a single Security Group to use AWS Loadbalancer Controller
-<a name="_tag_a_single_security_group_to_use_aws_loadbalancer_controller"></a>
+### Tag a single security group to use AWS Load Balancer Controller
+<a name="_tag_a_single_security_group_to_use_aws_load_balancer_controller"></a>
 
-When many security groups are allocated to a Pod, Amazon EKS recommends tagging a single security group with `kubernetes.io/cluster/$name` shared or owned. The tag allows the AWS Loadbalancer Controller to update the rules of security groups to route traffic to the Pods. If just one security group is given to a Pod, the assignment of a tag is optional. Permissions set in a security group are additive, therefore tagging a single security group is sufficient for the loadbalancer controller to locate and reconcile the rules. It also helps to adhere to the [default quotas](https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups) defined by security groups.
+When many security groups are allocated to a Pod, Amazon EKS recommends tagging a single security group with `kubernetes.io/cluster/$name` shared or owned. The tag allows the AWS Load Balancer Controller to update the rules of security groups to route traffic to the Pods. If just one security group is given to a Pod, the assignment of a tag is optional. Permissions set in a security group are additive, therefore tagging a single security group is sufficient for the Load Balancer Controller to locate and reconcile the rules. It also helps to adhere to the [default quotas](https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups) defined by security groups.
 
-### Configure NAT for Outbound Traffic
+### Configure NAT for outbound traffic
 <a name="_configure_nat_for_outbound_traffic"></a>
 
 Source NAT is disabled for outbound traffic from Pods that are assigned security groups. For Pods using security groups that require access the internet launch worker nodes on private subnets configured with a NAT gateway or instance and enable [external SNAT](https://docs.aws.amazon.com/eks/latest/userguide/external-snat.html) in the CNI.
@@ -116,17 +116,17 @@ Source NAT is disabled for outbound traffic from Pods that are assigned security
 kubectl set env daemonset -n kube-system aws-node AWS_VPC_K8S_CNI_EXTERNALSNAT=true
 ```
 
-### Deploy Pods with Security Groups to Private Subnets
+### Deploy Pods with security groups to private subnets
 <a name="_deploy_pods_with_security_groups_to_private_subnets"></a>
 
 Pods that are assigned security groups must be run on nodes that are deployed on to private subnets. Note that Pods with assigned security groups deployed to public subnets will not able to access the internet.
 
-### Verify *terminationGracePeriodSeconds* in Pod Specification File
+### Verify *terminationGracePeriodSeconds* in Pod specification file
 <a name="_verify_terminationgraceperiodseconds_in_pod_specification_file"></a>
 
 Ensure that `terminationGracePeriodSeconds` is non-zero in your Pod specification file (default 30 seconds). This is essential in order for Amazon VPC CNI to delete the Pod network from the worker node. When set to zero, the CNI plugin does not remove the Pod network from the host, and the branch ENI is not effectively cleaned up.
 
-### Using Security Groups for Pods with Fargate
+### Using security groups for Pods with Fargate
 <a name="_using_security_groups_for_pods_with_fargate"></a>
 
 Security groups for Pods that run on Fargate work very similarly to Pods that run on EC2 worker nodes. For example, you have to create the security group before referencing it in the SecurityGroupPolicy you associate with your Fargate Pod. By default, the [cluster security group](https://docs.aws.amazon.com/eks/latest/userguide/sec-group-reqs.html) is assiged to all Fargate Pods when you don’t explicitly assign a SecurityGroupPolicy to a Fargate Pod. For simplicity’s sake, you may want to add the cluster security group to a Fagate Pod’s SecurityGroupPolicy otherwise you will have to add the minimum security group rules to your security group. You can find the cluster security group using the describe-cluster API.

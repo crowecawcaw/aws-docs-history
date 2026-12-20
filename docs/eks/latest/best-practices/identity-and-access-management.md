@@ -1,13 +1,13 @@
 
 
-# Identity and Access Management
+# Identity and access management
 
 **Tip**  
  [Explore](https://awsworkshop.io/eks?trk=4a9b4147-2490-4c63-bc9f-f8a84b122c8c&sc_channel=el) best practices through Amazon EKS workshops.
 
  [Identity and Access Management](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html) (IAM) is an AWS service that performs two essential functions: Authentication and Authorization. Authentication involves the verification of a identity whereas authorization governs the actions that can be performed by AWS resources. Within AWS, a resource can be another AWS service, e.g. EC2, or an AWS [principal](https://docs.aws.amazon.com/IAM/latest/UserGuide/intro-structure.html#intro-structure-principal) such as an [IAM User](https://docs.aws.amazon.com/IAM/latest/UserGuide/id.html#id_iam-users) or [Role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id.html#id_iam-roles). The rules governing the actions that a resource is allowed to perform are expressed as [IAM policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html).
 
-## Controlling Access to EKS Clusters
+## Controlling access to EKS clusters
 <a name="_controlling_access_to_eks_clusters"></a>
 
 The Kubernetes project supports a variety of different strategies to authenticate requests to the kube-apiserver service, e.g. Bearer Tokens, X.509 certificates, OIDC, etc. EKS currently has native support for [webhook token authentication](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#webhook-token-authentication), [service account tokens](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#service-account-tokens), and as of February 21, 2021, OIDC authentication.
@@ -94,7 +94,7 @@ fields @timestamp, @message, @logStream, @log,stsendpoint
 | limit 10000
 ```
 
-### Cluster Access Manager
+### Cluster access manager
 <a name="_cluster_access_manager"></a>
 
 Cluster Access Manager, now the preferred way to manage access of AWS IAM principals to Amazon EKS clusters, is a functionality of the AWS API and is an opt-in feature for EKS v1.23 and later clusters (new or existing). It simplifies identity mapping between AWS IAM and Kubernetes RBACs, eliminating the need to switch between AWS and Kubernetes APIs or editing the `aws-auth` ConfigMap for access management, reducing operational overhead, and helping address misconfigurations. The tool also enables cluster administrators to revoke or refine `cluster-admin` permissions automatically granted to the AWS IAM principal used to create the cluster.
@@ -228,7 +228,7 @@ To manage permissions, you can edit the `aws-auth` ConfigMap adding or removing 
 
 1.  **Streamlined operations**: Offers a more intuitive way to manage permissions through AWS-native tooling.
 
-## Cluster Access Recommendations
+## Cluster access recommendations
 <a name="_cluster_access_recommendations"></a>
 
 ### Combine IAM Identity Center with CAM API
@@ -239,7 +239,7 @@ To manage permissions, you can edit the `aws-auth` ConfigMap adding or removing 
 + Granular Kubernetes permissions can be applied with mapping Kubernetes users or groups with IAM principals associated with SSO identities via access entries and access policies.
 + To get started, follow [Change authentication mode to use access entries](https://docs.aws.amazon.com/eks/latest/userguide/setting-up-access-entries.html#access-entries-setup-console), then [Migrating existing aws-auth ConfigMap entries to access entries](https://docs.aws.amazon.com/eks/latest/userguide/migrating-access-entries.html).
 
-### Make the EKS Cluster Endpoint private
+### Make the EKS cluster endpoint private
 <a name="_make_the_eks_cluster_endpoint_private"></a>
 
 By default when you provision an EKS cluster, the API cluster endpoint is set to public, i.e. it can be accessed from the Internet. Despite being accessible from the Internet, the endpoint is still considered secure because it requires all API requests to be authenticated by IAM and then authorized by Kubernetes RBAC. That said, if your corporate security policy mandates that you restrict access to the API from the Internet or prevents you from routing traffic outside the cluster VPC, you can:
@@ -252,7 +252,7 @@ By default when you provision an EKS cluster, the API cluster endpoint is set to
 
 A service account token is a long-lived, static credential. If it is compromised, lost, or stolen, an attacker may be able to perform all the actions associated with that token until the service account is deleted. At times, you may need to grant an exception for applications that have to consume the Kubernetes API from outside the cluster, e.g. a CI/CD pipeline application. If such applications run on AWS infrastructure, like EC2 instances, consider using an instance profile and mapping that to a Kubernetes RBAC role.
 
-### Employ least privileged access to AWS Resources
+### Employ least privileged access to AWS resources
 <a name="_employ_least_privileged_access_to_aws_resources"></a>
 
 An IAM User does not need to be assigned privileges to AWS resources to access the Kubernetes API. If you need to grant an IAM user access to an EKS cluster, create an entry in the `aws-auth` ConfigMap for that user that maps to a specific Kubernetes RBAC group.
@@ -291,7 +291,7 @@ This access can be granted again if needed during an incident, emergency or brea
 
 If the cluster still configured with the `CONFIG_MAP` authentication method, all additional users should be granted access to the cluster through the `aws-auth` ConfigMap, and after `aws-auth` ConfigMap is configured, the role assigned to the entity that created the cluster, can be deleted and only recreated in case of an incident, emergency or break glass scenario, or where the `aws-auth` ConfigMap is corrupted and the cluster is otherwise inaccessible. This can be particularly useful in production clusters.
 
-### Use IAM Roles when multiple users need identical access to the cluster
+### Use IAM roles when multiple users need identical access to the cluster
 <a name="_use_iam_roles_when_multiple_users_need_identical_access_to_the_cluster"></a>
 
 Rather than creating an entry for each individual IAM User, allow those users to assume an IAM Role and map that role to a Kubernetes RBAC group. This will be easier to maintain, especially as the number of users that require access grows.
@@ -330,7 +330,7 @@ When you create an Amazon EKS cluster, the IAM entity user or role, such as a fe
 
 Who requires access is likely to change over time. Plan to periodically audit the `aws-auth` ConfigMap to see who has been granted access and the rights they’ve been assigned. You can also use open source tooling like [kubectl-who-can](https://github.com/aquasecurity/kubectl-who-can), or [rbac-lookup](https://github.com/FairwindsOps/rbac-lookup) to examine the roles bound to a particular service account, user, or group. We’ll explore this topic further when we get to the section on [auditing](auditing-and-logging.md). Additional ideas can be found in this [article](https://www.nccgroup.trust/us/about-us/newsroom-and-events/blog/2019/august/tools-and-methods-for-auditing-kubernetes-rbac-policies/?mkt_tok=eyJpIjoiWWpGa056SXlNV1E0WWpRNSIsInQiOiJBT1hyUTRHYkg1TGxBV0hTZnRibDAyRUZ0VzBxbndnRzNGbTAxZzI0WmFHckJJbWlKdE5WWDdUQlBrYVZpMnNuTFJ1R3hacVYrRCsxYWQ2RTRcL2pMN1BtRVA1ZFZcL0NtaEtIUDdZV3pENzNLcE1zWGVwUndEXC9Pb2tmSERcL1pUaGUifQ%3D%3D) from NCC Group.
 
-### If relying on `aws-auth` configMap use tools to make changes
+### If relying on `aws-auth` ConfigMap use tools to make changes
 <a name="_if_relying_on_aws_auth_configmap_use_tools_to_make_changes"></a>
 
 An improperly formatted aws-auth ConfigMap may cause you to lose access to the cluster. If you need to make changes to the ConfigMap, use a tool.
@@ -398,7 +398,7 @@ $ ./aws-iam-authenticator add role --rolearn arn:aws:iam::185309785115:role/lil-
 ...
 ```
 
-### Alternative Approaches to Authentication and Access Management
+### Alternative approaches to authentication and access management
 <a name="_alternative_approaches_to_authentication_and_access_management"></a>
 
 While IAM is the preferred way to authenticate users who need access to an EKS cluster, it is possible to use an OIDC identity provider such as GitHub using an authentication proxy and Kubernetes [impersonation](https://kubernetes.io/docs/reference/access-authn-authz/authentication/#user-impersonation). Posts for two such solutions have been published on the AWS Open Source blog:
@@ -410,12 +410,12 @@ EKS natively supports OIDC authentication without using a proxy. For further inf
 
 You can also use [AWS SSO](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html) to federate AWS with an external identity provider, e.g. Azure AD. If you decide to use this, the AWS CLI v2.0 includes an option to create a named profile that makes it easy to associate an SSO session with your current CLI session and assume an IAM role. Know that you must assume a role *prior* to running `kubectl` as the IAM role is used to determine the user’s Kubernetes RBAC group.
 
-## Identities and Credentials for EKS pods
+## Identities and credentials for EKS Pods
 <a name="_identities_and_credentials_for_eks_pods"></a>
 
 Certain applications that run within a Kubernetes cluster need permission to call the Kubernetes API to function properly. For example, the [AWS Load Balancer Controller](https://github.com/kubernetes-sigs/aws-load-balancer-controller) needs to be able to list a Service’s Endpoints. The controller also needs to be able to invoke AWS APIs to provision and configure an ALB. In this section we will explore the best practices for assigning rights and privileges to Pods.
 
-### Kubernetes Service Accounts
+### Kubernetes service accounts
 <a name="_kubernetes_service_accounts"></a>
 
 A service account is a special type of object that allows you to assign a Kubernetes RBAC role to a pod. A default service account is created automatically for each Namespace within a cluster. When you deploy a pod into a Namespace without referencing a specific service account, the default service account for that Namespace will automatically get assigned to the Pod and the Secret, i.e. the service account (JWT) token for that service account, will get mounted to the pod as a volume at `/var/run/secrets/kubernetes.io/serviceaccount`. Decoding the service account token in that directory will reveal the following metadata:
@@ -468,7 +468,7 @@ When an application running within a Pod calls the Kubernetes APIs, the Pod need
 **Note**  
 Prior to Kubernetes 1.24, Kubernetes would automatically create a secret for each a service account. This secret was mounted to the pod at /var/run/secrets/kubernetes.io/serviceaccount and would be used by the pod to authenticate to the Kubernetes API server. In Kubernetes 1.24, a service account token is dynamically generated when the pod runs and is only valid for an hour by default. A secret for the service account will not be created. If you have an application that runs outside the cluster that needs to authenticate to the Kubernetes API, e.g. Jenkins, you will need to create a secret of type `kubernetes.io/service-account-token` along with an annotation that references the service account such as `metadata.annotations.kubernetes.io/service-account.name: <SERVICE_ACCOUNT_NAME>`. Secrets created in this way do not expire.
 
-### IAM Roles for Service Accounts (IRSA)
+### IAM roles for service accounts (IRSA)
 <a name="_iam_roles_for_service_accounts_irsa"></a>
 
 IRSA is a feature that allows you to assign an IAM role to a Kubernetes service account. It works by leveraging a Kubernetes feature known as [Service Account Token Volume Projection](https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/#serviceaccount-token-volume-projection). When Pods are configured with a Service Account that references an IAM Role, the Kubernetes API server will call the public OIDC discovery endpoint for the cluster on startup. The endpoint cryptographically signs the OIDC token issued by Kubernetes and the resulting token mounted as a volume. This signed token allows the Pod to call the AWS APIs associated IAM role. When an AWS API is invoked, the AWS SDKs calls `sts:AssumeRoleWithWebIdentity`. After validating the token’s signature, IAM exchanges the Kubernetes issued token for a temporary AWS role credential.
@@ -635,10 +635,10 @@ Both EKS Pod Identities and IRSA are preferred ways to deliver temporary AWS cre
 | Compatible with AWS SDKs | Yes | Yes | 
 | Requires Pod Identity Agent Daemonset on nodes? | Yes | No | 
 
-## Identities and Credentials for EKS pods Recommendations
+## Identities and credentials for EKS Pods recommendations
 <a name="_identities_and_credentials_for_eks_pods_recommendations"></a>
 
-### Update the aws-node daemonset to use IRSA
+### Update the aws-node DaemonSet to use IRSA
 <a name="_update_the_aws_node_daemonset_to_use_irsa"></a>
 
 At present, the aws-node daemonset is configured to use a role assigned to the EC2 instances to assign IPs to pods. This role includes several AWS managed policies, e.g. AmazonEKS\_CNI\_Policy and EC2ContainerRegistryReadOnly that effectively allow **all** pods running on a node to attach/detach ENIs, assign/unassign IP addresses, or pull images from ECR. Since this presents a risk to your cluster, it is recommended that you update the aws-node daemonset to use IRSA. A script for doing this can be found in the [repository](https://github.com/aws/aws-eks-best-practices/tree/master/projects/enable-irsa/src) for this guide.
@@ -668,7 +668,7 @@ You can also block a pod’s access to EC2 metadata by manipulating iptables on 
 
 If you have an application that is using an older version of the AWS SDK that doesn’t support IRSA or EKS Pod Identities, you should update the SDK version.
 
-### Scope the IAM Role trust policy for IRSA Roles to the service account name, namespace, and cluster
+### Scope the IAM role trust policy for IRSA roles to the service account name, namespace, and cluster
 <a name="_scope_the_iam_role_trust_policy_for_irsa_roles_to_the_service_account_name_namespace_and_cluster"></a>
 
 The trust policy can be scoped to a Namespace or a specific service account within a Namespace. When using IRSA it’s best to make the role trust policy as explicit as possible by including the service account name. This will effectively prevent other Pods within the same Namespace from assuming the role. The CLI `eksctl` will do this automatically when you use it to create service accounts/IAM roles. See https://eksctl.io/usage/iamserviceaccounts/ for further information.
@@ -923,7 +923,7 @@ The following table compares which resources each policy authorizes the driver t
 
 When you use the EBS CSI Driver, we recommend that you attach the most restrictive managed policy that fits your workload. For step-by-step migration guidance see [the EBS CSI Driver managed policy announcement](https://github.com/kubernetes-sigs/aws-ebs-csi-driver/issues/2918) on the GitHub website. The announcement has a FAQ covering static provisioning, Pod Identity, and IRSA cases.
 
-## Tools and Resources
+## Tools and resources
 <a name="_tools_and_resources"></a>
 +  [Amazon EKS Security Immersion Workshop - Identity and Access Management](https://catalog.workshops.aws/eks-security-immersionday/en-US/2-identity-and-access-management) 
 +  [Terraform EKS Blueprints Pattern - Fully Private Amazon EKS Cluster](https://github.com/aws-ia/terraform-aws-eks-blueprints/tree/main/patterns/fully-private-cluster) 

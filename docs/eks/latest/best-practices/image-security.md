@@ -29,7 +29,7 @@ Colloquially, this is known as de-fanging your image.
 
 Using multi-stage builds is a way to create minimal images. Oftentimes, multi-stage builds are used to automate parts of the Continuous Integration cycle. For example, multi-stage builds can be used to lint your source code or perform static code analysis. This affords developers an opportunity to get near immediate feedback instead of waiting for a pipeline to execute. Multi-stage builds are attractive from a security standpoint because they allow you to minimize the size of the final image pushed to your container registry. Container images devoid of build tools and other extraneous binaries improves your security posture by reducing the attack surface of the image. For additional information about multi-stage builds, see [Docker’s multi-stage builds documentation](https://docs.docker.com/develop/develop-images/multistage-build/).
 
-### Create Software Bill of Materials (SBOMs) for your container image
+### Create software bill of materials (SBOMs) for your container image
 <a name="_create_software_bill_of_materials_sboms_for_your_container_image"></a>
 
 A "software bill of materials" (SBOM) is a nested inventory of the software artifacts that make up your container image. SBOM is a key building block in software security and software supply chain risk management. [Generating, storing SBOMS in a central repository and scanning SBOMs for vulnerabilities](https://anchore.com/sbom/) helps address the following concerns:
@@ -161,7 +161,7 @@ As was mentioned in the pod security section, you should avoid running container
 
 Linting can be used to verify that your Dockerfiles are adhering to a set of predefined guidelines, e.g. the inclusion of the `USER` directive or the requirement that all images be tagged. [dockerfile\_lint](https://github.com/projectatomic/dockerfile_lint) is an open source project from RedHat that verifies common best practices and includes a rule engine that you can use to build your own rules for linting Dockerfiles. It can be incorporated into a CI pipeline, in that builds with Dockerfiles that violate a rule will automatically fail.
 
-### Build images from Scratch
+### Build images from scratch
 <a name="_build_images_from_scratch"></a>
 
 Reducing the attack surface of your container images should be primary aim when building images. The ideal way to do this is by creating minimal images that are devoid of binaries that can be used to exploit vulnerabilities. Fortunately, Docker has a mechanism to create images from [`scratch`](https://docs.docker.com/develop/develop-images/baseimages/#create-a-simple-parent-image-using-scratch). With languages like Go, you can create a static linked binary and reference it in your Dockerfile as in this example:

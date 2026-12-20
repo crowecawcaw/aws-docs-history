@@ -1,6 +1,6 @@
 
 
-# Multi Account Strategy
+# Multi account strategy
 
 AWS recommends using a [multi account strategy](https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/organizing-your-aws-environment.html) and AWS organizations to help isolate and manage your business applications and data. There are [many benefits](https://docs.aws.amazon.com/whitepapers/latest/organizing-your-aws-environment/benefits-of-using-multiple-aws-accounts.html) to using a multi account strategy:
 + Increased AWS API service quotas. Quotas are applied to AWS accounts, and using multiple accounts for your workloads increases the overall quota available to your workloads.
@@ -10,7 +10,7 @@ AWS recommends using a [multi account strategy](https://docs.aws.amazon.com/whit
 
 The following sections will explain how to implement a multi account strategy for your EKS workloads using either a centralized, or de-centralized EKS cluster approach.
 
-## Planning for a Multi Workload Account Strategy for Multi Tenant Clusters
+## Planning for a multi workload account strategy for multi tenant clusters
 <a name="_planning_for_a_multi_workload_account_strategy_for_multi_tenant_clusters"></a>
 
 In a multi account AWS strategy, resources that belong to a given workload such as S3 buckets, ElastiCache clusters and DynamoDB Tables are all created in an AWS account that contains all the resources for that workload. These are referred to as a workload account, and the EKS cluster is deployed into an account referred to as the cluster account. Cluster accounts will be explored in the next section. Deploying resources into a dedicated workload account is similar to deploying kubernetes resources into a dedicated namespace.
@@ -19,7 +19,7 @@ Workload accounts can then be further broken down by software development lifecy
 
 You can adopt the following approaches when implementing EKS Multi account strategy:
 
-## Centralized EKS Cluster
+## Centralized EKS cluster
 <a name="_centralized_eks_cluster"></a>
 
 In this approach, your EKS Cluster will be deployed in a single AWS account called the `Cluster Account`. Using [IAM roles for Service Accounts (IRSA)](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html) or [EKS Pod Identities](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html) to deliver temporary AWS credentials and [AWS Resource Access Manager (RAM)](https://aws.amazon.com/ram/) to simplify network access, you can adopt a multi account strategy for your multi tenant EKS cluster. The cluster account will contain the VPC, subnets, EKS cluster, EC2/Fargate compute resources (worker nodes), and any additional networking configurations needed to run your EKS cluster.
@@ -33,10 +33,10 @@ It is possible to have multiple `Cluster Accounts` in your AWS organization, and
 
 \|In the above diagram, AWS RAM is used to share subnets from a cluster account into a workload account. Then workloads running in EKS pods use IRSA or EKS Pod Identities and role chaining to assume a role in their workload account and access their AWS resources.
 
-### Implementing a Multi Workload Account Strategy for Multi Tenant Cluster
+### Implementing a multi workload account strategy for multi tenant cluster
 <a name="_implementing_a_multi_workload_account_strategy_for_multi_tenant_cluster"></a>
 
-#### Sharing Subnets With AWS Resource Access Manager
+#### Sharing subnets with AWS Resource Access Manager
 <a name="_sharing_subnets_with_aws_resource_access_manager"></a>
 
  [AWS Resource Access Manager](https://aws.amazon.com/ram/) (RAM) allows you to share resources across AWS accounts.
@@ -47,14 +47,14 @@ To share a resource via RAM, open up RAM in the AWS console of the cluster accou
 
 RAM shares can also be created programmatically, or with infrastructure as code.
 
-#### Choosing Between EKS Pod Identities and IRSA
+#### Choosing between EKS Pod Identities and IRSA
 <a name="_choosing_between_eks_pod_identities_and_irsa"></a>
 
 At re:Invent 2023, AWS launched EKS Pod Identities as a simpler way of delivering temporary AWS credentials to your pods on EKS. Both IRSA and EKS Pod Identities are valid methods for delivering temporary AWS credentials to your EKS pods and will continue to be supported. You should consider which method of delivering best meets your needs.
 
 When working with a EKS cluster and multiple AWS accounts, IRSA can directly assume roles in AWS accounts other than the account the EKS cluster is hosted in directly, while EKS Pod identities require you to configure role chaining. Refer [EKS documentation](https://docs.aws.amazon.com/eks/latest/userguide/service-accounts.html#service-accounts-iam) for an in-depth comparison.
 
-##### Accessing AWS API Resources with IAM Roles For Service Accounts
+##### Accessing AWS API resources with IAM roles for service accounts
 <a name="_accessing_aws_api_resources_with_iam_roles_for_service_accounts"></a>
 
  [IAM Roles for Service Accounts (IRSA)](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html) allows you to deliver temporary AWS credentials to your workloads running on EKS. IRSA can be used to get temporary credentials for IAM roles in the workload accounts from the cluster account. This allows your workloads running on your EKS clusters in the cluster account to consume AWS API resources, such as S3 buckets hosted in the workload account seemlessly, and use IAM authentication for resources like Amazon RDS Databases or Amazon EFS FileSystems.
@@ -70,7 +70,7 @@ Then when configuring IRSA for your workloads on EKS, you can [follow the same s
 
 After this is configured, your application running in EKS will be able to directly use its service account to assume a role in the workload account, and use resources within it.
 
-##### Accessing AWS API Resources with EKS Pod Identities
+##### Accessing AWS API resources with EKS Pod Identities
 <a name="_accessing_aws_api_resources_with_eks_pod_identities"></a>
 
  [EKS Pod Identities](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html) provide another way to deliver temporary AWS credentials to your workloads running on EKS. EKS Pod Identities integrate with the EKS control plane and an on-cluster agent so that pods receive credentials without requiring you to create or manage an IAM OIDC identity provider. EKS Pod Identities are the recommended approach for new workloads on [supported node types](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html#pod-id-considerations), while IRSA remains a fully supported alternative.
@@ -120,9 +120,9 @@ You can also use EKS Pod Identity session policies to further scope down permiss
 
 When using this strategy it is a best practice to ensure that the common IAM role only has `sts:AssumeRole` and `sts:TagSession` permissions and no other AWS access.
 
-It is important when using ABAC that you control who has the ability to tag IAM roles, users, and STS sessions to only those who have a strict need to do so. Someone with the ability to set `kubernetes-` or `eks-` tags may be able to set tags identical to what would be passed during EKS Pod Identity role chaining and may be able to escalate their privileges. You can restrict who has access to set these tags using IAM policy or Service Control Policy (SCP); for example controls, refer to [ProtectPodIdentitiesTagsOnRolesAndUsers](https://github.com/aws-samples/service-control-policy-examples/blob/main/Service-specific-controls/Amazon-EKS/ProtectPodIdentitiesTagsOnRolesAndUsers.json) and [STS-Protect-EKS-pod-identities-tags](https://github.com/aws-samples/resource-control-policy-examples/blob/main/Service-specific-controls/STS-Protect-EKS-pod-identities-tags.json).
+It is important when using ABAC that you control who has the ability to tag IAM roles, users, and STS sessions to only those who have a strict need to do so. Someone with the ability to set `kubernetes-` or `eks-` tags may be able to set tags identical to what would be passed during EKS Pod Identity role chaining and may be able to escalate their privileges. You can restrict who has access to set these tags using IAM policy or service control policy (SCP); for example controls, refer to [ProtectPodIdentitiesTagsOnRolesAndUsers](https://github.com/aws-samples/service-control-policy-examples/blob/main/Service-specific-controls/Amazon-EKS/ProtectPodIdentitiesTagsOnRolesAndUsers.json) and [STS-Protect-EKS-pod-identities-tags](https://github.com/aws-samples/resource-control-policy-examples/blob/main/Service-specific-controls/STS-Protect-EKS-pod-identities-tags.json).
 
-##### Choosing Between EKS Pod Identities and IRSA
+##### Choosing between EKS Pod Identities and IRSA
 <a name="_choosing_between_eks_pod_identities_and_irsa_2"></a>
 
 Both IRSA and EKS Pod Identities are valid options for delivering temporary AWS credentials to your EKS workloads. EKS Pod Identities are recommended for new applications running on [supported node types](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html#pod-id-considerations) and IRSA is a good fit where you already have OIDC and IRSA in place or run on platforms that EKS Pod Identities do not support.
@@ -140,7 +140,7 @@ Consider the following when deciding which to use:
 
 IRSA and EKS Pod Identities both support multi-account strategies. You can use either approach consistently across your cluster or adopt a mixed model where legacy workloads continue to use IRSA and new workloads use EKS Pod Identities.
 
-## De-centralized EKS Clusters
+## De-centralized EKS clusters
 <a name="_de_centralized_eks_clusters"></a>
 
 In this approach, EKS clusters are deployed to respective workload AWS Accounts and live along side with other AWS resources like Amazon S3 buckets, VPCs, Amazon DynamoDB tables, etc., Each workload account is independent, self-sufficient, and operated by respective Business Unit/Application teams. This model allows the creation of reusuable blueprints for various cluster capabilities — AI/ML cluster, Batch processing, General purpose, etc, — and vend the clusters based on the application team requirements. Both application and platform teams operate out of their respective [GitOps](https://opengitops.dev/) repositories to manage the deployments to the workload clusters.
@@ -154,7 +154,7 @@ GitOps is a way of managing application and infrastructure deployment so that th
 
 You would utilize [IAM roles for Service Accounts (IRSA)](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html) or [EKS Pod Identities](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html) in each account to allow your EKS workloads to get temporary aws credentials to securely access other AWS resources. IAM roles are created in respective workload AWS Accounts and map them to k8s service accounts to provide temporary IAM access. So, no cross-account access is required in this approach. Follow the [IAM roles for Service Accounts](https://docs.aws.amazon.com/eks/latest/userguide/iam-roles-for-service-accounts.html) documentation on how to setup in each workload for IRSA, and [EKS Pod Identities](https://docs.aws.amazon.com/eks/latest/userguide/pod-identities.html) documentation on how to setup EKS pod identities in each account.
 
-### Centralized Networking
+### Centralized networking
 <a name="_centralized_networking"></a>
 
 You can also utilize AWS RAM to share the VPC Subnets to workload accounts and launch Amazon EKS clusters and other AWS resources in them. This enables centralized network managment/administration, simplified network connectivity, and de-centralized EKS clusters. Refer this [AWS blog](https://aws.amazon.com/blogs/containers/use-shared-vpcs-in-amazon-eks/) for a detailed walkthrough and considerations of this approach.

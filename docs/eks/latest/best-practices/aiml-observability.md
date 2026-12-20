@@ -5,10 +5,10 @@
 **Tip**  
  [Register](https://awsworkshop.io/eks/genai?trk=4a9b4147-2490-4c63-bc9f-f8a84b122c8c&sc_channel=el) for upcoming Amazon EKS AI/ML workshops.
 
-## Monitoring and Observability
+## Monitoring and observability
 <a name="_monitoring_and_observability"></a>
 
-### GPU Metrics Explained
+### GPU metrics explained
 <a name="gpu-metrics-explained"></a>
 
 The GPU Utilization metric shows whether the GPU ran any work during the sample window. This metric captures the percentage of time the GPU executed at least one instruction, but it does not reveal how efficiently the GPU used its hardware. A GPU contains multiple Streaming Multiprocessors (SMs), which are the parallel processing units that execute instructions. A 100% utilization reading can mean the GPU ran heavy parallel workloads across all its SMs, or it can mean a single small instruction activated the GPU over the sample period. To understand actual utilization, you need to examine GPU metrics at multiple levels of the hardware architecture. Each Streaming Multiprocessor is built from different core types, and each layer exposes different performance characteristics. Top-level metrics (GPU Utilization, Memory Utilization, GPU Power, and GPU Temperature, visible through nvidia-smi) show whether the device is active. Deeper metrics (SM utilization, SM Activity, and tensor core usage) reveal how efficiently the GPU uses its resources.
@@ -22,10 +22,10 @@ Set up CloudWatch Container Insights on Amazon EKS to identify pods, nodes, or w
 
 Static resource limits in Kubernetes (such as CPU, memory, and GPU counts) often lead to over-provisioning or underutilization, especially for dynamic AI/ML workloads like inference where demand fluctuates. Analyze your utilization trends and consolidate workloads onto fewer GPUs. Ensure each GPU reaches full utilization before you allocate additional ones. This approach reduces waste and lowers costs. For detailed guidance on optimizing scheduling and sharing strategies, see the [EKS Compute and Autoscaling best practices](https://docs.aws.amazon.com/eks/latest/best-practices/aiml-compute.html) 
 
-## Observability and Metrics
+## Observability and metrics
 <a name="_observability_and_metrics"></a>
 
-### Using Monitoring and Observability Tools for your AI/ML Workloads
+### Using monitoring and observability tools for your AI/ML workloads
 <a name="using-monitoring-and-observability-tools-for-your-ai-ml"></a>
 
 Modern AI/ML services require coordination across infrastructure, modeling, and application logic. Platform engineers manage the infrastructure and observability stack. They collect, store, and visualize metrics. AI/ML engineers define model-specific metrics and monitor performance under varying load and data distribution. Application developers consume APIs, route requests, and track service-level metrics and user interactions. Without unified observability practices, these teams work in silos and miss critical signals about system health and performance. Establishing shared visibility across environments ensures all stakeholders can detect issues early and maintain reliable service.
@@ -58,7 +58,7 @@ You can extend this monitoring stack by integrating open source frameworks like 
 
 For step-by-step guidance on deploying this monitoring stack, refer to [Monitoring GPU workloads on Amazon EKS using AWS managed open-source services](https://aws.amazon.com/blogs/mt/monitoring-gpu-workloads-on-amazon-eks-using-aws-managed-open-source-services/).
 
-### Consider Monitoring Core Training & Fine-Tuning Metrics
+### Consider monitoring core training & fine-tuning metrics
 <a name="aiml-consider-monitor-fine-tuning-metrics"></a>
 
 Monitor core training metrics to track the health and performance of your Amazon EKS cluster and the machine learning workloads running on it. Training workloads have different monitoring requirements than inference workloads because they run for extended periods, consume resources differently, and require visibility into model convergence and data pipeline efficiency. The metrics below help you identify bottlenecks, optimize resource allocation, and ensure training jobs complete successfully. For step-by-step guidance on implementing this monitoring approach, refer to [Introduction to observing machine learning workloads on Amazon EKS](https://aws.amazon.com/blogs/containers/part-1-introduction-to-observing-machine-learning-workloads-on-amazon-eks/).
@@ -130,10 +130,10 @@ K/V (Key/Value) cache can be a powerful optimization technique for inference lat
 
 In subsequent topics, we demonstrate gathering data for a few of the metrics mentioned above. We will provide examples with the two AWS recommended approaches: [AWS-native CloudWatch Container Insights](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/deploy-container-insights-EKS.html) and open-source [Amazon Managed Prometheus](https://docs.aws.amazon.com/prometheus/latest/userguide/AMP-getting-started.html) with [Amazon Managed Grafana](https://docs.aws.amazon.com/grafana/latest/userguide/getting-started-with-AMG.html). You would choose one of these solutions based on your overall observability needs. See [Amazon EKS and Kubernetes Container Insights metrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Container-Insights-metrics-enhanced-EKS.html) for the complete list of Container Insights metrics.
 
-### Tracking GPU Memory Usage
+### Tracking GPU memory usage
 <a name="tracking-gpu-memory-usage"></a>
 
-As discussed in the [Consider Monitoring Core Training & Fine-Tuning Metrics](#aiml-consider-monitor-fine-tuning-metrics) topic, GPU memory usage is essential to prevent out-of-memory (OOM) errors and ensure efficient resource utilization. The following examples show how to instrument your training application to expose a custom histogram metric, `gpu_memory_usage_bytes`, and calculate the P95 memory usage to identify peak consumption. Be sure to test with a sample training job (e.g., fine-tuning a transformer model) in a staging environment.
+As discussed in the [Consider monitoring core training & fine-tuning metrics](#aiml-consider-monitor-fine-tuning-metrics) topic, GPU memory usage is essential to prevent out-of-memory (OOM) errors and ensure efficient resource utilization. The following examples show how to instrument your training application to expose a custom histogram metric, `gpu_memory_usage_bytes`, and calculate the P95 memory usage to identify peak consumption. Be sure to test with a sample training job (e.g., fine-tuning a transformer model) in a staging environment.
 
  **AWS-Native CloudWatch Container Insights Example** 
 
@@ -206,10 +206,10 @@ def get_gpu_memory_usage():
 gpu_index, memory_used = get_gpu_memory_usage()
 ```
 
-### Track Inference Request Duration for Real-Time Online Inference
+### Track inference request duration for real-time online inference
 <a name="track-inference-request-duration-for-real-time-online-inference"></a>
 
-As discussed in the [Consider Monitoring Core Training & Fine-Tuning Metrics](#aiml-consider-monitor-fine-tuning-metrics) topic, low latency is critical for providing timely responses to users or other dependent systems. The following examples show how to track a custom histogram metric, `inference_request_duration_seconds`, exposed by your inference application. Calculate the 95th percentile (P95) latency to focus on worst-case scenarios, test with synthetic inference requests (e.g., via Locust) in a staging environment, and set alert thresholds (e.g., >500ms) to detect SLA violations.
+As discussed in the [Consider monitoring core training & fine-tuning metrics](#aiml-consider-monitor-fine-tuning-metrics) topic, low latency is critical for providing timely responses to users or other dependent systems. The following examples show how to track a custom histogram metric, `inference_request_duration_seconds`, exposed by your inference application. Calculate the 95th percentile (P95) latency to focus on worst-case scenarios, test with synthetic inference requests (e.g., via Locust) in a staging environment, and set alert thresholds (e.g., >500ms) to detect SLA violations.
 
  **AWS-Native CloudWatch Container Insights Example** 
 
@@ -267,10 +267,10 @@ request_duration.observe(time.time() - start_time)
 
 In Grafana, use the query `histogram_quantile(0.95, sum(rate(inference_request_duration_seconds_bucket[5m])) by (le, pod))` to visualize P95 latency trends. To learn more, see [Prometheus Histogram Documentation](https://prometheus.io/docs/practices/histograms/) and [Prometheus Client Documentation](https://github.com/prometheus/client_python).
 
-### Track Token Throughput for Real-Time Online Inference
+### Track token throughput for real-time online inference
 <a name="_track_token_throughput_for_real_time_online_inference"></a>
 
-As discussed in the [Consider Monitoring Core Training & Fine-Tuning Metrics](#aiml-consider-monitor-fine-tuning-metrics) topic, we recommend monitoring token processing time to gauge model performance and optimize scaling decisions. The following examples show how to track a custom histogram metric, `token_processing_duration_seconds`, exposed by your inference application. Calculate the 95th percentile (P95) duration to analyze processing efficiency, test with simulated request loads (e.g., 100 to 1000 requests/second) in a non-production cluster, and adjust KEDA triggers to optimize scaling.
+As discussed in the [Consider monitoring core training & fine-tuning metrics](#aiml-consider-monitor-fine-tuning-metrics) topic, we recommend monitoring token processing time to gauge model performance and optimize scaling decisions. The following examples show how to track a custom histogram metric, `token_processing_duration_seconds`, exposed by your inference application. Calculate the 95th percentile (P95) duration to analyze processing efficiency, test with simulated request loads (e.g., 100 to 1000 requests/second) in a non-production cluster, and adjust KEDA triggers to optimize scaling.
 
  **AWS-Native CloudWatch Container Insights Example** 
 
@@ -336,7 +336,7 @@ In Grafana, use the query `histogram_quantile(0.95, sum(rate(token_processing_du
 
  **Measure Checkpoint Restore Latency** 
 
-As discussed in the [Consider Monitoring Core Training & Fine-Tuning Metrics](#aiml-consider-monitor-fine-tuning-metrics) topic, checkpoint latency is a critical metric during multiple phases of the model lifecycle. The following examples show how to track a custom histogram metric, `checkpoint_restore_duration_seconds``, exposed by your application. Calculate the 95th percentile (P95) duration to monitor restore performance, test with Spot interruptions in a non-production cluster, and set alert thresholds (e.g., <30 seconds) to detect delays.
+As discussed in the [Consider monitoring core training & fine-tuning metrics](#aiml-consider-monitor-fine-tuning-metrics) topic, checkpoint latency is a critical metric during multiple phases of the model lifecycle. The following examples show how to track a custom histogram metric, `checkpoint_restore_duration_seconds``, exposed by your application. Calculate the 95th percentile (P95) duration to monitor restore performance, test with Spot interruptions in a non-production cluster, and set alert thresholds (e.g., <30 seconds) to detect delays.
 
  **AWS-Native CloudWatch Container Insights Example** 
 

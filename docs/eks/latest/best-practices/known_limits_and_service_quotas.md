@@ -1,6 +1,6 @@
 
 
-# Known Limits and Service Quotas
+# Known limits and service quotas
 
 **Tip**  
  [Explore](https://awsworkshop.io/eks?trk=4a9b4147-2490-4c63-bc9f-f8a84b122c8c&sc_channel=el) best practices through Amazon EKS workshops.
@@ -14,7 +14,7 @@ You can review the usage in your account and open a quota increase request at th
 **Note**  
  [Amazon EKS Service Quotas](https://docs.aws.amazon.com/eks/latest/userguide/service-quotas.html) lists the service quotas and has links to request increases where available.
 
-## Other AWS Service Quotas
+## Other AWS service quotas
 <a name="_other_aws_service_quotas"></a>
 
 We have seen EKS customers impacted by the quotas listed below for other AWS services. Some of these may only apply to specific use cases or configurations, however you may consider if your solution will encounter any of these as it scales. The Quotas are organized by Service and each Quota has an ID in the format of L-XXXXXXXX you can use to look it up in the [AWS Service Quotas console](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-resource-limits.html#request-increase) 
@@ -54,7 +54,7 @@ We have seen EKS customers impacted by the quotas listed below for other AWS ser
 | ECR | Images per repository | Can limit the number of workloads in your clusters | L-03A36CE1 | 20,000 | 
 | SecretsManager | Secrets per Region | Can limit the number of workloads in your clusters | L-2F66C23C | 500,000 | 
 
-## AWS Request Throttling
+## AWS request throttling
 <a name="_aws_request_throttling"></a>
 
 AWS services also implement request throttling to ensure that they remain performant and available for all customers. Similar to Service Quotas, each AWS service maintains their own request throttling thresholds. Consider reviewing the respective AWS Service documentation if your workloads will need to quickly issue a large number of API calls or if you notice request throttling errors in your application.
@@ -73,7 +73,7 @@ EC2 API requests around provisioning EC2 network interfaces or IP addresses can 
 | ModifyNetworkInterfaceAttribute | DescribeVolumes | 
 | UnassignPrivateIpAddresses |  | 
 
-## Other Known Limits
+## Other known limits
 <a name="_other_known_limits"></a>
 +  [Route 53 also has a fairly low rate limit of 5 requests per second to the Route 53 API](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html#limits-api-requests). If you have a large number of domains to update with a project like External DNS you may see rate throttling and delays in updating domains.
   + Some [Nitro instance types have a volume attachment limit of 28](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#instance-type-volume-limits) that is shared between Amazon EBS volumes, network interfaces, and NVMe instance store volumes. If your workloads are mounting numerous EBS volumes you may encounter limits to the pod density you can achieve with these instance types

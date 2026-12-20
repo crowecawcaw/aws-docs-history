@@ -1,6 +1,6 @@
 
 
-# Best Practices for Hybrid Deployments
+# Best practices for hybrid deployments
 
 This guide provides guidance on running deployments in on-premise or edge environments with EKS Hybrid Nodes or EKS Anywhere.
 

@@ -1,6 +1,6 @@
 
 
-# Kubernetes pod failover through network disconnections
+# Kubernetes Pod failover through network disconnections
 
 We begin with a review of the key concepts, components, and settings that influence how Kubernetes behaves during network disconnections between nodes and the Kubernetes control plane. EKS is upstream Kubernetes conformant, so all the Kubernetes concepts, components, and settings described here apply to EKS and EKS Hybrid Nodes deployments.
 
@@ -42,7 +42,7 @@ For additional context on upstream Kubernetes pod failover behavior during netwo
 | kubelet | node-status-update-frequency | How often the kubelet posts node status to the control plane. Must be compatible with `nodeMonitorGracePeriod` in node-lifecycle-controller. | 10 | 10 | Yes | 
 | kubelet | node-labels | Labels to add when registering the node in the cluster. The label `topology.kubernetes.io/zone` can be specified with hybrid nodes to group nodes into zones. | None | None | Yes | 
 
-## Kubernetes pod failover through network disconnections
+## Kubernetes Pod failover through network disconnections
 <a name="_kubernetes_pod_failover_through_network_disconnections"></a>
 
 The behavior described here assumes pods are running as Kubernetes Deployments with default settings, and that EKS is used as the Kubernetes provider. Actual behavior might differ based on your environment, type of network disconnection, applications, dependencies, and cluster configuration. The content in this guide was validated using a specific application, cluster configuration, and subset of plugins. It is strongly recommended to test the behavior in your own environment and with your own applications before moving to production.

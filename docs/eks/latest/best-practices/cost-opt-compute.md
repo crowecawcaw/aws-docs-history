@@ -1,6 +1,6 @@
 
 
-# Compute and Autoscaling
+# Compute and autoscaling
 
 As a developer, you’ll make estimates about your application’s resource requirements, e.g. CPU and memory, but if you’re not continually adjusting them they may become outdated which could increase your costs and worsen performance and reliability. Continually adjusting an application’s resource requirements is more important than getting them right the first time.
 
@@ -50,7 +50,7 @@ As clusters grow in size and the variety of workloads increases it becomes more 
 
 If you are using Cluster Autoscaler, it will respect the "minimum" and "maximum" values of each Auto Scaling group (ASG) and only adjust the "desired" value. It’s important to pay attention while setting these values for the underlying ASG since Cluster Autoscaler will not be able to scale down an ASG beyond its "minimum" count. Set the "desired" count as the number of nodes you need during normal business hours and "minimum" as the number of nodes you need during off-business hours. Please refer to [Cluster Autoscaler FAQ](https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/cloudprovider/aws/README.md#auto-discovery-setup) doc.
 
-### Cluster Autoscaler Priority Expander
+### Cluster Autoscaler priority expander
 <a name="_cluster_autoscaler_priority_expander"></a>
 
 The Kubernetes Cluster Autoscaler works by scaling groups of nodes — called a node group — up and down as applications scale up and down. If you are not dynamically scaling workloads then the Cluster Autoscaler will not help you save money. The Cluster Autoscaler requires a cluster admin to create node groups ahead of time for workloads to consume. The node groups need to configured to use instances that have the same "profile", i.e. roughly the same amount of CPU and memory.
@@ -100,7 +100,7 @@ If you have 10 nodes in a cluster and each node is 60% utilized you are not usin
 
 With the descheduler it can look at cluster capacity and utilization after pods have been scheduled or nodes have been added to the cluster. It attempts to keep the total capacity of the cluster above a specified threshold. It can also remove pods based on node taints or new nodes that join the cluster to make sure pods are running in their optimal compute environment. Note that, descheduler does not schedule replacement of evicted pods but relies on the default scheduler for that.
 
-### Karpenter Consolidation
+### Karpenter consolidation
 <a name="_karpenter_consolidation"></a>
 
 Karpenter takes a "groupless" approach to node management. This approach is more flexible for different workload types and requires less up front configuration for cluster administrators. Instead of pre-defining groups and scaling each group as workloads need, Karpenter uses provisioners and node templates to define broadly what type of EC2 instances can be created and settings about the instances as they are created.
@@ -182,7 +182,7 @@ You can isolate resources at a namespace or Karpenter provisioner level. [Resour
 
 Karpenter provisioners can [set limits on some of the consumable resources](https://karpenter.sh/docs/concepts/nodepools/#speclimitsresources) in a cluster (e.g. CPU, GPU), but you will need to configure tenant applications to use the appropriate provisioner. This can prevent a single provisioner from creating too many nodes in a cluster, but it should be continually evaluated to make sure the limit isn’t set too low and in turn, prevent workloads from scaling.
 
-### Scheduled Autoscaling
+### Scheduled autoscaling
 <a name="_scheduled_autoscaling"></a>
 
 You may have the need to scale down your clusters on weekends and off hours. This is particularly relevant for test and non-production clusters where you want to scale down to zero when they are not in use. Solutions like [cluster-turndown](https://github.com/kubecost/cluster-turndown) can scale down the replicas to zero based on a cron schedule. You can also acheive this with Karpenter, outlined in the following [AWS blog](https://aws.amazon.com/blogs/containers/manage-scale-to-zero-scenarios-with-karpenter-and-serverless/).
@@ -272,7 +272,7 @@ While Fargate has many benefits such as no EC2 instance or operating system mana
 
 Fargate cannot benefit from bin packing or CPU over provisioning because the boundary for the workload is a node which is not burstable or shareable between workloads. Fargate will save you EC2 instance management time which itself has a cost, but CPU and memory costs may be more expensive than other EC2 capacity types. Fargate pods can take advantage of compute savings plan to reduce the on-demand cost.
 
-## Optimize Compute Usage
+## Optimize compute usage
 <a name="_optimize_compute_usage"></a>
 
 Another way to save money on your compute infrastructure is to use more efficient compute for the workload. This can come from more performant general purpose compute like [Graviton processors](https://aws.amazon.com/ec2/graviton/) which are up to 20% cheaper and 60% more energy efficient than x86—​or workload specific accelerators such as GPUs and [FPGAs](https://aws.amazon.com/ec2/instance-types/f1/). You will need to build containers that can [run on arm architecture](https://aws.amazon.com/blogs/containers/how-to-build-your-containers-for-arm-and-save-with-graviton-and-spot-instances-on-amazon-ecs/) and [set up nodes with the right accelerators](https://aws.amazon.com/blogs/compute/running-gpu-accelerated-kubernetes-workloads-on-p3-and-p2-ec2-instances-with-amazon-eks/) for your workloads.

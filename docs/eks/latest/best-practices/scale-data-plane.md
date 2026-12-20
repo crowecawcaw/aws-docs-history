@@ -1,6 +1,6 @@
 
 
-# Kubernetes Data Plane
+# Kubernetes data plane
 
 Selecting EC2 instance types is possibly one of the hardest decisions customers face because in clusters with multiple workloads. There is no one-size-fits all solution. Here are some tips to help you avoid common pitfalls with scaling compute.
 

@@ -16,7 +16,7 @@ However, administrators can leverage [gMSA Active Directory](https://docs.micros
 
 Applications that leverage on Windows authentication, and run as Windows containers, benefit from gMSA because the Windows Node is used to exchange the Kerberos ticket on behalf of the container.There are two options available to setup the Windows worker node to support gMSA integration:
 
-<a name="_1_domain_joined_windows_worker_nodes"></a>**1 - Domain-joined Windows worker nodes**
+<a name="_1_domain_joined_windows_worker_nodes"></a>**1 - domain-joined Windows worker nodes**
 
 In this setup, the Windows worker node is domain-joined in the Active Directory domain, and the AD Computer account of the Windows worker nodes is used to authenticate against Active Directory and retrieve the gMSA identity to be used with the pod.
 
@@ -26,7 +26,7 @@ In the following blog post, you will find a detailed step-by-step on how to impl
 
  [Windows Authentication on Amazon EKS Windows pods](https://aws.amazon.com/blogs/containers/windows-authentication-on-amazon-eks-windows-pods/) 
 
-<a name="_2_domainless_windows_worker_nodes"></a>**2 - Domainless Windows worker nodes**
+<a name="_2_domainless_windows_worker_nodes"></a>**2 - domainless Windows worker nodes**
 
 In this setup, the Windows worker node isn’t joined in the Active Directory domain, and a "portable" identity (user/password) is used to authenticate against Active Directory and retrieve the gMSA identity to be used with the pod.
 

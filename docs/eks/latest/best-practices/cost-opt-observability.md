@@ -12,17 +12,17 @@ Observability tools help you efficiently detect, remediate and investigate your 
 
 Logging plays a vital role in monitoring and troubleshooting the applications in your cluster. There are several strategies that can be employed to optimize logging costs. The best practice strategies listed below include examining your log retention policies to implement granular controls on how long log data is kept, sending log data to different storage options based on importance, and utilizing log filtering to narrow down the types of logs messages that are stored. Efficiently managing log telemetry can lead to cost savings for your environments.
 
-## EKS Control Plane
+## EKS control plane
 <a name="_eks_control_plane"></a>
 
-### Optimize Your Control Plane Logs
+### Optimize your control plane logs
 <a name="_optimize_your_control_plane_logs"></a>
 
 The Kubernetes control plane is a [set of components](https://kubernetes.io/docs/concepts/overview/components/#control-plane-components) that manage the clusters and these components send different types of information as log streams to a log group in [Amazon CloudWatch](https://aws.amazon.com/cloudwatch/). While there are benefits to enabling all control plane log types, you should be aware of the information in each log and the associated costs to storing all the log telemetry. You are charged for the standard [CloudWatch Logs data ingestion and storage costs for logs](https://aws.amazon.com/cloudwatch/pricing/) sent to Amazon CloudWatch Logs from your clusters. Before enabling them, evaluate whether each log stream is necessary.
 
 For example, in non-production clusters, selectively enable specific log types, such as the api server logs, only for analysis and deactivate afterward. But for production clusters, where you might not be able to reproduce events, and resolving issues requires more log information, then you can enable all log types. Further control plane cost optimization implementation details are in this [blog](https://aws.amazon.com/blogs/containers/understanding-and-cost-optimizing-amazon-eks-control-plane-logs/) post.
 
-#### Stream Logs to S3
+#### Stream logs to S3
 <a name="_stream_logs_to_s3"></a>
 
 Another cost optimization best practice is streaming control plane logs to S3 via CloudWatch Logs subscriptions. Leveraging CloudWatch Logs [subscriptions](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions.html) allows you to selectively forward logs to S3 which provides more cost efficient long term storage compared to retaining logs indefinitely in CloudWatch. For example, for production clusters, you can create a critical log group and leverage subscriptions to stream these logs to S3 after 15 days. This will ensure you have quick access to the logs for analysis but also save on cost by moving logs to a more cost efficient storage.
@@ -30,10 +30,10 @@ Another cost optimization best practice is streaming control plane logs to S3 vi
 **Important**  
 As of 9/5/2023 EKS logs are classified as Vended Logs in Amazon CloudWatch Logs. Vended Logs are specific AWS service logs natively published by AWS services on behalf of the customer and available at volume discount pricing. Please visit the [Amazon CloudWatch pricing page](https://aws.amazon.com/cloudwatch/pricing/) to learn more about Vended Logs pricing.
 
-## EKS Data Plane
+## EKS data plane
 <a name="_eks_data_plane"></a>
 
-### Log Retention
+### Log retention
 <a name="_log_retention"></a>
 
 Amazon CloudWatch’s default retention policy is to keep logs indefinitely and never expire, incurring storage costs applicable to your AWS region. In order to reduce the storage costs, you can customize the retention policy for each log group based on your workload requirements.
@@ -42,7 +42,7 @@ In a development environment, a lengthy retention period may not be necessary. B
 
 You can [configure your retention periods](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html#SettingLogRetention) in the AWS CloudWatch console or [AWS API](https://docs.aws.amazon.com/cli/latest/reference/logs/put-retention-policy.html) with the duration from 1 day to 10 years based on each log group. Having a flexible retention period can save log storage costs, while also maintaining critical logs.
 
-### Log Storage Options
+### Log storage options
 <a name="_log_storage_options"></a>
 
 Storage is a large driver of observability costs therefore it is crucial to optimize your log storage strategy. Your strategies should align with your workloads requirements while maintaining performance and scalability. One strategy to reduce the costs of storing logs is to leverage AWS S3 buckets and its different storage tiers.
@@ -85,7 +85,7 @@ However, this will not have an instant affect on your cost savings. For addition
 
 For storing Amazon CloudWatch logs long term, we recommend exporting your Amazon EKS CloudWatch logs to Amazon Simple Storage Service (Amazon S3). You can forward the logs to Amazon S3 bucket by creating an export task via the [Console](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/S3ExportTasksConsole.html) or the API. After you have done so, Amazon S3 presents many options to further reduce cost. You can define your own [Amazon S3 Lifecycle rules](https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lifecycle-mgmt.html) to move your logs to a storage class that a fits your needs, or leverage the [Amazon S3 Intelligent-Tiering](https://aws.amazon.com/s3/storage-classes/intelligent-tiering/) storage class to have AWS automatically move data to long-term storage based on your usage pattern. Please refer to this [blog](https://aws.amazon.com/blogs/containers/understanding-and-cost-optimizing-amazon-eks-control-plane-logs/) for more details. For example, for your production environment logs reside in CloudWatch for more than 30 days then exported to Amazon S3 bucket. You can then use Amazon Athena to query the data in Amazon S3 bucket if you need to refer back to the logs at a later time.
 
-### Reduce Log Levels
+### Reduce log levels
 <a name="_reduce_log_levels"></a>
 
 Practice selective logging for your application. Both your applications and nodes output logs by default. For your application logs, adjust the log levels to align with the criticality of the workload and environment. For example, the java application below is outputting `INFO` logs which is the typical default application configuration and depending on the code can result in a high volume of log data.
@@ -129,7 +129,7 @@ image-gc-low-threshold-percent = "80"
 
 For a development environment, you can set the log level greater than **2** in order to view additional events, this is good for debugging. For a production environment, you can set the level to **0** in order to view only critical events.
 
-### Leverage Filters
+### Leverage filters
 <a name="_leverage_filters"></a>
 
 When using a default EKS Fluentbit configuration to send container logs to Cloudwatch, FluentBit captures and send **ALL** application container logs enriched with Kubernetes metadata to Cloudwatch as shown in the `[INPUT]` configuration block below.
@@ -281,7 +281,7 @@ config: |
 
 The primary cost associated with tracing stem from trace storage generation. With tracing, the aim is to gather sufficient data to diagnose and understand performance aspects. However, as X-Ray traces costs are based on data forwarded to X-Ray, erasing traces after it has been forward will not reduce your costs. Let’s review ways to lower your costs for tracing while maintaining data for you to perform proper analysis.
 
-### Apply Sampling rules
+### Apply sampling rules
 <a name="_apply_sampling_rules"></a>
 
 The X-Ray sampling rate is conservative by default. Define sampling rules where you can control the amount of data that you gather. This will improve performance efficiency while reducing costs. By [decreasing the sampling rate](https://docs.aws.amazon.com/xray/latest/devguide/xray-console-sampling.html#xray-console-custom), you can collect traces from the request only what your workloads needs while maintaining a lower cost structure.
@@ -313,7 +313,7 @@ For example, you have java application that you want to debug the traces of all 
 
  **Via the Console** 
 
-### Apply Tail Sampling with AWS Distro for OpenTelemetry (ADOT)
+### Apply tail sampling with AWS Distro for OpenTelemetry (ADOT)
 <a name="_apply_tail_sampling_with_aws_distro_for_opentelemetry_adot"></a>
 
 ADOT Tail Sampling allows you to control the volume of traces ingested in the service. However, Tail Sampling allows you to define the sampling policies after all the spans in the request have been completed instead of at the beginning. This further limits the amount of raw data transferred to CloudWatch, hence reducing cost.
@@ -341,14 +341,14 @@ service:
       exporters: [awsxray]
 ```
 
-### Leverage Amazon S3 Storage options
+### Leverage Amazon S3 storage options
 <a name="_leverage_amazon_s3_storage_options"></a>
 
 You should leverage AWS S3 bucket and its different storage classes to store the traces. Export traces to S3 before the retention period expires. Use Amazon S3 Lifecycle rules to move the trace data to the storage class that meets your requirements.
 
 For example, if you have traces that are 90 days old, [Amazon S3 Intelligent-Tiering](https://aws.amazon.com/s3/storage-classes/intelligent-tiering/) can automatically move the data to long-term storage based on your usage pattern. You can use [Amazon Athena](https://aws.amazon.com/athena/) to query the data in Amazon S3 if you need to refer back to the traces at a later time. This can further reduce your cost for distributed tracing.
 
-## Additional Resources:
+## Additional resources:
 <a name="_additional_resources"></a>
 +  [Observability Best Practices Guide](https://aws-observability.github.io/observability-best-practices/guides/) 
 +  [Best Practices Metrics Collection](https://aws-observability.github.io/observability-best-practices/guides/containers/oss/eks/best-practices-metrics-collection/) 

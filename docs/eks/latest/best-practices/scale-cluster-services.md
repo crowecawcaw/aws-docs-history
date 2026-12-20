@@ -1,6 +1,6 @@
 
 
-# Cluster Services
+# Cluster services
 
 Cluster services run inside an EKS cluster, but they are not user workloads. If you have a Linux server you often need to run services like NTP, syslog, and a container runtime to support your workloads. Cluster services are similar, supporting services that help you automate and operate your cluster. In Kubernetes these are usually run in the kube-system namespace and some are run as [DaemonSets](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/).
 
@@ -39,7 +39,7 @@ spec:
 
 If you lower ndots to a value that is too low or the domains you are connecting to do not include enough specificity (including trailing .) then it is possible DNS lookups will fail. Make sure you test how this setting will impact your workloads.
 
-### Scale CoreDNS Horizontally
+### Scale CoreDNS horizontally
 <a name="_scale_coredns_horizontally"></a>
 
 CoreDNS instances can scale by adding additional replicas to the deployment. It’s recommended you use [NodeLocal DNS](https://kubernetes.io/docs/tasks/administer-cluster/nodelocaldns/) or the [cluster proportional autoscaler](https://github.com/kubernetes-sigs/cluster-proportional-autoscaler) to scale CoreDNS.
@@ -48,7 +48,7 @@ NodeLocal DNS will require run one instance per node—​as a DaemonSet—​wh
 
 If using the [CoreDNS EKS add-on](https://docs.aws.amazon.com/eks/latest/userguide/managing-coredns.html), consider enabling the [autoscaling](https://docs.aws.amazon.com/eks/latest/userguide/coredns-autoscaling.html) option. The CoreDNS autoscaler dynamically adjusts the number of CoreDNS replicas by monitoring node count and CPU cores, using a formula that takes the maximum of (nodes÷16) or (CPU cores÷256), scaling up immediately when needed and down gradually to maintain stability.
 
-## Scale Kubernetes Metrics Server Vertically
+## Scale Kubernetes Metrics Server vertically
 <a name="_scale_kubernetes_metrics_server_vertically"></a>
 
 The Kubernetes Metrics Server supports horizontal and vertical scaling. By horizontally scaling the Metrics Server it will be highly available, but it will not scale horizontally to handle more cluster metrics. You will need to vertically scale the Metrics Server based on [their recommendations](https://kubernetes-sigs.github.io/metrics-server/#scaling) as nodes and collected metrics are added to the cluster.

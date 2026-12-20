@@ -1,6 +1,6 @@
 
 
-# EKS Auto Mode - Security
+# EKS Auto Mode - security
 
 **Tip**  
  [Explore](https://awsworkshop.io/eks?trk=4a9b4147-2490-4c63-bc9f-f8a84b122c8c&sc_channel=el) best practices through Amazon EKS workshops.
@@ -24,12 +24,12 @@ EKS Auto Mode enforces these security controls by default, helping organizations
 **Important**  
 While EKS Auto Mode provides enhanced security capabilities, organizations should still implement appropriate security controls at the application layer and follow security best practices for their workloads running on the cluster.
 
-## Security Architecture
+## Security architecture
 <a name="_security_architecture"></a>
 
 EKS Auto Mode implements security controls across multiple layers of the EKS infrastructure, from the control plane to individual nodes. Understanding this architecture is crucial for effectively managing and securing your EKS clusters.
 
-### Control Plane Security
+### Control plane security
 <a name="_control_plane_security"></a>
 
 The EKS control plane in EKS Auto Mode maintains the same high-security standards as traditional EKS clusters while adding new security capabilities:
@@ -38,12 +38,12 @@ The EKS control plane in EKS Auto Mode maintains the same high-security standard
 +  **Enhanced Component Management**: Critical components like auto-scaling, ENI management, and EBS controllers are moved outside the cluster and managed by AWS.
 +  **Improved Security Controls and Audit Capabilities**: EKS Auto Mode required permissions, beyond standard EKS clusters, are fully managed through the cluster IAM role rather than individual node roles.
 
-### IAM Integration and Access Management
+### IAM integration and access management
 <a name="_iam_integration_and_access_management"></a>
 
 EKS Auto Mode provides enhanced integration with AWS Identity and Access Management (IAM) through EKS Access Entries and EKS Pod Identity.
 
-#### Cluster Access Management
+#### Cluster access management
 <a name="_cluster_access_management"></a>
 
 EKS Auto Mode introduces improvements to cluster access management through the Cluster Access Management (CAM) API:
@@ -82,7 +82,7 @@ aws eks create-pod-identity-association \
 **Important**  
 Pod Identity is the recommended approach for IAM permissions in EKS Auto Mode as it provides enhanced security features and simplified management compared to IRSA.
 
-#### Node IAM Role
+#### Node IAM role
 <a name="_node_iam_role"></a>
 
 EKS Auto Mode uses a new `AmazonEKSWorkerNodeMinimalPolicy` which provides only the permissions required for EKS Auto Mode nodes to operate. Those permissions:
@@ -92,12 +92,12 @@ EKS Auto Mode uses a new `AmazonEKSWorkerNodeMinimalPolicy` which provides only 
 
 This minimal policy approach helps improve the security posture by limiting the permissions available to the node and its workloads.
 
-### Node Security
+### Node security
 <a name="_node_security"></a>
 
 EKS Auto Mode introduces several significant security improvements at the node level:
 
-#### EC2 Managed Instances Security
+#### EC2 managed instances security
 <a name="_ec2_managed_instances_security"></a>
 
 EKS Auto Mode nodes use Amazon EC2 Managed Instances with enhanced security properties:
@@ -106,7 +106,7 @@ EKS Auto Mode nodes use Amazon EC2 Managed Instances with enhanced security prop
 + Mandatory node replacement within 21 days to ensure regular security updates
 + Restricted access to instance metadata using IMDSv2 with controlled hop limits
 
-#### Operating System Security
+#### Operating system security
 <a name="_operating_system_security"></a>
 
 The operating system is a custom variant of [Bottlerocket](https://aws.amazon.com/bottlerocket/), optimized for EKS Auto Mode, that includes:
@@ -116,7 +116,7 @@ The operating system is a custom variant of [Bottlerocket](https://aws.amazon.co
 + Disabled SSH access and removal of unnecessary services
 + Automated security patches through node rotation
 
-#### Node Component Security
+#### Node component security
 <a name="_node_component_security"></a>
 
 Node components are configured with security best practices:
@@ -125,12 +125,12 @@ Node components are configured with security best practices:
 + Automated certificate management and rotation
 + Restricted node-to-control-plane communication
 
-### Network Security
+### Network security
 <a name="_network_security"></a>
 
 EKS Auto Mode implements several network security features to ensure secure communication within the cluster and with external resources:
 
-#### VPC CNI Network Policy
+#### VPC CNI network policy
 <a name="_vpc_cni_network_policy"></a>
 
 EKS Auto Mode leverages the native Kubernetes Network Policy support of the Amazon VPC CNI Plugin:
@@ -176,7 +176,7 @@ spec:
   - Egress
 ```
 
-#### Enhanced ENI Management
+#### Enhanced ENI management
 <a name="_enhanced_eni_management"></a>
 
 EKS Auto Mode provides improved security for Elastic Network Interface (ENI) management:
@@ -184,24 +184,24 @@ EKS Auto Mode provides improved security for Elastic Network Interface (ENI) man
 + Separation of control traffic from data traffic
 + Automated IP address management with reduced privileges required on nodes
 
-### Storage Security
+### Storage security
 <a name="_storage_security"></a>
 
 EKS Auto Mode provides enhanced security features for both ephemeral and persistent storage:
 
-#### Ephemeral Storage
+#### Ephemeral storage
 <a name="_ephemeral_storage"></a>
 + All data written to ephemeral volumes is automatically encrypted
 + Uses industry-standard AES-256 cryptographic algorithm
 + Encryption and decryption handled seamlessly by the service
 
-#### EBS Volumes
+#### EBS volumes
 <a name="_ebs_volumes"></a>
 + Root and data EBS volumes are always encrypted
 + Volumes are configured to be deleted upon termination of the instance
 + There is an option to specify custom KMS keys for encryption
 
-#### EFS Integration
+#### EFS integration
 <a name="_efs_integration"></a>
 + Support for encryption in transit with EFS
 + Automatic encryption at rest for EFS file systems
@@ -210,12 +210,12 @@ EKS Auto Mode provides enhanced security features for both ephemeral and persist
 **Important**  
 When using EFS with EKS Auto Mode, ensure that the appropriate encryption settings are configured at the EFS file system level, as EKS Auto Mode does not manage EFS encryption directly.
 
-### Monitoring and Logging
+### Monitoring and logging
 <a name="_monitoring_and_logging"></a>
 
 EKS Auto Mode provides enhanced monitoring and logging capabilities to help you maintain visibility into your cluster’s security posture and operational health.
 
-#### Control Plane Logging
+#### Control plane logging
 <a name="_control_plane_logging"></a>
 
 EKS Auto Mode maintains the same control plane logging capabilities as standard EKS, however it enables all logs by default for enhanced monitoring.
@@ -226,7 +226,7 @@ EKS Auto Mode maintains the same control plane logging capabilities as standard 
 **Important**  
 Control plane logging incurs additional costs for log storage in CloudWatch. Consider your logging strategy carefully to balance security needs with cost management.
 
-#### Node-level Logging
+#### Node-level logging
 <a name="_node_level_logging"></a>
 
 EKS Auto Mode enhances node-level logging:
@@ -234,7 +234,7 @@ EKS Auto Mode enhances node-level logging:
 + Node logs are retained even after node termination, aiding in post-incident analysis
 + Enhanced visibility into node-level security events and operational issues
 
-### Amazon GuardDuty Integration
+### Amazon GuardDuty integration
 <a name="_amazon_guardduty_integration"></a>
 
 EKS Auto Mode clusters seamlessly integrate with Amazon GuardDuty for enhanced threat detection. Features include:
@@ -250,12 +250,12 @@ aws guardduty update-detector \
     --data-sources '{"Kubernetes":{"AuditLogs":{"Enable":true}}}'
 ```
 
-#### Amazon GuardDuty Integration for Runtime Security
+#### Amazon GuardDuty integration for runtime security
 <a name="_amazon_guardduty_integration_for_runtime_security"></a>
 
 Amazon GuardDuty provides essential runtime security monitoring for EKS Auto Mode clusters, offering comprehensive threat detection and security monitoring capabilities. This integration is particularly important as it helps identify potential security threats and malicious activity in real-time.
 
-##### Key GuardDuty Features for EKS Auto Mode
+##### Key GuardDuty features for EKS Auto Mode
 <a name="_key_guardduty_features_for_eks_auto_mode"></a>
 +  **Runtime Monitoring**:
   + Continuous monitoring of runtime behavior
@@ -290,7 +290,7 @@ aws guardduty update-detector \
 **Important**  
 GuardDuty Runtime Monitoring is automatically supported in EKS Auto Mode clusters, providing enhanced security visibility without additional configuration at the node level.
 
-##### GuardDuty Findings Integration
+##### GuardDuty findings integration
 <a name="_guardduty_findings_integration"></a>
 
 GuardDuty findings can be integrated with other AWS services for automated response:
@@ -316,7 +316,7 @@ aws securityhub enable-security-hub \
     --region us-west-2
 ```
 
-##### Best Practices for GuardDuty with EKS Auto Mode
+##### Best practices for GuardDuty with EKS Auto Mode
 <a name="_best_practices_for_guardduty_with_eks_auto_mode"></a>
 
 1.  **Enable All Finding Types**:
@@ -340,7 +340,7 @@ aws securityhub enable-security-hub \
 **Warning**  
 While GuardDuty provides comprehensive security monitoring, it should be part of a defense-in-depth strategy that includes other security controls such as Network Policies, Pod Security Standards, and proper RBAC configuration.
 
-## Frequently Asked Questions (FAQ)
+## Frequently asked questions (FAQ)
 <a name="_frequently_asked_questions_faq"></a>
 
 Q: How does EKS Auto Mode differ from standard EKS in terms of security? A: EKS Auto Mode provides enhanced security through EC2 Managed Instances, automated patching, mandatory node rotation, and built-in security controls. It reduces the operational overhead while maintaining strong security posture by having AWS manage more of the security aspects.

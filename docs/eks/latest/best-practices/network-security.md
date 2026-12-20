@@ -32,7 +32,7 @@ When you first provision an EKS cluster, VPC CNI Network Policy functionality is
 ## Recommendations
 <a name="_recommendations"></a>
 
-### Getting Started with Network Policies - Follow Principle of Least Privilege
+### Getting started with network policies - follow principle of least privilege
 <a name="_getting_started_with_network_policies_follow_principle_of_least_privilege"></a>
 
 #### Create a default deny policy
@@ -95,7 +95,7 @@ spec:
 ![allow-dns-access](https://docs.aws.amazon.com/eks/latest/best-practices/images/security/allow-dns-access.jpg)
 
 
-#### Incrementally add rules to selectively allow the flow of traffic between namespaces/pods
+#### Incrementally add rules to selectively allow the flow of traffic between namespaces/Pods
 <a name="_incrementally_add_rules_to_selectively_allow_the_flow_of_traffic_between_namespacespods"></a>
 
 Understand the application requirements and create fine-grained ingress and egress rules as needed. Below example shows how to restrict ingress traffic on port 80 to `app-one` from `client-one`. This helps minimize the attack surface and reduces the risk of unauthorized access.
@@ -211,7 +211,7 @@ Security groups for pods relies on a feature known as [ENI trunking](https://doc
 
 While security groups for pods offers an AWS-native way to control network traffic within and outside of your cluster without the overhead of a policy daemon, other options are available. For example, the Cilium policy engine allows you to reference a DNS name in a network policy. Calico Enterprise includes an option for mapping network policies to AWS security groups. If you’ve implemented a service mesh like Istio, you can use an egress gateway to restrict network egress to specific, fully qualified domains or IP addresses. For further information about this option, read the three part series on [egress traffic control in Istio](https://istio.io/blog/2019/egress-traffic-control-in-istio-part-1/).
 
-## When to use Network Policy vs Security Group for Pods?
+## When to use network policy vs security group for Pods?
 <a name="_when_to_use_network_policy_vs_security_group_for_pods"></a>
 
 ### When to use Kubernetes network policy
@@ -220,7 +220,7 @@ While security groups for pods offers an AWS-native way to control network traff
   + Suitable for controlling network traffic between pods inside a cluster (east-west traffic)
 +  **Control traffic at the IP address or port level (OSI layer 3 or 4)** 
 
-### When to use AWS Security groups for pods (SGP)
+### When to use AWS security groups for Pods (SGP)
 <a name="_when_to_use_aws_security_groups_for_pods_sgp"></a>
 +  **Leverage existing AWS configurations** 
   + If you already have complex set of EC2 security groups that manage access to AWS services and you are migrating applications from EC2 instances to EKS, SGPs can be a very good choice allowing you to reuse security group resources and apply them to your pods.
@@ -229,7 +229,7 @@ While security groups for pods offers an AWS-native way to control network traff
 +  **Isolation of Pod & Node traffic** 
   + If you want to completely separate pod traffic from the rest of the node traffic, use SGP in `POD_SECURITY_GROUP_ENFORCING_MODE=strict` mode.
 
-### Best practices using Security groups for pods and Network Policy
+### Best practices using security groups for Pods and network policy
 <a name="_best_practices_using_security_groups_for_pods_and_network_policy"></a>
 +  **Layered security** 
   + Use a combination of SGP and kubernetes network policy for a layered security approach
@@ -248,7 +248,7 @@ Security Groups for pods provides two enforcing modes: `strict` and `standard`. 
 
 When it comes to network security, a layered approach is often the most effective solution. Using kubernetes network policy and SGP in combination can provide a robust defense-in-depth strategy for your applications running in EKS.
 
-## Service Mesh Policy Enforcement or Kubernetes network policy
+## Service mesh policy enforcement or Kubernetes network policy
 <a name="_service_mesh_policy_enforcement_or_kubernetes_network_policy"></a>
 
 A `service mesh` is a dedicated infrastructure layer that you can add to your applications. It allows you to transparently add capabilities like observability, traffic management, and security, without adding them to your own code.
@@ -271,19 +271,19 @@ Service mesh enforces policies at Layer 7 (application) of OSI model whereas kub
 **Note**  
 Network policies and Service mesh can also be used together. Use network policies to provide a baseline level of security and isolation between your pods and then use a service mesh to add additional capabilities like traffic management, observability and security.
 
-## ThirdParty Network Policy Engines
+## ThirdParty network policy engines
 <a name="_thirdparty_network_policy_engines"></a>
 
 Consider a Third Party Network Policy Engine when you have advanced policy requirements like Global Network Policies, support for DNS Hostname based rules, Layer 7 rules, ServiceAccount based rules, and explicit deny/log actions, etc., [Calico](https://docs.tigera.io/calico/latest/about/), is an open source policy engine from [Tigera](https://tigera.io) that works well with EKS. In addition to implementing the full set of Kubernetes network policy features, Calico supports extended network polices with a richer set of features, including support for layer 7 rules, e.g. HTTP, when integrated with Istio. Calico policies can be scoped to Namespaces, Pods, service accounts, or globally. When policies are scoped to a service account, it associates a set of ingress/egress rules with that service account. With the proper RBAC rules in place, you can prevent teams from overriding these rules, allowing IT security professionals to safely delegate administration of namespaces. Isovalent, the maintainers of [Cilium](https://cilium.readthedocs.io/en/stable/intro/), have also extended the network policies to include partial support for layer 7 rules, e.g. HTTP. Cilium also has support for DNS hostnames which can be useful for restricting traffic between Kubernetes Services/Pods and resources that run within or outside of your VPC. By contrast, Calico Enterprise includes a feature that allows you to map a Kubernetes network policy to an AWS security group, as well as DNS hostnames.
 
 You can find a list of common Kubernetes network policies at https://github.com/ahmetb/kubernetes-network-policy-recipes. A similar set of rules for Calico are available at https://docs.projectcalico.org/security/calico-network-policy.
 
-### Migration to Amazon VPC CNI Network Policy Engine
+### Migration to Amazon VPC CNI network policy engine
 <a name="_migration_to_amazon_vpc_cni_network_policy_engine"></a>
 
 To maintain consistency and avoid unexpected pod communication behavior, it is recommended to deploy only one Network Policy Engine in your cluster. If you want to migrate from 3P to VPC CNI Network Policy Engine, we recommend converting your existing 3P NetworkPolicy CRDs to the Kubernetes NetworkPolicy resources before enabling VPC CNI network policy support. And, test the migrated policies in a separate test cluster before applying them in you production environment. This allows you to identify and address any potential issues or inconsistencies in pod communication behavior.
 
-#### Migration Tool
+#### Migration tool
 <a name="_migration_tool"></a>
 
 To assist in your migration process, we have developed a tool called [K8s Network Policy Migrator](https://github.com/awslabs/k8s-network-policy-migrator) that converts your existing Calico/Cilium network policy CRDs to Kubernetes native network policies. After conversion you can directly test the converted network policies on your new clusters running VPC CNI network policy controller. The tool is designed to help you streamline the migration process and ensure a smooth transition.
@@ -293,7 +293,7 @@ Migration tool will only convert 3P policies that are compatible with native kub
 
 Please note that migration tool is currently not supported by AWS VPC CNI Network policy engineering team, it is made available to customers on a best-effort basis. We encourage you to utilize this tool to facilitate your migration process. In the event that you encounter any issues or bugs with the tool, we kindly ask you create a [GitHub issue](https://github.com/awslabs/k8s-network-policy-migrator/issues). Your feedback is invaluable to us and will assist in the continuous improvement of our services.
 
-### Additional Resources
+### Additional resources
 <a name="_additional_resources"></a>
 +  [Kubernetes & Tigera: Network Policies, Security, and Audit](https://youtu.be/lEY2WnRHYpg) 
 +  [Calico Enterprise](https://www.tigera.io/tigera-products/calico-enterprise/) 
@@ -306,12 +306,12 @@ Please note that migration tool is currently not supported by AWS VPC CNI Networ
 
 Applications that need to conform to PCI, HIPAA, or other regulations may need to encrypt data while it is in transit. Nowadays TLS is the de facto choice for encrypting traffic on the wire. TLS, like it’s predecessor SSL, provides secure communications over a network using cryptographic protocols. TLS uses symmetric encryption where the keys to encrypt the data are generated based on a shared secret that is negotiated at the beginning of the session. The following are a few ways that you can encrypt data in a Kubernetes environment.
 
-### Nitro Instances
+### Nitro instances
 <a name="_nitro_instances"></a>
 
 Traffic exchanged between the following Nitro instance types, e.g. C5n, G4, I3en, M5dn, M5n, P3dn, R5dn, and R5n, is automatically encrypted by default. When there’s an intermediate hop, like a transit gateway or a load balancer, the traffic is not encrypted. See [Encryption in transit](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/data-protection.html#encryption-transit) for further details on encryption in transit as well as the complete list of instances types that support network encryption by default.
 
-### Service Mesh
+### Service mesh
 <a name="_service_mesh"></a>
 
 Encryption in transit can also be implemented with a service mesh like App Mesh, Linkerd v2, and Istio. AppMesh supports [mTLS](https://docs.aws.amazon.com/app-mesh/latest/userguide/mutual-tls.html) with X.509 certificates or Envoy’s Secret Discovery Service(SDS). Linkerd and Istio both have support for mTLS.
@@ -326,7 +326,7 @@ The [aws-app-mesh-examples](https://github.com/aws/aws-app-mesh-examples) GitHub
 +  [Configuring TLS with File Provided TLS Certificates](https://github.com/aws/aws-app-mesh-examples/tree/master/walkthroughs/howto-tls-file-provided) 
 +  [Configuring TLS with AWS Certificate Manager](https://github.com/aws/aws-app-mesh-examples/tree/master/walkthroughs/tls-with-acm) 
 
-### Ingress Controllers and Load Balancers
+### Ingress controllers and load balancers
 <a name="_ingress_controllers_and_load_balancers"></a>
 
 Ingress controllers are a way for you to intelligently route HTTP/S traffic that emanates from outside the cluster to services running inside the cluster. Oftentimes, these Ingresses are fronted by a layer 4 load balancer, like the Classic Load Balancer or the Network Load Balancer (NLB). Encrypted traffic can be terminated at different places within the network, e.g. at the load balancer, at the ingress resource, or the Pod. How and where you terminate your SSL connection will ultimately be dictated by your organization’s network security policy. For instance, if you have a policy that requires end-to-end encryption, you will have to decrypt the traffic at the Pod. This will place additional burden on your Pod as it will have to spend cycles establishing the initial handshake. Overall SSL/TLS processing is very CPU intensive. Consequently, if you have the flexibility, try performing the SSL offload at the Ingress or the load balancer.
@@ -397,12 +397,12 @@ Some Ingresses, like the AWS LB controller, implement the SSL/TLS using Annotati
 
 You can enable TLS and mTLS to secure your EKS application workloads at the ingress, on the pod, and between pods using ACM Private Certificate Authority (CA) and [cert-manager](https://cert-manager.io/), a popular Kubernetes add-on to distribute, renew, and revoke certificates. ACM Private CA is a highly-available, secure, managed CA without the upfront and maintenance costs of managing your own CA. If you are using the default Kubernetes certificate authority, there is an opportunity to improve your security and meet compliance requirements with ACM Private CA. ACM Private CA secures private keys in FIPS 140-2 Level 3 hardware security modules (very secure), compared with the default CA storing keys encoded in memory (less secure). A centralized CA also gives you more control and improved auditability for private certificates both inside and outside of a Kubernetes environment.
 
-#### Short-Lived CA Mode for Mutual TLS Between Workloads
+#### Short-lived CA mode for mutual TLS between workloads
 <a name="iam-ca-mode"></a>
 
 When using ACM Private CA for mTLS in EKS, it is recommended that you use short lived certificates with *short-lived CA mode*. Although it is possible to issue out short-lived certificates in the general-purpose CA mode, using short-lived CA mode works out more cost-effective (\~75% cheaper than general mode) for use cases where new certificates need to be issued frequently. In addition to this, you should try to align the validity period of the private certificates with the lifetime of the pods in your EKS cluster. [Learn more about ACM Private CA and its benefits here](https://aws.amazon.com/certificate-manager/private-certificate-authority/).
 
-#### ACM Setup Instructions
+#### ACM setup instructions
 <a name="_acm_setup_instructions"></a>
 
 Start by creating a Private CA by following procedures provided in the [ACM Private CA tech docs](https://docs.aws.amazon.com/acm-pca/latest/userguide/create-CA.html). Once you have a Private CA, install cert-manager using [regular installation instructions](https://cert-manager.io/docs/installation/). After installing cert-manager, install the Private CA Kubernetes cert-manager plugin by following the [setup instructions in GitHub](https://github.com/cert-manager/aws-privateca-issuer#setup). The plugin lets cert-manager request private certificates from ACM Private CA.
@@ -454,7 +454,7 @@ Your EKS cluster is configured to request certificates from Private CA. You can 
 
 If you are running Istio in your EKS cluster, you can disable the Istio control plane (specifically `istiod`) from functioning as the root Certificate Authority (CA), and configure ACM Private CA as the root CA for mTLS between workloads. If you’re going with this approach, consider using the *short-lived CA mode* in ACM Private CA. Refer to the [previous section](#iam-ca-mode) and this [blog post](https://aws.amazon.com/blogs/security/how-to-use-aws-private-certificate-authority-short-lived-certificate-mode) for more details.
 
-#### How Certificate Signing Works in Istio (Default)
+#### How certificate signing works in Istio (default)
 <a name="_how_certificate_signing_works_in_istio_default"></a>
 
 Workloads in Kubernetes are identified using service accounts. If you don’t specify a service account, Kubernetes will automatically assign one to your workload. Also, service accounts automatically mount an associated token. This token is used by the service account for workloads to authenticate against the Kubernetes API. The service account may be sufficient as an identity for Kubernetes but Istio has its own identity management system and CA. When a workload starts up with its envoy sidecar proxy, it needs an identity assigned from Istio in order for it to be deemed as trustworthy and allowed to communicate with other services in the mesh.
@@ -466,7 +466,7 @@ Default flow for Istio Certificate Signing Requests:
 ![Default flow for Istio Certificate Signing Requests](https://docs.aws.amazon.com/eks/latest/best-practices/images/security/default-istio-csr-flow.png)
 
 
-#### How Certificate Signing Works in Istio with ACM Private CA
+#### How certificate signing works in Istio with ACM Private CA
 <a name="_how_certificate_signing_works_in_istio_with_acm_private_ca"></a>
 
 You can use a cert-manager add-on called the Istio Certificate Signing Request agent ([istio-csr](https://cert-manager.io/docs/projects/istio-csr/)) to integrate Istio with ACM Private CA. This agent allows Istio workloads and control plane components to be secured with cert manager issuers, in this case ACM Private CA. The *istio-csr* agent exposes the same service that *istiod* serves in the default config of validating incoming CSRs. Except, after verification, it will convert the requests into resources that cert manager supports (i.e. integrations with external CA issuers).
@@ -476,7 +476,7 @@ Whenever there’s a CSR from a workload, it will be forwarded to *istio-csr*, w
 **Flow for Istio Certificate Signing Requests with istio-csr**  
 image::istio-csr-with-acm-private-ca.png[Flow for Istio Certificate Signing Requests with istio-csr]
 
-#### Istio with Private CA Setup Instructions
+#### Istio with Private CA setup instructions
 <a name="_istio_with_private_ca_setup_instructions"></a>
 
 1. Start by following the same [setup instructions in this section](#iam-cert-manager) to complete the following:

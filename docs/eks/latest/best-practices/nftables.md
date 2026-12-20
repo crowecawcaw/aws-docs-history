@@ -1,6 +1,6 @@
 
 
-# Running kube-proxy in nftables Mode
+# Running kube-proxy in nftables mode
 
 With `kube-proxy` in nftables mode, Amazon EKS can resolve the [network latency issue](https://docs.aws.amazon.com/eks/latest/best-practices/control-plane.html#reliability_cprunning_large_clusters) common in large clusters with over 1,000 services running kube-proxy in iptables mode. Iptables mode processes packet filtering rules sequentially for the first packet of each connection, which causes this performance issue. nftables is the successor to iptables, and the nftables `kube-proxy` backend addresses this latency issue by processing packets in near-constant time regardless of cluster size. To avoid this issue, configure your cluster to run `kube-proxy` in nftables mode.
 
@@ -69,7 +69,7 @@ If your worker nodes were joined to your cluster before you made these changes, 
 kubectl -n kube-system rollout restart ds kube-proxy
 ```
 
-### Performance Considerations
+### Performance considerations
 <a name="nftables-performance"></a>
 
 Although nftables mode is generally available starting with Kubernetes version `v1.33`, we recommend using this mode only starting with `v1.36`. In `kube-proxy` v1.36.0, the Kubernetes project made many performance enhancements to how nftables maps and rules are constructed. These changes significantly reduce the number of chains and `jump`/`goto` rules, vastly improving sync performance at scale.

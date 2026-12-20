@@ -1,6 +1,6 @@
 
 
-# Monitoring EKS workloads for Network performance issues
+# Monitoring EKS workloads for network performance issues
 
 ## Monitoring CoreDNS traffic for DNS throttling issues
 <a name="_monitoring_coredns_traffic_for_dns_throttling_issues"></a>
@@ -20,7 +20,7 @@ The Deployment for CoreDNS has an anti-affinity policy that instructs the Kubern
 
 An easy way to identify the DNS throttling issues in worker nodes is by capturing `linklocal_allowance_exceeded` metric. The [linklocal\_allowance\_exceeded](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/metrics-collected-by-CloudWatch-agent.html#linux-metrics-enabled-by-CloudWatch-agent) is number of packets dropped because the PPS of the traffic to local proxy services exceeded the maximum for the network interface. This impacts traffic to the DNS service, the Instance Metadata Service, and the Amazon Time Sync Service. Instead of tracking this event real-time, we can stream this metric to [Amazon Managed Service for Prometheus](https://aws.amazon.com/prometheus/) as well and can have them visualized in [Amazon Managed Grafana](https://aws.amazon.com/grafana/) 
 
-## Monitoring DNS query delays using Conntrack metrics
+## Monitoring DNS query delays using conntrack metrics
 <a name="_monitoring_dns_query_delays_using_conntrack_metrics"></a>
 
 Another metric that can help in monitoring the CoreDNS throttling / query delay are `conntrack_allowance_available` and `conntrack_allowance_exceeded`. Connectivity failures caused by exceeding Connections Tracked allowances can have a larger impact than those resulting from exceeding other allowances. When relying on TCP to transfer data, packets that are queued or dropped due to exceeding EC2 instance network allowances, such as Bandwidth, PPS, etc., are typically handled gracefully thanks to TCP’s congestion control capabilities. Impacted flows will be slowed down, and lost packets will be retransmitted. However, when an instance exceeds its Connections Tracked allowance, no new connections can be established until some of the existing ones are closed to make room for new connections.
@@ -29,7 +29,7 @@ Another metric that can help in monitoring the CoreDNS throttling / query delay 
 
  `conntrack_allowance_available` is the number of tracked connections that can be established by the instance before hitting the Connections Tracked allowance of that instance type (supported for nitro-based instance only). `conntrack_allowance_exceeded` is the number of packets dropped because connection tracking exceeded the maximum for the instance and new connections could not be established.
 
-## Other important Network performance metrics
+## Other important network performance metrics
 <a name="_other_important_network_performance_metrics"></a>
 
 Other important network performance metrics include:

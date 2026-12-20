@@ -1,18 +1,18 @@
 
 
-# Protecting EKS Cluster Control Plane with Service Control Policies
+# Protecting EKS cluster control plane with service control policies
 
-## Problem Statement
+## Problem statement
 <a name="_problem_statement"></a>
 
 In multi-team organizations, a central platform or infrastructure team often provisions and manages EKS clusters on behalf of application teams. Application teams need the ability to deploy workloads (create namespaces, deployments, services, etc.) but should not be able to modify the cluster’s AWS-level control plane, such as upgrading the cluster version, changing networking configuration, adding or removing node groups, or deleting the cluster.
 
 Without guardrails at the AWS API layer, any principal with sufficient IAM permissions in the account can make destructive changes to the cluster infrastructure, even if Kubernetes RBAC restricts their in-cluster actions.
 
-## Solution: SCP with Tag-Based Conditions
+## Solution: SCP with tag-based conditions
 <a name="_solution_scp_with_tag_based_conditions"></a>
 
-Use an AWS Organizations Service Control Policy (SCP) to deny EKS control plane mutations on clusters tagged with a specific owner tag, while allowing a designated admin role to retain full access. The action list in the example below covers the common control plane mutations; treat it as a representative starting point and review it against the current EKS API for your use case.
+Use an AWS Organizations service control policy (SCP) to deny EKS control plane mutations on clusters tagged with a specific owner tag, while allowing a designated admin role to retain full access. The action list in the example below covers the common control plane mutations; treat it as a representative starting point and review it against the current EKS API for your use case.
 
 This approach allows:
 + Application teams to create and fully manage their **own** EKS clusters (untagged or tagged differently)
@@ -21,7 +21,7 @@ This approach allows:
 
 ## Prerequisites
 <a name="_prerequisites"></a>
-+ AWS Organizations with Service Control Policies enabled (not just consolidated billing)
++ AWS Organizations with service control policies enabled (not just consolidated billing)
 + A consistent tagging strategy; clusters owned by the platform team must be tagged (e.g., `Owner: PlatformTeam`)
 + A designated admin IAM role for the platform team
 
@@ -85,7 +85,7 @@ This approach allows:
 **Note**  
 Replace `111111111111` with your actual AWS account ID, or use a wildcard pattern (`arn:aws:iam::*:role/PlatformAdmin`) if applying across multiple accounts in the organization.
 
-## How It Works
+## How it works
 <a name="_how_it_works"></a>
 
 The SCP uses two conditions that must both be true (AND logic) for the deny to apply:
@@ -102,12 +102,12 @@ This means:
 **Note**  
 The `aws:ResourceTag/Owner` condition evaluates the tag on an **existing** resource. For actions that create a new top-level resource (such as `eks:CreateCluster` and `eks:RegisterCluster`), there is no resource tag to evaluate at request time, so the deny does not apply to those actions. This is consistent with the intent of letting teams create their own clusters, but it means this SCP does not, by itself, block cluster creation. For sub-resource create actions (for example `eks:CreateNodegroup`, `eks:CreateAddon`, `eks:CreateAccessEntry`, `eks:CreateFargateProfile`, `eks:CreatePodIdentityAssociation`), confirm in your own environment that `aws:ResourceTag/Owner` resolves from the parent cluster before relying on the deny. If you also need to prevent creation of untagged or non-compliant resources, pair this policy with a separate statement that uses `aws:RequestTag` and `aws:TagKeys` conditions on the create actions.
 
-## Critical: Protect the Tag
+## Critical: Protect the tag
 <a name="_critical_protect_the_tag"></a>
 
 The SCP includes `eks:TagResource` and `eks:UntagResource` in the deny list. This is essential. Without it, a non-admin principal could simply remove the `Owner` tag from the cluster to bypass the policy.
 
-## Condition Logic Detail
+## Condition logic detail
 <a name="_condition_logic_detail"></a>
 
 
@@ -121,7 +121,7 @@ The SCP includes `eks:TagResource` and `eks:UntagResource` in the deny list. Thi
 ## Variations
 <a name="_variations"></a>
 
-### Multiple Admin Roles
+### Multiple admin roles
 <a name="_multiple_admin_roles"></a>
 
 To allow multiple roles to bypass the deny, use `ForAnyValue:StringEquals` or list multiple ARNs:
@@ -146,7 +146,7 @@ Using `arn:aws:iam::*:role/RoleName` with a wildcard account allows the role to 
 **Tip**  
 The example SCP includes EKS Anywhere actions (`CreateEksAnywhereSubscription`, `DeleteEksAnywhereSubscription`, `UpdateEksAnywhereSubscription`). If your organization does not use EKS Anywhere, you can safely remove these actions to keep the policy concise.
 
-### OU-Level Application
+### OU-level application
 <a name="_ou_level_application"></a>
 
 Apply the SCP at the Organizational Unit (OU) level containing application team accounts, rather than the entire organization. This limits the blast radius and avoids affecting the platform team’s management account.

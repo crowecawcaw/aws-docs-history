@@ -1,6 +1,6 @@
 
 
-# Optimizing IP Address Utilization
+# Optimizing IP address utilization
 
 **Tip**  
  [Explore](https://awsworkshop.io/eks?trk=4a9b4147-2490-4c63-bc9f-f8a84b122c8c&sc_channel=el) best practices through Amazon EKS workshops.
@@ -46,7 +46,7 @@ For detailed information please see the [Running IPv6 EKS Clusters](ipv6.md) sec
 
 This section is dedicated to customers that are running legacy applications, and/or are not ready to migrate to IPv6. While we encourage all organizations to migrate to IPv6 as soon as possible, we recognize that some may still need to look into alternative approaches to scale their container workloads with IPv4. For this reason, we will also walk you through the architectural patterns to optimize IPv4 (RFC1918) address space consumption with Amazon EKS clusters.
 
-#### Plan for Growth
+#### Plan for growth
 <a name="_plan_for_growth"></a>
 
 As a first line of defense against IP exhaustion, we strongly recommend to size your IPv4 VPCs and subnets with growth in mind, to prevent your clusters to consume all the available IP addresses. You will not be able to create new Pods or nodes if the subnets don’t have enough available IP addresses.
@@ -60,7 +60,7 @@ Additionally, Amazon EKS, can create up to 4 elastic network interfaces (X-ENI) 
 
 You can use the [sample EKS Subnet Calculator](https://github.com/aws/aws-eks-best-practices/blob/master/latest/bpg/networking/subnet-calc/subnet-calc.xlsx) spreadsheet to plan for your network. The spreadsheet calculates IP usage based on workloads and VPC ENI configuration. The IP usage is compared to an IPv4 subnet to determine if the configuration and subnet size is sufficient for your workload. Keep in mind that, if subnets in your VPC run out of available IP addresses, we suggest [creating a new subnet](https://docs.aws.amazon.com/vpc/latest/userguide/working-with-subnets.html#create-subnets) using the VPC’s original CIDR blocks. Notice that now [Amazon EKS now allows modification of cluster subnets and security groups](https://aws.amazon.com/about-aws/whats-new/2023/10/amazon-eks-modification-cluster-subnets-security/).
 
-#### Custom Networking
+#### Custom networking
 <a name="_custom_networking"></a>
 
 If you are about to exhaust the RFC1918 IP space, you can use the [Custom Networking](custom-networking.md) pattern to conserve routable IPs by scheduling Pods inside dedicated additional subnets. While custom networking will accept valid VPC range for secondary CIDR range, we recommend that you use CIDRs from the `100.64.0.0/10` shared address space (RFC 6598) as those are less likely to be used in a corporate setting than RFC1918 ranges. For example, you can use `100.64.0.0/16` as a secondary CIDR for your VPC. See [IPv4 CIDR block association restrictions](https://docs.aws.amazon.com/vpc/latest/userguide/configure-your-vpc.html#add-cidr-block-restrictions) for allowed secondary CIDR ranges.
@@ -70,7 +70,7 @@ For detailed information please see the dedicated section for [Custom Networking
 ![Custom Networking](https://docs.aws.amazon.com/eks/latest/best-practices/images/networking/opt_custom-networking.gif)
 
 
-#### Enhanced Subnet Discovery
+#### Enhanced subnet discovery
 <a name="_enhanced_subnet_discovery"></a>
 
 Enhanced Subnet Discovery provides a streamlined network configuration alternative for IP exhaustion, by tagging new subnets so they will be discoverable by the [Amazon VPC CNI](vpc-cni.md). With Enhanced Subnet Discovery, the current workloads can keep running on the same subnets and Amazon Elastic Kubernetes Service (Amazon EKS) can now schedule additional pods on the new "usable subnet(s)".
@@ -114,7 +114,7 @@ You can adjust the CNI parameters on the fly without downtime for your existing 
 **Warning**  
 Improving your VPC design is the recommended response to IP address exhaustion. Consider solutions like IPv6 and Secondary CIDRs. Adjusting these values to minimize the number of Warm IPs should be a temporary solution after other options are excluded. Misconfiguring these values may interfere with cluster operation. Before making any changes to a production system, be sure to review the considerations on [this page](https://github.com/aws/amazon-vpc-cni-k8s/blob/master/docs/eni-and-ip-target.md).
 
-#### Monitor IP Address Inventory
+#### Monitor IP address inventory
 <a name="_monitor_ip_address_inventory"></a>
 
 In addition to the solutions described above, it is also important to have visibility over IP utilization. You can monitor the IP addresses inventory of subnets using [CNI Metrics Helper](https://github.com/aws/amazon-vpc-cni-k8s/blob/master/cmd/cni-metrics-helper/README.md). Some of the metrics available are:

@@ -1,13 +1,13 @@
 
 
-# Load Balancing
+# Load balancing
 
 **Tip**  
  [Explore](https://awsworkshop.io/eks?trk=4a9b4147-2490-4c63-bc9f-f8a84b122c8c&sc_channel=el) best practices through Amazon EKS workshops.
 
 Load Balancers receive incoming traffic and distribute it across targets of the intended application hosted in an EKS Cluster. This improves the resilience of the application. When deployed in an EKS Cluster the [AWS Load Balancer controller](https://docs.aws.amazon.com/eks/latest/userguide/aws-load-balancer-controller.html) will create and manage AWS Elastic Load Balancers for that cluster. When a Kubernetes Service of type LoadBalancer is created, the AWS Load Balancer Controller creates a [Network Load Balancer (NLB)](https://docs.aws.amazon.com/eks/latest/userguide/network-load-balancing.html) which load balances received traffic at Layer 4 of the OSI model. While when a Kubernetes Ingress object is created, the AWS Load Balancer Controller creates an [Application Load Balancer (ALB)](https://docs.aws.amazon.com/eks/latest/userguide/alb-ingress.html) which load balances traffic at Layer 7 of the OSI model.
 
-## Choosing Load Balancer Type
+## Choosing load balancer type
 <a name="_choosing_load_balancer_type"></a>
 
 The AWS Elastic Load Balancing (ELB) portfolio supports the following load balancers: Application Load Balancers (ALB), Network Load Balancers (NLB), Gateway Load Balancers (GWLB), and Classic Load Balancers (CLB). This best practices section will focus on the ALB and NLB which are the two which are most relevant for EKS Clusters.
@@ -21,7 +21,7 @@ For more detailed information and as a reference for all AWS Load balancers, see
 
 If a workloads requires load balancing at Layer 7 of the OSI Model, the AWS Load Balancer Controller can be used to provision an ALB; we cover the provisioning in the following section. The ALB is controlled and configured by the Ingress resource mentioned earlier and routes HTTP or HTTPS traffic to different Pods within the cluster. The ALB provides customers with the flexibility to change the application traffic routing algorithm; the default routing algorithm is round robin with the least outstanding requests routing algorithm also an alternative.
 
-### Choose the Network Load Balancer (NLB) if your workload is TCP, or if your workload requires Source IP Preservation of Clients
+### Choose the Network Load Balancer (NLB) if your workload is TCP, or if your workload requires source IP preservation of clients
 <a name="_choose_the_network_load_balancer_nlb_if_your_workload_is_tcp_or_if_your_workload_requires_source_ip_preservation_of_clients"></a>
 
 A Network Load Balancer functions at the fourth layer (Transport) of the Open Systems Interconnection (OSI) model. It is suited for TCP & UDP based workloads. Network Load Balancer also by default preserves the Source IP of address of the clients when presenting the traffic to the pod.
@@ -31,12 +31,12 @@ A Network Load Balancer functions at the fourth layer (Transport) of the Open Sy
 
 Another key reason to use the NLB is if your clients cannot utilize DNS. In this case, the NLB may be a better fit for your workload as the IPs on a Network Load Balancer are static. While clients are recommended to use DNS when resolving Domain Names to IP Addresses when connecting to Load Balancers, if a client’s application doesn’t support DNS resolution and only accepts hard-coded IPs then an NLB is a better fit as the IPs are static and remain same for the life of the NLB.
 
-## Provisioning Load Balancers
+## Provisioning load balancers
 <a name="_provisioning_load_balancers"></a>
 
 After determining the Load Balancer best suited for your workloads, customers have a number of options for provisioning a load balancer.
 
-### Provision Load Balancers by deploying the AWS Load Balancer Controller
+### Provision load balancers by deploying the AWS Load Balancer Controller
 <a name="_provision_load_balancers_by_deploying_the_aws_load_balancer_controller"></a>
 
 There are two key methods of provisioning load balancers within an EKS Cluster.
@@ -53,10 +53,10 @@ We recommend using the AWS Load Balancer Controller in your EKS clusters to reco
 
 If you are utilizing [EKS Auto Mode](https://docs.aws.amazon.com/eks/latest/userguide/automode.html) the AWS Load Balancer Controller is provided for you automatically; no installation is necessary.
 
-## Choosing Load Balancer Target-Type
+## Choosing load balancer target-type
 <a name="_choosing_load_balancer_target_type"></a>
 
-### Register Pods as targets using IP Target-Type
+### Register Pods as targets using IP target-type
 <a name="_register_pods_as_targets_using_ip_target_type"></a>
 
 An AWS Elastic Load Balancer: Network & Application, sends received traffic to registered targets in a target group. For an EKS Cluster there are 2 types of targets you can register in the target group: Instance & IP, which target type is used has implications on what gets registered and how traffic is routed from the Load Balancer to the pod. By default the AWS Load Balancer controller will register targets using "Instance" type and this target will be the Worker Node’s IP and NodePort, implication of this include:
@@ -79,7 +79,7 @@ To create an AWS Elastic Load Balancing that uses IP Targets you add:
 +  `alb.ingress.kubernetes.io/target-type: ip` annotation to your Ingress' manifest when configuring your Kubernetes Ingress (Application Load Balancer)
 +  `service.beta.kubernetes.io/aws-load-balancer-nlb-target-type: ip` annotation to your Service’s Manifest when configuring your Kubernetes Service of type LoadBalancer (Network Load Balancer).
 
-## Configuring Load Balancer Health Checks
+## Configuring load balancer health checks
 <a name="_configuring_load_balancer_health_checks"></a>
 
 While Kubernetes provides its own health check mechanisms (detailed in the next section), we recommend implementing ELB health checks as a complementary safeguard that functions outside the Kubernetes control plane. This independent layer continues monitoring your application even during:
@@ -166,7 +166,7 @@ Configure a [Pod Disruption Budget](https://kubernetes.io/docs/concepts/workload
 ## Appendix
 <a name="_appendix"></a>
 
-### Pod Creation
+### Pod creation
 <a name="lb-pod-create"></a>
 
 It is imperative to understand what is the sequence of events in a scenario where a Pod is deployed and then it becomes healthy/ready to receive and process client requests. Let’s talk about the sequence of events.
@@ -183,7 +183,7 @@ It is imperative to understand what is the sequence of events in a scenario wher
 
 1.  [kube-proxy](https://kubernetes.io/docs/concepts/overview/components/#kube-proxy) process on each node receives the update (via `watch`) on the EndpointSlice object and then updates the [iptables](https://en.wikipedia.org/wiki/Iptables) rules on each node, with the new Pod IP/port.
 
-### Pod Deletion
+### Pod deletion
 <a name="lb-pod-delete"></a>
 
 Just like Pod creation, it is imperative to understand what is the sequence of events during Pod deletion. Let' s talk about the sequence of events.

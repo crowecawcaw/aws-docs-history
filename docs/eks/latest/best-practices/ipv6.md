@@ -1,6 +1,6 @@
 
 
-# Running IPv6 EKS Clusters
+# Running IPv6 EKS clusters
 
 EKS in IPv6 mode solves the IPv4 exhaustion challenge often manifested in large scale EKS clusters. EKS’s support for IPv6 is focused on resolving the IPv4 exhaustion problem, which stems from the limited size of the IPv4 address space. This is a significant concern raised by a number of our customers and is distinct from Kubernetes [IPv4/IPv6 dual-stack](https://kubernetes.io/docs/concepts/services-networking/dual-stack/) feature. EKS/IPv6 will also provide the flexability to inter-connect network boundaries using IPv6 CIDRs hence minimizing the chances to suffer from CIDR overlap, therefor solving a 2-Fold problem (In-Cluster, Cross-Cluster). When deploying EKS clusters in IPv6 mode (--ip-family ipv6), the action is not a reversible. In simple words EKS IPv6 support is enabled for the entire lifetime of your cluster.
 
@@ -80,7 +80,7 @@ Amazon EKS recommends running worker nodes and Pods in private subnets. You can 
 **Note**  
 The above pattern requires to deploy the [most recent version](https://kubernetes-sigs.github.io/aws-load-balancer-controller) of the AWS load balancer controller
 
-### EKS Control Plane Data Plane communication
+### EKS control plane data plane communication
 <a name="_eks_control_plane_data_plane_communication"></a>
 
 EKS will provision Cross-Account ENIs (X-ENIs) in dual stack mode (IPv4/IPv6). Kubernetes node components such as kubelet and kube-proxy are configured to support dual stack. Kubelet and kube-proxy run in a hostNetwork mode and bind to both IPv4 and IPv6 addresses attached to the primary network interface of a node. The Kubernetes api-server communicates to Pods and node components via the X-ENIs is IPv6 based. Pods communicate with the api-servers via the X-ENIs, and Pod to api-server communication always uses IPv6 mode.
@@ -91,7 +91,7 @@ EKS will provision Cross-Account ENIs (X-ENIs) in dual stack mode (IPv4/IPv6). K
 ## Recommendations
 <a name="_recommendations"></a>
 
-### Schedule Based on Compute Resources
+### Schedule based on compute resources
 <a name="_schedule_based_on_compute_resources"></a>
 
 A single IPv6 prefix is sufficient to run many Pods on a single node. This also effectively removes ENI and IP limitations on the maximum number of Pods on a node. Although IPv6 removes direct dependency on max-Pods, when using prefix attachments with smaller instance types like the m5.large, you’re likely to exhaust the instance’s CPU and memory resources long before you exhaust its IP addresses. You must set the EKS recommended maximum Pod value by hand if you are using self-managed node groups or a managed node group with a custom AMI ID.
@@ -108,12 +108,12 @@ You can use the following formula to determine the maximum number of Pods you ca
 
 Managed node groups automatically calculate the maximum number of Pods for you. Avoid changing EKS’s recommended value for the maximum number of Pods to avoid Pod scheduling failures due to resource limitations.
 
-### Evaluate Purpose of Existing Custom Networking
+### Evaluate purpose of existing custom networking
 <a name="_evaluate_purpose_of_existing_custom_networking"></a>
 
 If [custom networking](https://docs.aws.amazon.com/eks/latest/best-practices/custom-networking.html) is currently enabled, Amazon EKS recommends re-evaluating your need for it with IPv6. If you chose to use custom networking to address the IPv4 exhaustion issue, it is no longer necessary with IPv6. If you are utilizing custom networking to satisfy a security requirement, such as a separate network for nodes and Pods, you are encouraged to submit an [EKS roadmap request](https://github.com/aws/containers-roadmap/issues).
 
-### Fargate Pods in EKS/IPv6 Cluster
+### Fargate Pods in EKS/IPv6 cluster
 <a name="_fargate_pods_in_eksipv6_cluster"></a>
 
 EKS supports IPv6 for Pods running on Fargate. Pods running on Fargate will consume IPv6 and VPC Routable Private IPv4 addresses carved from the VPC CIDR ranges (IPv4IPv6). In simple words your EKS/Fargate Pods cluster wide density will be limited to the available IPv4 and IPv6 addresses. It is recommended to size your dual-stack subnets/VPC CIDRs for future growth. You will not be able to schedule new Fargate Pods if the underlying subnet does not contain an available IPv4 address, irrespective of IPv6 available addresses.

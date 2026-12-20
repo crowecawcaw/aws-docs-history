@@ -1,10 +1,10 @@
 
 
-# Node and Workload Efficiency
+# Node and workload efficiency
 
 Being efficient with our workloads and nodes reduces complexity/cost while increasing performance and scale. There are many factors to consider when planning this efficiency, and it’s easiest to think in terms of trade offs vs. one best practice setting for each feature. Let’s explore these tradeoffs in depth in the following section.
 
-## Node Selection
+## Node selection
 <a name="_node_selection"></a>
 
 Using node sizes that are slightly larger (4-12xlarge) increases the available space that we have for running pods due to the fact it reduces the percentage of the node used for "overhead" such as [DaemonSets](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/) and [Reserves](https://kubernetes.io/docs/tasks/administer-cluster/reserve-compute-resources/) for system components. In the diagram below we see the difference between the usable space on a 2xlarge vs. a 8xlarge system with just a moderate number of DaemonSets.
@@ -25,17 +25,17 @@ Node selection is rarely a one-size-fits-all proposition. Often it is best to sp
 **Note**  
 Another factor to consider with very large node sizes is since CGROUPS do not hide the total number of vCPU from the containerized application. Dynamic runtimes can often spawn an unintentional number of OS threads, creating latency that is difficult to troubleshoot. For these application [CPU pinning](https://kubernetes.io/docs/tasks/administer-cluster/cpu-management-policies/#static-policy) is recommend. For a deeper exploration of topic please see the following video https://www.youtube.com/watch?v=NqtfDy\_KAqg
 
-## Node Bin-packing
+## Node bin-packing
 <a name="_node_bin_packing"></a>
 
-### Kubernetes vs. Linux Rules
+### Kubernetes vs. Linux rules
 <a name="_kubernetes_vs_linux_rules"></a>
 
 There are two sets of rules we need to be mindful of when dealing with workloads on Kubernetes. The rules of the Kubernetes Scheduler, which uses the request value to schedule pods on a node, and then what happens after the pod is scheduled, which is the realm of Linux, not Kubernetes.
 
 After Kubernetes scheduler is finished, a new set of rules takes over, the Linux Completely Fair Scheduler (CFS). The key take away is that Linux CFS doesn’t have a the concept of a core. We will discuss why thinking in cores can lead to major problems with optimizing workloads for scale.
 
-### Thinking in Cores
+### Thinking in cores
 <a name="_thinking_in_cores"></a>
 
 The confusion starts because the Kubernetes scheduler does have the concept of cores. From a Kubernetes scheduler perspective if we looked at a node with 4 NGINX pods, each with a request of one core set, the node would look like this.
@@ -87,7 +87,7 @@ When scaling up and down with HPA, we can have a scenario where we have a lot of
 ![hpa utilization](https://docs.aws.amazon.com/eks/latest/best-practices/images/scalability/hpa-utilization.png)
 
 
-### Setting Requests
+### Setting requests
 <a name="_setting_requests"></a>
 
 It would tempting to set the request at the "sweet spot" value for that application, however this would cause inefficiencies as pictured in the diagram below. Here we have set the request value to 2 vCPU, however the average utilization of these pods runs only 1 CPU most of the time. This setting would cause us to waste 50% of our CPU cycles, which would be unacceptable.
@@ -105,7 +105,7 @@ The important concept to take away from all this is that using Kubernetes schedu
 **Note**  
 Linux CFS has its strong points. This is especially true for I/O based workloads. However, if your application uses full cores without sidecars, and has no I/O requirements, CPU pinning can remove a great deal of complexity from this process and is encouraged with those caveats.
 
-## Utilization vs. Saturation
+## Utilization vs. saturation
 <a name="_utilization_vs_saturation"></a>
 
 A common mistake in application scaling is only using CPU utilization for your scaling metric. In complex applications this is almost always a poor indicator that an application is actually saturated with requests. In the example on the left, we see all of our requests are actually hitting the web server, so CPU utilization is tracking well with saturation.
@@ -130,7 +130,7 @@ Unfortunately there are no easy answers when it comes to picking the right satur
 
 To close out this section, it would be easy to dismiss the above as overly complex and unnecessary. It can often be the case that we are experiencing an issue but we are unaware of the true nature of the problem because we are looking at the wrong metrics. In the next section we will look at how that could happen.
 
-### Node Saturation
+### Node saturation
 <a name="_node_saturation"></a>
 
 Now that we have explored application saturation, let’s look at this same concept from a node point of view. Let’s take two CPUs that are 100% utilized to see the difference between utilization vs. saturation.
@@ -164,7 +164,7 @@ topk(3, ((irate(node_pressure_io_stalled_seconds_total[1m])) * 100))
 
 Using this metric, we can see in the above chart every thread on the box was stalled 45% of the time waiting on I/O at the high water mark, meaning we were throwing away all of those CPU cycles in that minute. Understanding that this is happening can help us reclaim a significant amount of vCPU time, thus making scaling more efficient.
 
-### HPA V2
+### HPA v2
 <a name="_hpa_v2"></a>
 
 It is recommended to use the autoscaling/v2 version of the HPA API. The older versions of the HPA API could get stuck scaling in certain edge cases. It was also limited to pods only doubling during each scaling step, which created issues for small deployments that needed to scale rapidly.
@@ -238,7 +238,7 @@ The key takeaway is CPU utilization is only one dimension of both application an
 
 Finding and using the correct saturation metrics for scaling your particular application also allows you to monitor and alarm on the true bottlenecks for that application. If this critical step is skipped, reports of performance problems will be difficult, if not impossible, to understand.
 
-## Setting CPU Limits
+## Setting CPU limits
 <a name="_setting_cpu_limits"></a>
 
 To round out this section on misunderstood topics, we will cover CPU limits. In short, limits are metadata associated with the container that has a counter that resets every 100ms. This helps Linux keep track of how many CPU resources are used node-wide by a specific container in a 100ms period of time.

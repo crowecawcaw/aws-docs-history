@@ -10,8 +10,8 @@ The Log collection mechanism retrieves STDOUT/STDERR logs from Kubernetes pods. 
 
 More detailed information about log streaming from Windows workloads to CloudWatch is explained [here](https://aws.amazon.com/blogs/containers/streaming-logs-from-amazon-eks-windows-pods-to-amazon-cloudwatch-logs-using-fluentd/) 
 
-## Logging Recomendations
-<a name="_logging_recomendations"></a>
+## Logging recommendations
+<a name="_logging_recommendations"></a>
 
 The general logging best practices are no different when operating Windows workloads in Kubernetes.
 + Always log **structured log entries** (JSON/SYSLOG) which makes handling log entries easier as there are many pre-written parsers for such structured formats.

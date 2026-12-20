@@ -1,6 +1,6 @@
 
 
-# Best Practices for Reliability
+# Best practices for reliability
 
 This section provides guidance about making workloads running on EKS resilient and highly-available
 

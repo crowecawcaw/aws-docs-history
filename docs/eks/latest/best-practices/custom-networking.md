@@ -1,6 +1,6 @@
 
 
-# Custom Networking
+# Custom networking
 
 **Tip**  
  [Explore](https://awsworkshop.io/eks?trk=4a9b4147-2490-4c63-bc9f-f8a84b122c8c&sc_channel=el) best practices through Amazon EKS workshops.
@@ -15,7 +15,7 @@ Custom networking addresses the IP exhaustion issue by assigning the node and Po
 
 Since the primary ENI is not used by custom networking, the maximum number of Pods you can run on a node is lower. The host network Pods continue to use IP address assigned to the primary ENI. Additionally, the primary ENI is used to handle source network translation and route Pods traffic outside the node.
 
-## Example Configuration
+## Example configuration
 <a name="_example_configuration"></a>
 
 While custom networking will accept valid VPC range for secondary CIDR range, we recommend that you use CIDRs from the `100.64.0.0/10` shared address space (RFC 6598) as those are less likely to be used in a corporate setting than other RFC1918 ranges. For example, you can use `100.64.0.0/16` as a secondary CIDR for your VPC. For additional information about the permitted and restricted CIDR block associations you can use with your VPC, see [IPv4 CIDR block association restrictions](https://docs.aws.amazon.com/vpc/latest/userguide/configure-your-vpc.html#add-cidr-block-restrictions) in the VPC and subnet sizing section of the VPC documentation.
@@ -49,7 +49,7 @@ Upon creating the `ENIconfig` custom resources, you will need to create new work
 ## Recommendations
 <a name="_recommendations"></a>
 
-### Use Custom Networking When
+### Use custom networking when
 <a name="_use_custom_networking_when"></a>
 
 We recommend you to consider custom networking if you are dealing with IPv4 exhaustion and can’t use IPv6 yet. Amazon EKS support for [RFC6598](https://datatracker.ietf.org/doc/html/rfc6598) space enables you to scale Pods beyond [RFC1918](https://datatracker.ietf.org/doc/html/rfc1918) address exhaustion challenges. Please consider using prefix delegation with custom networking to increase the Pods density on a node.
@@ -58,20 +58,20 @@ You might consider custom networking if you have a security requirement to run P
 
 Custom networking is indeed an ideal option for deploying multiple EKS clusters and applications to connect on-premise datacenter services. You can increase the number of private addresses (RFC1918) accessible to EKS in your VPC for services such as Amazon Elastic Load Balancing and NAT-GW, while using non-routable CG-NAT space for your Pods across multiple clusters. Custom networking with the [transit gateway](https://aws.amazon.com/transit-gateway/) and a Shared Services VPC (including NAT gateways across several Availability Zones for high availability) enables you to deliver scalable and predictable traffic flows. This [blog post](https://aws.amazon.com/blogs/containers/eks-vpc-routable-ip-address-conservation/) describes an architectural pattern that is one of the most recommended ways to connect EKS Pods to a datacenter network using custom networking.
 
-### Avoid Custom Networking When
+### Avoid custom networking when
 <a name="_avoid_custom_networking_when"></a>
 
-#### Ready to Implement IPv6
+#### Ready to implement IPv6
 <a name="_ready_to_implement_ipv6"></a>
 
 Custom networking can mitigate IP exhaustion issues, but it requires additional operational overhead. If you are currently deploying a dual-stack (IPv4/IPv6) VPC or if your plan includes IPv6 support, we recommend implementing IPv6 clusters instead. You can set up IPv6 EKS clusters and migrate your apps. In an IPv6 EKS cluster, both Kubernetes and Pods get an IPv6 address and can communicate in and out to both IPv4 and IPv6 endpoints. Please review best practices for [Running IPv6 EKS Clusters](ipv6.md).
 
-#### Exhausted CG-NAT Space
+#### Exhausted CG-NAT space
 <a name="_exhausted_cg_nat_space"></a>
 
 Furthermore, if you’re currently utilizing CIDRs from the CG-NAT space or are unable to link a secondary CIDR with your cluster VPC, you may need to explore other options, such as using an alternative CNI. We strongly recommend that you either obtain commercial support or possess the in-house knowledge to debug and submit patches to the open source CNI plugin project. Refer [Alternate CNI Plugins](https://docs.aws.amazon.com/eks/latest/userguide/alternate-cni-plugins.html) user guide for more details.
 
-#### Use Private NAT Gateway
+#### Use private NAT gateway
 <a name="_use_private_nat_gateway"></a>
 
 Amazon VPC now offers [private NAT gateway](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html) capabilities. Amazon’s private NAT Gateway enables instances in private subnets to connect to other VPCs and on-premises networks with overlapping CIDRs. Consider utilizing the method described on this [blog post](https://aws.amazon.com/blogs/containers/addressing-ipv4-address-exhaustion-in-amazon-eks-clusters-using-private-nat-gateways/) to employ a private NAT gateway to overcome communication issues for the EKS workloads caused by overlapping CIDRs, a significant complaint expressed by our clients. Custom networking cannot address the overlapping CIDR difficulties on its own, and it adds to the configuration challenges.
@@ -91,7 +91,7 @@ Custom networking is not used in the setup represented in the diagram below. Rat
 ![Architecture diagram showing Kubernetes worker nodes deployed on subnets from a secondary VPC CIDR range such as 100.64.0.0/10 without custom networking](https://docs.aws.amazon.com/eks/latest/best-practices/images/networking/cn-image-2.png)
 
 
-### Automate Configuration with Availability Zone Labels
+### Automate configuration with Availability Zone labels
 <a name="_automate_configuration_with_availability_zone_labels"></a>
 
 You can enable Kubernetes to automatically apply the corresponding ENIConfig for the worker node Availability Zone (AZ).
@@ -111,14 +111,14 @@ kubectl set env daemonset aws-node -n kube-system "ENI_CONFIG_LABEL_DEF=topology
 
 If you have multiple secondary subnets per availability zone, you need create a specific `ENI_CONFIG_LABEL_DEF`. You might consider configuring `ENI_CONFIG_LABEL_DEF` as [`k8s.amazonaws.com/eniConfig`](http://k8s.amazonaws.com/eniConfig) and label nodes with custom eniConfig names, such as [`k8s.amazonaws.com/eniConfig=us-west-2a-subnet-1`](http://k8s.amazonaws.com/eniConfig=us-west-2a-subnet-1) and [`k8s.amazonaws.com/eniConfig=us-west-2a-subnet-2`](http://k8s.amazonaws.com/eniConfig=us-west-2a-subnet-2).
 
-### Replace Pods when Configuring Secondary Networking
+### Replace Pods when configuring secondary networking
 <a name="_replace_pods_when_configuring_secondary_networking"></a>
 
 Enabling custom networking does not modify existing nodes. Custom networking is a disruptive action. Rather than doing a rolling replacement of all the worker nodes in your cluster after enabling custom networking, we suggest updating the AWS CloudFormation template in the [EKS Getting Started Guide](https://docs.aws.amazon.com/eks/latest/userguide/getting-started.html) with a custom resource that calls a Lambda function to update the `aws-node` Daemonset with the environment variable to enable custom networking before the worker nodes are provisioned.
 
 If you had any nodes in your cluster with running Pods before you switched to the custom CNI networking feature, you should cordon and [drain the nodes](https://aws.amazon.com/premiumsupport/knowledge-center/eks-worker-node-actions/) to gracefully shutdown the Pods and then terminate the nodes. Only new nodes matching the ENIConfig label or annotations use custom networking, and hence the Pods scheduled on these new nodes can be assigned an IP from secondary CIDR.
 
-### Calculate Max Pods per Node
+### Calculate max Pods per node
 <a name="_calculate_max_pods_per_node"></a>
 
 Since the node’s primary ENI is no longer used to assign Pod IP addresses, there is a decrease in the number of Pods you can run on a given EC2 instance type. To work around this limitation you can use prefix assignment with custom networking. With prefix assignment, each secondary IP is replaced with a /28 prefix on secondary ENIs.
@@ -136,7 +136,7 @@ However, we suggest setting max-pods to 110 rather than 290 because the instance
 **Note**  
 When the CNI prefix allocates a /28 prefix to an ENI, it has to be a contiguous block of IP addresses. If the subnet that the prefix is generated from is highly fragmented, the prefix attachment may fail. You can mitigate this from happening by creating a new dedicated VPC for the cluster or by reserving subnet a set of CIDR exclusively for prefix attachments. Visit [Subnet CIDR reservations](https://docs.aws.amazon.com/vpc/latest/userguide/subnet-cidr-reservation.html) for more information on this topic.
 
-### Identify Existing Usage of CG-NAT Space
+### Identify existing usage of CG-NAT space
 <a name="_identify_existing_usage_of_cg_nat_space"></a>
 
 Custom networking allows you to mitigate IP exhaustion issue, however it can’t solve all the challenges. If you already using CG-NAT space for your cluster, or simply don’t have the ability to associate a secondary CIDR with your cluster VPC, we suggest you to explore other options, like using an alternate CNI or moving to IPv6 clusters.

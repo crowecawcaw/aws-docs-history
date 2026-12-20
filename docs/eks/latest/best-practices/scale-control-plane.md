@@ -1,6 +1,6 @@
 
 
-# Kubernetes Control Plane
+# Kubernetes control plane
 
 **Tip**  
  [Explore](https://awsworkshop.io/eks?trk=4a9b4147-2490-4c63-bc9f-f8a84b122c8c&sc_channel=el) best practices through Amazon EKS workshops.
@@ -31,7 +31,7 @@ Scaling large applications requires infrastructure to adapt to become fully read
 
 To use a custom metric see the examples in the [Kubernetes documentation](https://kubernetes.io/docs/tasks/run-application/horizontal-pod-autoscale-walkthrough/#autoscaling-on-multiple-metrics-and-custom-metrics). If you have more advanced scaling needs or need to scale based on external sources (e.g. AWS SQS queue) then use [KEDA](https://keda.sh) for event based workload scaling.
 
-## Scale nodes and pods down safely
+## Scale nodes and Pods down safely
 <a name="_scale_nodes_and_pods_down_safely"></a>
 
 ### Replace long running instances
@@ -46,12 +46,12 @@ Use Karpenter’s [time to live (TTL)](https://docs.aws.amazon.com/eks/latest/be
 
 You can remove nodes when they have no running workloads using the scale down threshold in the Kubernetes Cluster Autoscaler with the [`--scale-down-utilization-threshold`](https://github.com/kubernetes/autoscaler/blob/master/cluster-autoscaler/FAQ.md#how-does-scale-down-work) or in Karpenter you can use the `ttlSecondsAfterEmpty` provisioner setting.
 
-### Use pod disruption budgets and safe node shutdown
+### Use Pod disruption budgets and safe node shutdown
 <a name="_use_pod_disruption_budgets_and_safe_node_shutdown"></a>
 
 Removing pods and nodes from a Kubernetes cluster requires controllers to make updates to multiple resources (e.g. EndpointSlices). Doing this frequently or too quickly can cause API server throttling and application outages as changes propagate to controllers. [Pod Disruption Budgets](https://kubernetes.io/docs/concepts/workloads/pods/disruptions/) are a best practice to slow down churn to protect workload availability as nodes are removed or rescheduled in a cluster.
 
-## Use Client-Side Cache when running Kubectl
+## Use client-side cache when running kubectl
 <a name="_use_client_side_cache_when_running_kubectl"></a>
 
 Using the kubectl command inefficiently can add additional load to the Kubernetes API Server. You should avoid running scripts or automation that uses kubectl repeatedly (e.g. in a for loop) or running commands without a local cache.
@@ -60,7 +60,7 @@ Using the kubectl command inefficiently can add additional load to the Kubernete
 
 If you run kubectl from a container or without a client-side cache you may run into API throttling issues. It is recommended to retain your cluster cache by mounting the `--cache-dir` to avoid making uncessesary API calls.
 
-## Disable kubectl Compression
+## Disable kubectl compression
 <a name="_disable_kubectl_compression"></a>
 
 Disabling kubectl compression in your kubeconfig file can reduce API and client CPU usage. By default the server will compress data sent to the client to optimize network bandwidth. This adds CPU load on the client and server for every request and disabling compression can reduce the overhead and latency if you have adequate bandwidth. To disable compression you can use the `--disable-compression=true` flag or set `disable-compression: true` in your kubeconfig file.
@@ -170,7 +170,7 @@ PriorityLevelConfigurations can have a type of Queue, Reject, or Exempt. For typ
 
 Now consider the catch-all FlowSchema that maps to the catch-all PriorityLevelConfiguration with type Reject. If clients reach the limit of 13 inflight requests, the API Server will not exercise queuing and will drop the requests instantly with a 429 response code. Finally, requests mapping to a PriorityLevelConfiguration with type Exempt will never receive a 429 and always be dispatched immediately. This is used for high-priority requests such as healthz requests or requests coming from the system:masters group.
 
-### Monitoring APF and Dropped Requests
+### Monitoring APF and dropped requests
 <a name="_monitoring_apf_and_dropped_requests"></a>
 
 To confirm if any requests are being dropped due to APF, the API Server metrics for `apiserver_flowcontrol_rejected_requests_total` can be monitored to check the impacted FlowSchemas and PriorityLevelConfigurations. For example, this metric shows that 100 requests from the service-accounts FlowSchema were dropped due to requests timing out in workload-low queues:
@@ -204,7 +204,7 @@ Other useful Prometheus metrics include:
 
 See the upstream documentation for a complete list of [APF metrics](https://kubernetes.io/docs/concepts/cluster-administration/flow-control/#observability).
 
-### Preventing Dropped Requests
+### Preventing dropped requests
 <a name="_preventing_dropped_requests"></a>
 
 #### Prevent 429s by changing your workload
@@ -282,7 +282,7 @@ Getting information from the API server is an expected behavior for clusters of 
 
 Being aware of what you are requesting and how often are the first steps to avoiding these types of problems. Here is guidance to limit the volume of queries based on the scaling best practices. Suggestions in this section are provided in order starting with the options that are known to scale the best.
 
-### Use Shared Informers
+### Use shared informers
 <a name="_use_shared_informers"></a>
 
 When building controllers and automation that integrate with the Kubernetes API you will often need to get information from Kubernetes resources. If you poll for these resources regularly it can cause a significant load on the API server.

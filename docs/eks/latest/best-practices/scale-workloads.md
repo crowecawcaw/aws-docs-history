@@ -6,14 +6,14 @@ Workloads have an impact on how large your cluster can scale. Workloads that use
 
 Workloads in a Kubernetes cluster have access to features that integrate with the Kubernetes API (e.g. Secrets and ServiceAccounts), but these features are not always required and should be disabled if they’re not being used. Limiting workload access and dependence on the Kubernetes control plane will increase the number of workloads you can run in the cluster and improve the security of your clusters by removing unnecessary access to workloads and implementing least privilege practices. Please read the [security best practices](https://docs.aws.amazon.com/eks/latest/best-practices/security.html) for more information.
 
-## Use IPv6 for pod networking
+## Use IPv6 for Pod networking
 <a name="_use_ipv6_for_pod_networking"></a>
 
 You cannot transition a VPC from IPv4 to IPv6 so enabling IPv6 before provisioning a cluster is important. If you enable IPv6 in a VPC it does not mean you have to use it and if your pods and services use IPv6 you can still route traffic to and from IPv4 addresses. Please see the [EKS networking best practices](https://docs.aws.amazon.com/eks/latest/best-practices/networking.html) for more information.
 
 Using [IPv6 in your cluster](https://docs.aws.amazon.com/eks/latest/userguide/cni-ipv6.html) avoids some of the most common cluster and workload scaling limits. IPv6 avoids IP address exhaustion where pods and nodes cannot be created because no IP address is available. It also has per node performance improvements because pods receive IP addresses faster by reducing the number of ENI attachments per node. You can achieve similar node performance by using [IPv4 prefix mode in the VPC CNI](https://docs.aws.amazon.com/eks/latest/best-practices/prefix-mode-linux.html), but you still need to make sure you have enough IP addresses available in the VPC.
 
-## Limit number of services per namespace
+## Limit number of Services per namespace
 <a name="_limit_number_of_services_per_namespace"></a>
 
 The maximum number of [services in a namespaces is 5,000 and the maximum number of services in a cluster is 10,000](https://github.com/kubernetes/community/blob/master/sig-scalability/configs-and-limits/thresholds.md). To help organize workloads and services, increase performance, and to avoid cascading impact for namespace scoped resources we recommend limiting the number of services per namespace to 500.
@@ -22,7 +22,7 @@ The number of IP tables rules that are created per node with kube-proxy grows wi
 
 Create Kubernetes namespaces that encompass a single application environment so long as the number of services per namespace is under 500. This will keep service discovery small enough to avoid service discovery limits and can also help you avoid service naming collisions. Applications environments (e.g. dev, test, prod) should use separate EKS clusters instead of namespaces.
 
-## Understand Elastic Load Balancer Quotas
+## Understand Elastic Load Balancer quotas
 <a name="_understand_elastic_load_balancer_quotas"></a>
 
 When creating your services consider what type of load balancing you will use (e.g. Network Load Balancer (NLB) or Application Load Balancer (ALB)). Each load balancer type provides different functionality and have [different quotas](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/load-balancer-limits.html). Some of the default quotas can be adjusted, but there are some quota maximums which cannot be changed. To view your account quotas and usage view the [Service Quotas dashboard](http://console.aws.amazon.com/servicequotas) in the AWS console.
@@ -49,7 +49,7 @@ When discovering pods that match a service label you should use [EndpointSlices]
 
 Not all controllers use EndpointSlices by default. You should verify your controller settings and enable it if needed. For the [AWS Load Balancer Controller](https://kubernetes-sigs.github.io/aws-load-balancer-controller/v2.4/deploy/configurations/#controller-command-line-flags) you should enable the `--enable-endpoint-slices` optional flag to use EndpointSlices.
 
-## Use immutable and external secrets if possible
+## Use immutable and external Secrets if possible
 <a name="_use_immutable_and_external_secrets_if_possible"></a>
 
 The kubelet keeps a cache of the current keys and values for the Secrets that are used in volumes for pods on that node. The kubelet sets a watch on the Secrets to detect changes. As the cluster scales, the growing number of watches can negatively impact the API server performance.

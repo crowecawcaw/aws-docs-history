@@ -1,6 +1,6 @@
 
 
-# EKS Data Plane
+# EKS data plane
 
 To operate high-available and resilient applications, you need a highly-available and resilient data plane. An elastic data plane ensures that Kubernetes can scale and heal your applications automatically. A resilient data plane consists of two or more worker nodes, can grow and shrink with the workload, and automatically recover from failures.
 
@@ -101,7 +101,7 @@ spec:
 **Warning**  
 Do not require that pods be scheduled across distinct AZs otherwise, the number of pods in a deployment will never exceed the number of AZs.
 
-### Ensure ability to launch Nodes in each AZ when using EBS volumes
+### Ensure ability to launch nodes in each AZ when using EBS volumes
 <a name="_ensure_ability_to_launch_nodes_in_each_az_when_using_ebs_volumes"></a>
 
 If you use Amazon EBS to provide Persistent Volumes, then you need to ensure that the pods and associated EBS volume are located in the same AZ. A Pod cannot access EBS-backed persistent volumes located in a different AZ. The Kubernetes [scheduler knows which AZ a worker node](https://kubernetes.io/docs/reference/kubernetes-api/labels-annotations-taints/#topologykubernetesiozone) is located in from the labels that are on the Node and will always schedule a Pod that requires an EBS volume in the same AZ as the volume. However, if there are no worker nodes available in the AZ where the volume is located, then the Pod cannot be scheduled.
@@ -115,7 +115,7 @@ An EBS storage capability is built into EKS Auto Mode, but if using Karpenter or
 
 EKS Auto Mode streamlines EKS management by providing production-ready clusters with minimal operational overhead. Auto Mode is responsible for scaling the number of Nodes up or down depending on the Pods that are running in the cluster. Nodes are kept up to date with software patches and fixes automatically, with the updates being performed in accordance with the configured [NodePool](https://docs.aws.amazon.com/eks/latest/userguide/create-node-pool.html#_disruption) disruption settings and Pod Disruption Budgets.
 
-### Run the Node Monitoring Agent
+### Run the node monitoring agent
 <a name="_run_the_node_monitoring_agent"></a>
 
 The [Node Monitoring Agent](https://docs.aws.amazon.com/eks/latest/userguide/node-health.html) monitors and reacts to Node health issues by publishing Kubernetes events and updating the status condition on Nodes. The Node Monitoring Agent is included with EKS Auto Mode Nodes, and can be installed as an EKS Addon for Nodes that aren’t managed by Auto Mode.
@@ -129,7 +129,7 @@ For critical applications, consider defining `requests`=`limits` for the contain
 
 It is a best practice to implement CPU and memory limits for all containers as it prevents a container inadvertently consuming system resources impacting the availability of other co-located processes.
 
-### Configure and Size Resource Requests/Limits for all Workloads
+### Configure and size resource requests/limits for all workloads
 <a name="_configure_and_size_resource_requestslimits_for_all_workloads"></a>
 
 Some general guidance can be applied to sizing resource requests and limits for workloads:

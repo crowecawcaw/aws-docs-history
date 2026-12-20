@@ -1,6 +1,6 @@
 
 
-# Tenant Isolation
+# Tenant isolation
 
 When we think of multi-tenancy, we often want to isolate a user or application from other users or applications running on a shared infrastructure.
 
@@ -23,7 +23,7 @@ With soft-multi-tenancy, tenants retain the ability to query CoreDNS for all ser
 
 There are three primary use cases that can be addressed by soft multi-tenancy.
 
-### Enterprise Setting
+### Enterprise setting
 <a name="_enterprise_setting"></a>
 
 The first is in an Enterprise setting where the "tenants" are semi-trusted in that they are employees, contractors, or are otherwise authorized by the organization. Each tenant will typically align to an administrative division such as a department or team.
@@ -32,21 +32,21 @@ In this type of setting, a cluster administrator will usually be responsible for
 
 The isolation provided by a container runtime may be acceptable within this setting or it may need to be augmented with additional controls for pod security. It may also be necessary to restrict communication between services in different namespaces if stricter isolation is required.
 
-### Kubernetes as a Service
+### Kubernetes as a service
 <a name="_kubernetes_as_a_service"></a>
 
 By contrast, soft multi-tenancy can be used in settings where you want to offer Kubernetes as a service (KaaS). With KaaS, your application is hosted in a shared cluster along with a collection of controllers and CRDs that provide a set of PaaS services. Tenants interact directly with the Kubernetes API server and are permitted to perform CRUD operations on non-policy objects. There is also an element of self-service in that tenants may be allowed to create and manage their own namespaces. In this type of environment, tenants are assumed to be running untrusted code.
 
 To isolate tenants in this type of environment, you will likely need to implement strict network policies as well as *pod sandboxing*. Sandboxing is where you run the containers of a pod inside a micro VM like Firecracker or in a user-space kernel. Today, you can create sandboxed pods with EKS Fargate.
 
-### Software as a Service (SaaS)
+### Software as a service (SaaS)
 <a name="_software_as_a_service_saas"></a>
 
 The final use case for soft multi-tenancy is in a Software-as-a-Service (SaaS) setting. In this environment, each tenant is associated with a particular *instance* of an application that’s running within the cluster. Each instance often has its own data and uses separate access controls that are usually independent of Kubernetes RBAC.
 
 Unlike the other use cases, the tenant in a SaaS setting does not directly interface with the Kubernetes API. Instead, the SaaS application is responsible for interfacing with the Kubernetes API to create the necessary objects to support each tenant.
 
-## Kubernetes Constructs
+## Kubernetes constructs
 <a name="_kubernetes_constructs"></a>
 
 In each of these instances the following constructs are used to isolate tenants from each other:
@@ -124,7 +124,7 @@ You can use Kyverno to isolate namespaces, enforce pod security and other best p
 
 Restricting tenant workloads to run on specific nodes can be used to increase isolation in the soft multi-tenancy model. With this approach, tenant-specific workloads are only run on nodes provisioned for the respective tenants. To achieve this isolation, native Kubernetes properties (node affinity, and taints and tolerations) are used to target specific nodes for pod scheduling, and prevent pods, from other tenants, from being scheduled on the tenant-specific nodes.
 
-#### Part 1 - Node affinity
+#### Part 1 - node affinity
 <a name="_part_1_node_affinity"></a>
 
 Kubernetes [node affinity](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#affinity-and-anti-affinity) is used to target nodes for scheduling, based on node [labels](https://kubernetes.io/docs/concepts/overview/working-with-objects/labels/). With node affinity rules, the pods are attracted to specific nodes that match the selector terms. In the below pod specification, the `requiredDuringSchedulingIgnoredDuringExecution` node affinity is applied to the respective pod. The result is that the pod will target nodes that are labeled with the following key/value: `node-restriction.kubernetes.io/tenant: tenants-x`.
@@ -152,7 +152,7 @@ The label prefix of `node-restriction.kubernetes.io/` has special meaning in Kub
 **Example**  
 Instead of node affinity, we could have used the [node selector](https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/#nodeselector). However, node affinity is more expressive and allows for more conditions to be considered during pod scheduling. For additional information about the differences and more advanced scheduling choices, please see this CNCF blog post on [Advanced Kubernetes pod to node scheduling](https://www.cncf.io/blog/2021/07/27/advanced-kubernetes-pod-to-node-scheduling/).
 
-#### Part 2 - Taints and tolerations
+#### Part 2 - taints and tolerations
 <a name="_part_2_taints_and_tolerations"></a>
 
 Attracting pods to nodes is just the first part of this three-part approach. For this approach to work, we must repel pods from scheduling onto nodes for which the pods are not authorized. To repel unwanted or unauthorized pods, Kubernetes uses node [taints](https://kubernetes.io/docs/concepts/scheduling-eviction/taint-and-toleration/). Taints are used to place conditions on nodes that prevent pods from being scheduled. The below taint uses a key-value pair of `tenant: tenants-x`.
@@ -183,7 +183,7 @@ Pods with the above `toleration` will not be stopped from scheduling on the node
 **Important**  
 Certain Kubernetes pods are required to run on all nodes. Examples of these pods are those started by the [Container Network Interface (CNI)](https://github.com/containernetworking/cni) and [kube-proxy](https://kubernetes.io/docs/reference/command-line-tools-reference/kube-proxy/) [daemonsets](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/). To that end, the specifications for these pods contain very permissive tolerations, to tolerate different taints. Care should be taken to not change these tolerations. Changing these tolerations could result in incorrect cluster operation. Additionally, policy-management tools, such as [OPA/Gatekeeper](https://github.com/open-policy-agent/gatekeeper) and [Kyverno](https://kyverno.io/) can be used to write validating policies that prevent unauthorized pods from using these permissive tolerations.
 
-#### Part 3 - Policy-based management for node selection
+#### Part 3 - policy-based management for node selection
 <a name="_part_3_policy_based_management_for_node_selection"></a>
 
 There are several tools that can be used to help manage the node affinity and tolerations of pod specifications, including enforcement of rules in CICD pipelines. However, enforcement of isolation should also be done at the Kubernetes cluster level. For this purpose, policy-management tools can be used to *mutate* inbound Kubernetes API server requests, based on request payloads, to apply the respective node affinity rules and tolerations mentioned above.

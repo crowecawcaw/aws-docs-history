@@ -1,10 +1,10 @@
 
 
-# Best Practices for Cost Optimization
+# Best practices for cost optimization
 
 Cost Optimization is achieving your business outcomes at the lowest price point. By following the documentation in this guide you will optimize your Amazon EKS workloads.
 
-## General Guidelines
+## General guidelines
 <a name="general-guidelines"></a>
 
 In the cloud, there are a number of general guidelines that can help you achieve cost optimization of your microservices:
@@ -12,7 +12,7 @@ In the cloud, there are a number of general guidelines that can help you achieve
 + Select optimally profiled container instances — profile your production or pre-production environments and monitor critical metrics like CPU and memory, using services like [Amazon CloudWatch Container Insights for Amazon EKS](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/deploy-container-insights-EKS.html) or third party tools that are available in the Kubernetes ecosystem. This will ensure that we can allocate the right amount of resources and avoid wastage of resources.
 + Take advantage of the different purchasing options that are available in AWS for running EKS with EC2, e.g. On-Demand, Spot and Savings Plan.
 
-## EKS Cost Optimization Best Practices
+## EKS cost optimization best practices
 <a name="eks-cost-optimization-best-practices"></a>
 
 There are three general best practice areas for cost optimization in the cloud:
@@ -27,7 +27,7 @@ As with any guidance there are trade-offs. Ensure you work with your organizatio
 
 This guide is meant for devops teams who are responsible for implementing and managing the EKS clusters and the workloads they support. The guide is organized into different best practice areas for easier consumption. Each topic has a list of recommendations, tools to use and best practices for cost optimization of your EKS clusters. The topics do not need to read in a particular order.
 
-### Key AWS Services and Kubernetes features
+### Key AWS services and Kubernetes features
 <a name="key-aws-services-and-kubernetes-features"></a>
 
 Cost optimization is supported by the following AWS services and features:

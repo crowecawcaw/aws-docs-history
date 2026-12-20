@@ -1,6 +1,6 @@
 
 
-# CPU Inference and Orchestration
+# CPU inference and orchestration
 
 **Tip**  
  [Register](https://awsworkshop.io/eks/genai?trk=4a9b4147-2490-4c63-bc9f-f8a84b122c8c&sc_channel=el) for upcoming Amazon EKS AI/ML workshops.
@@ -28,7 +28,7 @@ Not every workload needs a GPU. Routing, classification, retrieval, embedding, o
 **Warning**  
 Every recommendation in this guide should be validated empirically. The right instance family (arm64, x86, GPU, or Trainium) depends on your model, data, and latency budget. Use this guide as an informed starting point, then benchmark before committing.
 
-## Why CPUs for AI Workloads?
+## Why CPUs for AI workloads?
 <a name="_why_cpus_for_ai_workloads"></a>
 
 Production AI pipelines distribute work across many compute tiers. CPUs handle routing, classification, retrieval, orchestration, and a growing share of inference. Current-generation CPU instances deliver strong price-performance and familiar Kubernetes scheduling, making them a practical option for many AI workloads.
@@ -55,7 +55,7 @@ CPU pods use standard Kubernetes scheduling (`requests`, `limits`, node affinity
 
 In agentic AI pipelines, every GPU inference call is surrounded by CPU work: tool execution, context assembly, vector search, embedding lookups, guardrails, response validation, memory management, and orchestration logic. As agents grow more complex (more tools, longer chains, multi-step reasoning), these CPU workloads grow super-linearly. Protocols like MCP (Model Context Protocol) amplify this further: each MCP tool call triggers data retrieval, transformation, and formatting that runs entirely on CPU.
 
-## CPU vs GPU / Trainium: When to Choose Each
+## CPU vs GPU / Trainium: When to choose each
 <a name="_cpu_vs_gpu_trainium_when_to_choose_each"></a>
 
 
@@ -73,7 +73,7 @@ In agentic AI pipelines, every GPU inference call is surrounded by CPU work: too
 **Tip**  
 These thresholds are starting points. We recommend running your target inference engine on candidate instance families (arm64 and x86) with your actual model and traffic pattern before committing to a compute tier.
 
-## Workload Decision Framework
+## Workload decision framework
 <a name="_workload_decision_framework"></a>
 
 Choosing the right compute for an AI workload comes down to four dimensions:
@@ -103,15 +103,15 @@ Use the table below as a decision matrix.
 **Warning**  
 While it is technically possible to run 70B\+ models on CPU with heavy quantization (Q4 or lower), this is only viable for non-real-time, offline, or batch workloads. Expect token generation rates in the low single digits (1-5 tokens/sec), memory requirements exceeding 40GB even at Q4, and latency measured in minutes per response for longer outputs. For any interactive or latency-sensitive use case, 70B\+ models belong on GPU or Trainium.
 
-### Quick Benchmark Workflow
+### Quick benchmark workflow
 <a name="_quick_benchmark_workflow"></a>
 
 Before committing to an instance family, we recommend running a structured benchmark comparing your candidate CPU families (arm64 and x86) against GPU on a single comparable metric: **cost-per-1,000-queries at your target p95 latency**. Deploy one node per family with identical model configuration (same quantization, context size, thread count), load-test each, and compare. If a CPU instance meets your p95 SLO, it will likely win on cost. If it misses by a small margin, try the latest generation in that family before moving to GPU. If latency is still too high at your concurrency target, that is the signal to move the workload to GPU.
 
-## Production Patterns
+## Production patterns
 <a name="_production_patterns"></a>
 
-### Pattern 1: Agentic AI — SLM Pre-Filter on CPU with LLM Escalation
+### Pattern 1: Agentic AI — SLM pre-filter on CPU with LLM escalation
 <a name="_pattern_1_agentic_ai_slm_pre_filter_on_cpu_with_llm_escalation"></a>
 
 Most agent workflows execute the same narrow patterns repeatedly: classify the request, pick a tool, extract structured data, validate a response. These tasks do not require a 70B parameter model.
@@ -135,7 +135,7 @@ The CPU workload categories in a typical agentic pipeline include: tool executio
 
 This pattern also fits a fine-tuning lifecycle: collect domain data on CPU nodes, fine-tune on GPU, then deploy the quantized model back to CPU for inference at substantially lower cost than an LLM endpoint. Research from LoRA Land ([arXiv:2405.00732](https://arxiv.org/abs/2405.00732)) shows that fine-tuned 7B models outperform GPT-4 on the majority of domain-specific tasks tested, making the "fine-tune a small model and run it on CPU" path viable for many production use cases.
 
-### Pattern 2: High-Density CPU Model Farm
+### Pattern 2: High-density CPU model farm
 <a name="_pattern_2_high_density_cpu_model_farm"></a>
 
 Production ML pipelines routinely deploy hundreds or thousands of smaller models: embeddings, recommenders, classifiers, BERT-based scorers, and computer vision models. Individually lightweight, these models become expensive when each is assigned its own GPU resources.
@@ -146,7 +146,7 @@ This pattern extends naturally into RAG architectures: embedding generation, doc
 
 For regulated industries (financial services, healthcare, government), this pattern is especially compelling: hundreds of specialized models running in-VPC on CPU, with full audit trails and data that never leaves the account. The compliance requirement for self-managed inference aligns naturally with the cost advantage of CPU for sub-8B models.
 
-## Optimization Best Practices
+## Optimization best practices
 <a name="_optimization_best_practices"></a>
 
 ### Quantization
@@ -239,7 +239,7 @@ Most inference servers (llama.cpp, vLLM, Triton, TorchServe) expose Prometheus-c
 | KV cache utilization | How full the key-value cache is (0.0 to 1.0). Approaching 1.0 means the server will start rejecting or queuing requests. | Alert at 85%\+ | 
 | Container memory | RSS memory per pod (`container_memory_working_set_bytes`). | Alert at 85% of limit | 
 
-### Autoscaling: scale on queue depth, not CPU utilization
+### Autoscaling: Scale on queue depth, not CPU utilization
 <a name="_autoscaling_scale_on_queue_depth_not_cpu_utilization"></a>
 
 CPU utilization is a saturation metric. It spikes *after* latency has already degraded. By the time utilization-based autoscaling reacts, users are already waiting.
@@ -258,7 +258,7 @@ advanced:
 
 The formula `running + (waiting * 10)` means even 3 queued requests push the combined metric to 55, well above the target of 25. Scaling kicks in before latency degrades. The `activationTarget` of 5 prevents noise from triggering unnecessary scale-from-zero events.
 
-## Evaluating Model Quality for CPU-First Workloads
+## Evaluating model quality for CPU-first workloads
 <a name="_evaluating_model_quality_for_cpu_first_workloads"></a>
 
 Deploying a quantized SLM on CPU is a cost and latency decision. It only makes sense if the model still produces correct, useful outputs for your workload.
