@@ -4,6 +4,18 @@
 
 The following release notes are in reverse chronological order, with the latest updates listed first. Amazon GameLift Streams was first released in 2025.
 
+## December 15, 2026: NVIDIA GPU driver update released
+<a name="release-notes-12152026"></a>
+
+ Amazon GameLift Streams has updated the default NVIDIA GPU driver for stream groups created on or after December 15, 2026. New Windows stream groups use driver version 596.86 and new Linux stream groups use driver version 595.91.07. Existing stream groups keep their current driver and are not affected. To use the new driver, create a new stream group. 
+
+ Shader caches captured on stream groups with the previous driver are not compatible with stream groups that use the new driver. Regenerate shader caches on a stream group created with the new driver. To check whether a shader cache is compatible with a stream group, call the [ListApplicationShaderCaches](https://docs.aws.amazon.com/gameliftstreams/latest/apireference/API_ListApplicationShaderCaches.html) API. 
+
+ Before you move production traffic to a new stream group, test your application's stability and performance on a newly created stream group to ensure it works as expected with the new GPU driver version. 
+
+**Learn more:**
++ [GPU driver versions](https://docs.aws.amazon.com/gameliftstreams/latest/developerguide/configuration-options.html#configuration-options-gpu-driver-versions), *Amazon GameLift Streams Developer Guide*
+
 ## July 31, 2026: Managed shader caching support & stream URL released
 <a name="release-notes-07312026"></a>
 

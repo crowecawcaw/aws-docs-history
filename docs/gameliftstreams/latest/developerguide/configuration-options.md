@@ -78,7 +78,7 @@ Amazon GameLift Streams supports streaming to IPv6-only clients only with Window
 Amazon GameLift Streams supports the following GPU driver versions by runtime. Each stream group uses the same GPU driver version for its lifetime.
 
 
-| Runtime | GPU driver version | 
-| --- | --- | 
-| Windows | 581.42 | 
-| Linux or Proton | 580.95.05 | 
+| Runtime | Stream groups created before December 15, 2026 | Stream groups created on or after December 15, 2026 | 
+| --- | --- | --- | 
+| Windows | 581.42 | 596.86 | 
+| Linux or Proton | 580.95.05 | 595.91.07 | 
