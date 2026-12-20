@@ -177,6 +177,7 @@ For event data stores, you can use only advanced event selectors to include data
 | AWS Deadline Cloud | Deadline Cloud API activity on jobs. For more information, see [AWS Deadline Cloud](https://docs.aws.amazon.com/deadline-cloud/latest/userguide/logging-using-cloudtrail.html#cloudtrail-data-events). | Deadline Cloud job | `AWS::Deadline::Job` | 
 | AWS Deadline Cloud | Deadline Cloud API activity on queues. For more information, see [AWS Deadline Cloud](https://docs.aws.amazon.com/deadline-cloud/latest/userguide/logging-using-cloudtrail.html#cloudtrail-data-events). | Deadline Cloud queue | `AWS::Deadline::Queue` | 
 | AWS Deadline Cloud | Deadline Cloud API activity on workers. For more information, see [AWS Deadline Cloud](https://docs.aws.amazon.com/deadline-cloud/latest/userguide/logging-using-cloudtrail.html#cloudtrail-data-events). | Deadline Cloud worker | `AWS::Deadline::Worker` | 
+| AWS Device Farm | Session level data events for AWS Device Farm. | Device Farm session level events | `AWS::DeviceFarm::Session` | 
 | Diode Alerting linked alert | API activity on `AWS::DiodeAlerting::LinkedAlert` resources. | Diode Alerting linked alert | `AWS::DiodeAlerting::LinkedAlert` | 
 | Amazon Aurora DSQL | Amazon Aurora DSQL API activity on cluster resources. | Amazon Aurora DSQL | `AWS::DSQL::Cluster` | 
 | Amazon DynamoDB | Amazon DynamoDB API activity on streams. For more information, see [Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/logging-using-cloudtrail.html#ddb-data-plane-events-in-cloudtrail). | DynamoDB Streams | `AWS::DynamoDB::Stream` | 
@@ -377,6 +378,7 @@ You can log network activity events for the following services:
 + Amazon HealthLake
 + Amazon Lookout for Equipment
 + Amazon Lookout for Vision
++ Amazon MQ
 + Amazon Q Subscriptions
 + Amazon QuickSight
 + Amazon Rekognition
@@ -391,8 +393,10 @@ You can log network activity events for the following services:
 + Athena
 + AWS Agent Registry
 + AWS AppConfig
++ AWS AppSync
 + aws assurance
 + AWS B2B Data Interchange
++ AWS Batch
 + AWS BCM Pricing Calculator
 + AWS Billing
 + AWS Cloud Map
