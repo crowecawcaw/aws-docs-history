@@ -97,11 +97,11 @@ Wickr shows **Wickr Can't Start** with this code. Most often, secure storage is 
 
 1. **Restart your computer.**
 
-If Wickr still can't start, use the second button in the box. The box shows **Re-login** if you sign in with a password, or **Reset** if you sign in with SSO.
+If Wickr still can't start, use the second button in the box: **Re-login** or **Reset**.
 
 **Warning**  
 Reset permanently deletes the messages and files stored on this computer. Your account, contacts, and rooms are kept. If you use Wickr on another device, you can sync your messages back from it. For more information, see [AWS Wickr Device sync](device-sync.md).
-+ **Re-login**: Sign in again with your Wickr password.
++ **Re-login**: Wickr restarts and signs you in again.
 + **Reset**: Use it only after steps 1 to 4 didn't help.
 
 ### KS-M (Not set up)
@@ -113,11 +113,11 @@ Wickr shows **Wickr Can't Start** with this code. Wickr isn't set up in this com
 
 1. **Linux: go back to your usual desktop.** If you switched between KDE and GNOME, sign in to the one you used before.
 
-If Wickr still can't start, use the second button in the box. The box shows **Re-login** if you sign in with a password, or **Reset** if you sign in with SSO.
+If Wickr still can't start, use the second button in the box: **Re-login** or **Reset**.
 
 **Warning**  
 Reset permanently deletes the messages and files stored on this computer. Your account, contacts, and rooms are kept. If you use Wickr on another device, you can sync your messages back from it. For more information, see [AWS Wickr Device sync](device-sync.md).
-+ **Re-login**: Sign in again with your Wickr password.
++ **Re-login**: Wickr restarts and signs you in again.
 + **Reset**: Use it after you sign in to Wickr on your old computer or another device, so you can sync your messages back.
 
 ### KS-F (Can't read data)
@@ -133,11 +133,11 @@ Wickr shows **Wickr Can't Start** with this code. Wickr can't read what it needs
 
 1. **Restart your computer.**
 
-If Wickr still can't start, use the second button in the box. The box shows **Re-login** if you sign in with a password, or **Reset** if you sign in with SSO.
+If Wickr still can't start, use the second button in the box: **Re-login** or **Reset**.
 
 **Warning**  
 Reset permanently deletes the messages and files stored on this computer. Your account, contacts, and rooms are kept. If you use Wickr on another device, you can sync your messages back from it. For more information, see [AWS Wickr Device sync](device-sync.md).
-+ **Re-login**: Sign in again with your Wickr password.
++ **Re-login**: Wickr restarts and signs you in again.
 + **Reset**: Use it only after the steps above didn't help.
 
 ### KS-V (File damaged)
@@ -149,11 +149,11 @@ Wickr shows **Wickr Can't Start** with this code. A Wickr file is damaged, or a 
 
 1. **Restart your computer.**
 
-If Wickr still can't start, use the second button in the box. The box shows **Re-login** if you sign in with a password, or **Reset** if you sign in with SSO.
+If Wickr still can't start, use the second button in the box: **Re-login** or **Reset**.
 
 **Warning**  
 Reset permanently deletes the messages and files stored on this computer. Your account, contacts, and rooms are kept. If you use Wickr on another device, you can sync your messages back from it. For more information, see [AWS Wickr Device sync](device-sync.md).
-+ **Re-login**: Sign in again with your Wickr password.
++ **Re-login**: Wickr restarts and signs you in again.
 + **Reset**: Use it only after the steps above didn't help.
 
 ### KS-I (File unreadable)
