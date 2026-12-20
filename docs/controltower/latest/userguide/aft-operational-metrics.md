@@ -8,6 +8,7 @@ By default, *Account Factory for Terraform (AFT)* sends anonymous operational me
 + **Universally Unique Identifier (UUID):** Randomly generated, unique identifier for each AFT deployment
 + **Timestamp:** Data-collection timestamp
 + **Data:** AFT configuration and actions taken by the customer
++ **Terraform distribution:** The value of the `terraform_distribution` setting
 
 AWS owns the data collected. Data collection is subject to the [AWS Privacy Policy](https://aws.amazon.com/privacy/).
 

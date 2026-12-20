@@ -49,7 +49,6 @@ This section describes known limitations and unsupported use cases in AWS Contro
   + Mexico (Central), mx-central-1
   + Asia Pacific (New Zealand), ap-southeast-6
   + Asia Pacific (Taipei), ap-east-2
-  + AWS European Sovereign Cloud (Germany), eusc-de-east-1
 + **AWS Control Tower Account Factory for Terraform (AFT)** cannot be deployed by new AFT customers in the following Regions, because AWS CodeConnections is not available to connect to a third-party version control system (VCS):
   + Asia Pacific (Hong Kong), Africa (Cape Town), Middle East (Bahrain), Europe (Zurich), Asia Pacific (Jakarta), Asia Pacific (Hyderabad), Asia Pacific (Osaka), Asia Pacific (Melbourne), Israel (Tel Aviv), Europe (Spain), Middle East (UAE), Asia Pacific (Thailand), Mexico (Central)
 + The following Regions do not support **AWS Service Catalog**.

@@ -11,6 +11,8 @@ These features are not enabled by default. You must explicitly enable each one i
 + [AWS Enterprise Support plan](#enterprise-support-option)
 + [Delete the AWS default VPC](#delete-default-vpc-option)
 + [Export Terraform plan output to Amazon S3](#plan-output-export-option)
++ [Verify the Terraform CLI checksum](#terraform-checksum-option)
++ [Enforce the Terraform dependency lock file](#terraform-lockfile-enforcement-option)
 
 ## AWS CloudTrail data events
 <a name="cloudtrail-data-event-option"></a>
@@ -139,3 +141,44 @@ aft_plan_output_retention_days = 30
 
 **Note**  
 The `aft_plan_output_export_enabled` variable affects only the HCP Terraform (Terraform Cloud) and Terraform Enterprise distributions. On the Community Edition (open source) distribution, AFT exports the plan JSON by default, and this variable has no effect.
+
+## Verify the Terraform CLI checksum
+<a name="terraform-checksum-option"></a>
+
+When you enable this option, AFT verifies the Terraform CLI that its CodeBuild projects download, before it runs any Terraform command. If the download doesn't match the checksum that you provide, the build fails before Terraform runs.
+
+To enable this option, set the following variables in your AFT deployment input configuration. Set `terraform_checksum_algorithm` to `sha256` or `sha512`. Set `terraform_checksum` to the digest of `terraform_<version>_linux_amd64.zip` from the HashiCorp checksum file.
+
+The following example shows the checksum settings:
+
+```
+terraform_checksum_algorithm = "sha256"
+terraform_checksum           = "<digest>"
+```
+
+Replace `<digest>` with the checksum value from the HashiCorp checksum file.
+
+**Note**  
+Update `terraform_checksum` whenever you change `terraform_version`.
+
+## Enforce the Terraform dependency lock file
+<a name="terraform-lockfile-enforcement-option"></a>
+
+When you enable this option, AFT requires a committed `.terraform.lock.hcl` file in each Terraform directory. If a directory is missing one, AFT fails the builds for the following:
++ Account request
++ Account provisioning customizations
++ Global customizations
++ Account customizations
+
+AFT also runs `terraform init -lockfile=readonly`, so a build can't change the lock file. With HCP Terraform or Terraform Enterprise, AFT only checks that the lock file exists.
+
+To enable this option, set the following variable to `true` in your AFT deployment input configuration.
+
+```
+terraform_lockfile_enforcement = true
+```
+
+To pin the providers of the `aft-create-pipeline` project, set `terraform_create_pipeline_lock_file` to the content of its lock file. This setting works whether or not enforcement is on, with every `terraform_distribution`. Regenerate the lock file when an AFT upgrade changes the provider constraints of the `aft-create-pipeline` template, or the `aft-create-pipeline` build fails. Lock files must include `linux_amd64` checksums.
+
+**Note**  
+Repositories created from AFT templates before AFT 1.25.0 list `.terraform.lock.hcl` in `.gitignore`. Remove that line and commit the lock files before you turn on enforcement.

@@ -174,13 +174,27 @@ If you are currently leveraging an OIDC provider for Terraform in the AFT manage
   The `organizations` method has the following prerequisites:
   + A AWS Control Tower landing zone at version 3.1 or later, with auto-enrollment turned on.
   + Target OUs that are registered with AWS Control Tower.
-  + The target OU can't be a controls-only OU.
 
   This method is available in AWS Regions where AFT is supported.
+
+  The `organizations` method can vend accounts into controls-only OUs, which are OUs that have enabled controls but no enabled baseline. AFT waits for the OU's controls to become active, and governance validation verifies them. AFT supports moving an existing account into a controls-only OU only if the account has no enabled baseline and AFT can assume the account's `AWSControlTowerExecution` role. AFT doesn't vend accounts into the landing zone's Security OU.
+
+  Before the `organizations` method creates or moves an account, it verifies that the OU's `AWSControlTowerBaseline` version is compatible with the landing zone version. If the versions aren't compatible, the account request fails and the error reports the version that the OU must be updated to.
+
+  When your landing zone has IAM Identity Center access management enabled, the `organizations` method has an additional prerequisite. The method holds account requests in the queue until the `AWSControlTowerAdmin` role has the `AWSControlTowerIdentityCenterManagementPolicy` managed policy. The role can instead have policies that grant all of its actions. The notification lists the missing actions. For more information about this policy, see [AWSControlTowerIdentityCenterManagementPolicy](access-control-managing-permissions.md#AWSControlTowerIdentityCenterManagementPolicy).
 
   Accounts that are created with the AWS Organizations `CreateAccount` API start with all opt-in AWS Regions disabled and rely on auto-enrollment, so review the opt-in home Region prerequisite before you use this method. For more information about opt-in home Region considerations, see [Considerations for activating AWS opt-in Regions](opt-in-region-considerations.md).
 
   When you use the `organizations` method, AFT doesn't use the `SSOUserEmail`, `SSOUserFirstName`, or `SSOUserLastName` fields to create the account.
+
+  The `organizations` method can create a VPC in each new account, using the same options as the AWS Control Tower Account Factory network settings. Use the `aft_vended_account_network` setting to choose the following options for the VPC:
+  + Regions
+  + CIDR
+  + Number of Availability Zones
+  + Number of private subnets per Availability Zone
+  + Whether to add public subnets. When enabled, AFT adds one public subnet per Availability Zone, with an internet gateway and NAT gateways.
+
+  AFT validates these settings before it creates the account. If the VPC stack fails, the account request fails. AFT doesn't add a VPC to existing accounts.
 
   Unlike Account Factory, the `organizations` method doesn't delete the account's default VPCs. To delete them, set `aft_feature_delete_vended_account_default_vpcs_enabled` to `true`. This applies only to newly created accounts, not to updates of existing accounts, and deletes the default VPCs in every Region the landing zone governs. The `aft_feature_delete_default_vpcs_enabled` parameter covers only the AFT management account, not vended accounts.
 
