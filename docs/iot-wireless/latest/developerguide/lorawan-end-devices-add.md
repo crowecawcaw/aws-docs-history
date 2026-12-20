@@ -31,9 +31,9 @@ For more information about the unique identifiers, session keys, and root keys, 
 
 If you're adding a wireless device using the API, you must create your device profile and service profile first before creating the wireless device. You'll use the device profile and service profile ID when creating the wireless device. For information about how to create these profiles using the API, see [Add a device profile by using the API](lorawan-define-profiles.md#lorawan-device-profile-api).
 
-The following lists describe the API actions that perform the tasks associated with adding, updating, or deleting a service profile.
+The following lists describe the API actions that perform the tasks associated with adding, updating, or deleting a wireless device.
 
-**AWS IoT Wireless API actions for service profiles**
+**AWS IoT Wireless API actions for wireless devices**
 + [CreateWirelessDevice](https://docs.aws.amazon.com/iot-wireless/latest/apireference/API_CreateWirelessDevice.html)
 + [GetWirelessDevice](https://docs.aws.amazon.com/iot-wireless/latest/apireference/API_GetWirelessDevice.html)
 + [ListWirelessDevices](https://docs.aws.amazon.com/iot-wireless/latest/apireference/API_ListWirelessDevices.html)

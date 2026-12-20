@@ -2,7 +2,7 @@
 
 # Configuring the position of wireless resources with AWS IoT Core for Amazon Sidewalk
 
-You can use AWS IoT Core for Amazon Sidewalk to configure the position of your Sidewalk devices and retrieve location data in real time. Geolocation is handled by the Amazon Sidewalk stack on the end device and triggered by the end device itself. The device collects location data and sends it to AWS IoT Core for Amazon Sidewalk, where you can retrieve it using AWS services.
+You can use AWS IoT Core for Amazon Sidewalk to configure the position of your Sidewalk devices and retrieve location data in real time.
 
 **Note**  
 To use location capabilities with Sidewalk devices, ensure you are using Amazon Sidewalk SDK version 1.19 or later on your end device. For details on implementing geolocation on the device side, see the [Amazon Sidewalk Location Library Developer Guide](https://docs.sidewalk.amazon/assets/pdf/Amazon_Sidewalk_Location_Library_Developer_Guide-1.0-rev-A.pdf).
@@ -18,8 +18,8 @@ The device scans nearby Wi-Fi access points and sends their BSSID information an
 GNSS (Global Navigation Satellite System) based location  
 The device captures raw GNSS signals from GPS or other satellite navigation systems and sends this data to the cloud, where AWS solves for the device's position.
 
-BLE (Bluetooth Low Energy) based location  
-For Bluetooth Low Energy based location, AWS IoT returns location coordinates based on the approximate location of nearby Amazon Sidewalk Gateways that are connected to Amazon Sidewalk and have the Community Finding feature enabled.
+Amazon Sidewalk Proximity based location  
+For Amazon Sidewalk Proximity based location, AWS IoT returns location coordinates based on the approximate location of nearby Amazon Sidewalk Gateways that are connected to Amazon Sidewalk and have the Community Finding feature enabled. The device can use either a BLE or a LoRa link.
 
 **Important**  
 Gateway Location Data is proprietary AWS Content and is subject to the following restrictions:  

@@ -41,15 +41,21 @@ You can subscribe to an MQTT topic to receive location data as it becomes availa
        "WirelessDeviceId": {{"a1b2c3d4-5e6f-7a8b-9c0d-ef1234abcd56"}},
        "type": "Point",
        "properties": {
-           "measurementType": {{"GNSS" | "Wi-Fi" | "BLE"}},
+           "measurementType": {{"GNSS" | "Wi-Fi" | "BLE" | "Sidewalk-Proximity"}},
            "horizontalAccuracy": {{16}},
            "verticalAccuracy": {{17.2}},
            "timestamp": {{"2026-01-01T00:00:00Z"}}
+       },
+       "WirelessMetaData": {
+           "Sidewalk": {
+               "linkType": {{"LoRa" | "BLE"}},
+               "seq": {{42}}
+           }
        }
    }
    ```
 **Note**  
-The coordinates (position information for a device in GeoJSON format) are ordered as `[longitude, latitude, altitude]`, and altitude is optional if vertical accuracy information is unavailable. Please see more details on [Resolved location metadata parameters](#sidewalk-location-devices-metadata). 
+The coordinates (position information for a device in GeoJSON format) are ordered as `[longitude, latitude, altitude]`, and altitude is optional if vertical accuracy information is unavailable. Please see more details on [Resolved location parameters](#sidewalk-location-devices-metadata). 
 
 ## Configuring the position of your devices using the console
 <a name="sidewalk-location-devices-console"></a>
@@ -258,7 +264,7 @@ This command returns the position information of your wireless device as a GeoJS
     ],
     "type": "Point",
     "properties": {
-        "measurementType": {{"GNSS" | "Wi-Fi" | "BLE" | "UserInput"}},
+        "measurementType": {{"GNSS" | "Wi-Fi" | "BLE" | "Sidewalk-Proximity" | "UserInput"}},
         "horizontalAccuracy": {{16}},
         "verticalAccuracy": {{17.2}},
         "timestamp": {{"Thu Jan 01 00:00:00 UTC 2026"}}
@@ -266,20 +272,21 @@ This command returns the position information of your wireless device as a GeoJS
 }
 ```
 
-## Resolved location metadata parameters
+## Resolved location parameters
 <a name="sidewalk-location-devices-metadata"></a>
 
 The following table shows a definition of the different parameters in the resolved location metadata.
 
-
-**Sidewalk resolved location metadata parameters**  
 
 | Parameter | Description | Type | 
 | --- | --- | --- | 
 | coordinates | The resolved coordinates of the Sidewalk device. Coordinates are ordered as `[longitude, latitude, altitude]`.  | Array | 
 | WirelessDeviceId | The identifier of the wireless device that sends the location uplink data. | String | 
 | type | GeoJSON type. Currently supports the `"Point"` type. | String | 
-| measurementType | The measurement type for resolved location metadata. For Sidewalk devices, the supported values are `"GNSS"`, `"Wi-Fi"`, and `"BLE"`. If triggered by update-resource-position API or CLI, it would be `"UserInput"`.  | String | 
+| measurementType | The measurement type for resolved location metadata. For Sidewalk devices, the supported values are `"GNSS"`, `"Wi-Fi"`, `"BLE"`, and `"Sidewalk-Proximity"`. If triggered by update-resource-position API or CLI, it would be `"UserInput"`.  | String | 
 | horizontalAccuracy | The horizontal accuracy of the resolved position, in meters. | Number | 
 | verticalAccuracy | The vertical accuracy of the resolved position, in meters. | Number | 
 | timestamp | The timestamp when the Sidewalk device location was resolved. | Timestamp | 
+| WirelessMetaData | Additional metadata about the uplink that the location was resolved from. This object contains a `Sidewalk` object with the `linkType` and `seq` parameters. | Object | 
+| WirelessMetaData.Sidewalk.linkType | The Amazon Sidewalk link type of the uplink that the location was resolved from. Supported values are `"LoRa"` and `"BLE"`. | String | 
+| WirelessMetaData.Sidewalk.seq | The sequence number of the uplink that the location was resolved from. You can use this value to correlate the resolved location with the originating uplink. | Number | 

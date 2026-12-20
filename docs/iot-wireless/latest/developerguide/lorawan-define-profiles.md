@@ -23,13 +23,16 @@ You can choose from default device profiles or create a new device profile. We r
 
 If you're adding a wireless device by using the API, you must create your device profile before creating the wireless device.
 
-The following lists describe the API actions that perform the tasks associated with adding, updating, or deleting a service profile.
+The following lists describe the API actions that perform the tasks associated with adding, updating, or deleting a device profile.
 
-**AWS IoT Wireless API actions for service profiles**
+**AWS IoT Wireless API actions for device profiles**
 + [CreateDeviceProfile](https://docs.aws.amazon.com/iot-wireless/latest/apireference/API_CreateDeviceProfile.html)
 + [GetDeviceProfile](https://docs.aws.amazon.com/iot-wireless/latest/apireference/API_GetDeviceProfile.html)
 + [ListDeviceProfiles](https://docs.aws.amazon.com/iot-wireless/latest/apireference/API_ListDeviceProfiles.html)
 + [DeleteDeviceProfile](https://docs.aws.amazon.com/iot-wireless/latest/apireference/API_DeleteDeviceProfile.html)
+
+**Note**  
+To change the device profile of an existing device with `UpdateWirelessDevice`, the new profile must be compatible with the current one. It must have the same RF region, the same activation mode (OTAA or ABP), and a MAC version in the same family (1.0.x or 1.1). Otherwise, the request fails with a `ValidationException`. To move the device to a profile that isn't compatible, delete the device and create it again with the new profile.
 
 For the complete list of the actions and data types available to create and manage AWS IoT Core for LoRaWAN resources, see the [AWS IoT Wireless API reference](https://docs.aws.amazon.com/iot-wireless/latest/apireference/welcome.html).
 
