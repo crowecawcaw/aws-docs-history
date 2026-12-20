@@ -447,6 +447,43 @@ The following example policy grants permission to chat with the AWS assistant. I
 }
 ```
 
+### Example – Deny Ops Agent access
+<a name="iam-example-deny-ops-agent"></a>
+
+With the following IAM policy, you can block the AWS assistant from using AWS Ops Agent on your behalf. Attach it in addition to a policy that lets you chat with the AWS assistant, such as [Allow users to chat with the AWS assistant](#iam-example-chat). The policy uses the [aws:CalledVia global condition key](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-calledvia) to deny the `aidevops:CreateChat` and `aidevops:SendMessage` operations only when the AWS assistant calls them. Before you use the policy, replace the placeholder values in the `Resource` element, as described after the policy.
+
+```json
+{
+  "Version":"2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Deny",
+      "Action": [
+        "aidevops:CreateChat",
+        "aidevops:SendMessage"
+      ],
+      "Resource": "arn:aws:aidevops:{{us-east-1}}:{{111122223333}}:agentspace/{{agent-space-id}}",
+      "Condition": {
+            "ForAnyValue:StringEquals": {
+               "aws:CalledVia": ["q.amazonaws.com"]
+            }
+       }
+    }
+  ]
+}
+```
+
+This policy includes the following elements:
++ `Version` is the IAM policy language version, `2012-10-17`.
++ `Action` lists the `aidevops:CreateChat` and `aidevops:SendMessage` Ops Agent operations that the statement denies.
++ `Resource` is the ARN of the Agent Space for your Ops Agent. Replace {{us-east-1}} with its AWS Region, {{111122223333}} with its AWS account ID, and {{agent-space-id}} with its ID.
++ `Condition` uses `ForAnyValue:StringEquals` with the `aws:CalledVia` key. It applies the statement only to calls that the AWS assistant makes on your behalf.
+
+With this policy, the AWS assistant can still name your Ops Agent and ask you to allow it. When it tries to start the chat, the call is denied and the AWS assistant tells you that you don't have the permissions to use Ops Agent. Nothing from your conversation reaches Ops Agent. You can still use Ops Agent directly.
+
+**Note**  
+To block every Agent Space in the account, use `*` for {{agent-space-id}}. To list more than one Agent Space, add each ARN to the `Resource` element.
+
 ### Allow the AWS assistant permission to perform specific actions
 <a name="iam-example-allow-some-actions"></a>
 

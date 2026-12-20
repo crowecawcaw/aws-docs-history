@@ -15,6 +15,7 @@ Use the AWS assistant to ask about AWS architecture, services, recommended pract
 + [Using service-specific insights](service-insights.md)
 + [Using plugins with the AWS assistant](plugins.md)
 + [Diagnosing console errors with the AWS assistant](diagnose-errors.md)
++ [Chat with Ops Agent in the AWS assistant](ops-agent.md)
 + [Contacting AWS Support with the AWS assistant](support.md)
 
 ## Manage console conversations

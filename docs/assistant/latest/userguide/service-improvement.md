@@ -11,6 +11,8 @@ We may use certain content from the AWS assistant Free tier for service improvem
 
 Content that AWS may use for service improvement includes, for example, your questions to the AWS assistant and the responses that the AWS assistant generates.
 
+This includes answers that AWS Ops Agent returns through the AWS assistant. For more information about Ops Agent chat, see [Chat with Ops Agent in the AWS assistant](ops-agent.md).
+
 AWS doesn't use content from Limited access or the Pro tier for service improvement. For more information about Limited access, see [Data storage in Limited access](data-storage.md#data-storage-limited-access).
 
 ## How to opt out

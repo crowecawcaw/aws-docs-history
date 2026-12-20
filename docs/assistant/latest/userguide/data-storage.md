@@ -17,7 +17,8 @@ For other AWS assistant features, and when using the AWS assistant Free tier, yo
 
 **Note**  
 When you use visualizations, your visualizations-related content is stored in a US Region.  
-When you create an investigation with Amazon CloudWatch investigations, your content may be stored and processed in other Regions. For more information, see [Security in CloudWatch investigations](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Investigations-Security.html#cross-region-inference) in the *Amazon CloudWatch User Guide*.
+When you create an investigation with Amazon CloudWatch investigations, your content may be stored and processed in other Regions. For more information, see [Security in CloudWatch investigations](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/Investigations-Security.html#cross-region-inference) in the *Amazon CloudWatch User Guide*.  
+When you use Ops Agent with the AWS assistant, Ops Agent keeps a copy of the chat in the Agent Space for your Ops Agent. For more information, see [What the AWS assistant sends to Ops Agent](ops-agent.md#ops-agent-data-sent).
 
 With cross-Region inference, your requests to the AWS assistant may be processed in a different Region within the geography where your content is stored. For more information, see [Cross-Region inference](cross-region-processing.md#cross-region-inference).
 
