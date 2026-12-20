@@ -74,9 +74,19 @@ To turn off signature checks, start the emulator with `--auth off` (`-a off`). T
 
 1. (Optional) Check that the emulator is ready. The health check returns HTTP 200 with the body `ok`. It uses the same port as the API, over HTTPS.
 
+    **macOS and Linux** 
+
    ```bash
    curl --cacert ~/.aws/emulator/9297/ca.pem https://127.0.0.1:9297/__admin/health
    ```
+
+    **Windows PowerShell** 
+
+   ```powershell
+   curl.exe --cacert "$env:USERPROFILE\.aws\emulator\9297\ca.pem" https://127.0.0.1:9297/__admin/health
+   ```
+
+   In Windows PowerShell, type `curl.exe`, not `curl`.
 
    In a script, you can wait for the emulator before you run your tests. The following loop tries once per second, for up to 30 seconds.
 

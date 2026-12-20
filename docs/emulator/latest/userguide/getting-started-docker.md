@@ -13,15 +13,16 @@ First, install Docker. For the other prerequisites, see [Setting up AWS Emulator
 
    ```dockerfile
    FROM public.ecr.aws/amazonlinux/amazonlinux:2023-minimal
-   ADD https://downloads.aws.com/aws-emulator/packages/aws-emulator/LTS/latest/aws-emulator-x86_64.rpm /tmp/aws-emulator.rpm
-   RUN rpm -i /tmp/aws-emulator.rpm && rm /tmp/aws-emulator.rpm \
+   RUN curl -fsSL "https://downloads.aws.com/aws-emulator/packages/aws-emulator/LTS/latest/aws-emulator-$(uname -m).rpm" \
+         -o /tmp/aws-emulator.rpm \
+       && rpm -i /tmp/aws-emulator.rpm && rm /tmp/aws-emulator.rpm \
        && mkdir -p /home/emulator && chown 1000 /home/emulator
    USER 1000
    ENV HOME=/home/emulator EMULATOR_BIND_ADDRESS=0.0.0.0
    ENTRYPOINT ["aws-emulator"]
    ```
 
-   On computers with Apple silicon or other Arm processors, use the Arm package instead. In the `ADD` line, replace `aws-emulator-x86_64.rpm` with `aws-emulator-aarch64.rpm`.
+   You can use the same Dockerfile on Intel computers and on computers with Apple silicon or other Arm processors. It downloads the package that matches your processor.
 
    The Dockerfile sets `EMULATOR_BIND_ADDRESS=0.0.0.0`. The emulator then listens on all addresses inside the container, so Docker can forward its ports. The `docker run` command in the next procedure opens the ports only to your own machine.
 

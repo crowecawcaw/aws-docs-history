@@ -35,12 +35,12 @@ The following examples use the AWS CLI with an emulator that runs on your machin
 
  **Example – Create a resource and get it again** 
 
-The emulator keeps the resources that you create. The following AWS CLI command creates an Amazon S3 bucket named `amzn-s3-demo-bucket`.
+The emulator keeps the resources that you create. The following AWS CLI command creates an Amazon S3 bucket named `my-demo-bucket`.
 
 ```
-$ aws s3api create-bucket --bucket amzn-s3-demo-bucket
+$ aws s3api create-bucket --bucket my-demo-bucket
 {
-    "Location": "/amzn-s3-demo-bucket"
+    "Location": "/my-demo-bucket"
 }
 ```
 
@@ -49,7 +49,7 @@ When you list your buckets later, the emulator returns the bucket that you creat
 ```
 $ aws s3api list-buckets --query 'Buckets[].Name'
 [
-    "amzn-s3-demo-bucket"
+    "my-demo-bucket"
 ]
 ```
 

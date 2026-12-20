@@ -73,11 +73,19 @@ Besides the AWS APIs, the emulator serves one control route. It serves this rout
 
 The following example checks the health of an emulator on the default port. It uses the certificate that the emulator wrote for that port.
 
+ **macOS and Linux** 
+
 ```bash
 curl --cacert ~/.aws/emulator/9297/ca.pem https://127.0.0.1:9297/__admin/health
 ```
 
-To wait for the emulator in a script, use the loop in [To point your SDK at a local emulator](point-sdk-to-emulator.md#point-sdk-env).
+ **Windows PowerShell** 
+
+```powershell
+curl.exe --cacert "$env:USERPROFILE\.aws\emulator\9297\ca.pem" https://127.0.0.1:9297/__admin/health
+```
+
+For more information about the health check and a loop that waits for the emulator in a script, see [To point your SDK at a local emulator](point-sdk-to-emulator.md#point-sdk-env).
 
 The emulator doesn’t provide routes to reset state or to control state transitions. It keeps all state in memory. To start with empty state, restart the emulator.
 
