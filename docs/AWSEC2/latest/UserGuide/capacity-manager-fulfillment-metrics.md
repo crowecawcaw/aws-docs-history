@@ -35,19 +35,22 @@ If your request-level fulfillment rate isn't where you want it, some requests ar
 + **Add flexibility** — Launch across more instance types and Availability Zones so Amazon EC2 has more instance type and Availability Zone combinations that can satisfy a request — the more combinations a flexible request can draw from, the more likely one of them delivers. Check your instance type and Availability Zone count per request to see how broadly you are configured today.
 + **Secure Capacity Reservations** — If a workload requires a specific instance type in a specific Availability Zone, On-Demand Capacity Reservations reserve that capacity for your use.
 
-The following AWS CLI command returns the daily On-Demand fulfillment rate for the workload tagged `ad-serving`:
+------
+#### [ AWS CLI ]
+
+The following [get-capacity-manager-metric-data](https://docs.aws.amazon.com/cli/latest/reference/ec2/get-capacity-manager-metric-data.html) command returns the daily On-Demand fulfillment rate for the Auto Scaling group named `ad-serving`:
 
 ```bash
 aws ec2 get-capacity-manager-metric-data \
     --metric-names capacity-request-fulfillment-rate \
-    --start-time 2026-04-09T00:00:00Z \
-    --end-time 2026-04-16T00:00:00Z \
+    --start-time 2026-12-01T00:00:00Z \
+    --end-time 2026-12-08T00:00:00Z \
     --period 86400 \
-    --filter-by DimensionCondition='{Dimension=tag,Comparison=equals,Values=[ad-serving]}'
+    --filter-by 'DimensionCondition={Dimension=tag:aws:autoscaling:groupName,Comparison=equals,Values=[ad-serving]}'
 ```
 
 In the `--filter-by` condition, replace the following values as needed:
-+ `Dimension` — The dimension to filter by, such as `tag`.
++ `Dimension` — The dimension to filter by. To filter by a tag, use `tag:` followed by the tag key. For example, the tag key `aws:autoscaling:groupName` becomes `tag:aws:autoscaling:groupName`.
 + `Comparison` — The comparison operator, such as `equals`.
 + `Values` — The value or values to match, such as `ad-serving`.
 
@@ -57,8 +60,8 @@ The following JSON structure shows the fulfillment rate response.
 {
     "MetricDataResults": [
         {
-            "Dimension": { "Tag": "ad-serving" },
-            "Timestamp": "2026-04-09T00:00:00Z",
+            "Dimension": { "Tags": [ { "Key": "aws:autoscaling:groupName", "Value": "ad-serving" } ] },
+            "Timestamp": "2026-12-01T00:00:00Z",
             "MetricValues": [
                 { "Metric": "capacity-request-fulfillment-rate", "Value": 0.974 }
             ]
@@ -66,3 +69,33 @@ The following JSON structure shows the fulfillment rate response.
     ]
 }
 ```
+
+------
+#### [ PowerShell ]
+
+The following [Get-EC2CapacityManagerMetricData](https://docs.aws.amazon.com/powershell/latest/reference/items/Get-EC2CapacityManagerMetricData.html) command returns the daily On-Demand fulfillment rate for the Auto Scaling group named `ad-serving`:
+
+```powershell
+Get-EC2CapacityManagerMetricData `
+    -MetricName capacity-request-fulfillment-rate `
+    -StartTime "2026-12-01T00:00:00Z" `
+    -EndTime "2026-12-08T00:00:00Z" `
+    -Period 86400 `
+    -FilterBy @{ DimensionCondition = @{ Dimension = "tag:aws:autoscaling:groupName"; Comparison = "equals"; Values = "ad-serving" } } |
+    Select-Object Timestamp, @{ Name = "FulfillmentRate"; Expression = { $_.MetricValues.Value } }
+```
+
+In the `-FilterBy` condition, replace the following values as needed:
++ `Dimension` — The dimension to filter by. To filter by a tag, use `tag:` followed by the tag key. For example, the tag key `aws:autoscaling:groupName` becomes `tag:aws:autoscaling:groupName`.
++ `Comparison` — The comparison operator, such as `equals`.
++ `Values` — The value or values to match, such as `ad-serving`.
+
+The following output shows the fulfillment rate.
+
+```
+Timestamp           FulfillmentRate
+---------           ---------------
+12/01/2026 00:00:00            0.97
+```
+
+------

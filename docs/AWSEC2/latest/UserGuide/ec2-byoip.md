@@ -45,7 +45,6 @@ For more information, see the AWS Online Tech talk [Deep Dive on Bring Your Own 
 + For LIRs, it is common that they use a manual process to update their records. This can take days to deploy depending on the LIR.
 + A single ROA object and RDAP record are needed for a large CIDR block. You can bring multiple smaller CIDR blocks from that range to AWS, even across multiple AWS Regions, using the single object and record.
 + BYOIP is not supported for Wavelength Zones or on AWS Outposts.
-+ Do not make any manual changes for BYOIP in RADb or any other IRR. BYOIP will automatically update RADb. Any manual changes that include the BYOIP ASN will cause the BYOIP provision operation to fail.
 + After you bring an IPv4 address range to AWS, you can use all of the IP addresses in the range, including the first address (the network address) and the last address (the broadcast address).
 
 ## Regional availability

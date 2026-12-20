@@ -2,7 +2,7 @@
 
 # Registering a delegated administrator
 
-You can register a delegated administrator for Capacity Manager. This allows a member account to manage Capacity Manager for your AWS Organization. Only the management account can register or remove a delegated administrator within your organization.
+You can register a delegated administrator for Capacity Manager. This allows a member account to manage Capacity Manager for your organization. Only the management account can register or remove a delegated administrator within your organization.
 
 **Note**  
 You can't disable Capacity Manager for your organization while there is a registered delegated administrator. 
@@ -43,7 +43,7 @@ You can register a delegated administrator using the Amazon EC2 console, the AWS
 #### [ AWS CLI ]
 
 **To register a delegated administrator**  
-Run the following command:
+Run the following [register-delegated-administrator](https://docs.aws.amazon.com/cli/latest/reference/organizations/register-delegated-administrator.html) command:
 
 ```bash
 aws organizations register-delegated-administrator \
@@ -91,7 +91,7 @@ You can remove a delegated administrator using the Amazon EC2 console, the AWS C
 #### [ AWS CLI ]
 
 **To remove a delegated administrator**  
-Run the following command:
+Run the following [deregister-delegated-administrator](https://docs.aws.amazon.com/cli/latest/reference/organizations/deregister-delegated-administrator.html) command:
 
 ```bash
 aws organizations deregister-delegated-administrator \

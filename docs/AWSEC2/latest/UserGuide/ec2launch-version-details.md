@@ -9,6 +9,7 @@ The following table describes the released versions of EC2Launch.
 
 | Version | Details | Release date | 
 | --- | --- | --- | 
+| 1.5.1 |  +  Fixed an issue that affected EC2Launch when loading configuration files <br />+  Updated EC2Launch installer   | 14 December 2026 | 
 | 1.4.299 |  +  Optimized logic for retrieving EC2WinUtil driver version. <br />+  Reduced time to Windows is Ready by removing Hyper-V status query.   | 3 March 2026 | 
 | 1.4.183 |  +  Updated installer logic to prevent unsupported installation on Windows Server 2022. <br />+  Updated to print EC2WinUtil driver version to instance console log.   | 4 February 2026 | 
 | 1.4.6 |  +  Updated agent log messaging.   | 13 October 2025 | 

@@ -41,13 +41,13 @@ The following JSON structure shows a constrained instance type and Availability 
 {
     "MetricDataResults": [
         {
-            "Dimension": { "InstanceType": "c7i.8xlarge", "AvailabilityZoneId": "use1-az1", "Tag": "web-servers" },
+            "Dimension": { "InstanceType": "c7i.8xlarge", "AvailabilityZoneId": "use1-az1", "Tags": [ { "Key": "aws:autoscaling:groupName", "Value": "web-servers" } ] },
             "MetricValues": [
                 { "Metric": "inst-az-fulfillment-rate", "Value": 0.62 }
             ]
         },
         {
-            "Dimension": { "InstanceType": "m7i.8xlarge", "AvailabilityZoneId": "use1-az1", "Tag": "web-servers" },
+            "Dimension": { "InstanceType": "m7i.8xlarge", "AvailabilityZoneId": "use1-az1", "Tags": [ { "Key": "aws:autoscaling:groupName", "Value": "web-servers" } ] },
             "MetricValues": [
                 { "Metric": "inst-az-fulfillment-rate", "Value": 0.97 }
             ]

@@ -20,7 +20,7 @@ If you don't enable integration with AWS Organizations, you can only monitor res
   + `organizations:EnableAwsServiceAccess`
   + `organizations:RegisterDelegatedAdministrator` (if using delegated administration)
   + `iam:CreateServiceLinkedRole`
-+ You must create a service-linked role with the **AWSEC2CapacityManagerServiceRolePolicy** use case to allow AWS Organization access. For more information, see [Creating a service-linked role for Capacity Manager](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-service-linked-roles-cm.html#create-slr).
++ You must create a service-linked role with the **AWSEC2CapacityManagerServiceRolePolicy** use case to allow AWS Organizations access. For more information, see [Creating a service-linked role for Capacity Manager](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-service-linked-roles-cm.html#create-slr).
 
 ## Enabling Capacity Manager with AWS Organizations
 <a name="enable-organization-integration"></a>
@@ -47,25 +47,25 @@ Using the management account, enable organization access in Capacity Manager.
 
 **To enable organization access in Capacity Manager**
 
-1. Create a service-linked role
+1. Create a service-linked role using the [create-service-linked-role](https://docs.aws.amazon.com/cli/latest/reference/iam/create-service-linked-role.html) command.
 
    ```bash
    aws iam create-service-linked-role --aws-service-name ec2.capacitymanager.amazonaws.com
    ```
 
-1. Enable AWS Organization access
+1. Enable AWS Organizations access using the [enable-aws-service-access](https://docs.aws.amazon.com/cli/latest/reference/organizations/enable-aws-service-access.html) command.
 
    ```bash
    aws organizations enable-aws-service-access --service-principal ec2.capacitymanager.amazonaws.com
    ```
 
-1. Enable Capacity Manager with AWS Organization 
+1. Enable Capacity Manager with AWS Organizations using the [enable-capacity-manager](https://docs.aws.amazon.com/cli/latest/reference/ec2/enable-capacity-manager.html) command.
 
    ```bash
    aws ec2 enable-capacity-manager --organizations-access
    ```
 
-To update organization access for an existing Capacity Manager, run the following command:
+To update organization access for an existing Capacity Manager, run the following [update-capacity-manager-organizations-access](https://docs.aws.amazon.com/cli/latest/reference/ec2/update-capacity-manager-organizations-access.html) command:
 
 ```bash
 aws ec2 update-capacity-manager-organizations-access --organizations-access
@@ -79,25 +79,29 @@ aws ec2 update-capacity-manager-organizations-access --organizations-access
 1. Create a service-linked role using the [New-IAMServiceLinkedRole](https://docs.aws.amazon.com/powershell/latest/reference/items/New-IAMServiceLinkedRole.html) cmdlet.
 
    ```powershell
-   New-IAMServiceLinkedRole -AWSServiceName "ec2.capacitymanager.amazonaws.com"
+   New-IAMServiceLinkedRole `
+       -AWSServiceName "ec2.capacitymanager.amazonaws.com"
    ```
 
-1. Enable AWS Organization access using the [Enable-ORGAWSServiceAccess](https://docs.aws.amazon.com/powershell/latest/reference/items/Enable-ORGAWSServiceAccess.html) cmdlet.
+1. Enable AWS Organizations access using the [Enable-ORGAWSServiceAccess](https://docs.aws.amazon.com/powershell/latest/reference/items/Enable-ORGAWSServiceAccess.html) cmdlet.
 
    ```powershell
-   Enable-ORGAWSServiceAccess -ServicePrincipal "ec2.capacitymanager.amazonaws.com"
+   Enable-ORGAWSServiceAccess `
+       -ServicePrincipal "ec2.capacitymanager.amazonaws.com"
    ```
 
-1. Enable Capacity Manager with AWS Organization using the [Enable-EC2CapacityManager](https://docs.aws.amazon.com/powershell/latest/reference/items/Enable-EC2CapacityManager.html) cmdlet.
+1. Enable Capacity Manager with AWS Organizations using the [Enable-EC2CapacityManager](https://docs.aws.amazon.com/powershell/latest/reference/items/Enable-EC2CapacityManager.html) cmdlet.
 
    ```powershell
-   Enable-EC2CapacityManager -OrganizationsAccess $true
+   Enable-EC2CapacityManager `
+       -OrganizationsAccess $true
    ```
 
 To update organization access for an existing Capacity Manager, run the following [Update-EC2CapacityManagerOrganizationsAccess](https://docs.aws.amazon.com/powershell/latest/reference/items/Update-EC2CapacityManagerOrganizationsAccess.html) cmdlet:
 
 ```powershell
-Update-EC2CapacityManagerOrganizationsAccess -OrganizationsAccess $true
+Update-EC2CapacityManagerOrganizationsAccess `
+    -OrganizationsAccess $true
 ```
 
 ------
@@ -120,7 +124,7 @@ Update-EC2CapacityManagerOrganizationsAccess -OrganizationsAccess $true
 #### [ AWS CLI ]
 
 **To verify Capacity Manager is enabled with your organization**  
-Run the following command:
+Run the following [get-capacity-manager-attributes](https://docs.aws.amazon.com/cli/latest/reference/ec2/get-capacity-manager-attributes.html) command:
 
 ```bash
 aws ec2 get-capacity-manager-attributes
@@ -149,7 +153,7 @@ Get-EC2CapacityManagerAttribute
 
 The output should display:
 
-```powershell
+```
 CapacityManagerStatus      : enabled
 DataExportCount            : 0
 EarliestDatapointTimestamp :

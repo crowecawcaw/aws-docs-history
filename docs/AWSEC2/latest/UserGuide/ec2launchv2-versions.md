@@ -15,6 +15,7 @@ The following table describes the released versions of EC2Launch v2.
 
 | Version | Details | Release date | 
 | --- | --- | --- | 
+| 2.6.0 | +  Fixed an issue that affected EC2Launch when loading configuration or state files. <br />+  Updated the EC2Launch installer.   | December 14, 2026 | 
 | 2.5.3 | +  Fixed an agent crash issue when creating an Event Log entry for the first time.   | November 16, 2026 | 
 | 2.5.2 | +  Fixed an issue where RDP certificate validation fails for custom certificates and Group Policy-deployed certificates.   | August 5, 2026 | 
 | 2.5.1 | +  Improved error detection when enabling hibernation.   | June 3, 2026 | 

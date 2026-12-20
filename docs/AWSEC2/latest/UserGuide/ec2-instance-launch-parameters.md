@@ -36,6 +36,9 @@ An Amazon Machine Image (AMI) contains the information required to create an ins
 
 You can find a suitable AMI as follows. With each option for finding an AMI, you can choose **Cancel** (at top right) to return to the launch instance wizard without choosing an AMI.
 
+**Note**  
+If you select an Amazon S3-backed AMI, you can no longer launch an instance from it. The launch fails with the `UnsupportedOperation` error. Select an Amazon EBS-backed AMI instead.
+
 **Search bar**  
 To search through all available AMIs, enter a keyword in the AMI search bar and then press **Enter**. To select an AMI, choose **Select**.
 

@@ -20,19 +20,16 @@ Kernel debugging helps you diagnose and troubleshoot low-level operating system 
 <a name="kdnet-prerequisites"></a>
 
 Before you begin, make sure you have the following:
++ Two EC2 Windows instances with network connectivity between them (for example, in the same VPC):
+  + A **debug host** instance — runs the Windows Debugger (WinDbg).
+  + A **debug target** instance — the instance you want to debug.
 
-Two EC2 Windows instances, in the same subnet:
-+ A **debug host** instance — runs the Windows Debugger (WinDbg).
-+ A **debug target** instance — the instance you want to debug.
-
-For more information about launching instances, see [Get started with Amazon EC2](EC2_GetStarted.md).
-
-Security groups for the host and target instances must allow inbound and outbound UDP traffic on the port used for KDNET debugging (recommended range: 50000–50039). The simplest way to set this up is to create a security group with an inbound rule that allows UDP traffic from itself as the source, and then attach that security group to both instances. For more information, see [Security group rules](https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html) in the *Amazon VPC User Guide*.
-
-The debug target instance must run one of these Windows versions (or later):
-+ Windows Server 2025 with build number 26100.7462 (December 2025 patch)
-+ Windows 11 24H2 with build number 26100.7309
-+ Windows 11 25H2 with build number 26200.7309
+  For more information about launching instances, see [Get started with Amazon EC2](EC2_GetStarted.md).
++ Security groups for both instances that allow inbound and outbound UDP traffic on the port used for KDNET debugging (recommended range: 50000–50039). The simplest way to set this up is to create a security group with an inbound rule that allows UDP traffic from itself as the source, and then attach that security group to both instances. For more information, see [Security group rules](https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html) in the *Amazon VPC User Guide*.
++ A debug target that runs one of the following Windows versions or later:
+  + Windows Server 2025 with build number 26100.7462 (December 2025 patch)
+  + Windows 11 24H2 with build number 26100.7309
+  + Windows 11 25H2 with build number 26200.7309
 
 **Note**  
 The KDNET extensibility module for ENA is distributed as part of Windows and can only be updated through Windows monthly cumulative updates. We recommend keeping the latest Windows KB installed on the debug target to ensure you have the most recent version of it.  

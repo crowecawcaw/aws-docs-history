@@ -39,16 +39,18 @@ You can export your Capacity Manager data using the AWS Console, the AWS CLI, or
 #### [ AWS CLI ]
 
 **To create a data export**  
-Use the following command to create a data export with the specified configuration:
+Use the following [create-capacity-manager-data-export](https://docs.aws.amazon.com/cli/latest/reference/ec2/create-capacity-manager-data-export.html) command to create a data export with the specified configuration:
 
 ```bash
 aws ec2 create-capacity-manager-data-export \
     --s3-bucket-name my-exports-bucket \
     --s3-bucket-prefix capacity-data-exports \
     --schedule hourly \
-    --output-format {{parquet/CSV}} \
-    --tag-specifications 'ResourceType=capacity-manager-data-export,Tags=[{Key=environment,Value=production}]'
+    --output-format parquet \
+    --tag-specifications 'ResourceType=capacity-manager-data-export,Tags=[{Key={{environment}},Value={{production}}}]'
 ```
+
+For `--output-format`, specify `parquet` or `csv`.
 
 **Note**  
 The `--tag-specifications` parameter in the command above applies resource tags to the data export resource itself (for example, for cost allocation or organization). These are separate from monitored tag keys, which determine the tag columns included in your exported data. For more information about monitored tag keys, see [Managing monitored tag keys](managing-monitored-tag-keys.md).
@@ -64,15 +66,17 @@ New-EC2CapacityManagerDataExport `
     -S3BucketName "my-exports-bucket" `
     -S3BucketPrefix "capacity-data-exports" `
     -Schedule "hourly" `
-    -OutputFormat "{{parquet}}" `
+    -OutputFormat "parquet" `
     -TagSpecification @([Amazon.EC2.Model.TagSpecification]@{
         ResourceType = "capacity-manager-data-export"
         Tags = @([Amazon.EC2.Model.Tag]@{
-            Key   = "environment"
-            Value = "production"
+            Key   = "{{environment}}"
+            Value = "{{production}}"
         })
     })
 ```
+
+For `-OutputFormat`, specify `parquet` or `csv`.
 
 ------
 

@@ -14,6 +14,7 @@ The following are troubleshooting tips to help you solve issues when launching a
 + [High CPU usage shortly after Windows starts (Windows instances only)](#high-cpu-issue)
 + [Launching an IMDSv1-enabled instance fails](#launching-an-imdsv1-enabled-instance-fails)
 + [ENA queue count exceeds the maximum](#troubleshooting-launch-ena-queues)
++ [UnsupportedOperation error: S3-backed AMI can no longer be used to launch instances](#troubleshooting-launch-s3-backed-ami)
 
 ## Invalid device name
 <a name="troubleshooting-launch-devicename"></a>
@@ -260,3 +261,21 @@ On instance types that support configurable ENA queue allocation, every network 
 Specify `EnaQueueCount` for each network interface in the launch request so that each count is no more than the maximum per interface, and the total on each network card fits in its pool. For example, for an instance type with a pool of 128 queues per network card and a default of 16, to launch it with 10 network interfaces, specify `"EnaQueueCount":8` for each one (10 × 8 = 80).
 
 For how to calculate a queue count that fits, see [Network interface limits and ENA queues](ena-queues.md#ena-queues-network-interface-limits). For other ENA queue errors, see [Troubleshoot ENA queue issues for Amazon EC2 network interfaces](troubleshooting-ena-queues.md).
+
+## UnsupportedOperation error: S3-backed AMI can no longer be used to launch instances
+<a name="troubleshooting-launch-s3-backed-ami"></a>
+
+### Description
+<a name="troubleshooting-launch-s3-backed-ami-description"></a>
+
+You get the `Amazon S3-backed AMI {{ami-id}} can no longer be used to launch instances. Use an Amazon EBS-backed AMI instead.` error when you try to launch an instance from an Amazon S3-backed AMI, whether you specify the AMI directly on the launch request or through a launch template.
+
+### Cause
+<a name="troubleshooting-launch-s3-backed-ami-cause"></a>
+
+You can no longer use Amazon S3-backed (instance store-backed) AMIs to launch instances.
+
+### Solution
+<a name="troubleshooting-launch-s3-backed-ami-solution"></a>
+
+Specify an Amazon EBS-backed AMI instead. For more information, see [Root volume type](ComponentsAMIs.md#storage-for-the-root-device).

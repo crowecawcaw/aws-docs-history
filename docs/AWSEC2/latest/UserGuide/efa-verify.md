@@ -42,6 +42,7 @@ The following table lists the checksums for recent versions of EFA.
 
 | Version | Checksums | 
 | --- | --- | 
+| EFA 1.52.1 | **MD5: **`0900c2afa04fbe1968c731a2374199ac`<br />**SHA256: **`06c2a2d29bdbb565d82b324018ffc726539f363d742d2efbbaee3f4068f79c72` | 
 | EFA 1.52.0 | **MD5: **`33e025174dc3fd2208cfa6512fcfa6a8`<br />**SHA256: **`e44af72a7916c0f2820393985d45ce9f791598a37c3b19d0dcdea7a22981b569` | 
 | EFA 1.51.0 | **MD5: **`eedd7db2cd3951ccae03e07d135acb7d`<br />**SHA256: **`83993044fa4df3dc2f8b5c2f7051d61b9689441be023a2c92ea51d3f53f2465c` | 
 | EFA 1.50.0 | **MD5: **`e5a5178944b1f1112f3b2eb3b15ca5a7`<br />**SHA256: **`fa6dff8593d866866c13cb4640d9059835cd4efa427971f100ab40c97bef2841` | 

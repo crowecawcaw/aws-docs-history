@@ -20,7 +20,7 @@ The EC2Launch v2 agent supports the following Windows Server operating system (O
 + Windows Server 2016
 
 **Tasks that run by default**  
-The EC2Launch v2 agent runs the following tasks one time only by default during the initial instance launch. Tasks are organized according to the order in which they run within their launch stage.
+The EC2Launch v2 agent runs the following tasks by default. Tasks with a frequency of once (extendRootPartition, activateWindows, and setAdminAccount) run only at the initial instance launch. Tasks with a frequency of always (setDnsSuffix, setWallpaper, and startSsm) run every time the agent runs. For more information about task frequency, see the [Task definitions for EC2Launch v2 startup tasks](ec2launch-v2-task-definitions.md). Tasks are organized according to the order in which they run within their launch stage.
 
 `Boot` stage
 + extendRootPartition

@@ -101,7 +101,7 @@ For information about configuring application status checks, see [Application st
 ### Performance status checks
 <a name="performance-status-checks"></a>
 
-Performance status checks monitor for hardware issues that impact accelerated computing instance performance without making the instance unreachable. These issues do not require scheduled maintenance. Performance status checks run only on supported [accelerated instance types](https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html).
+Performance status checks monitor for hardware issues that impact accelerated computing instance performance without making the instance unreachable. These issues do not require scheduled maintenance. Performance status checks are available for the P5, P5e, P5en, P6-B200, and P6-B300 instance families. For more information, see [Accelerated computing instances](https://docs.aws.amazon.com/ec2/latest/instancetypes/ac.html).
 
 For example, a graphics processing unit (GPU) memory error can require an instance reboot to reset the GPU and trigger row remapping, which resolves the issue without replacing the instance.
 

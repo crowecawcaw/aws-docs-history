@@ -371,26 +371,26 @@ If you are connecting to a Linux instance from Windows, perform the following st
 
 1. You should be able to connect to your Linux instance from Windows using SSH.
 
-From a Windows command prompt, run the following commands.
+From Windows PowerShell, run the following commands.
 
-1. From the command prompt, navigate to the file path location of your .pem file.
+1. From the PowerShell prompt, navigate to the file path location of your .pem file.
 
 1. Run the following command to reset and remove explicit permissions:
 
-   ```bash
-   icacls.exe $path /reset
+   ```PowerShell
+   icacls.exe .\{{my_private_key.pem}} /reset
    ```
 
 1. Run the following command to grant Read permissions to the current user:
 
    ```PowerShell
-   icacls.exe $path /GRANT:R "$($env:USERNAME):(R)"
+   icacls.exe .\{{my_private_key.pem}} /grant:r "$($env:USERNAME):(R)"
    ```
 
-1. Run the following command to disable inheritance and remove inherited permissions.
+1. Run the following command to disable inheritance and remove inherited permissions:
 
-   ```bash
-   icacls.exe $path /inheritance:r
+   ```PowerShell
+   icacls.exe .\{{my_private_key.pem}} /inheritance:r
    ```
 
 1. You should be able to connect to your Linux instance from Windows using SSH.

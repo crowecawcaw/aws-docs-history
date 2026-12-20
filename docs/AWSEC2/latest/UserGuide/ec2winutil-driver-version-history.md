@@ -20,6 +20,7 @@ The following table describes the released versions of the `EC2WinUtil` driver.
 
 | Package version | Driver version | Details | Release date | 
 | --- | --- | --- | --- | 
+| [3.2.1](https://s3.amazonaws.com/ec2-windows-drivers-downloads/EC2WinUtil/3.2.1/EC2WinUtil.zip) | 3.2.1 | Enhanced reliability of crash call stack logging. | December 14, 2026 | 
 | [3.2.0](https://s3.amazonaws.com/ec2-windows-drivers-downloads/EC2WinUtil/3.2.0/EC2WinUtil.zip) | 3.2.0 | Enhanced console logging mechanism for use with EC2Launch v2 agent. | June 2, 2026 | 
 | [3.1.1](https://s3.amazonaws.com/ec2-windows-drivers-downloads/EC2WinUtil/3.1.1/EC2WinUtil.zip) | 3.1.1 | Increased call stack length when logging to console output. | March 3, 2026 | 
 | [3.1.0](https://s3.amazonaws.com/ec2-windows-drivers-downloads/EC2WinUtil/3.1.0/EC2WinUtil.zip) | 3.1.0 | Improved power management event handling. | February 4, 2026 | 

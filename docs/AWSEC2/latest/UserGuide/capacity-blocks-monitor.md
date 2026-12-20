@@ -11,16 +11,20 @@ The following example shows an event for Capacity Block Delivered.
 
 ```json
 {
-  "customer_event_id": "[Capacity Reservation Id]-delivered",
-  "detail_type": "Capacity Block Delivered",
+  "version": "0",
+  "id": "12345678-1234-1234-1234-123456789012",
+  "detail-type": "Capacity Block Delivered",
   "source": "aws.ec2",
   "account": "[Customer Account ID]",
   "time": "[Current time]",
+  "region": "[Region]",
   "resources": [
     "[ODCR ARN]"
   ],
   "detail": {
     "capacity-reservation-id": "[ODCR ID]",
+    "start-date": "[ODCR Start Date]",
+    "allocated-instance-count": [Instance Count],
     "end-date": "[ODCR End Date]"
   }
 }
@@ -31,16 +35,19 @@ The following example shows an event for Capacity Block Expiration Warning.
 
 ```json
 {
-  "customer_event_id": "[Capacity Reservation Id]-approaching-expiry",
-  "detail_type": "Capacity Block Expiration Warning",
+  "version": "0",
+  "id": "12345678-1234-1234-1234-123456789012",
+  "detail-type": "Capacity Block Expiration Warning",
   "source": "aws.ec2",
   "account": "[Customer Account ID]",
   "time": "[Current time]",
+  "region": "[Region]",
   "resources": [
     "[ODCR ARN]"
   ],
   "detail": {
     "capacity-reservation-id": "[ODCR ID]",
+    "allocated-instance-count": [Instance Count],
     "end-date": "[ODCR End Date]"
   }
 }

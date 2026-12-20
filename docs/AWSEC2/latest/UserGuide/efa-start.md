@@ -156,7 +156,7 @@ Some operating systems might not be supported with Intel MPI. If you are using I
    You can also get the latest version by replacing the version number with `latest` in the preceding command.
 
    ```
-   $ curl -O https://efa-installer.amazonaws.com/aws-efa-installer-1.52.0.tar.gz
+   $ curl -O https://efa-installer.amazonaws.com/aws-efa-installer-1.52.1.tar.gz
    ```
 
 1. (*Optional*) Verify the authenticity and integrity of the EFA tarball (`.tar.gz`) file.
@@ -184,7 +184,7 @@ Alternatively, if you prefer to verify the tarball file by using an MD5 or SHA25
    1. Download the signature file and verify the signature of the EFA tarball file.
 
       ```
-      $ wget https://efa-installer.amazonaws.com/aws-efa-installer-1.52.0.tar.gz.sig && gpg --verify ./aws-efa-installer-1.52.0.tar.gz.sig
+      $ wget https://efa-installer.amazonaws.com/aws-efa-installer-1.52.1.tar.gz.sig && gpg --verify ./aws-efa-installer-1.52.1.tar.gz.sig
       ```
 
       The following shows example output.
@@ -202,7 +202,7 @@ Alternatively, if you prefer to verify the tarball file by using an MD5 or SHA25
 1. Extract the files from the compressed `.tar.gz` file and navigate into the extracted directory.
 
    ```
-   $ tar -xf aws-efa-installer-1.52.0.tar.gz && cd aws-efa-installer
+   $ tar -xf aws-efa-installer-1.52.1.tar.gz && cd aws-efa-installer
    ```
 
 1. (*Optional*) Verify individual package signatures during installation.
@@ -266,7 +266,7 @@ From EFA 1.30.0, both Open MPI 4.1 and Open MPI 5 are installed by default. You 
 ------
 #### [ Intel MPI only ]
 
-   If you intend to use EFA with Intel MPI only, you can install the EFA software without Libfabric and Open MPI. In this case, Intel MPI uses its embedded Libfabric. If you choose to do this, you **must complete Step 5: Install Intel MPI**. 
+   If you intend to use EFA with Intel MPI only, you can install the EFA software without Libfabric and Open MPI. In this case, the EFA installer doesn't install Libfabric, and you choose which Libfabric Intel MPI uses. With Intel MPI 2021.18 and earlier, you use the Libfabric that's embedded in Intel MPI by default. With Intel MPI 2021.19 and later, Intel MPI no longer embeds Libfabric, and the Intel MPI offline installer installs the Intel Libfabric as a separate component in `/opt/intel/oneapi/libfabric/{{version}}`. If you choose to do this, you **must complete Step 5: Install Intel MPI** and configure Intel MPI to use the Libfabric that you choose.
 
    To install the EFA software without Libfabric and Open MPI, run the following command.
 
@@ -334,6 +334,9 @@ Perform this step only if you intend to use Intel MPI. If you intend to only use
 
 Intel MPI requires an additional installation and environment variable configuration.
 
+**Note**  
+Starting with Intel MPI 2021.19, the Intel MPI installation tree no longer includes Libfabric. The Intel MPI Library for Linux offline installer installs Libfabric, a separate Intel oneAPI component, alongside Intel MPI in its own directory (`/opt/intel/oneapi/libfabric/{{version}}`). Earlier versions of Intel MPI embed Libfabric in the Intel MPI installation, so you don't need to set it up separately. Intel MPI 2021.19 also deprecates `I_MPI_OFI_LIBRARY_INTERNAL` and the `-i_mpi_ofi_internal` option of `vars.sh`; they have no effect.
+
 **Prerequisite**  
 Ensure that the user performing the following steps has sudo permissions.
 
@@ -357,49 +360,37 @@ Ensure that the user performing the following steps has sudo permissions.
 
 1. When the installation completes, choose **Close**.
 
-1. By default, Intel MPI uses its embedded (internal) Libfabric. You can configure Intel MPI to use the Libfabric that ships with the EFA installer instead. Typically, the EFA installer ships with a later version of Libfabric than Intel MPI. In some cases, the Libfabric that ships with the EFA installer is more performant than that of Intel MPI. To configure Intel MPI to use the Libfabric that ships with the EFA installer, do one of the following depending on your shell.
+   The installer installs Intel MPI to `/opt/intel/oneapi/mpi/{{version}}`. For Intel MPI 2021.19 and later, it also installs the Intel Libfabric to `/opt/intel/oneapi/libfabric/{{version}}`. For example, Intel MPI 2021.19 installs Libfabric 2.6 to `/opt/intel/oneapi/libfabric/2.6`.
+
+1. Choose which Libfabric Intel MPI uses, and add the commands that source its environment setup scripts to your shell startup scripts so that they run each time the instance starts. You can use the Libfabric that ships with the EFA installer, which we recommend, or the Intel Libfabric. Typically, the EFA installer ships with a later version of Libfabric than Intel MPI. In some cases, the Libfabric that ships with the EFA installer is more performant than that of Intel MPI.
+
+   To use the Libfabric that ships with the EFA installer, source only the Intel MPI `vars.sh` script, not the Intel Libfabric environment script, and add the EFA installer's Libfabric to the library path. To use the Intel Libfabric, source its environment script before the Intel MPI `vars.sh` script. In the following examples, replace {{username}} with your user name. Do one of the following.
 
 ------
-#### [ bash shells ]
+#### [ EFA installer Libfabric (bash shells) ]
 
-   Add the following statement to `/home/{{username}}/.bashrc` and `/home/{{username}}/.bash_profile`.
+   The following statements source the Intel MPI environment script and put the EFA installer's Libfabric first on the library path. Add them to `/home/{{username}}/.bashrc` and `/home/{{username}}/.bash_profile`.
 
    ```bash
-   export I_MPI_OFI_LIBRARY_INTERNAL=0
+   source /opt/intel/oneapi/mpi/latest/env/vars.sh
+   export LD_LIBRARY_PATH=/opt/amazon/efa/lib64:$LD_LIBRARY_PATH
    ```
 
 ------
-#### [ csh and tcsh shells ]
+#### [ Intel Libfabric (bash shells) ]
 
-   Add the following statement to `/home/{{username}}/.cshrc`.
-
-   ```bash
-   setenv I_MPI_OFI_LIBRARY_INTERNAL 0
-   ```
-
-------
-
-1. Add the following **source** command to your shell script to source the `vars.sh` script from the installation directory to set up the compiler environment each time the instance starts. Do one of the following depending on your shell.
-
-------
-#### [ bash shells ]
-
-   Add the following statement to `/home/{{username}}/.bashrc` and `/home/{{username}}/.bash_profile`.
+   The following statements source the Intel Libfabric environment script before the Intel MPI environment script, so that Intel MPI uses the Intel Libfabric. Add them to `/home/{{username}}/.bashrc` and `/home/{{username}}/.bash_profile`.
 
    ```bash
+   source /opt/intel/oneapi/libfabric/latest/env/vars.sh
    source /opt/intel/oneapi/mpi/latest/env/vars.sh
    ```
 
 ------
-#### [ csh and tcsh shells ]
-
-   Add the following statement to `/home/{{username}}/.cshrc`.
-
-   ```bash
-   source /opt/intel/oneapi/mpi/latest/env/vars.csh
-   ```
-
-------
+**Note**  
+If you installed the EFA software without Libfabric and Open MPI (`--minimal`), the EFA installer doesn't install its Libfabric, and you choose the Libfabric that Intel MPI uses. The Intel MPI offline installer includes the Intel Libfabric, which you can set up with the **Intel Libfabric** option in this step.
+**Note**  
+With Intel MPI 2021.18 and earlier, Intel MPI embeds Libfabric, so you don't source a separate Libfabric environment script. Source only the Intel MPI `vars.sh` script. To use the Libfabric that ships with the EFA installer instead of the embedded one, also set `I_MPI_OFI_LIBRARY_INTERNAL` to `0`.
 
 1. By default, if EFA is not available due to a misconfiguration, Intel MPI defaults to the TCP/IP network stack, which might result in slower application performance. You can prevent this by setting `I_MPI_OFI_PROVIDER` to `efa`. This causes Intel MPI to fail with the following error if EFA is not available:
 
@@ -435,7 +426,7 @@ Ensure that the user performing the following steps has sudo permissions.
 
 ------
 
-1. By default, Intel MPI doesn't print debugging information. You can specify different verbosity levels to control the debugging information. Possible values (in order of the amount of detail they provide) are: `0` (default), `1`, `2`, `3`, `4`, `5`. Level `1` and higher prints the `libfabric version` and `libfabric provider`. Use `libfabric version` to check whether Intel MPI is using the internal Libfabric or the Libfabric that ships with the EFA installer. If it's using the internal Libfabric, the version is suffixed with `impi`. Use `libfabric provider` to check with Intel MPI is using EFA or the TCP/IP network. If it's using EFA, the value is `efa`. If it's using TCP/IP, the value is `tcp;ofi_rxm`.
+1. By default, Intel MPI doesn't print debugging information. You can specify different verbosity levels to control the debugging information. Possible values (in order of the amount of detail they provide) are: `0` (default), `1`, `2`, `3`, `4`, `5`. Level `1` and higher prints the `libfabric version` and `libfabric provider`. Use `libfabric version` to check which Libfabric Intel MPI is using. If Intel MPI is using the Libfabric that ships with the EFA installer, the version matches the output of `/opt/amazon/efa/bin/fi_info --version`. If it's using the Intel Libfabric, the version matches the output of `/opt/intel/oneapi/libfabric/latest/bin/fi_info --version`. Use `libfabric provider` to check whether Intel MPI is using EFA or the TCP/IP network. If it's using EFA, the value is `efa`. If it's using TCP/IP, the value is `tcp;ofi_rxm`.
 
    To enable debugging information, do one of the following depending on your shell.
 
@@ -487,7 +478,7 @@ The EFA Libfabric provider uses the operating system's shared memory for intra-n
 
 1. Log out of the instance and then log back in.
 
-If you no longer want to use Intel MPI, remove the environment variables from the shell startup scripts.
+If you no longer want to use Intel MPI, remove the environment variables and **source** commands from the shell startup scripts.
 
 ## Step 6: Disable ptrace protection
 <a name="efa-start-ptrace"></a>

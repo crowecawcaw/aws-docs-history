@@ -74,7 +74,7 @@ When activating a tag key, enter only the key name (for example, `environment`).
 #### [ AWS CLI ]
 
 **To activate tag keys**  
-Use the following command to activate one or more tag keys:
+Use the following [update-capacity-manager-monitored-tag-keys](https://docs.aws.amazon.com/cli/latest/reference/ec2/update-capacity-manager-monitored-tag-keys.html) command to activate one or more tag keys:
 
 ```bash
 aws ec2 update-capacity-manager-monitored-tag-keys \
@@ -128,6 +128,59 @@ aws ec2 update-capacity-manager-monitored-tag-keys \
 ```
 
 ------
+#### [ PowerShell ]
+
+**To activate tag keys**  
+Use the [Update-EC2CapacityManagerMonitoredTagKey](https://docs.aws.amazon.com/powershell/latest/reference/items/Update-EC2CapacityManagerMonitoredTagKey.html) cmdlet to activate one or more tag keys:
+
+```powershell
+Update-EC2CapacityManagerMonitoredTagKey `
+    -ActivateTagKey environment, teamId
+```
+
+The output shows the tag keys and their initial statuses:
+
+```
+CapacityManagerProvided    :
+EarliestDatapointTimestamp :
+Status                     : activating
+StatusMessage              :
+TagKey                     : environment
+
+CapacityManagerProvided    :
+EarliestDatapointTimestamp :
+Status                     : activating
+StatusMessage              :
+TagKey                     : teamId
+```
+
+**To deactivate tag keys**  
+Use the `Update-EC2CapacityManagerMonitoredTagKey` cmdlet to deactivate one or more tag keys:
+
+```powershell
+Update-EC2CapacityManagerMonitoredTagKey `
+    -DeactivateTagKey project
+```
+
+The output shows the updated statuses:
+
+```
+CapacityManagerProvided    :
+EarliestDatapointTimestamp :
+Status                     : deactivating
+StatusMessage              :
+TagKey                     : project
+```
+
+You can activate and deactivate tag keys in the same request:
+
+```powershell
+Update-EC2CapacityManagerMonitoredTagKey `
+    -ActivateTagKey environment, teamId `
+    -DeactivateTagKey project
+```
+
+------
 
 ## View monitored tag keys
 <a name="view-monitored-tag-keys"></a>
@@ -151,7 +204,7 @@ You can view all monitored tag keys for your account, including their current st
 #### [ AWS CLI ]
 
 **To view monitored tag keys**  
-Run the following command:
+Run the following [get-capacity-manager-monitored-tag-keys](https://docs.aws.amazon.com/cli/latest/reference/ec2/get-capacity-manager-monitored-tag-keys.html) command:
 
 ```bash
 aws ec2 get-capacity-manager-monitored-tag-keys
@@ -166,13 +219,13 @@ The output lists all tag keys, including Capacity Manager-provided tags and cust
             "TagKey": "aws:autoscaling:groupName",
             "Status": "activated",
             "CapacityManagerProvided": true,
-            "earliestDatapointTimestamp": "2026-04-08T00:00:00"
+            "EarliestDatapointTimestamp": "2026-04-08T00:00:00"
         },
         {
             "TagKey": "environment",
             "Status": "activated",
             "CapacityManagerProvided": false,
-            "earliestDatapointTimestamp": "2025-08-11T22:00:00"
+            "EarliestDatapointTimestamp": "2025-08-11T22:00:00"
         }
     ]
 }
@@ -181,31 +234,85 @@ The output lists all tag keys, including Capacity Manager-provided tags and cust
 The `CapacityManagerProvided` field indicates whether a tag is a Capacity Manager-provided tag (`true`) or a customer-managed tag (`false`). Capacity Manager-provided tags do not count toward your tag key limit. The `EarliestDatapointTimestamp` indicates the earliest point in time from which data is available for that tag key.
 
 ------
+#### [ PowerShell ]
+
+**To view monitored tag keys**  
+Use the [Get-EC2CapacityManagerMonitoredTagKey](https://docs.aws.amazon.com/powershell/latest/reference/items/Get-EC2CapacityManagerMonitoredTagKey.html) cmdlet.
+
+```powershell
+Get-EC2CapacityManagerMonitoredTagKey | Format-Table
+```
+
+The output lists all tag keys, including Capacity Manager-provided tags and customer-managed tags:
+
+```
+CapacityManagerProvided EarliestDatapointTimestamp Status    StatusMessage TagKey
+----------------------- -------------------------- ------    ------------- ------
+                   True 04/08/2026 00:00:00        activated               aws:autoscaling:groupName
+                  False 08/11/2025 22:00:00        activated               environment
+```
+
+------
 
 ## Query metrics using tag dimensions
 <a name="query-metrics-tag-dimensions"></a>
 
 After a tag key reaches `activated` status, you can use it as a dimension in `GetCapacityManagerMetricDimensions` and `GetCapacityManagerMetricData`.
 
+------
+#### [ AWS CLI ]
+
 **To query metrics grouped by a tag dimension**  
-Use the following command:
+Use the following [get-capacity-manager-metric-dimensions](https://docs.aws.amazon.com/cli/latest/reference/ec2/get-capacity-manager-metric-dimensions.html) command:
 
 ```bash
 aws ec2 get-capacity-manager-metric-dimensions \
     --group-by tag:environment account-id \
+    --metric-names unreserved-total-usage-hrs-vcpu \
+    --start-time 2026-12-01T00:00:00Z \
+    --end-time 2026-12-08T00:00:00Z \
     --filter-by 'DimensionCondition={Dimension=tag:environment,Comparison=equals,Values=[prod]}'
 ```
 
-When you group by a tag dimension, the results include all resources in your account — not only those that have the tag. Resources that do not have a value for the tag are grouped into a separate bucket with an empty string value. For example, if your account used 800 vCPU hours in a given period and only some of those resources have an `environment` tag, grouping by the `environment` tag key might return:
+------
+#### [ PowerShell ]
+
+**To query metrics grouped by a tag dimension**  
+Use the [Get-EC2CapacityManagerMetricDimension](https://docs.aws.amazon.com/powershell/latest/reference/items/Get-EC2CapacityManagerMetricDimension.html) cmdlet.
+
+```powershell
+Get-EC2CapacityManagerMetricDimension `
+    -GroupBy tag:environment, account-id `
+    -MetricName unreserved-total-usage-hrs-vcpu `
+    -StartTime "2026-12-01T00:00:00Z" `
+    -EndTime "2026-12-08T00:00:00Z" `
+    -FilterBy @{ DimensionCondition = @{ Dimension = "tag:environment"; Comparison = "equals"; Values = "prod" } }
+```
+
+------
+
+When you group by a tag dimension, the results include all resources in your account — not only those that have the tag. Resources that do not have a value for the tag are grouped into a separate bucket with an empty string value. For example, if your account used 800 vCPU hours in a given period and only some of those resources have an `environment` tag, grouping `get-capacity-manager-metric-data` results by the `environment` tag key might return:
 + `prod` — 300 vCPU hours
 + `staging` — 200 vCPU hours
 + `""` (empty string) — 300 vCPU hours from resources without an `environment` tag
 
 This ensures that the totals across all buckets account for your full usage. You can explicitly filter for untagged resources by passing an empty string as the filter value:
 
+------
+#### [ AWS CLI ]
+
 ```bash
 --filter-by 'DimensionCondition={Dimension=tag:environment,Comparison=equals,Values=[""]}'
 ```
+
+------
+#### [ PowerShell ]
+
+```powershell
+-FilterBy @{ DimensionCondition = @{ Dimension = "tag:environment"; Comparison = "equals"; Values = "" } }
+```
+
+------
 
 **Note**  
 If you query with a tag key that is still in `activating` status, the query is rejected with a 400 error. Wait for the tag's status to change to `activated` before querying. You can check the status using `GetCapacityManagerMonitoredTagKeys`.
@@ -226,7 +333,7 @@ If you activate a new tag key, existing data exports do not automatically includ
 ## Organizations and delegated administrator
 <a name="tag-keys-organizations"></a>
 
-When your account is part of an AWS Organization with an organization-level Capacity Manager enabled, each account (the organization administrator and the delegated administrator) can independently activate, deactivate, and query tag keys. Each account maintains its own tag status, `EarliestDatapointTimestamp`, and tag key limit.
+When your account is part of an organization with an organization-level Capacity Manager enabled, each account (the organization administrator and the delegated administrator) can independently activate, deactivate, and query tag keys. Each account maintains its own tag status, `EarliestDatapointTimestamp`, and tag key limit.
 
 An account can only query metric data for tag keys that the account itself has activated. If both the organization administrator and a delegated administrator activate the same tag key (for example, `environment`), each account tracks its own activation status and data availability independently.
 

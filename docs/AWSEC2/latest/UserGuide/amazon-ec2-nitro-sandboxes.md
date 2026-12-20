@@ -253,6 +253,7 @@ On accelerated computing instances, a Nitro Sandbox runs CPU workloads only.
   <tr><th>Instance family</th><th>Instance types</th></tr>
 </thead>
 <tbody>
+  <tr><td>G4dn</td><td><code>g4dn.xlarge</code> | <code>g4dn.2xlarge</code> | <code>g4dn.4xlarge</code> | <code>g4dn.8xlarge</code> | <code>g4dn.12xlarge</code> | <code>g4dn.16xlarge</code></td></tr>
   <tr><td>G5</td><td><code>g5.xlarge</code> | <code>g5.2xlarge</code> | <code>g5.4xlarge</code> | <code>g5.8xlarge</code> | <code>g5.12xlarge</code> | <code>g5.16xlarge</code> | <code>g5.24xlarge</code> | <code>g5.48xlarge</code></td></tr>
   <tr><td>G5g</td><td><code>g5g.xlarge</code> | <code>g5g.2xlarge</code> | <code>g5g.4xlarge</code> | <code>g5g.8xlarge</code> | <code>g5g.16xlarge</code></td></tr>
   <tr><td>G6</td><td><code>g6.xlarge</code> | <code>g6.2xlarge</code> | <code>g6.4xlarge</code> | <code>g6.8xlarge</code> | <code>g6.12xlarge</code> | <code>g6.16xlarge</code> | <code>g6.24xlarge</code> | <code>g6.48xlarge</code></td></tr>

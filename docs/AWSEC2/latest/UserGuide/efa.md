@@ -521,7 +521,7 @@ Operating system support differs depending on the processor type. The following 
 | Debian 12 and 13 | ✓ | ✓ | 
 | Rocky Linux 8 and 9 | ✓ | ✓ | 
 | Ubuntu 22.04, 24.04, and 26.04 | ✓ | ✓ | 
-| SUSE Linux Enterprise 15 SP2 and later | ✓ | ✓ | 
+| SUSE Linux Enterprise 15 | ✓ | ✓ | 
 
 **Note**  
 Some of the listed operating systems might not be supported with Intel MPI. If you are using Intel MPI, refer to the [ Intel MPI documentation](https://www.intel.com/content/www/us/en/developer/articles/system-requirements/mpi-library-system-requirements.html) to verify support for your operating system.

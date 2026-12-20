@@ -22,7 +22,7 @@ Enable Capacity Manager at the account-level to monitor and analyze your EC2 cap
 #### [ AWS CLI ]
 
 **To enable Capacity Manager for your account**  
-Run the following command:
+Run the following [enable-capacity-manager](https://docs.aws.amazon.com/cli/latest/reference/ec2/enable-capacity-manager.html) command:
 
 ```bash
 aws ec2 enable-capacity-manager
