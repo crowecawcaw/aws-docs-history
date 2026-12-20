@@ -31,6 +31,7 @@ The following log entry reflects an SFTP user connecting to a Transfer Family se
    "ssh-public-key-type": "ssh-ed25519",
    "user": "log-me",
    "kex": "ecdh-sha2-nistp256",
+   "host-key-algorithm": "rsa-sha2-512",
    "session-id": "9ca9a0e1cec6ad9d"
 }
 ```

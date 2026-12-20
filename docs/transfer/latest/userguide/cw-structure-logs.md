@@ -22,6 +22,7 @@ The following table contains details for log entry fields for Transfer Family SF
 | ciphers | Specifies the SSH cipher negotiated for the connection (available ciphers are listed in [Cryptographic algorithms](security-policies.md#cryptographic-algorithms)) | aes256-gcm@openssh.com | 
 | client | The user's client software | SSH-2.0-OpenSSH\_7.4 | 
 | home-dir | The directory that the end user lands on when they connect to the endpoint if their home directory type is PATH: if they have a logical home directory, this value is always / | /user-home-bucket/test | 
+| host-key-algorithm | Specifies the negotiated SSH host key signature algorithm for the connection (supported algorithms are listed in [Cryptographic algorithms](security-policies.md#cryptographic-algorithms)) | rsa-sha2-512 | 
 | kex | Specifies the negotiated SSH key exchange (KEX) for the connection (available KEX are listed in [Cryptographic algorithms](security-policies.md#cryptographic-algorithms)) | diffie-hellman-group14-sha256 | 
 | message | Provides more information related to the error | {{<string>}} | 
 | method | The authentication method | publickey | 

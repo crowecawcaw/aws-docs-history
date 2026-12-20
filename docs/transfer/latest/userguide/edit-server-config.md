@@ -145,7 +145,7 @@ If Transfer Family created a CloudWatch logging IAM role for you when you create
 This procedure explains how to change a Transfer Family server's security policy by using the AWS Transfer Family console or AWS CLI.
 
 **Note**  
-If your endpoint is FIPS-enabled, you can't change the FIPS security policy to a non-FIPS security policy.
+To change between a FIPS security policy and a non-FIPS security policy, your server must be in the `OFFLINE` state. For instructions on stopping your server, see [Put your server online or offline](#edit-online-offline).
 
 ------
 #### [ Console ]
