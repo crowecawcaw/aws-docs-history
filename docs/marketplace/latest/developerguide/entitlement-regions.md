@@ -13,3 +13,11 @@ entitlement.marketplace.us-east-1.amazonaws.com
 ```
 entitlement-marketplace.us-east-1.api.aws
 ```
+
+**AWS European Sovereign Cloud Regions**
+
+You can access the AWS Marketplace Entitlement Service from the eusc-de-east-1 AWS Region in the AWS European Sovereign Cloud with the following endpoint.
+
+```
+entitlement-marketplace.eusc-de-east-1.amazonaws.eu
+```

@@ -588,6 +588,8 @@ Provide information for the fields to add the `AddRegions` change type.
   + `Type` (string) (required) – The `Type` is based on the delivery method (product type) that your product will be using: `AmiProduct@1.0`. 
 +   
 **Example**  
+
+  `DetailsDocument` (object) (required) – The details required to execute the ChangeSet.
   + `Regions`: Array of strings
 
     Element supported values: Valid AWS Region code strings. 
