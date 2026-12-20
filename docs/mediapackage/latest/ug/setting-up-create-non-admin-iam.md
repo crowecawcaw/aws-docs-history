@@ -45,7 +45,6 @@ For more information about using CloudFront with MediaPackage, see [Working with
                "Effect": "Allow",
                "Action": [
                    "cloudfront:GetDistribution",
-                   "cloudfront:CreateDistributionWithTags",
                    "cloudfront:UpdateDistribution",
                    "cloudfront:CreateDistribution",
                    "cloudfront:TagResource",
