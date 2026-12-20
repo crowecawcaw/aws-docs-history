@@ -2,12 +2,16 @@
 
 # Document history for AWS Data Exchange
 
+**Important**  
+End of support notice: On February 28, 2028, AWS will end support for AWS Data Exchange. AWS Data Exchange will not accept new subscribers after January 15, 2027. Existing customers can continue to use AWS Data Exchange until February 28, 2028. After that date, you will no longer be able to access AWS Data Exchange resources. AWS recommends [Data as a Service (DaaS) on AWS Marketplace](https://docs.aws.amazon.com/marketplace/latest/userguide/daas-products.html) as an alternative. For more information, see [AWS Data Exchange end of support](https://docs.aws.amazon.com/data-exchange/latest/userguide/data-exchange-end-of-support.html).
+
 The following table describes the documentation for this release of the *AWS Data Exchange User Guide*. For notification about updates to this documentation, you can subscribe to the RSS feed.
 
 To subscribe to RSS updates, you must have an RSS plug-in enabled for the browser you are using.
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [AWS Data Exchange end of support](doc-history.md) | End of support notice: On February 28, 2028, AWS will end support for AWS Data Exchange. AWS Data Exchange will not accept new subscribers after January 15, 2027. Existing customers can continue to use AWS Data Exchange until February 28, 2028. After that date, you will no longer be able to access AWS Data Exchange resources. AWS recommends [Data as a Service (DaaS) on AWS Marketplace](https://docs.aws.amazon.com/marketplace/latest/userguide/daas-products.html) as an alternative, and added a Data as a Service migration guide. For more information, see [AWS Data Exchange end of support](https://docs.aws.amazon.com/data-exchange/latest/userguide/data-exchange-end-of-support.html). | December 15, 2026 | 
 | [New managed policy and update to existing policy](doc-history.md) | AWS Data Exchange added the new `AWSDataExchangeDataGrantOwnerFullAccess` and `AWSDataExchangeDataGrantReceiverFullAccess` AWS managed policies. Edited the `AWSDataExchangeReadOnly` AWS managed policies. For more information, see [AWS managed policies](https://docs.aws.amazon.com/data-exchange/latest/userguide/security-iam-awsmanpol.html). | October 24, 2024 | 
 | [Added new AWS managed policies and service-linked roles](doc-history.md) | Added the `AWSDataExchangeServiceRolePolicyForLicenseManagement` and `AWSDataExchangeServiceRolePolicyForOrganizationDiscovery` AWS managed policies. For more information, see [AWS managed policies for AWS Data Exchange](https://docs.aws.amazon.com/data-exchange/latest/userguide/security-iam-awsmanpol.html). Also added the `AWSServiceRoleForAWSDataExchangeLicenseManagement` and `AWSServiceRoleForAWSDataExchangeOrganizationDiscovery` service-linked roles. For more information, see [Using service-linked roles for AWS Data Exchange](https://docs.aws.amazon.com/data-exchange/latest/userguide/using-service-linked-roles-adx.html). | October 17, 2024 | 
 | [Update to existing policies](doc-history.md) | Expanded the wild carded permissions to the full list of read only ADX permissions and added `aws-marketplace:ListTagsForResource` and `aws-marketplace:ListPrivateListings` to `AWSDataExchangeReadOnly`. | July 9, 2024 | 
