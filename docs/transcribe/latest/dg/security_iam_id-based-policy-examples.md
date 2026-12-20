@@ -158,6 +158,9 @@ The following policy gives an IAM role permission to access files from the speci
 
 ------
 
+**Important**  
+Amazon Transcribe can read your input media file with an Amazon S3 presigned URL that is signed by your data access role. Presigned requests use query string authentication. If your bucket policy denies requests whose `s3:authType` is not `REST-HEADER`, exclude your data access role from that deny statement, for example with an `aws:PrincipalArn` condition. For more information, see [Amazon S3 Signature Version 4 authentication-specific policy keys](https://docs.aws.amazon.com/AmazonS3/latest/API/bucket-policy-s3-sigv4-conditions.html).
+
 ### Amazon S3 output bucket policy
 <a name="output-bucket"></a>
 
