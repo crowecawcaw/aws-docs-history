@@ -109,20 +109,30 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + [AWS AppSync](#services-appsync)
 + [AWS Application Discovery Service](#services-ds)
 + [Amazon Application Recovery Controller (ARC)](#services-route53-recovery-control)
++ [Amazon Application Recovery Controller (ARC) zonal shift](#services-arc-zonal-shift)
 + [Amazon Athena](#services-athena)
 + [AWS Audit Manager](#services-auditmanager)
++ [Amazon Aurora DSQL](#services-dsql)
++ [AWS B2B Data Interchange](#services-b2bi)
 + [AWS Backup](#services-backup)
 + [AWS Backup gateway](#services-backup-gateway)
 + [AWS Batch](#services-batch)
 + [Amazon Bedrock](#services-bedrock)
++ [Amazon Bedrock AgentCore](#services-bedrock-agentcore)
++ [AWS Billing and Cost Management Data Exports](#services-bcm-data-exports)
++ [AWS Budgets](#services-budgets)
 + [AWS Certificate Manager](#services-acm)
 + [Amazon Chime](#services-chime)
++ [AWS Clean Rooms](#services-cleanrooms)
++ [AWS Clean Rooms ML](#services-cleanrooms-ml)
 + [AWS Cloud Map](#services-servicediscovery)
 + [AWS Cloud9](#services-cloud9)
 + [CloudFormation](#services-cloudformation)
 + [Amazon CloudFront](#services-cloudfront)
 + [AWS CloudTrail](#services-cloudtrail)
 + [Amazon CloudWatch](#services-cloudwatch)
++ [CloudWatch Application Signals](#services-application-signals)
++ [Amazon CloudWatch Internet Monitor](#services-internetmonitor)
 + [Amazon CloudWatch Logs](#services-logs)
 + [Amazon CloudWatch Observability Access Manager](#services-oam)
 + [Amazon CloudWatch RUM](#services-rum)
@@ -145,9 +155,11 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + [Connect Customer Wisdom](#services-wisdom)
 + [AWS Cost Explorer](#services-ce)
 + [AWS Data Exchange](#services-dataexchange)
++ [Amazon Data Lifecycle Manager](#services-dlm)
 + [AWS Data Pipeline](#services-datapipeline)
 + [AWS DataSync](#services-datasync)
 + [AWS Database Migration Service](#services-dms)
++ [AWS Deadline Cloud](#services-deadline)
 + [Amazon Detective](#services-detective)
 + [AWS Device Farm](#services-devicefarm)
 + [Amazon DynamoDB](#services-dynamodb)
@@ -166,10 +178,14 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + [Amazon Elastic File System](#services-elasticfilesystem)
 + [Amazon Elastic Kubernetes Service (Amazon EKS)](#services-eks)
 + [Elastic Load Balancing](#services-elasticloadbalancing)
++ [AWS Elemental MediaConnect](#services-mediaconnect)
++ [AWS Elemental MediaLive](#services-medialive)
 + [AWS Elemental MediaPackage](#services-mediapackage)
 + [AWS Elemental MediaPackage VoD](#services-mediapackage-vod)
++ [AWS Elemental MediaPackage v2](#services-mediapackagev2)
 + [AWS Elemental MediaStore](#services-mediastore)
 + [AWS Elemental MediaTailor](#services-mediatailor)
++ [AWS Entity Resolution](#services-entityresolution)
 + [Amazon CloudWatch Events](#services-events)
 + [Amazon EventBridge Pipes](#services-pipes)
 + [Amazon EventBridge Scheduler](#services-scheduler)
@@ -200,14 +216,18 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + [AWS IoT TwinMaker](#services-iottwinmaker)
 + [AWS IoT Wireless](#services-iotwireless)
 + [Amazon Kendra](#services-kendra)
++ [Amazon Kendra Intelligent Ranking](#services-kendra-ranking)
 + [AWS Key Management Service](#services-kms)
++ [Amazon Keyspaces (for Apache Cassandra)](#services-cassandra)
 + [Amazon Kinesis](#services-kinesis)
 + [Amazon Managed Service for Apache Flink](#services-kinesisanalytics)
 + [Amazon Kinesis Video Streams](#services-kinesisvideo)
 + [AWS Lambda](#services-lambda)
 + [Amazon Lex V2](#services-lex)
 + [AWS License Manager](#services-license-manager)
++ [Amazon Lightsail](#services-lightsail)
 + [Amazon MQ](#services-mq)
++ [Amazon MSK Connect](#services-kafkaconnect)
 + [AWS Mainframe Modernization](#services-m2)
 + [Amazon Managed Blockchain](#services-managedblockchain)
 + [Amazon Managed Grafana](#services-grafana)
@@ -216,11 +236,15 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + [Amazon Managed Workflows for Apache Airflow](#services-airflow)
 + [Amazon MemoryDB](#services-memorydb)
 + [AWS Migration Hub Refactor Spaces](#services-refactor-spaces)
++ [Amazon Neptune Analytics](#services-neptune-graph)
 + [AWS Network Firewall](#services-network-firewall)
 + [AWS Network Manager](#services-networkmanager)
 + [Amazon OpenSearch Service](#services-es)
++ [AWS Organizations](#services-organizations)
 + [AWS Outposts](#services-outposts)
 + [Amazon Personalize](#services-personalize)
++ [AWS Private CA Connector for Active Directory](#services-pca-connector-ad)
++ [AWS Private CA Connector for SCEP](#services-pca-connector-scep)
 + [AWS Private Certificate Authority](#services-acm-pca)
 + [AWS Quick](#services-quicksight)
 + [Amazon Redshift](#services-redshift)
@@ -231,9 +255,12 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + [AWS Resource Groups](#services-resource-groups)
 + [AWS Resource Explorer](#services-resource-explorer-2)
 + [Amazon Route 53](#services-route53)
++ [Amazon Route 53 Profiles](#services-route53profiles)
 + [Amazon Route 53 Recovery Readiness](#services-route53-recovery-readiness)
 + [Amazon Route 53 Resolver](#services-route53resolver)
++ [Amazon S3 Files](#services-s3files)
 + [Amazon Glacier](#services-glacier)
++ [Amazon S3 Vectors](#services-s3vectors)
 + [Amazon SageMaker AI](#services-sagemaker)
 + [AWS Secrets Manager](#services-secretsmanager)
 + [AWS Service Catalog](#services-servicecatalog)
@@ -245,15 +272,11 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + [AWS Step Functions States Language](#services-states)
 + [Storage Gateway](#services-storagegateway)
 + [AWS Systems Manager](#services-ssm)
++ [Amazon Timestream for InfluxDB](#services-timestream-influxdb)
 + [AWS Transfer Family](#services-transfer)
-+ [Amazon WorkSpaces](#services-workspaces)
-+ [Amazon Bedrock AgentCore](#services-bedrock-agentcore)
-+ [AWS Budgets](#services-budgets)
-+ [AWS Clean Rooms](#services-cleanrooms)
-+ [Amazon Data Lifecycle Manager](#services-dlm)
-+ [Amazon Kendra Intelligent Ranking](#services-kendra-ranking)
-+ [AWS Elemental MediaConnect](#services-mediaconnect)
++ [AWS User Notifications](#services-notifications)
 + [AWS Well-Architected Tool](#services-wellarchitected)
++ [Amazon WorkSpaces](#services-workspaces)
 + [AWS X-Ray](#services-xray)
 
 ### Amazon API Gateway
@@ -327,6 +350,8 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 ### Amazon WorkSpaces Web
 <a name="services-workspaces-web"></a>
 + `workspaces-web:portal`
++ `workspaces-web:trustStore`
++ `workspaces-web:userAccessLoggingSettings`
 
 ### AWS Amplify
 <a name="services-amplify"></a>
@@ -344,8 +369,10 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 ### AWS AppConfig
 <a name="services-appconfig"></a>
 + `appconfig:application`
++ `appconfig:application/configurationprofile`
 + `appconfig:application/environment`
 + `appconfig:deploymentstrategy`
++ `appconfig:extension`
 + `appconfig:extensionassociation`
 
 ### Amazon AppFlow
@@ -355,11 +382,13 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 ### AppIntegrations
 <a name="services-app-integrations"></a>
 + `app-integrations:application`
++ `app-integrations:data-integration`
 + `app-integrations:event-integration`
 
 ### Amazon AppStream
 <a name="services-appstream"></a>
 + `appstream:app-block`
++ `appstream:app-block-builder`
 + `appstream:application`
 + `appstream:fleet`
 + `appstream:image-builder`
@@ -368,6 +397,7 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 ### AWS AppSync
 <a name="services-appsync"></a>
 + `appsync:apis`
++ `appsync:apis/channelNamespace`
 
 ### AWS Application Discovery Service
 <a name="services-ds"></a>
@@ -379,6 +409,10 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `route53-recovery-control:controlpanel/routingcontrol`
 + `route53-recovery-control:controlpanel/safetyrule`
 
+### Amazon Application Recovery Controller (ARC) zonal shift
+<a name="services-arc-zonal-shift"></a>
++ `arc-zonal-shift:autoshift-observer-notification-status`
+
 ### Amazon Athena
 <a name="services-athena"></a>
 + `athena:datacatalog`
@@ -387,6 +421,16 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 ### AWS Audit Manager
 <a name="services-auditmanager"></a>
 + `auditmanager:assessment`
+
+### Amazon Aurora DSQL
+<a name="services-dsql"></a>
++ `dsql:cluster`
+
+### AWS B2B Data Interchange
+<a name="services-b2bi"></a>
++ `b2bi:capability`
++ `b2bi:profile`
++ `b2bi:transformer`
 
 ### AWS Backup
 <a name="services-backup"></a>
@@ -418,6 +462,19 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `bedrock:prompt`
 + `bedrock:prompt-router`
 
+### Amazon Bedrock AgentCore
+<a name="services-bedrock-agentcore"></a>
++ `bedrock-agentcore:runtime`
+
+### AWS Billing and Cost Management Data Exports
+<a name="services-bcm-data-exports"></a>
++ `bcm-data-exports:export`
+
+### AWS Budgets
+<a name="services-budgets"></a>
++ `budgets:budget`
++ `budgets:budget/action`
+
 ### AWS Certificate Manager
 <a name="services-acm"></a>
 + `acm:certificate`
@@ -432,8 +489,20 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `chime:sma`
 + `chime:vc`
 
+### AWS Clean Rooms
+<a name="services-cleanrooms"></a>
++ `cleanrooms:collaboration`
++ `cleanrooms:configuredtable`
++ `cleanrooms:membership/analysistemplate`
++ `cleanrooms:membership/privacybudgettemplate`
+
+### AWS Clean Rooms ML
+<a name="services-cleanrooms-ml"></a>
++ `cleanrooms-ml:training-dataset`
+
 ### AWS Cloud Map
 <a name="services-servicediscovery"></a>
++ `servicediscovery:namespace`
 + `servicediscovery:service`
 
 ### AWS Cloud9
@@ -442,6 +511,8 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 
 ### CloudFormation
 <a name="services-cloudformation"></a>
++ `cloudformation:guard-hook`
++ `cloudformation:lambda-hook`
 + `cloudformation:stack`
 + `cloudformation:stackset`
 
@@ -473,6 +544,14 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `cloudwatch:insight-rule`
 + `cloudwatch:metric-stream`
 
+### CloudWatch Application Signals
+<a name="services-application-signals"></a>
++ `application-signals:slo`
+
+### Amazon CloudWatch Internet Monitor
+<a name="services-internetmonitor"></a>
++ `internetmonitor:monitor`
+
 ### Amazon CloudWatch Logs
 <a name="services-logs"></a>
 + `logs:destination`
@@ -499,6 +578,7 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 ### AWS CodeBuild
 <a name="services-codebuild"></a>
 + `codebuild:project`
++ `codebuild:report-group`
 
 ### AWS CodeCommit
 <a name="services-codecommit"></a>
@@ -533,11 +613,16 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 
 ### Amazon Cognito Identity
 <a name="services-cognito-identity"></a>
++ `cognito-identity:identity-pool-role-attachment`
 + `cognito-identity:identitypool`
 
 ### Amazon Cognito IdentityPool
 <a name="services-cognito-idp"></a>
 + `cognito-idp:userpool`
++ `cognito-idp:userpool-domain`
++ `cognito-idp:userpool-group`
++ `cognito-idp:userpool-resource-server`
++ `cognito-idp:userpool-ui-customization`
 
 ### Amazon Comprehend
 <a name="services-comprehend"></a>
@@ -547,6 +632,7 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 
 ### AWS Config
 <a name="services-config"></a>
++ `config:aggregation-authorization`
 + `config:config-rule`
 
 ### Amazon Connect Customer
@@ -554,6 +640,7 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `connect:instance`
 + `connect:instance/agent`
 + `connect:instance/operating-hours`
++ `connect:instance/predefined-attribute`
 + `connect:instance/queue`
 + `connect:instance/rule`
 + `connect:instance/task-template`
@@ -583,6 +670,10 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `dataexchange:data-sets`
 + `dataexchange:data-sets/revisions`
 
+### Amazon Data Lifecycle Manager
+<a name="services-dlm"></a>
++ `dlm:policy`
+
 ### AWS Data Pipeline
 <a name="services-datapipeline"></a>
 + `datapipeline:pipeline`
@@ -597,9 +688,14 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `dms:cert`
 + `dms:endpoint`
 + `dms:es`
++ `dms:migration-project`
 + `dms:rep`
 + `dms:subgrp`
 + `dms:task`
+
+### AWS Deadline Cloud
+<a name="services-deadline"></a>
++ `deadline:license-endpoint`
 
 ### Amazon Detective
 <a name="services-detective"></a>
@@ -632,6 +728,7 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `imagebuilder:image-pipeline`
 + `imagebuilder:image-recipe`
 + `imagebuilder:infrastructure-configuration`
++ `imagebuilder:lifecycle-policy`
 
 ### Amazon EMR
 <a name="services-elasticmapreduce"></a>
@@ -655,6 +752,7 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `elasticache:parametergroup`
 + `elasticache:replicationgroup`
 + `elasticache:reserved-instance`
++ `elasticache:serverlesscache`
 + `elasticache:snapshot`
 + `elasticache:subnetgroup`
 + `elasticache:user`
@@ -700,17 +798,24 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `ec2:network-insights-analysis`
 + `ec2:network-insights-path`
 + `ec2:network-interface`
++ `ec2:network-performance-metric-subscription`
 + `ec2:placement-group`
 + `ec2:prefix-list`
 + `ec2:reserved-instances`
++ `ec2:route-server`
++ `ec2:route-server-endpoint`
++ `ec2:route-server-peer`
 + `ec2:route-table`
 + `ec2:security-group`
 + `ec2:security-group-rule`
++ `ec2:security-group-vpc-association`
 + `ec2:snapshot`
 + `ec2:spot-fleet-request`
 + `ec2:spot-instances-request`
 + `ec2:subnet`
++ `ec2:subnet-cidr-block`
 + `ec2:subnet-cidr-reservation`
++ `ec2:subnet-route-table-association`
 + `ec2:traffic-mirror-filter`
 + `ec2:traffic-mirror-filter-rule`
 + `ec2:traffic-mirror-session`
@@ -718,6 +823,7 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `ec2:transit-gateway`
 + `ec2:transit-gateway-attachment`
 + `ec2:transit-gateway-connect-peer`
++ `ec2:transit-gateway-metering-policy`
 + `ec2:transit-gateway-multicast-domain`
 + `ec2:transit-gateway-policy-table`
 + `ec2:transit-gateway-route-table`
@@ -728,7 +834,11 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `ec2:verified-access-trust-provider`
 + `ec2:volume`
 + `ec2:vpc`
++ `ec2:vpc-block-public-access-exclusion`
++ `ec2:vpc-block-public-access-options`
 + `ec2:vpc-endpoint`
++ `ec2:vpc-endpoint-connection-notification`
++ `ec2:vpc-endpoint-service`
 + `ec2:vpc-flow-log`
 + `ec2:vpc-peering-connection`
 + `ec2:vpn-connection`
@@ -736,6 +846,8 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 
 ### Amazon Elastic Container Registry
 <a name="services-ecr"></a>
++ `ecr:pull-through-cache-rule`
++ `ecr:replication-configuration`
 + `ecr:repository`
 
 ### Amazon Elastic Container Registry Public
@@ -763,6 +875,7 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `eks:deployment`
 + `eks:eks-anywhere-subscription`
 + `eks:endpointslice`
++ `eks:fargateprofile`
 + `eks:ingress`
 + `eks:namespace`
 + `eks:persistentvolume`
@@ -783,6 +896,20 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `elasticloadbalancing:loadbalancer/net`
 + `elasticloadbalancing:targetgroup`
 
+### AWS Elemental MediaConnect
+<a name="services-mediaconnect"></a>
++ `mediaconnect:entitlement`
++ `mediaconnect:flow`
++ `mediaconnect:flow/vpcInterface`
++ `mediaconnect:gateway`
+
+### AWS Elemental MediaLive
+<a name="services-medialive"></a>
++ `medialive:cloudwatch-alarm-template`
++ `medialive:cloudwatch-alarm-template-group`
++ `medialive:eventbridge-rule-template`
++ `medialive:eventbridge-rule-template-group`
+
 ### AWS Elemental MediaPackage
 <a name="services-mediapackage"></a>
 + `mediapackage:channels`
@@ -794,6 +921,12 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `mediapackage-vod:packaging-configurations`
 + `mediapackage-vod:packaging-groups`
 
+### AWS Elemental MediaPackage v2
+<a name="services-mediapackagev2"></a>
++ `mediapackagev2:channelGroup`
++ `mediapackagev2:channelGroup/channel`
++ `mediapackagev2:channelGroup/channel/originEndpoint`
+
 ### AWS Elemental MediaStore
 <a name="services-mediastore"></a>
 + `mediastore:container`
@@ -801,9 +934,17 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 ### AWS Elemental MediaTailor
 <a name="services-mediatailor"></a>
 + `mediatailor:channel`
++ `mediatailor:channel-policy`
 + `mediatailor:liveSource`
 + `mediatailor:playbackConfiguration`
++ `mediatailor:sourceLocation`
 + `mediatailor:vodSource`
+
+### AWS Entity Resolution
+<a name="services-entityresolution"></a>
++ `entityresolution:idmappingworkflow`
++ `entityresolution:matchingworkflow`
++ `entityresolution:schemamapping`
 
 ### Amazon CloudWatch Events
 <a name="services-events"></a>
@@ -825,6 +966,7 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 ### Amazon EventBridge Schemas
 <a name="services-schemas"></a>
 + `schemas:discoverer`
++ `schemas:registry`
 
 ### Amazon FSx
 <a name="services-fsx"></a>
@@ -865,6 +1007,8 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 <a name="services-gamelift"></a>
 + `gamelift:alias`
 + `gamelift:build`
++ `gamelift:containerfleet`
++ `gamelift:gameservergroup`
 + `gamelift:gamesessionqueue`
 + `gamelift:location`
 + `gamelift:matchmakingconfiguration`
@@ -908,7 +1052,7 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `guardduty:detector`
 + `guardduty:detector/filter`
 + `guardduty:detector/ipset`
-+ `guardduty:detector/publishingDestination`
++ `guardduty:detector/publishingdestination`
 + `guardduty:detector/threatintelset`
 + `guardduty:malware-protection-plan`
 
@@ -1034,9 +1178,20 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `kendra:index/query-suggestions-block-list`
 + `kendra:index/thesaurus`
 
+### Amazon Kendra Intelligent Ranking
+<a name="services-kendra-ranking"></a>
++ `kendra-ranking:rescore-execution-plan`
+
 ### AWS Key Management Service
 <a name="services-kms"></a>
++ `kms:alias`
 + `kms:key`
+
+### Amazon Keyspaces (for Apache Cassandra)
+<a name="services-cassandra"></a>
++ `cassandra:keyspace`
++ `cassandra:keyspace/table`
++ `cassandra:keyspace/table/stream`
 
 ### Amazon Kinesis
 <a name="services-kinesis"></a>
@@ -1068,10 +1223,21 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 <a name="services-license-manager"></a>
 + `license-manager:grant`
 
+### Amazon Lightsail
+<a name="services-lightsail"></a>
++ `lightsail:Distribution`
++ `lightsail:Instance`
++ `lightsail:RelationalDatabase`
+
 ### Amazon MQ
 <a name="services-mq"></a>
 + `mq:broker`
 + `mq:configuration`
+
+### Amazon MSK Connect
+<a name="services-kafkaconnect"></a>
++ `kafkaconnect:connector`
++ `kafkaconnect:custom-plugin`
 
 ### AWS Mainframe Modernization
 <a name="services-m2"></a>
@@ -1115,6 +1281,10 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `refactor-spaces:environment/application/route`
 + `refactor-spaces:environment/application/service`
 
+### Amazon Neptune Analytics
+<a name="services-neptune-graph"></a>
++ `neptune-graph:graph`
+
 ### AWS Network Firewall
 <a name="services-network-firewall"></a>
 + `network-firewall:firewall`
@@ -1125,14 +1295,21 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 ### AWS Network Manager
 <a name="services-networkmanager"></a>
 + `networkmanager:attachment`
++ `networkmanager:connect-peer`
 + `networkmanager:core-network`
 + `networkmanager:device`
 + `networkmanager:global-network`
 + `networkmanager:link`
++ `networkmanager:site`
 
 ### Amazon OpenSearch Service
 <a name="services-es"></a>
 + `es:domain`
+
+### AWS Organizations
+<a name="services-organizations"></a>
++ `organizations:organization`
++ `organizations:ou`
 
 ### AWS Outposts
 <a name="services-outposts"></a>
@@ -1144,6 +1321,16 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `personalize:dataset-group`
 + `personalize:schema`
 + `personalize:solution`
+
+### AWS Private CA Connector for Active Directory
+<a name="services-pca-connector-ad"></a>
++ `pca-connector-ad:connector`
++ `pca-connector-ad:connector/template`
+
+### AWS Private CA Connector for SCEP
+<a name="services-pca-connector-scep"></a>
++ `pca-connector-scep:connector`
++ `pca-connector-scep:connector/challenge`
 
 ### AWS Private Certificate Authority
 <a name="services-acm-pca"></a>
@@ -1159,8 +1346,11 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 ### Amazon Redshift
 <a name="services-redshift"></a>
 + `redshift:cluster`
++ `redshift:cluster/endpoint-authorization`
++ `redshift:endpoint-access`
 + `redshift:eventsubscription`
 + `redshift:parametergroup`
++ `redshift:scheduled-action`
 + `redshift:snapshot`
 + `redshift:snapshotcopygrant`
 + `redshift:snapshotschedule`
@@ -1179,18 +1369,24 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `rds:cluster-endpoint`
 + `rds:cluster-pg`
 + `rds:cluster-snapshot`
++ `rds:database`
 + `rds:db`
 + `rds:db-proxy`
 + `rds:db-proxy-endpoint`
 + `rds:deployment`
 + `rds:es`
++ `rds:foreign-table`
 + `rds:global-cluster`
++ `rds:materialized-view`
 + `rds:og`
 + `rds:pg`
 + `rds:ri`
++ `rds:schema`
 + `rds:secgrp`
 + `rds:snapshot`
 + `rds:subgrp`
++ `rds:table`
++ `rds:view`
 
 ### AWS Resilience Hub
 <a name="services-resiliencehub"></a>
@@ -1217,6 +1413,11 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `route53:healthcheck`
 + `route53:hostedzone`
 
+### Amazon Route 53 Profiles
+<a name="services-route53profiles"></a>
++ `route53profiles:profile`
++ `route53profiles:profile-association`
+
 ### Amazon Route 53 Recovery Readiness
 <a name="services-route53-recovery-readiness"></a>
 + `route53-recovery-readiness:cell`
@@ -1233,9 +1434,21 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `route53resolver:resolver-query-log-config`
 + `route53resolver:resolver-rule`
 
+### Amazon S3 Files
+<a name="services-s3files"></a>
++ `s3files:file-system`
++ `s3files:file-system-policy`
++ `s3files:file-system/access-point`
++ `s3files:mount-target`
+
 ### Amazon Glacier
 <a name="services-glacier"></a>
 + `glacier:vaults`
+
+### Amazon S3 Vectors
+<a name="services-s3vectors"></a>
++ `s3vectors:bucket`
++ `s3vectors:bucket/index`
 
 ### Amazon SageMaker AI
 <a name="services-sagemaker"></a>
@@ -1247,6 +1460,7 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `sagemaker:cluster`
 + `sagemaker:code-repository`
 + `sagemaker:context`
++ `sagemaker:data-quality-job-definition`
 + `sagemaker:domain`
 + `sagemaker:endpoint`
 + `sagemaker:endpoint-config`
@@ -1265,9 +1479,12 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `sagemaker:inference-experiment`
 + `sagemaker:mlflow-tracking-server`
 + `sagemaker:model`
++ `sagemaker:model-bias-job-definition`
 + `sagemaker:model-card`
++ `sagemaker:model-explainability-job-definition`
 + `sagemaker:model-package`
 + `sagemaker:model-package-group`
++ `sagemaker:model-quality-job-definition`
 + `sagemaker:monitoring-schedule`
 + `sagemaker:notebook-instance`
 + `sagemaker:notebook-instance-lifecycle-config`
@@ -1299,6 +1516,11 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `ses:contact-list`
 + `ses:dedicated-ip-pool`
 + `ses:identity`
++ `ses:mailmanager-address-list`
++ `ses:mailmanager-archive`
++ `ses:mailmanager-traffic-policy`
++ `ses:receipt-filter`
++ `ses:receipt-rule-set`
 
 ### Amazon Simple Notification Service
 <a name="services-sns"></a>
@@ -1338,6 +1560,11 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `ssm:windowtarget`
 + `ssm:windowtask`
 
+### Amazon Timestream for InfluxDB
+<a name="services-timestream-influxdb"></a>
++ `timestream-influxdb:db-cluster`
++ `timestream-influxdb:db-instance`
+
 ### AWS Transfer Family
 <a name="services-transfer"></a>
 + `transfer:agreement`
@@ -1348,43 +1575,23 @@ As of July 9, 2024, Resource Explorer no longer supports the following resource 
 + `transfer:user`
 + `transfer:workflow`
 
-### Amazon WorkSpaces
-<a name="services-workspaces"></a>
-+ `workspaces:connectionalias`
-+ `workspaces:workspace`
-
-### Amazon Bedrock AgentCore
-<a name="services-bedrock-agentcore"></a>
-+ `bedrock-agentcore:runtime`
-
-### AWS Budgets
-<a name="services-budgets"></a>
-+ `budgets:budget`
-+ `budgets:budget/action`
-
-### AWS Clean Rooms
-<a name="services-cleanrooms"></a>
-+ `cleanrooms:collaboration`
-
-### Amazon Data Lifecycle Manager
-<a name="services-dlm"></a>
-+ `dlm:policy`
-
-### Amazon Kendra Intelligent Ranking
-<a name="services-kendra-ranking"></a>
-+ `kendra-ranking:rescore-execution-plan`
-
-### AWS Elemental MediaConnect
-<a name="services-mediaconnect"></a>
-+ `mediaconnect:flow`
-+ `mediaconnect:gateway`
+### AWS User Notifications
+<a name="services-notifications"></a>
++ `notifications:notification-hub`
++ `notifications:organizational-unit-association`
 
 ### AWS Well-Architected Tool
 <a name="services-wellarchitected"></a>
 + `wellarchitected:workload`
 
+### Amazon WorkSpaces
+<a name="services-workspaces"></a>
++ `workspaces:connectionalias`
++ `workspaces:workspace`
+
 ### AWS X-Ray
 <a name="services-xray"></a>
++ `xray:group`
 + `xray:sampling-rule`
 
 ## Programmatically accessing the list of supported resource types

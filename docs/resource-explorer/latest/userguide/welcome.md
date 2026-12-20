@@ -96,6 +96,7 @@ The following table provides information about the AWS Regions where Resource Ex
 | Mexico (Central) | mx-central-1 |  resource-explorer-2.mx-central-1.amazonaws.com  | HTTPS | 
 | Middle East (Bahrain) | me-south-1 |  resource-explorer-2.me-south-1.amazonaws.com  | HTTPS | 
 | Middle East (UAE) | me-central-1 |  resource-explorer-2.me-central-1.amazonaws.com  | HTTPS | 
+| South America (Chile) | sa-west-1 |  resource-explorer-2.sa-west-1.amazonaws.com  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  resource-explorer-2.sa-east-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  resource-explorer-2.us-gov-east-1.amazonaws.com <br /> resource-explorer-2-fips.us-gov-east-1.amazonaws.com <br /> resource-explorer-2-fips.us-gov-east-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  resource-explorer-2.us-gov-west-1.amazonaws.com <br /> resource-explorer-2-fips.us-gov-west-1.amazonaws.com <br /> resource-explorer-2-fips.us-gov-west-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS | 
