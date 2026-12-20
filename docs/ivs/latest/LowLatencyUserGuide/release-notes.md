@@ -4,6 +4,48 @@
 
 This document contains all Amazon IVS Low-Latency Streaming release notes, latest first, organized by date of release.
 
+## December 17, 2026
+<a name="dec17-26-broadcast-web-ll"></a>
+
+### IVS Broadcast SDK: Web 1.43.0 (Low-Latency Streaming)
+<a name="dec17-26-broadcast-web-ll-1430"></a>
+
+
+| Platform | Downloads and Changes | 
+| --- | --- | 
+| [Web Broadcast SDK 1.43.0](broadcast-web.md) | **Reference documentation:** [https://aws.github.io/amazon-ivs-web-broadcast/docs/sdk-reference](https://aws.github.io/amazon-ivs-web-broadcast/docs/sdk-reference)<br />+  Bug fixes and stability improvements.  | 
+
+## December 17, 2026
+<a name="dec17-26-broadcast-mobile-ll"></a>
+
+### Amazon IVS Broadcast SDK: Android 1.50.0, iOS 1.50.0
+<a name="dec17-26-broadcast-mobile-ll-1500"></a>
+
+
+| Platform | Downloads and Changes | 
+| --- | --- | 
+| [Android Broadcast SDK 1.50.0](broadcast-android.md) | **Reference documentation:** [https://aws.github.io/amazon-ivs-broadcast-docs/1.50.0/android/](https://aws.github.io/amazon-ivs-broadcast-docs/1.50.0/android/)<br />+  Fixed a rare bug where broadcasts would not send any media for 30s and then be disconnected. <br />+  Fixed a rare crash when a preview view is released at the same time as its image source. <br />+  Fixed a few small memory leaks.  | 
+| [iOS Broadcast SDK 1.50.0](broadcast-ios.md) | **Download for low-latency streaming: ** [https://broadcast.live-video.net/1.50.0/AmazonIVSBroadcast.xcframework.zip](https://broadcast.live-video.net/1.50.0/AmazonIVSBroadcast.xcframework.zip)<br />**Reference documentation:** [https://aws.github.io/amazon-ivs-broadcast-docs/1.50.0/ios/](https://aws.github.io/amazon-ivs-broadcast-docs/1.50.0/ios/)<br />+  Fixed a bug where camera video did not follow device rotation in apps built with Xcode 27. <br />+  Fixed a rare bug where broadcasts would not send any media for 30s and then be disconnected.  | 
+
+#### Broadcast SDK Size: Android
+<a name="broadcast-1500-ll-sdk-size-android"></a>
+
+
+| Architecture | Compressed Size | Uncompressed Size | 
+| --- | --- | --- | 
+| arm64-v8a | 2.097 MB | 5.644 MB | 
+| armeabi-v7a | 1.825 MB | 3.875 MB | 
+| x86\_64 | 2.185 MB | 5.997 MB | 
+| x86 | 2.201 MB | 5.776 MB | 
+
+#### Broadcast SDK Size: iOS
+<a name="broadcast-1500-ll-sdk-size-ios"></a>
+
+
+| Architecture | Compressed Size | Uncompressed Size | 
+| --- | --- | --- | 
+| arm64 | 1.060 MB | 2.332 MB | 
+
 ## December 10, 2026
 <a name="dec10-26-metrics-ll"></a>
 

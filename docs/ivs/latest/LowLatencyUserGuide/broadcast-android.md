@@ -12,9 +12,9 @@ The `com.amazonaws.ivs.broadcast` package implements the interface described in 
 + Receive events. 
 + Receive errors. 
 
-**Latest version of Android broadcast SDK:** 1.49.0 ([Release Notes](https://docs.aws.amazon.com/ivs/latest/LowLatencyUserGuide/release-notes.html#nov20-26-broadcast-mobile-ll)) 
+**Latest version of Android broadcast SDK:** 1.50.0 ([Release Notes](https://docs.aws.amazon.com/ivs/latest/LowLatencyUserGuide/release-notes.html#dec17-26-broadcast-mobile-ll)) 
 
-**Reference documentation:** For information on the most important methods available in the Amazon IVS Android broadcast SDK, see the reference documentation at [https://aws.github.io/amazon-ivs-broadcast-docs/1.49.0/android/](https://aws.github.io/amazon-ivs-broadcast-docs/1.49.0/android/).
+**Reference documentation:** For information on the most important methods available in the Amazon IVS Android broadcast SDK, see the reference documentation at [https://aws.github.io/amazon-ivs-broadcast-docs/1.50.0/android/](https://aws.github.io/amazon-ivs-broadcast-docs/1.50.0/android/).
 
 **Sample code: **See the Android sample repository on GitHub: [https://github.com/aws-samples/amazon-ivs-broadcast-android-sample](https://github.com/aws-samples/amazon-ivs-broadcast-android-sample).
 

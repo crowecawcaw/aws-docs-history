@@ -14,7 +14,7 @@ repositories {
     mavenCentral()
 }
 dependencies {
-     implementation 'com.amazonaws:ivs-broadcast:1.49.0'
+     implementation 'com.amazonaws:ivs-broadcast:1.50.0'
 }
 ```
 
