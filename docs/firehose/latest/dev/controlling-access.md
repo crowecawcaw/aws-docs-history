@@ -1010,6 +1010,9 @@ To learn more about how to create a VPC flow log subscription, publish to Fireho
 ## Accessing Snowflake or HTTP end point
 <a name="using-snowflake-http-endpoint"></a>
 
+**Important**  
+End of support notice: Snowflake as a destination in Amazon Data Firehose (Firehose) will no longer be available to new customers starting January 14, 2027. Existing customers can continue to use Snowflake as a destination in Firehose until December 15, 2027. After December 15, 2027, customers will no longer be able to use Snowflake as a destination in Firehose. For more information and guidance on alternatives, see [Amazon Data Firehose Snowflake as a destination end of support](firehose-snowflake-end-of-support.md).
+
 There is no subset of [AWS IP address ranges](https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-ranges.html) specific to Amazon Data Firehose when the destination is HTTP end point or Snowflake public clusters. 
 
 To add Firehose to an allow list for public Snowflake clusters or to your public HTTP or HTTPS endpoints, add all the current [AWS IP address ranges](https://docs.aws.amazon.com/vpc/latest/userguide/aws-ip-ranges.html) to your ingress rules. 
@@ -1021,6 +1024,9 @@ Notifications aren't always sourced from IP addresses in the same AWS Region as 
 
 ## Grant Firehose access to a Snowflake destination
 <a name="using-iam-snowflake"></a>
+
+**Important**  
+End of support notice: Snowflake as a destination in Amazon Data Firehose (Firehose) will no longer be available to new customers starting January 14, 2027. Existing customers can continue to use Snowflake as a destination in Firehose until December 15, 2027. After December 15, 2027, customers will no longer be able to use Snowflake as a destination in Firehose. For more information and guidance on alternatives, see [Amazon Data Firehose Snowflake as a destination end of support](firehose-snowflake-end-of-support.md).
 
 When you're using Snowflake as a destination, Firehose delivers data to a Snowflake account using your Snowflake account URL. It also backs up error data to the Amazon Simple Storage Service bucket that you specify, and you can optionally use an AWS Key Management Service key that you own for Amazon S3 server-side encryption. If error logging is enabled, Firehose sends data delivery errors to your CloudWatch Logs streams.
 
@@ -1098,6 +1104,9 @@ For more information about allowing other AWS services to access your AWS resour
 
 ## Accessing Snowflake in VPC
 <a name="using-iam-snowflake-vpc"></a>
+
+**Important**  
+End of support notice: Snowflake as a destination in Amazon Data Firehose (Firehose) will no longer be available to new customers starting January 14, 2027. Existing customers can continue to use Snowflake as a destination in Firehose until December 15, 2027. After December 15, 2027, customers will no longer be able to use Snowflake as a destination in Firehose. For more information and guidance on alternatives, see [Amazon Data Firehose Snowflake as a destination end of support](firehose-snowflake-end-of-support.md).
 
 If your Snowflake cluster is private link enabled, Firehose will use one of the following VPC endpoints at time of private link creation to deliver data to your private cluster without going through public internet. For this, create Snowflake network rules to allow ingress from the following `AwsVpceIds` for the AWS Region your cluster is in. For more information, see [Creating network rule](https://docs.snowflake.com/en/sql-reference/sql/create-network-rule) in *Snowflake User Guide*. 
 

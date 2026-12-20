@@ -125,6 +125,9 @@ The metrics in the following table are related to delivery to Amazon S3 when it 
 ### Delivery to Snowflake
 <a name="fh-snowflake-metrics"></a>
 
+**Important**  
+End of support notice: Snowflake as a destination in Amazon Data Firehose (Firehose) will no longer be available to new customers starting January 14, 2027. Existing customers can continue to use Snowflake as a destination in Firehose until December 15, 2027. After December 15, 2027, customers will no longer be able to use Snowflake as a destination in Firehose. For more information and guidance on alternatives, see [Amazon Data Firehose Snowflake as a destination end of support](firehose-snowflake-end-of-support.md).
+
 
 | Metric | Description | 
 | --- | --- | 
@@ -314,6 +317,7 @@ The `AWS/Firehose` namespace includes the following metrics that are related to 
 | Metric | Description | 
 | --- | --- | 
 | KMSKeyAccessDenied | The number of times the service encounters a `KMSAccessDeniedException` for the Firehose stream.<br />Statistics: Minimum, Maximum, Average, Sum, Samples<br />Units: Count | 
+| KMSDryRunKeyAccessDenied | The number of [PutRecord](https://docs.aws.amazon.com/firehose/latest/APIReference/API_PutRecord.html) and [PutRecordBatch](https://docs.aws.amazon.com/firehose/latest/APIReference/API_PutRecordBatch.html) requests whose caller is missing `kms:GenerateDataKey` or `kms:Decrypt` on the customer managed key of your Firehose stream. Each data point has a value of 1. See [KMSAccessDeniedException](troubleshoot-kms-permission-errors.md#troubleshoot-kms-access-denied).<br />Dimensions: `DeliveryStreamName`<br />Statistics: Sum, Samples<br />Units: Count | 
 | KMSKeyDisabled | The number of times the service encounters a `KMSDisabledException` for the Firehose stream.<br />Statistics: Minimum, Maximum, Average, Sum, Samples<br />Units: Count | 
 | KMSKeyInvalidState | The number of times the service encounters a `KMSInvalidStateException` for the Firehose stream.<br />Statistics: Minimum, Maximum, Average, Sum, Samples<br />Units: Count | 
 | KMSKeyNotFound | The number of times the service encounters a `KMSNotFoundException` for the Firehose stream.<br />Statistics: Minimum, Maximum, Average, Sum, Samples<br />Units: Count | 
