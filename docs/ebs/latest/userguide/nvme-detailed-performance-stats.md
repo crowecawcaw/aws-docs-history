@@ -49,13 +49,28 @@ The Amazon EBS NVMe block device also vends status fields for multi-AZ volumes. 
 
 You must read these status fields from the NVMe controller device, for example `/dev/nvme1`, and not from the namespace device, for example `/dev/nvme1n1`. If you try to read the page from the namespace device, the read fails with a `No such device or address` error.
 
-The tools described in [Accessing the statistics](#nvme-stat-access) use the `stats` subcommand on the namespace device to read performance statistics. To read the multi-AZ status fields, use the `health` subcommand on the controller device instead. For example, on Linux:
+The tools described in [Accessing the statistics](#nvme-stat-access) use the `stats` subcommand on the namespace device to read performance statistics. To read the multi-AZ status fields, run the `ebsnvme` script with the `multi-az-volume-health-stats` subcommand on the controller device. In the following command, replace {{N}} with the number of the controller device for the volume. For example, for `/dev/nvme1`, replace {{N}} with `1`.
+
+The following example shows the bash command and its output:
 
 ```bash
-sudo ebsnvme health /dev/nvme{{N}}
+[ec2-user ~]$ sudo ebsnvme multi-az-volume-health-stats /dev/nvme{{N}}
+VolumeFailoverReadiness: READY
+VolumeDataReplicationState: IN_SYNC
 ```
 
-where `/dev/nvme{{N}}` is the controller device for the volume (for example, `/dev/nvme1`, not `/dev/nvme1n1`).
+The command uses the following parameters:
+
+`multi-az-volume-health-stats`  
+The subcommand that reads the multi-AZ status fields from NVMe log page `0xD1`.
+
+`/dev/nvme{{N}}`  
+The controller device for the volume, for example, `/dev/nvme1`. Don't specify the namespace device, for example `/dev/nvme1n1`.
+
+`-j`, `--json`  
+(Optional) Add this option to return the output in JSON format.
+
+In the default text output, the script shows `failover_readiness` as `VolumeFailoverReadiness` and `replication_data_state` as `VolumeDataReplicationState`. In the JSON output, the keys are `volume_failover_readiness` and `volume_data_replication_state`. In both formats, the script shows each value as text, for example, `READY` instead of `0`.
 
 The Amazon EBS NVMe block device vends the following status fields:
 

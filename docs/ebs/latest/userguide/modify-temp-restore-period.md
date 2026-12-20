@@ -24,7 +24,7 @@ If you change the restore type from temporary to permanent, the snapshot copy is
 
 1. In the navigation pane, choose **Snapshots**.
 
-1. In the list of snapshots, select the snapshot that you previously temporarily restored, and then choose **Actions**, **Restore snapshot from archive**.
+1. In the list of snapshots, select the snapshot that you previously temporarily restored, and then choose **Actions**, **Archiving**, **Change restore period**.
 
 1. For **Restore type**, do one of the following:
    + To change the restore type from temporary to permanent, select **Permanent**.

@@ -26,7 +26,7 @@ Open the Amazon EC2 console at [https://console.aws.amazon.com/ec2/](https://con
 
 1. In the navigation pane, choose **Snapshots**.
 
-1. In the list of snapshots, select the archived snapshot to restore, and then choose **Actions**, **Restore snapshot from archive**.
+1. In the list of snapshots, select the archived snapshot to restore, and then choose **Actions**, **Archiving**, **Restore snapshot from archive**.
 
 1. Specify the type of restore to perform. For **Restore type**, do one of the following:
    + To restore the snapshot permanently, select **Permanent**.

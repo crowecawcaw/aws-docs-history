@@ -6,8 +6,8 @@ The following table describes the documentation releases for Amazon EBS.
 
 | Change | Description | Date | 
 | --- |--- |--- |
-| [TRIM support for Amazon EBS volumes](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html) | Amazon EBS now supports TRIM operations on `gp2`, `gp3`, `io1`, `io2`, `st1`, and `sc1` volumes to reduce snapshot size and cost. | January 16, 2026 | 
-| [Amazon EBS Adaptive Volumes](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html#ebs-adaptive-volumes) | Amazon EBS now offers Adaptive Volumes—EBS General Purpose Adaptive Volumes (`gp3a`) and EBS Provisioned IOPS Adaptive Volumes (`io2a`)—which charge for the storage you use on the volume. | January 16, 2026 | 
+| [TRIM support for Amazon EBS volumes](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html) | Amazon EBS now supports TRIM operations on `gp2`, `gp3`, `io1`, `io2`, `st1`, and `sc1` volumes to reduce snapshot size and cost. | November 30, 2026 | 
+| [Amazon EBS Adaptive Volumes](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html#ebs-adaptive-volumes) | Amazon EBS now offers Adaptive Volumes—EBS General Purpose Adaptive Volumes (`gp3a`) and EBS Provisioned IOPS Adaptive Volumes (`io2a`)—which charge for the storage you use on the volume. | November 30, 2026 | 
 | [Elastic Volumes modification update](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-modify-volume.html) |  You can now initiate a new Elastic Volumes modification as soon as the previous one completes, up to four times within a 24-hour period.  | January 15, 2026 | 
 | [Recycle Bin for EBS volumes](https://docs.aws.amazon.com/ebs/latest/userguide/recycle-bin.html) | Recycle Bin enables you to protect Amazon EBS volumes against accidental deletions. | November 20, 2025 | 
 | [Copy an EBS volume](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-copying-volume.html) | You can create an instant, point-in-time copy of an Amazon EBS volume within the same Availability Zone.  | October 14, 2025 | 

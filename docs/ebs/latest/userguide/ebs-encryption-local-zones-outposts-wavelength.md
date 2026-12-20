@@ -11,7 +11,7 @@ In the following Local Zones, all Amazon EBS resources are encrypted by default.
 + North America: `us-east-1-atl-1a`, `us-east-1-bos-1a`, `us-east-1-chi-1a`, `us-east-1-dfw-1a`, `us-east-1-iah-1a`, `us-east-1-mci-1a`, `us-east-1-mia-1a`, `us-east-1-msp-1a`, `us-east-1-nyc-1a`, `us-east-1-phl-1a`, `us-east-1-qro-1a`, `us-east-2-mci-1a`, `us-east-2-mci-1b`, `us-west-2-den-1a`, `us-west-2-hnl-1a`, `us-west-2-las-1a`, `us-west-2-las-1b`, `us-west-2-pdx-1a`, `us-west-2-phx-1a`, `us-west-2-sea-1a`
 + Asia Pacific: `ap-northeast-1-tpe-1a`, `ap-south-1-ccu-1a`, `ap-south-1-ccu-2a`, `ap-south-1-del-1a`, `ap-south-1-del-2a`, `ap-southeast-1-bkk-1a`, `ap-southeast-1-han-1a`, `ap-southeast-1-mnl-1a`, `ap-southeast-2-akl-1a`, `ap-southeast-2-per-1a`
 + Europe: `eu-central-1-ath-1a`, `eu-central-1-ham-1a`, `eu-central-1-ist-1a`, `eu-central-1-waw-1a`, `eu-north-1-cph-1a`, `eu-north-1-hel-1a`
-+ South America: `us-east-1-bue-1a`, `us-east-1-lim-1a`, `us-east-1-scl-1a`
++ South America: `us-east-1-bog-1a`, `us-east-1-bue-1a`, `us-east-1-lim-1a`, `us-east-1-scl-1a`
 + Middle East: `me-south-1-mct-1a`
 + Africa: `af-south-1-los-1a`
 
