@@ -38,6 +38,6 @@ You can set up an event-based [automation](task-management.md#task-management-ev
 **Note**  
 An organization-wide agent, in the delegated administrator or management account, investigates budgets owned by the management account. An account-scoped agent investigates budgets owned by the account it runs in. To investigate a budget owned by a member account automatically, use an account-scoped agent in that account.
 
-To set one up in the AWS Ops Agent for FinOps web app, create a task, choose **Run when an event occurs**, and under **Event trigger** choose **Budget Threshold**. In the instructions, describe what you want, for example: "Investigate why the budget in this alert went over or alerted, and post the summary to {{<slack-channel>}}." You can't create budget alert automations in chat yet.
+To set one up in the AWS Ops Agent for FinOps web app, create a task, choose **Run when an event occurs**, and under **Event trigger** choose **Budget Threshold**. In the instructions, describe what you want, for example: "Investigate why the budget in this alert went over or alerted, and post the summary to {{<slack-channel>}}."
 
 Each alert starts its own task. These tasks count toward the same event-driven usage limit as cost anomaly automations. When the limit is reached, new tasks are canceled until the limit resets.
