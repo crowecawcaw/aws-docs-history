@@ -18,7 +18,7 @@ This architecture enables you to create an intelligent fleet management solution
 
 1. AWS IoT Analytics stores and enriches data for use in ML model building. Use custom AWS Lambda functions to derive new attributes to classify the data. 
 
-1. Analyze and visualize time-series data using AWS IoT Analytics and [AWS Quick Sight](https://docs.aws.amazon.com/quick/latest/userguide/). 
+1. Analyze and visualize time-series data using AWS IoT Analytics and [AWS Quick](https://docs.aws.amazon.com/quick/latest/userguide/). 
 
 1. Apply machine learning to data with hosted Jupyter Notebooks. Build and deploy predictive maintenance models for edge inference with [Amazon SageMaker AI](https://docs.aws.amazon.com/sagemaker/latest/dg/). 
 
