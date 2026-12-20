@@ -160,12 +160,12 @@ The target application can have `SnapshotsEnabled` set to `true`. In that case, 
         "kinesisanalytics:StartApplication",
         "kinesisanalytics:CreateSystemSnapshot"
       ],
-      "Resource": "arn:aws:kinesisanalytics:{{us-east-1}}:111122223333:application/MyApplication2"
+      "Resource": "arn:aws:kinesisanalytics:aa-example-1:111122223333:application/MyApplication2"
     },
     {
       "Effect": "Allow",
       "Action": "kinesisanalytics:RestoreFromSnapshot",
-      "Resource": "arn:aws:kinesisanalytics:{{us-east-1}}:111122223333:snapshot/MyApplication-snapshot-1"
+      "Resource": "arn:aws:kinesisanalytics:aa-example-1:111122223333:snapshot/MyApplication-snapshot-1"
     }
   ]
 }
