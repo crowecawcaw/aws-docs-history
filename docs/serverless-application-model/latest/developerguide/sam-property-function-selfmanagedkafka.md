@@ -231,7 +231,7 @@ Resources:
       - PolicyName: SchemaVersionsPolicy
         PolicyDocument:
           Statement:
-          - Action: [glue:GetSchemaVersions]
+          - Action: [glue:GetSchemaVersion]
             Effect: Allow
             Resource: '*'
       ManagedPolicyArns:
