@@ -49,7 +49,7 @@ Enable multipath resilience when you create a cross-Region VPC peering connectio
 1. Choose **Create peering connection**.
 
 What happens next depends on whether the peer VPC is in your account:
-+ **Same account:** The connection moves to **Provisioning**, and multipath resilience shows **Enabled** immediately because both sides are you.
++ **Same account:** The connection moves to **Provisioning**, and multipath resilience shows **Enabled** immediately because you own both sides of the connection.
 + **Cross-account:** The connection moves to **Pending acceptance**, and multipath resilience is not active until the accepter accepts and enables it. For more information, see [Accept a cross-account peering request with multipath resilience](#accept-peering-multipath-resilience).
 
 ## View multipath resilience status for a VPC peering connection
