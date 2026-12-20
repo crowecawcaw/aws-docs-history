@@ -25,13 +25,14 @@ Here's how Route 53 chooses a healthy record:
 Route 53 uses the following criteria when choosing a record:
 
 **Records without a health check are always healthy**  
-If a record in a group of records that have the same name and type doesn't have an associated health check, Route 53 always considers it healthy and always includes it among possible responses to a query.
+If a record in a group of records that have the same name and type doesn't have an associated health check, Route 53 always considers it healthy and always includes it among possible responses to a query.  
+This also applies to an alias record that has **Evaluate Target Health** set to **No** and doesn't have an associated health check. Route 53 considers that alias record healthy even if the resource that it routes traffic to is unhealthy.
 
 **If no record is healthy, all records are healthy**  
 If none of the records in a group of records are healthy, Route 53 needs to return something in response to DNS queries, but it has no basis for choosing one record over another. In this circumstance, Route 53 considers all the records in the group to be healthy and selects one based on the routing policy and on the values that you specify for each record.
 
 **Weighted records that have a weight of 0**  
-If you add health checks to all the records in a group of weighted records, but you give nonzero weights to some records and zero weights to others, health checks work the same as when all records have nonzero weights with the following exceptions:  
+If you give nonzero weights to some records in a group of weighted records and zero weights to others, health checks work the same as when all records have nonzero weights, except for the following:  
 + Route 53 initially considers only the nonzero weighted records, if any.
 + If all the records that have a weight greater than 0 are unhealthy, then Route 53 considers the zero-weighted records.
 Because Route 53 will consider the zero-weighted records in some circumstances, it is important to make sure that the zero-weight target also has a viable answer to a DNS query.   

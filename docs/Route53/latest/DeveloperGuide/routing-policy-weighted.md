@@ -11,6 +11,8 @@ To set up weighted routing, you create records with the same name and type for e
 
 For example, if you want to send a tiny part of your traffic to one resource and the rest to another resource, you might set weights of 1 and 255. The resource with a weight of 1 gets 1/256th of the traffic (1/(1\+255)), and the other resource gets 255/256ths (255/(1\+255)). You can slowly change the balance by changing the weights. If you want to stop sending traffic to a resource, change the weight for that record to 0.
 
+A record that has a weight of 0 might still receive traffic. If all the records that have a weight greater than 0 are unhealthy, Route 53 responds to queries with the zero-weighted records. If you no longer want Route 53 to route any traffic to a resource, delete the record. For more information, see [Health checks and weighted routing](#routing-policy-weighted-healthchecks).
+
 For information about values that you specify when you use the weighted routing policy to create records, see the following topics:
 + [Values specific for weighted records](resource-record-sets-values-weighted.md)
 + [Values specific for weighted alias records](resource-record-sets-values-weighted-alias.md)
@@ -22,9 +24,11 @@ You can use weighted routing policy for records in a private hosted zone.
 ## Health checks and weighted routing
 <a name="routing-policy-weighted-healthchecks"></a>
 
-If you add health checks to all the records in a group of weighted records, but you give nonzero weights to some records and zero weights to others, health checks work the same as when all records have nonzero weights with the following exceptions:
+If you give nonzero weights to some records in a group of weighted records and zero weights to others, health checks work the same as when all records have nonzero weights, except for the following:
 + Route 53 initially considers only the nonzero weighted records, if any.
 + If all the records that have a weight greater than 0 are unhealthy, then Route 53 considers the zero-weighted records.
+
+A zero-weighted record that doesn't have a health check is always considered healthy. This includes an alias record that has **Evaluate Target Health** set to **No**. When all the records that have a weight greater than 0 are unhealthy, Route 53 responds with that record even if its resource is unavailable. Make sure that the zero-weight target also has a viable answer to a DNS query.
 
 The following table details the behavior when the 0-weight record includes a health check:
 

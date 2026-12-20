@@ -90,7 +90,7 @@ You can't create non-weighted records that have the same values for **Record nam
 
 Enter an integer between 0 and 255. To disable routing to a resource, set **Weight** to 0. If you set **Weight** to 0 for all of the records in the group, traffic is routed to all resources with equal probability. This ensures that you don't accidentally disable routing for a group of weighted records.
 
-The effect of setting **Weight** to 0 is different when you associate health checks with weighted records. For more information, see [How Amazon Route 53 chooses records when health checking is configured](health-checks-how-route-53-chooses-records.md).
+The effect of setting **Weight** to 0 is different when you associate health checks with weighted records or set **Evaluate Target Health** to **Yes** for them. For more information, see [How Amazon Route 53 chooses records when health checking is configured](health-checks-how-route-53-chooses-records.md).
 
 ## Health check
 <a name="rrsets-values-weighted-alias-associate-with-health-check"></a>
