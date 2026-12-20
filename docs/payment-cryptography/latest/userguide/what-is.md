@@ -17,6 +17,7 @@ AWS Payment Cryptography provides important features that you can use to manage 
 +  Tag your AWS Payment Cryptography keys for identification, grouping, automation, access control, and cost tracking. 
 +  Import and export symmetric keys between AWS Payment Cryptography and your HSM (or 3rd parties) using Key Encryption Keys (KEK) following TR-31(Interoperable Secure Key Exchange Key Block Specification). 
 +  Import and export symmetric Key Encryption Keys (KEK) between AWS Payment Cryptography and other systems using asymmetric key pairs following by using electronic means such as TR-34 (Method For Distribution Of Symmetric Keys Using Asymmetric Techniques). 
++  Use region-specific payment standards such as Australian Standard 2805 ([AS2805](advanced.regional.as2805.md)) and Zentraler Kreditausschuss ([ZKA](terminology.md#terms.zka)). For more information, see [Region specific features for AWS Payment Cryptography](advanced.regional.md). 
 
 You can use your AWS Payment Cryptography keys in cryptographic operations, such as:
 +  Encrypt, decrypt, and re-encrypt data with symmetric or asymmetric AWS Payment Cryptography keys. 

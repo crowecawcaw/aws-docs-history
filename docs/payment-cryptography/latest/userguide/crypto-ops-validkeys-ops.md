@@ -108,6 +108,7 @@ Certain combinations, although permitted, might create unusable situations such 
 | --- | --- | --- | --- | 
 | DUKPT | TR31\_B0\_BASE\_DERIVATION\_KEY |  +   TDES\_2KEY  <br />+   AES\_128  <br />+   AES\_192  <br />+   AES\_256    |  +  { DeriveKey = true }  <br />+  { NoRestrictions = true }  | 
 | EMV | TR31\_E1\_EMV\_MKEY\_CONFIDENTIALITY<br />TR31\_E6\_EMV\_MKEY\_OTHER |  +   TDES\_2KEY    |  +  { DeriveKey = true }    | 
+| DK (ZKA) | TR31\_11\_ZKA\_MASTER\_KEY |  +  TDES\_2KEY   |  +  { DeriveKey = true }  | 
 | RSA | TR31\_D1\_ASYMMETRIC\_KEY\_FOR\_DATA\_ENCRYPTION |  +   RSA\_2048  <br />+   RSA\_3072  <br />+   RSA\_4096    |  +  { Decrypt = true, Unwrap=true}  <br />+  {Encrypt=true, Wrap=true,Decrypt = true, Unwrap=true}  | 
 | Symmetric keys | TR31\_D0\_SYMMETRIC\_DATA\_ENCRYPTION\_KEY |  +   TDES\_2KEY  <br />+   TDES\_3KEY  <br />+   AES\_128  <br />+   AES\_192  <br />+   AES\_256    |  +  {Decrypt = true, Unwrap=true} <br />+  {Encrypt=true, Wrap=true,Decrypt = true, Unwrap=true} <br />+  { NoRestrictions = true }  | 
 
@@ -119,6 +120,7 @@ Certain combinations, although permitted, might create unusable situations such 
 | --- | --- | --- | --- | 
 | DUKPT | TR31\_B0\_BASE\_DERIVATION\_KEY |  +   TDES\_2KEY  <br />+   AES\_128  <br />+   AES\_192  <br />+   AES\_256    |  +  { DeriveKey = true } <br />+  { NoRestrictions = true }  | 
 | EMV | TR31\_E1\_EMV\_MKEY\_CONFIDENTIALITY<br />TR31\_E6\_EMV\_MKEY\_OTHER |  +   TDES\_2KEY    |  +  { DeriveKey = true }    | 
+| DK (ZKA) | TR31\_11\_ZKA\_MASTER\_KEY |  +  TDES\_2KEY   |  +  { DeriveKey = true }  | 
 | RSA | TR31\_D1\_ASYMMETRIC\_KEY\_FOR\_DATA\_ENCRYPTION |  +   RSA\_2048  <br />+   RSA\_3072  <br />+   RSA\_4096    |  +  { Encrypt = true, Wrap=true}  <br />+  {Encrypt=true, Wrap=true,Decrypt = true, Unwrap=true}  | 
 | Symmetric keys | TR31\_D0\_SYMMETRIC\_DATA\_ENCRYPTION\_KEY |  +   TDES\_2KEY  <br />+   TDES\_3KEY  <br />+   AES\_128  <br />+   AES\_192  <br />+   AES\_256    |  +  {Encrypt = true, Wrap=true} <br />+  {Encrypt=true, Wrap=true,Decrypt = true, Unwrap=true} <br />+  { NoRestrictions = true }  | 
 
@@ -152,9 +154,14 @@ The RSA directions use ECB mode only. For the Symmetric-to-RSA direction, the ou
 | Direction | Key Type | Allowed Key Usage | Allowed Key Algorithm | Allowed combination of key modes of use | 
 | --- | --- | --- | --- | --- | 
 | Inbound Data Source | DUKPT | TR31\_B0\_BASE\_DERIVATION\_KEY |  +   TDES\_2KEY  <br />+   AES\_128  <br />+   AES\_192  <br />+   AES\_256    |  +  { DeriveKey = true }  <br />+  { NoRestrictions = true }  | 
+| Inbound Data Source | DK (ZKA) | TR31\_11\_ZKA\_MASTER\_KEY |  +  TDES\_2KEY   |  +  { DeriveKey = true }  | 
 | Inbound Data Source | non-DUKPT (PEK, AWK, IWK, and so on) | TR31\_P0\_PIN\_ENCRYPTION\_KEY |  +   TDES\_2KEY  <br />+   TDES\_3KEY  <br />+   AES\_128  <br />+   AES\_192  <br />+   AES\_256    |  +  { Decrypt = true, Unwrap = true }  <br />+  { Encrypt = true, Decrypt = true, Wrap = true, Unwrap = true } <br />+  { NoRestrictions = true }  | 
 | Outbound Data Target | DUKPT | TR31\_B0\_BASE\_DERIVATION\_KEY |  +   TDES\_2KEY  <br />+   AES\_128  <br />+   AES\_192  <br />+   AES\_256    |  +  { DeriveKey = true }  <br />+  { NoRestrictions = true }  | 
+| Outbound Data Target | DK (ZKA) | TR31\_11\_ZKA\_MASTER\_KEY |  +  TDES\_2KEY   |  +  { DeriveKey = true }  | 
 | Outbound Data Target | non-DUKPT (PEK, IWK, AWK, and so on) | TR31\_P0\_PIN\_ENCRYPTION\_KEY |  +   TDES\_2KEY  <br />+   TDES\_3KEY  <br />+   AES\_128  <br />+   AES\_192  <br />+   AES\_256    |  +  { Encrypt = true, Wrap = true }  <br />+  { Encrypt = true, Decrypt = true, Wrap = true, Unwrap = true } <br />+  { NoRestrictions = true }  | 
+
+**Note**  
+A DK (ZKA) key can be on only one side of a single PIN translation. To translate between two DK (ZKA) keys, chain two translations through a PEK or DUKPT key. For more information about DK (ZKA) keys, see [ZKA](advanced.regional.zka.md).
 
 ## TranslateKeyMaterial
 <a name="w2aac15c31c49"></a>
@@ -185,6 +192,7 @@ The outgoing key encryption key can be either TR31\_K0\_KEY\_ENCRYPTION\_KEY or 
 | MAC Key (EMV MAC)  Used for EmvMac.  | TR31\_E2\_EMV\_MKEY\_INTEGRITY |  +  TDES\_2KEY   |  +  { DeriveKey = true }   | 
 | DUKPT (BDK)  DukptCmac supports TDES and AES Base Derivation Keys.  DukptIso9797Algorithm1 and DukptIso9797Algorithm3 require a TDES working key. With an AES Base Derivation Key, set DukptDerivationType to TDES\_2KEY.  TDES Base Derivation Keys require DukptKeyVariant REQUEST or RESPONSE. BIDIRECTIONAL works only with AES Base Derivation Keys.  | TR31\_B0\_BASE\_DERIVATION\_KEY |  +  TDES\_2KEY <br />+  AES\_128 <br />+  AES\_192 <br />+  AES\_256   |  +  { DeriveKey = true } <br />+  { NoRestrictions = true }  | 
 | MAC Key (AS2805)  | TR31\_M0\_ISO\_16609\_MAC\_KEY |  +   TDES\_2KEY  <br />+   TDES\_3KEY    |  +  { Generate = true }  <br />+  { Generate = true, Verify = true }  <br />+  { Verify = true }   | 
+| MAC Key (DK (ZKA))<br />Used for `ZkaGenerate` and `ZkaVerify` with the `ISO9797_ALGORITHM3` algorithm. | TR31\_11\_ZKA\_MASTER\_KEY |  +  TDES\_2KEY   |  +  { DeriveKey = true }  | 
 
 ## GenerateMacEmvPinChange
 <a name="crypto-ops-validkeys.generatemacemvpinchange"></a>

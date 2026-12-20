@@ -62,6 +62,10 @@ A tenet of proper key management is that keys are appropriately scoped and can o
 + TR31\_V2\_VISA\_PIN\_VERIFICATION\_KEY
   + **Allowed Key Algorithms**: TDES\_2KEY ,TDES\_3KEY ,AES\_128 ,AES\_192 ,AES\_256
   + **Allowed combination of key modes of use**: { Generate = true } ,{ Verify = true } ,{ Generate = true, Verify= true } ,{ NoRestrictions = true }
++ TR31\_11\_ZKA\_MASTER\_KEY
+  + DK (ZKA) key that AWS Payment Cryptography derives session keys from for ZKA data encryption, MAC, and PIN operations. For more information, see [ZKA](advanced.regional.zka.md).
+  + **Allowed Key Algorithms**: TDES\_2KEY.
+  + **Allowed combination of key modes of use**: { DeriveKey = true }.
 
 ## Asymmetric Keys
 <a name="w2aac12c39b9"></a>

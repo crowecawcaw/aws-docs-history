@@ -6,6 +6,8 @@ The following table describes the documentation releases for AWS Payment Cryptog
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [New Feature - ZKA](doc-history.md) | Support for DK (ZKA) keys and ZKA session key derivation for data encryption, MAC, and PIN translation operations.  | December 17, 2026 | 
+| [New Feature - Stored PIN block verification](doc-history.md) | You can now use `VerifyPinData` to validate a cardholder-provided PIN against a previously stored encrypted PIN block.  | December 17, 2026 | 
 | [Asymmetric key support for Multi-Region key replication](doc-history.md) | Multi-Region key replication now supports asymmetric Payment Cryptography keys such as RSA and ECC, in addition to symmetric keys.  | July 27, 2026 | 
 | [New Feature - AS2805](doc-history.md) | Support for algorithms and flows to support AS2805 regional support  | December 17, 2025 | 
 | [New Feature - Multi-Region key replication](doc-history.md) | With Multi-Region key replication, you can replicate your AWS Payment Cryptography keys to multiple AWS Regions.  | September 10, 2025 | 

@@ -150,7 +150,7 @@ The following is an example of a VPC endpoint policy for AWS Payment Cryptograph
          "Principal": {"AWS": "{{arn:aws:iam::111122223333:user/ExampleUser}}"},
          "Effect":"Allow",
          "Action": [ 
-             "payment-cryptography:Decrypt",
+             "payment-cryptography:DecryptData",
              "payment-cryptography:GetKey",  
              "payment-cryptography:ListAliases", 
              "payment-cryptography:ListKeys",

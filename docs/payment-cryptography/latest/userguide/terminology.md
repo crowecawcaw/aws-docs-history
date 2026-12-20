@@ -33,6 +33,9 @@ An secure messaging confidentiality (SMC) key is used as part of EMV to encrypt 
 **CVK**  
 A card verification key (CVK) is a key used for generating CVV, CVV2 and similar values using a defined algorithm as well as validating an input. It is denoted as a *TR31\_C0\_CARD\_VERIFICATION\_KEY*. 
 
+**DK (ZKA)**  
+A DK (ZKA) key is the key that the German [ZKA](#terms.zka) scheme derives session keys from. In this name, DK refers to Die Deutsche Kreditwirtschaft, the organization that maintains the scheme. AWS Payment Cryptography uses it to derive session keys for data encryption, MAC, and PIN translation operations, and never uses it directly. It is denoted as a *TR31\_11\_ZKA\_MASTER\_KEY*. For more information, see [ZKA](advanced.regional.zka.md).
+
 **IMK**  
 An issuer master key (IMK) is a master key used as part of EMV chip card personalization. Typically there will be 3 IMKs - one each for AC (cryptogram), SMI (script master key for integrity/signature), and SMC (script master key for confidentiality/encryption) keys. 
 
@@ -122,7 +125,8 @@ A Key Serial Number (KSN) is a value used as an input to DUKPT encryption/decryp
 A Primary Account Number (PAN) is a unique identifier for an account such as a credit or debit card. Typically 13-19 digits in length. The first 6-8 digits identifies the network and the issuing bank. 
 
 **PIN Block**  
-A block of data containing a PIN during processing or transmission as well as other data elements. PIN block formats standardize the content of the PIN block and how it can be processed to retrieve the PIN. Most PIN block are composed of the PIN, the PIN length, and frequently contain part or all of the PAN. AWS Payment Cryptography supports ISO 9564-1 formats 0, 1, 3 and 4. Format 4 is required for AES keys. When verifying or translating PINs, there is a need to specify the PIN block of the incoming or outgoing data. 
+A block of data containing a PIN during processing or transmission as well as other data elements. PIN block formats standardize the content of the PIN block and how it can be processed to retrieve the PIN. Most PIN block are composed of the PIN, the PIN length, and frequently contain part or all of the PAN. AWS Payment Cryptography supports ISO 9564-1 formats 0, 1, 3 and 4. Format 4 is required for AES keys. When verifying or translating PINs, there is a need to specify the PIN block of the incoming or outgoing data.   
+For the PAN field of format 0 and 3 PIN blocks, AWS Payment Cryptography assumes that a PAN of exactly 12 digits does not include a check digit, and uses all 12 digits. Format 4 uses the full PAN.
 
 **POI**  
 Point of Interaction (POI), also frequently used anonymously with Point of Sale (POS), is the hardware device that the cardholder interacts with to present their payment credential. An example of a POI is the physical terminal in a merchant location. For the list of certified PCI PTS POI terminals, see the [PCI website](https://www.pcisecuritystandards.org/). 
@@ -154,3 +158,6 @@ TR-34 is an implementation of ANSI X9.24-2 that described a protocol to securely
 
 **X9.143**  
 X9.143 is a key block format that is defined by the American National Standards Institute (ANSI) to support securing a key and key attributes in the same data structure. The key block format defines a set of key attributes that are tied to the key so that they are held together. AWS Payment Cryptography uses X9.143 standardized terms whenever possible to ensure proper key separation and key purpose. X9.143 replaces the earlier [TR-31](#terms.tr31) proposal although in most cases they are backwards and forward compatible and the terms are often used interchangeably. 
+
+**ZKA**  
+ZKA (Zentraler Kreditausschuss) is a German banking security scheme for card payments. Die Deutsche Kreditwirtschaft (DK), known in English as the German Banking Industry Committee (GBIC), maintains the scheme. ZKA is based on TDES and derives a session key for each operation from a [DK (ZKA)](#terms.dkzka) key and a random value that the two parties exchange.
