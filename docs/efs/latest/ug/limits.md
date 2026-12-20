@@ -101,9 +101,10 @@ The following table lists the general resource quotas that cannot be changed.
 | Number of connections for each file system | 25,000 | 
 | Number of mount targets for each file system in an Availability Zone | 1 | 
 | Number of mount targets for each virtual private cloud (VPC) | 1,400 | 
-| Number of security groups for each mount target | 5 | 
 | Number of tags for each file system | 50 | 
 | Number of VPCs for each file system | 1 | 
+
+Amazon EFS doesn't limit the number of security groups for each mount target. The Amazon Virtual Private Cloud (Amazon VPC) quota **Security groups per network interface** (L-2AFB9258) applies, because each mount target uses a network interface in your AWS account. To use more security groups, [request an increase](https://docs.aws.amazon.com/servicequotas/latest/userguide/request-quota-increase.html) to this quota in Service Quotas. For the default and maximum values, see [Security groups](https://docs.aws.amazon.com/vpc/latest/userguide/amazon-vpc-limits.html#vpc-limits-security-groups) in the *Amazon VPC User Guide*. To mount the file system from applications that run outside its VPC, you can also use EFS Endpoints, which work without mount targets or security groups. For more information, see [Configuring your network](efs-networking.md).
 
 **Note**  
 Clients can also connect to mount targets that are in an account or VPC that is different from that of the file system. For more information, see [Mounting EFS file systems from another AWS account or VPC](manage-fs-access-vpc-peering.md).
