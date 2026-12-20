@@ -15,13 +15,13 @@ You can attach `CloudWatchOmniSpaceAccessPolicy` to your users, groups, and role
 <a name="CloudWatchOmniSpaceAccessPolicy-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: September 22, 2026, 01:47 UTC 
-+ **Edited time:** November 25, 2026, 19:47 UTC
++ **Edited time:** December 11, 2026, 23:27 UTC
 + **ARN**: `arn:aws:iam::aws:policy/CloudWatchOmniSpaceAccessPolicy`
 
 ## Policy version
 <a name="CloudWatchOmniSpaceAccessPolicy-version"></a>
 
-**Policy version:** v6 (default)
+**Policy version:** v8 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -908,6 +908,35 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
+      "Sid" : "KmsDecryptForIdentityCenterCMK",
+      "Effect" : "Allow",
+      "Action" : "kms:Decrypt",
+      "Resource" : "arn:aws:kms:*:*:key/*",
+      "Condition" : {
+        "ForAnyValue:StringEquals" : {
+          "kms:EncryptionContextKeys" : [
+            "aws:sso:instance-arn"
+          ]
+        },
+        "StringLike" : {
+          "kms:ViaService" : "sso.*.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid" : "IdentityCenterRegionValidation",
+      "Effect" : "Allow",
+      "Action" : "sso:ListRegions",
+      "Resource" : "arn:aws:sso:::instance/*",
+      "Condition" : {
+        "ForAnyValue:StringEquals" : {
+          "aws:CalledVia" : [
+            "cloudwatch.amazonaws.com"
+          ]
+        }
+      }
+    },
+    {
       "Sid" : "SnsTopicDiscoveryForAlerts",
       "Effect" : "Allow",
       "Action" : "sns:ListTopics",
@@ -925,10 +954,8 @@ The policy's default version is the version that defines the permissions for the
         "ArnLike" : {
           "iam:RoleTemplateARN" : "arn:aws:iam::aws:role-template/cloudwatch.amazonaws.com/CloudWatchExternalAgentIntegrationRoleTemplate:*"
         },
-        "ForAnyValue:StringEquals" : {
-          "aws:CalledVia" : "cloudwatch.amazonaws.com"
-        },
         "StringEquals" : {
+          "aws:CalledViaLast" : "cloudwatch.amazonaws.com",
           "aws:ResourceAccount" : "${aws:PrincipalAccount}"
         }
       }
@@ -939,8 +966,8 @@ The policy's default version is the version that defines the permissions for the
       "Action" : "iam:GetRoleTemplateVersion",
       "Resource" : "arn:aws:iam::aws:role-template/cloudwatch.amazonaws.com/CloudWatchExternalAgentIntegrationRoleTemplate:*",
       "Condition" : {
-        "ForAnyValue:StringEquals" : {
-          "aws:CalledVia" : "cloudwatch.amazonaws.com"
+        "StringEquals" : {
+          "aws:CalledViaLast" : "cloudwatch.amazonaws.com"
         }
       }
     },
@@ -953,10 +980,8 @@ The policy's default version is the version that defines the permissions for the
         "ArnLike" : {
           "iam:RoleTemplateARN" : "arn:aws:iam::aws:role-template/cloudwatch.amazonaws.com/CloudWatchOmniDevOpsAgentInvestigationAccessRoleTemplate:*"
         },
-        "ForAnyValue:StringEquals" : {
-          "aws:CalledVia" : "cloudwatch.amazonaws.com"
-        },
         "StringEquals" : {
+          "aws:CalledViaLast" : "cloudwatch.amazonaws.com",
           "aws:ResourceAccount" : "${aws:PrincipalAccount}"
         }
       }
@@ -973,10 +998,8 @@ The policy's default version is the version that defines the permissions for the
         "ArnLike" : {
           "iam:RoleTemplateARN" : "arn:aws:iam::aws:role-template/cloudwatch.amazonaws.com/CloudWatchOmniDevOpsAgentInvestigationAccessRoleTemplate:*"
         },
-        "ForAnyValue:StringEquals" : {
-          "aws:CalledVia" : "cloudwatch.amazonaws.com"
-        },
         "StringEquals" : {
+          "aws:CalledViaLast" : "cloudwatch.amazonaws.com",
           "aws:ResourceAccount" : "${aws:PrincipalAccount}"
         }
       }
@@ -987,8 +1010,8 @@ The policy's default version is the version that defines the permissions for the
       "Action" : "iam:GetRoleTemplateVersion",
       "Resource" : "arn:aws:iam::aws:role-template/cloudwatch.amazonaws.com/CloudWatchOmniDevOpsAgentInvestigationAccessRoleTemplate:*",
       "Condition" : {
-        "ForAnyValue:StringEquals" : {
-          "aws:CalledVia" : "cloudwatch.amazonaws.com"
+        "StringEquals" : {
+          "aws:CalledViaLast" : "cloudwatch.amazonaws.com"
         }
       }
     },

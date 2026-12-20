@@ -15,13 +15,13 @@ You can attach `SageMakerStudioAdminIAMPermissiveExecutionPolicy` to your users,
 <a name="SageMakerStudioAdminIAMPermissiveExecutionPolicy-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: August 18, 2025, 17:19 UTC 
-+ **Edited time:** November 17, 2026, 18:07 UTC
++ **Edited time:** December 16, 2026, 22:32 UTC
 + **ARN**: `arn:aws:iam::aws:policy/SageMakerStudioAdminIAMPermissiveExecutionPolicy`
 
 ## Policy version
 <a name="SageMakerStudioAdminIAMPermissiveExecutionPolicy-version"></a>
 
-**Policy version:** v27 (default)
+**Policy version:** v28 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -690,6 +690,19 @@ The policy's default version is the version that defines the permissions for the
         },
         "StringLike" : {
           "kms:ViaService" : "glue.*.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid" : "AthenaKms",
+      "Effect" : "Allow",
+      "Action" : [
+        "kms:GenerateDataKey"
+      ],
+      "Resource" : "*",
+      "Condition" : {
+        "StringLike" : {
+          "kms:ViaService" : "athena.*.amazonaws.com"
         }
       }
     },

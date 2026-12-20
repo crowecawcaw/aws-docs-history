@@ -15,13 +15,13 @@ You can attach `AIDevOpsOperatorAppAccessPolicy` to your users, groups, and role
 <a name="AIDevOpsOperatorAppAccessPolicy-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: March 26, 2026, 03:42 UTC 
-+ **Edited time:** November 11, 2026, 18:07 UTC
++ **Edited time:** December 10, 2026, 19:17 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AIDevOpsOperatorAppAccessPolicy`
 
 ## Policy version
 <a name="AIDevOpsOperatorAppAccessPolicy-version"></a>
 
-**Policy version:** v13 (default)
+**Policy version:** v14 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -133,7 +133,10 @@ The policy's default version is the version that defines the permissions for the
         "support:DescribeCases",
         "support:DescribeServices",
         "support:InitiateChatForCase",
-        "support:DescribeSupportLevel"
+        "support:DescribeSupportLevel",
+        "support:CreateCase",
+        "support:AddCommunicationToCase",
+        "support:DescribeSupportedLanguages"
       ],
       "Resource" : "*",
       "Condition" : {

@@ -15,13 +15,13 @@ You can attach `ElasticLoadBalancingFullAccess` to your users, groups, and roles
 <a name="ElasticLoadBalancingFullAccess-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: September 20, 2018, 20:42 UTC 
-+ **Edited time:** October 09, 2026, 19:27 UTC
++ **Edited time:** December 10, 2026, 19:17 UTC
 + **ARN**: `arn:aws:iam::aws:policy/ElasticLoadBalancingFullAccess`
 
 ## Policy version
 <a name="ElasticLoadBalancingFullAccess-version"></a>
 
-**Policy version:** v10 (default)
+**Policy version:** v11 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -83,6 +83,11 @@ The policy's default version is the version that defines the permissions for the
         "arc-zonal-shift:ListZonalShifts"
       ],
       "Resource" : "*"
+    },
+    {
+      "Effect" : "Allow",
+      "Action" : "secretsmanager:CreateSecret",
+      "Resource" : "arn:aws:secretsmanager:*:*:secret:elasticloadbalancing-nlb!*"
     }
   ]
 }

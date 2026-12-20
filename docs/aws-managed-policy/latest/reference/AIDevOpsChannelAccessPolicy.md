@@ -15,13 +15,13 @@ You can attach `AIDevOpsChannelAccessPolicy` to your users, groups, and roles.
 <a name="AIDevOpsChannelAccessPolicy-details"></a>
 + **Type**: Service role policy 
 + **Creation time**: August 26, 2026, 21:07 UTC 
-+ **Edited time:** October 26, 2026, 22:17 UTC
++ **Edited time:** December 15, 2026, 21:17 UTC
 + **ARN**: `arn:aws:iam::aws:policy/service-role/AIDevOpsChannelAccessPolicy`
 
 ## Policy version
 <a name="AIDevOpsChannelAccessPolicy-version"></a>
 
-**Policy version:** v2 (default)
+**Policy version:** v3 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -76,7 +76,8 @@ The policy's default version is the version that defines the permissions for the
         "aidevops:ListExecutions",
         "aidevops:ListJournalRecords",
         "aidevops:GetAssociation",
-        "aidevops:ListAssociations"
+        "aidevops:ListAssociations",
+        "aidevops:GetAgentSpace"
       ],
       "Resource" : [
         "arn:aws:aidevops:*:*:agentspace/${aws:PrincipalTag/AgentSpaceId}",
@@ -85,6 +86,24 @@ The policy's default version is the version that defines the permissions for the
       "Condition" : {
         "StringEquals" : {
           "aws:ResourceAccount" : "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid" : "AllowSupportCaseActions",
+      "Effect" : "Allow",
+      "Action" : [
+        "support:CreateCase",
+        "support:DescribeCases",
+        "support:DescribeSupportedLanguages"
+      ],
+      "Resource" : "*",
+      "Condition" : {
+        "StringEquals" : {
+          "aws:ResourceAccount" : "${aws:PrincipalAccount}"
+        },
+        "Null" : {
+          "aws:PrincipalTag/AgentSpaceId" : "false"
         }
       }
     }

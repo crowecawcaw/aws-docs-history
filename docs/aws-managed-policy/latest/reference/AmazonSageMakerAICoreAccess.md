@@ -15,13 +15,13 @@ You can attach `AmazonSageMakerAICoreAccess` to your users, groups, and roles.
 <a name="AmazonSageMakerAICoreAccess-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: November 29, 2026, 19:07 UTC 
-+ **Edited time:** November 29, 2026, 19:07 UTC
++ **Edited time:** December 18, 2026, 23:54 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AmazonSageMakerAICoreAccess`
 
 ## Policy version
 <a name="AmazonSageMakerAICoreAccess-version"></a>
 
-**Policy version:** v1 (default)
+**Policy version:** v2 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -331,7 +331,8 @@ The policy's default version is the version that defines the permissions for the
         "glue:GetGlossaryTerm",
         "glue:ListGlossaryTerms",
         "glue:GetFormType",
-        "glue:ListFormTypes"
+        "glue:ListFormTypes",
+        "aws-catalog:GetCatalogDiscovery"
       ],
       "Resource" : "*",
       "Condition" : {
@@ -557,6 +558,20 @@ The policy's default version is the version that defines the permissions for the
       "Condition" : {
         "StringEquals" : {
           "aws:ResourceAccount" : "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid" : "BedrockMarketplace",
+      "Effect" : "Allow",
+      "Action" : [
+        "aws-marketplace:Subscribe",
+        "aws-marketplace:ViewSubscriptions"
+      ],
+      "Resource" : "*",
+      "Condition" : {
+        "StringEquals" : {
+          "aws:CalledViaLast" : "bedrock.amazonaws.com"
         }
       }
     }

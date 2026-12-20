@@ -15,13 +15,13 @@ You can attach `AWSElasticDisasterRecoveryConsoleFullAccess_v2` to your users, g
 <a name="AWSElasticDisasterRecoveryConsoleFullAccess_v2-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: November 27, 2023, 13:35 UTC 
-+ **Edited time:** June 18, 2026, 22:57 UTC
++ **Edited time:** December 18, 2026, 20:28 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AWSElasticDisasterRecoveryConsoleFullAccess_v2`
 
 ## Policy version
 <a name="AWSElasticDisasterRecoveryConsoleFullAccess_v2-version"></a>
 
-**Policy version:** v10 (default)
+**Policy version:** v11 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -477,6 +477,7 @@ The policy's default version is the version that defines the permissions for the
       ],
       "Resource" : [
         "arn:aws:ssm:*:*:automation-definition/AWS-CreateImage:$DEFAULT",
+        "arn:aws:ssm:*:*:document/AWS-CreateImage",
         "arn:aws:ssm:*:*:document/AWSMigration-ValidateNetworkConnectivity",
         "arn:aws:ssm:*:*:document/AWSMigration-VerifyMountedVolumes",
         "arn:aws:ssm:*:*:document/AWSMigration-ValidateHttpResponse",

@@ -15,13 +15,13 @@ You can attach `AmazonLaunchWizardFullAccessV2` to your users, groups, and roles
 <a name="AmazonLaunchWizardFullAccessV2-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: September 01, 2023, 17:14 UTC 
-+ **Edited time:** November 23, 2026, 20:37 UTC
++ **Edited time:** December 15, 2026, 18:07 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AmazonLaunchWizardFullAccessV2`
 
 ## Policy version
 <a name="AmazonLaunchWizardFullAccessV2-version"></a>
 
-**Policy version:** v4 (default)
+**Policy version:** v5 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -563,11 +563,25 @@ The policy's default version is the version that defines the permissions for the
       "Sid" : "SsmActions7",
       "Effect" : "Allow",
       "Action" : [
-        "ssm:CreateAssociation",
-        "ssm:DeleteAssociation"
+        "ssm:CreateAssociation"
       ],
       "Resource" : [
         "arn:aws:ssm:*:*:document/AWS-ConfigureAWSPackage",
+        "arn:aws:ssm:*:*:association/*"
+      ],
+      "Condition" : {
+        "ForAnyValue:StringEquals" : {
+          "aws:CalledVia" : "launchwizard.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid" : "SsmActions7b",
+      "Effect" : "Allow",
+      "Action" : [
+        "ssm:DeleteAssociation"
+      ],
+      "Resource" : [
         "arn:aws:ssm:*:*:association/*"
       ],
       "Condition" : {

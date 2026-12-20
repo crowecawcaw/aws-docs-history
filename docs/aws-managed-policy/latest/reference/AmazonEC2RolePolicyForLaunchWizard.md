@@ -15,13 +15,13 @@ You can attach `AmazonEC2RolePolicyForLaunchWizard` to your users, groups, and r
 <a name="AmazonEC2RolePolicyForLaunchWizard-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: November 13, 2019, 08:05 UTC 
-+ **Edited time:** August 18, 2026, 19:27 UTC
++ **Edited time:** December 17, 2026, 23:14 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AmazonEC2RolePolicyForLaunchWizard`
 
 ## Policy version
 <a name="AmazonEC2RolePolicyForLaunchWizard-version"></a>
 
-**Policy version:** v12 (default)
+**Policy version:** v13 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -206,7 +206,8 @@ The policy's default version is the version that defines the permissions for the
       ],
       "Resource" : [
         "arn:aws:ssm:*:*:document/AWSSAP-InstallBackint",
-        "arn:aws:ssm:*:*:document/AWSSAP-InstallBackintForAWSBackup"
+        "arn:aws:ssm:*:*:document/AWSSAP-InstallBackintForAWSBackup",
+        "arn:aws:ssm:*:*:document/AWS-ConfigureAWSPackage"
       ]
     },
     {

@@ -15,13 +15,13 @@ You can attach `AWSMarketplaceDiscoveryFullAccess` to your users, groups, and ro
 <a name="AWSMarketplaceDiscoveryFullAccess-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: May 07, 2026, 17:12 UTC 
-+ **Edited time:** December 04, 2026, 18:27 UTC
++ **Edited time:** December 15, 2026, 21:07 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AWSMarketplaceDiscoveryFullAccess`
 
 ## Policy version
 <a name="AWSMarketplaceDiscoveryFullAccess-version"></a>
 
-**Policy version:** v2 (default)
+**Policy version:** v3 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -44,14 +44,17 @@ The policy's default version is the version that defines the permissions for the
         "aws-marketplace:ListFulfillmentOptions",
         "aws-marketplace:SearchListings",
         "aws-marketplace:SearchFacets",
-        "aws-marketplace:ListListingAttributes"
+        "aws-marketplace:ListListingAttributes",
+        "aws-marketplace:GetPrincipalOffer",
+        "aws-marketplace:GetPrincipalOfferTerms"
       ],
       "Resource" : [
         "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/product/*",
         "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/listing/*",
         "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/offer/*",
         "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/offerSet/*",
-        "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/purchaseOption/*"
+        "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/purchaseOption/*",
+        "arn:aws:aws-marketplace:::catalog/AWSMarketplace*/principalOffer/*"
       ]
     }
   ]

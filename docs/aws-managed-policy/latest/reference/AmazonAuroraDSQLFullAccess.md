@@ -15,13 +15,13 @@ You can attach `AmazonAuroraDSQLFullAccess` to your users, groups, and roles.
 <a name="AmazonAuroraDSQLFullAccess-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: December 03, 2024, 15:36 UTC 
-+ **Edited time:** November 18, 2026, 17:57 UTC
++ **Edited time:** December 10, 2026, 23:47 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AmazonAuroraDSQLFullAccess`
 
 ## Policy version
 <a name="AmazonAuroraDSQLFullAccess-version"></a>
 
-**Policy version:** v17 (default)
+**Policy version:** v18 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -66,7 +66,9 @@ The policy's default version is the version that defines the permissions for the
         "dsql:GetStream",
         "dsql:ListStreams",
         "dsql:UpdateStream",
-        "dsql:AllowVendedLogDeliveryForResource"
+        "dsql:AllowVendedLogDeliveryForResource",
+        "dsql:CreateClusterFromSource",
+        "dsql:UpdateClusterRecoveryConfiguration"
       ],
       "Resource" : "*"
     },

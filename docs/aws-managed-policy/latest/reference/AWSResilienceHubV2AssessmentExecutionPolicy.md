@@ -15,13 +15,13 @@ You can attach `AWSResilienceHubV2AssessmentExecutionPolicy` to your users, grou
 <a name="AWSResilienceHubV2AssessmentExecutionPolicy-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: June 17, 2026, 22:57 UTC 
-+ **Edited time:** June 17, 2026, 22:57 UTC
++ **Edited time:** December 10, 2026, 19:27 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AWSResilienceHubV2AssessmentExecutionPolicy`
 
 ## Policy version
 <a name="AWSResilienceHubV2AssessmentExecutionPolicy-version"></a>
 
-**Policy version:** v1 (default)
+**Policy version:** v2 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -96,6 +96,7 @@ The policy's default version is the version that defines the permissions for the
         "ec2:DescribeImages",
         "ec2:DescribeInstances",
         "ec2:DescribeInstanceAttribute",
+        "ec2:DescribeInstanceCreditSpecifications",
         "ec2:DescribeInternetGateways",
         "ec2:DescribeKeyPairs",
         "ec2:DescribeLaunchTemplates",

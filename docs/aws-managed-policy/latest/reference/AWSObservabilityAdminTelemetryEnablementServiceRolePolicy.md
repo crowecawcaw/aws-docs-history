@@ -15,13 +15,13 @@ This policy is attached to a service-linked role that allows the service to perf
 <a name="AWSObservabilityAdminTelemetryEnablementServiceRolePolicy-details"></a>
 + **Type**: Service-linked role policy 
 + **Creation time**: August 01, 2025, 18:04 UTC 
-+ **Edited time:** November 19, 2026, 22:07 UTC
++ **Edited time:** December 14, 2026, 19:07 UTC
 + **ARN**: `arn:aws:iam::aws:policy/aws-service-role/AWSObservabilityAdminTelemetryEnablementServiceRolePolicy`
 
 ## Policy version
 <a name="AWSObservabilityAdminTelemetryEnablementServiceRolePolicy-version"></a>
 
-**Policy version:** v18 (default)
+**Policy version:** v19 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -510,7 +510,7 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
-      "Sid" : "ReadOperationsForServiceLinkedRecorder",
+      "Sid" : "ReadOperationsForConfigurationRecorders",
       "Effect" : "Allow",
       "Action" : [
         "config:DescribeConfigurationRecorders"
@@ -520,10 +520,22 @@ The policy's default version is the version that defines the permissions for the
       ],
       "Condition" : {
         "StringEquals" : {
-          "aws:ResourceAccount" : "${aws:PrincipalAccount}",
-          "config:ConfigurationRecorderServicePrincipal" : [
-            "telemetry-enablement.observabilityadmin.amazonaws.com"
-          ]
+          "aws:ResourceAccount" : "${aws:PrincipalAccount}"
+        }
+      }
+    },
+    {
+      "Sid" : "TelemetryOperationsForConfigurationRecorderLogs",
+      "Effect" : "Allow",
+      "Action" : [
+        "config:AllowVendedLogDeliveryForResource"
+      ],
+      "Resource" : [
+        "arn:aws:config:*:*:configuration-recorder/*"
+      ],
+      "Condition" : {
+        "StringEquals" : {
+          "aws:ResourceAccount" : "${aws:PrincipalAccount}"
         }
       }
     },

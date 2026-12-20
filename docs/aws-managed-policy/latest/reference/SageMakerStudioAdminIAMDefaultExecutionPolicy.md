@@ -15,13 +15,13 @@ You can attach `SageMakerStudioAdminIAMDefaultExecutionPolicy` to your users, gr
 <a name="SageMakerStudioAdminIAMDefaultExecutionPolicy-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: August 18, 2025, 17:19 UTC 
-+ **Edited time:** November 17, 2026, 21:17 UTC
++ **Edited time:** December 16, 2026, 22:15 UTC
 + **ARN**: `arn:aws:iam::aws:policy/SageMakerStudioAdminIAMDefaultExecutionPolicy`
 
 ## Policy version
 <a name="SageMakerStudioAdminIAMDefaultExecutionPolicy-version"></a>
 
-**Policy version:** v30 (default)
+**Policy version:** v31 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -589,7 +589,8 @@ The policy's default version is the version that defines the permissions for the
         "redshift:GetClusterCredentialsWithIAM",
         "redshift:AuthorizeDataShare",
         "redshift:AssociateDataShareConsumer",
-        "redshift-serverless:GetCredentials"
+        "redshift-serverless:GetCredentials",
+        "redshift-serverless:GetExpressConfiguration"
       ],
       "Resource" : "*"
     },
@@ -626,6 +627,7 @@ The policy's default version is the version that defines the permissions for the
       "Action" : [
         "airflow-serverless:List*",
         "airflow-serverless:Get*",
+        "airflow-serverless:CreateAirflowUiUrl",
         "airflow-serverless:CreateWorkflow",
         "airflow-serverless:UpdateWorkflow",
         "airflow-serverless:DeleteWorkflow",
@@ -909,6 +911,19 @@ The policy's default version is the version that defines the permissions for the
         },
         "StringLike" : {
           "kms:ViaService" : "glue.*.amazonaws.com"
+        }
+      }
+    },
+    {
+      "Sid" : "AthenaKms",
+      "Effect" : "Allow",
+      "Action" : [
+        "kms:GenerateDataKey"
+      ],
+      "Resource" : "*",
+      "Condition" : {
+        "StringLike" : {
+          "kms:ViaService" : "athena.*.amazonaws.com"
         }
       }
     },

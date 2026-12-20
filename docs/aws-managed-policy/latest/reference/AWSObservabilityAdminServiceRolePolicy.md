@@ -15,13 +15,13 @@ This policy is attached to a service-linked role that allows the service to perf
 <a name="AWSObservabilityAdminServiceRolePolicy-details"></a>
 + **Type**: Service-linked role policy 
 + **Creation time**: November 27, 2024, 19:36 UTC 
-+ **Edited time:** July 14, 2026, 22:42 UTC
++ **Edited time:** December 10, 2026, 22:27 UTC
 + **ARN**: `arn:aws:iam::aws:policy/aws-service-role/AWSObservabilityAdminServiceRolePolicy`
 
 ## Policy version
 <a name="AWSObservabilityAdminServiceRolePolicy-version"></a>
 
-**Policy version:** v2 (default)
+**Policy version:** v3 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -93,7 +93,8 @@ The policy's default version is the version that defines the permissions for the
       "Condition" : {
         "StringEquals" : {
           "iam:PassedToService" : [
-            "config.amazonaws.com"
+            "config.amazonaws.com",
+            "config.amazonaws.com.cn"
           ]
         }
       }

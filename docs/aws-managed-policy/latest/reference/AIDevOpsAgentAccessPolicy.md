@@ -15,13 +15,13 @@ You can attach `AIDevOpsAgentAccessPolicy` to your users, groups, and roles.
 <a name="AIDevOpsAgentAccessPolicy-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: March 26, 2026, 03:42 UTC 
-+ **Edited time:** November 30, 2026, 20:27 UTC
++ **Edited time:** December 17, 2026, 18:07 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AIDevOpsAgentAccessPolicy`
 
 ## Policy version
 <a name="AIDevOpsAgentAccessPolicy-version"></a>
 
-**Policy version:** v17 (default)
+**Policy version:** v19 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -308,6 +308,7 @@ The policy's default version is the version that defines the permissions for the
         "connect:GetMetricDataV2",
         "connect:GetTaskTemplate",
         "connect:List*",
+        "controltower:ListLandingZones",
         "cur:Describe*",
         "cur:Get*",
         "databrew:Describe*",
@@ -702,14 +703,19 @@ The policy's default version is the version that defines the permissions for the
         "network-firewall:Describe*",
         "network-firewall:List*",
         "networkflowmonitor:GetMonitor",
+        "networkflowmonitor:GetMonitorScopeSuggestions",
+        "networkflowmonitor:GetPerformanceMonitor",
         "networkflowmonitor:GetQueryResultsMonitorTopContributors",
+        "networkflowmonitor:GetQueryResultsPerformanceMonitor",
         "networkflowmonitor:GetQueryResultsWorkloadInsightsTopContributors",
         "networkflowmonitor:GetQueryResultsWorkloadInsightsTopContributorsData",
         "networkflowmonitor:GetQueryStatusMonitorTopContributors",
+        "networkflowmonitor:GetQueryStatusPerformanceMonitor",
         "networkflowmonitor:GetQueryStatusWorkloadInsightsTopContributors",
         "networkflowmonitor:GetQueryStatusWorkloadInsightsTopContributorsData",
         "networkflowmonitor:GetScope",
         "networkflowmonitor:ListMonitors",
+        "networkflowmonitor:ListPerformanceMonitors",
         "networkflowmonitor:ListScopes",
         "networkflowmonitor:ListTagsForResource",
         "networkmanager:Describe*",

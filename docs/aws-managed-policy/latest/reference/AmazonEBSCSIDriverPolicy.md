@@ -15,13 +15,13 @@ You can attach `AmazonEBSCSIDriverPolicy` to your users, groups, and roles.
 <a name="AmazonEBSCSIDriverPolicy-details"></a>
 + **Type**: Service role policy 
 + **Creation time**: April 04, 2022, 17:24 UTC 
-+ **Edited time:** May 13, 2026, 17:42 UTC
++ **Edited time:** December 17, 2026, 19:20 UTC
 + **ARN**: `arn:aws:iam::aws:policy/service-role/AmazonEBSCSIDriverPolicy`
 
 ## Policy version
 <a name="AmazonEBSCSIDriverPolicy-version"></a>
 
-**Policy version:** v15 (default)
+**Policy version:** v16 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -42,7 +42,8 @@ The policy's default version is the version that defines the permissions for the
         "ec2:DescribeTags",
         "ec2:DescribeVolumes",
         "ec2:DescribeVolumesModifications",
-        "ec2:DescribeVolumeStatus"
+        "ec2:DescribeVolumeStatus",
+        "ec2:GetAwsNetworkPerformanceData"
       ],
       "Resource" : "*"
     },
@@ -50,7 +51,8 @@ The policy's default version is the version that defines the permissions for the
       "Effect" : "Allow",
       "Action" : [
         "ec2:CreateSnapshot",
-        "ec2:ModifyVolume"
+        "ec2:ModifyVolume",
+        "ec2:FailoverVolumes"
       ],
       "Resource" : "arn:aws:ec2:*:*:volume/*"
     },
