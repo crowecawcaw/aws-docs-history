@@ -2,7 +2,7 @@
 
 This service is in preview release and is subject to change.
 
-# What leaves your computer
+# Data handling
 
 The following table shows what AWS Greenlight for Agents sends and where it goes.
 
@@ -23,10 +23,15 @@ AWS Greenlight runs no server. Its pages open from files on your computer.
 
 The AWS Greenlight service doesn’t store the tool calls, policies, or tool schema that you send it. It uses them only to answer each check. Like other AWS services, it keeps operational logs, such as request IDs, timestamps, errors, and the name of your S3 bucket, to run and secure the service. Test results are written only to your own S3 bucket.
 
-The placeholder for free text stops text that someone typed into a tool call from steering your coding agent. It isn’t a privacy filter. Card numbers, government IDs, phone numbers, email addresses, and access key IDs in your agent’s tool calls are shown as recorded, so your coding agent’s model provider sees them. If they must not leave your computer, remove them from your agent’s tool calls first. The recorded calls saved in the project’s `.greenlight` folder aren’t masked, and your coding agent can open them.
+The placeholder for free text stops text that someone typed into a tool call from steering your coding agent. It isn’t a privacy filter. Card numbers, government IDs, phone numbers, email addresses, and access key IDs in your agent’s tool calls are shown as recorded, so your coding agent’s model provider sees them.
+
+**Important**  
+If these values must not leave your computer, remove them from your agent’s tool calls first.
+
+The recorded calls saved in the project’s `.greenlight` folder aren’t masked, and your coding agent can open them.
 
 The permissions and network checks show names from your account, such as role, policy, and statement names, as AWS returns them. They aren’t masked, so your coding agent’s model provider sees them. The checks also save them in the project’s `.greenlight/access-analysis/last.json` file.
 
-AWS Greenlight only makes the AWS calls on its list, and only changes your gateway or box, or creates the network check’s queries, when you ask it to. For more detail, see the Security section of the README, at `~/aws-greenlight-for-agents/plugins/greenlight-for-agents/README.md`.
+AWS Greenlight makes only the AWS calls on its list. It changes your gateway or box, or creates the network check’s queries, only at your request. For more detail, see the Security section of the README, at `~/aws-greenlight-for-agents/plugins/greenlight-for-agents/README.md`.
 
 To report a security issue, use [AWS vulnerability reporting](https://aws.amazon.com/security/vulnerability-reporting/).

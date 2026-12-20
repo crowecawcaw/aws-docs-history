@@ -4,230 +4,47 @@ This service is in preview release and is subject to change.
 
 # Add your first policies to an AI agent
 
-In this tutorial, you install AWS Greenlight, give it permissions, and add your first policies to an agent behind an Amazon Bedrock AgentCore gateway or in a Strands Box.
+In this tutorial, you add your first policies to an agent behind an Amazon Bedrock AgentCore gateway or in a Strands Box. AWS Greenlight works in six steps, and this tutorial follows them: **Agent**, **Sources**, **Clarifications**, **Decisions**, **Approval**, and **Enforcement**. For each step, it opens an HTML page in your browser, with the steps shown across the top.
 
- **Time to complete:** About 5 minutes to install. Then AWS Greenlight takes about 10 minutes to build your first proposal, plus the time you spend reviewing it.
+ **Time to complete:** AWS Greenlight takes about 10 minutes to build your first proposal, plus the time you spend reviewing it.
 
  **Cost:** You pay for the AWS resources that you use, such as your gateway, Amazon CloudWatch Logs, and an S3 bucket.
 
 **Topics**
 + [Prerequisites](#getting-started-prerequisites)
-+ [Step 1: Install AWS Greenlight](#getting-started-step1)
-+ [Step 2: Check the install](#getting-started-step2)
-+ [Step 3: Give your AWS profile permissions](#getting-started-step3)
-+ [Step 4: Generate suggested policies for your agent](#getting-started-step4)
-+ [Step 5: Approve the policies](#getting-started-step5)
-+ [Step 6: Turn the policies on](#getting-started-step6)
-+ [What you’ve built](#getting-started-built)
++ [How a session works](#getting-started-workflow)
++ [Step 1: Choose your agent (Agent)](#getting-started-agent)
++ [Step 2: Choose what to learn from (Sources)](#getting-started-sources)
++ [Step 3: Settle what’s unclear (Clarifications)](#getting-started-clarifications)
++ [Step 4: Review the proposal (Decisions)](#getting-started-decisions)
++ [Step 5: Read the report and approve (Approval)](#getting-started-step5)
++ [Step 6: Turn the policies on (Enforcement)](#getting-started-step6)
++ [What you’ve set up](#getting-started-built)
 + [Next steps](#getting-started-next-steps)
 
 ## Prerequisites
 <a name="getting-started-prerequisites"></a>
 
-Before you begin, complete [Setting up AWS Greenlight for Agents](setting-up.md).
+Before you begin this tutorial, complete the steps in [Setting up AWS Greenlight for Agents](setting-up.md). They install AWS Greenlight and the Dogwood CLI, set up your coding agent, and give your AWS profile the permissions that AWS Greenlight needs.
 
-## Step 1: Install AWS Greenlight
-<a name="getting-started-step1"></a>
-
-Run the following command in a terminal.
-
-```bash
-curl -fsSL https://downloads.aws.com/aws-greenlight/plugins/LTS/latest/install.sh | bash
-```
-
-AWS Greenlight for Agents is AWS Content under the [AWS Intellectual Property License](https://aws.amazon.com/legal/aws-ip-license-terms/). The `LICENSE` file in each download has the license text, and `THIRD-PARTY-NOTICES.md` lists the third-party software that it uses.
-
-The installer doesn’t need sudo. It shows you a plan and waits for you to press Return. Then it does the following:
-
-1. Downloads AWS Greenlight, checks it against the SHA-256 checksum published with the release, and unzips it to `~/aws-greenlight-for-agents`.
-
-1. Installs the tools that AWS Greenlight needs, if they’re missing: uv and the AWS CLI. It checks each download against a pinned SHA-256 checksum. The installer doesn’t install Rust or build anything.
-
-1. Checks whether the Dogwood CLI 1.1.0 is installed. If it’s missing, the installer lists it as `[you install]` in the plan. When it finishes, it prints the commands to install it. You run them yourself, as described in [Install the Dogwood CLI](#getting-started-install-dogwood).
-
-1. Checks whether `~/.local/bin` is on your `PATH`. It never changes your shell’s startup files. If the folder isn’t on your `PATH`, its last lines show the line to add, `export PATH="$HOME/.local/bin:$PATH"`, and the file to add it to, such as `~/.zshrc`.
-
-1. Asks about each coding agent that it finds, and installs AWS Greenlight in each one that you choose.
-
-The installer never changes your AWS configuration or credentials, and it passes none of your `AWS_*` variables to the tools that it downloads.
-
-When the installer is done, check its last lines. If they show a line to add to your shell’s startup file, add it. Then open a new terminal window.
-
-### Install the Dogwood CLI
-<a name="getting-started-install-dogwood"></a>
-
-With the Dogwood CLI, AWS Greenlight checks each policy against your agent’s schema and explains it in plain language. The installer doesn’t install the Dogwood CLI, so you install version 1.1.0 yourself. If the Dogwood CLI is missing, the installer prints these same commands when it finishes.
-
-This step needs a C compiler and Rust, which you set up in [Setting up AWS Greenlight for Agents](setting-up.md). To install the Dogwood CLI, complete the following steps.
-
-1. Install Rust 1.97.1, the toolchain that the Dogwood CLI is built with.
-
-   ```bash
-   rustup toolchain install 1.97.1
-   ```
-
-1. Build the Dogwood CLI and install it in `~/policy-builder-deps`. Building takes a few minutes.
-
-   ```bash
-   cargo +1.97.1 install --locked --root ~/policy-builder-deps dogwood-cli@1.1.0
-   ```
-
-   If your `cargo` isn’t rustup’s, such as one from a Linux distribution or Homebrew, leave out `+1.97.1`. To replace a Dogwood CLI that’s already in `~/policy-builder-deps/bin`, add `--force`.
-
-1. (Optional) To run `dogwood` without its full path, run the installer again. It links the Dogwood CLI into `~/.local/bin`. AWS Greenlight finds the Dogwood CLI in `~/policy-builder-deps/bin` without the link.
-
-### Settings for your coding agent
-<a name="getting-started-agent-settings"></a>
-
- **Kiro** – Start Kiro with `kiro-cli chat`. If you’ve set Kiro to use its v2 engine, start it with `kiro-cli chat --v3` instead, because only v3 loads AWS Greenlight. Kiro asks before it runs each command. Don’t start Kiro with `--trust-all-tools` or run `/tools trust-all`, because then it runs AWS Greenlight’s approve and apply commands without asking. To always be asked before those commands, add the following to `~/.kiro/settings/permissions.yaml`.
-
-```yaml
-rules:
-  - capability: shell
-    match:
-      - "*scripts/run project.approval approve*"
-      - "*scripts/run agentcore.deploy apply*"
-      - "*scripts/run strands_box.deploy apply*"
-      - "*scripts/run sample.new_agent deploy*"
-    effect: ask
-```
-
-If you use a custom Kiro agent, turn on installed powers for it. AWS Greenlight installs in Kiro as a power, and a custom agent loads installed powers only when its configuration sets `includePowers` to `true`. Add this field to your agent’s configuration file, `~/.kiro/agents/your-agent.json` for a global agent or `.kiro/agents/your-agent.json` in the project.
-
-```json
-{
-  "name": "your-agent",
-  "includePowers": true
-}
-```
-
-For more information about custom agent configuration, see [Agent configuration reference](https://kiro.dev/docs/custom-agents/configuration-reference/) on the Kiro website.
-
- **Claude Code** – You don’t need to change any settings. Start a new `claude` session. Claude Code asks before it runs each AWS Greenlight script. Approve it, and choose not to be asked again for that command. Claude Code still asks before each command that approves a policy set or changes what’s enforced on your agent. Allow it only if that’s what you chose. Don’t run AWS Greenlight in `dontAsk` or `bypassPermissions` mode.
-
- **Codex** – By default, Codex blocks network access and only lets commands write inside your project. AWS Greenlight needs to call AWS and to write to uv’s cache. To allow this, add the following lines at the top of `~/.codex/config.toml`, before any line that begins with `[`.
-
-```toml
-sandbox_mode = "workspace-write"
-
-[sandbox_workspace_write]
-network_access = true
-writable_roots = ["~/.cache/uv", "~/.aws/login"]
-```
-
-These settings apply to every command in the session, not only the ones that AWS Greenlight runs. They let commands reach the network and replace your cached `aws login` credentials. Don’t list `~/.aws` instead, which would also let commands rewrite your AWS configuration. Only use these settings in a session that you trust with your AWS profile.
-
-With these settings, Codex runs commands without asking, including the ones that approve your policies and turn them on. To be asked first, add the following to `~/.codex/rules/default.rules`. Don’t start Codex with `--yolo` or `--approve-for-me`.
-
-```python
-prefix_rule(
-    pattern = ["sh", "scripts/run", "project.approval", "approve"],
-    decision = "prompt",
-    justification = "AWS Greenlight approves a policy set",
-)
-prefix_rule(
-    pattern = ["sh", "scripts/run", ["agentcore.deploy", "strands_box.deploy"], "apply"],
-    decision = "prompt",
-    justification = "AWS Greenlight changes what is enforced on your target",
-)
-prefix_rule(
-    pattern = ["sh", "scripts/run", "sample.new_agent", "deploy"],
-    decision = "prompt",
-    justification = "AWS Greenlight deploys the refund sample's stack",
-)
-```
-
-Then start a new Codex session.
-
-## Step 2: Check the install
-<a name="getting-started-step2"></a>
-
-Run the following command.
-
-```bash
-~/policy-builder-deps/bin/dogwood --version
-```
-
-The command shows the Dogwood CLI version, `dogwood 1.1.0`. If you ran the installer again after you installed the Dogwood CLI, it linked `dogwood` into `~/.local/bin`, so `dogwood --version` works too when `~/.local/bin` is on your `PATH`.
-
-The installer’s last lines list each coding agent that it installed AWS Greenlight in. To check later, run `claude plugin list` in Claude Code or `codex plugin list` in Codex, and look for `greenlight-for-agents@aws-greenlight`. In Kiro, run `ls ~/.kiro/powers/installed/greenlight-for-agents`.
-
-## Step 3: Give your AWS profile permissions
-<a name="getting-started-step3"></a>
-
-AWS Greenlight signs its AWS calls with your AWS profile. The profile needs two AWS Identity and Access Management (IAM) policies:
-+  **read** lets AWS Greenlight read your gateway and your agent’s logs, run its checks, and create the S3 bucket for test results if you ask it to.
-+  **enforce** lets AWS Greenlight add and remove its policies on your gateway, switch the policy engine’s mode, put the gateway’s Amazon CloudWatch dashboard, and run the network check.
-
-AWS Greenlight prints both policies for you, filled in with your own details. Replace the example values in the following commands, then run the commands for your agent.
-
-For an AgentCore gateway, you need the gateway’s ID and the ARN of its role. To find the ID, run `aws bedrock-agentcore-control list-gateways --profile your-profile`. To find the role, run the following command.
-
-```bash
-aws bedrock-agentcore-control get-gateway --gateway-identifier your-gateway-id --query roleArn --output text --profile your-profile
-```
-
-Then print the policies.
-
-```bash
-cd ~/aws-greenlight-for-agents/plugins/greenlight-for-agents/skills/agent-policies
-sh scripts/run aws.permissions policy --target-type agentcore \
-  --account 111122223333 --region us-east-1 \
-  --gateway-id your-gateway-id \
-  --gateway-role arn:aws:iam::111122223333:role/your-gateway-role > ~/greenlight-policies.json
-```
-
-For a Strands Box, run the following command. Leave out `--logs-bucket` if the box keeps its decision log on your computer.
-
-```bash
-cd ~/aws-greenlight-for-agents/plugins/greenlight-for-agents/skills/agent-policies
-sh scripts/run aws.permissions policy --target-type strands-box \
-  --account 111122223333 --region us-east-1 \
-  --logs-bucket your-logs-bucket > ~/greenlight-policies.json
-```
-
-If you already have an S3 bucket for test results, add `--results-bucket your-bucket-name` to the command. If you leave it out, **read** includes the permission to create one bucket, named `greenlight-results-account-id-region`.
-
-The policies cover every policy engine and log group in the account and Region. The file’s `notes` say so. To narrow them to your gateway’s, add `--policy-engine-id your-policy-engine-id` and `--log-group your-log-group` to the command.
-
-Attach both policies to the IAM role that your profile signs in as. To see which role, run `aws sts get-caller-identity --profile your-profile`.
-
-```bash
-jq .read ~/greenlight-policies.json > ~/greenlight-read.json
-jq .enforce ~/greenlight-policies.json > ~/greenlight-enforce.json
-aws iam put-role-policy --role-name your-role --policy-name greenlight-read \
-  --policy-document file://$HOME/greenlight-read.json --profile your-profile
-aws iam put-role-policy --role-name your-role --policy-name greenlight-enforce \
-  --policy-document file://$HOME/greenlight-enforce.json --profile your-profile
-```
-
-For an IAM user, use `aws iam put-user-policy --user-name your-user` instead. If `jq` isn’t installed, ask your coding agent to split the file.
-
-For a gateway, to run the network check in Step 6, also attach AWS’s managed policy `AmazonVPCNetworkAccessAnalyzerFullAccessPolicy` to the same role.
-
-```bash
-aws iam attach-role-policy --role-name your-role \
-  --policy-arn arn:aws:iam::aws:policy/AmazonVPCNetworkAccessAnalyzerFullAccessPolicy --profile your-profile
-```
-
-In a production account, you can attach **enforce** to a separate role with its own profile instead. The section "Two policies: reading and enforcing" in `~/aws-greenlight-for-agents/plugins/greenlight-for-agents/README.md` explains how. Don’t use an administrator role.
-
-## Step 4: Generate suggested policies for your agent
-<a name="getting-started-step4"></a>
-
-### What happens when you say govern my agent
+## How a session works
 <a name="getting-started-workflow"></a>
 
-AWS Greenlight works in six steps: **Agent**, **Sources**, **Clarifications**, **Decisions**, **Approval**, and **Enforcement**. For each step, it opens an HTML page in your browser, with the steps shown across the top.
-
-You answer its questions in your coding agent. The HTML page shows what’s behind each question, such as the passages from your documents and the recorded calls that a policy would deny. On the Clarifications and Decisions pages, you can also choose your answers in the browser. The page then gives you a reply to copy into your coding agent.
+You answer AWS Greenlight’s questions in your coding agent. The HTML page shows what’s behind each question, such as the passages from your documents and the recorded calls that a policy would deny. On the Clarifications and Decisions pages, you can also choose your answers in the browser. The page then gives you a reply to copy into your coding agent.
 
 Reply with your answers only. If your reply also asks a question, AWS Greenlight answers the question and records none of your answers. Then it asks again.
 
 You can stop at any time. To continue, start your coding agent in the same folder and say `govern my agent` again. It reuses your saved account, agent, and bucket, and asks again what to learn from and how far back to look. To use another profile, say `change`. A folder keeps one agent. To govern another agent, start in a new folder. If you stopped in the middle of building a proposal, it first asks whether to continue it or start over.
 
+## Step 1: Choose your agent (Agent)
+<a name="getting-started-agent"></a>
+
+ Start a session in your coding agent, then tell AWS Greenlight which agent to govern.
+
 ### Start a session
 <a name="getting-started-start"></a>
+
+To start a session:
 
 1. Choose a folder for the project. This can be your agent’s code repository or an empty folder. Use one folder for each agent that you govern. AWS Greenlight saves its work in a `.greenlight` folder there.
 
@@ -239,37 +56,42 @@ You can stop at any time. To continue, start your coding agent in the same folde
    govern my agent
    ```
 
-### Answer the setup questions (Agent and Sources)
+### Choose the agent
 <a name="getting-started-questions"></a>
 
-First, AWS Greenlight asks which agent to govern:
+Respond to each prompt in your coding agent. AWS Greenlight asks which agent to govern:
 +  **Your AWS account.** It lists up to three AWS profiles, in this order: the one this project uses, the one in `AWS_PROFILE`, `default`, then others. If your profile isn’t listed, type its name. It also asks for a Region if your profile doesn’t set one.
 +  **The type of agent.** **AgentCore Gateway**, **Strands Box**, or **No Target**. Choose No Target to write and check policies without deploying them.
 +  **Which gateway or box.** It lists up to four gateways that it can govern. These are gateways that are ready, have a policy engine, and have tools that it can read. If yours isn’t listed, type its name, ID, or ARN. If the folder holds an AgentCore CLI project, its gateway is listed near the top. For a box, it looks for the box’s `box.toml` file in the project folder, or you can give its path. It also asks where the box’s decision log is. For a gateway or a box, it might also ask which AgentCore Runtime runs your agent, for the stack check in Step 6. In an AgentCore CLI project’s folder, it lists the project’s Runtimes. You can also choose **Type its ARN** or **Skip**.
 
-Then it asks what to learn from:
-+  **Your sources.** Past tool calls, documents, or both, and which documents to use.
-+  **How far back to look.** You can type any window from 1 minute to 30 days.
-+  **An S3 bucket for test results.** Choose one of your buckets, or let AWS Greenlight create one.
-
-Each question shows only a few choices. In Kiro and Codex, questions come as numbered lists. Answer with a number. To skip the questions, say what you want in your first message, as in the following example.
+Each question shows only a few choices. In Kiro and Codex, questions come as numbered lists. Answer with a number. To skip the questions in this step and Step 2, say what you want in your first message, as in the following example.
 
 ```
 generate policies for gateway my-gateway in us-west-2 from its logs of the past week and ./docs/refund-procedure.pdf, with profile your-profile
 ```
 
-It then asks only for what you left out. Before it starts, it shows your choices so that you can confirm them.
+It then asks only for what you left out.
 
-### Settle what’s unclear (Clarifications)
+## Step 2: Choose what to learn from (Sources)
+<a name="getting-started-sources"></a>
+
+AWS Greenlight then asks what to learn from:
++  **Your sources.** Past tool calls, documents, or both, and which documents to use.
++  **How far back to look.** You can type any window from 1 minute to 30 days.
++  **An S3 bucket for test results.** Choose one of your buckets, or let AWS Greenlight create one.
+
+Before it starts, it shows your choices so that you can confirm them.
+
+## Step 3: Settle what’s unclear (Clarifications)
 <a name="getting-started-clarifications"></a>
 
 AWS Greenlight lists what’s unclear in your sources on the Clarifications page in your browser, with the passages that each item came from. Most items have a recommended answer. Keep it or choose another. When AWS Greenlight can’t choose, it marks the item **Needs your call**. There are three kinds of item:
 +  **Conflict** – Two sources disagree. For example, one procedure says that an approval must come earlier in the same ticket, and another says within the last 24 hours. You choose which one the policies follow.
 +  **Assumption** – A source is ambiguous, such as "shortly before the reset." AWS Greenlight suggests what it means. Approve the suggestion or give your own.
 +  **The agent’s word** – A rule depends on a value that only the agent supplies, and that no tool call returns. For example, the customer reads out a receipt number, and the agent types it into the refund call. The policies can check that a number is there, but not that it’s real. You choose one of the following:
-  +  **Trust the agent.** – AWS Greenlight enforces the rule. It stops the agent if it leaves out the receipt number, but not if it makes one up. These policies are marked **Trusts the agent**.
-  +  **Don’t trust the agent.** – AWS Greenlight enforces only the part that needs no trust. For example, it stops a refund with no receipt number at all. The report lists the rest of the rule with the change that would let it be checked, such as a tool that looks up the receipt.
-  +  **Ask me for each requirement.** – AWS Greenlight shows you each rule like this, and you choose.
+  +  **Trust the agent** – AWS Greenlight enforces the rule. It stops the agent if it leaves out the receipt number, but not if it makes one up. These policies are marked **Trusts the agent**.
+  +  **Don’t trust the agent** – AWS Greenlight enforces only the part that needs no trust. For example, it stops a refund with no receipt number at all. The report lists the rest of the rule with the change that would let it be checked, such as a tool that looks up the receipt.
+  +  **Ask me for each requirement** – AWS Greenlight shows you each rule like this, and you choose.
 
 Sometimes two sources are copies or versions of the same procedure, and one of them says that it’s out of date, such as a draft or a superseded version. AWS Greenlight uses the current one, and lists the item as settled so that you can see which copy it used.
 
@@ -277,7 +99,7 @@ When every item is settled, reply with only **Approve all**. If an item still ne
 
 Your answers decide how AWS Greenlight writes the policies.
 
-### Review the proposal (Decisions)
+## Step 4: Review the proposal (Decisions)
 <a name="getting-started-decisions"></a>
 
 AWS Greenlight then writes the policies and checks them. This takes about 10 minutes. It adds a proposed policy without asking you when the policy comes from your sources and doesn’t deny anything your agent already did. It asks you about any policy that would deny calls your agent already made, that it learned only from your agent’s calls, or that relies on a value it guessed, such as a limit. Rules that it can’t enforce aren’t asked about. The report lists them as **Not enforceable**.
@@ -292,7 +114,10 @@ For each scenario, choose one of the following:
 
 To change your answers before you approve, type `decide`.
 
-### Read the report (Approval)
+## Step 5: Read the report and approve (Approval)
+<a name="getting-started-step5"></a>
+
+### Read the report
 <a name="getting-started-report"></a>
 
 Nothing goes on your agent until you approve it. AWS Greenlight proposes policies and verifies what it can, but it can misread what you meant. Read the report closely. Check that each policy matches your intent, and decide what to do about each rule that it couldn’t enforce.
@@ -334,8 +159,8 @@ what happens if the agent refunds $2,000 to order 1234 with no approval?
 
 A question about whether something can happen is checked across every possible call, and the answer is one of the check results in [Limitations of AWS Greenlight for Agents](limitations.md). A sequence of calls that you describe is replayed as you wrote it, and the answer is **Allowed**, **Denied at call n**, or **Not decided at call n**. You can ask the same questions after you turn the policies on.
 
-## Step 5: Approve the policies
-<a name="getting-started-step5"></a>
+### Approve the policies
+<a name="getting-started-approve"></a>
 
 When the report looks right, type `approve`. AWS Greenlight shows what approving does and asks you to confirm. The choices are **Approve**, **Check something**, and **Make changes**, plus **Decide scenario n first** if a scenario is still unanswered. Choose **Approve** by its number or its label alone. If you add words of your own, such as "approve, but show me the diff first," AWS Greenlight answers them and asks again, without approving anything.
 
@@ -343,7 +168,7 @@ Before it saves, AWS Greenlight might ask about rounding. The gateway rounds eac
 
 AWS Greenlight saves the policies as the next version, version 1 the first time. Approving doesn’t turn them on.
 
-## Step 6: Turn the policies on
+## Step 6: Turn the policies on (Enforcement)
 <a name="getting-started-step6"></a>
 
 How you turn policies on depends on whether your agent uses an AgentCore gateway or a Strands Box. To undo the last change at any time, type `roll back`.
@@ -384,7 +209,7 @@ A Strands Box has no log only mode.
 
 1. The box enforces the policies from the next run that loads the file. On AgentCore Runtime, that’s after you redeploy your agent with `agentcore deploy`. After your agent has worked for a while, type `what did it deny?` AWS Greenlight reads the answer from the box’s decision log.
 
-## What you’ve built
+## What you’ve set up
 <a name="getting-started-built"></a>
 
 You now have the following:
@@ -398,4 +223,4 @@ You now have the following:
 To build on your first policies, try the following:
 + Add a rule in your own words: `add a policy: a refund needs an approval first` 
 + Learn from more documents: `learn policies from my agent’s logs for the past day and the SOP at ./docs/sop.md` 
-+ For common issues, see [Troubleshooting AWS Greenlight for Agents](troubleshooting.md). To remove AWS Greenlight, see [Clean up AWS Greenlight for Agents](clean-up.md).
++ For common issues, see [Troubleshooting AWS Greenlight for Agents](troubleshooting.md). To remove AWS Greenlight, see [Cleaning up AWS Greenlight for Agents](clean-up.md).
