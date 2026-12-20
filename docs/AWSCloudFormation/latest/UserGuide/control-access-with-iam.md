@@ -144,6 +144,12 @@ You can specify actions for a specific stack, as shown in the following policy e
 
 The policy above uses a wild card at the end of the stack name so that delete stack and update stack are denied on both the full stack ID (such as `arn:aws:cloudformation:{{region}}:{{account-id}}:stack/{{MyProductionStack}}/{{abc9dbf0-43c2-11e3-a6e8-50fa526be49c}}`) and the stack name (such as `{{MyProductionStack}}`).
 
+A stack alias is an alternate name for a stack. An alias isn't a separate resource and doesn't have its own ARN. CloudFormation resolves an alias to the ARN of its stack before it evaluates permissions, so authorization always applies to the resolved stack ARN and never to the alias name. This applies to the `cloudformation:SetAlias` and `cloudformation:RemoveAlias` actions, and to every operation that accepts an alias in place of a stack name.
+
+Two consequences follow. First, an alias grants no more access than the stack it points to, so a `Deny` statement on the stack ARN still applies when the caller uses the alias. Second, you can't use an alias in the `Resource` element. A statement that names an alias never matches, and it grants no access. Scope your policies to the stack ARN instead. Aliases resolve only within the calling AWS account, so an alias can't reference a stack in another account.
+
+For an example policy, see [Allow alias management for a specific stack](security_iam_id-based-policy-examples.md#iam-policy-example-for-stack-aliases). For more information about aliases, see [Stack alias](stack-aliases.md).
+
 To allow `AWS::Serverless` transforms to create a change set, include the `arn:aws:cloudformation:{{region}}:aws:transform/Serverless-2016-10-31` resource-level permission, as shown in the following policy.
 
 **Example 2: A sample policy that allows the create change set action for the specified transform**    

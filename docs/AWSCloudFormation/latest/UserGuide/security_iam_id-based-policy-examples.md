@@ -16,6 +16,7 @@ The following examples show policy statements that you could use to allow or den
 + [Deny use of the `DisableValidation` parameter](#iam-policy-example-deny-disable-validation)
 + [Restrict stack set operations based on Region and resource types](#resource-level-permissions-service-managed-stack-set)
 + [Allow all IaC generator operations](#iam-policy-example-for-iac-generator)
++ [Allow alias management for a specific stack](#iam-policy-example-for-stack-aliases)
 
 ## Require a specific template URL
 <a name="w2aac43c23c17b9"></a>
@@ -360,3 +361,29 @@ You must also grant read permissions for the target AWS services to anyone who w
 ```
 
 ------
+
+## Allow alias management for a specific stack
+<a name="iam-policy-example-for-stack-aliases"></a>
+
+The following policy grants permissions to set and remove the alias of one stack. The `Resource` element specifies the stack ARN, because CloudFormation resolves an alias to the ARN of its stack before it evaluates permissions. Don't specify an alias name in the `Resource` element.
+
+```json
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "AliasManagement",
+            "Effect": "Allow",
+            "Action": [
+                "cloudformation:SetAlias",
+                "cloudformation:RemoveAlias"
+            ],
+            "Resource": "arn:aws:cloudformation:us-east-1:123456789012:stack/{{my-app-stack}}/*"
+        }
+    ]
+}
+```
+
+The wildcard at the end of the ARN matches the unique ID that CloudFormation appends to the stack name. It doesn't widen the policy to other stacks.
+
+This policy grants alias management only. It doesn't grant permission to describe, update, or delete the stack. To let a principal use the alias with other operations, grant those actions on the same stack ARN. For more information, see [Stack alias and IAM](stack-aliases.md#stack-aliases-iam).

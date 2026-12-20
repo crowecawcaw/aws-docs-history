@@ -14,6 +14,8 @@ CloudFormation provides two methods for updating stacks:
 
 **Express mode** lets you complete stack operations as soon as resource configuration is applied, without waiting for resources to reach a fully stabilized state. Use express mode during iterative development workflows when speed is more important than full resource stabilization. For more information, see [Express mode](cloudformation-express-mode.md).
 
+**Stack alias** – A stack alias is an alternate name for an existing stack. Set an alias to rename a stack without deleting and recreating it, and use the alias in place of the stack name in many stack operations. For more information, see [Stack alias](stack-aliases.md).
+
 **Deleting a stack** deletes the resources associated with it. A stack, for instance, can include all the resources required to run a web application, such as a web server, a database, and networking rules. If you no longer require that web application, you can simply delete the stack, and all of its related resources are deleted.
 
 **Note**  
@@ -38,6 +40,7 @@ CloudFormation ensures all stack resources are created or deleted as appropriate
 + [Detect unmanaged configuration changes to stacks and resources with drift detection](using-cfn-stack-drift.md)
 + [Import AWS resources into a CloudFormation stack](import-resources.md)
 + [Stack refactoring](stack-refactoring.md)
++ [Stack alias](stack-aliases.md)
 + [Resource type support](resource-import-supported-resources.md)
 + [Use quick-create links to create CloudFormation stacks](cfn-console-create-stacks-quick-create-links.md)
 + [Deploy AWS CloudFormation stacks faster with express mode](cloudformation-express-mode.md)
