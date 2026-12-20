@@ -18,7 +18,7 @@ IAM Identity Center integration requires Apache Airflow version 3.3.1 or later. 
 + [Teams and the `airflow:TeamNames` condition key](#iic-team-based-access)
 + [Logging in to Apache Airflow with IAM Identity Center](#iic-integration-login)
 + [Known limitations](#iic-integration-limitations)
-+ [Troubleshooting](#iic-integration-troubleshooting)
++ [Troubleshooting IAM Identity Center integration](#iic-integration-troubleshooting)
 
 ## Prerequisites
 <a name="iic-integration-prerequisites"></a>
@@ -26,7 +26,7 @@ IAM Identity Center integration requires Apache Airflow version 3.3.1 or later. 
 + An *organization-level* IAM Identity Center instance. Account-level IAM Identity Center does not support Permission Sets and is not compatible with this feature.
 + Users and groups synced into IAM Identity Center from your corporate identity provider (for example, Okta, Azure AD, or Ping) through SAML or federation, or managed directly in the IAM Identity Center directory.
 + The Amazon MWAA environment's AWS account must be accessible in your IAM Identity Center organization.
-+ The IAM Identity Center instance must be in the same AWS Region as the Amazon MWAA environment. If the IAM Identity Center instance is in a different Region, users can't sign in to the Apache Airflow UI. For more information, see [Troubleshooting](#iic-integration-troubleshooting).
++ The IAM Identity Center instance must be in the same AWS Region as the Amazon MWAA environment. If the IAM Identity Center instance is in a different Region, users can't sign in to the Apache Airflow UI. For more information, see [Troubleshooting IAM Identity Center integration](#iic-integration-troubleshooting).
 + An environment that uses the public network access mode for the Apache Airflow webserver. You can't use IAM Identity Center integration with the private network access mode. For more information, see [Known limitations](#iic-integration-limitations).
 
 ## How it works
@@ -430,7 +430,7 @@ To fully sign out of IAM Identity Center, log out from the IAM Identity Center a
 
   IAM Identity Center integration cannot be disabled after you enable it. Evaluate this limitation before you enable IAM Identity Center on an existing environment.
 
-## Troubleshooting
+## Troubleshooting IAM Identity Center integration
 <a name="iic-integration-troubleshooting"></a>
 
 Sign-in shows "Could not connect to AWS IAM Identity Center. This is likely a temporary issue. Please try again."  

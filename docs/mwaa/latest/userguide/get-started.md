@@ -50,6 +50,8 @@ Amazon MWAA is available in the following AWS Regions. To learn more about each 
 | us-east-2 | US East (Ohio) | 
 | us-west-1 | US West (N. California) | 
 | us-west-2 | US West (Oregon) | 
+| us-gov-east-1 | AWS GovCloud (US-East) | 
+| us-gov-west-1 | AWS GovCloud (US-West) | 
 | af-south-1 | Africa (Cape Town) | 
 | ap-east-1 | Asia Pacific (Hong Kong) | 
 | ap-south-1 | Asia Pacific (Mumbai) | 

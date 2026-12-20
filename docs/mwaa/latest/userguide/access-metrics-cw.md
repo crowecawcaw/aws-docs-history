@@ -176,7 +176,7 @@ The Apache Airflow metrics in this section contain data about [Apache Airflow *T
 | DAGDependencyCheck | dagrun.dependency-check.{dag\_id} | Milliseconds | DAG, {dag\_id} | 
 | DAGDurationFailed | dagrun.duration.failed.{dag\_id} | Milliseconds | DAG, {dag\_id} | 
 | DAGDurationSuccess | dagrun.duration.success.{dag\_id} | Milliseconds | DAG, {dag\_id} | 
-| DAGFileProcessingLastDuration | dag\_processing.last\_duration.{dag\_filename} | Seconds | DAG Filename, {dag\_filename} | 
+| DAGFileProcessingLastDuration | dag\_processing.last\_duration.{dag\_filename} | Milliseconds | DAG Filename, {dag\_filename} | 
 | DAGScheduleDelay | dagrun.schedule\_delay.{dag\_id} | Milliseconds | DAG, {dag\_id} | 
 | FirstTaskSchedulingDelay | dagrun.{dag\_id}.first\_task\_scheduling\_delay | Milliseconds | DAG, {dag\_id} | 
 | SchedulerLoopDuration Available for Apache Airflow v2.5.1 and later.  | scheduler.scheduler\_loop\_duration | Milliseconds | Function, Scheduler | 

@@ -10,14 +10,9 @@ Amazon MWAA multi-team support is based on the Apache Airflow multi-team feature
 **Regional availability**  
 Amazon MWAA is gradually releasing IAM Identity Center integration and multi-team environments to AWS Regions. If these features aren't available in your Region yet, the Amazon MWAA console doesn't show the **Identity Center configuration** and **Teams** settings, and you can't configure teams from the console.
 
-**Contents**
+**Topics**
 + [Prerequisites](#multi-team-prerequisites)
 + [Key concepts](#multi-team-concepts)
-  + [Teams](#multi-team-concepts-teams)
-  + [Global and team DAG folders](#multi-team-concepts-dag-folders)
-  + [DAG visibility](#multi-team-concepts-dag-visibility)
-  + [Team isolation and the `airflow:TeamNames` condition key](#multi-team-concepts-access-control)
-  + [Security considerations for DAG authors](#multi-team-concepts-security)
 + [Choosing a multi-team environment or separate environments](#multi-team-choosing)
 + [Limitations](#multi-team-limitations)
 + [Next steps](#multi-team-next-steps)

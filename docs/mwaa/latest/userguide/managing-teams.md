@@ -10,17 +10,10 @@ Amazon MWAA multi-team support is based on the Apache Airflow multi-team feature
 **Regional availability**  
 Amazon MWAA is gradually releasing IAM Identity Center integration and multi-team environments to AWS Regions. If these features aren't available in your Region yet, the Amazon MWAA console doesn't show the **Identity Center configuration** and **Teams** settings, and you can't configure teams from the console.
 
-**Contents**
+**Topics**
 + [Adding teams (console)](#managing-teams-console-create)
-  + [Adding teams to a new environment](#managing-teams-console-new-env)
-  + [Adding teams to an existing environment](#managing-teams-console-existing-env)
 + [Adding and updating teams (AWS CLI)](#managing-teams-api-create)
-  + [Adding teams to a new environment](#managing-teams-api-create-new)
-  + [Adding or updating teams in an existing environment](#managing-teams-api-add-update)
 + [Removing teams](#managing-teams-removing)
-  + [Removing teams (console)](#managing-teams-removing-console)
-  + [Removing teams (AWS CLI)](#managing-teams-removing-api)
-  + [Returning to single-team mode](#managing-teams-returning-single-team)
 
 ## Adding teams (console)
 <a name="managing-teams-console-create"></a>
