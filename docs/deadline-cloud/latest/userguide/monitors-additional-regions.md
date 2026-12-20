@@ -8,6 +8,8 @@ To see how the monitor lists farms from two Regions, open the [demo farm list](h
 
 For guidance about placing farms, fleets, and worker hosts across Regions, see [Global rendering across AWS Regions](https://docs.aws.amazon.com/deadline-cloud/latest/developerguide/multi-region.html) in the *Deadline Cloud Developer Guide*.
 
+This page is about viewing farms that live in different Regions from one monitor. If instead you want a single farm to run workers in additional Regions to reach more Amazon EC2 capacity, configure a multi-Region fleet. For more information, see [Multi-Region fleets](smf-multi-region.md).
+
 ## Managing users across Regions
 <a name="monitors-add-users-cross-region"></a>
 

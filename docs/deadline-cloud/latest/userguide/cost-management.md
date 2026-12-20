@@ -10,6 +10,7 @@ AWS Deadline Cloud budgets and the usage explorer estimate costs for your jobs. 
 The estimates in the usage explorer and budgets might differ from your actual costs for the following reasons:
 + Customer-owned resources – The tools don't calculate the actual cost of resources that you provide from AWS, on-premises infrastructure, or another cloud provider.
 + *Idle workers* – The estimate includes idle worker cost, which the usage explorer shows as a separate usage type. Idle time can occur when a fleet has a minimum worker count greater than zero or while workers transition between jobs. For a long-running idle worker, the idle cost updates periodically, not only when the worker stops, so the most recent idle time might not appear yet. For more information, see [Charges for workers](#worker-charges).
++ Root volumes for service-managed fleets – The estimate doesn't include the root Amazon Elastic Block Store (Amazon EBS) volume of each service-managed fleet worker. Deadline Cloud bills the root Amazon EBS volume as part of the Deadline Cloud service, in addition to worker compute. The charge applies for the same time as the worker charge, including idle time. For rates, see [AWS Deadline Cloud pricing](https://aws.amazon.com/deadline-cloud/pricing/).
 + Worker start and stop time – The estimate doesn't include the time that workers spend starting or transitioning from `IDLE` to `STOPPING` and then to `STOPPED`.
 + Promotional credits, discounts, and custom pricing agreements – The tools don't automatically account for private pricing agreements or other discounts. Use the [Adjust usage explorer and budget estimates with the cost scale factor](using-usage-explorer.md#cost-scale-factor) to align displayed estimates with your organization's pricing.
 + Storage and connected services – The estimate doesn't include asset storage or charges from connected AWS services. The following table identifies common charges.
@@ -98,7 +99,8 @@ The following table shows which Deadline Cloud transfers incur a data transfer c
 | Transfer | Data transfer charge | 
 | --- | --- | 
 | Job attachments upload from a workstation or an on-premises worker | None. AWS doesn't charge for data that moves into AWS from the internet. | 
-| Service-managed fleet workers | None. A service-managed fleet requires the job attachments bucket to be in the farm's Region, so the transfers stay in the Region. | 
+| Service-managed fleet workers | None for workers in the farm's Region. A service-managed fleet requires the job attachments bucket to be in the farm's Region, so the transfers stay in the Region. | 
+| Multi-Region fleet workers in a satellite Region | Job attachment copies between the farm's Region bucket and the satellite Region bucket are charged as data transfer between Regions. Transfers between the workers and the satellite Region bucket stay in that Region. For more information, see [Costs and quotas](smf-multi-region.md#smf-multi-region-costs). | 
 | Output download to a workstation, in the monitor or with the CLI | Charged as data transfer out to the internet, at the rate for the bucket's Region. | 
 | Customer-managed fleet workers outside AWS | Input file downloads are charged as data transfer out to the internet. AWS doesn't charge for output uploads. | 
 | Customer-managed fleet workers on Amazon EC2 instances in the farm's Region | None for the Amazon S3 transfers. A NAT gateway charges for the data that it processes, so give the workers' VPC a gateway endpoint for Amazon S3. | 
@@ -122,7 +124,7 @@ For more information about choosing a Region with data transfer costs in mind, s
 
 If your customer-managed fleet uses Amazon EC2 instances, those instances appear on your bill as [Amazon Elastic Compute Cloud](https://aws.amazon.com/ec2/pricing/) for as long as they run. If your workers run on premises, in a co-location facility, or with another cloud provider, you are responsible for the costs of operating that infrastructure. Those costs aren't tracked by the Deadline Cloud cost management tools. Deadline Cloud also charges a separate worker charge for each customer-managed fleet worker. For more information, see [Charges for workers](#worker-charges).
 
-Compute for service-managed fleets is billed at [AWS Deadline Cloud pricing](https://aws.amazon.com/deadline-cloud/pricing/) rates and is tracked by the Deadline Cloud cost management tools.
+Compute for service-managed fleets is billed at [AWS Deadline Cloud pricing](https://aws.amazon.com/deadline-cloud/pricing/) rates and is tracked by the Deadline Cloud cost management tools. The root Amazon EBS volume of each service-managed fleet worker also appears on your bill as Deadline Cloud, but the cost management tools don't track it. For more information, see [Why estimates differ from actual costs](#cost-estimate-differences).
 
 To reduce compute costs for service-managed fleets and EC2-backed customer-managed fleets:
 + For service-managed fleets, you can choose to have one or more instances available at all times by setting the minimum worker count for the fleet. When you set the minimum worker count above 0, the fleet always has this many workers running. With this setting, you can reduce the time it takes for Deadline Cloud to start processing jobs. However, AWS charges you for the instance's idle time while it waits for work.

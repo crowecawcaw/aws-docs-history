@@ -24,7 +24,7 @@ The following table describes each component and where it runs.
 | AWS Key Management Service key | Your AWS account, or AWS managed | The key that encrypts your farm data inside Deadline Cloud. By default, Deadline Cloud uses an AWS owned key that you don't manage. You can supply a customer managed key from your account when you create the farm. For more information, see [Key management](key-management.md). | 
 | Customer-managed fleet workers | Your choice: machines on your network, or Amazon Elastic Compute Cloud instances in your VPC | Worker hosts that you manage, running your software and the Deadline Cloud worker agent. A customer-managed fleet only needs outbound HTTPS access. If workers run in your VPC, optional AWS PrivateLink endpoints keep their traffic inside the VPC. | 
 | Deadline Cloud service | AWS managed | The service endpoints `management.deadline.{{region}}.amazonaws.com` and `scheduling.deadline.{{region}}.amazonaws.com`, and the farm, queue, and job scheduling data behind them. | 
-| Service-managed fleet workers | AWS managed | Amazon EC2 instances on an isolated network for each fleet. The instances are dedicated to your account and accept no inbound connections. | 
+| Service-managed fleet workers | AWS managed | Amazon EC2 instances on an isolated network for each fleet. The instances are dedicated to your account and accept no inbound connections. Traffic between the workers and AWS services in the same Region, including Deadline Cloud, stays on the AWS global network. | 
 
 ## Data flows, ports, and protocols
 <a name="security-data-flow-flows"></a>

@@ -12,6 +12,8 @@ You can use the same S3 bucket for multiple queues. Set a different root prefix 
 
 When you create a queue with the console, you can either choose an existing AWS Identity and Access Management (IAM) role or you can have the console create a new role. If the console creates the role, it sets permissions to access the bucket that's specified for the queue. If you choose an existing role, you must grant the role permissions to access the S3 bucket.
 
+A queue that runs on a multi-Region fleet also needs a job attachments bucket in each satellite Region of the fleet, and its role needs access to those buckets. For more information, see [Satellite Region buckets](smf-multi-region.md#smf-multi-region-buckets).
+
 ## Encryption for job attachment S3 buckets
 <a name="storage-job-attachments-encryption"></a>
 
@@ -62,11 +64,13 @@ Next, complete the following procedure.
 ## Replace job attachments bucket
 <a name="storage-job-attachments-replace-bucket"></a>
 
-You can replace your current job attachments bucket with a different job attachments bucket. You will find a button under the **Job Attachments** tab in the queue details. You can use it to either change the job attachments bucket or replace the root folder inside the same bucket to upload the job attachments.
+You can replace your current job attachments bucket with a different job attachments bucket. To change the bucket, or the root folder inside the same bucket, choose **Manage buckets** on the **Job attachments** tab in the queue details.
+
+If the queue has a service role and satellite Region buckets, the console creates a new queue service role when you change the bucket or root folder, so skip the steps that update the service role policy. The new role has only the default permissions, so attach any policies that you added to the old role to the new role. For more information, see [Queue service role permissions](smf-multi-region.md#smf-multi-region-queue-role).
 
 **To access job attachments settings**
 
-1. Go to **Queue details**, then locate the **Job Attachments** tab.
+1. Go to **Queue details**, then locate the **Job attachments** tab.
 
 1. From the job attachments tab, there are 2 options:
 

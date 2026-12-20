@@ -30,8 +30,11 @@ Each service-managed fleet uses one market option. Wait and Save provides delaye
 **Note**  
 When a queue has multiple compatible fleets, Deadline Cloud can run work on any of those fleets and doesn't provide a built-in setting to prefer one fleet. If a queue is associated with Wait and Save and Spot or On-Demand fleets, it might not process jobs with Wait and Save instances. For more information, see [Associate a queue and fleet](associate-a-queue-and-fleet.md). To automatically balance Wait and Save and Spot capacity, see [Manage hybrid Wait and Save plus Spot fleet capacity with CloudFormation](https://docs.aws.amazon.com/deadline-cloud/latest/developerguide/examples-cfn-capacity-manager.html) in the *Deadline Cloud Developer Guide*.
 
+You can configure a service-managed fleet to run workers in additional AWS Regions to reach more Amazon EC2 capacity. For more information, see [Multi-Region fleets](smf-multi-region.md).
+
 For more information, see the following:
 + [Service-managed fleets](smf-manage.md)
++ [Multi-Region fleets](smf-multi-region.md)
 + [Software licensing for service-managed fleets](smf-licensing.md)
 + [Persistent storage for service-managed fleets](volumes.md)
 + [Understand the cost model for service-managed fleets](cost-model-smf.md)

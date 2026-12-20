@@ -29,7 +29,7 @@ When a fleet has GPU instances, Deadline Cloud configures Container Device Inter
 
 Before you begin, you need the following resources:
 + An Deadline Cloud farm.
-+ A Linux service-managed fleet, or permission to create one. Container support isn't available for Windows.
++ A Linux service-managed fleet, or permission to create one. Container support isn't available for Windows. Container support also isn't available for multi-Region fleets.
 + A queue role and fleet role that you can update.
 + A tagged image in an Amazon ECR private repository. For instructions, see [Building, tagging, and pushing a container image](https://docs.aws.amazon.com/deadline-cloud/latest/developerguide/containers-build-push.html) in the *Deadline Cloud Developer Guide*.
 

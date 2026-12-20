@@ -23,7 +23,7 @@ Compute (worker time)
 You incur service-managed fleet charges while workers are running, including time spent starting, processing jobs, waiting for work, and stopping. When the fleet scales to zero workers, worker compute costs drop to zero. For more information about pricing, see [AWS Deadline Cloud pricing](https://aws.amazon.com/deadline-cloud/pricing/). For the details of worker charges, see [Charges for workers](cost-management.md#worker-charges).
 
 Storage (Amazon EBS)  
-Each worker uses a local Amazon Elastic Block Store (Amazon EBS) volume. Deadline Cloud charges for Amazon EBS storage only while the worker instance exists. The storage cost is included in the Deadline Cloud service-managed fleet pricing.
+Each worker uses a root Amazon Elastic Block Store (Amazon EBS) volume. Deadline Cloud charges for Amazon EBS storage only while the worker instance exists. The storage cost is included in the Deadline Cloud service-managed fleet pricing. The usage explorer and budget estimates don't include the cost of the root Amazon EBS volume. For more information, see [Why estimates differ from actual costs](cost-management.md#cost-estimate-differences).
 
 Farm management  
 The scheduler, job database, fleet scaling, monitoring, and maintenance are part of the Deadline Cloud service. There is no separate infrastructure to run or maintain for farm management.
@@ -75,6 +75,11 @@ Workers scale up to process all frames and then scale down to zero. Each worker 
 When the job finishes, costs return to the Amazon S3 storage charge only. There is no ongoing file system cost.
 
 For additional pricing examples, see AWS Deadline Cloud pricing.
+
+## Multi-Region fleet costs
+<a name="cost-model-smf-multi-region"></a>
+
+A fleet configured with additional AWS Regions adds three cost factors to the model above. Worker compute time is priced using the rates of the Region where each worker runs, not the home Region's rates. Job attachment data copied between the home Region and additional Regions is billed as cross-Region data transfer. Workers in additional Regions use Amazon Elastic Block Store volumes billed at that Region's rates. For more information, see [Multi-Region fleets](smf-multi-region.md).
 
 <a name="cost-model-smf-tips"></a>
 

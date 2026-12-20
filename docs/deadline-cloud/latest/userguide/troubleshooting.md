@@ -127,6 +127,33 @@ extensions:
 
 For more information, see [Add task chunking to a job template](https://docs.aws.amazon.com/deadline-cloud/latest/developerguide/build-job-bundle-chunking-add.html) in the *AWS Deadline Cloud Developer Guide*.
 
+### Why does the Deadline Cloud CLI fail with an unexpected keyword argument error?
+<a name="troubleshooting-unexpected-keyword"></a>
+
+Versions of the Deadline Cloud CLI before 0.61.0 can fail when you submit a job that uses job attachments or download job output. They can also fail when you run the `deadline manifest` or `deadline queue sync-output` commands. The CLI shows the following error:
+
+```
+TypeError: JobAttachmentS3Settings.__init__() got an unexpected keyword argument
+```
+
+This error occurs when your installed `botocore` package is newer than your CLI. The newer `botocore` includes job attachment settings that the CLI doesn't recognize.
+
+To resolve this issue, complete the following steps:
+
+1. Run the following shell command to upgrade the `deadline` package to version 0.61.0 or later:
+
+   ```bash
+   pip install --upgrade "deadline>=0.61.0"
+   ```
+
+1. Run the following shell command to check the installed version:
+
+   ```bash
+   deadline --version
+   ```
+
+1. If you use the Unreal Engine submitter, update it to version 1.2.0 or later.
+
 ### Why is my job not compatible?
 <a name="troubleshooting-not-compatible"></a>
 

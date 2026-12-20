@@ -16,6 +16,8 @@ The *associated members* quotas count the memberships that you assign to a farm,
 
 Compute for service-managed fleets counts against the Deadline Cloud vCPU and GPU quotas in the following table, not against your Amazon Elastic Compute Cloud (Amazon EC2) service quotas. For more information, see [Quotas for related services](#related-service-quotas).
 
+For quotas that apply to fleets configured with additional AWS Regions, see [Quotas for multi-Region fleets](#smf-multi-region-quotas).
+
 The following table includes quotas for persistent storage volumes used by service-managed fleets. For more information about persistent storage, see [Persistent storage for service-managed fleets](volumes.md).
 
 
@@ -40,6 +42,7 @@ The following table includes quotas for persistent storage volumes used by servi
 | Queue limit associations per queue | Each supported Region: 10 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/deadline/quotas/L-55B7030C)  | The maximum number of limits that can be associated with each queue in the current AWS Region. | 
 | Queues per farm | Each supported Region: 20 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/deadline/quotas/L-5E4FD3A4)  | The maximum number of queues that can be created for each farm in the current AWS Region. | 
 | Resource configurations per fleet | Each supported Region: 1 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/deadline/quotas/L-9F7AA0C8)  | The maximum number of VPC Lattice resource configurations that can be added to each fleet. | 
+| Satellite fleets per region | Each supported Region: 10 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/deadline/quotas/L-B0AA2D7C)  | The maximum number of satellite Regions that can be selected across all service-managed fleets in the current AWS Region. | 
 | Spot G Instance GPUs per region | Each supported Region: 0 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/deadline/quotas/L-2CCF07BF)  | The maximum number of spot G instance GPUs that can be provisioned across all service-managed fleets in the current AWS Region. | 
 | Spot vCPUs per region | Each supported Region: 50 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/deadline/quotas/L-F4A135EC)  | The maximum number of spot vCPUs that can be provisioned across all service-managed fleets in the current AWS Region. | 
 | Step consumers per step | Each supported Region: 32 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/deadline/quotas/L-B38F4796)  | The maximum number of steps that may declare a dependency on (consume) a single step within a job in the current AWS Region. | 
@@ -53,6 +56,22 @@ The following table includes quotas for persistent storage volumes used by servi
 | Tasks per step | Each supported Region: 10,000 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/deadline/quotas/L-3DE82FE6)  | The maximum number of tasks per step in the current AWS Region. | 
 | Wait-and-save vCPUs per region | Each supported Region: 50 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/deadline/quotas/L-B65B621C)  | The maximum number of wait-and-save vCPUs that can be provisioned across all service-managed fleets in the current AWS Region. | 
 | Workers per farm | Each supported Region: 7,500 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/deadline/quotas/L-48CC9B8E)  | The maximum number of workers per farm in the current AWS Region. | 
+
+## Quotas for multi-Region fleets
+<a name="smf-multi-region-quotas"></a>
+
+A service-managed fleet configured with additional AWS Regions uses quotas in the farm's home Region and in each Region where its workers run. For more information about these fleets, see [Multi-Region fleets](smf-multi-region.md).
+
+Compute, worker, and storage quotas  
+Workers in every Region count against the home Region's quotas. These include the vCPU and GPU quotas, *Workers per farm*, and the General Purpose SSD (gp3) storage quotas. Request increases for these quotas in the home Region, even when the workers run in a satellite Region.  
+A fleet's maximum worker count covers its workers in all Regions, so plan these quotas for the fleet's total capacity. For when each quota takes effect, see [Plan quota increases as you scale your farm](quota-planning.md).
+
+License sessions per license endpoint  
+License sessions count in the Region where the worker runs, so each Region has its own quota. Deadline Cloud manages the license endpoints for service-managed fleets, so you don't create them. If your jobs use usage-based licensing, check this quota in each additional Region and request increases there.
+
+Satellite fleets per region  
+This quota limits how many additional Regions your fleets can use. Each additional Region on a fleet counts as one satellite fleet. The count covers all fleets in your account in the home Region. The default is 10. For example, three fleets that each use two additional Regions count as six.  
+Deadline Cloud checks this quota when you create or update a fleet.
 
 ## API request throttling
 <a name="deadline-cloud-throttling"></a>

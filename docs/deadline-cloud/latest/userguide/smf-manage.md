@@ -39,6 +39,8 @@ There are 3 types of instance options you can choose for your service-managed fl
 
 1. (Optional) You can choose to allow or exclude specific instance types from your fleet to ensure only those instance types are used for this fleet.
 
+1. (Optional) To let the fleet run workers in additional AWS Regions and reach more Amazon EC2 capacity, turn on **Use additional Regions** and choose **Satellite Regions**. For the requirements, see [Multi-Region fleets](smf-multi-region.md).
+
 1. (Optional) Set the maximum number of instances to scale the fleet so that capacity is available for the jobs in the queue. We recommend that you leave the minimum number of instances at **0** to ensure the fleet releases all instances when no jobs are queued. 
 
 1. Choose **Next**.
