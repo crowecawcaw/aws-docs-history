@@ -1,0 +1,12 @@
+
+
+# Special Scenarios
+
+The following table shows when to use each method in specialized partner scenarios.
+
+
+| Scenario | Use Resource Tagging when... | Use User Agent String when... | Marketplace Metering | Use Identity Tagging when... | Use Account Tagging for SaaS products when... | Use Revenue Attribution IDs when... | 
+| --- | --- | --- | --- | --- | --- | --- | 
+| Managed Services Provider (MSP) or Systems Integrator (SI/GSI) with limited access | Where write access allows. Provide IaC templates with tags embedded for customer to run | In management regular AWS API/CLI calls. Modify agents or installers to include UA strings | — | Tag the cross-account IAM role your organization assumes to manage customer workloads. Attribution is based on API actions performed on billable resources — no per-resource tagging or customer-side changes required | — | Use RA ID as tag value or in User Agent string | 
+| Multi-partner on same AWS resource | Each partner can apply their own unique tag key (aws-apn-id-{{partner-central-aws-account-id}}). When more than one partner tags the same resource, each partner receives revenue attribution | Each partner uses own UA string in their respective regular AWS API/CLI calls, no conflicts | — | Each partner tags their own IAM role using their partner-scoped key (aws-apn-id-{{partner-central-aws-account-id}}). When multiple partners' tagged identities act on the same resource, revenue splits equally (1/N) across distinct partners | — | Each partner uses own RA ID; no conflicts | 
+| Backfill existing resources | Bulk tag via Tag Editor or scripted bulk tagging for large-scale backfill. Revenue attribution will only be moving forward from the time tags are applied | Add UA to existing regular AWS API/CLI calls — often the lowest-effort path. Revenue attribution will only be moving forward from the time User Agent strings are implemented | — | Tag existing IAM roles your organization already operates with. Attribution begins the billing month after tag detection (5-day detection SLA); no historical backfill — all attribution is forward-looking from the month following implementation | Tag existing dedicated accounts; attribution is forward-looking only | Attribution applies to current and future months only | 

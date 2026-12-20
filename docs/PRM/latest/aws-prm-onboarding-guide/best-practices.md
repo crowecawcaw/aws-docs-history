@@ -2,4 +2,4 @@
 
 # Best practices
 
-Some AWS services require service-specific implementation steps for AWS Revenue Measurement. This section provides best practices for these services.
+This chapter provides best practices for implementing AWS Revenue Measurement, including service-specific guidance, a decision tree, scenario-based recommendations, and key considerations.
