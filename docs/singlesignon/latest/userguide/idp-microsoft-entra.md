@@ -251,6 +251,8 @@ Here you locate the AWS account in which Nikki will administer Regions, and then
 1.   
 **Example**  
 
+   On the **Select permission sets **page, choose the `RegionalAdmin` permission set created in Step 2.1, and then choose **Next**.
+
 1. On the** Review and submit** page, review your selections and then choose **Submit**.
 
 ------

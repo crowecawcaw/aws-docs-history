@@ -28,6 +28,7 @@
 + **External IdP compatibility (external identity providers only)** - If you use an external identity provider, the IdP must support multiple assertion consumer service (ACS) URLs to fully take advantage of multi-Region support. This is a SAML feature that is supported by IdPs such as Okta, Microsoft Entra ID, PingFederate, PingOne, and JumpCloud.
 
   If you use an IdP that doesn't support multiple ACS URLs, such as Google Workspace, we recommend that you work with your IdP vendor to enable this feature. This prerequisite does not apply when using the Identity Center directory as the identity source. For options that are available without multiple ACS URLs, see [Using AWS managed applications without multiple ACS URLs](multi-region-workforce-access.md#aws-app-use-without-multiple-acs-urls) and [AWS account access resiliency without multiple ACS URLs](multi-region-failover.md#account-access-resiliency-without-multiple-acs-url). 
++ Multiple external IdPs – If your IAM Identity Center instance is connected to more than one external identity provider (IdP), you can't replicate it to an opt-in Region. If your instance is already replicated to an opt-in Region, you must remove that Region before you can connect an additional external IdP. For more information, see [Connect multiple external identity providers](connect-multiple-idps.md).
 
 ## Choosing an additional Region
 <a name="choosing-additional-region"></a>
@@ -37,6 +38,7 @@
 +  **Performance optimization** – If data residency isn't a factor, select a Region closest to your application users to optimize their experience. 
 +  **Application support** – Verify that your required AWS applications are available in your chosen Region. 
 +  **AWS account access resiliency** – For continuity of access to AWS accounts, choose a Region geographically distant from the primary Region of your IAM Identity Center instance. 
++  Opt-in Regions – If your IAM Identity Center instance is connected to more than one external IdP, you can't choose an opt-in Region as an additional Region. To replicate to an opt-in Region, remove external IdPs until only one remains. 
 
 **Note**  
  IAM Identity Center has a quota on the number of AWS Regions. For more information, see [Additional quotas](limits.md#additionallimits). 

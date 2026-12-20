@@ -6,6 +6,7 @@ IAM Identity Center supports automatic provisioning (synchronization) of user an
 
 **Topics**
 + [Considerations for using automatic provisioning](#auto-provisioning-considerations)
++ [Provisioning isolation with multiple external identity providers](#provisioning-isolation-multiple-idps)
 + [IdentityStore API access with SCIM provisioning](#scim-identitystore-api-considerations)
 + [How to monitor access token expiry](#access-token-expiry)
 + [Generate an access token](generate-token.md)
@@ -32,6 +33,17 @@ Before you begin deploying SCIM, we recommend that you first review the followin
 + After setting up automatic provisioning with SCIM for your IdP, you can no longer add or edit users in the IAM Identity Center console. If you need to add or modify a user, you must do so from your external IdP or identity source.
 
 For more information about IAM Identity Center’s SCIM implementation, see the [IAM Identity Center SCIM Implementation Developer Guide](https://docs.aws.amazon.com/singlesignon/latest/developerguide/what-is-scim.html).
+
+## Provisioning isolation with multiple external identity providers
+<a name="provisioning-isolation-multiple-idps"></a>
+
+When you connect more than one external identity provider (IdP), IAM Identity Center keeps each IdP's users and groups separate. This is called provisioning isolation. Each IdP has its own SCIM endpoint and access tokens. Provisioning isolation turns on when you add an additional IdP. It turns off when only one IdP remains.
++ Each IdP manages only its own users and groups – An IdP can't view, update, or delete users and groups that another IdP provisioned. An IdP also can't manage users and groups that you create in the IAM Identity Center console or with the Identity Store API.
++ Each group contains users from only one IdP – To give users from different IdPs the same access, assign each IdP's group to the same permission set or application.
++ Usernames, email addresses, and group names must be unique across IdPs – If a username, email address, or group name already exists in IAM Identity Center, the SCIM request fails with a conflict error.
++ SCIM throttling limits are shared – All IdPs in your instance share the same SCIM throttling limits. To avoid throttling, stagger large syncs or contact AWS Support to request a limit increase.
+
+Provisioning isolation applies only to automatic provisioning. It doesn't affect which users each IdP can sign in. For more information, see [Connect an additional external identity provider](connect-additional-idp.md) and [Configure authentication scope for an external identity provider](configure-idp-authentication-scope.md).
 
 ## IdentityStore API access with SCIM provisioning
 <a name="scim-identitystore-api-considerations"></a>

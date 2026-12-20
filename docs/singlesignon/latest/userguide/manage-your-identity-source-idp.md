@@ -19,6 +19,7 @@ When using an external IdP, you must provision all applicable users and groups i
 **Topics**
 + [Provisioning when users come from an external IdP](#provisioning-when-external-idp)
 + [How to connect to an external identity provider](how-to-connect-idp.md)
++ [Connect multiple external identity providers](connect-multiple-idps.md)
 + [How to change an external identity provider's metadata in IAM Identity Center](how-to-change-idp-metadata.md)
 + [Using SAML and SCIM identity federation with external identity providers](other-idps.md)
 + [SCIM profile and SAML 2.0 implementation](scim-profile-saml.md)

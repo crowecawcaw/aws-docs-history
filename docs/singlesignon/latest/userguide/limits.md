@@ -44,6 +44,18 @@ We recommend using the AWS CLI and APIs to centrally administer IAM Identity Cen
 | --- | --- | --- | 
 | Number of connected directories that you can have at a time | 1 | No | 
 
+## External identity provider quotas
+<a name="externalidplimits"></a>
+
+
+| Resource | Default quota | Can be increased | 
+| --- | --- | --- | 
+| Number of external identity providers (IdPs) that you can connect to an IAM Identity Center instance | 3 | Yes | 
+| Number of SAML certificates per external IdP | 2 | No | 
+| Number of SCIM access tokens per external IdP | 2 | No | 
+
+In AWS Regions that are enabled by default, you can connect up to 3 external IdPs to an IAM Identity Center instance. If you replicate your IAM Identity Center instance to an opt-in Region, you can connect only 1 external IdP. If your IAM Identity Center instance has more than 1 external IdP, you can't add an opt-in Region as an additional Region. For more information about connecting more than one external IdP, see [Connect multiple external identity providers](connect-multiple-idps.md).
+
 ## IAM Identity Center identity store quotas
 <a name="ssodirectorylimits"></a>
 
@@ -64,6 +76,8 @@ We recommend using the AWS CLI and APIs to centrally administer IAM Identity Cen
 | SCIM APIs | [SCIM APIs](https://docs.aws.amazon.com/singlesignon/latest/developerguide/what-is-scim.html) have per-API throttle limits of 25 transactions per second (TPS) for write APIs and 40 TPS for read APIs. These limits apply per Identity Store instance. You can open a support case to request a limit increase.<br />Each individual membership operation in `CreateGroup` or `PatchGroup` calls counts as a transaction toward a separate membership operation throttle limit per Identity Store. | 
 
 If your IAM Identity Center instance is enabled in multiple AWS Regions, the throttle limits apply equally to each enabled Region. For example, you would have the 20 TPS throttle limit on the Identity Store APIs in each enabled Region. For more information about which API operations are available in additional Regions, see the corresponding [table](api-support-in-additional-regions.md).
+
+If you connect multiple external IdPs to your IAM Identity Center instance, all connected IdPs share the SCIM API throttle limits. To avoid throttling during large provisioning syncs from several IdPs, stagger the syncs. You can also open a support case to request a limit increase.
 
 ## OIDC service request quotas
 <a name="oidcthrottlelimits"></a>
