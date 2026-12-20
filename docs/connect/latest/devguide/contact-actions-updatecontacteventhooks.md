@@ -5,6 +5,7 @@
 Sets one or more contact event hooks, which are flows associated with contact events, such as customer whisper or agent hold. For more information, see [Set event flow](https://docs.aws.amazon.com/connect/latest/adminguide/set-event-flow.html). The following event hooks are valid: 
 + AgentHold
 + AgentWhisper
++ AgentWhisperPostAMD
 + CustomerHold
 + CustomerQueue
 + CustomerRemaining
@@ -13,6 +14,8 @@ Sets one or more contact event hooks, which are flows associated with contact ev
 + DisconnectAgentUI
 + PauseContact
 + ResumeContact
+
+AgentWhisperPostAMD requires Connect Customer, and its value must be an agent whisper flow. The whisper must be shorter than 5 seconds. If it runs longer, Connect Customer disconnects the call to the customer.
 
 ## Parameter object
 <a name="updatecontacteventhooks-parameter"></a>

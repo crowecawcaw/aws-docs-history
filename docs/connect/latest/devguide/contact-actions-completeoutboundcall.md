@@ -8,7 +8,7 @@ When a flow is run before an outbound call is made as part of an outbound contac
 <a name="completeoutboundcall-parameter"></a>
 
 ```json
-""CallerId": { Optional, an override of the caller ID to present when calling. Is ignored when using VoiceConnectors
+"CallerId": { Optional, an override of the caller ID to present when calling. Is ignored when using VoiceConnectors
   "Number": The caller ID number to present when calling. Can either be fully static or a single valid JSONPath identifier
 }
 "VoiceConnector": { Optional, Configuration of the voice connector 
@@ -18,6 +18,8 @@ When a flow is run before an outbound call is made as part of an outbound contac
    "ToUser": The user who receives the call. Can be set statically or dynamically.
    "UserToUserInformation": Optional, SIP user-to-user information. Can be set statically or dynamically.
 }
+"EnableAnswerMachineDetection": Optional, true or false. Turns on answering machine detection for the call. Requires Connect Customer.
+"AwaitAnswerMachinePrompt": Optional, true or false. When true, waits for the voicemail beep before returning the result.
 "ConnectionTimeLimitSeconds": Optional, Only used for Voice Connector use case. An integer between 1 and 600 
                                                          (inclusive) representing the number of seconds 
                                                         to wait for the voice connector to answer before 

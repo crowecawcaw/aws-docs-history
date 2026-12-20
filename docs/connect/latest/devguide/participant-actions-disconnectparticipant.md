@@ -22,7 +22,7 @@ None.
 ## Restrictions
 <a name="disconnectparticipant-restrictions"></a>
 
-This action is supported for all channels and in contact flows, transfer flows, and customer queue flows. 
+This action is supported for all channels and in contact flows, transfer flows, and customer queue flows. In outbound whisper flows, it is supported for voice calls. 
 
 ## Corresponding block in the UI
 <a name="disconnectparticipant-ui"></a>

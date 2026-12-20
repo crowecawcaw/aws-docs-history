@@ -31,7 +31,7 @@ None. No conditions are supported.
 ## Restrictions
 <a name="createcallbackcontact-restrictions"></a>
 
-This action is supported in contact flows, transfer flows, and customer queue flows. It is not supported in whisper flows or hold flows.
+CreateCallbackContact is supported in contact flows, transfer flows, customer queue flows, and outbound whisper flows. It is not supported in other whisper flows or in hold flows.
 
 ## Corresponding block in the UI
 <a name="createcallbackcontact-ui"></a>

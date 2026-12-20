@@ -61,6 +61,23 @@ Sets contact recording behavior, including analysis behavior and which participa
         }
     },
     
+    "VoicemailBehavior": { // Configuration for voicemail task contacts. Supports conversational analytics only.
+        "VoicemailAnalyticsBehavior": { // Required.
+            "Enabled": either "True" or "False". Must be set statically. If "False", no other field can be set.
+            "AnalyticsLanguages": Required when Enabled is "True". A list with exactly one language code, for example ["en-US"], or a single valid JSONPath identifier.
+            "AnalyticsModes": Required when Enabled is "True". Can only be set to ["ContactLens"].
+            "ConversationalAnalyticsRedactionConfiguration": { // Optional.
+                "Enabled": either "True" or "False". Must be set statically.
+                "RedactionResults": Required when Enabled is "True". Either "RedactedAndOriginal", "RedactedOnly", or "None". Can be set dynamically. Determines whether to provide both versions or only redacted output.
+                "RedactionMaskMode": either "EntityType" or "PII". Must be set statically.
+                "RedactionEntities": [ ] 1 to 100 unique entity types. Must be set statically.
+            },
+            "SentimentConfiguration": { // Optional parameter to enable sentiment analysis
+                "Enabled": either "True" or "False". Must be set statically.
+            }
+        }
+    },
+    
     "ScreenRecordingBehavior": { // Optional configuration for agent screen recording. Can be defined independently or alongside any channel behavior.
         "ScreenRecordedParticipants": [ ] a list of participants for which to record their screen, can only include "Agent". An empty list disables screen recording. Must be set statically.
     }

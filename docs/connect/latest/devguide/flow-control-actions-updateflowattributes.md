@@ -51,7 +51,7 @@ None. No conditions are supported.
 
 ## Errors
 <a name="updateflowattributes-errors"></a>
-+ NoMatchingError - if the attributes couldn't be set. For example, the attributes would exceed the size limit (64 KB for flow attributes, 128 KB per contact for persisted flow attributes), or persisted flow attributes couldn't be saved. When this error occurs, no attributes are set and existing persisted flow attributes are left unchanged. To resolve it, reduce the number or size of the attributes.
++ NoMatchingError - if the attributes couldn't be set. For example, the attributes would exceed the size limit (128 KB for flow attributes, 128 KB per contact for persisted flow attributes), or persisted flow attributes couldn't be saved. When this error occurs, no attributes are set and existing persisted flow attributes are left unchanged. To resolve it, reduce the number or size of the attributes.
 
 ## Restrictions
 <a name="updateflowloggingbehavior-restrictions"></a>

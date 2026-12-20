@@ -29,7 +29,9 @@ Conditions are supported, but only the "Equals" operator is supported. "CallAnsw
 ## Restrictions
 <a name="checkoutboundcallstatus-restrictions"></a>
 
-This action works with [Connect Customer outbound campaigns](https://docs.aws.amazon.com/connect/latest/adminguide/enable-outbound-campaigns.html) only. 
+This action works with [Connect Customer outbound campaigns](https://docs.aws.amazon.com/connect/latest/adminguide/enable-outbound-campaigns.html), customer-first callbacks, and agent-initiated outbound calls and agent-first callbacks with answering machine detection enabled. 
+
+It also works in the agent whisper flow that you set with the AgentWhisperPostAMD hook in [UpdateContactEventHooks](contact-actions-updatecontacteventhooks.md).
 
 ## Corresponding block in the UI
 <a name="checkoutboundcallstatus-ui"></a>

@@ -444,6 +444,8 @@ Max items per page (1–500). See Common Types.
 | provider | object | No | 
 | mcp | object | No | 
 | flowModule | object | No | 
+| oauth | object | No | 
+| oauthDataRequestId | string | No | 
 | sendContext | boolean | No | 
 
 ### implementation
@@ -451,7 +453,7 @@ Max items per page (1–500). See Common Types.
 
 Type: String
 
-The webhook implementation type. One of: `inline-static`, `external`, `mcp`, `flow-module`.
+The webhook implementation type. One of: `inline-static`, `external`, `mcp`, `flow-module`, `oauth`.
 
 ### method
 <a name="acxd-data-requests-webhook-config-method"></a>
@@ -585,6 +587,62 @@ The published version of the flow module to invoke (an integer of 1 or greater).
 Type: String
 
 A JSON mock response that test invocations return in place of invoking the module. Max 200,000 characters. Must be valid JSON. A flow module is invoked only in a live conversation.
+
+### oauth
+<a name="acxd-data-requests-webhook-config-oauth"></a>
+
+Type: Object
+
+Configuration for the `oauth` implementation. Set this object only when `implementation` is `oauth`. It obtains an OAuth 2.0 access token using the client credentials grant, and contains `grantType`, `tokenEndpointUrl`, `clientId`, `clientSecret`, `scopes`, and `clientAuthMethod`. To reference an OAuth data request from an `external` or `mcp` data request, use `oauthDataRequestId` instead.
+
+### oauth.grantType
+<a name="acxd-data-requests-webhook-config-oauth-granttype"></a>
+
+Type: String
+
+The OAuth 2.0 grant type. Only `client_credentials` is supported.
+
+### oauth.tokenEndpointUrl
+<a name="acxd-data-requests-webhook-config-oauth-tokenendpointurl"></a>
+
+Type: String
+
+The token endpoint URL of the authorization server. Must be an HTTPS URL. Max 2048 characters.
+
+### oauth.clientId
+<a name="acxd-data-requests-webhook-config-oauth-clientid"></a>
+
+Type: String
+
+The client identifier issued by the authorization server. Max 2048 characters.
+
+### oauth.clientSecret
+<a name="acxd-data-requests-webhook-config-oauth-clientsecret"></a>
+
+Type: String
+
+The client secret. Max 4096 characters. You must provide a secret reference (`{{secrets.my_secret}}`), not a plaintext value.
+
+### oauth.scopes
+<a name="acxd-data-requests-webhook-config-oauth-scopes"></a>
+
+Type: String
+
+Optional. A space-separated list of OAuth scopes to request. If you don't specify a value, no scopes are requested. Max 2048 characters.
+
+### oauth.clientAuthMethod
+<a name="acxd-data-requests-webhook-config-oauth-clientauthmethod"></a>
+
+Type: String
+
+How the client credentials are presented to the token endpoint. One of: `client_secret_basic`, `client_secret_post`.
+
+### oauthDataRequestId
+<a name="acxd-data-requests-webhook-config-oauthdatarequestid"></a>
+
+Type: String
+
+The identifier of an OAuth data request to use as the authentication source for this `external` or `mcp` data request. Set this field on an `external` or `mcp` data request, not on an `oauth` data request. When you set this field, Connect Customer attaches the OAuth data request's access token automatically as the `Authorization` Bearer credential.
 
 ### sendContext
 <a name="acxd-data-requests-webhook-config-sendcontext"></a>
