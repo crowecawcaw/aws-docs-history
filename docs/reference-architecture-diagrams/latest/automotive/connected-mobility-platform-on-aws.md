@@ -28,7 +28,7 @@ The AWS IoT FleetWise edge agent and AWS IoT Core move vehicle data to the cloud
 
 1. Create a fleet management portal for fleet operators to monitor vehicles in near real time using [Amazon Location Service](https://docs.aws.amazon.com/location/latest/developerguide/). 
 
-1. Run the call center with [Connect Customer](https://docs.aws.amazon.com/connect/latest/adminguide/) and [Amazon Chime](https://docs.aws.amazon.com/chime/latest/ag/), and visualize call insights with [AWS Quick Sight](https://docs.aws.amazon.com/quick/latest/userguide/). 
+1. Run the call center with [Connect Customer](https://docs.aws.amazon.com/connect/latest/adminguide/) and [Amazon Chime](https://docs.aws.amazon.com/chime/latest/ag/), and visualize call insights with [AWS Quick](https://docs.aws.amazon.com/quick/latest/userguide/). 
 
 ## Further reading
 <a name="connected-mobility-platform-on-aws-further-reading"></a>
