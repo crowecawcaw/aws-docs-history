@@ -12682,6 +12682,201 @@ The following tables list the Amazon EC2 instance types that Amazon EMR supports
 
 
 
+### South America (Chile) - sa-west-1
+<a name="sa-west-1-supported-instances"></a>
+
+
+
+- ****General Purpose****
+  - **Instance type:** m6id.xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m6id.2xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m6id.4xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m6id.8xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m6id.12xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m6id.16xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m6id.24xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m6id.32xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m7i.xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m7i.2xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m7i.4xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m7i.8xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m7i.12xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m7i.16xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m7i.24xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m7i.48xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m7i-flex.xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m7i-flex.2xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m7i-flex.4xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m7i-flex.8xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m7i-flex.12xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m7i-flex.16xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8g.xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8g.2xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8g.4xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8g.8xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8g.12xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8g.16xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8g.24xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8g.48xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8gd.xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8gd.2xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8gd.4xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8gd.8xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8gd.12xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8gd.16xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8gd.24xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8gd.48xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8i.xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8i.2xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8i.4xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8i.8xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8i.12xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8i.16xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8i.24xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8i.32xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8i.48xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8i.96xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8i-flex.xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8i-flex.2xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8i-flex.4xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8i-flex.8xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8i-flex.12xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** m8i-flex.16xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+
+- ****Compute Optimized****
+  - **Instance type:** c6id.xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c6id.2xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c6id.4xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c6id.8xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c6id.12xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c6id.16xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c6id.24xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c6id.32xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c7i.xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c7i.2xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c7i.4xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c7i.8xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c7i.12xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c7i.16xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c7i.24xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c7i.48xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c7i-flex.xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c7i-flex.2xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c7i-flex.4xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c7i-flex.8xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c7i-flex.12xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c7i-flex.16xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8g.xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8g.2xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8g.4xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8g.8xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8g.12xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8g.16xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8g.24xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8g.48xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8gn.xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8gn.2xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8gn.4xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8gn.8xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8gn.12xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8gn.16xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8gn.24xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8gn.48xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8i.xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8i.2xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8i.4xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8i.8xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8i.12xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8i.16xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8i.24xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8i.32xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8i.48xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8i.96xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8i-flex.xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8i-flex.2xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8i-flex.4xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8i-flex.8xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8i-flex.12xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** c8i-flex.16xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+
+- ****Memory Optimized****
+  - **Instance type:** r6id.xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r6id.2xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r6id.4xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r6id.8xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r6id.12xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r6id.16xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r6id.24xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r6id.32xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r7i.xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r7i.2xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r7i.4xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r7i.8xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r7i.12xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r7i.16xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r7i.24xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r7i.48xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8g.xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8g.2xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8g.4xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8g.8xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8g.12xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8g.16xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8g.24xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8g.48xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8gd.xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8gd.2xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8gd.4xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8gd.8xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8gd.12xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8gd.16xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8gd.24xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8gd.48xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8i.xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8i.2xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8i.4xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8i.8xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8i.12xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8i.16xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8i.24xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8i.32xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8i.48xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8i.96xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8i-flex.xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8i-flex.2xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8i-flex.4xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8i-flex.8xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8i-flex.12xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** r8i-flex.16xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+
+- ****Storage Optimized****
+  - **Instance type:** i7i.xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** i7i.2xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** i7i.4xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** i7i.8xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** i7i.12xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** i7i.16xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** i7i.24xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** i7i.48xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** i7ie.xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** i7ie.2xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** i7ie.3xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** i7ie.6xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** i7ie.12xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** i7ie.18xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** i7ie.24xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** i7ie.48xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** i8g.xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** i8g.2xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** i8g.4xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** i8g.8xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** i8g.12xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** i8g.16xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** i8g.24xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+  - **Instance type:** i8g.48xlarge / **Minimum supported Amazon EMR version (5.x, 6.x, 7.x):** emr-5.36.2, emr-6.15.0, emr-7.14.0
+
+
+
 ## Previous generation instances
 <a name="emr-supported-instance-types-previous-generation"></a>
 

@@ -48,14 +48,14 @@ You can terminate one or more clusters using the Amazon EMR console. The steps t
 To terminate an unprotected cluster using the AWS CLI, use the `terminate-clusters` subcommand with the --cluster-ids parameter. 
 + Type the following command to terminate a single cluster and replace {{j-3KVXXXXXXX7UG}} with your cluster ID.
 
-  ```
-  1. aws emr terminate-clusters --cluster-ids {{j-3KVXXXXXXX7UG}}
+  ```bash
+  aws emr terminate-clusters --cluster-ids {{j-3KVXXXXXXX7UG}}
   ```
 
   To terminate multiple clusters, type the following command and replace {{j-3KVXXXXXXX7UG}} and {{j-WJ2XXXXXX8EU}} with your cluster IDs.
 
-  ```
-  1. aws emr terminate-clusters --cluster-ids {{j-3KVXXXXXXX7UG}} {{j-WJ2XXXXXX8EU}}
+  ```bash
+  aws emr terminate-clusters --cluster-ids {{j-3KVXXXXXXX7UG}} {{j-WJ2XXXXXX8EU}}
   ```
 
   For more information on using Amazon EMR commands in the AWS CLI, see [https://docs.aws.amazon.com/cli/latest/reference/emr](https://docs.aws.amazon.com/cli/latest/reference/emr).
@@ -66,20 +66,20 @@ To terminate a protected cluster using the AWS CLI, first disable termination pr
 
 1. Type the following command to disable termination protection and replace {{j-3KVTXXXXXX7UG}} with your cluster ID.
 
-   ```
-   1. aws emr modify-cluster-attributes --cluster-id {{j-3KVTXXXXXX7UG}} --no-termination-protected
+   ```bash
+   aws emr modify-cluster-attributes --cluster-id {{j-3KVTXXXXXX7UG}} --no-termination-protected
    ```
 
 1. To terminate the cluster, type the following command and replace {{j-3KVXXXXXXX7UG}} with your cluster ID.
 
-   ```
-   1. aws emr terminate-clusters --cluster-ids {{j-3KVXXXXXXX7UG}}
+   ```bash
+   aws emr terminate-clusters --cluster-ids {{j-3KVXXXXXXX7UG}}
    ```
 
    To terminate multiple clusters, type the following command and replace {{j-3KVXXXXXXX7UG}} and {{j-WJ2XXXXXX8EU}} with your cluster IDs.
 
-   ```
-   1. aws emr terminate-clusters --cluster-ids {{j-3KVXXXXXXX7UG}} {{j-WJ2XXXXXX8EU}}
+   ```bash
+   aws emr terminate-clusters --cluster-ids {{j-3KVXXXXXXX7UG}} {{j-WJ2XXXXXX8EU}}
    ```
 
    For more information on using Amazon EMR commands in the AWS CLI, see [https://docs.aws.amazon.com/cli/latest/reference/emr](https://docs.aws.amazon.com/cli/latest/reference/emr).

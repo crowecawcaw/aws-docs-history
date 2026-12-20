@@ -11,22 +11,22 @@ There are different ways to compress output that results from data processing. T
 
  If you are running a streaming job you can enable this by passing the streaming job these arguments. 
 
-```
-1. -jobconf mapred.output.compress=true
+```bash
+-jobconf mapred.output.compress=true
 ```
 
  You can also use a bootstrap action to automatically compress all job outputs. Here is how to do that with the Ruby client. 
 
-```
-1.    
-2. --bootstrap-actions s3://elasticmapreduce/bootstrap-actions/configure-hadoop \
-3. --args "-s,mapred.output.compress=true"
+```bash
+   
+--bootstrap-actions s3://elasticmapreduce/bootstrap-actions/configure-hadoop \
+--args "-s,mapred.output.compress=true"
 ```
 
  Finally, if are writing a Custom Jar you can enable output compression with the following line when creating your job. 
 
-```
-1. FileOutputFormat.setCompressOutput(conf, true);
+```java
+FileOutputFormat.setCompressOutput(conf, true);
 ```
 
 ## Intermediate data compression
@@ -36,8 +36,8 @@ There are different ways to compress output that results from data processing. T
 
  When writing a Custom Jar, use the following command: 
 
-```
-1. conf.setCompressMapOutput(true);
+```java
+conf.setCompressMapOutput(true);
 ```
 
 ## Using the Snappy library with Amazon EMR

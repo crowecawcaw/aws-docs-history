@@ -35,8 +35,8 @@ You can retrieve the primary public DNS name using the Amazon EMR console and th
 
 1. To retrieve the cluster identifier, type the following command.
 
-   ```
-   1. aws emr list-clusters
+   ```bash
+   aws emr list-clusters
    ```
 
    The output lists your clusters including the cluster IDs. Note the cluster ID for the cluster to which you are connecting.
@@ -59,8 +59,8 @@ You can retrieve the primary public DNS name using the Amazon EMR console and th
 
 1. To list the cluster instances including the public DNS name for the cluster, type one of the following commands. Replace {{j-2AL4XXXXXX5T9}} with the cluster ID returned by the previous command.
 
-   ```
-   1. aws emr list-instances --cluster-id {{j-2AL4XXXXXX5T9}}
+   ```bash
+   aws emr list-instances --cluster-id {{j-2AL4XXXXXX5T9}}
    ```
 
    Or:
@@ -114,8 +114,8 @@ Before you can use your Amazon EC2 key pair private key to create an SSH connect
 
 1. Type the following command to set the permissions. Replace {{\~/mykeypair.pem}} with the full path and file name of your key pair private key file. For example `C:/Users/<username>/.ssh/mykeypair.pem`.
 
-   ```
-   1. chmod 400 {{~/mykeypair.pem}}
+   ```bash
+   chmod 400 {{~/mykeypair.pem}}
    ```
 
    If you do not set permissions on the `.pem` file, you will receive an error indicating that your key file is unprotected and the key will be rejected. To connect, you only need to set permissions on the key pair private key file the first time you use it.
@@ -128,8 +128,8 @@ Before you can use your Amazon EC2 key pair private key to create an SSH connect
 
 1. To establish a connection to the primary node, type the following command. Replace {{ec2-\#\#\#-\#\#-\#\#-\#\#\#.compute-1.amazonaws.com}} with the primary public DNS name of your cluster and replace {{\~/mykeypair.pem}} with the full path and file name of your `.pem` file. For example `C:/Users/<username>/.ssh/mykeypair.pem`.
 
-   ```
-   1. ssh hadoop@{{ec2-###-##-##-###.compute-1.amazonaws.com}} -i {{~/mykeypair.pem}}
+   ```bash
+   ssh hadoop@{{ec2-###-##-##-###.compute-1.amazonaws.com}} -i {{~/mykeypair.pem}}
    ```
 **Important**  
 You must use the login name `hadoop` when you connect to the Amazon EMR primary node; otherwise, you may see an error similar to `Server refused our key`.
@@ -192,8 +192,8 @@ You can create an SSH connection with the primary node using the AWS CLI on Wind
 
 1. To retrieve the cluster identifier, type:
 
-   ```
-   1. aws emr list-clusters
+   ```bash
+   aws emr list-clusters
    ```
 
    The output lists your clusters including the cluster IDs. Note the cluster ID for the cluster to which you are connecting.

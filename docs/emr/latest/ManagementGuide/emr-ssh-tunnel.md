@@ -21,8 +21,8 @@ Before you begin, you need the public DNS name of the primary node and your key 
 
 1. Type the following command to open an SSH tunnel on your local machine. Replace {{\~/mykeypair.pem}} with the location and file name of your `.pem` file, replace {{8157}} with an unused, local port number, and replace {{ec2-\#\#\#-\#\#-\#\#-\#\#\#.compute-1.amazonaws.com}} with the primary public DNS name of your cluster. 
 
-   ```
-   1. ssh -i {{~/mykeypair.pem}} -N -D {{8157}} hadoop@{{ec2-###-##-##-###.compute-1.amazonaws.com}}
+   ```bash
+   ssh -i {{~/mykeypair.pem}} -N -D {{8157}} hadoop@{{ec2-###-##-##-###.compute-1.amazonaws.com}}
    ```
 
    After you issue this command, the terminal remains open and does not return a response. 
@@ -48,8 +48,8 @@ You can create an SSH connection with the primary node using the AWS CLI on Wind
 
 1. To retrieve the cluster identifier, type:
 
-   ```
-   1. aws emr list-clusters
+   ```bash
+   aws emr list-clusters
    ```
 
    The output lists your clusters including the cluster IDs. Note the cluster ID for the cluster to which you are connecting.

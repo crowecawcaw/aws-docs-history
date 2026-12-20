@@ -14,7 +14,7 @@ The default service role for cluster EC2 instances and its associated AWS defaul
 + The default role name is `EMR_EC2_DefaultRole`.
 + The `EMR_EC2_DefaultRole` default managed policy, `AmazonElasticMapReduceforEC2Role`, is nearing end of support. Instead of using a default managed policy for the EC2 instance profile, apply resource-based policies to S3 buckets and other resources that Amazon EMR needs, or use your own customer-managed policy with an IAM role as an instance profile. For more information, see [Creating a service role for cluster EC2 instances with least-privilege permissions](#emr-ec2-role-least-privilege).
 
-The following shows the contents of version 3 of `AmazonElasticMapReduceforEC2Role`.
+The following shows the contents of version 4 of `AmazonElasticMapReduceforEC2Role`.
 
 ------
 #### [ JSON ]
@@ -76,7 +76,8 @@ The following shows the contents of version 3 of `AmazonElasticMapReduceforEC2Ro
         "glue:UpdateUserDefinedFunction",
         "glue:DeleteUserDefinedFunction",
         "glue:GetUserDefinedFunction",
-        "glue:GetUserDefinedFunctions"
+        "glue:GetUserDefinedFunctions",
+        "glue:PostLineageEvent"
       ],
       "Sid": "AllowCLOUDWATCH"
     }

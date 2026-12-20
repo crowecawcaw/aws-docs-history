@@ -138,14 +138,14 @@ You can configure termination protection for a running cluster with the console 
 
   The following example enables termination protection on the cluster with ID {{j-3KVTXXXXXX7UG}}:
 
-  ```
-  1. aws emr modify-cluster-attributes --cluster-id {{j-3KVTXXXXXX7UG}} --termination-protected
+  ```bash
+  aws emr modify-cluster-attributes --cluster-id {{j-3KVTXXXXXX7UG}} --termination-protected
   ```
 
   The following example disables termination protection on the same cluster:
 
-  ```
-  1. aws emr modify-cluster-attributes --cluster-id {{j-3KVTXXXXXX7UG}} --no-termination-protected
+  ```bash
+  aws emr modify-cluster-attributes --cluster-id {{j-3KVTXXXXXX7UG}} --no-termination-protected
   ```
 
 ------

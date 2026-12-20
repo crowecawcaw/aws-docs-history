@@ -105,16 +105,16 @@ aws emr get-managed-scaling-policy --cluster-id {{j-123456}}
 The command produces the following example output.
 
 ```JSON
- 1. {
- 2.    "ManagedScalingPolicy": { 
- 3.       "ComputeLimits": { 
- 4.          "MinimumCapacityUnits": {{1}},
- 5.          "MaximumOnDemandCapacityUnits": {{10}},
- 6.          "MaximumCapacityUnits": {{10}},
- 7.          "UnitType": "Instances"
- 8.       }
- 9.    }
-10. }
+{
+   "ManagedScalingPolicy": { 
+      "ComputeLimits": { 
+         "MinimumCapacityUnits": {{1}},
+         "MaximumOnDemandCapacityUnits": {{10}},
+         "MaximumCapacityUnits": {{10}},
+         "UnitType": "Instances"
+      }
+   }
+}
 ```
 
 For more information about using Amazon EMR commands in the AWS CLI, see [https://docs.aws.amazon.com/cli/latest/reference/emr](https://docs.aws.amazon.com/cli/latest/reference/emr).

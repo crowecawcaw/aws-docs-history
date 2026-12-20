@@ -62,8 +62,8 @@ Specifying `EC2InstanceIdsToTerminate` must be done with caution. Instances are 
 
   To terminate a specific instance you need the instance group ID (returned by the `aws emr describe-cluster --cluster-id` subcommand) and the instance ID (returned by the `aws emr list-instances --cluster-id` subcommand), type the following command, replace {{ig-6RXXXXXX07SA}} with the instance group ID and replace {{i-f9XXXXf2}} with the instance ID.
 
-  ```
-  1. aws emr modify-instance-groups --instance-groups InstanceGroupId={{ig-6RXXXXXX07SA}},EC2InstanceIdsToTerminate={{i-f9XXXXf2}}
+  ```bash
+  aws emr modify-instance-groups --instance-groups InstanceGroupId={{ig-6RXXXXXX07SA}},EC2InstanceIdsToTerminate={{i-f9XXXXf2}}
   ```
 
   For more information about using Amazon EMR commands in the AWS CLI, see [https://docs.aws.amazon.com/cli/latest/reference/emr](https://docs.aws.amazon.com/cli/latest/reference/emr).
@@ -74,8 +74,8 @@ With the AWS CLI, you can add from 1–48 task instance groups to a cluster with
 
 1. To add a single task instance group to a cluster, type the following command and replace {{j-JXBXXXXXX37R}} with the cluster ID.
 
-   ```
-   1. aws emr add-instance-groups --cluster-id {{j-JXBXXXXXX37R}} --instance-groups InstanceCount={{6}},InstanceGroupType={{task}},InstanceType={{m5.xlarge}}
+   ```bash
+   aws emr add-instance-groups --cluster-id {{j-JXBXXXXXX37R}} --instance-groups InstanceCount={{6}},InstanceGroupType={{task}},InstanceType={{m5.xlarge}}
    ```
 
 1. To add multiple task instance groups to a cluster, type the following command and replace {{j-JXBXXXXXX37R}} with the cluster ID. You can add up to five task instance groups in a single command.
@@ -126,86 +126,86 @@ In the AWS CLI, the `list-instances` subcommand returns all instances and their 
 Type the `describe-cluster` subcommand with the `--cluster-id` parameter to view the state of the instances in your cluster.
 + To view information on all instances and instance groups in a cluster, type the following command and replace {{j-3KVXXXXXXY7UG}} with the cluster ID.
 
-  ```
-  1. aws emr describe-cluster --cluster-id {{j-3KVXXXXXXY7UG}}
+  ```bash
+  aws emr describe-cluster --cluster-id {{j-3KVXXXXXXY7UG}}
   ```
 
   The output displays information about your instance groups and the state of the instances:
 
-  ```
-   1. {
-   2.     "Cluster": {
-   3.         "Status": {
-   4.             "Timeline": {
-   5.                 "ReadyDateTime": 1413187781.245,
-   6.                 "CreationDateTime": 1413187405.356
-   7.             },
-   8.             "State": "WAITING",
-   9.             "StateChangeReason": {
-  10.                 "Message": "Waiting after step completed"
-  11.             }
-  12.         },
-  13.         "Ec2InstanceAttributes": {
-  14.             "Ec2AvailabilityZone": "us-west-2b"
-  15.         },
-  16.         "Name": "Development Cluster",
-  17.         "Tags": [],
-  18.         "TerminationProtected": false,
-  19.         "RunningAmiVersion": "3.2.1",
-  20.         "NormalizedInstanceHours": 16,
-  21.         "InstanceGroups": [
-  22.             {
-  23.                 "RequestedInstanceCount": 1,
-  24.                 "Status": {
-  25.                     "Timeline": {
-  26.                         "ReadyDateTime": 1413187775.749,
-  27.                         "CreationDateTime": 1413187405.357
-  28.                     },
-  29.                     "State": "RUNNING",
-  30.                     "StateChangeReason": {
-  31.                         "Message": ""
-  32.                     }
-  33.                 },
-  34.                 "Name": "MASTER",
-  35.                 "InstanceGroupType": "MASTER",
-  36.                 "InstanceType": "m5.xlarge",
-  37.                 "Id": "ig-3ETXXXXXXFYV8",
-  38.                 "Market": "ON_DEMAND",
-  39.                 "RunningInstanceCount": 1
-  40.             },
-  41.             {
-  42.                 "RequestedInstanceCount": 1,
-  43.                 "Status": {
-  44.                     "Timeline": {
-  45.                         "ReadyDateTime": 1413187781.301,
-  46.                         "CreationDateTime": 1413187405.357
-  47.                     },
-  48.                     "State": "RUNNING",
-  49.                     "StateChangeReason": {
-  50.                         "Message": ""
-  51.                     }
-  52.                 },
-  53.                 "Name": "CORE",
-  54.                 "InstanceGroupType": "CORE",
-  55.                 "InstanceType": "m5.xlarge",
-  56.                 "Id": "ig-3SUXXXXXXQ9ZM",
-  57.                 "Market": "ON_DEMAND",
-  58.                 "RunningInstanceCount": 1
-  59.             }
-  60. ...
-  61. }
+  ```json
+  {
+      "Cluster": {
+          "Status": {
+              "Timeline": {
+                  "ReadyDateTime": 1413187781.245,
+                  "CreationDateTime": 1413187405.356
+              },
+              "State": "WAITING",
+              "StateChangeReason": {
+                  "Message": "Waiting after step completed"
+              }
+          },
+          "Ec2InstanceAttributes": {
+              "Ec2AvailabilityZone": "us-west-2b"
+          },
+          "Name": "Development Cluster",
+          "Tags": [],
+          "TerminationProtected": false,
+          "RunningAmiVersion": "3.2.1",
+          "NormalizedInstanceHours": 16,
+          "InstanceGroups": [
+              {
+                  "RequestedInstanceCount": 1,
+                  "Status": {
+                      "Timeline": {
+                          "ReadyDateTime": 1413187775.749,
+                          "CreationDateTime": 1413187405.357
+                      },
+                      "State": "RUNNING",
+                      "StateChangeReason": {
+                          "Message": ""
+                      }
+                  },
+                  "Name": "MASTER",
+                  "InstanceGroupType": "MASTER",
+                  "InstanceType": "m5.xlarge",
+                  "Id": "ig-3ETXXXXXXFYV8",
+                  "Market": "ON_DEMAND",
+                  "RunningInstanceCount": 1
+              },
+              {
+                  "RequestedInstanceCount": 1,
+                  "Status": {
+                      "Timeline": {
+                          "ReadyDateTime": 1413187781.301,
+                          "CreationDateTime": 1413187405.357
+                      },
+                      "State": "RUNNING",
+                      "StateChangeReason": {
+                          "Message": ""
+                      }
+                  },
+                  "Name": "CORE",
+                  "InstanceGroupType": "CORE",
+                  "InstanceType": "m5.xlarge",
+                  "Id": "ig-3SUXXXXXXQ9ZM",
+                  "Market": "ON_DEMAND",
+                  "RunningInstanceCount": 1
+              }
+  ...
+  }
   ```
 
   To view information about a particular instance group, type the `list-instances` subcommand with the `--cluster-id` and `--instance-group-types` parameters. You can view information for the primary, core, or task groups.
 
-  ```
-  1. aws emr list-instances --cluster-id {{j-3KVXXXXXXY7UG}} --instance-group-types {{"CORE"}}
+  ```bash
+  aws emr list-instances --cluster-id {{j-3KVXXXXXXY7UG}} --instance-group-types {{"CORE"}}
   ```
 
   Use the `modify-instance-groups` subcommand with the `--instance-groups` parameter to reset a cluster in the `SUSPENDED` state. The instance group id is returned by the `describe-cluster` subcommand.
 
-  ```
-  1. aws emr modify-instance-groups --instance-groups InstanceGroupId={{ig-3SUXXXXXXQ9ZM}},InstanceCount={{3}}
+  ```bash
+  aws emr modify-instance-groups --instance-groups InstanceGroupId={{ig-3SUXXXXXXQ9ZM}},InstanceCount={{3}}
   ```
 
 ## Considerations when reducing cluster size

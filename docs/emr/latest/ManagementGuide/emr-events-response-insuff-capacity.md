@@ -2,7 +2,7 @@
 
 # Responding to Amazon EMR cluster insufficient instance capacity events
 
-## Overview
+## Insufficient instance capacity
 <a name="emr-events-response-insuff-capacity-overview"></a>
 
 Amazon EMR clusters return the event code `EC2 provisioning - Insufficient Instance Capacity` when the selected Availability Zone doesn't have enough capacity to fulfill your cluster start or resize request. The event emits periodically with both instance groups and instance fleets if Amazon EMR repeatedly encounters insufficient capacity exceptions and can't fulfill your provisioning request for a cluster start or cluster resize operation.
@@ -18,178 +18,86 @@ We recommend that you respond to an insufficient-capacity event in one of the fo
 
 You can also set up rules or automated responses to an insufficient capacity event, as described in the next section.
 
-## Automated recovery from an insufficient capacity event
+## Assessing an insufficient capacity event
 <a name="emr-events-response-insuff-capacity-ex"></a>
 
-You can build automation in response to Amazon EMR events such as the ones with event code `EC2 provisioning - Insufficient Instance Capacity`. For example, the following AWS Lambda function terminates an EMR cluster with an instance group that uses On-Demand instances, and then creates a new EMR cluster with an instance group that contains different instance types than the original request.
+The following Python AWS Lambda function checks an insufficient capacity event for a primary or core instance group. It logs a recommendation to review capacity when the cluster is still in `STARTING` or `BOOTSTRAPPING` at least 20 minutes after creation. This threshold measures time since cluster creation, not how long the capacity error has persisted. Adjust the threshold for your workload.
 
-The following conditions trigger the automated process to occur:
-+ The insufficient capacity event has been emitting for primary or core nodes for more than 20 minutes.
-+ The cluster is not in a **READY** or **WAITING** state. For more information about EMR cluster states, see [Understanding the cluster lifecycle](emr-overview.md#emr-overview-cluster-lifecycle).
+The function only reads cluster information and writes to its logs. It doesn't terminate a cluster or create a replacement. Capacity can recover while an event is being delivered, so review current capacity and workload status before you take action. For cluster states, see [Understanding the cluster lifecycle](emr-overview.md#emr-overview-cluster-lifecycle).
 
-**Note**  
-When you build an automated process for an insufficient capacity exception, you should consider that the insufficient capacity event is recoverable. Capacity often shifts and your clusters will resume the resize or start operation as soon as Amazon EC2 capacity becomes available.
+**To configure the example function**
 
-**Example function to respond to insufficient capacity event**  
+1. Create a Lambda function with a supported Python runtime in the same account and AWS Region as the cluster. Save the example code as `lambda_function.py` and configure the handler as `lambda_function.lambda_handler`.
+
+1. Set the function's `EMR_CLUSTER_ID` environment variable to the ID of the cluster that you want to monitor.
+
+1. The execution role must have `elasticmapreduce:DescribeCluster` permission for that cluster and permission to send logs to Amazon CloudWatch Logs. For logging permissions, see [Sending Lambda function logs to CloudWatch Logs](https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html).
+
+1. Configure an event rule to invoke the function, as described in [Creating rules for Amazon EMR events with CloudWatch](emr-events-cloudwatch-console.md).
+
+If the cluster lookup fails, the function raises the SDK exception so that Lambda records a failed invocation. It doesn't return a recommendation when cluster information is unavailable.
+
+**Example – Check cluster startup after an insufficient capacity event**  
 
 ```python
-// Lambda code with Python 3.10 and handler is lambda_function.lambda_handler
-// Note: related IAM role requires permission to use Amazon EMR
-
 import json
+import os
+from datetime import datetime, timedelta, timezone
+
 import boto3
-import datetime
-from datetime import timezone
 
-INSUFFICIENT_CAPACITY_EXCEPTION_DETAIL_TYPE = "EMR Instance Group Provisioning"
-INSUFFICIENT_CAPACITY_EXCEPTION_EVENT_CODE = (
-    "EC2 provisioning - Insufficient Instance Capacity"
-)
-ALLOWED_INSTANCE_TYPES_TO_USE = [
-    "m5.xlarge",
-    "c5.xlarge",
-    "m5.4xlarge",
-    "m5.2xlarge",
-    "t3.xlarge",
-]
-CLUSTER_START_ACCEPTABLE_STATES = ["WAITING", "RUNNING"]
-CLUSTER_START_SLA = 20
-
-CLIENT = boto3.client("emr", region_name="us-east-1")
-
-# checks if the incoming event is 'EMR Instance Fleet Provisioning' with eventCode 'EC2 provisioning - Insufficient Instance Capacity'
-def is_insufficient_capacity_event(event):
-    if not event["detail"]:
-        return False
-    else:
-        return (
-            event["detail-type"] == INSUFFICIENT_CAPACITY_EXCEPTION_DETAIL_TYPE
-            and event["detail"]["eventCode"]
-            == INSUFFICIENT_CAPACITY_EXCEPTION_EVENT_CODE
-        )
-
-
-# checks if the cluster is eligible for termination
-def is_cluster_eligible_for_termination(event, describeClusterResponse):
-    # instanceGroupType could be CORE, MASTER OR TASK
-    instanceGroupType = event["detail"]["instanceGroupType"]
-    clusterCreationTime = describeClusterResponse["Cluster"]["Status"]["Timeline"][
-        "CreationDateTime"
-    ]
-    clusterState = describeClusterResponse["Cluster"]["Status"]["State"]
-
-    now = datetime.datetime.now()
-    now = now.replace(tzinfo=timezone.utc)
-    isClusterStartSlaBreached = clusterCreationTime < now - datetime.timedelta(
-        minutes=CLUSTER_START_SLA
-    )
-
-    # Check if instance group receiving Insufficient capacity exception is CORE or PRIMARY (MASTER),
-    # and it's been more than 20 minutes since cluster was created but the cluster state and the cluster state is not updated to RUNNING or WAITING
-    if (
-        (instanceGroupType == "CORE" or instanceGroupType == "MASTER")
-        and isClusterStartSlaBreached
-        and clusterState not in CLUSTER_START_ACCEPTABLE_STATES
-    ):
-        return True
-    else:
-        return False
-
-
-# Choose item from the list except the exempt value
-def choice_excluding(exempt):
-    for i in ALLOWED_INSTANCE_TYPES_TO_USE:
-        if i != exempt:
-            return i
-
-
-# Create a new cluster by choosing different InstanceType.
-def create_cluster(event):
-    # instanceGroupType cloud be CORE, MASTER OR TASK
-    instanceGroupType = event["detail"]["instanceGroupType"]
-
-    # Following two lines assumes that the customer that created the cluster already knows which instance types they use in original request
-    instanceTypesFromOriginalRequestMaster = "m5.xlarge"
-    instanceTypesFromOriginalRequestCore = "m5.xlarge"
-
-    # Select new instance types to include in the new createCluster request
-    instanceTypeForMaster = (
-        instanceTypesFromOriginalRequestMaster
-        if instanceGroupType != "MASTER"
-        else choice_excluding(instanceTypesFromOriginalRequestMaster)
-    )
-    instanceTypeForCore = (
-        instanceTypesFromOriginalRequestCore
-        if instanceGroupType != "CORE"
-        else choice_excluding(instanceTypesFromOriginalRequestCore)
-    )
-
-    print("Starting to create cluster...")
-    instances = {
-        "InstanceGroups": [
-            {
-                "InstanceRole": "MASTER",
-                "InstanceCount": 1,
-                "InstanceType": instanceTypeForMaster,
-                "Market": "ON_DEMAND",
-                "Name": "Master",
-            },
-            {
-                "InstanceRole": "CORE",
-                "InstanceCount": 1,
-                "InstanceType": instanceTypeForCore,
-                "Market": "ON_DEMAND",
-                "Name": "Core",
-            },
-        ]
-    }
-    response = CLIENT.run_job_flow(
-        Name="Test Cluster",
-        Instances=instances,
-        VisibleToAllUsers=True,
-        JobFlowRole="EMR_EC2_DefaultRole",
-        ServiceRole="EMR_DefaultRole",
-        ReleaseLabel="emr-6.10.0",
-    )
-
-    return response["JobFlowId"]
-
-
-# Terminated the cluster using clusterId received in an event
-def terminate_cluster(event):
-    print("Trying to terminate cluster, clusterId: " + event["detail"]["clusterId"])
-    response = CLIENT.terminate_job_flows(JobFlowIds=[event["detail"]["clusterId"]])
-    print(f"Terminate cluster response: {response}")
-
-
-def describe_cluster(event):
-    response = CLIENT.describe_cluster(ClusterId=event["detail"]["clusterId"])
-    return response
+CLIENT = boto3.client("emr")
+CLUSTER_ID = os.environ["EMR_CLUSTER_ID"]
+STARTUP_REVIEW_AFTER = timedelta(minutes=20)
 
 
 def lambda_handler(event, context):
-    if is_insufficient_capacity_event(event):
-        print(
-            "Received insufficient capacity event for instanceGroup, clusterId: "
-            + event["detail"]["clusterId"]
-        )
+    detail = event.get("detail") or {}
+    if (
+        event.get("source") != "aws.emr"
+        or event.get("detail-type") != "EMR Instance Group Provisioning"
+        or detail.get("eventCode")
+        != "EC2 provisioning - Insufficient Instance Capacity"
+        or detail.get("instanceGroupType") not in {"MASTER", "CORE"}
+        or detail.get("clusterId") != CLUSTER_ID
+    ):
+        return {"recommendation": "IGNORE"}
 
-        describeClusterResponse = describe_cluster(event)
+    cluster = CLIENT.describe_cluster(ClusterId=CLUSTER_ID)["Cluster"]
+    status = cluster["Status"]
+    state = status["State"]
+    recommendation = "NO_ACTION"
+    if state in {"STARTING", "BOOTSTRAPPING"}:
+        created = status["Timeline"]["CreationDateTime"]
+        if datetime.now(timezone.utc) - created >= STARTUP_REVIEW_AFTER:
+            recommendation = "REVIEW_CAPACITY"
 
-        shouldTerminateCluster = is_cluster_eligible_for_termination(
-            event, describeClusterResponse
-        )
-        if shouldTerminateCluster:
-            terminate_cluster(event)
-
-            clusterId = create_cluster(event)
-            print("Created a new cluster, clusterId: " + clusterId)
-        else:
-            print(
-                "Cluster is not eligible for termination, clusterId: "
-                + event["detail"]["clusterId"]
-            )
-
-    else:
-        print("Received event is not insufficient capacity event, skipping")
+    result = {
+        "eventId": event.get("id"),
+        "eventTime": event.get("time"),
+        "clusterId": CLUSTER_ID,
+        "clusterState": state,
+        "recommendation": recommendation,
+    }
+    print(json.dumps(result))
+    return result
 ```
+
+The event value `MASTER` identifies the primary instance group. `NO_ACTION` means that this example's startup review conditions aren't met; it doesn't indicate that the cluster or its workloads are healthy. Repeated events can produce repeated log entries, but the function doesn't change cluster resources.
+
+### Before automating cluster replacement
+<a name="emr-events-recovery-considerations"></a>
+
+If you extend event handling to replace clusters, use a separate recovery workflow with the following controls:
+
+1. Confirm that the workflow manages the affected cluster. Recheck its current state, capacity, and running steps before making changes. An event might describe a condition that has already recovered. A task fleet resize timeout alone doesn't justify terminating a running cluster.
+
+1. Store recovery progress durably and allow only one recovery operation for the affected cluster at a time. Handle repeated events and concurrent function invocations. Deduplicating by event ID alone doesn't cover separate events for the same capacity problem.
+
+1. Build the replacement request from your saved cluster configuration. Preserve the release, applications, roles, security configuration, network settings, bootstrap actions, logging, and required capacity. Plan how to recover data and resume work, including steps that might have already completed. Change only the capacity settings that you intend to change.
+
+1. If replacement requires terminating the original cluster, respect termination protection and wait for `TERMINATED` or `TERMINATED_WITH_ERRORS` before creating its replacement. Set a time limit for the wait and stop the workflow for review if termination fails or doesn't finish in time.
+
+   Record the replacement cluster ID. If a create request times out or its response is lost, check whether it created a cluster. Resolve that outcome before submitting another request. Pause for review if you can't determine the outcome.
+
+For termination behavior, see [Terminate an Amazon EMR cluster in the starting, running, or waiting states](UsingEMR_TerminateJobFlow.md).

@@ -213,16 +213,16 @@ You can use IAM commands from the AWS Command Line Interface to delete a service
 
 **To delete a service-linked role (CLI)**
 
-1. To check the status of the deletion task, you must capture the `deletion-task-id` from the response. Type the following command to submit a service-linked role deletion request:
+1. To check the status of the deletion task, you must capture the `deletion-task-id` from the response. Run [delete-service-linked-role](https://docs.aws.amazon.com/cli/latest/reference/iam/delete-service-linked-role.html) to submit a service-linked role deletion request:
 
    ```
-   $ aws iam [delete-service-linked-role](https://docs.aws.amazon.com/cli/latest/reference/iam/delete-service-linked-role.html) --role-name AWSServiceRoleForEMRWAL
+   $ aws iam delete-service-linked-role --role-name AWSServiceRoleForEMRWAL
    ```
 
-1. Type the following command to check the status of the deletion task:
+1. Run [get-service-linked-role-deletion-status](https://docs.aws.amazon.com/cli/latest/reference/iam/get-service-linked-role-deletion-status.html) to check the status of the deletion task:
 
    ```
-   $ aws iam [get-service-linked-role-deletion-status](https://docs.aws.amazon.com/cli/latest/reference/iam/get-service-linked-role-deletion-status.html) --deletion-task-id {{deletion-task-id}}
+   $ aws iam get-service-linked-role-deletion-status --deletion-task-id {{deletion-task-id}}
    ```
 
    The status of the deletion task can be `NOT_STARTED`, `IN_PROGRESS`, `SUCCEEDED`, or `FAILED`. If the deletion fails, the call returns the reason that it failed so that you can troubleshoot.

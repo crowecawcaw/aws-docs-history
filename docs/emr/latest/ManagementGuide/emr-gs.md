@@ -27,7 +27,9 @@ You'll find links to more detailed topics as you work through the tutorial, and 
 ### Prepare storage for Amazon EMR
 <a name="emr-getting-started-prepare-storage"></a>
 
-When you use Amazon EMR, you can choose from a variety of file systems to store input data, output data, and log files. In this tutorial, you use EMRFS to store data in an S3 bucket. EMRFS is an implementation of the Hadoop file system that lets you read and write regular files to Amazon S3. For more information, see [Working with storage and file systems with Amazon EMR](emr-plan-file-systems.md).
+The resources in this tutorial might incur charges to your AWS account for S3 storage, Amazon EC2 instances, and the Amazon EMR cluster. You use an S3 bucket to store the application, input data, output data, and logs. Your Spark application reads and writes data with `s3://` paths. For more information about file systems, see [Working with storage and file systems with Amazon EMR](emr-plan-file-systems.md).
+
+For current costs, see [Amazon S3 pricing](https://aws.amazon.com/s3/pricing/), [Amazon EC2 pricing](https://aws.amazon.com/ec2/pricing/), and [Amazon EMR pricing](https://aws.amazon.com/emr/pricing/).
 
 To create a bucket for this tutorial, follow the instructions in [How do I create an S3 bucket?](https://docs.aws.amazon.com/AmazonS3/latest/user-guide/create-bucket.html) in the *Amazon Simple Storage Service Console User Guide*. Create the bucket in the same AWS Region where you plan to launch your Amazon EMR cluster. For example, US West (Oregon) us-west-2. 
 
@@ -113,10 +115,30 @@ name,inspection_result,inspection_closed_business,violation_type,violation_point
 
 For more information about setting up data for EMR, see [Prepare input data for processing with Amazon EMR](emr-plan-input.md).
 
+### Prepare permissions and networking
+<a name="emr-getting-started-prepare-permissions"></a>
+
+These prerequisites require permissions to create IAM roles and policies. For both the console and AWS CLI procedures, ask your IAM administrator to complete the following tasks before you launch the cluster:
++ Create the service role `EMR_DefaultRole_V2` with the `AmazonEMRServicePolicy_v2` managed policy and a trust policy that allows Amazon EMR to assume the role. For the permissions and trust policy, see [Service role for Amazon EMR (EMR role)](emr-iam-role.md). For role creation instructions, see [Create a role to delegate permissions to an AWS service](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html).
++ Create an EC2 role and an instance profile with the same name. The role must trust Amazon EC2. It also needs a customer managed policy for the cluster features and application that you use.
+
+  Scope its S3 access to the tutorial resources: read the script and input CSV, read and write the output prefix, and write cluster logs to the `logs/` prefix. The Spark application also needs permission to delete objects in its output prefix because it uses overwrite mode.
+
+  For the required feature permissions, see [Creating a service role for cluster EC2 instances with least-privilege permissions](emr-iam-role-for-ec2.md#emr-ec2-role-least-privilege). For instructions on creating an instance profile, see [Use instance profiles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2_instance-profiles.html). Save the instance profile name for the launch procedure.
++ Grant `EMR_DefaultRole_V2` permission to perform `iam:PassRole` on the Amazon Resource Name (ARN) of your EC2 role. Restrict this permission to Amazon EC2 with the `iam:PassedToService` condition key.
+
+  The default grant in `AmazonEMRServicePolicy_v2` covers `EMR_EC2_DefaultRole`, so a role with a different name needs an additional grant. For more information, see [Securing iam:PassRole](emr-managed-iam-policies.md#securing-iampassrole).
++ The identity that you use for this tutorial must have permission to create and manage the cluster and to upload and retrieve the tutorial's S3 objects. It also needs `iam:PassRole` for the service role and the EC2 role. Scope each grant to the role ARN and the service that receives it: Amazon EMR for the service role and Amazon EC2 for the EC2 role.
+
+  The default grants in `AmazonEMRFullAccessPolicy_v2` cover specific default roles, so check that your custom EC2 role is allowed. For instructions on granting `iam:PassRole` permissions, see [Grant permissions to pass a role to an AWS service](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html).
++ Choose a subnet configured for Amazon EMR and an EC2 key pair in the same Region as your S3 bucket. For networking requirements, see [Configure networking in a VPC for Amazon EMR](emr-plan-vpc-subnet.md). Add the tag `for-use-with-amazon-emr-managed-policies=true` to the subnet and any existing security groups that the cluster uses. Also tag the VPC if Amazon EMR creates security groups. Follow [Tagging resources to use managed policies](emr-managed-iam-policies.md#manually-tagged-resources) before you launch the cluster. The following CLI example supplies the required cluster tag. The Amazon EMR console adds that tag automatically.
+
 ### Launch an Amazon EMR cluster
 <a name="emr-getting-started-launch-sample-cluster"></a>
 
-After you prepare a storage location and your application, you can launch a sample Amazon EMR cluster. In this step, you launch an Apache Spark cluster using the latest [Amazon EMR release version](https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-release-components.html).
+After you prepare your application, permissions, and networking, launch a sample Spark cluster with Amazon EMR 7.14.0, a release in the 7.x series. The following console and CLI procedures use the same release. For release details, see [Amazon EMR 7.14.0](https://docs.aws.amazon.com/emr/latest/ReleaseGuide/emr-7140-release.html). Use the same Region for the cluster and the resources that you prepared.
+
+When you finish the tutorial, terminate the cluster and delete the S3 objects that you created to avoid ongoing charges. Follow the console or CLI instructions in [Step 3: Clean up your Amazon EMR resources](#emr-getting-started-clean-up). Terminating the cluster also terminates its Amazon EC2 instances.
 
 ------
 #### [ Console ]
@@ -127,7 +149,11 @@ After you prepare a storage location and your application, you can launch a samp
 
 1. Under **EMR on EC2** in the left navigation pane, choose **Clusters**, and then choose **Create cluster**.
 
-1. On the **Create Cluster** page, note the default values for **Release**, **Instance type**, **Number of instances**, and **Permissions**. These fields automatically populate with values that work for general-purpose clusters.
+1. On the **Create Cluster** page, choose `emr-7.14.0` for **Release**.
+
+1. Configure three `m5.xlarge` instances: one primary node and two core nodes.
+
+1. Choose the VPC and subnet that you prepared in [Prepare permissions and networking](#emr-getting-started-prepare-permissions).
 
 1. In the **Cluster name** field, enter a unique cluster name to help you identify your cluster, such as {{My first cluster}}. Your cluster name can't contain the characters <, >, $, \|, or ` (backtick).
 
@@ -137,7 +163,7 @@ Choose the applications you want on your Amazon EMR cluster before you launch th
 
 1. Under **Cluster logs**, select the Publish cluster-specific logs to Amazon S3 check box. Replace the **Amazon S3 location** value with the Amazon S3 bucket you created, followed by **/logs**. For example, **s3://amzn-s3-demo-bucket/logs**. Adding **/logs** creates a new folder called 'logs' in your bucket, where Amazon EMR can copy the log files of your cluster.
 
-1. Under **Security configuration and permissions**, choose your **EC2 key pair**. In the same section, select the **Service role for Amazon EMR** dropdown menu and choose **EMR\_DefaultRole**. Then, select the **IAM role for instance profile** dropdown menu and choose **EMR\_EC2\_DefaultRole**. 
+1. Under **Security configuration and permissions**, choose your **EC2 key pair**. In the same section, for **Service role for Amazon EMR**, choose `EMR_DefaultRole_V2`. For **IAM role for instance profile**, choose the custom instance profile that you prepared. 
 
 1. Choose **Create cluster** to launch the cluster and open the cluster details page.
 
@@ -150,32 +176,28 @@ Your cluster status changes to **Waiting** when the cluster is up, running, and 
 
 **To launch a cluster with Spark installed with the AWS CLI**
 
-1. Create IAM default roles that you can then use to create your cluster by using the following command.
+1. Configure the AWS CLI to use your tutorial identity and the Region where you prepared your resources. Use this profile and Region for all the commands in this tutorial. For instructions on configuring the AWS CLI, see [Configure the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-configure.html). Complete [Prepare permissions and networking](#emr-getting-started-prepare-permissions) before you run the launch command.
 
-   ```bash
-   aws emr create-default-roles
-   ```
-
-   For more information about `create-default-roles`, see the [AWS CLI Command Reference](https://docs.aws.amazon.com/cli/latest/reference/emr/create-default-roles.html).
-
-1. Create a Spark cluster with the following command. Enter a name for your cluster with the `--name` option, and specify the name of your EC2 key pair with the `--ec2-attributes` option.
+1. Create a Spark cluster with the following AWS CLI command. Replace `{{cluster-name}}` with a name for your cluster. Replace `{{key-pair-name}}`, `{{subnet-id}}`, and `{{instance-profile-name}}` with the resources that you prepared. Replace `{{amzn-s3-demo-bucket}}` with your tutorial bucket name.
 
    ```bash
    aws emr create-cluster \
-   --name {{"<My First EMR Cluster>"}} \
-   --release-label {{<emr-5.36.2>}} \
+   --name "{{cluster-name}}" \
+   --release-label emr-7.14.0 \
    --applications Name=Spark \
-   --ec2-attributes KeyName={{<myEMRKeyPairName>}} \
+   --service-role EMR_DefaultRole_V2 \
+   --ec2-attributes 'KeyName={{key-pair-name}},SubnetId={{subnet-id}},InstanceProfile={{instance-profile-name}}' \
    --instance-type m5.xlarge \
    --instance-count 3 \
-   --use-default-roles
+   --log-uri s3://{{amzn-s3-demo-bucket}}/logs/ \
+   --tags for-use-with-amazon-emr-managed-policies=true
    ```
 
-   Note the other required values for `--instance-type`, `--instance-count`, and `--use-default-roles`. These values have been chosen for general-purpose clusters. For more information about `create-cluster`, see the [AWS CLI Command Reference](https://docs.aws.amazon.com/cli/latest/reference/emr/create-cluster.html).
+   The cluster has one primary node and two core nodes. It uses the specified service role and instance profile and sends logs to your tutorial bucket. After you finish the tutorial, terminate the cluster and delete the tutorial's S3 objects as described in [Step 3: Clean up your Amazon EMR resources](#emr-getting-started-clean-up) to avoid ongoing charges. For more information about `create-cluster`, see the [AWS CLI Command Reference](https://docs.aws.amazon.com/cli/latest/reference/emr/create-cluster.html).
 **Note**  
 Linux line continuation characters (\\) are included for readability. They can be removed or used in Linux commands. For Windows, remove them or replace with a caret (^).
 
-   You should see output like the following. The output shows the `ClusterId` and `ClusterArn` of your new cluster. Note your `ClusterId`. You use the `ClusterId` to check on the cluster status and to submit work.
+   A successful command returns the `ClusterId` and `ClusterArn` of your new cluster, as in the following output. Save your `ClusterId`. You use the `ClusterId` to check on the cluster status and to submit work.
 
    ```json
    {
@@ -183,6 +205,8 @@ Linux line continuation characters (\\) are included for readability. They can b
        "ClusterArn": "{{myClusterArn}}"
    }
    ```
+
+   If the command returns a permissions error, ask your IAM administrator to check the caller's permissions and the service role's `iam:PassRole` grant. Also verify the required resource tags. For these requirements, see [Prepare permissions and networking](#emr-getting-started-prepare-permissions).
 
 1. Check your cluster status with the following command.
 
@@ -274,7 +298,7 @@ After you launch a cluster, you can submit work to the running cluster to proces
    ```bash
    aws emr add-steps \
    --cluster-id {{<myClusterId>}} \
-   --steps Type=Spark,Name={{"<My Spark Application>"}},ActionOnFailure=CONTINUE,Args=[{{<s3://amzn-s3-demo-bucket/health_violations.py>}},--data_source,{{<s3://amzn-s3-demo-bucket/food_establishment_data.csv>}},--output_uri,{{<s3://amzn-s3-demo-bucket/MyOutputFolder>}}]
+   --steps 'Type=Spark,Name={{"<My Spark Application>"}},ActionOnFailure=CONTINUE,Args=[{{<s3://amzn-s3-demo-bucket/health_violations.py>}},--data_source,{{<s3://amzn-s3-demo-bucket/food_establishment_data.csv>}},--output_uri,{{<s3://amzn-s3-demo-bucket/MyOutputFolder>}}]'
    ```
 
    For more information about submitting steps using the CLI, see the [AWS CLI Command Reference](https://docs.aws.amazon.com/cli/latest/reference/emr/add-steps.html).

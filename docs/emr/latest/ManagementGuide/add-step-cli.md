@@ -5,15 +5,16 @@
 The following procedures demonstrate how to add steps to a newly created cluster and to a running cluster with the AWS CLI. Both examples use the `--steps` subcommand to add steps to the cluster. 
 
 **To add steps during cluster creation**
-+ Type the following command to create a cluster and add an Apache Pig step. Make sure to replace {{`myKey`}} with the name of your Amazon EC2 key pair.
++ Run the following command to create a cluster and add an Apache Spark step. Make sure to replace {{`myKey`}} with the name of your Amazon EC2 key pair.
 
-  ```
-  1. aws emr create-cluster --name "{{Test cluster}}" \
-  2. --applications Name={{Spark}} \
-  3. --use-default-roles \
-  4. --ec2-attributes KeyName={{myKey}} \
-  5. --instance-groups InstanceGroupType={{PRIMARY}},InstanceCount={{1}},InstanceType={{m5.xlarge}} InstanceGroupType={{CORE}},InstanceCount={{2}},InstanceType={{m5.xlarge}} \
-  6. --steps '[{"Args":["spark-submit","--deploy-mode","cluster","--class","org.apache.spark.examples.SparkPi","/usr/lib/spark/examples/jars/spark-examples.jar","5"],"Type":"CUSTOM_JAR","ActionOnFailure":"CONTINUE","Jar":"command-runner.jar","Properties":"","Name":"Spark application"}]'
+  ```bash
+  aws emr create-cluster --name "{{Test cluster}}" \
+  --release-label {{emr-7.14.0}} \
+  --applications Name={{Spark}} \
+  --use-default-roles \
+  --ec2-attributes KeyName={{myKey}} \
+  --instance-groups InstanceGroupType=MASTER,InstanceCount={{1}},InstanceType={{m5.xlarge}} InstanceGroupType=CORE,InstanceCount={{2}},InstanceType={{m5.xlarge}} \
+  --steps '[{"Args":["spark-submit","--deploy-mode","cluster","--class","org.apache.spark.examples.SparkPi","/usr/lib/spark/examples/jars/spark-examples.jar","5"],"Type":"CUSTOM_JAR","ActionOnFailure":"CONTINUE","Jar":"command-runner.jar","Properties":"","Name":"Spark application"}]'
   ```
 **Note**  
 The list of arguments changes depending on the type of step.
@@ -22,10 +23,10 @@ The list of arguments changes depending on the type of step.
 
   The output is a cluster identifier similar to the following. 
 
-  ```
-  1. {
-  2.     "ClusterId": "j-2AXXXXXXGAPLF"
-  3. }
+  ```json
+  {
+      "ClusterId": "j-2AXXXXXXGAPLF"
+  }
   ```
 
 **To add a step to a running cluster**
@@ -38,12 +39,12 @@ The list of arguments changes depending on the type of step.
 
    The output is a step identifier similar to the following.
 
-  ```
-  1. {
-  2.     "StepIds": [
-  3. 	"s-Y9XXXXXXAPMD"
-  4.     ]
-  5. }
+  ```json
+  {
+      "StepIds": [
+  	"s-Y9XXXXXXAPMD"
+      ]
+  }
   ```
 
 **To modify the StepConcurrencyLevel in a running cluster**

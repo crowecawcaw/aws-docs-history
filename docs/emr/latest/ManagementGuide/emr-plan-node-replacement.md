@@ -105,14 +105,14 @@ You can turn unhealthy node replacement on or off for a running cluster using th
 
   The following example turns on unhealthy node replacement on the cluster with ID {{j-3KVTXXXXXX7UG}}:
 
-  ```
-  1. aws emr modify-cluster-attributes --cluster-id {{j-3KVTXXXXXX7UG}} --unhealthy-node-replacement
+  ```bash
+  aws emr modify-cluster-attributes --cluster-id {{j-3KVTXXXXXX7UG}} --unhealthy-node-replacement
   ```
 
   The following example turns off unhealthy node replacement on the same cluster:
 
-  ```
-  1. aws emr modify-cluster-attributes --cluster-id {{j-3KVTXXXXXX7UG}} --no-unhealthy-node-replacement
+  ```bash
+  aws emr modify-cluster-attributes --cluster-id {{j-3KVTXXXXXX7UG}} --no-unhealthy-node-replacement
   ```
 
 ------

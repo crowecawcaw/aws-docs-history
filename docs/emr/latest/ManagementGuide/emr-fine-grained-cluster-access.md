@@ -169,12 +169,12 @@ For more information about matching tag-key values, see [`aws:RequestTag/tag-key
 
 You can also allow actions only on clusters that have a particular tag, regardless of the tag value. To do this, you can use the `Null` operator. For more information, see [Condition operator to check existence of condition keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html#Conditions_Null) in the *IAM User Guide*. For example, to allow actions only on EMR clusters that have the `{{department}}` tag, regardless of the value it contains, you could replace the Condition blocks in the earlier example with the following one. The `Null` operator looks for the presence of the tag `{{department}}` on an EMR cluster. If the tag exists, the `Null` statement evaluates to false, matching the condition specified in this policy statement, and the appropriate actions are allowed. 
 
-```
-1. "Condition": {
-2.   "Null": {
-3.     "elasticmapreduce:ResourceTag/department":"false"
-4.   }
-5. }
+```json
+"Condition": {
+  "Null": {
+    "elasticmapreduce:ResourceTag/department":"false"
+  }
+}
 ```
 
 The following policy statement allows a user to create an EMR cluster only if the cluster will have a `{{department}}` tag, which can contain any value. For the `PassRole` resource, you need to provide the AWS account ID or alias, and the service role name. For more information about the IAM ARN format, see [IAM ARNs](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_identifiers.html#identifiers-arns) in the *IAM User Guide*.

@@ -15,8 +15,8 @@ The following errors are common when using permissions or credentials.
 
  First, check that the .pem file containing your SSH key has the proper permissions. You can use chmod to change the permissions on your .pem file as is shown in the following example, where you would replace mykey.pem with the name of your own .pem file. 
 
-```
-1. chmod og-rwx mykey.pem
+```bash
+chmod og-rwx mykey.pem
 ```
 
  The second possibility is that you are not using the keypair you specified when you created the cluster. This is easy to do if you have created multiple key pairs. Check the cluster details in the Amazon EMR console (or use the `--describe` option in the CLI) for the name of the keypair that was specified when the cluster was created. 
@@ -26,8 +26,8 @@ The following errors are common when using permissions or credentials.
 **Important**  
 You must use the login name `hadoop` when you connect to an Amazon EMR cluster node, otherwise an error similar to `Server refused our key` error may occur.
 
-```
-1. ssh -i mykey.pem hadoop@ec2-01-001-001-1.compute-1.amazonaws.com				
+```bash
+ssh -i mykey.pem hadoop@ec2-01-001-001-1.compute-1.amazonaws.com				
 ```
 
  For more information, see [Connect to the Amazon EMR cluster primary node using SSH](emr-connect-master-node-ssh.md). 

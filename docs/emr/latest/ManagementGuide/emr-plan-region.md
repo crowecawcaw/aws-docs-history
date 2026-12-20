@@ -29,8 +29,8 @@ Specify a default Region in the AWS CLI using either the **aws configure** comma
 
 To choose a Region using an SDK, configure your application to use that Region's endpoint. If you are creating a client application using an AWS SDK, you can change the client endpoint by calling `setEndpoint`, as shown in the following example:
 
-```
-1. client.setEndpoint("elasticmapreduce.us-west-2.amazonaws.com");
+```java
+client.setEndpoint("elasticmapreduce.us-west-2.amazonaws.com");
 ```
 
 After your application has specified a Region by setting the endpoint, you can set the Availability Zone for your cluster's EC2 instances. Availability Zones are distinct geographical locations that are engineered to be insulated from failures in other Availability Zones and provide inexpensive, low latency network connectivity to other Availability Zones in the same Region. A Region contains one or more Availability Zones. To optimize performance and reduce latency, all resources should be located in the same Availability Zone as the cluster that uses them. 

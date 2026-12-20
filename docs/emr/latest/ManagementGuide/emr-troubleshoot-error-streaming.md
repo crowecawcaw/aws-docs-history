@@ -30,23 +30,23 @@ The following errors are common to streaming clusters.
  Hadoop streaming supports only the following arguments. If you pass in arguments other than those listed below, the cluster will fail. 
 
 ```
- 1. -blockAutoGenerateCacheFiles 
- 2. -cacheArchive 
- 3. -cacheFile 
- 4. -cmdenv 
- 5. -combiner 
- 6. -debug 
- 7. -input 
- 8. -inputformat
- 9. -inputreader 
-10. -jobconf 
-11. -mapper
-12. -numReduceTasks
-13. -output 
-14. -outputformat 
-15. -partitioner
-16. -reducer
-17. -verbose
+-blockAutoGenerateCacheFiles 
+-cacheArchive 
+-cacheFile 
+-cmdenv 
+-combiner 
+-debug 
+-input 
+-inputformat
+-inputreader 
+-jobconf 
+-mapper
+-numReduceTasks
+-output 
+-outputformat 
+-partitioner
+-reducer
+-verbose
 ```
 
  In addition, Hadoop streaming only recognizes arguments passed in using Java syntax; that is, preceded by a single hyphen. If you pass in arguments preceded by a double hyphen, the cluster will fail. 

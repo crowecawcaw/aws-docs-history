@@ -9,6 +9,7 @@ View details about updates to AWS managed policies for Amazon EMR since this ser
 
 | Change | Description | Date | 
 | --- | --- | --- | 
+| [AmazonElasticMapReduceforEC2Role](emr-iam-role-for-ec2.md) – Update to an existing policy | Added glue:PostLineageEvent so that Amazon EMR cluster instances can publish Spark data lineage events to the AWS Glue Data Catalog. | December 14, 2026 | 
 | [`AmazonEMRServicePolicy_v2`](emr-iam-role.md) – Update to an existing policy | Added ec2:CreateVpcEndpoint, ec2:ModifyVpcEndpoint, and ec2:CreateTags required for optimal experience, starting with Amazon EMR release 7.5.0. | March 4, 2025 | 
 | [`AmazonEMRServicePolicy_v2`](emr-iam-role.md) – Update to an existing policy | Added elasticmapreduce:CreatePersistentAppUI, elasticmapreduce:DescribePersistentAppUI, and elasticmapreduce:GetPersistentAppUIPresignedURL. | February 28, 2025 | 
 | [`EMRDescribeClusterPolicyForEMRWAL`](EMRDescribeClusterPolicyForEMRWAL.md) – New policy | Added a new policy so that Amazon EMR can determine cluster status for WAL cleanup thirty days after cluster termination. | August 10, 2023 | 

@@ -23,8 +23,8 @@ If you want to see all tags associated with a cluster, you can view them with th
 To view the tags on a cluster using the AWS CLI, type the `describe-cluster` subcommand with the `--query` parameter. 
 + To view a cluster's tags, type the following command and replace {{j-KT4XXXXXXXX1NM}} with your cluster ID.
 
-  ```
-  1. aws emr describe-cluster --cluster-id {{j-KT4XXXXXX1NM}} --query Cluster.Tags
+  ```bash
+  aws emr describe-cluster --cluster-id {{j-KT4XXXXXX1NM}} --query Cluster.Tags
   ```
 
   The output displays all the tag information about the cluster similar to the following:

@@ -43,8 +43,8 @@ There are times when you might like to use additional files or custom libraries 
 **To cache a file for the mapper or reducer to use when using Hadoop streaming**
 + In the JAR `args` field:, add the following argument:
 
-  ```
-  1. -cacheFile s3://bucket/path_to_executable#local_path
+  ```bash
+  -cacheFile s3://bucket/path_to_executable#local_path
   ```
 
   The file, `local_path`, is in the working directory of the mapper, which could reference the file.

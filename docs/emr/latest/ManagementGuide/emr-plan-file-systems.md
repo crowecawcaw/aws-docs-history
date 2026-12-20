@@ -26,26 +26,26 @@ You specify which file system to use by the prefix of the uniform resource ident
 + Specify the `hdfs:///` prefix in the URI. Amazon EMR resolves paths that do not specify a prefix in the URI to the local HDFS. For example, both of the following URIs would resolve to the same location in HDFS. 
 
   ```
-  1. hdfs:///{{path-to-data}}
-  2. 							
-  3. /{{path-to-data}}
+  hdfs:///{{path-to-data}}
+  							
+  /{{path-to-data}}
   ```
 
 **To access a remote HDFS**
 + Include the IP address of the master node in the URI, as shown in the following examples. 
 
   ```
-  1. hdfs://{{master-ip-address}}/{{path-to-data}}
-  2. 						
-  3. {{master-ip-address}}/{{path-to-data}}
+  hdfs://{{master-ip-address}}/{{path-to-data}}
+  						
+  {{master-ip-address}}/{{path-to-data}}
   ```
 
 **To access Amazon S3**
 + Use the `s3://` prefix.
 
   ```
-  1. 						
-  2. s3://{{bucket-name}}/{{path-to-file-in-bucket}}
+  						
+  s3://{{bucket-name}}/{{path-to-file-in-bucket}}
   ```
 
 **To access the Amazon S3 block file system**
@@ -56,5 +56,5 @@ You specify which file system to use by the prefix of the uniform resource ident
 Because this legacy file system can create race conditions that can corrupt the file system, you should avoid this format and use EMRFS instead. 
 
   ```
-  1. s3bfs://{{bucket-name}}/{{path-to-file-in-bucket}}
+  s3bfs://{{bucket-name}}/{{path-to-file-in-bucket}}
   ```
