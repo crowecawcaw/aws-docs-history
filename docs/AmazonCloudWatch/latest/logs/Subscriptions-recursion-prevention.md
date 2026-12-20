@@ -18,3 +18,8 @@ When excluding log groups, consider the following AWS services that produce logs
 
 **Note**  
 Log events produced by a Lambda destination’s log group will not be forwarded back to the Lambda function for an account-level subscription filter policy. In this case, excluding the destination Lambda function’s log group using `selectionCriteria` is not required for account subscription policies.
+
+For OTLP endpoints, CloudWatch Logs rejects subscription filters that point to CloudWatch Logs or X-Ray ingestion endpoints, including FIPS and dual-stack endpoints, because they can create a delivery loop. To send log data to CloudWatch Logs in another account, use CloudWatch Logs centralization. For more information, see [Cross-account cross-Region log centralization](CloudWatchLogs_Centralization.md).
+
+**Important**  
+CloudWatch Logs can't detect a loop through a third-party platform. If the platform that receives your logs from an OTLP endpoint writes logs or alerts back to CloudWatch Logs, exclude the receiving log groups from your subscription filters.

@@ -3,9 +3,10 @@
 # Account-level subscription filters
 
 **Important**  
-There is a risk of causing an infinite recursive loop with subscription filters that can lead to a large increase in ingestion billing if not addressed. To mitigate this risk, we recommend that you use selection criteria in your account-level subscription filters to exclude log groups that ingest log data from resources that are part of the subscription delivery workflow. For more information on this problem and determining which log groups to exclude, see [Log recursion prevention](Subscriptions-recursion-prevention.md).
+There is a risk of causing an infinite recursive loop with subscription filters that can lead to a large increase in ingestion billing if not addressed. To mitigate this risk, we recommend that you use selection criteria in your account-level subscription filters to exclude log groups that ingest log data from resources that are part of the subscription delivery workflow. For more information on this problem and determining which log groups to exclude, see [Log recursion prevention](Subscriptions-recursion-prevention.md).  
+This risk also applies to OTLP endpoints. If a third-party pipeline that receives your logs writes logs back to CloudWatch Logs, exclude those log groups as well.
 
- You can set an account-level subscription policy that includes a subset of log groups in the account. The account subscription policy can work with Amazon Kinesis Data Streams, AWS Lambda, or Amazon Data Firehose. Logs sent to a service through an account-level subscription policy are compressed with the gzip format. AWS Lambda receives the data base64 encoded in the `awslogs.data` field. Amazon Kinesis Data Streams records contain the gzip bytes; the AWS CLI and AWS Lambda event sources display them base64 encoded. This section provides examples you can follow to create an account-level subscription for Amazon Kinesis Data Streams, Lambda, and Firehose. 
+ You can set an account-level subscription policy that includes a subset of log groups in the account. The account subscription policy can work with Amazon Kinesis Data Streams, AWS Lambda, Amazon Data Firehose, or an HTTPS endpoint that accepts OpenTelemetry Protocol (OTLP) data. Logs sent to a service through an account-level subscription policy are compressed with the gzip format. AWS Lambda receives the data base64 encoded in the `awslogs.data` field. Amazon Kinesis Data Streams records contain the gzip bytes; the AWS CLI and AWS Lambda event sources display them base64 encoded. This section provides examples you can follow to create an account-level subscription for Amazon Kinesis Data Streams, Lambda, Firehose, and an OTLP endpoint. 
 
 **Note**  
 To view a list of all subscription filter policies in your account, use the `describe-account-policies` command with a value of `SUBSCRIPTION_FILTER_POLICY` for the `--policy-type` parameter. For more information, see [ describe-account-policies¶](https://docs.aws.amazon.com/cli/latest/reference/logs/describe-account-policies.html).
@@ -14,6 +15,7 @@ To view a list of all subscription filter policies in your account, use the `des
 + [Example 1: Subscription filters with Amazon Kinesis Data Streams](#DestinationKinesisExample-AccountLevel)
 + [Example 2: Subscription filters with AWS Lambda](#LambdaFunctionExample-AccountLevel)
 + [Example 3: Subscription filters with Amazon Data Firehose](#FirehoseExample-AccountLevel)
++ [Example 4: Subscription filters with an OTLP endpoint](#OTLPDestinationExample-AccountLevel)
 
 ## Example 1: Subscription filters with Amazon Kinesis Data Streams
 <a name="DestinationKinesisExample-AccountLevel"></a>
@@ -640,3 +642,157 @@ Before you create the Firehose stream, calculate the volume of log data that wil
    ```
    zcat testfile.gz
    ```
+
+## Example 4: Subscription filters with an OTLP endpoint
+<a name="OTLPDestinationExample-AccountLevel"></a>
+
+In this example, you'll create an account-level subscription filter policy that sends log events from the log groups in your account directly to an HTTPS endpoint that accepts OpenTelemetry Protocol (OTLP) data. The examples use `https://otlp.example.com` as the endpoint. Replace it with the OTLP endpoint of your observability platform.
+
+**Note**  
+CloudWatch subscription filters send OpenTelemetry spans (log events with the `@data_format` value `AWS-OTEL-TRACE-V1`) to the specified Traces OTLP URL. To get OpenTelemetry spans into CloudWatch, send them to the Traces endpoint with the appropriate headers. For more information, see [Trace endpoint](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLPEndpoint.html#CloudWatch-TracesEndpoint) in the OTLP Endpoints page, under Collect and send telemetry. To send logs to the CloudWatch OTLP endpoint, see [Sending logs using the OTLP endpoint (OpenTelemetry Logs)](CWL_HTTP_Endpoints_OTLP.md). For the attributes that CloudWatch adds to exported records, see [OpenTelemetry attributes added to exported logs](Subscriptions-otlp-attributes.md).
+
+**Important**  
+An account-level policy can send data from many log groups to one endpoint. Make sure that your endpoint provider's rate limits and quotas can handle the combined volume.
+
+**To create an account-level subscription filter for an OTLP endpoint**
+
+1. Make sure that you have the following:
+   + Log groups in the Standard log class.
+   + A public HTTPS endpoint that accepts OTLP over HTTP, and the credential (for example, an API key) that the endpoint requires.
+   + A customer managed key in AWS Key Management Service. You can't use the AWS managed key `aws/secretsmanager`, because its key policy can't grant access to CloudWatch Logs.
+
+1. Store the credential in AWS Secrets Manager, encrypted with your customer managed key. The secret value is the credential exactly as the endpoint expects it, for example the raw API key. Note the `ARN` value in the output, as you will need it in a later step.
+
+   ```
+   aws secretsmanager create-secret \
+       --name {{otlp-endpoint-api-key}} \
+       --kms-key-id {{arn:aws:kms:region:123456789012:key/key-id}} \
+       --secret-string '{{api-key-value}}'
+   ```
+
+1. Attach a resource policy to the secret that lets CloudWatch Logs read it. Create a file (for example, `~/SecretPolicyForCWL-OTLP.json`) with the following policy. The `aws:SourceAccount` and `aws:SourceArn` conditions help prevent the confused deputy problem. For more information, see [Confused deputy prevention](Subscriptions-confused-deputy.md).
+
+   ```
+   {
+     "Version": "2012-10-17",
+     "Statement": [
+       {
+         "Effect": "Allow",
+         "Principal": { "Service": "logs.amazonaws.com" },
+         "Action": "secretsmanager:GetSecretValue",
+         "Resource": "*",
+         "Condition": {
+           "StringEquals": { "aws:SourceAccount": "{{123456789012}}" },
+           "ArnLike": { "aws:SourceArn": "arn:aws:logs:{{region}}:{{123456789012}}:log-group:*" }
+         }
+       }
+     ]
+   }
+   ```
+
+   Then attach the policy to the secret:
+
+   ```
+   aws secretsmanager put-resource-policy \
+       --secret-id {{otlp-endpoint-api-key}} \
+       --resource-policy file://~/{{SecretPolicyForCWL-OTLP.json}}
+   ```
+
+1. Add the following statement to the key policy of your customer managed key, so that CloudWatch Logs can decrypt the secret through AWS Secrets Manager. For more information, see [Change a key policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying.html) in the *AWS Key Management Service Developer Guide*.
+
+   ```
+   {
+     "Sid": "AllowCloudWatchLogsToDecryptOtlpSecret",
+     "Effect": "Allow",
+     "Principal": { "Service": "logs.amazonaws.com" },
+     "Action": "kms:Decrypt",
+     "Resource": "*",
+     "Condition": {
+       "StringEquals": {
+         "kms:ViaService": "secretsmanager.{{region}}.amazonaws.com",
+         "aws:SourceAccount": "{{123456789012}}"
+       }
+     }
+   }
+   ```
+
+1. Make sure that the IAM principal that creates the subscription filter has the following permissions. CloudWatch Logs checks that the caller can read the secret, so that a user who can create subscription filters can't send a secret that they can't read to an endpoint.
+   + Both `logs:PutAccountPolicy` and `logs:PutSubscriptionFilter`
+   + `secretsmanager:GetSecretValue` on the secret
+   + `kms:Decrypt` on the customer managed key
+
+1. Create the account-level subscription filter policy. In the policy document, use `OtlpDestination` instead of `DestinationArn`, with the same fields as for a log group-level filter in PascalCase. Don't include `RoleArn`.
+
+   ```
+   aws logs put-account-policy \
+       --policy-name "{{ExistingAccountPolicy}}" \
+       --policy-type "SUBSCRIPTION_FILTER_POLICY" \
+       --policy-document '{
+           "OtlpDestination": {
+               "Endpoint": "https://otlp.example.com",
+               "Authentication": {
+                   "ApiKey": {
+                       "HeaderName": "{{x-api-key}}",
+                       "SecretArn": "arn:aws:secretsmanager:{{region}}:{{123456789012}}:secret:{{otlp-endpoint-api-key-AbCdEf}}"
+                   }
+               }
+           },
+           "FilterPattern": ""
+       }' \
+       --selection-criteria 'LogGroupName NOT IN ["LogGroupToExclude1", "LogGroupToExclude2"]' \
+       --scope "ALL"
+   ```
+
+   To send logs and traces to separate URLs, use `LogsEndpoint` and `TracesEndpoint` instead of `Endpoint`.
+
+   Before it creates the policy, CloudWatch Logs validates the configuration, checks that both you and CloudWatch Logs can read the secret, and sends a test request to each endpoint. The policy is created only if all checks succeed.
+
+   To route by signal, put the field selection criteria inside the policy document as a `FieldSelectionCriteria` field. The `--selection-criteria` option supports only `LogGroupName NOT IN`, so you can't use it to express signal criteria. For example, to send only traces, add `FieldSelectionCriteria` to the policy document:
+
+   ```
+   aws logs put-account-policy \
+       --policy-name "{{ExistingAccountPolicy}}" \
+       --policy-type "SUBSCRIPTION_FILTER_POLICY" \
+       --policy-document '{
+           "OtlpDestination": {
+               "TracesEndpoint": "https://otlp.example.com/v1/traces",
+               "Authentication": {
+                   "ApiKey": {
+                       "HeaderName": "{{x-api-key}}",
+                       "SecretArn": "arn:aws:secretsmanager:{{region}}:{{123456789012}}:secret:{{otlp-endpoint-api-key-AbCdEf}}"
+                   }
+               }
+           },
+           "FieldSelectionCriteria": "@data_format = '\''AWS-OTEL-TRACE-V1'\''",
+           "FilterPattern": ""
+       }' \
+       --scope "ALL"
+   ```
+
+1. After you set up the policy, CloudWatch Logs forwards the incoming log events that match the filter pattern to your OTLP endpoint.
+
+   The `selection-criteria` field is optional, but is important for excluding log groups that can cause an infinite log recursion from a subscription filter. For more information about this issue and determining which log groups to exclude, see [Log recursion prevention](Subscriptions-recursion-prevention.md).
+
+   To verify the policy, use `describe-account-policies` with `--policy-type SUBSCRIPTION_FILTER_POLICY`. The policy document is returned as stored, with secret ARNs only.
+
+To rotate the credential, update the secret value in AWS Secrets Manager. CloudWatch Logs picks up the new value without any change to the policy. To change the endpoint, headers, or secret, run `put-account-policy` again with the same policy name.
+
+Before it creates the policy, CloudWatch Logs validates the endpoint URL, verifies that both you and CloudWatch Logs can read the secret, and sends a test request to each endpoint. If a check fails, the request is rejected with one of the following errors.
+
+
+**OTLP account-level policy validation errors**  
+
+| Condition | Exception | Message | 
+| --- | --- | --- | 
+| The destination references no secret. | `InvalidParameterException` | `The HTTP endpoint destination must reference a Secrets Manager secret` | 
+| The `secretArn` is in another account or Region, or isn't a secret. | `InvalidParameterException` | `secretArn must be a Secrets Manager secret in the caller's account and Region` | 
+| The secret doesn't exist. | `InvalidParameterException` | `Secret does not exist` | 
+| The secret can't be used (for example, it's scheduled for deletion). | `InvalidParameterException` | `Secret cannot be used` | 
+| The caller doesn't have `secretsmanager:GetSecretValue` on the secret. | `AccessDeniedException` | `User: {{principal}} is not authorized to perform: secretsmanager:GetSecretValue on resource: {{secret-arn}}` | 
+| The caller doesn't have `kms:Decrypt` on the key. | `AccessDeniedException` | `User: {{principal}} is not authorized to perform: kms:Decrypt for secret: {{secret-arn}}` | 
+| AWS Secrets Manager throttled the request. | `ThrottlingException` | `Rate exceeded while verifying access to secret` | 
+| The endpoint host doesn't resolve, or the URL isn't a valid public HTTPS URL. | `InvalidParameterException` | `otlpDestination.endpoint is not a valid public HTTPS URL` | 
+| The test request fails: the endpoint rejects the credential, returns a non-2xx response, or is unreachable; or the secret's resource policy doesn't allow `logs.amazonaws.com`. | `InvalidParameterException` | `Could not deliver test message to HTTP endpoint` | 
+| Any other verification failure. | `ServiceUnavailableException` | `Unable to verify access to secret. Please retry.` | 
+
+In addition, if the field selection criteria admit a signal that has no endpoint, CloudWatch Logs returns `InvalidParameterException`. Add the missing endpoint or change the criteria.

@@ -9,6 +9,9 @@ For example, a company's information security group might want to analyze data f
 **Note**  
 The log group and the destination must be in the same AWS Region. However, the AWS resource that the destination points to can be located in a different Region. In the examples in the following sections, all Region-specific resources are created in US East (N. Virginia)).
 
+**Note**  
+Subscription filters that send to an OTLP endpoint are same-account only. The secret that holds the endpoint credential must be in the same account and Region as the subscription filter, and destinations that you create with `PutDestination` can't point to an OTLP endpoint. To deliver log data into another account's CloudWatch Logs, use CloudWatch Logs centralization. For more information, see [Cross-account cross-Region log centralization](CloudWatchLogs_Centralization.md).
+
 If you have configured AWS Organizations and are working with member accounts you can use log centralization to collect log data from source accounts into a central monitoring account. 
 
 When working with centralized log groups you can use these system fields dimensions when creating subscription filters:
