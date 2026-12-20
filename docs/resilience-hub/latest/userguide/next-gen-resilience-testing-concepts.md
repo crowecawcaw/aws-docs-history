@@ -3,7 +3,7 @@
 # How resilience testing works
 
 Resilience testing uses three core concepts:
-+ **Test template** – A pre-configured, recommended test that defines which resilience capability to validate. A test template specifies the actions to perform, and declares the parameters it accepts.
++ **Test template** – Defines which resilience capability to validate. A test template specifies the actions to perform, and declares the parameters it accepts. A test template is either an AWS recommended template or a custom template that you create.
 + **Test** – A test you create by configuring a recommended test template for your service, including your success criteria, stop conditions, and other settings. Each service has one test per template. For example, an Availability Zone: recovery test configured for your checkout service with a 30-minute RTO (Recovery Time Objective).
 + **Test run** – A single execution of a test. Each test run scopes to the current resources in your service and produces a pass or fail outcome, along with results and a report. You can have multiple runs of the same test. For example, running your Availability Zone: recovery test monthly to test recovery within your 30-minute RTO.
 

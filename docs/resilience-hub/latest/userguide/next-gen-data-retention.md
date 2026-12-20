@@ -13,3 +13,4 @@ The following table shows retention periods for data stored by Next generation R
 | Topology snapshots | 2 years | 
 | Dependency data | Duration of enablement \+ 30-day lookback | 
 | Resilience score events | 2 years | 
+| Custom test templates and their versions | Until you delete the template | 

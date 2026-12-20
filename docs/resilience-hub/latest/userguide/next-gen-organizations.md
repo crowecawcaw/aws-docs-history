@@ -19,6 +19,7 @@ Next generation Resilience Hub integrates with AWS Organizations to enable organ
 + [Applying resilience policies across accounts](next-gen-org-policies.md)
 + [Tracking changes to a shared policy](next-gen-org-policy-timeline.md)
 + [Requiring a scoring configuration across accounts](next-gen-org-scoring-standard.md)
++ [Sharing custom test templates across your organization](next-gen-org-test-templates.md)
 + [Viewing organization-wide resilience posture](next-gen-org-posture.md)
 + [Managing member account onboarding](next-gen-member-onboarding.md)
 + [Required IAM permissions for delegated administrator setup](next-gen-org-permissions.md)

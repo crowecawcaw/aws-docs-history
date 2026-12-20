@@ -2,7 +2,7 @@
 
 # Available tests
 
-Next generation Resilience Hub provides the following pre-configured test templates:
+Next generation Resilience Hub provides the following recommended test templates. You can also create your own. For more information, see [Custom test templates](next-gen-custom-test-templates.md).
 + **Availability Zone: recovery** – Validate your service can detect and recover from an Availability Zone impairment.
 + **Dependency validation** – Validate how your service responds when its dependencies within the Region are impaired.
 + **Multi-Region: isolation** – Validate your service can operate independently from a Region when connectivity to another Region is unavailable.

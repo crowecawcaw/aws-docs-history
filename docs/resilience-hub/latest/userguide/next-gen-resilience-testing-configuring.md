@@ -11,7 +11,8 @@ The length of time the test actions run. For recovery tests (**Availability Zone
 Defines where faults are injected – the Availability Zone or Regions to impair. Each test has its own parameters. For details, see [Available tests](next-gen-resilience-testing-available-tests.md).
 
 **Test actions**  
-Read-only. Defined by the test template. Shows the fault actions and their target resource types. If no resources match an action's target type, that action is skipped.
+Read-only. Defined by the test template. Shows the fault actions and their target resource types. If no resources match an action's target type, that action is skipped.  
+For tests created from a custom test template, the test duration also comes from the template, and you can't set dependencies to block. For more information, see [Creating a test from a custom test template](next-gen-custom-test-templates-tests.md).
 
 **Dependencies to block**  
 Dependencies to block during the test. Select from discovered dependencies (if dependency discovery is enabled) or enter dependencies manually by DNS domain name. Required for some tests, optional for others. For defaults and requirements, see [Available tests](next-gen-resilience-testing-available-tests.md).

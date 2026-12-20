@@ -64,6 +64,10 @@ If you are including Terraform state files into your Next generation Resilience 
 
 Resilience tests run under an IAM role that AWS Fault Injection Service assumes to inject faults into your resources. The required permissions depend on the test template, and single-account and multi-account tests use different role structures. For the trust and permissions policies for each test, see [IAM execution roles for resilience testing](next-gen-resilience-testing-iam.md).
 
+**Permissions for custom test templates**
+
+Custom test templates are IAM resources of type `test-template`. You can scope the actions that manage them to template ARNs and control access with tag conditions. The execution role for a test created from a custom template needs the permissions of the template's fault actions. For the actions and condition keys, see [Permissions to manage custom test templates](next-gen-custom-test-templates-permissions.md). For the execution role, see [Execution roles for custom test templates](next-gen-resilience-testing-iam-custom.md).
+
 **Amazon EKS Permissions**
 
 If you are including Amazon EKS clusters into your Next generation Resilience Hub service, follow the following 3-step process to provide Next generation Resilience Hub permissions to read configuration data for your Amazon EKS clusters using Kubernetes role-based access control (RBAC).

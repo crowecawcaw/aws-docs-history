@@ -95,7 +95,7 @@ The `--permission-model` parameter replaces the service's entire permission mode
      --dev-ops-agent-configuration '{"agentSpaceArn": "arn:aws:aidevops:us-east-1:111122223333:agentspace/{{agent-space-id}}"}'
    ```
 
-   The role in the Agent Space account counts toward the maximum of 5 cross-account roles per service. If you don't add the Agent Space account to `crossAccountRoles`, you receive a validation error that states that no cross-account role is configured for the service.
+   The role in the Agent Space account counts toward the maximum of 10 cross-account roles for each service. If you don't add the Agent Space account to `crossAccountRoles`, you receive a validation error that states that no cross-account role is configured for the service.
 
 1. **Add your application accounts to the Agent Space.** DevOps Agent needs access to each application account to investigate the resources of your service. In the Agent Space account, add each application account as a secondary account. For each application account, create a role that the DevOps Agent service principal (`aidevops.amazonaws.com`) can assume. Then associate the account with the Agent Space.
 
