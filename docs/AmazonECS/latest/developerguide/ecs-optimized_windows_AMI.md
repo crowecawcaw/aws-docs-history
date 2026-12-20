@@ -23,14 +23,15 @@ All ECS-optimized AMI variants produced after August will be migrating from Dock
 + **Amazon ECS-optimized Windows Server 2022 Core AMI** 
 + **Amazon ECS-optimized Windows Server 2019 Full AMI** 
 + **Amazon ECS-optimized Windows Server 2019 Core AMI** 
-+ **Amazon ECS-optimized Windows Server 2016 Full AMI**
++ **Amazon ECS-optimized Windows Server 2016 Full AMI** (end of support January 12, 2027)
 
 **Important**  
-Windows Server 2016 does not support the latest Docker version, for example 25.x.x. Therefore the Windows Server 2016 Full AMIs will not receive security or bug patches to the Docker runtime. We recommend that you move to one of the following Windows platforms:  
-Windows Server 2022 Full
-Windows Server 2022 Core
-Windows Server 2019 Full
-Windows Server 2019 Core
+On January 12, 2027, the Amazon ECS-optimized Windows Server 2016 Full AMI reaches its end of support date, in line with the end of Microsoft extended support for Windows Server 2016. After this date, Windows Server 2016 no longer receives security updates from Microsoft, and no new versions of this AMI will be released. Windows Server 2016 also does not support the latest Docker version, so these AMIs do not receive security or bug patches to the Docker runtime.  
+We recommend that you move your container instances to one of the following Amazon ECS-optimized AMIs:  
+Windows Server 2025 Full or Windows Server 2025 Core
+Windows Server 2022 Full or Windows Server 2022 Core
+Windows Server 2019 Full or Windows Server 2019 Core
+Because the container base image OS version must match the host OS version, rebuild container images that use Windows Server 2016 (`ltsc2016`) base images on a base image that matches your new host. For more information, see [Windows container version compatibility](https://learn.microsoft.com/en-us/virtualization/windowscontainers/deploy-containers/version-compatibility) on the Microsoft documentation website.
 
 On August 9, 2022, the Amazon ECS-optimized Windows Server 20H2 Core AMI reached its end of support date. No new versions of this AMI will be released. For more information, see [Windows Server release information](https://learn.microsoft.com/en-us/windows-server/get-started/windows-server-release-info).
 

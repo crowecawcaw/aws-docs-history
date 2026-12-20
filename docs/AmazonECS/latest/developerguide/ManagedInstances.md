@@ -104,9 +104,9 @@ Amazon ECS Managed Instances support the `awsvpc` and `host` network modes. The 
 ## Instance storage
 <a name="managed-instances-storage"></a>
 
-Amazon ECS Managed Instances supports configuring the size of the Amazon EBS data volume that's attached to the instance. This storage is shared between all tasks that run on the instance and can be used for bind mounds. The volume can be shared and mounted among containers that use the `volumes`, `mountPoint`, and `volumesFrom` parameters in the task definition.
+With Amazon ECS Managed Instances, you can configure the Amazon EBS data volume that's attached to the instance, including its size, volume type, I/O operations per second (IOPS), and throughput. This storage is shared between all tasks that run on the instance and can be used for bind mounts. The volume can be shared and mounted among containers that use the `volumes`, `mountPoint`, and `volumesFrom` parameters in the task definition.
 
- The volume is attached during instance creation. You can specify the size of the volume, in GiB, when you create a Amazon ECS Managed Instances capacity provider by using the `storageConfiguration` parameter.
+Amazon ECS Managed Instances attaches the volume during instance creation. You configure the data volume when you create a Amazon ECS Managed Instances capacity provider by using the `storageConfiguration` parameter.
 
 ```json
 {
@@ -126,8 +126,10 @@ Amazon ECS Managed Instances supports configuring the size of the Amazon EBS dat
                 ]
             },
             "storageConfiguration": {
-                "storageSizeinGiB" : 100
-
+                "storageSizeGiB": 200,
+                "volumeType": "gp3",
+                "iops": 6000,
+                "throughputMiBps": 250
             }
         }
     }
@@ -135,7 +137,20 @@ Amazon ECS Managed Instances supports configuring the size of the Amazon EBS dat
 }
 ```
 
-The minimum size of this volume is 30 GiB and the maximum size is 16,384 GiB. By default, the size of this volume is 80 GiB.
+The minimum size of this volume is 30 gibibytes (GiB), and the maximum size is 16,384 GiB. By default, the size of this volume is 80 GiB.
+
+The `volumeType`, `iops`, and `throughputMiBps` fields map 1:1 with the `VolumeType`, `Iops`, and `Throughput` parameters of the Amazon EC2 CreateVolume API.
+
+`volumeType`  
+The Amazon EBS volume type of the data volume. If you don't specify a volume type, Amazon ECS uses `gp3`. For more information about Amazon EBS volume types, see [Amazon EBS volume types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs-volume-types.html) in the *Amazon EC2 User Guide*.
+
+`iops`  
+The number of I/O operations per second (IOPS) to provision for the data volume. You can set IOPS only for `gp3`, `io1`, and `io2` volumes. IOPS is required for `io1` and `io2` volumes.  
+If you don't specify IOPS, Amazon EC2 uses the default for the volume type. For `gp3` volumes, the default is 3,000 IOPS, which is free. For more information about supported values, see [CreateVolume](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html) in the *Amazon EC2 API Reference*.
+
+`throughputMiBps`  
+The throughput to provision for the data volume, in MiB/s. You can set throughput only for `gp3` volumes.  
+If you don't specify throughput, Amazon EC2 uses the default for the volume type. For `gp3` volumes, the default is 125 MiB/s. For more information about supported values, see [CreateVolume](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateVolume.html) in the *Amazon EC2 API Reference*.
 
 The pulled, compressed, and the uncompressed container image for the task is stored in the volume. To determine the total amount of instance storage your task has to use as bind mount, you must subtract the amount of storage your container image uses from the total amount of instance storage your task is allocated.
 

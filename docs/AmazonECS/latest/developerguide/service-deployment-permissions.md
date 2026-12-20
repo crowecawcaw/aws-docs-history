@@ -25,6 +25,7 @@ Replace the `account`, `cluster-name`, and `service-name` with your values.
 
 ```json
 {
+"Version":"2012-10-17",		 	 	 
 "Statement": [
     {
         "Effect": "Allow",

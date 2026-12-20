@@ -36,35 +36,68 @@ For request rate limiting purposes, API actions are grouped into categories. All
 The following table shows the bucket capacity (or burst) and refill rate (or sustained) for all AWS Regions. All API action categories enforce rate quotas for each AWS account on a per-Region basis.
 
 
-| API action category | Actions | Bucket maximum capacity (or Burst rate) | Bucket refill rate (or Sustained rate) | 
-| --- | --- | --- | --- | 
-| Cluster modify actions |  +   `CreateCluster` <br />+   `DeleteCluster` <br />+   `PutClusterCapacityProviders` <br />+   `UpdateCluster` <br />+   `UpdateClusterSettings`   | 20 | 1 | 
-| Cluster read actions |  +   `DescribeClusters` <br />+   `ListClusters`   | 50 | 20 | 
-| Task definition modify actions |  +   `DeregisterTaskDefinition` <br />+   `RegisterDaemonTaskDefinition` <br />+   `RegisterTaskDefinition`   | 20 | 1 | 
-| Task definition read actions |  +   `DescribeDaemonTaskDefinition` <br />+   `DescribeTaskDefinition` <br />+   `ListDaemonTaskDefinitions` <br />+   `ListTaskDefinitions` <br />+   `ListTaskDefinitionFamilies`   | 50 | 20 | 
-| Task definition deletion actions |  +  `DeleteDaemonTaskDefinition` <br />+  `DeleteTaskDefinitions`   | 5 | 1 | 
-| Capacity provider modify actions |  +   `CreateCapacityProvider` <br />+   `DeleteCapacityProvider` <br />+   `UpdateCapacityProvider`   | 10 | 1 | 
-| Capacity provider read actions |  +   `DescribeCapacityProviders`   | 50 | 20 | 
-| Tag modify actions |  +   `TagResource` <br />+   `UntagResource`   | 20 | 10 | 
-| Tag read actions |  +   `ListTagsForResource`   | 50 | 20 | 
-| Setting modify actions |  +   `DeleteAccountSetting` <br />+   `PutAccountSetting` <br />+   `PutAccountSettingDefault`   | 10 | 1 | 
-| Setting read actions |  +   `ListAccountSettings`   | 50 | 20 | 
-| Cluster resource modify actions |  +  `DeleteAttributes` <br />+  `DeregisterContainerInstance` <br />+  `ExecuteCommand` <br />+  `PutAttributes` <br />+  `RunTask`<sup>[1](#note-1)</sup> <br />+  `StartTask` <br />+  `StopTask` <br />+  `UpdateContainerAgent` <br />+  `UpdateContainerInstancesStates`   | 100 | 40 | 
-| Cluster resource read actions |  +  `DescribeContainerInstances` <br />+  `DescribeTasks` <br />+  `ListAttributes` <br />+  `ListContainerInstances` <br />+  `ListTasks`   | 100 | 20 | 
-| Agent modify actions |  +  `RegisterContainerInstance` <br />+  `SubmitAttachmentStateChanges` <br />+  `SubmitContainerStateChange` <br />+  `SubmitTaskStateChange`   | 200 | 120 | 
-| Service modify actions |  +  `CreateDaemon` <br />+  `CreateExpressGatewayService` <br />+  `CreateService` <br />+  `DeleteDaemon` <br />+  `DeleteExpressGatewayService` <br />+  `DeleteService` <br />+  `UpdateDaemon` <br />+  `UpdateExpressGatewayService` <br />+  `UpdateService`   | 50 | 5 | 
-| Service read actions |  +  `DescribeDaemon` <br />+  `DescribeExpressGatewayService` <br />+  `DescribeServices` <br />+  `ListDaemons` <br />+  `ListServices`   | 100 | 20 | 
-| Service deployment actions |  +  `DescribeDaemonDeployments` <br />+  `DescribeServiceDeployments` <br />+  `ListDaemonDeployments` <br />+  `ListServiceDeployments`   | 50 | 20 | 
-| Service revision actions |  +  `DescribeDaemonRevisions` <br />+  `DescribeServiceRevisions`   | 50 | 20 | 
-| Task protection actions |  +  `UpdateTaskProtection` <br />+  `GetTaskProtection`   | 200 | 80 | 
-| Cluster service resource read actions |  +  `ListServicesByNamespace`   | 10 | 1 | 
+| API action category | Actions | Bucket maximum capacity (or Burst rate) | Bucket refill rate (or Sustained rate) | Burst rate quota code | Sustained rate quota code | Adjustable | 
+| --- | --- | --- | --- | --- | --- | --- | 
+| Cluster modify actions |  +   `CreateCluster` <br />+   `DeleteCluster` <br />+   `PutClusterCapacityProviders` <br />+   `UpdateCluster` <br />+   `UpdateClusterSettings`   | 20 | 1 | L-62DC78F9 | L-D5AA0F33 | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-62DC78F9), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-D5AA0F33)) | 
+| Cluster read actions |  +   `DescribeClusters` <br />+   `ListClusters`   | 50 | 20 | L-35D944A8 | L-43D4E76A | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-35D944A8), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-43D4E76A)) | 
+| Task definition modify actions |  +   `DeregisterTaskDefinition` <br />+   `RegisterDaemonTaskDefinition` <br />+   `RegisterTaskDefinition`   | 20 | 1 | L-CDF9F16B | L-1E6DEB89 | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-CDF9F16B), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-1E6DEB89)) | 
+| Task definition read actions |  +   `DescribeDaemonTaskDefinition` <br />+   `DescribeTaskDefinition` <br />+   `ListDaemonTaskDefinitions` <br />+   `ListTaskDefinitions` <br />+   `ListTaskDefinitionFamilies`   | 50 | 20 | L-924E3D47 | L-538D7426 | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-924E3D47), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-538D7426)) | 
+| Task definition deletion actions |  +  `DeleteDaemonTaskDefinition` <br />+  `DeleteTaskDefinitions`   | 5 | 1 | L-9383BF97 | L-29793C9D | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-9383BF97), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-29793C9D)) | 
+| Capacity provider modify actions |  +   `CreateCapacityProvider` <br />+   `DeleteCapacityProvider` <br />+   `UpdateCapacityProvider`   | 10 | 1 | L-3E3D55FE | L-A9E5EB0F | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-3E3D55FE), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-A9E5EB0F)) | 
+| Capacity provider read actions |  +   `DescribeCapacityProviders`   | 50 | 20 | L-5A5FEADE | L-42E25F2A | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-5A5FEADE), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-42E25F2A)) | 
+| Tag modify actions |  +   `TagResource` <br />+   `UntagResource`   | 20 | 10 | L-678F155F | L-8F66404D | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-678F155F), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-8F66404D)) | 
+| Tag read actions |  +   `ListTagsForResource`   | 50 | 20 | L-B4EF2B3D | L-9440138C | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-B4EF2B3D), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-9440138C)) | 
+| Setting modify actions |  +   `DeleteAccountSetting` <br />+   `PutAccountSetting` <br />+   `PutAccountSettingDefault`   | 10 | 1 | L-D95BCB5D | L-40D1D4C5 | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-D95BCB5D), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-40D1D4C5)) | 
+| Setting read actions |  +   `ListAccountSettings`   | 50 | 20 | L-3CA4FC4A | L-CA95243C | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-3CA4FC4A), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-CA95243C)) | 
+| Cluster resource modify actions |  +  `DeleteAttributes` <br />+  `DeregisterContainerInstance` <br />+  `ExecuteCommand` <br />+  `PutAttributes` <br />+  `RunTask`<sup>[1](#note-1)</sup> <br />+  `StartTask` <br />+  `StopTask` <br />+  `UpdateContainerAgent` <br />+  `UpdateContainerInstancesState`   | 100 | 40 | L-3B4FAC68 | L-C3AEE9D2 | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-3B4FAC68), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-C3AEE9D2)) | 
+| Cluster resource read actions |  +  `DescribeContainerInstances` <br />+  `DescribeTasks` <br />+  `ListAttributes` <br />+  `ListContainerInstances` <br />+  `ListTasks`   | 100 | 20 | L-281CBA4C | L-80627E8A | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-281CBA4C), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-80627E8A)) | 
+| Agent modify actions |  +  `RegisterContainerInstance` <br />+  `SubmitAttachmentStateChanges` <br />+  `SubmitContainerStateChange` <br />+  `SubmitTaskStateChange`   | 200 | 120 | L-886BDC21 | L-553993D4 | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-886BDC21), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-553993D4)) | 
+| Service modify actions |  +  `CreateDaemon` <br />+  `CreateExpressGatewayService` <br />+  `CreateService` <br />+  `DeleteDaemon` <br />+  `DeleteExpressGatewayService` <br />+  `DeleteService` <br />+  `UpdateDaemon` <br />+  `UpdateExpressGatewayService` <br />+  `UpdateService`   | 50 | 5 | L-AA0D4951 | L-C5297B3A | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-AA0D4951), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-C5297B3A)) | 
+| Service read actions |  +  `DescribeDaemon` <br />+  `DescribeExpressGatewayService` <br />+  `DescribeServices` <br />+  `DescribeTaskSets` <br />+  `ListDaemons` <br />+  `ListServices`   | 100 | 20 | L-22AE4B75 | L-321A0372 | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-22AE4B75), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-321A0372)) | 
+| Task set modify actions |  +  `CreateTaskSet` <br />+  `DeleteTaskSet` <br />+  `UpdateServicePrimaryTaskSet` <br />+  `UpdateTaskSet`   | 100 | 20 | L-B45594D8 | L-4C90BDD4 | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-B45594D8), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-4C90BDD4)) | 
+| Service deployment read actions |  +  `DescribeDaemonDeployments` <br />+  `DescribeDaemonRevisions` <br />+  `DescribeServiceDeployments` <br />+  `DescribeServiceRevisions` <br />+  `ListDaemonDeployments` <br />+  `ListServiceDeployments`   | 50 | 20 | L-A2AA9478 | L-A2DBEAC1 | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-A2AA9478), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-A2DBEAC1)) | 
+| Service deployment write actions |  +  `ContinueServiceDeployment` <br />+  `StopServiceDeployment`   | 20 | 1 | L-39D814E5 | L-2B85401A | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-39D814E5), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-2B85401A)) | 
+| Task protection read actions |  +  `GetTaskProtection`   | 200 | 80 | L-660A3A36 | L-A8AC1C0F | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-660A3A36), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-A8AC1C0F)) | 
+| Task protection write actions |  +  `UpdateTaskProtection`   | 200 | 80 | L-A04BC52C | L-C26103FB | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-A04BC52C), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-C26103FB)) | 
+| Cluster service resource read actions |  +  `ListServicesByNamespace`   | 10 | 1 | L-424FFC53 | L-64FE0575 | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-424FFC53), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-64FE0575)) | 
+| Gateway modify actions |  +  `AssociateGatewayWithCluster` <br />+  `CreateGateway` <br />+  `DeleteGateway` <br />+  `DisassociateGatewayFromCluster` <br />+  `UpdateGateway`   | 20 | 1 | L-14F99796 | L-55805EE8 | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-14F99796), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-55805EE8)) | 
+| Gateway read actions |  +  `DescribeGateway` <br />+  `DescribeGatewayResources` <br />+  `DescribeGatewayRoute` <br />+  `ListGatewayClusterAssociations` <br />+  `ListGatewayRoutes` <br />+  `ListGateways`   | 50 | 20 | L-76BF46E3 | L-440526B0 | Yes ([Burst](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-76BF46E3), [Sustained](https://console.aws.amazon.com/servicequotas/home/services/ecs/quotas/L-440526B0)) | 
 
 <a name="note-1"></a><sup>1</sup> AWS Fargate additionally throttles Amazon ECS `RunTask` API to the rates listed [here](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/throttling.html) in the *Amazon ECS Developer Guide*.
+
+To open a quota in the Service Quotas console, choose *Burst* or *Sustained* in the *Adjustable* column. To view a quota with the AWS CLI, use its code from the *Burst rate quota code* or *Sustained rate quota code* column.
+
+To list the API rate quotas that apply to your account, run the following command. Quotas apply per Region, so add `--region` to check a Region other than your default.
+
+```
+aws service-quotas list-service-quotas \
+    --service-code ecs \
+    --query "Quotas[?contains(QuotaName, 'rate of')].{Name:QuotaName,Code:QuotaCode,Value:Value}" \
+    --output table
+```
+
+To get a single quota, run the following command with its quota code. For example, `L-62DC78F9` is the burst rate of cluster modify actions.
+
+```
+aws service-quotas get-service-quota \
+    --service-code ecs \
+    --quota-code {{L-62DC78F9}}
+```
+
+`DiscoverPollEndpoint` is used only by the Amazon ECS container agent. It has its own bucket, with a maximum capacity of 100 and a refill rate of 20, and isn't listed in Service Quotas.
 
 ## Adjusting API throttling quotas
 <a name="throttling-increase"></a>
 
-You can request an increase for API throttling quotas for your AWS account. To request a quota adjustment, contact the [AWS Support Center](https://console.aws.amazon.com/support/home#/).
+You can request an increase for API throttling quotas for your AWS account in each Region. To request an increase, use the Service Quotas console or the `request-service-quota-increase` AWS CLI command. For more information, see [Requesting a quota increase](https://docs.aws.amazon.com/servicequotas/latest/userguide/request-quota-increase.html) in the *Service Quotas User Guide*. If you can't request a quota in Service Quotas, contact the [AWS Support Center](https://console.aws.amazon.com/support/home#/).
+
+If you contact AWS Support, include the following information in your request. To find the throttled actions and when throttling occurred, see [Monitor throttling](operating-at-scale-dealing-with-throttles.md#monitoring-throttling).
++ Your use case, especially if you request a value significantly higher than your current quota
++ Each API action that is throttled
++ The burst and sustained rates that you need
++ The Region
++ Timestamps of when you observed throttling
++ How your application retries throttled requests, for example with exponential backoff. For more information, see [Handling API throttling](#handling-throttling).
 
 ## Handling API throttling
 <a name="handling-throttling"></a>

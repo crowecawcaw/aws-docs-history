@@ -85,6 +85,7 @@ The following IAM policy allows permission to create and list clusters. The `Cre
 
 ```json
 {
+    "Version":"2012-10-17",		 	 	 
     "Statement": [
         {
             "Effect": "Allow",
@@ -107,6 +108,7 @@ The following IAM policy allows permission to create and list clusters. The `Cre
 
 ```json
 {
+    "Version":"2012-10-17",		 	 	 
     "Statement": [
         {
             "Effect": "Allow",
@@ -131,6 +133,7 @@ The following IAM policy allows permission to describe and delete a specific clu
 
 ```json
 {
+    "Version":"2012-10-17",		 	 	 
     "Statement": [
         {
             "Action": [
@@ -241,6 +244,7 @@ The following IAM policy allows a user to list and deregister container instance
 
 ```json
 {
+    "Version":"2012-10-17",		 	 	 
     "Statement": [
         {
             "Effect": "Allow",
@@ -270,6 +274,7 @@ If you use the console, you must add `CloudFormation: CreateStack` as an `Action
 
 ```json
 {
+    "Version":"2012-10-17",		 	 	 
     "Statement": [
         {
             "Effect": "Allow",
@@ -300,6 +305,7 @@ The following IAM policy allows permission to run any revision of a specific tas
 
 ```json
 {
+    "Version":"2012-10-17",		 	 	 
     "Statement": [
         {
             "Effect": "Allow",
@@ -332,6 +338,7 @@ For this example, when you call the `StartTask` API with the AWS CLI or another 
 
 ```json
 {
+    "Version":"2012-10-17",		 	 	 
     "Statement": [
         {
             "Effect": "Allow",
@@ -362,6 +369,7 @@ The following IAM policy allows a user to describe a specified task in a specifi
 
 ```json
 {
+    "Version":"2012-10-17",		 	 	 
     "Statement": [
         {
             "Effect": "Allow",

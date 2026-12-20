@@ -25,6 +25,8 @@ Decide on the following configuration parameters before you create a service:
 + The default deployment failure detection default options are to use the **Amazon ECS deployment circuit breaker** option with the **Rollback on failures** option.
 
   For more information, see [How the Amazon ECS deployment circuit breaker detects failures](deployment-circuit-breaker.md).
+
+  The **Rollback on failures** option doesn't apply to the AWS CloudFormation stack that the console creates for the service. For more information, see [If the service fails to deploy](#create-service-failed-deployment).
 + Decide if you want Amazon ECS to increase or decrease the desired number of tasks in your service automatically. For information see, [Automatically scale your Amazon ECS service](service-auto-scaling.md).
 + If you need an application to connect to other applications that run in Amazon ECS, determine the option that fits your architecture. For more information, see [Interconnect Amazon ECS services](interconnecting-services.md). 
 + When you create a service that uses Amazon ECS circuit breaker, Amazon ECS creates a service deployment and a service revision. These resources allow you to view detailed information about the service history. For more information, see [View service history using Amazon ECS service deployments](service-deployment.md).
@@ -332,6 +334,20 @@ While a VPC Lattice service can have multiple target groups, each target group c
    + [Remove a tag] Next to the tag, choose **Remove tag**.
 
 1. Choose **Create**.
+
+## If the service fails to deploy
+<a name="create-service-failed-deployment"></a>
+
+The console creates your service through an AWS CloudFormation stack named `ECS-Console-V2-Service-{{service-name}}-{{cluster-name}}-{{hash}}`. The stack is created with rollback turned off, so if the first deployment fails, the stack stays in the `CREATE_FAILED` state and keeps the service. The **Rollback on failures** option applies only to Amazon ECS deployments, not to the stack.
+
+**Important**  
+If you fix the service directly in Amazon ECS after a failed deployment, don't choose **Retry**, **Update**, **Roll back**, or **Delete** on the stack. These actions delete the service, and **Retry** and **Update** then create it again from its original configuration.
+
+To delete the stack and keep the service and its resources:
+
+1. Delete the stack using a CloudFormation service role that denies all delete actions. The stack goes to the `DELETE_FAILED` state, and no resources are deleted.
+
+1. Force delete the stack. In the CloudFormation console, choose **Retry delete**, then **Force delete this entire stack**. With the AWS CLI, run `delete-stack` with `--deletion-mode FORCE_DELETE_STACK`. CloudFormation deletes the stack and keeps the service and all other resources in it.
 
 ## Next steps
 <a name="create-service-next-steps"></a>
