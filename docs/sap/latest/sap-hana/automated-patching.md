@@ -197,11 +197,10 @@ The following is an example policy that is assigned to a Secret, granting access
   "Statement" : [ {
     "Effect" : "Allow",
     "Principal" : {
-      "{aws}" : "arn:aws:iam::{sap_workloads_account_id}:role/service-role/{ec2_role}"
+      "AWS" : "arn:aws:iam::{sap_workloads_account_id}:role/service-role/{ec2_role}"
     },
     "Action" : "secretsmanager:GetSecretValue",
-    "Resource" : "arn:aws:secretsmanager:{region}:{automation_account_id}:
-    {secret_ARN}"
+    "Resource" : "arn:aws:secretsmanager:{region}:{automation_account_id}:{secret_ARN}"
   } ]
 }
 ```
