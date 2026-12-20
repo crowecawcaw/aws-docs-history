@@ -45,7 +45,7 @@ An expression or pattern written for the wrong shape does not fail. It resolves 
 ## SystemMetadata fields
 <a name="eb-custom-bus-addressing-system"></a>
 
-`SystemMetadata` is the same for both APIs and is the only part of the event that EventBridge itself writes. A filter with a scope of `SYSTEM_METADATA` matches against it, and a JSONata expression reads it as `$events.SystemMetadata`. Every value is a string. EventBridge omits a field that has no value, so a JSONata reference to it evaluates as `undefined`; only `aws:DeliveryType` is always present. The following table lists the fields.
+`SystemMetadata` is the same for both APIs and is the only part of the event that EventBridge itself writes. A filter with a scope of `SYSTEM_METADATA` matches against it, and a JSONata expression reads it as `$events.SystemMetadata`. Values are strings except where the table says otherwise. EventBridge omits a field that has no value, so a JSONata reference to it evaluates as `undefined`; only `aws:DeliveryType` is always present. The following table lists the fields.
 
 
 | Field | Value | 
@@ -58,5 +58,6 @@ An expression or pattern written for the wrong shape does not fail. It resolves 
 | aws:IngestionTime | When the bus accepted the event | 
 | aws:SequenceNumber | The event's position on the bus; increases with ingestion order | 
 | aws:SchemaId, aws:RegistryType | The schema and registry used to deserialize an Avro or Protobuf payload; absent otherwise | 
+| RequestHeaderTraceContext | W3C trace context headers the publisher sent, as a nested object rather than a string. A SYSTEM\_METADATA filter cannot match it. See [Trace context from the publisher](eb-custom-bus-observability.md#eb-custom-bus-observability-trace-context) | 
 
 `Metadata` is present only on events published with `PutRawEvents` that set it; for every other event it is empty. For `application/octet-stream`, `Data` is a Base64 string. In a `Transformer` expression `$events` is one event; only in a universal target's `Input` is it an array. See [Transforming events with JSONata](eb-custom-bus-transform.md).

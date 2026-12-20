@@ -147,7 +147,7 @@ Milliseconds from event ingestion to the start and to the end of this attempt.
 The bytes sent to the target, verbatim. This is a payload field; see [Payloads in log records](#eb-custom-bus-observability-payload).
 
 `event_detail`, `event_metadata`, and `event_system_metadata`  
-The event as EventBridge held it. `event_system_metadata` carries the identifiers you correlate records by. `event_detail` appears only when it differs from `target_input`, which is the case when the subscriber has a transformer.
+The event as EventBridge held it. `event_system_metadata` carries the identifiers you correlate records by, and the publisher's trace context when one was captured; see [Trace context from the publisher](#eb-custom-bus-observability-trace-context). `event_detail` appears only when it differs from `target_input`, which is the case when the subscriber has a transformer.
 
 To diagnose a delivery that never arrived, read the subscriber's records in this order. `outcome` says whether EventBridge reached the target at all. `attempt_count` says whether it is still retrying, because an event with no `terminal_kind` record has not finished. `terminal_kind` says how it ended, and separates an event that dead-lettered from one that was dropped. `target_arn`, `target_properties`, and `target_input` say what was sent and where, which is where a transformer or target parameter problem shows up. A failure is visible in the record as soon as the attempt fails, so you do not have to wait for the retries to run out. For the full procedure, see [Troubleshooting: you published and nothing arrived at the target](eb-custom-bus-subscribers.md#eb-custom-bus-subscribers-nothing-arrived).
 
@@ -158,6 +158,38 @@ To diagnose a delivery that never arrived, read the subscriber's records in this
 
 **Important**  
 A log record that carries a payload carries your data. With `FULL`, the log group holds a copy of every event body the subscriber delivered, and anyone who can read the log group can read those bodies. Use `FULL` while you are debugging a subscriber, then return it to `ON_ERROR_ONLY`. That limits both the exposure and the volume you store.
+
+## Trace context from the publisher
+<a name="eb-custom-bus-observability-trace-context"></a>
+
+When a publisher calls `PutEvents` or `PutRawEvents` with World Wide Web Consortium (W3C) trace context headers, EventBridge stores them with the event. Read them to join a delivery to the trace the publisher is already recording. EventBridge reads three headers, `traceparent`, `tracestate`, and `baggage`, and never generates a value of its own.
+
+Which subscribers see a stored value depends on the transformer. A `JSONATA` transformer reads it at `$events.SystemMetadata.RequestHeaderTraceContext.w3c`. A `WITH_METADATA` transformer delivers it in the envelope at `SystemMetadata.RequestHeaderTraceContext.w3c`. `RAW`, the default, adds no envelope, so a `RAW` subscriber's target never receives it. Independently of the transformer, the subscriber's delivery records carry it in `details.event_system_metadata` when you configure logging. A replayed event carries the trace context of its original publish, with `aws:DeliveryType` set to `REPLAY`.
+
+The following example shows the trace context as a transformer sees it:
+
+```json
+"SystemMetadata": {
+    "aws:DeliveryType": "LIVE",
+    "RequestHeaderTraceContext": {
+        "w3c": {
+            "traceparent": "00-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa-bbbbbbbbbbbbbbbb-01",
+            "tracestate": "myvendor=1",
+            "baggage": "orderId=12345,tier=standard"
+        }
+    }
+}
+```
+
+EventBridge omits a header the publisher did not send, and omits the `RequestHeaderTraceContext` key altogether when the publisher sent none of the three. Test for a value before you read it, because an omitted field evaluates as `undefined` in JSONata.
+
+Each header has a maximum length: 128 for `traceparent`, 512 for `tracestate`, and 8,192 for `baggage`. EventBridge discards a value that exceeds its own maximum and keeps the other two. The publish still succeeds and returns no error.
+
+An oversized value shows up only as a missing field on the delivered event. Because the limits apply per value, an oversized `traceparent` can leave a stored `tracestate` with no parent to attach to.
+
+**Important**  
+Trace context you publish is readable by every subscriber on the bus, including subscribers in accounts other than yours. `IncludePayload` does not control it, because it travels in `event_system_metadata` rather than in a payload field; see [Payloads in log records](#eb-custom-bus-observability-payload).  
+Tracing libraries propagate `baggage` from upstream callers, so a value your own code never set can travel with the request. Check what your application sends before you publish to a shared bus, because a stored event keeps what it was published with for the bus's retention period and carries it again on every replay.
 
 ## Webhook event source logs
 <a name="eb-custom-bus-observability-webhook-logs"></a>
