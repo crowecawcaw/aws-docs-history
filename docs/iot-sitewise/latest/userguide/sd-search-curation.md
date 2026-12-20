@@ -104,14 +104,12 @@ To save a curation, complete the following steps:
 ### Step 8: View export job in S3
 <a name="sd-quick-step8-view-s3"></a>
 
-![Viewing the export job in S3](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/images/sd-image41.png)
-
+Open the Amazon S3 console and navigate to the S3 URI that you specified for the export. The exported curation file appears in that location.
 
 ### Step 9: View export job completed in console
 <a name="sd-quick-step9-view-console"></a>
 
-![Export job confirmed in console](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/images/sd-image42.png)
-
+In your workspace, choose the **Export jobs** tab. The export job is listed with a status of `COMPLETED`, along with its start time, end time, and destination.
 
 ## Running a Multi-modal Search
 <a name="sd-deep-search"></a>

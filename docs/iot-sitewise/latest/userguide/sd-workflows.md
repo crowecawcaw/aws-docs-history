@@ -19,41 +19,6 @@ A pipeline is a series of data tasks you assemble in a directed acyclic graph (D
 
 Enrichment is the process by which Scenario Discovery analyzes your onboarded video data using domain-appropriate AI models to automatically extract meaningful behaviors and objects. During enrichment, Scenario Discovery recognizes common industry video data formats and applies AI-powered understanding to identify objects, events, environmental conditions, and relationships within your data. After enrichment is complete, your data becomes fully searchable and discoverable. You can then run natural-language queries, receive proactive recommendations, and use the full suite of Scenario Discovery curation capabilities.
 
-### Pipeline execution storage
-<a name="sd-pipeline-storage"></a>
-
-Pipeline tasks can use two types of storage: shared storage and task ephemeral storage. Tasks can also read data directly from Amazon S3 through S3 mounts. Each option is exposed to the task container as a file system path, so your application can access data by using standard file system operations.
-
-#### Shared storage
-<a name="sd-ephemeral-storage"></a>
-
-Pipeline tasks have access to shared ephemeral storage, mounted at `/var/tmp/data`. The path is also available in the `AWS_PIPELINE_SHARED_STORAGE_ROOT` environment variable. This storage is available during pipeline execution and provides shared access between tasks in the same pipeline. Data in shared storage is temporary and does not persist after the pipeline execution reaches a terminal state (succeeded, failed, or canceled).
-
-#### Task ephemeral storage
-<a name="sd-task-ephemeral-storage"></a>
-
-Task ephemeral storage is dedicated, high-throughput local storage for intermediate processing within a single compute node. It is attached to the compute node for the duration of that compute node run. You specify the volume size and a storage class, which determines the IOPS and throughput of the volume. Scenario Discovery mounts the volume at `/var/tmp/scratch` and sets the `AWS_TASK_LOCAL_STORAGE_ROOT` environment variable. The volume is encrypted, is provisioned empty for each compute node run, and is deleted when the compute node completes. For configuration steps, see [Configure task ephemeral storage](#sd-configure-task-ephemeral).
-
-#### S3 mounts
-<a name="sd-s3-mounts-concept"></a>
-
-An S3 mount makes the objects in an Amazon S3 access point accessible as read-only files in the task container, at `$AWS_PIPELINE_SHARED_STORAGE_ROOT/<relativePath>`. An S3 mount isn't a storage layer: data remains in Amazon S3 and is retrieved as your application reads it. You can optionally restrict the mount to a key prefix. For configuration steps, see [Mount Amazon S3 data into tasks](#sd-mount-s3).
-
-#### Comparison
-<a name="sd-storage-comparison"></a>
-
-The following table compares the three ways a task can access data.
-
-
-| Characteristic | Shared storage | Task ephemeral storage | S3 mount | 
-| --- | --- | --- | --- | 
-| Path in container | $AWS\_PIPELINE\_SHARED\_STORAGE\_ROOT (/var/tmp/data) | $AWS\_TASK\_LOCAL\_STORAGE\_ROOT (/var/tmp/scratch) | $AWS\_PIPELINE\_SHARED\_STORAGE\_ROOT/<relativePath> | 
-| Scope | Shared by all compute nodes in a pipeline execution | Dedicated to a single compute node | The compute nodes for which the mount is configured | 
-| Access | Read/write | Read/write | Read-only | 
-| Configuration | Provided automatically | Optional; configured on the task | Optional; configured on the task, or on individual compute nodes when you start a pipeline execution | 
-| Lifecycle | Deleted when the pipeline execution reaches a terminal state | Deleted when the compute node completes | Unmounted when the compute node completes. The source objects in Amazon S3 are unchanged. | 
-| Recommended use | Exchanging data between compute nodes in a pipeline execution | High-performance temporary storage for a single compute node | Read-only access to source data in Amazon S3 without copying it | 
-
 ### Tasks
 <a name="sd-tasks-concept"></a>
 
@@ -89,10 +54,50 @@ Scenario Discovery rejects any task, pipeline, or execution environment variable
 
 The system resolves environment variables at runtime and records them in the execution instance. Precedence follows this pattern: pipeline environment variables take precedence over task environment variables, and execution-time changes take precedence over creation-time definitions. For example, suppose you define a variable called `S3_PATH` in a task called "load\_data." Next you define a pipeline called "ingest\_processing" that contains this task and defines the same `S3_PATH` environment variable. The final value used at runtime is the value from the pipeline's `S3_PATH`, not the task's `S3_PATH` value. If at execution time you change the task's `S3_PATH`, this takes precedence over the original pipeline's `S3_PATH`. And if you modify `S3_PATH` at the pipeline level at execution time, this takes precedence over any other definition of this environment variable. Service-defined environment variables are always set by Scenario Discovery and can't be overridden.
 
+### Pipeline execution storage
+<a name="sd-pipeline-storage"></a>
+
+Pipeline tasks can use two types of storage: shared storage and task ephemeral storage. Tasks can also read data directly from Amazon S3 through S3 mounts. Each option is exposed to the task container as a file system path, so your application can access data by using standard file system operations.
+
+#### Shared storage
+<a name="sd-ephemeral-storage"></a>
+
+Pipeline tasks have access to shared ephemeral storage, mounted at `/var/tmp/data`. The path is also available in the `AWS_PIPELINE_SHARED_STORAGE_ROOT` environment variable. This storage is available during pipeline execution and provides shared access between tasks in the same pipeline. Data in shared storage is temporary and does not persist after the pipeline execution reaches a terminal state (succeeded, failed, or cancelled). The exception is a failed pipeline execution for which you configure artifact retention: Scenario Discovery retains its shared storage for the retention period so that you can re-drive the execution. For more information, see [Re-drive a failed pipeline execution](#sd-redrive).
+
+#### Task ephemeral storage
+<a name="sd-task-ephemeral-storage"></a>
+
+Task ephemeral storage is dedicated, high-throughput local storage for intermediate processing within a single compute node. It is attached to the compute node for the duration of that compute node run. You specify the volume size and a storage class, which determines the IOPS and throughput of the volume. Scenario Discovery mounts the volume at `/var/tmp/scratch` and sets the `AWS_TASK_LOCAL_STORAGE_ROOT` environment variable. The volume is encrypted, is provisioned empty for each compute node run, and is deleted when the compute node completes. For configuration steps, see [Configure task ephemeral storage](#sd-configure-task-ephemeral).
+
+#### S3 mounts
+<a name="sd-s3-mounts-concept"></a>
+
+An S3 mount makes the objects in an Amazon S3 access point accessible as read-only files in the task container, at `$AWS_PIPELINE_SHARED_STORAGE_ROOT/<relativePath>`. An S3 mount isn't a storage layer: data remains in Amazon S3 and is retrieved as your application reads it. You can optionally restrict the mount to a key prefix. For configuration steps, see [Mount Amazon S3 data into tasks](#sd-mount-s3).
+
+#### Comparison
+<a name="sd-storage-comparison"></a>
+
+The following table compares the three ways a task can access data.
+
+
+| Characteristic | Shared storage | Task ephemeral storage | S3 mount | 
+| --- | --- | --- | --- | 
+| Path in container | $AWS\_PIPELINE\_SHARED\_STORAGE\_ROOT (/var/tmp/data) | $AWS\_TASK\_LOCAL\_STORAGE\_ROOT (/var/tmp/scratch) | $AWS\_PIPELINE\_SHARED\_STORAGE\_ROOT/<relativePath> | 
+| Scope | Shared by all compute nodes in a pipeline execution | Dedicated to a single compute node | The compute nodes for which the mount is configured | 
+| Access | Read/write | Read/write | Read-only | 
+| Configuration | Provided automatically | Optional; configured on the task | Optional; configured on the task, or on individual compute nodes when you start a pipeline execution | 
+| Lifecycle | Deleted when the pipeline execution reaches a terminal state. If a failed execution has artifact retention configured, retained until the retention period ends or you delete it | Deleted when the compute node completes. Each attempt, including a re-drive, gets a new, empty volume | Unmounted when the compute node completes. The source objects in Amazon S3 are unchanged. | 
+| Recommended use | Exchanging data between compute nodes in a pipeline execution | High-performance temporary storage for a single compute node | Read-only access to source data in Amazon S3 without copying it | 
+
+### Re-drive
+<a name="sd-redrive-concept"></a>
+
+Re-drive resumes a failed pipeline execution from the point of failure. When you re-drive an execution, Scenario Discovery re-runs only the compute nodes that failed, in the same pipeline execution. Compute nodes that succeeded aren't run again, and compute nodes that didn't run because an upstream compute node failed run after their upstream compute nodes succeed. The re-run compute nodes read the shared storage that the original run left behind, so they can use the output of the compute nodes that already succeeded. To re-drive a pipeline execution after it fails, you must configure artifact retention on the pipeline, or on the execution when you start it, before the execution starts. For configuration steps, see [Re-drive a failed pipeline execution](#sd-redrive).
+
 ## Configure and run data pipelines
 <a name="sd-configure-run"></a>
 
-This section describes how to set up and run data pipelines. It covers the prerequisites, the configuration of S3 mounts and task ephemeral storage, and the steps to create and run tasks and pipelines in the AWS IoT SiteWise console.
+This section describes how to set up and run data pipelines. It covers the prerequisites, the configuration of S3 mounts and task ephemeral storage, the steps to create and run tasks and pipelines in the AWS IoT SiteWise console, and how to re-drive a failed pipeline execution.
 
 ### Prerequisites to using containers, tasks and pipelines
 <a name="sd-pipeline-prereqs"></a>
@@ -315,3 +320,104 @@ After the pipeline finishes, go back to the Pipelines tab to confirm that it ran
 <a name="sd-step14-verify-session-datasets"></a>
 
 After ingestion completes, check the **Session datasets** tab in your workspace to confirm your data is now available. You should see your recordings listed with an ACTIVE status.
+
+### Re-drive a failed pipeline execution
+<a name="sd-redrive"></a>
+
+Re-drive re-runs the failed compute nodes of a pipeline execution, in the same execution, without running the compute nodes that already succeeded. Use re-drive when a compute node fails for a reason that you can resolve without changing the pipeline or its tasks, such as a transient error, a missing permission on the task execution role, or a missing input object in Amazon S3.
+
+#### How re-drive works
+<a name="sd-redrive-how"></a>
+
+When you re-drive a pipeline execution, Scenario Discovery does the following:
++ Re-runs each compute node that you re-drive. A re-run compute node uses the same task version, environment variables, and mounts as its previous attempt. Re-drive doesn't pick up changes to a task, such as a new container image. To run a changed task, start a new pipeline execution.
++ Runs the compute nodes that didn't run because an upstream compute node failed, after their upstream compute nodes succeed.
++ Doesn't re-run compute nodes that succeeded.
++ Keeps the pipeline execution's shared storage, so re-run compute nodes can read the output of the compute nodes that succeeded. Task ephemeral storage is provisioned empty for each attempt.
++ Increments the compute node's `attemptNumber`. The first attempt of a compute node is 1. Each compute node supports a maximum of 99 attempts in a pipeline execution, including the first attempt.
+
+You can re-drive a pipeline execution that is `FAILED` or `RUNNING`:
++ **`FAILED`.** The execution returns to `RUNNING` and finishes as `SUCCEEDED` or `FAILED`, like any execution. You can re-drive a `FAILED` execution only while its artifacts are retained. For more information, see [Configure artifact retention](#sd-redrive-retention).
++ **`RUNNING`.** You can re-drive a compute node that failed while other compute nodes of the execution are still running. Artifact retention isn't required.
+
+You can't re-drive an execution that is `NOT_STARTED`, `SUCCEEDED`, `CANCELLING`, or `CANCELLED`.
+
+#### Configure artifact retention
+<a name="sd-redrive-retention"></a>
+
+To re-drive a pipeline execution after it fails, Scenario Discovery must retain the execution's artifacts, including the shared storage that its compute nodes used. You must configure artifact retention on the pipeline, or on the execution when you start it, before the execution starts. Scenario Discovery captures the retention period when the execution starts, so changing the pipeline after an execution fails doesn't make that execution re-drivable. By default, artifacts aren't retained, and Scenario Discovery deletes a failed execution's artifacts when the execution fails.
+
+You configure the retention period in hours, from 0 to 168 (7 days). A value of 0 means artifacts aren't retained.
+
+
+| Level | Operation | Field | Applies to | 
+| --- | --- | --- | --- | 
+| Pipeline | CreatePipeline, UpdatePipeline | artifactsPersistenceConfiguration.failedExecutionRetentionInHours | Executions of the pipeline that you start after the change. If you omit the field in UpdatePipeline, the existing value is kept. | 
+| Execution | StartPipelineExecution | executionArtifactsPersistenceConfigurationOverrides.failedExecutionRetentionInHours | That execution only. Overrides the pipeline's value. | 
+
+Scenario Discovery records the retention period that applies to an execution when the execution starts. Later changes to the pipeline don't affect executions that already started. `DescribePipeline` returns the pipeline's `artifactsPersistenceConfiguration` if you set it on the pipeline, and `DescribePipelineExecution` returns the `artifactsPersistenceConfiguration` that applies to the execution.
+
+The retention period starts when the execution fails. If you re-drive the execution and it fails again, the retention period starts again from the new failure. When the retention period ends, Scenario Discovery deletes the execution's artifacts, and you can no longer re-drive the execution.
+
+Retained artifacts count toward your shared storage usage until they are deleted. To stop incurring charges for a failed execution that you don't plan to re-drive, delete its artifacts. For more information, see [Delete the retained artifacts of a failed execution](#sd-redrive-delete).
+
+#### Re-drive a pipeline execution
+<a name="sd-redrive-run"></a>
+
+To re-drive a pipeline execution, use the `RedrivePipelineExecution` API operation or the AWS CLI. Call `RedrivePipelineExecution` with the workspace name, pipeline name, and pipeline execution ID. By default, Scenario Discovery re-runs every compute node that is `FAILED` at the time of the call. To re-run only some of them, specify their names in `computeNodeNames`.
+
+The response returns the `pipelineExecutionId` and the `computeNodeNames` that Scenario Discovery accepted for re-drive.
+
+`RedrivePipelineExecution` is asynchronous and returns HTTP status 202. To monitor the re-drive, call `DescribePipelineExecution`. The execution `status.state` is `RUNNING` while the re-run compute nodes run, and each re-run compute node reports its latest `attemptNumber`.
+
+The following example uses the AWS CLI to re-drive a pipeline execution:
+
+```bash
+aws iotsitewise redrive-pipeline-execution \
+  --workspace-name my-workspace \
+  --pipeline-name my-pipeline \
+  --pipeline-execution-id a1b2c3d4-5678-90ab-cdef-EXAMPLE11111
+```
+
+The following example response shows the pipeline execution ID and the compute node names that Scenario Discovery accepted for re-drive:
+
+```json
+{
+  "pipelineExecutionId": "a1b2c3d4-5678-90ab-cdef-EXAMPLE11111",
+  "computeNodeNames": ["transform-node"]
+}
+```
+
+#### Monitor retained artifacts
+<a name="sd-redrive-monitor"></a>
+
+`DescribePipelineExecution` returns the following fields for a pipeline execution.
+
+
+| Field | Description | 
+| --- | --- | 
+| artifactsPersistenceConfiguration | The retention period that applies to the execution. | 
+| artifactsPersistenceStatus | AVAILABLE while the artifacts exist, DELETING while Scenario Discovery deletes them, and DELETED after they are deleted. You can re-drive a FAILED execution only while the status is AVAILABLE and the retention period hasn't ended. | 
+| artifactsPersistenceExpiresAt | The time at which Scenario Discovery deletes the execution's artifacts. Present after the execution finishes. For a failed execution with a retention period, this is the end of the retention period. Otherwise, it's the time at which the execution finished. While a re-drive runs, this field is absent. | 
+
+#### Delete the retained artifacts of a failed execution
+<a name="sd-redrive-delete"></a>
+
+To delete the retained artifacts of a failed execution before the retention period ends, call `DeletePipelineExecutionArtifacts`.
+
+The execution remains `FAILED`, but you can no longer re-drive it after deletion begins. The operation is asynchronous and returns `artifactsPersistenceStatus`, which is `DELETING` while the artifacts are being deleted and `DELETED` after they are deleted. If you call the operation again for the same execution, it returns the current status. You can delete the artifacts of a `FAILED` execution only.
+
+#### Permissions
+<a name="sd-redrive-permissions"></a>
+
+Re-drive uses the following IAM actions. Both actions are authorized on the pipeline resource, so you can scope them to specific pipelines and use the `aws:ResourceTag` condition key.
+
+
+| Action | Required to | 
+| --- | --- | 
+| iotsitewise:RedrivePipelineExecution | Call RedrivePipelineExecution | 
+| iotsitewise:DeletePipelineExecutionArtifacts | Call DeletePipelineExecutionArtifacts | 
+
+`RedrivePipelineExecution` is a separate action from `iotsitewise:StartPipelineExecution`. A policy that denies `StartPipelineExecution` doesn't deny re-drive. To prevent re-drive, deny `iotsitewise:RedrivePipelineExecution` explicitly.
+
+Re-run compute nodes use the same task execution role as their previous attempt, so re-drive doesn't require `iam:PassRole` or any additional permissions on that role.

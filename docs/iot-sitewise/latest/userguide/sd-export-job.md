@@ -80,8 +80,18 @@ POST /workspaces/{workspaceName}/dataset-export-jobs HTTP/1.1
 | input | ProcessingInput (union) | Exactly one member specified | Yes | Input source for processing — specify exactly one option | 
 | errorReportLocation | Object | Must contain s3Uri (string, S3 URI) | Yes | Amazon S3 URI where error reports are written | 
 | clientToken | string | 36–64 chars, no whitespace | No | Idempotency token. Resubmitting the same request with the same token returns the original job without creating a duplicate. | 
+| jobName | string | 1–256 chars, no control characters | No | A name for the export job. The name must be unique among the export jobs in the workspace. If you don't specify a name, AWS IoT SiteWise generates one. For more information, see [Job name](#sd-export-job-name). | 
 | processingInput.trimSettings | Object | — | No | Configuration for trimming exported data segments. Controls start and end boundaries of exported content. | 
 | processingInput.formatSettings | Object | — | No | Configuration for the output format of exported data. Specifies file format preferences and encoding options. | 
+
+### Job name
+<a name="sd-export-job-name"></a>
+
+Use `jobName` to give an export job a human-readable name. A name that you supply must be unique among the export jobs in the workspace. If you omit `jobName`, AWS IoT SiteWise generates a name from the export type and the job's start time (`startedAt`), in UTC to the second:
++ Dataset export: `DatasetExport_{datasetName}_{timestamp}` (for example, `DatasetExport_car120-drive_2026-07-14T17:00:00Z`)
++ Time series export: `TimeseriesExport_{timestamp}`
+
+If a generated name is already in use in the workspace, AWS IoT SiteWise appends a number in parentheses, such as `(2)`, so that each generated name is unique.
 
 ### Response
 <a name="sd-export-job-response"></a>
@@ -108,6 +118,7 @@ Save this as `export-job-request.json`:
 
 ```json
 {
+    "jobName": "car120-curated-export-2026-07-14",
     "destinationS3Uri": "s3://your-export-bucket/scenario-discovery/exports/car_120/2026-07-14/",
     "input": {
         "datasetId": "your-dataset-id"
@@ -136,6 +147,7 @@ Equivalent inline form:
 aws iotsitewise create-dataset-export-job \
     --region us-east-1 \
     --workspace-name scenario_discovery_car120 \
+    --job-name car120-curated-export-2026-07-14 \
     --destination-s3-uri "s3://your-export-bucket/scenario-discovery/exports/car_120/2026-07-14/" \
     --input '{"datasetId":"your-dataset-id"}' \
     --error-report-location '{"s3Uri":"s3://my-bucket/export-errors/"}'
@@ -166,6 +178,7 @@ client = boto3.client("iotsitewise", region_name="us-east-1")
 
 response = client.create_dataset_export_job(
     workspaceName="scenario_discovery_car120",
+    jobName="car120-curated-export-2026-07-14",
     destinationS3Uri="s3://your-export-bucket/scenario-discovery/exports/car_120/2026-07-14/",
     input={
         "datasetId": "your-dataset-id"
