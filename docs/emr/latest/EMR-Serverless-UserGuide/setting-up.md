@@ -115,31 +115,112 @@ To grant users programmatic access, choose one of the following options.
 ## Install and configure the AWS CLI
 <a name="setting-up-cli"></a>
 
-If you want to use EMR Serverless APIs, install the latest version of the AWS Command Line Interface (AWS CLI). You don't need the AWS CLI to use EMR Serverless from the EMR Studio console, and you can get started without the CLI by following the steps in [Getting started with EMR Serverless from the console](gs-console.md).
+Use the AWS Command Line Interface (AWS CLI) version 2 to call EMR Serverless APIs with temporary credentials. A named profile groups configuration and credential information for your CLI commands. This procedure creates a profile and verifies the identity and AWS Region that your commands use.
 
-**To set up the AWS CLI**
+Complete this setup before following [Getting started from the AWS CLI](gs-cli.md). For console instructions, see [Getting started with EMR Serverless from the console](gs-console.md).
 
-1. To install the latest version of the AWS CLI for macOS, Linux, or Windows, refer to [Installing or updating the latest version of the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html).
+The examples use a new profile named `emr-serverless`. If that name is already in use, choose another name and replace it throughout this procedure.
 
-1. To configure the AWS CLI and secure setup of your access to AWS services, including EMR Serverless, refer to [Quick configuration with `aws configure`](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-quickstart.html#cli-configure-quickstart-config).
+**To configure and verify the AWS CLI**
 
-1. To verify the setup, enter the following command at the command prompt.
+1. Install the latest version of the AWS CLI version 2. For instructions on installing or updating the CLI, see [Installing or updating the latest version of the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html) in the *AWS CLI User Guide*.
+
+1. Configure the profile with the sign-in method that you use to access your AWS account. Choose Console credentials for an IAM user or federated IAM role, or IAM Identity Center for a workforce identity.
+
+------
+#### [ Console credentials ]
+
+   If you sign in with an IAM user or a federated IAM role, use your console session to obtain temporary credentials. This method requires AWS CLI version 2.32.0 or later and local development sign-in permissions. For instructions on signing in, see [Login for AWS local development using console credentials](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sign-in.html) in the *AWS CLI User Guide*.
+
+   Run the following AWS CLI command and complete the browser sign-in:
 
    ```bash
-   aws emr-serverless help
+   aws login --profile emr-serverless
    ```
 
-   AWS CLI commands use the default AWS Region from your configuration, unless you set it with a parameter or a profile. To set your AWS Region with a parameter, add the `--region` parameter to each command.
+------
+#### [ IAM Identity Center ]
 
-   To set your AWS Region with a profile, first add a named profile in the `~/.aws/config` file or the `%UserProfile%/.aws/config` file (for Microsoft Windows). Follow the steps in [Named profiles for the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-profiles.html). Next, set your AWS Region and other settings with a command similar to the one in the following example.
+   If you use an AWS IAM Identity Center workforce identity, obtain your access portal URL, IAM Identity Center Region, and account and role assignment from your administrator. For instructions on configuring the profile, see [Configuring IAM Identity Center authentication with the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html) in the *AWS CLI User Guide*.
+
+   Run the following AWS CLI command and complete the configuration prompts:
 
    ```bash
-   [profile emr-serverless]
-   aws_access_key_id = ACCESS-KEY-ID-OF-IAM-USER
-   aws_secret_access_key = SECRET-ACCESS-KEY-ID-OF-IAM-USER
-   region = us-east-1
-   output = text
+   aws configure sso --profile emr-serverless
    ```
+
+   Sign in to the configured profile with the following AWS CLI command:
+
+   ```bash
+   aws sso login --profile emr-serverless
+   ```
+
+------
+
+1. Set the AWS Region where you create or access your EMR Serverless resources. Replace `{{region-code}}` with your Region code, such as `us-east-1`. For supported Regions, see [Service endpoints](endpoints-quotas.md#endpoints).
+
+   Run the following AWS CLI command:
+
+   ```bash
+   aws configure set region {{region-code}} --profile emr-serverless
+   ```
+
+   This resource Region might differ from the Region that hosts your IAM Identity Center directory.
+
+1. Select the profile for your current terminal session. Run the command for your shell:
+
+------
+#### [ Bash or Zsh ]
+
+   Run the following Bash or Zsh command:
+
+   ```bash,zsh
+   export AWS_PROFILE=emr-serverless
+   ```
+
+------
+#### [ PowerShell ]
+
+   Run the following PowerShell command:
+
+   ```powershell
+   $env:AWS_PROFILE="emr-serverless"
+   ```
+
+------
+#### [ Windows Command Prompt ]
+
+   Run the following Windows Command Prompt command:
+
+   ```
+   set "AWS_PROFILE=emr-serverless"
+   ```
+
+------
+
+   Repeat this step when you open a new terminal. The CLI tutorial uses Bash or Zsh.
+
+1. Check the effective configuration with the following AWS CLI command:
+
+   ```bash
+   aws configure list
+   ```
+
+   Verify that the profile is `emr-serverless`, the credentials come from your chosen sign-in method, and the Region is where you intend to use EMR Serverless. The output shows the source of each setting.
+
+   Environment variables can override profile settings. If the configuration is unexpected, check for credential variables such as `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, and `AWS_SESSION_TOKEN`, and Region variables `AWS_REGION` and `AWS_DEFAULT_REGION`. Remove unintended overrides from your terminal and repeat this check. For more information about environment variables, see [Configuring environment variables for the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-envvars.html) in the *AWS CLI User Guide*.
+
+1. Verify the identity used by commands in this terminal with the following AWS CLI command:
+
+   ```bash
+   aws sts get-caller-identity --output json
+   ```
+
+   Confirm that `Account` and `Arn` identify the account and identity you selected during sign-in. If the command fails or returns an unexpected identity, correct the sign-in or configuration before continuing. If your session has expired, repeat the sign-in command for your chosen method.
+
+   A successful identity check confirms authentication. It does not verify permissions to use EMR Serverless. For more information about required permissions, see [Grant permissions](#setting-up-iam).
+
+Continue in the same terminal with the verified profile and Region. Explicit `--profile` and `--region` options override those selections. Verify the configuration and identity again if you change them.
 
 ## Open the console
 <a name="opening-console"></a>

@@ -122,3 +122,5 @@ User background sessions for EMR Serverless are available for:
 + Spark engine only (Hive engine is not supported)
 + Livy interactive sessions only (batch jobs, streaming jobs, and interactive Spark Connect sessions are not supported)
 + EMR Serverless release labels 7.8 and later
+
+With simplified trusted identity propagation, background sessions also apply to batch jobs and Spark Connect sessions. For more information, see [Background sessions and identity lifetime](emr-serverless-tip-simplified-get-started.md#emr-serverless-tip-simplified-sessions-lifetime).
