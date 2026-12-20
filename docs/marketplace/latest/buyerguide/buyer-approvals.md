@@ -20,7 +20,7 @@ Approval routing
 Defines *where* a **Require approval** rule sends its requests. Each rule uses exactly one of the following routings:  
 + **AWS Marketplace console** – Your AWS management account or delegated administrator reviews the request in the AWS Marketplace console. Buyers see this routing as **Organization administrator**.
 + **Email approval chain** – The request goes to the email approvers in an approval chain. Email approvers don't need an AWS account.
-+ **External system** – The request goes to your organization's procurement system, such as Coupa or SAP Ariba. Buyers see the name of the system, for example **Coupa**. Your organization can connect one procurement system, and you can't remove it after you connect it. For more information, see [Integrating AWS Marketplace with procurement systems](procurement-system-integration.md).
++ **External system** – The request goes to your organization's procurement system, such as Coupa, SAP Ariba, or Zip. Buyers see the name of the system, for example **Coupa**. Your organization can connect one procurement system, and you can't remove it after you connect it. For more information, see [Integrating AWS Marketplace with procurement systems](procurement-system-integration.md).
 
 Email approvers  
 People who receive approval requests by email and act on them through a secure link. Each email approver must verify their email address before you can add them to an approval chain.

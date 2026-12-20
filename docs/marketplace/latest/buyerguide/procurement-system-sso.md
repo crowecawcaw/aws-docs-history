@@ -11,9 +11,9 @@ This feature works with any identity provider that federates users into AWS, inc
 <a name="procurement-system-sso-prereqs"></a>
 
 Before you enable SSO for procurement system integration, you must have the following:
-+ An active procurement system integration with AWS Marketplace. For setup instructions, see [Configuring AWS Marketplace to integrate with Coupa](procurement-system-integration-coupa.md) or [Configuring AWS Marketplace to integrate with SAP Ariba](procurement-system-integration-ariba.md).
++ An active procurement system integration with AWS Marketplace. For setup instructions, see [Configuring AWS Marketplace to integrate with Coupa](procurement-system-integration-coupa.md), [Configuring AWS Marketplace to integrate with SAP Ariba](procurement-system-integration-ariba.md), or [Configuring AWS Marketplace to integrate with Zip](procurement-system-integration-zip.md).
 + An SSO login portal URL from your identity provider that authenticates users and lands them in an AWS session. For example, an IAM Identity Center access portal URL, an Okta SAML app URL, or any OIDC-compliant login URL configured to federate into AWS.
-+ Administrative access to your procurement system (Coupa or SAP Ariba) to modify the punchout supplier URL.
++ Administrative access to your procurement system (Coupa, SAP Ariba, or Zip) to modify the punchout supplier URL.
 
 ## How SSO for procurement system integration works
 <a name="procurement-system-sso-how-it-works"></a>
@@ -67,6 +67,9 @@ https://eprocurement.marketplace.us-east-1.amazonaws.com/v1/punchout/setup?start
 
 **SAP Ariba**  
 For SAP Ariba, the punchout endpoint is managed on the AWS supplier account in the Ariba Network, so the `start_url` parameter cannot be self-configured. To enable SSO, contact [AWS Marketplace Support on the AWS website](https://aws.amazon.com/marketplace/help/contact-us) with your SSO login portal URL and request that the `start_url` parameter be added to your AWS Marketplace punchout configuration in the Ariba Network.
+
+**Zip**  
+In Zip, open **Company settings**, **Apps and integrations**, choose the AWS Marketplace punchout vendor, and update the **Punchout setup request URL** field to append your organization's SSO login portal URL as the value of the `start_url` query parameter. For the address, see [Punchout settings](procurement-system-integration-zip.md#procurement-system-zip-punchout-settings).
 
 ## Requirements and limitations
 <a name="procurement-system-sso-requirements"></a>

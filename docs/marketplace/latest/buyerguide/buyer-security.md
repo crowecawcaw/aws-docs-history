@@ -8,6 +8,10 @@
 For information about security for data products from AWS Data Exchange, see [Security](https://docs.aws.amazon.com/data-exchange/latest/userguide/security.html) in the *AWS Data Exchange User Guide*.  
 For information about security for sellers on AWS Marketplace, see [AWS Marketplace Security](https://docs.aws.amazon.com/marketplace/latest/userguide/security.html) in the *AWS Marketplace Seller Guide*.
 
+**End of support notice**  
+On February 28, 2028, AWS will end support for AWS Data Exchange. AWS Data Exchange will not accept new subscribers after January 15, 2027. Existing customers can continue to use AWS Data Exchange until February 28, 2028. After that date, you will no longer be able to access AWS Data Exchange resources. AWS recommends Data as a Service (DaaS) on AWS Marketplace as an alternative. For more information, see [AWS Data Exchange end of support](https://docs.aws.amazon.com/data-exchange/latest/userguide/data-exchange-end-of-support.html).  
+For information about subscribing to Data as a Service products, see [DaaS products through AWS Marketplace](buyer-daas-products.md).
+
 ## Subscriber information shared with sellers
 <a name="subscriber-information-shared-with-providers"></a>
 

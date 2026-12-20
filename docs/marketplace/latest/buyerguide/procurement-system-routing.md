@@ -44,7 +44,7 @@ Before a rule can send purchases to your procurement system, the system has to b
 
 If your organization purchases through more than one AWS Billing entity, and those arrangements use different credentials in your procurement system, create a connection for each and limit it to the matching billing entities. Your procurement system receives a purchase only if a connection covers the billing entity it belongs to.
 
-For more information about the fields and the steps, see [Configuring AWS Marketplace to integrate with Coupa](procurement-system-integration-coupa.md) or [Configuring AWS Marketplace to integrate with SAP Ariba](procurement-system-integration-ariba.md).
+For more information about the fields and the steps, see [Configuring AWS Marketplace to integrate with Coupa](procurement-system-integration-coupa.md), [Configuring AWS Marketplace to integrate with SAP Ariba](procurement-system-integration-ariba.md), or [Configuring AWS Marketplace to integrate with Zip](procurement-system-integration-zip.md).
 
 ## Workflows and approvers
 <a name="procurement-system-routing-workflows"></a>

@@ -12,7 +12,7 @@ The information and tutorials in [Tutorial: Get started with Amazon EC2 Linux in
 
 If you plan to launch complex topologies of AWS Marketplace products through AWS CloudFormation, [Getting started with CloudFormation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/GettingStarted.html) can help you learn useful CloudFormation basics. 
 
- AWS Marketplace includes the following categories of software: 
+ AWS Marketplace includes the following categories of products: 
 + Infrastructure software
 + Developer tools 
 + Business software
@@ -23,6 +23,10 @@ If you plan to launch complex topologies of AWS Marketplace products through AWS
 + Data products
 
 For more information, see [Product categories in AWS Marketplace](buyer-product-categories.md).
+
+**End of support notice**  
+On February 28, 2028, AWS will end support for AWS Data Exchange. AWS Data Exchange will not accept new subscribers after January 15, 2027. Existing customers can continue to use AWS Data Exchange until February 28, 2028. After that date, you will no longer be able to access AWS Data Exchange resources. AWS recommends Data as a Service (DaaS) on AWS Marketplace as an alternative. For more information, see [AWS Data Exchange end of support](https://docs.aws.amazon.com/data-exchange/latest/userguide/data-exchange-end-of-support.html).  
+For information about subscribing to Data as a Service products, see [DaaS products through AWS Marketplace](buyer-daas-products.md).
 
 Each major software category contains more specific subcategories. For example, the Infrastructure software category contains subcategories such as Application Development, Databases & Caching, and Operating Systems. Software is available as several different product types, including Amazon Machine Images (AMIs), software as a service (SaaS), modules for AWS RTB Fabric, premium container images on Amazon ECR Public, and security service edges for Amazon VPC SSE Connect. For information about the different software types, see [Product types available in AWS Marketplace](buyer-product-types.md). 
 

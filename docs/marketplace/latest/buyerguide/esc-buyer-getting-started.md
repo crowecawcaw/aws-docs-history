@@ -41,7 +41,7 @@ The following table summarizes the key differences between the AWS Marketplace a
 
 The following product types are available for purchase in AWS Marketplace in the AWS ESC:
 + **SaaS products**: All SaaS pricing models: Free, subscription, contract, and contract with consumption.
-+ **AMI-based products**: Amazon Machine Images (AMIs) with free, hourly, hourly annual, contract, usage-based (custom metering), or Bring Your Own License (BYOL) pricing. AMIs with an AWS CloudFormation template have free, hourly, or hourly annual pricing.
++ **AMI-based products**: Amazon Machine Images (AMIs) with free, hourly, hourly annual, contract, usage-based (custom metering), or Bring Your Own License (BYOL) pricing. These pricing options also apply to AMIs delivered with an AWS CloudFormation template. Monthly pricing and free trials aren't available for AMI-based products.
 + **Container products**: Container images that you deploy on Amazon ECS or Amazon EKS, with free, hourly, hourly annual, usage-based (custom metering), monthly, Bring Your Own License (BYOL), or contract pricing.
 
 ### Private offers

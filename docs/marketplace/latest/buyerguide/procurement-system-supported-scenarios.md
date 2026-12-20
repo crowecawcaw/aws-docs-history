@@ -29,7 +29,7 @@ Whether a buyer can begin a purchase in AWS Marketplace rather than in your proc
 ### Using more than one procurement system
 <a name="procurement-system-scenarios-one-system"></a>
 
-Your organization can have one procurement system integrated at a time: Coupa or SAP Ariba, not both.
+Your organization can have one procurement system integrated at a time: Coupa, SAP Ariba, or Zip, not more than one.
 
 That limit is on the system, not on connections. You can have several connections to that one system, which is how you cover more than one AWS Billing entity. For more information about arranging connections, see [Create one connection per seller of record](procurement-system-best-practices.md#procurement-system-best-practices-connections).
 

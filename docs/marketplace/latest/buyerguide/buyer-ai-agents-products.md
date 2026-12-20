@@ -119,7 +119,7 @@ For more information about specific deployment methods, refer to:
 ## Agentic Commerce products
 <a name="buyer-agentic-commerce-products"></a>
 
-Some API-based AI agent and tool products use Agentic Commerce. With Agentic Commerce, your AI agent pays for each request that it sends to the product's endpoint. You don't subscribe to the product, register with the seller, or manage API credentials. Your agent pays through Amazon Bedrock AgentCore payments, and the charges appear on your AWS bill.
+Some API-based AI agent and tool products use Agentic Commerce. With Agentic Commerce, your AI agent pays for each request that it sends to the product's endpoint. You don't need to subscribe to the product in advance, register with the seller, or manage API credentials. AWS Marketplace creates the agreement for you when your agent first pays. Your agent pays through Amazon Bedrock AgentCore payments, and the charges appear on your AWS bill.
 
 A paid request follows these steps:
 
@@ -133,7 +133,13 @@ A paid request follows these steps:
 
 If you open the product's launch page in the AWS Marketplace console, for example from **Manage subscriptions**, it shows the product's endpoint, the authorization method **Payment token**, and the seller's usage instructions. The page has no step to register with the seller and no **Finish later** button, because there's no account to set up.
 
-Agentic Commerce is available in the US East (N. Virginia) Region (`us-east-1`), and prices are in US dollars (USD). For information about payments and refunds, see [Paying for Agentic Commerce products](buyer-paying-for-products.md#buyer-paying-agentic-commerce).
+Your agent can pay for Agentic Commerce products from any AWS Region that supports AgentCore payments. For the list of Regions, see [Supported AWS Regions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html) in the *Amazon Bedrock AgentCore Developer Guide*. AWS Marketplace processes every payment in the US East (N. Virginia) Region (`us-east-1`). Prices are in US dollars (USD). For information about payments and refunds, see [Paying for Agentic Commerce products](buyer-paying-for-products.md#buyer-paying-agentic-commerce).
+
+Control and track what your agents spend and buy:
++ **Spending limits** – In AgentCore payments, each payment session has a spending limit and an expiry time. After the session expires or reaches its limit, AgentCore payments denies further payments in that session. For more information, see [Amazon Bedrock AgentCore payments](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments.html) in the *Amazon Bedrock AgentCore Developer Guide*.
++ **Approved products** – Your Private Marketplace policies apply to Agentic Commerce purchases. You manage them in Private Marketplace in AWS Marketplace, not in AgentCore payments. If your Private Marketplace doesn't allow a product, AWS Marketplace declines the payment and your agent receives an error. For more information, see [Private Marketplace](private-marketplace-current.md).
++ **Agreement records** – AWS CloudTrail in your AWS account records the agreement calls that AWS Marketplace makes for your agent, including `CreateAgreementRequest` and `AcceptAgreementRequest`. CloudTrail records these events in the US East (N. Virginia) Region (`us-east-1`). The service-linked role `AWSServiceRoleForMarketplaceAgenticCommerce` makes these calls, and their event source is `agreement-marketplace.amazonaws.com`.
++ **Charges** – Your agent's charges are AWS Marketplace charges on your AWS bill. To see your AWS Marketplace charges, including your agent's, in AWS Cost Explorer, filter by the **Billing entity** value **AWS Marketplace**.
 
 For more information about how your agent pays, see [Amazon Bedrock AgentCore payments](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments.html) in the *Amazon Bedrock AgentCore Developer Guide*.
 

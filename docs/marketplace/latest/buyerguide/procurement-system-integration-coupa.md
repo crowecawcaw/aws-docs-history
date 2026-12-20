@@ -166,7 +166,15 @@ Complete this step if you want to enforce the approval request to Coupa for thos
 
 In AWS Marketplace, edit your connection and enter the address you copied from Coupa as the **Approval request redirect URL**. For where that address comes from, see [Letting buyers start in AWS Marketplace instead of Coupa](#procurement-system-coupa-direct-punchout).
 
-With this in place, confirm that the whole path works, and that your users are permissioned to and know how to use Coupa before your buyers use it. For more information about testing, see [Testing your procurement system integration](procurement-system-testing.md).
+## Step 5. Test the integration
+<a name="procurement-system-coupa-step5"></a>
+
+Test the whole path before your buyers use it: punch out from a Coupa requisition, return the cart to Coupa, approve the requisition, and confirm that the purchase order reaches AWS Marketplace. If you added the approval redirection address in step 4, also start a purchase in AWS Marketplace and confirm that its approval request goes to Coupa. Confirm too that your users are permissioned to and know how to use Coupa.
+
+**Warning**  
+A Coupa connection in AWS Marketplace has no test mode. A purchase order that Coupa sends to the connection is processed like any other, and can create an agreement and charges. To test without completing a purchase, follow the approach in [Testing without completing a purchase](procurement-system-testing.md#procurement-system-testing-no-agreement).
+
+For more information about testing, see [Testing your procurement system integration](procurement-system-testing.md).
 
 ## Coupa documentation
 <a name="procurement-system-coupa-resources"></a>

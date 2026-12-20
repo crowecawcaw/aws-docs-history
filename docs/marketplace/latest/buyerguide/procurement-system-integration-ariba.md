@@ -76,9 +76,7 @@ Single sign-on is part of this step rather than something you configure yourself
 
 Following the instructions and configuration settings from the AWS Marketplace team, you create the integration in your SAP Ariba environment.
 
-You can build and check the configuration in your own SAP Ariba test realm before you use it for real purchases.
-
-Once the catalog is published, confirm that the whole path works before your buyers use it. For more information about testing, see [Testing your procurement system integration](procurement-system-testing.md).
+You can build and check the configuration in your own SAP Ariba test realm before you move it to your production realm.
 
 ## Step 4. Set up electronic invoice delivery
 <a name="procurement-system-ariba-step4"></a>
@@ -89,6 +87,16 @@ For more information about electronic invoice delivery, see [Setting up electron
 
 **Note**  
 You can ask for electronic invoice delivery as part of your catalog publishing request in step 3, rather than arranging it separately afterwards.
+
+## Step 5. Test the integration
+<a name="procurement-system-ariba-step5"></a>
+
+Once the catalog is published, test the whole path before your buyers use it: punch out from an SAP Ariba requisition, return the cart to SAP Ariba, approve the requisition, and confirm that the purchase order reaches AWS Marketplace.
+
+**Warning**  
+An SAP Ariba connection in AWS Marketplace has no test mode. A purchase order is processed like any other, including one sent from your SAP Ariba test realm, and can create an agreement and charges. To test without completing a purchase, follow the approach in [Testing without completing a purchase](procurement-system-testing.md#procurement-system-testing-no-agreement).
+
+For more information about testing, see [Testing your procurement system integration](procurement-system-testing.md).
 
 ## SAP Ariba documentation
 <a name="procurement-system-ariba-resources"></a>

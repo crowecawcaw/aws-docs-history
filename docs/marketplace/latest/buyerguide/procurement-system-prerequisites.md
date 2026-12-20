@@ -37,7 +37,7 @@ With the prerequisites in place, setting up the integration takes two steps.
 
 **To set up the integration**
 
-1. Connect your procurement system on the [**External system**](https://console.aws.amazon.com/marketplace/buying-policies/approvers-and-routing?region=us-east-1&tab=external-system) tab of the **Approvers and routing** page. For detailed configuration steps, see [Configuring AWS Marketplace to integrate with Coupa](procurement-system-integration-coupa.md) or [Configuring AWS Marketplace to integrate with SAP Ariba](procurement-system-integration-ariba.md).
+1. Connect your procurement system on the [**External system**](https://console.aws.amazon.com/marketplace/buying-policies/approvers-and-routing?region=us-east-1&tab=external-system) tab of the **Approvers and routing** page. For detailed configuration steps, see [Configuring AWS Marketplace to integrate with Coupa](procurement-system-integration-coupa.md), [Configuring AWS Marketplace to integrate with SAP Ariba](procurement-system-integration-ariba.md), or [Configuring AWS Marketplace to integrate with Zip](procurement-system-integration-zip.md).
 
 1. Configure the approval rules that govern which purchases go there, on the [**Procurement approval rules**](https://console.aws.amazon.com/marketplace/buying-policies/procurement-approval-rules?region=us-east-1) page. For more information about approval rules, see [Routing purchases to your procurement system](procurement-system-routing.md).
 

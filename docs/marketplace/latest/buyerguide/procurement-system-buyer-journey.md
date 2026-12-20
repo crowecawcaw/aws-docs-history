@@ -70,7 +70,7 @@ A purchase settled this way never passes through your procurement system. No req
 
 Whether a buyer can begin in AWS Marketplace at all depends on your procurement system:
 + **Coupa with direct punchout turned on** – the buyer can begin in AWS Marketplace, without starting in Coupa to set the session up. Their cart is still returned to Coupa. For more information about direct punchout, see [Letting buyers start in AWS Marketplace instead of Coupa](procurement-system-integration-coupa.md#procurement-system-coupa-direct-punchout).
-+ **SAP Ariba, or Coupa without direct punchout** – the buyer has to begin in the procurement system. Tell your buyers to start there rather than from a bookmark in AWS Marketplace.
++ **SAP Ariba, Zip, or Coupa without direct punchout** – the buyer has to begin in the procurement system. Tell your buyers to start there rather than from a bookmark in AWS Marketplace.
 
 Separately, a buyer can find a product somewhere other than the AWS Marketplace website, such as the console of another AWS service. Requesting approval works from the website only, so in that case AWS Marketplace sends them to the right place to carry on rather than leaving them stuck. For more information, see [Where buyers can request approval](procurement-system-supported-scenarios.md#procurement-system-scenarios-where-buyers-request).
 

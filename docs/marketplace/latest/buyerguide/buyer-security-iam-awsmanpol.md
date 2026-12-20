@@ -269,6 +269,9 @@ In AWS Marketplace Vendor Insights, an assessor is equal to a buyer, and a vendo
 
 | Change | Description | Date | 
 | --- | --- | --- | 
+| [AWSMarketplaceManageSubscriptions](#security-iam-awsmanpol-awsmarketplacemanagesubscriptions)—updates to existing policy | Added the aws-marketplace:GetPrincipalOffer and aws-marketplace:GetPrincipalOfferTerms permissions so that you can retrieve information and terms for a principal offer. | December 15, 2026 | 
+| [AWSMarketplaceDiscoveryFullAccess](#security-iam-awsmanpol-awsmarketplacediscoveryfullaccess)—updates to existing policy | Added the aws-marketplace:GetPrincipalOffer and aws-marketplace:GetPrincipalOfferTerms permissions so that you can retrieve information and terms for a principal offer. | December 15, 2026 | 
+| [AWSMarketplaceRead-only](#security-iam-awsmanpol-awsmarketplaceread-only)—updates to existing policy | AWS Marketplace added the read-only aws-marketplace:GetPrincipalOffer and aws-marketplace:GetPrincipalOfferTerms permissions so that you can retrieve information and terms for a principal offer. | December 15, 2026 | 
 | [AWSMarketplaceManageSubscriptions](#security-iam-awsmanpol-awsmarketplacemanagesubscriptions)—updates to existing policy | Added the aws-marketplace:ListListingAttributes permission so that you can list the attributes of a listing. | December 4, 2026 | 
 | [AWSMarketplaceDiscoveryFullAccess](#security-iam-awsmanpol-awsmarketplacediscoveryfullaccess)—updates to existing policy | Added the aws-marketplace:ListListingAttributes permission so that you can list the attributes of a listing. | December 4, 2026 | 
 | [AWSMarketplaceRead-only](#security-iam-awsmanpol-awsmarketplaceread-only)—updates to existing policy | AWS Marketplace added the read-only aws-marketplace:ListListingAttributes permission so that you can list the attributes of a listing. | December 4, 2026 | 

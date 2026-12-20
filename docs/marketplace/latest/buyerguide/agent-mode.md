@@ -115,6 +115,9 @@ After you subscribe to a supported product, agent mode automatically routes you 
 
 Deploying requires that you sign in. For more information, see [Use the authenticated experience in agent mode](agent-mode-authenticated-experience.md).
 
+**Note**  
+You can't deploy products in opt-in AWS Regions. *Opt-in Regions* are Regions that AWS disables by default in your account. For more information about which Regions require opt-in, see [AWS Regions](https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions.html) in the *AWS Global Infrastructure* documentation. To deploy a product in an opt-in Region, use the existing launch experience.
+
 **Supported products for deployment**
 
 The Deployment capability supports more than 100 AMI products, and AWS continues to add support for more products and delivery options. To check a specific product, go to the agent mode page and choose **Launch a product** to see your recent subscriptions with an indication of which ones support agent mode deployment.

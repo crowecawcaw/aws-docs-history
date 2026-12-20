@@ -23,9 +23,9 @@ For the permissions involved, see [Permissions](procurement-system-prerequisites
 ## Keeping your shared secret current
 <a name="procurement-system-security-shared-secret"></a>
 
-A Coupa connection authenticates with a shared secret that you choose, and both systems hold a copy of it. AWS doesn't rotate it for you, so keeping it current is your responsibility: rotate it on whatever schedule your own security policy sets, and rotate it whenever someone who knew it no longer needs it.
+A Coupa or Zip connection authenticates with a shared secret that you choose, and both systems hold a copy of it. AWS doesn't rotate it for you, so keeping it current is your responsibility: rotate it on whatever schedule your own security policy sets, and rotate it whenever someone who knew it no longer needs it.
 
-Change it in both places as one piece of work, because the punchout stops working for as long as the two sides disagree. Update the **Shared secret** on the connection, update the matching credential on your Coupa punchout site, and then confirm with a test punchout that your buyers can still reach the catalog. For how to test, see [Testing your procurement system integration](procurement-system-testing.md).
+Change it in both places as one piece of work, because the punchout stops working for as long as the two sides disagree. Update the **Shared secret** on the connection, update the matching credential on your Coupa punchout site or Zip punchout vendor, and then confirm with a test punchout that your buyers can still reach the catalog. For how to test, see [Testing your procurement system integration](procurement-system-testing.md).
 
 An SAP Ariba integration has no shared secret. It is identified by the buyer and supplier network IDs, and its punchout endpoint is managed on the AWS supplier account in the Ariba Network.
 
