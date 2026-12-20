@@ -86,7 +86,7 @@ After the waiting period ends, Lambda permanently deletes the resource. You can'
 After Lambda permanently deletes a runtime, runtime version, or runtime alias, you can create a new one with the same name. A re-created runtime version has the same version ARN as the deleted version.
 
 **Important**  
-If you re-create a runtime version with the same name, functions that are pinned to that version's ARN start using the new version at their next cold start. These are functions in **Manual** mode. Before you reuse a version name, review the functions that are pinned to the version.
+If you re-create a runtime version with the same name, functions that are set to that version's ARN start using the new version at their next cold start. These are functions in **Manual** mode. Before you reuse a version name, review the functions that are set to the version.
 
 ## How deletion affects functions
 <a name="cmr-delete-function-impact"></a>
@@ -106,9 +106,9 @@ The effect on a function depends on the function's runtime update mode. For more
 
 Deletion also affects function create and update operations:
 + In all runtime update modes, function create and update operations fail if the function's runtime alias is scheduled for deletion or deleted. Any update to the function's configuration fails, even an update that doesn't change its runtime settings.
-+ You can't use the **Manual** runtime update mode to pin a function to a runtime version that's scheduled for deletion or deleted. If a function in **Manual** mode is already pinned to a runtime version that's scheduled for deletion, updates to the function's code and configuration fail, even an update that doesn't change its runtime settings.
++ You can't use the **Manual** runtime update mode to set a function to a runtime version that's scheduled for deletion or deleted. If a function in **Manual** mode is already set to a runtime version that's scheduled for deletion, updates to the function's code and configuration fail, even an update that doesn't change its runtime settings.
 
-A runtime version that no alias references can still be in use. Functions in **Function update** mode keep the version that the alias pointed to when you last updated them. Functions in **Manual** mode stay pinned to a specific version. If you delete that version, invocations of these functions that require a cold start fail.
+A runtime version that no alias references can still be in use. Functions in **Function update** mode keep the version that the alias pointed to when you last updated them. Functions in **Manual** mode keep using a specific version. If you delete that version, invocations of these functions that require a cold start fail.
 
 Affected functions enter the `Inactive` state, with the state reason code `InvalidRuntime`. Lambda can't create new execution environments for these functions, so only invocations that require a cold start fail. For more information, see [Runtime lifecycle and function states](cmr-using.md#cmr-using-lifecycle). When you restore the runtime version or runtime alias, functions return to the `Active` state automatically. You don't need to update or redeploy them.
 

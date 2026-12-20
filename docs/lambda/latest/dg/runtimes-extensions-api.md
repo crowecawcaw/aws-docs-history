@@ -131,9 +131,9 @@ If the runtime or an extension does not respond to the `Shutdown` event within t
 **Event payload**: The `Shutdown` event contains the reason for the shutdown and the time remaining in milliseconds.
 
  The `shutdownReason` includes the following values:
-+ SPINDOWN – Normal shutdown
-+ TIMEOUT – Duration limit timed out
-+ FAILURE – Error condition, such as an `out-of-memory` event
++ `spindown` – Normal shutdown
++ `timeout` – Duration limit timed out
++ `failure` – Error condition, such as an `out-of-memory` event
 
 ```
 { 

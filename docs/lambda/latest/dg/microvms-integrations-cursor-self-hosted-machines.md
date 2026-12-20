@@ -116,7 +116,7 @@ To reach private resources (for example an Amazon Aurora database or Amazon Elas
 **Guest logs** – MicroVM logs go to CloudWatch Logs:
 
 ```bash
-aws logs tail /aws/lambda/microvms/cursor-pool-worker --follow
+aws logs tail /aws/lambda-microvms/cursor-pool-worker --follow
 ```
 
 **Controller logs** – The controller Lambda function logs to `/aws/lambda/cursor-lambda-workers-controller`.

@@ -4,7 +4,7 @@
 
 Lambda Managed Instances provide an alternative deployment model that runs your function code on customer-owned Amazon EC2 instances while Lambda manages the operational aspects. The execution environment for Managed Instances has several important differences from Lambda (default) functions, particularly in how it handles concurrent invocations and manages container lifecycles.
 
-**Note:** For information about the Lambda (default) execution environment, see Understanding the Lambda execution environment lifecycle.
+**Note:** For information about the Lambda (default) execution environment, see [Understanding the Lambda execution environment lifecycle](lambda-runtime-environment.md).
 
 ## How Lambda starts an execution environment
 <a name="lambda-managed-instances-execution-how-starts"></a>

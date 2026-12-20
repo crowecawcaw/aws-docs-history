@@ -288,9 +288,9 @@ Concurrency = (30,000 requests/second) * (0.02 seconds/request) = 600
 
 By default, the account concurrency limit of 1,000 seems sufficient to handle this load. However, the requests per second limit of 10,000 isn't enough to handle the incoming 30,000 requests per second. To fully accommodate the 30,000 requests, you need to request an account concurrency limit increase to 3,000 or higher.
 
-The requests per second limit applies to all quotas in Lambda that involve concurrency. In other words, it applies to synchronous on-demand Event Functions, Event Functions that use provisioned concurrency, and [concurrency scaling behavior](scaling-behavior.md). For example, here are a few scenarios where you must carefully consider both your concurrency and request per second limits:
-+ An Event Function using on-demand concurrency can experience a burst increase of 500 concurrency every 10 seconds, or by 5,000 requests per second every 10 seconds, whichever happens first.
-+ Suppose you have an Event Function that has a provisioned concurrency allocation of 10. This Event Function spills over into on-demand concurrency after 10 concurrency or 100 requests per second, whichever happens first.
+The requests per second limit applies to all quotas in Lambda that involve concurrency. In other words, it applies to synchronous on-demand Event Functions, Event Functions that use provisioned concurrency, and [concurrency scaling behavior](scaling-behavior.md). For example, here is a scenario where you must carefully consider both your concurrency and request per second limits:
+
+Suppose you have an Event Function that has a provisioned concurrency allocation of 10. This Event Function spills over into on-demand concurrency after 10 concurrency or 100 requests per second, whichever happens first.
 
 ## Concurrency quotas
 <a name="concurrency-quotas"></a>

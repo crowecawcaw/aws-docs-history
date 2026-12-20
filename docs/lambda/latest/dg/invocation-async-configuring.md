@@ -33,7 +33,7 @@ Use the Lambda console or AWS CLI to configure error handling settings on an Eve
 To configure asynchronous invocation with the AWS CLI, use the [put-function-event-invoke-config](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/put-function-event-invoke-config.html) command. The following example configures an Event Function with a maximum event age of 1 hour and no retries.
 
 ```
-aws lambda put-function-event-invoke-config \ 
+aws lambda put-function-event-invoke-config \
   --function-name error \
   --maximum-event-age-in-seconds {{3600}} \
   --maximum-retry-attempts {{0}}

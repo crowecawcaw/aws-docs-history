@@ -2,14 +2,14 @@
 
 # Granting Lambda layer access to other accounts
 
-To share a layer with another AWS account, add a cross-account permissions statement to the layer's [resource-based policy](access-control-resource-based.md). Run the [add-layer-version-permission](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/add-layer-version-permission.html) command and specify the account ID as the `principal`. In each statement, you can grant permission to a single account, all accounts, or an organization in [AWS Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html).
+To share a layer version with another AWS account, add a cross-account permissions statement to the [resource-based policy](access-control-resource-based.md) of the layer version. Run the `add-layer-version-permission` command and specify the account ID as the `principal`. For the command syntax, see [add-layer-version-permission](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/add-layer-version-permission.html) in the *AWS CLI Command Reference*. In each statement, you can grant permission to a single account, all accounts, or an organization in [AWS Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html).
 
 The following example grants account 111122223333 access to version 2 of the `bash-runtime` layer.
 
 ```
 aws lambda add-layer-version-permission \
   --layer-name bash-runtime \
-  --version-number 2 \  
+  --version-number 2 \
   --statement-id xaccount \
   --action lambda:GetLayerVersion \
   --principal 111122223333 \
@@ -44,3 +44,5 @@ You should see the following output:
 ```
 
 To grant permission to multiple accounts or organizations, you must add multiple statements.
+
+For more information about publisher and consumer permissions for layers, see [Controlling access to Lambda layers](layers-permissions.md).

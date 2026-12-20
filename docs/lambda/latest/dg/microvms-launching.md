@@ -33,7 +33,7 @@ The only required parameter is `--image-identifier` (which must be the ARN of th
 | --execution-role-arn | The IAM role that provides runtime permissions for the MicroVM to interact with other AWS services. | 
 | --idle-policy | Controls automatic suspend and resume behavior. See idle policy configuration in the following section. | 
 | --maximum-duration-in-seconds | The maximum total lifespan of the MicroVM, including both running and suspended time. Lambda terminates the MicroVM when this duration is exceeded. Range: 1–28,800 seconds (8 hours). | 
-| --run-hook-payload | A string payload (max 16 KB) delivered to the /run lifecycle hook when the MicroVM starts. | 
+| --run-hook-payload | A string payload (maximum 4,096 characters) delivered to the /run lifecycle hook when the MicroVM starts. | 
 | --logging | Logging configuration. Customize the CloudWatch log group and stream, or disable logging entirely. | 
 | --ingress-network-connectors | The ARNs of ingress connectors for inbound connectivity. | 
 | --egress-network-connectors | The ARNs of egress connectors for outbound connectivity (internet or VPC). | 
@@ -59,7 +59,7 @@ For asynchronous applications that do not actively send or receive traffic throu
 ### Runtime payloads
 <a name="microvms-launching-payload"></a>
 
-With the `runHookPayload` parameter, you can pass per-MicroVM configuration data (max 16 KB string) at run time. Lambda delivers this payload as part of the request body to the `/run` lifecycle hook. Lambda also injects the `microvmId` into the request body.
+With the `runHookPayload` parameter, you can pass per-MicroVM configuration data (string, maximum 4,096 characters) at run time. Lambda delivers this payload as part of the request body to the `/run` lifecycle hook. Lambda also injects the `microvmId` into the request body.
 
 The `/run` hook receives a JSON body with the following structure:
 

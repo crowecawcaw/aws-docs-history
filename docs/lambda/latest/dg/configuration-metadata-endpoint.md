@@ -32,7 +32,7 @@ Use the metadata utility in your handler:
 **Example Retrieving AZ ID with Powertools (Python)**  
 
 ```python
-from aws_lambda_powertools.utilities.lambda_metadata import get_lambda_metadata
+from aws_lambda_powertools.utilities.metadata import get_lambda_metadata
 
 def handler(event, context):
     metadata = get_lambda_metadata()

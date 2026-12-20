@@ -27,7 +27,7 @@ For example, the `prod` alias of the `companyphp8` runtime has the ARN `arn:aws:
 
 When you point an alias to a different version, functions that use the alias in the **Auto** runtime update mode move to that version at their next cold start. You don't need to update or redeploy these functions. Functions in other runtime update modes don't move automatically. For more information, see [How alias updates reach functions](#cmr-aliases-resolution). To roll back, you point the alias back to the previous runtime version.
 
-No function uses a new runtime version until an alias points to it. The exception is a function that a consumer pins to that version by using the **Manual** runtime update mode.
+No function uses a new runtime version until an alias points to it. The exception is a function that a consumer sets to that version by using the **Manual** runtime update mode.
 
 ## How alias updates reach functions
 <a name="cmr-aliases-resolution"></a>
@@ -43,7 +43,7 @@ The following table shows when Lambda resolves the alias to a runtime version fo
 | --- | --- | 
 | Auto (default) | At each cold start. The function picks up an alias change the next time Lambda initializes a new execution environment. | 
 | Function update | When you create or update the function. This includes calls to CreateFunction, UpdateFunctionCode, and UpdateFunctionConfiguration. | 
-| Manual | Never. Lambda ignores the alias, and the function uses the runtime version that you pin it to. | 
+| Manual | Never. Lambda ignores the alias, and the function uses the runtime version that you specify. | 
 
 With the **Auto** mode, an alias update doesn't reach all functions at once. Lambda replaces execution environments from time to time, so the update rolls out gradually as new environments start. Environments that are already running keep the old version until Lambda replaces them.
 
@@ -334,7 +334,7 @@ To roll back a runtime alias in the console, follow the steps in [To update a ru
 
    When the rollback is complete, `State` is `ACTIVE` and `RuntimeVersion` is `v8.3.1`.
 
-Runtime consumers can also roll back an individual function. To do this, the consumer pins the function to an earlier runtime version by using the **Manual** runtime update mode. For more information, see [Using a customer-managed runtime](cmr-using.md).
+Runtime consumers can also roll back an individual function. To do this, the consumer sets the function to an earlier runtime version by using the **Manual** runtime update mode. For more information, see [Using a customer-managed runtime](cmr-using.md).
 
 ## View runtime aliases
 <a name="cmr-aliases-view"></a>

@@ -2,20 +2,24 @@
 
 # Adding layers to Event Functions
 
-A Lambda layer is a .zip file archive that contains supplementary code or data. Layers usually contain library dependencies, a [custom runtime](runtimes-custom.md), or configuration files. 
+A Lambda layer is a .zip file archive that contains supplementary code or data. Layers usually contain library dependencies, a runtime for [bring your own language (BYOL)](runtimes-custom.md), or configuration files. 
 
 This section explains how to add a layer to a Lambda Event Function. For more conceptual information about layers and why you might consider using them, see [Managing Lambda Event Function dependencies with layers](chapter-layers.md).
 
 Before you can configure an Event Function to use a layer, you must:
++ [Create a layer](layers-resource.md#layers-resource-create)
 + [Package your layer content](packaging-layers.md)
-+ [Create a layer in Lambda](creating-deleting-layers.md)
++ [Publish a layer version in Lambda](creating-deleting-layers.md)
 + Make sure that you have permission to call the [GetLayerVersion](https://docs.aws.amazon.com/lambda/latest/api/API_GetLayerVersion.html) API on the layer version. For Event Functions in your AWS account, you must have this permission in your [user policy](access-control-identity-based.md). To use a layer in another account, the owner of that account must grant your account permission in a [resource-based policy](access-control-resource-based.md). For examples, see [Granting Lambda layer access to other accounts](permissions-layer-cross-account.md).
 
-You can add up to five layers to an Event Function. The total unzipped size of the Event Function and all layers cannot exceed the unzipped deployment package size quota of 250 MB. For more information, see [Lambda quotas](gettingstarted-limits.md).
+You can add up to five layers to an Event Function. The total unzipped size of the Event Function's deployment package and all layers can't exceed the unzipped deployment package size quota of 250 MB. For more information, see [Lambda quotas](gettingstarted-limits.md).
 
-Your Event Functions can continue to use any layer version that you've already added, even after that layer version has been deleted, or after your permission to access the layer is revoked. However, you cannot create a new Event Function that uses a deleted layer version.
+Event Functions that already use a layer version continue to run with that layer content, even after the layer version is deleted or your permission to use the layer version is revoked. However, you can't create a new Event Function that uses a deleted layer version.
 
-**To add a layer to an Event Function**
+## Add a layer to an Event Function
+<a name="adding-layers-add"></a>
+
+**To add a layer to an Event Function (console)**
 
 1. Open the [Event Functions page](https://console.aws.amazon.com/lambda/home#/functions) of the Lambda console.
 
@@ -48,6 +52,14 @@ The order in which you add the layers is the order in which Lambda merges the la
 1. Choose **Merge earlier** or **Merge later** to adjust the order of the layers.
 
 1. Choose **Save**.
+
+To add, remove, or reorder layers with the AWS CLI, run the [update-function-configuration](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/update-function-configuration.html) command with the `--layers` option. List the ARN of every layer version that the Event Function uses, in merge order. The `--layers` option replaces the whole list, so include the layer versions that the Event Function already uses.
+
+```
+aws lambda update-function-configuration --function-name my-function \
+      --layers arn:aws:lambda:us-east-1:123456789012:layer:my-layer:3 \
+      arn:aws:lambda:us-east-1:123456789012:layer:my-other-layer:1
+```
 
 Layers are versioned. The content of each layer version is immutable. The owner of a layer can release new layer versions to provide updated content. You can use the console to update the layer version attached to your Event Functions.
 
@@ -98,7 +110,7 @@ You should see output similar to the following:
 }
 ```
 
-To list all layers in your account, omit the `--compatible-runtime` option. The response details show the latest version of each layer.
+To list all layers in your account, omit the `--compatible-runtime` option. The response shows the latest version of each layer, except for a layer that has no layer versions or is being deleted.
 
 You can also get the latest version of a layer using the [ListLayerVersions](https://docs.aws.amazon.com/lambda/latest/api/API_ListLayerVersions.html) API. For example, you can use the following `list-layer-versions` CLI command:
 

@@ -84,7 +84,7 @@ aws lambda add-permission \
   --function-name my-function \
   --statement-id org-access \
   --action lambda:InvokeFunction \
-  --principal * \
+  --principal '*' \
   --principal-org-id o-a1b2c3d4e5f
 ```
 

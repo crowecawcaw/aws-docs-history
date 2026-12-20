@@ -2,19 +2,21 @@
 
 # Granting users access to a Lambda layer
 
-Use [identity-based policies](access-control-identity-based.md) to allow users, user groups, or roles to perform operations on Lambda layers. The following policy grants a user permission to create layers and use them with functions. The resource patterns allow the user to work in any AWS Region and with any layer version, as long as the name of the layer starts with `test-`.
+Use [identity-based policies](access-control-identity-based.md) to allow users, user groups, or roles to perform operations on Lambda layers. The following policy grants a user permission to create, get, and tag layers, list layers, publish and delete layer versions, and get layer versions to add to functions. To add a layer to a function, the user also needs permission for `lambda:CreateFunction` or `lambda:UpdateFunctionConfiguration`. The resource patterns allow the user to work in any AWS Region and with any layer version, as long as the name of the layer starts with `test-`. The exception is `lambda:ListLayers`, which supports only the `*` resource, so the user can list all layers in the account.
 
-**Example layer development policy**    
-****  
+**Example layer development policy**  
 
 ```json
 {
-    "Version":"2012-10-17",		 	 	 
+    "Version": "2012-10-17",		 	 	 
     "Statement": [
         {
-            "Sid": "PublishLayers",
+            "Sid": "ManageLayers",
             "Effect": "Allow",
             "Action": [
+                "lambda:CreateLayer",
+                "lambda:TagResource",
+                "lambda:GetLayer",
                 "lambda:PublishLayerVersion"
             ],
             "Resource": "arn:aws:lambda:*:*:layer:test-*"
@@ -27,6 +29,12 @@ Use [identity-based policies](access-control-identity-based.md) to allow users, 
                 "lambda:DeleteLayerVersion"
             ],
             "Resource": "arn:aws:lambda:*:*:layer:test-*:*"
+        },
+        {
+            "Sid": "ListLayers",
+            "Effect": "Allow",
+            "Action": "lambda:ListLayers",
+            "Resource": "*"
         }
     ]
 }
@@ -66,3 +74,5 @@ You can also enforce layer use during function creation and configuration with t
 ------
 
 To ensure that the condition applies, verify that no other statements grant the user permission to these actions.
+
+For more information about permissions for layers and layer versions, and about tag-based access control for layers, see [Controlling access to Lambda layers](layers-permissions.md).

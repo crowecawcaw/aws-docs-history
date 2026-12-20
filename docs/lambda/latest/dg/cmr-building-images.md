@@ -129,7 +129,7 @@ Lambda tracks some features as capabilities on each runtime version and alias, a
 | Durable functions | No | No runtime changes needed. | The function needs the appropriate SDK and configuration. | 
 | Bundled SDKs | No | No runtime changes needed. | A runtime can package an SDK. Describe the SDK in the runtime or alias description. | 
 
-Lambda checks architecture and Lambda Managed Instances compatibility when a consumer creates or updates a function, or pins it to a runtime version in **Manual** mode.
+Lambda checks architecture and Lambda Managed Instances compatibility when a consumer creates or updates a function, or sets it to a specific runtime version in **Manual** mode.
 
 Lambda also checks that a runtime version supports at least the capabilities of any alias that points to the version. For more information, see [How Lambda checks alias compatibility](cmr-aliases.md#cmr-aliases-compatibility-rules).
 

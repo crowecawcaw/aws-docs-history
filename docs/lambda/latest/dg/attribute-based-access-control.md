@@ -10,8 +10,7 @@ In Lambda, tags work on the following resources:
 + Functions–For more information on tagging functions see, [Using tags on Lambda Event Functions](configuration-tags.md).
 + Code signing configurations–For more information on tagging code signing configurations, see [Using tags on code signing configurations](tags-csc.md).
 + Event source mappings–For more information on tagging event source mappings, see [Using tags on event source mappings](tags-esm.md).
-
-Tags aren't supported for layers.
++ Layers–You apply tags to the layer. You can't tag a layer version. When a policy has a tag condition, Lambda checks the tags on the layer for actions on the layer and on each of its layer versions. For tag-based policies to work as you intend, create the layer first. For more information about tagging layers and using tags to control access to layers and layer versions, see [Using tags to control access to layers](layers-permissions.md#layers-permissions-tags).
 
 You can use the following condition keys to write IAM policy rules based on tags:
 + [aws:ResourceTag/tag-key](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag): Control access based on the tags that are attached to a Lambda resource.

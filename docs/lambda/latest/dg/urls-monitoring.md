@@ -32,7 +32,7 @@ Function URLs support the following invocation metrics. We recommend viewing the
 + `Url4xxCount` – The number of requests that returned a 4XX HTTP status code. 4XX series codes indicate client-side errors, such as bad requests.
 + `Url5xxCount` – The number of requests that returned a 5XX HTTP status code. 5XX series codes indicate server-side errors, such as function errors and timeouts.
 
-Function URLs also support the following performance metric. We recommend viewing this metric with the `Average` or `Max` statistics.
+Function URLs also support the following performance metric. We recommend viewing this metric with the `Average` or `Maximum` statistics.
 + `UrlRequestLatency` – The time between when the function URL receives a request and when the function URL returns a response.
 
 Each of these invocation and performance metrics supports the following dimensions:

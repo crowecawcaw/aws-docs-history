@@ -32,7 +32,7 @@ Each Web Function runtime follows the same deprecation cycle as the correspondin
 Lambda automatically patches managed Web Function runtimes with security updates and bug fixes. Patching applies to the underlying runtime layer and does not change your application code. Your revision's `runtime` identifier always resolves to the latest patched version of that major runtime.
 
 **Note**  
-Runtime management controls are not supported for Web Functions. You cannot pin to a specific patch version or disable automatic patching. Lambda always uses the latest patched version of the runtime that you specify.  
+Runtime management controls are not supported for Web Functions. You cannot choose a specific patch version or disable automatic patching. Lambda always uses the latest patched version of the runtime that you specify.  
 Web Functions also don't use the [Two-phase runtime version rollout](runtimes-update.md#runtime-management-two-phase) that applies to Lambda Event Functions. A new patched runtime version reaches your Web Function in a single rollout, and a revision never remains on an earlier patch version.
 
 For more information about how Lambda manages runtime updates, see [Understanding how Lambda manages runtime updates](runtimes-update.md).

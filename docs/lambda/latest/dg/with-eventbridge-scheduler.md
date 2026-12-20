@@ -6,6 +6,8 @@
 
 When you set up EventBridge Scheduler with Lambda, EventBridge Scheduler invokes your Lambda Event Function asynchronously. You can create a schedule from the Lambda console (using the Add trigger flow), the EventBridge Scheduler console, the AWS CLI, or CloudFormation. This page explains how to use EventBridge Scheduler to invoke a Lambda Event Function on a schedule.
 
+If you are replacing cron jobs that run on a server, note that a crontab entry is not a valid EventBridge Scheduler cron expression: it has five fields rather than six, and it numbers the days of the week differently. For the conversion, and for how to keep a record of each run, handle a missed or failed run, and roll an entry back, see [Migrate cron jobs to EventBridge Scheduler and Lambda](https://docs.aws.amazon.com/scheduler/latest/UserGuide/migrate-from-cron.html) in the *EventBridge Scheduler User Guide*.
+
 ## Set up the execution role
 <a name="using-eventbridge-scheduler-execution-role"></a>
 
@@ -67,5 +69,6 @@ To confirm that EventBridge Scheduler invoked the function, [check the function'
 
  For more information about EventBridge Scheduler, see the following: 
 + [EventBridge Scheduler User Guide](https://docs.aws.amazon.com/scheduler/latest/UserGuide/what-is-scheduler.html)
++ [Migrate cron jobs to EventBridge Scheduler and Lambda](https://docs.aws.amazon.com/scheduler/latest/UserGuide/migrate-from-cron.html)
 + [EventBridge Scheduler API Reference](https://docs.aws.amazon.com/scheduler/latest/APIReference/Welcome.html)
 + [EventBridge Scheduler Pricing](https://aws.amazon.com/eventbridge/pricing/#Scheduler)

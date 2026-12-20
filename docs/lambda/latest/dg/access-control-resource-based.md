@@ -75,6 +75,14 @@ To add individual permissions to a function's policy, use the [AddPermission](ht
 
 ------
 
+## Resource-based policies and asynchronous invocation
+<a name="access-control-resource-based-async"></a>
+
+When a service or caller invokes your Event Function asynchronously, Lambda first checks the caller against the function's resource-based policy. It then queues the event. When Lambda runs the queued event, it invokes your function as the `lambda.amazonaws.com` service principal and evaluates the resource-based policy again. You don't need an `Allow` statement for `lambda.amazonaws.com`, but a `Deny` statement that matches `lambda.amazonaws.com` still applies to that invocation.
+
+**Note**  
+If you use a `Deny` statement to block all principals except the services that invoke your function, also add `lambda.amazonaws.com` to the `aws:PrincipalServiceName` values that the `Deny` statement exempts. Otherwise, Lambda denies asynchronous events when it tries to run them and doesn't run your function. If you configured an [on-failure destination](invocation-async-retain-records.md#invocation-async-destinations), Lambda sends the events there. Exempting `lambda.amazonaws.com` doesn't exempt IAM users or roles that invoke your function directly. The `Deny` statement still applies to them.
+
 ## Viewing a function's resource-based policy
 <a name="access-control-resource-based-view"></a>
 

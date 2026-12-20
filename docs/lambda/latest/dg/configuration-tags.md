@@ -8,6 +8,8 @@ Tags apply at the function level, not to versions or aliases. Tags are not part 
 
 You can also use tags to control access to your functions with attribute-based access control (ABAC). For more information, see [Using attribute-based access control in Lambda](attribute-based-access-control.md).
 
+You can also tag layers. For more information about tagging layers, see [Layer tags](layers-resource.md#layers-resource-tags).
+
 **Topics**
 + [Permissions required for working with tags](#fxn-tags-required-permissions)
 + [Using tags with the Lambda console](#using-tags-with-the-console)

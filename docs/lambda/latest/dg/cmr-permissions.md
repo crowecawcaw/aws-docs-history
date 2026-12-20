@@ -19,11 +19,11 @@ For a list of IAM actions, Amazon Resource Name (ARN) formats, and condition key
 
 To configure a Lambda Event Function to use a customer-managed runtime, the caller needs permission for one of the following IAM actions:
 + `lambda:AssociateRuntimeAlias` – Lets the caller configure a function to use a runtime alias. The resource is the alias ARN.
-+ `lambda:AssociateRuntimeVersion` – Lets the caller pin a function to a runtime version by using the [Manual runtime update mode](cmr-using.md#cmr-using-pin). The resource is the runtime version ARN.
++ `lambda:AssociateRuntimeVersion` – Lets the caller set a function to a specific runtime version by using the [Manual runtime update mode](cmr-using.md#cmr-using-pin). The resource is the runtime version ARN.
 
 These actions don't correspond to API operations. Instead, Lambda checks them when a principal makes one of the following requests:
 + `CreateFunction` or `UpdateFunctionConfiguration`, with a runtime alias in the function's runtime configuration
-+ `PutRuntimeManagementConfig`, to pin a function to a runtime version
++ `PutRuntimeManagementConfig`, to set a function to a specific runtime version
 
 Permission for `lambda:AssociateRuntimeAlias` implicitly grants access to the runtime version that the alias points to. To configure a function to use the alias, a principal doesn't need `lambda:AssociateRuntimeVersion` for any runtime version. The only exception is an explicit deny: if a policy denies `lambda:AssociateRuntimeVersion` on the version that the alias points to at the time of the request, the request fails.
 
@@ -48,7 +48,7 @@ You can share a runtime in the following ways:
 + With all accounts in an organizational unit (OU)
 + Publicly, with all AWS accounts
 
-In each statement, grant the `lambda:AssociateRuntimeAlias` action for the aliases that you want consumers to use. To let consumers pin functions to specific versions, also grant `lambda:AssociateRuntimeVersion` for those versions.
+In each statement, grant the `lambda:AssociateRuntimeAlias` action for the aliases that you want consumers to use. To let consumers set functions to specific versions, also grant `lambda:AssociateRuntimeVersion` for those versions.
 
 You can also grant read actions so that consumers can view details about the runtime by using the AWS CLI or the Lambda API. These actions include `lambda:GetRuntime`, `lambda:GetRuntimeAlias`, `lambda:ListRuntimeAliases`, `lambda:GetRuntimeVersion`, and `lambda:ListRuntimeVersions`. Consumers don't need these read actions to configure a function if they know the runtime ARN and alias name. However, we recommend that you grant the read actions so that consumers can do the following:
 + List the runtime aliases and read each alias description to choose an alias for a function.
@@ -219,7 +219,7 @@ If you remove public access later, functions that already use the runtime keep u
 
 You don't have to share all aliases of a runtime. For example, you might use the `dev` and `test` aliases for internal testing and share only the `prod` alias. To do this, list only the aliases that you want to share in the `Resource` element.
 
-You can also limit which versions consumers can pin functions to. To do this, list the version ARNs for the `lambda:AssociateRuntimeVersion` action. The following policy lets accounts `111122223333` and `444455556666` use only the `prod` alias. It also lets them pin functions to versions `v8.3.0` and `v8.3.1`.
+You can also limit which versions consumers can set functions to. To do this, list the version ARNs for the `lambda:AssociateRuntimeVersion` action. The following policy lets accounts `111122223333` and `444455556666` use only the `prod` alias. It also lets them set functions to versions `v8.3.0` and `v8.3.1`.
 
 ```json
 {
@@ -256,7 +256,7 @@ You can also limit which versions consumers can pin functions to. To do this, li
 }
 ```
 
-With this policy, consumers can't use the `dev` or `test` aliases. They also can't pin functions to other versions, such as versions that you're still testing. When you release a new version, you can add its ARN to the policy.
+With this policy, consumers can't use the `dev` or `test` aliases. They also can't set functions to other versions, such as versions that you're still testing. When you release a new version, you can add its ARN to the policy.
 
 ### Combine sharing rules
 <a name="cmr-permissions-share-combined"></a>
@@ -387,11 +387,11 @@ The following identity-based policy lets a principal use runtime aliases and run
 ### Revoke access to a runtime
 <a name="cmr-permissions-revoke"></a>
 
-To revoke access to a shared runtime, remove or narrow the statements in the runtime's resource-based policy. Principals that lose access can't create or update functions to use the aliases that the policy no longer allows. They also can't pin functions to versions that the policy no longer allows.
+To revoke access to a shared runtime, remove or narrow the statements in the runtime's resource-based policy. Principals that lose access can't create or update functions to use the aliases that the policy no longer allows. They also can't set functions to versions that the policy no longer allows.
 
 Before you revoke access to a runtime alias or version, use the `RuntimeInvocations` metric to check how many function invocations the alias or version receives. For more information, see [Check usage before you delete or deprecate](cmr-monitoring.md#cmr-monitoring-uses-usage).
 
-Revoking access doesn't affect functions that already use the runtime. Lambda checks the `Associate` actions only when a principal configures a function to use a runtime alias, or pins a function to a runtime version. Lambda doesn't check the `Associate` actions when it invokes a function. Those functions keep running. Functions that use an alias also keep using whichever version the alias points to, including new versions that you point the alias to later.
+Revoking access doesn't affect functions that already use the runtime. Lambda checks the `Associate` actions only when a principal configures a function to use a runtime alias, or sets a function to a specific runtime version. Lambda doesn't check the `Associate` actions when it invokes a function. Those functions keep running. Functions that use an alias also keep using whichever version the alias points to, including new versions that you point the alias to later.
 
 To stop existing functions from using the runtime, you must delete the runtime alias or runtime version that they use. For more information, see [Deleting and restoring runtimes](cmr-delete.md).
 
@@ -405,7 +405,7 @@ To stop new functions from using a runtime on a planned date, you can also set l
 
 If the runtime is in another account, the runtime's resource-based policy isn't enough. An administrator in the consumer account must also grant access in an identity-based policy. If the runtime is in the same account, either an identity-based policy or the runtime's resource-based policy is enough. For more information, see [How access to customer-managed runtimes works](#cmr-permissions-how).
 
-The following identity-based policy is for a role in consumer account `111122223333`. It lets the role create and update functions that use the `prod` alias of the `companyphp8` runtime in publisher account `123456789012`. It also lets the role pin functions to a runtime version and pass an execution role to Lambda.
+The following identity-based policy is for a role in consumer account `111122223333`. It lets the role create and update functions that use the `prod` alias of the `companyphp8` runtime in publisher account `123456789012`. It also lets the role set functions to a specific runtime version and pass an execution role to Lambda.
 
 ```json
 {
@@ -450,7 +450,7 @@ The following identity-based policy is for a role in consumer account `111122223
 }
 ```
 
-In this example, the role can pin functions to any version of the runtime. However, the runtime's resource-based policy still limits which versions the role can use. For more information about how to configure a function to use a runtime, see [Using a customer-managed runtime](cmr-using.md).
+In this example, the role can set functions to any version of the runtime. However, the runtime's resource-based policy still limits which versions the role can use. For more information about how to configure a function to use a runtime, see [Using a customer-managed runtime](cmr-using.md).
 
 The `PassExecutionRole` statement lets the role pass the function's execution role, and the `iam:PassedToService` condition limits the role to passing the execution role only to Lambda. Creating any Lambda function, or changing a function's execution role, requires `iam:PassRole`, whether or not the function uses a customer-managed runtime. For more information, see [Defining Lambda Event Function permissions with an execution role](lambda-intro-execution-role.md).
 
@@ -465,7 +465,7 @@ To do this, deny the `lambda:AssociateRuntimeAlias` and `lambda:AssociateRuntime
 
 SCPs don't grant permissions. They only limit the permissions that other policies grant. SCPs don't affect principals in the organization's management account.
 
-Lambda checks the `Associate` actions only when a principal creates a function, changes its runtime configuration, or pins it to a runtime version. Lambda doesn't check them when a principal updates the function code or other settings. A deny statement prevents new functions from using a runtime. It doesn't affect functions that already use the runtime. Before you apply a restriction, we recommend that you audit existing functions, as described in the following section.
+Lambda checks the `Associate` actions only when a principal creates a function, changes its runtime configuration, or sets it to a specific runtime version. Lambda doesn't check them when a principal updates the function code or other settings. A deny statement prevents new functions from using a runtime. It doesn't affect functions that already use the runtime. Before you apply a restriction, we recommend that you audit existing functions, as described in the following section.
 
 ### Find functions that use customer-managed runtimes
 <a name="cmr-permissions-audit"></a>
@@ -739,7 +739,7 @@ The following table lists the IAM actions for customer-managed runtimes.
 | lambda:UpdateRuntimeAlias | Runtime alias | Runtime publishers | 
 | lambda:DeleteRuntimeAlias | Runtime alias | Runtime publishers | 
 | lambda:AssociateRuntimeAlias | Runtime alias | Runtime consumers, to configure a function to use an alias | 
-| lambda:AssociateRuntimeVersion | Runtime version | Runtime consumers, to pin a function to a version | 
+| lambda:AssociateRuntimeVersion | Runtime version | Runtime consumers, to set a function to a specific version | 
 | lambda:RestoreRuntime | Runtime | Runtime publishers, to restore a runtime, runtime version, or runtime alias that's scheduled for deletion. Lambda authorizes restores of a version or alias against the runtime ARN. | 
 
 To create a runtime version, publishers also need `ecr:BatchGetImage` and `ecr:GetDownloadUrlForLayer` on the Amazon ECR repository that contains the image. The resource is the repository ARN, in the format `arn:aws:ecr:{{region}}:{{account-id}}:repository/{{repository-name}}`. For more information, see [Required permissions](cmr-versions.md#cmr-publish-versions-iam).

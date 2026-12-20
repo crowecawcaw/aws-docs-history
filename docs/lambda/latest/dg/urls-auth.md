@@ -168,7 +168,7 @@ aws lambda add-permission \
   --function-name UrlTestFunction \
   --statement-id UrlPolicyInvokeURL \
   --action {{lambda:InvokeFunctionUrl}} \
-  --principal * \
+  --principal '*' \
   --function-url-auth-type NONE
 ```
 
@@ -177,7 +177,7 @@ aws lambda add-permission \
   --function-name UrlTestFunction \
   --statement-id UrlPolicyInvokeFunction \
   --action {{lambda:InvokeFunction}} \
-  --principal * \
+  --principal '*' \
   --invoked-via-function-url
 ```
 

@@ -422,7 +422,7 @@ To create your function, you create a *deployment package* containing your funct
        Bucket: dstBucket,
        Key: dstKey,
        Body: output_buffer,
-       ContentType: "image"
+       ContentType: imageType === "png" ? "image/png" : "image/jpeg"
      };
    
      const putResult = await s3.send(new PutObjectCommand(destparams));
@@ -437,11 +437,16 @@ To create your function, you create a *deployment package* containing your funct
      };
    ```
 
-1. In your `lambda-s3` directory, install the sharp library using npm. Note that the latest version of sharp (0.33) isn't compatible with Lambda. Install version 0.32.6 to complete this tutorial.
+1. In your `lambda-s3` directory, install the sharp library using npm. sharp installs a prebuilt binary for the platform where you install it, so use npm's `--os`, `--cpu`, and `--libc` options to get the binary for the Lambda execution environment rather than the one for your build machine.
 
    ```
-   npm install sharp@0.32.6
+   npm install --cpu=x64 --os=linux --libc=glibc sharp
    ```
+   + `--cpu` – the target CPU architecture. Use `x64` for a function that uses the `x86_64` architecture, or `arm64` for a function that uses the `arm64` architecture.
+   + `--os` – the target operating system. The Lambda execution environment runs Linux.
+   + `--libc` – the target C standard library. Lambda managed runtimes use glibc.
+
+   For more information, see [Installation: cross-platform](https://sharp.pixelplumbing.com/install/#cross-platform) on the sharp website. For more information about packaging dependencies for Node.js functions, see [Runtime dependencies in Node.js](https://docs.aws.amazon.com/lambda/latest/dg/nodejs-package.html#nodejs-package-dependencies).
 
    The npm `install` command creates a `node_modules` directory for your modules. After this step, your directory structure should look like the following.
 
@@ -505,7 +510,7 @@ To create your function, you create a *deployment package* containing your funct
    ```
    mkdir package
    pip install \
-   --platform manylinux2014_x86_64 \
+   --platform manylinux_2_28_x86_64 \
    --target=package \
    --implementation cp \
    --python-version 3.12 \
@@ -513,7 +518,7 @@ To create your function, you create a *deployment package* containing your funct
    pillow boto3
    ```
 
-   The Pillow library contains C/C\+\+ code. By using the `--platform manylinux_2014_x86_64` and `--only-binary=:all:` options, pip downloads and installs a version of Pillow that contains pre-compiled binaries compatible with the Amazon Linux 2 operating system. This ensures that your deployment package works in the Lambda execution environment, regardless of the operating system and architecture of your local build machine.
+   The Pillow library contains C/C\+\+ code. By using the `--platform manylinux_2_28_x86_64` and `--only-binary=:all:` options, pip downloads and installs a version of Pillow that contains pre-compiled binaries compatible with the Amazon Linux 2023 operating system. This ensures that your deployment package works in the Lambda execution environment, regardless of the operating system and architecture of your local build machine.
 
 1. Create a .zip file containing your application code and the Pillow and Boto3 libraries. In Linux or MacOS, run the following commands from your command line interface.
 

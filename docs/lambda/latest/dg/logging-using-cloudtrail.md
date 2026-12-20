@@ -87,18 +87,21 @@ In the CloudTrail log file, the `eventName` might include date and version infor
 
   (The `Environment` and `ZipFile` parameters are omitted from the CloudTrail logs for `CreateFunction`.)
 + [CreateFunctionUrlConfig](https://docs.aws.amazon.com/lambda/latest/api/API_CreateFunctionUrlConfig.html)
++ [CreateLayer](https://docs.aws.amazon.com/lambda/latest/api/API_CreateLayer.html)
 + [DeleteAlias](https://docs.aws.amazon.com/lambda/latest/api/API_DeleteAlias.html) (event name: `DeleteAlias20150331`)
 + [DeleteCodeSigningConfig](https://docs.aws.amazon.com/lambda/latest/api/API_DeleteCodeSigningConfig.html)
 + [DeleteEventSourceMapping](https://docs.aws.amazon.com/lambda/latest/api/API_DeleteEventSourceMapping.html) (event name: `DeleteEventSourceMapping20150331`)
 + [DeleteFunction](https://docs.aws.amazon.com/lambda/latest/api/API_DeleteFunction.html) (event name: `DeleteFunction20150331`)
 + [DeleteFunctionConcurrency](https://docs.aws.amazon.com/lambda/latest/api/API_DeleteFunctionConcurrency.html) (event name: `DeleteFunctionConcurrency20171031`)
 + [DeleteFunctionUrlConfig](https://docs.aws.amazon.com/lambda/latest/api/API_DeleteFunctionUrlConfig.html)
++ [DeleteLayer](https://docs.aws.amazon.com/lambda/latest/api/API_DeleteLayer.html) (Lambda records one `DeleteLayer` event for each call. The layer versions that Lambda deletes with the layer don't get their own `DeleteLayerVersion20181031` events.)
 + [DeleteProvisionedConcurrencyConfig](https://docs.aws.amazon.com/lambda/latest/api/API_DeleteProvisionedConcurrencyConfig.html)
 + [GetAlias](https://docs.aws.amazon.com/lambda/latest/api/API_GetAlias.html) (event name: `GetAlias20150331`)
 + [GetEventSourceMapping](https://docs.aws.amazon.com/lambda/latest/api/API_GetEventSourceMapping.html)
 + [GetFunction](https://docs.aws.amazon.com/lambda/latest/api/API_GetFunction.html)
 + [GetFunctionUrlConfig](https://docs.aws.amazon.com/lambda/latest/api/API_GetFunctionUrlConfig.html)
 + [GetFunctionConfiguration](https://docs.aws.amazon.com/lambda/latest/api/API_GetFunctionConfiguration.html)
++ [GetLayer](https://docs.aws.amazon.com/lambda/latest/api/API_GetLayer.html)
 + [GetLayerVersionPolicy](https://docs.aws.amazon.com/lambda/latest/api/API_GetLayerVersionPolicy.html)
 + [GetPolicy](https://docs.aws.amazon.com/lambda/latest/api/API_GetPolicy.html)
 + [ListEventSourceMappings](https://docs.aws.amazon.com/lambda/latest/api/API_ListEventSourceMappings.html)
@@ -127,6 +130,7 @@ In the CloudTrail log file, the `eventName` might include date and version infor
   (The `Environment` parameter is omitted from the CloudTrail logs for `UpdateFunctionConfiguration`.)
 + [UpdateFunctionEventInvokeConfig](https://docs.aws.amazon.com/lambda/latest/api/API_UpdateFunctionEventInvokeConfig.html)
 + [UpdateFunctionUrlConfig](https://docs.aws.amazon.com/lambda/latest/api/API_UpdateFunctionUrlConfig.html)
++ [UpdateLayer](https://docs.aws.amazon.com/lambda/latest/api/API_UpdateLayer.html)
 
 Lambda also logs API actions for customer-managed runtimes as management events. For details, see [Logging customer-managed runtime API calls with CloudTrail](cmr-monitoring.md#cmr-monitoring-cloudtrail).
 

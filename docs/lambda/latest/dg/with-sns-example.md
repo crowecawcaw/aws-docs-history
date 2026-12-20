@@ -528,7 +528,7 @@ For your Lambda Event Function in **account B** to subscribe to the Amazon SNS t
 
   ```
   aws sns add-permission --label lambda-access --aws-account-id {{<AccountB_ID>}} \
-      --topic-arn arn:aws:sns:{{us-east-1:<AccountA_ID>}}:sns-topic-for-lambda \  
+      --topic-arn arn:aws:sns:{{us-east-1:<AccountA_ID>}}:sns-topic-for-lambda \
       --action-name Subscribe ListSubscriptionsByTopic --profile accountA
   ```
 

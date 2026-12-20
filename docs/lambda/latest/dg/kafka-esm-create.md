@@ -79,7 +79,7 @@ Use the following example AWS CLI commands to create and view a self-managed Apa
 If Kafka users access your Kafka brokers over the internet, specify the Secrets Manager secret that you created for SASL/SCRAM authentication. The following example uses the [create-event-source-mapping](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/create-event-source-mapping.html) AWS CLI command to map a Lambda Event Function named `my-kafka-function` to a Kafka topic named `AWSKafkaTopic`.
 
 ```
-aws lambda create-event-source-mapping \ 
+aws lambda create-event-source-mapping \
   --topics {{AWSKafkaTopic}} \
   --source-access-configuration Type=SASL_SCRAM_512_AUTH,URI=arn:aws:secretsmanager:us-east-1:{{111122223333}}:secret:{{MyBrokerSecretName}} \
   --function-name arn:aws:lambda:us-east-1:{{111122223333}}:function:{{my-kafka-function}} \
@@ -92,7 +92,7 @@ aws lambda create-event-source-mapping \
 If only Kafka users within your VPC access your Kafka brokers, you must specify your VPC, subnets, and VPC security group. The following example uses the [create-event-source-mapping](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/create-event-source-mapping.html) AWS CLI command to map a Lambda Event Function named `my-kafka-function` to a Kafka topic named `AWSKafkaTopic`.
 
 ```
-aws lambda create-event-source-mapping \ 
+aws lambda create-event-source-mapping \
   --topics {{AWSKafkaTopic}} \
   --source-access-configuration '[{"Type": "VPC_SUBNET", "URI": "subnet:subnet-0011001100"}, {"Type": "VPC_SUBNET", "URI": "subnet:subnet-0022002200"}, {"Type": "VPC_SECURITY_GROUP", "URI": "security_group:sg-0123456789"}]' \
   --function-name arn:aws:lambda:us-east-1:{{111122223333}}:function:{{my-kafka-function}} \

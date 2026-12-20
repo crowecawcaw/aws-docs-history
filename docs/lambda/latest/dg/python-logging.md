@@ -100,6 +100,12 @@ To give you more control over how your functions' logs are captured, processed, 
 + **Log level** - for logs in JSON format, choose the detail level of the logs Lambda sends to Amazon CloudWatch, such as ERROR, DEBUG, or INFO
 + **Log group** - choose the CloudWatch log group your function sends logs to
 
+**Note**  
+To send your Python function's logs to CloudWatch as structured JSON, set the function's log format to JSON:  
+**Console** - On the function's configuration page, choose **Monitoring and operations tools**. In the **Logging configuration** pane, choose **Edit**. Under **Log content**, for **Log format**, select **JSON**, and then choose **Save**.
+**AWS CLI** - Run `aws lambda update-function-configuration --function-name myFunction --logging-config LogFormat=JSON`.
+If you switch to JSON and don't set a log level, Lambda sets the application and system log levels to INFO. With plain text, the default for Python is WARN. For more details, including AWS SAM and CloudFormation, see [Setting your Event Function's log format](monitoring-cloudwatchlogs-logformat.md#monitoring-cloudwatchlogs-set-format).
+
 For more information about these logging options, and instructions on how to configure your function to use them, see [Configuring advanced logging controls for Lambda Event Functions](monitoring-logs.md#monitoring-cloudwatchlogs-advanced).
 
 To learn more about using the log format and log level options with your Python functions, see the guidance in the following sections.

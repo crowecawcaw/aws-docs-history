@@ -50,13 +50,13 @@ The following table summarizes how block dates and deletion affect function oper
 
 **Function operations by block date and deletion status**  
 
-| Operation | On or after the function create block date | On or after the function update block date | The runtime alias or pinned runtime version is scheduled for deletion | 
+| Operation | On or after the function create block date | On or after the function update block date | The runtime alias, or the runtime version that the function uses in **Manual** mode, is scheduled for deletion | 
 | --- | --- | --- | --- | 
 | Create a function that uses the alias (CreateFunction) | Fails | Allowed | Fails | 
 | Update the function code (UpdateFunctionCode) | Allowed | Fails | Fails | 
 | Update the function configuration to specify the alias (UpdateFunctionConfiguration) | Allowed | Fails | Fails | 
 | Update other function configuration, such as memory or timeout (UpdateFunctionConfiguration) | Allowed | Fails | Fails | 
-| Pin the function to a runtime version (Manual mode) | Allowed | Allowed. Switching the function back to Auto mode fails. | Fails if the version that you pin to is scheduled for deletion. Pinning to an available version works, and you can then update the function again. | 
+| Set the function to a specific runtime version (Manual mode) | Allowed | Allowed. Switching the function back to Auto mode fails. | Fails if the version that you specify is scheduled for deletion. Specifying an available version works, and you can then update the function again. | 
 | Invoke the function | Allowed | Allowed | Depends on whether the runtime version or runtime alias is scheduled for deletion, and on the function's runtime update mode. For details, see [How deletion affects functions](cmr-delete.md#cmr-delete-function-impact). | 
 
 On or after the function update block date, you can still update the function configuration to move the function to a different alias or runtime.

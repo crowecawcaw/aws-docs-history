@@ -163,8 +163,8 @@ If your Event Function uses Powertools for AWS Lambda (TypeScript) or the open-s
   If you don't specify a log format when you create a function, Lambda uses the default log format for the runtime version you select. For information about default logging formats, see [Default log formats](#monitoring-cloudwatchlogs-format-default).
 
   ```
-  aws lambda create-function \ 
-    --function-name myFunction \ 
+  aws lambda create-function \
+    --function-name myFunction \
     --runtime nodejs24.x \
     --handler index.handler \
     --zip-file fileb://function.zip \

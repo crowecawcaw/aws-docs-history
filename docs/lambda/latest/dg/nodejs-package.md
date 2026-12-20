@@ -105,7 +105,7 @@ custom-layer.zip
     | bin_2
 ```
 
-After you package your layer, see [Creating and deleting layers in Lambda](creating-deleting-layers.md) and [Adding layers to Event Functions](adding-layers.md) to complete your layer setup.
+After you package your layer, see [Publishing and deleting layer versions in Lambda](creating-deleting-layers.md) and [Adding layers to Event Functions](adding-layers.md) to complete your layer setup.
 
 ## Dependency search path and runtime-included libraries
 <a name="nodejs-package-searchpath"></a>

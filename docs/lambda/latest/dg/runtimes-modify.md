@@ -11,6 +11,7 @@ Lambda provides language-specific [environment variables](configuration-envvars.
 
 Lambda supports configuration-only ways to enable code to be pre-loaded during function initialization through the following language-specific environment variables:
 + `JAVA_TOOL_OPTIONS` – On Java, Lambda supports this environment variable to set additional command-line variables in Lambda. This environment variable allows you to specify the initialization of tools, specifically the launching of native or Java programming language agents using the `agentlib` or `javaagent` options. For more information, see [Understanding the `JAVA_TOOL_OPTIONS` environment variable](java-customization.md#java-tool-options).
++ `AWS_LAMBDA_JAVA_TOOL_OPTIONS` – Available only in the Java 25 runtime. Lambda passes the value of `AWS_LAMBDA_JAVA_TOOL_OPTIONS` to the JVM as `JAVA_TOOL_OPTIONS` and doesn't add its default JVM tuning options. Lambda ignores `JAVA_TOOL_OPTIONS` when `AWS_LAMBDA_JAVA_TOOL_OPTIONS` is set. For more information, see [Replace the default JVM options with `AWS_LAMBDA_JAVA_TOOL_OPTIONS`](java-customization.md#java-tool-options-replace).
 + `NODE_OPTIONS` – Available in [Node.js runtimes](lambda-nodejs.md).
 + `DOTNET_STARTUP_HOOKS` – On .NET runtimes, this environment variable specifies a path to an assembly (dll) that Lambda can use.
 
@@ -39,7 +40,7 @@ In the following example, you create a wrapper script to start the Python interp
 
 1. Create a directory for the layer:
 
-   ```
+   ```bash
    mkdir -p {{python-wrapper-layer/bin}}
    cd {{python-wrapper-layer/bin}}
    ```

@@ -89,7 +89,7 @@ Note that if you set your Event Function's log level in your code, this setting 
     --runtime nodejs24.x \
     --handler index.handler \
     --zip-file fileb://function.zip \
-    --role arn:aws:iam::123456789012:role/LambdaRole \ 
+    --role arn:aws:iam::123456789012:role/LambdaRole \
     --logging-config LogFormat=JSON,ApplicationLogLevel=ERROR,SystemLogLevel=WARN
   ```
 

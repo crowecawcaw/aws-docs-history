@@ -322,7 +322,7 @@ You'll need to use this secret again later in the tutorial to test your function
 ## Create the function URL endpoint
 <a name="urls-webhook-tutorial-furl"></a>
 
-Create an endpoint for your webhook using a Lambda function URL. Beacuse you use the auth type of `NONE` to create an endpoint with public access, anyone with the URL can invoke your function. To learn more about controlling access to function URLs, see [Control access to Lambda function URLs](urls-auth.md). If you need more advanced authentication options for your webhook, consider using API Gateway.
+Create an endpoint for your webhook using a Lambda function URL. Because you use the auth type of `NONE` to create an endpoint with public access, anyone with the URL can invoke your function. To learn more about controlling access to function URLs, see [Control access to Lambda function URLs](urls-auth.md). If you need more advanced authentication options for your webhook, consider using API Gateway.
 
 **Create the function URL endpoint**
 

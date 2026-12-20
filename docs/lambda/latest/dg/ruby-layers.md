@@ -2,13 +2,13 @@
 
 # Working with layers for Ruby Lambda Event Functions
 
-Use [Lambda layers](chapter-layers.md) to package code and dependencies that you want to reuse across multiple functions. Layers usually contain library dependencies, a [custom runtime](runtimes-custom.md), or configuration files. Creating a layer involves three general steps:
+Use [Lambda layers](chapter-layers.md) to package code and dependencies that you want to reuse across multiple Event Functions. Layers usually contain library dependencies, a runtime for [bring your own language (BYOL)](runtimes-custom.md), or configuration files. Using a layer involves three general steps:
 
-1. Package your layer content. This means creating a .zip file archive that contains the dependencies you want to use in your functions.
+1. Package your layer content. This means creating a .zip file archive that contains the dependencies you want to use in your Event Functions.
 
-1. Create the layer in Lambda.
+1. Create the layer in Lambda and publish a layer version of the layer. Create the layer before you publish the first layer version. For more information, see [Create a layer](layers-resource.md#layers-resource-create).
 
-1. Add the layer to your functions.
+1. Add the layer version to your Event Functions.
 
 **Topics**
 + [Package your layer content](#ruby-layers-package)
@@ -167,6 +167,11 @@ Many popular Ruby gems contain native extensions (C code) that must be compiled 
 **Note**  
 You must require each gem individually in your function code. You can't use `bundler/setup` or `Bundler.require`. For more information, see [Using gems from layers in a function](#ruby-layers-bundler-limitations).
 
+**Important**  
+The `ruby3.4` runtime doesn't include a MySQL or MariaDB client library. If you use the mysql2 gem, include the client library in your layer. For more information about the gem, see [mysql2](https://rubygems.org/gems/mysql2/) on the RubyGems website.  
+MySQL 8.4 uses `caching_sha2_password` authentication by default. To connect with it, build the gem against a MySQL 8.0 or later client library (`libmysqlclient`). This is simpler than using MariaDB Connector/C, because the client side of `caching_sha2_password` is built into MySQL's `libmysqlclient`, so you don't need a separate authentication plugin file at runtime. For more information about `caching_sha2_password`, see [Caching SHA-2 Pluggable Authentication](https://dev.mysql.com/doc/refman/8.4/en/caching-sha2-pluggable-authentication.html) in the MySQL documentation.  
+Copy MySQL's `libmysqlclient.so*`, and any shared libraries it depends on that the runtime doesn't provide, into a top-level `lib` directory in your layer .zip file (not `ruby/lib`). Lambda extracts this directory to `/opt/lib`, which is on `LD_LIBRARY_PATH`. For more information about `LD_LIBRARY_PATH`, see [Defined runtime environment variables](configuration-envvars.md#configuration-envvars-runtime).
+
 ### Custom Ruby modules
 <a name="custom-ruby-modules"></a>
 
@@ -297,12 +302,12 @@ You must require each gem individually in your function code. You can't use `bun
 ## Create the layer in Lambda
 <a name="publishing-layer"></a>
 
-You can publish your layer using either the AWS CLI or the Lambda console.
+Create the layer first, so that you can add a layer description and tags and use tag-based policies. For instructions, see [Create a layer](layers-resource.md#layers-resource-create). Then publish a layer version of the layer using either the AWS CLI or the Lambda console.
 
 ------
 #### [ AWS CLI ]
 
-Run the [publish-layer-version](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/publish-layer-version.html) AWS CLI command to create the Lambda layer:
+Run the [publish-layer-version](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/lambda/publish-layer-version.html) AWS CLI command with the name of the layer that you created to publish a layer version of the layer:
 
 ```
 aws lambda publish-layer-version --layer-name {{my-layer}} --zip-file fileb://layer.zip --compatible-runtimes {{ruby4.0}}
@@ -313,11 +318,13 @@ The [compatible runtimes](https://docs.aws.amazon.com/lambda/latest/api/API_Publ
 ------
 #### [ Console ]
 
-**To create a layer (console)**
+**To publish a layer version (console)**
 
 1. Open the [Layers page](https://console.aws.amazon.com/lambda/home#/layers) of the Lambda console.
 
 1. Choose **Create layer**.
+
+1. For **Name**, enter the name of the layer that you created.
 
 1. Choose **Upload a .zip file**, and then upload the .zip archive that you created earlier.
 

@@ -6,7 +6,7 @@ By default, when you create or update a Lambda Event Function or layer from a .z
 
 With self-managed S3 code storage, you can configure Lambda to reference your code directly from an S3 bucket in your account. Lambda does not store a copy of your code, so the code does not count against your Lambda-managed storage quota. Lambda accesses your code directly from your S3 bucket.
 
-Self-managed S3 code storage is available for all functions and layers created and updated using .zip file archives. It is compatible with all S3 storage classes except Glacier storage classes.
+Self-managed S3 code storage is available for all functions and layers created and updated using .zip file archives. It is compatible with all S3 storage classes except S3 Glacier Flexible Retrieval, S3 Glacier Deep Archive, and the S3 Intelligent-Tiering Archive Access and Deep Archive Access tiers.
 
 **Note**  
 Self-managed S3 code storage does not change the maximum .zip deployment package size, which remains at 250 MB (unzipped).
@@ -191,5 +191,5 @@ You can create functions and layers from source code in S3 buckets in different 
 + Self-managed S3 code storage is available for .zip file archive functions and layers only. Container image functions continue to use Amazon ECR.
 + The maximum .zip deployment package size (250 MB unzipped) is unchanged.
 + You pay standard Amazon S3 storage rates for code stored in your self-managed buckets. Lambda does not charge for S3 object retrieval within the same Region.
-+ Self-managed S3 code storage is compatible with all S3 storage classes except Glacier storage classes.
++ Self-managed S3 code storage is compatible with all S3 storage classes except S3 Glacier Flexible Retrieval, S3 Glacier Deep Archive, and the S3 Intelligent-Tiering Archive Access and Deep Archive Access tiers.
 + You can use S3 features like S3 Cross-Region Replication to share artifacts across Regions and S3 lifecycle policies to manage objects.

@@ -207,7 +207,7 @@ You can also create filters using Boolean AND expressions. These expressions can
 {
     "Filters": [
         {
-            "Pattern": "{ \"dynamodb\" : { \"NewImage\" : { \"AccountManager\" : { \"S\" : [ \"Pat Candella\" ] } } } , \"dynamodb\" : { \"OldImage\" : { \"AccountManager\" : { \"S\" : [ \"Terry Whitlock\" ] } } } }"
+            "Pattern": "{ \"dynamodb\" : { \"NewImage\" : { \"AccountManager\" : { \"S\" : [ \"Pat Candella\" ] } }, \"OldImage\" : { \"AccountManager\" : { \"S\" : [ \"Terry Whitlock\" ] } } } }"
         }
     ]
 }
@@ -224,9 +224,7 @@ For added clarity, here is the value of the filter's `Pattern` expanded in plain
                     "Pat Candella" 
                 ] 
             } 
-        } 
-    }, 
-    "dynamodb": { 
+        }, 
         "OldImage": { 
             "AccountManager": { 
                 "S": [ 
@@ -246,7 +244,7 @@ You can add your filter using the console, AWS CLI or an AWS SAM template.
 To add this filter using the console, follow the instructions in [Attaching filter criteria to an event source mapping (console)](invocation-eventfiltering.md#filtering-console) and enter the following string for the **Filter criteria**.
 
 ```
-{ "dynamodb" : { "NewImage" : { "AccountManager" : { "S" : [ "Pat Candella" ] } } } , "dynamodb" : { "OldImage" : { "AccountManager" : { "S" : [ "Terry Whitlock" ] } } } }
+{ "dynamodb" : { "NewImage" : { "AccountManager" : { "S" : [ "Pat Candella" ] } }, "OldImage" : { "AccountManager" : { "S" : [ "Terry Whitlock" ] } } } }
 ```
 
 ------
@@ -258,7 +256,7 @@ To create a new event source mapping with these filter criteria using the AWS Co
 aws lambda create-event-source-mapping \
     --function-name {{my-function}} \
     --event-source-arn {{arn:aws:dynamodb:us-east-2:123456789012:table/my-table}} \
-    --filter-criteria '{"Filters": [{"Pattern": "{ \"dynamodb\" : { \"NewImage\" : { \"AccountManager\" : { \"S\" : [ \"Pat Candella\" ] } } } , \"dynamodb\" : { \"OldImage\" : { \"AccountManager\" : { \"S\" : [ \"Terry Whitlock\" ] } } } } "}]}'
+    --filter-criteria '{"Filters": [{"Pattern": "{ \"dynamodb\" : { \"NewImage\" : { \"AccountManager\" : { \"S\" : [ \"Pat Candella\" ] } }, \"OldImage\" : { \"AccountManager\" : { \"S\" : [ \"Terry Whitlock\" ] } } } } "}]}'
 ```
 
 To add these filter criteria to an existing event source mapping, run the following command.
@@ -266,7 +264,7 @@ To add these filter criteria to an existing event source mapping, run the follow
 ```
 aws lambda update-event-source-mapping \
     --uuid {{"a1b2c3d4-5678-90ab-cdef-11111EXAMPLE"}} \
-    --filter-criteria '{"Filters": [{"Pattern": "{ \"dynamodb\" : { \"NewImage\" : { \"AccountManager\" : { \"S\" : [ \"Pat Candella\" ] } } } , \"dynamodb\" : { \"OldImage\" : { \"AccountManager\" : { \"S\" : [ \"Terry Whitlock\" ] } } } } "}]}'
+    --filter-criteria '{"Filters": [{"Pattern": "{ \"dynamodb\" : { \"NewImage\" : { \"AccountManager\" : { \"S\" : [ \"Pat Candella\" ] } }, \"OldImage\" : { \"AccountManager\" : { \"S\" : [ \"Terry Whitlock\" ] } } } } "}]}'
 ```
 
 ------
@@ -277,7 +275,7 @@ To add this filter using AWS SAM, add the following snippet to the YAML template
 ```YAML
 FilterCriteria:
   Filters:
-    - Pattern: '{ "dynamodb" : { "NewImage" : { "AccountManager" : { "S" : [ "Pat Candella" ] } } } , "dynamodb" : { "OldImage" : { "AccountManager" : { "S" : [ "Terry Whitlock" ] } } } }'
+    - Pattern: '{ "dynamodb" : { "NewImage" : { "AccountManager" : { "S" : [ "Pat Candella" ] } }, "OldImage" : { "AccountManager" : { "S" : [ "Terry Whitlock" ] } } } }'
 ```
 
 ------
