@@ -14,4 +14,4 @@ When Amazon GameLift Servers completes a match backfill request—successfully o
 
 1. For successful backfill matches, use the updated matchmaker data to handle the new players when they connect to the game session. At a minimum, you'll need to use the team assignments for the new player(s), as well as other player attributes that are required to get the player started in the game.
 
-1. In your game server's call to the Server SDK action [ ProcessReady()](https://docs.aws.amazon.com/gamelift/latest/developerguide/integration-server-sdk-cpp-ref-actions.html#integration-server-sdk-cpp-ref-processready), add the `onUpdateGameSession` callback method name as a process parameter.
+1. In your game server's call to the Server SDK action [ ProcessReady()](https://docs.aws.amazon.com/gameliftservers/latest/developerguide/integration-server-sdk5-cpp-actions.html#integration-server-sdk5-cpp-processready), add the `onUpdateGameSession` callback method name as a process parameter.
