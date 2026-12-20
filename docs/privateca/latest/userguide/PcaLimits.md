@@ -10,13 +10,15 @@ To see what quotas can be adjusted, see the [AWS Private CA quotas table](https:
 
 You can view your current quotas and request quota increases using AWS Service Quotas.
 
+To create CloudWatch alarms before a CA reaches its quota for issued certificates, see [Alarm before a CA reaches its certificate quota](PcaCertLimitAlarms.md).
+
 **To see an up-to-date list of your AWS Private CA quotas**
 
 1. Log into your AWS account.
 
 1. Open the Service Quotas console at [https://console.aws.amazon.com/servicequotas/](https://console.aws.amazon.com/servicequotas/).
 
-1. In the **Services** list, choose **AWS Certificate Manager Private Certificate Authority (ACM PCA)**. Each quota in the** Service quotas** list shows your currently applied quota value, the default quota value, and whether or not the quota is adjustable. Choose the name of a quota for more information about it.
+1. In the **Services** list, choose **AWS Private Certificate Authority**. Each quota in the** Service quotas** list shows your currently applied quota value, the default quota value, and whether or not the quota is adjustable. Choose the name of a quota for more information about it.
 
 **To request a quota increase**
 

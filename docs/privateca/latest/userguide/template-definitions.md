@@ -4,6 +4,28 @@
 
 The following sections provide configuration details about supported AWS Private CA certificate templates. 
 
+## Key usage by key algorithm for end-entity templates
+<a name="template-key-usage-by-key-algorithm"></a>
+
+For some end-entity templates, the Key usage extension in the issued certificate depends on the key algorithm. AWS Private CA sets the value according to the algorithm of the public key in the certificate signing request (CSR). The key algorithm of the CA and the signing algorithm don't affect the value.
+
+This behavior applies only to the [EndEntityCertificate/V1](#EndEntityCertificate-V1), [EndEntityClientAuthCertificate/V1](#EndEntityClientAuthCertificate-V1), and [EndEntityServerAuthCertificate/V1](#EndEntityServerAuthCertificate-V1) templates and to the APIPassthrough, CSRPassthrough, and APICSRPassthrough varieties of each.
+
+The following table shows the Key usage value for each key algorithm.
+
+
+**Key usage value for each key algorithm**  
+
+|  Key algorithm of the public key in the CSR  |  Key usage  | 
+| --- | --- | 
+| RSA | Critical, digital signature, key encipherment | 
+| ECDSA | Critical, digital signature, key agreement | 
+| ML-DSA | Critical, digital signature | 
+
+Key encipherment supports RSA key transport, so it doesn't apply to ECDSA or ML-DSA keys. ML-DSA keys are for signatures only. The Key usage extension is critical for every key algorithm. Extended key usage and the other values in the template definitions are the same for every key algorithm.
+
+The template definition tables on this page show the Key usage value for RSA keys.
+
 ## BlankEndEntityCertificate\_APIPassthrough/V1 definition
 <a name="BlankEndEntityCertificate_APIPassthrough"></a>
 
@@ -445,11 +467,13 @@ This template is used to create certificates for end entities such as operating 
 | Basic constraints | CA:`FALSE` | 
 | Authority key identifier | [SKI from CA certificate] | 
 | Subject key identifier | [Derived from CSR] | 
-| Key usage | Critical, digital signature, key encipherment | 
+| Key usage\*\* | Critical, digital signature, key encipherment | 
 | Extended key usage | TLS web server authentication, TLS web client authentication | 
 | CRL distribution points\* | [Passthrough from CA configuration] | 
 
 \*CRL distribution points are included in the template only if the CA is configured with CRL generation enabled. 
+
+\*\*This is the Key usage value for an RSA key. The value is different for an ECDSA or ML-DSA key. For more information about the value for each key algorithm, see [Key usage by key algorithm for end-entity templates](#template-key-usage-by-key-algorithm).
 
 ### EndEntityCertificate\_APICSRPassthrough/V1 definition
 <a name="EndEntityCertificate_APICSRPassthrough"></a>
@@ -466,11 +490,13 @@ This template extends EndEntityCertificate/V1 to support API and CSR passthrough
 | Basic constraints | CA:`FALSE` | 
 | Authority key identifier | [SKI from CA certificate] | 
 | Subject key identifier | [Derived from CSR] | 
-| Key usage | Critical, digital signature, key encipherment | 
+| Key usage\*\* | Critical, digital signature, key encipherment | 
 | Extended key usage | TLS web server authentication, TLS web client authentication | 
 | CRL distribution points\* | [Passthrough from CA configuration or CSR] | 
 
 \* CRL distribution points are included in the template only if the CA is configured with CRL generation enabled. 
+
+\*\*This is the Key usage value for an RSA key. The value is different for an ECDSA or ML-DSA key. For more information about the value for each key algorithm, see [Key usage by key algorithm for end-entity templates](#template-key-usage-by-key-algorithm).
 
 ### EndEntityCertificate\_APIPassthrough/V1 definition
 <a name="EndEntityCertificate_APIPassthrough"></a>
@@ -487,11 +513,13 @@ This template is identical to the `EndEntityCertificate` template with one diffe
 | Basic constraints | CA:`FALSE` | 
 | Authority key identifier | [SKI from CA certificate] | 
 | Subject key identifier | [Derived from CSR] | 
-| Key usage | Critical, digital signature, key encipherment | 
+| Key usage\*\* | Critical, digital signature, key encipherment | 
 | Extended key usage | TLS web server authentication, TLS web client authentication | 
 | CRL distribution points\* | [Passthrough from CA configuration] | 
 
 \* CRL distribution points are included in the template only if the CA is configured with CRL generation enabled. 
+
+\*\*This is the Key usage value for an RSA key. The value is different for an ECDSA or ML-DSA key. For more information about the value for each key algorithm, see [Key usage by key algorithm for end-entity templates](#template-key-usage-by-key-algorithm).
 
 ### EndEntityCertificate\_CSRPassthrough/V1 definition
 <a name="EndEntityCertificate_CSRPassthrough-V1"></a>
@@ -508,11 +536,13 @@ This template is identical to the `EndEntityCertificate` template with one diffe
 | Basic constraints | CA:`FALSE` | 
 | Authority key identifier | [SKI from CA certificate] | 
 | Subject key identifier | [Derived from CSR] | 
-| Key usage | Critical, digital signature, key encipherment | 
+| Key usage\*\* | Critical, digital signature, key encipherment | 
 | Extended key usage | TLS web server authentication, TLS web client authentication | 
 | CRL distribution points\* | [Passthrough from CA configuration or CSR] | 
 
 \*CRL distribution points are included in the template only if the CA is configured with CRL generation enabled. 
+
+\*\*This is the Key usage value for an RSA key. The value is different for an ECDSA or ML-DSA key. For more information about the value for each key algorithm, see [Key usage by key algorithm for end-entity templates](#template-key-usage-by-key-algorithm).
 
 ### EndEntityClientAuthCertificate/V1 definition
 <a name="EndEntityClientAuthCertificate-V1"></a>
@@ -529,11 +559,13 @@ This template differs from the `EndEntityCertificate` only in the Extended key u
 | Basic constraints | CA:`FALSE` | 
 | Authority key identifier | [SKI from CA certificate] | 
 | Subject key identifier | [Derived from CSR] | 
-| Key usage | Critical, digital signature, key encipherment | 
+| Key usage\*\* | Critical, digital signature, key encipherment | 
 | Extended key usage | TLS web client authentication | 
 | CRL distribution points\* | [Passthrough from CA configuration or CSR] | 
 
 \*CRL distribution points are included in the template only if the CA is configured with CRL generation enabled. 
+
+\*\*This is the Key usage value for an RSA key. The value is different for an ECDSA or ML-DSA key. For more information about the value for each key algorithm, see [Key usage by key algorithm for end-entity templates](#template-key-usage-by-key-algorithm).
 
 ### EndEntityClientAuthCertificate\_APICSRPassthrough/V1 definition
 <a name="EndEntityClientAuthCertificate_APICSRPassthrough"></a>
@@ -550,11 +582,13 @@ This template extends EndEntityClientAuthCertificate/V1 to support API and CSR p
 | Basic constraints | CA:`FALSE` | 
 | Authority key identifier | [SKI from CA certificate] | 
 | Subject key identifier | [Derived from CSR] | 
-| Key usage | Critical, digital signature, key encipherment | 
+| Key usage\*\* | Critical, digital signature, key encipherment | 
 | Extended key usage | TLS web client authentication | 
 | CRL distribution points\* | [Passthrough from CA configuration or CSR] | 
 
 \* CRL distribution points are included in the template only if the CA is configured with CRL generation enabled. 
+
+\*\*This is the Key usage value for an RSA key. The value is different for an ECDSA or ML-DSA key. For more information about the value for each key algorithm, see [Key usage by key algorithm for end-entity templates](#template-key-usage-by-key-algorithm).
 
 ### EndEntityClientAuthCertificate\_APIPassthrough/V1 definition
 <a name="EndEntityClientAuthCertificate_APIPassthrough"></a>
@@ -571,11 +605,13 @@ This template is identical to the `EndEntityClientAuthCertificate` template with
 | Basic constraints | CA:`FALSE` | 
 | Authority key identifier | [SKI from CA certificate] | 
 | Subject key identifier | [Derived from CSR] | 
-| Key usage | Critical, digital signature, key encipherment | 
+| Key usage\*\* | Critical, digital signature, key encipherment | 
 | Extended key usage | TLS web client authentication | 
 | CRL distribution points\* | [Passthrough from CA configuration] | 
 
 \* CRL distribution points are included in the template only if the CA is configured with CRL generation enabled. 
+
+\*\*This is the Key usage value for an RSA key. The value is different for an ECDSA or ML-DSA key. For more information about the value for each key algorithm, see [Key usage by key algorithm for end-entity templates](#template-key-usage-by-key-algorithm).
 
 ### EndEntityClientAuthCertificate\_CSRPassthrough/V1 definition
 <a name="EndEntityClientAuthCertificate_CSRPassthrough-V1"></a>
@@ -592,11 +628,13 @@ This template is identical to the `EndEntityClientAuthCertificate` template with
 | Basic constraints | CA:`FALSE` | 
 | Authority key identifier | [SKI from CA certificate] | 
 | Subject key identifier | [Derived from CSR] | 
-| Key usage | Critical, digital signature, key encipherment | 
+| Key usage\*\* | Critical, digital signature, key encipherment | 
 | Extended key usage | TLS web client authentication | 
 | CRL distribution points\* | [Passthrough from CA configuration or CSR] | 
 
 \*CRL distribution points are included in the template only if the CA is configured with CRL generation enabled. 
+
+\*\*This is the Key usage value for an RSA key. The value is different for an ECDSA or ML-DSA key. For more information about the value for each key algorithm, see [Key usage by key algorithm for end-entity templates](#template-key-usage-by-key-algorithm).
 
 ### EndEntityServerAuthCertificate/V1 definition
 <a name="EndEntityServerAuthCertificate-V1"></a>
@@ -613,11 +651,13 @@ This template differs from the `EndEntityCertificate` only in the Extended key u
 | Basic constraints | CA:`FALSE` | 
 | Authority key identifier | [SKI from CA certificate] | 
 | Subject key identifier | [Derived from CSR] | 
-| Key usage | Critical, digital signature, key encipherment | 
+| Key usage\*\* | Critical, digital signature, key encipherment | 
 | Extended key usage | TLS web server authentication | 
 | CRL distribution points\* | [Passthrough from CA configuration] | 
 
 \*CRL distribution points are included in the template only if the CA is configured with CRL generation enabled. 
+
+\*\*This is the Key usage value for an RSA key. The value is different for an ECDSA or ML-DSA key. For more information about the value for each key algorithm, see [Key usage by key algorithm for end-entity templates](#template-key-usage-by-key-algorithm).
 
 ### EndEntityServerAuthCertificate\_APICSRPassthrough/V1 definition
 <a name="EndEntityServerAuthCertificate_APICSRPassthrough"></a>
@@ -634,11 +674,13 @@ This template extends EndEntityServerAuthCertificate/V1 to support API and CSR p
 | Basic constraints | CA:`FALSE` | 
 | Authority key identifier | [SKI from CA certificate] | 
 | Subject key identifier | [Derived from CSR] | 
-| Key usage | Critical, digital signature, key encipherment | 
+| Key usage\*\* | Critical, digital signature, key encipherment | 
 | Extended key usage | TLS web server authentication | 
 | CRL distribution points\* | [Passthrough from CA configuration or CSR] | 
 
 \* CRL distribution points are included in the template only if the CA is configured with CRL generation enabled. 
+
+\*\*This is the Key usage value for an RSA key. The value is different for an ECDSA or ML-DSA key. For more information about the value for each key algorithm, see [Key usage by key algorithm for end-entity templates](#template-key-usage-by-key-algorithm).
 
 ### EndEntityServerAuthCertificate\_APIPassthrough/V1 definition
 <a name="EndEntityServerAuthCertificate_APIPassthrough"></a>
@@ -655,11 +697,13 @@ This template is identical to the `EndEntityServerAuthCertificate` template with
 | Basic constraints | CA:`FALSE` | 
 | Authority key identifier | [SKI from CA certificate] | 
 | Subject key identifier | [Derived from CSR] | 
-| Key usage | Critical, digital signature, key encipherment | 
+| Key usage\*\* | Critical, digital signature, key encipherment | 
 | Extended key usage | TLS web server authentication | 
 | CRL distribution points\* | [Passthrough from CA configuration] | 
 
 \* CRL distribution points are included in the template only if the CA is configured with CRL generation enabled. 
+
+\*\*This is the Key usage value for an RSA key. The value is different for an ECDSA or ML-DSA key. For more information about the value for each key algorithm, see [Key usage by key algorithm for end-entity templates](#template-key-usage-by-key-algorithm).
 
 ### EndEntityServerAuthCertificate\_CSRPassthrough/V1 definition
 <a name="EndEntityServerAuthCertificate_CSRPassthrough-V1"></a>
@@ -676,11 +720,13 @@ This template is identical to the `EndEntityServerAuthCertificate` template with
 | Basic constraints | CA:`FALSE` | 
 | Authority key identifier | [SKI from CA certificate] | 
 | Subject key identifier | [Derived from CSR] | 
-| Key usage | Critical, digital signature, key encipherment | 
+| Key usage\*\* | Critical, digital signature, key encipherment | 
 | Extended key usage | TLS web server authentication | 
 | CRL distribution points\* | [Passthrough from CA configuration or CSR] | 
 
 \*CRL distribution points are included in the template only if the CA is configured with CRL generation enabled. 
+
+\*\*This is the Key usage value for an RSA key. The value is different for an ECDSA or ML-DSA key. For more information about the value for each key algorithm, see [Key usage by key algorithm for end-entity templates](#template-key-usage-by-key-algorithm).
 
 ### OCSPSigningCertificate/V1 definition
 <a name="OCSPSigningCertificate-V1"></a>

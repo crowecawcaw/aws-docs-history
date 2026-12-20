@@ -17,7 +17,7 @@ For information about using Online Certificate Status Protocol (OCSP) as an alte
 ## CRL types
 <a name="crl-type"></a>
 +  **Complete** - The default setting. AWS Private CA maintains a single, unpartitioned CRL file for all unexpired certificates issued by a CA that have been revoked. Each certificate that AWS Private CA issues is bound to a specific CRL through its CRL distribution point (CDP) extension, as defined in [ RFC 5280](https://datatracker.ietf.org/doc/html/rfc5280#section-4.2.1.9). You can have up to 1 million private certificates for each CA with complete CRL enabled. For more information, see the [AWS Private CA quotas](https://docs.aws.amazon.com/general/latest/gr/pca.html#limits_pca). 
-+  **Partitioned** - Compared to complete CRLs, partitioned CRLs dramatically increase the number of certiﬁcates your private CA can issue, and saves you from frequently rotating your CAs. 
++  **Partitioned** - Compared to complete CRLs, partitioned CRLs dramatically increase the number of certiﬁcates your private CA can issue, and saves you from frequently rotating your CAs. For the quotas and how to alarm before a CA reaches them, see [Alarm before a CA reaches its certificate quota](PcaCertLimitAlarms.md).
 **Important**  
 When using partitioned CRLs, you must validate that the CRL's associated issuing distribution point (IDP) URI matches the certiﬁcate's CDP URI to ensure the right CRL has been fetched. AWS Private CA marks the IDP extension as critical, which your client must be able to process. 
 
@@ -109,6 +109,43 @@ When you configure CRLs as the certificate revocation method, AWS Private CA cre
 
 
 The default policy applies no `SourceArn` restriction on the CA. We recommend that you apply a less permissive policy such as the following, which restricts access to both a specific AWS account and a specific private CA. Alternatively, you can use the [aws:SourceOrgID](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourceorgid) condition key to constrain access to a specific organization in AWS Organizations. For more information about bucket policies, see [Bucket policies for Amazon Simple Storage Service](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html).
+
+------
+#### [ JSON ]
+
+****  
+
+```json
+{
+   "Version":"2012-10-17",		 	 	 
+   "Statement":[
+      {
+         "Effect":"Allow",
+         "Principal":{
+            "Service":"acm-pca.amazonaws.com"
+         },
+         "Action":[
+            "s3:PutObject",
+            "s3:PutObjectAcl",
+            "s3:GetBucketAcl",
+            "s3:GetBucketLocation"
+         ],
+         "Resource":[
+            "arn:aws:s3:::{{amzn-s3-demo-bucket}}/*",
+            "arn:aws:s3:::{{amzn-s3-demo-bucket}}"
+         ],
+         "Condition":{
+            "StringEquals":{
+               "aws:SourceAccount":"{{111122223333}}",
+               "aws:SourceArn":"arn:aws:acm-pca:{{us-east-1}}:{{111122223333}}:certificate-authority/{{CA_ID}}"
+            }
+         }
+      }
+   ]
+}
+```
+
+------
 
 If you choose to allow the default policy, you can always [modify](https://docs.aws.amazon.com/AmazonS3/latest/userguide/add-bucket-policy.html) it later.
 

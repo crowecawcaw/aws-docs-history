@@ -16,13 +16,13 @@ Audit report generation is not supported for certificate authorities that have i
 
 For information about adding encryption protection to your audit reports, see [Encrypting your audit reports](#audit-report-encryption).
 
-The audit report file has the following path and file name. The ARN for an Amazon S3 bucket is the value for `amzn-s3-demo-bucket`. `CA_ID` is the unique identifier of an issuing CA. `UUID` is the unique identifier of an audit report. 
+The audit report file has the following path and file name. `amzn-s3-demo-bucket` is the name of your Amazon S3 bucket. `CA_ID` is the unique identifier of an issuing CA. `UUID` is the unique identifier of an audit report. 
 
 ```
 {{amzn-s3-demo-bucket}}/audit-report/{{CA_ID}}/{{UUID}}.[json|csv]
 ```
 
-You can generate a new report every 30 minutes and download it from your bucket. The following example shows a CSV-separated report.
+You can generate a new report every 30 minutes and download it from your bucket. The following example shows a report in comma-separated values (CSV) format.
 
 ```
 awsAccountId,requestedByServicePrincipal,certificateArn,serial,subject,notBefore,notAfter,issuedAt,revokedAt,revocationReason,templateArn
@@ -71,7 +71,44 @@ AWS Private CA doesn't support the use of [Amazon S3 Object Lock](https://docs.a
 
 To store your audit reports, you need to prepare an Amazon S3 bucket. For more information, see [How Do I Create an S3 bucket?](https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-bucket.html) 
 
-Your S3 bucket must be secured by a permissions policy that allows AWS Private CA to access and write to the S3 bucket that you specify. Authorized users and service principals require `Put` permission to allow AWS Private CA to place objects in the bucket, and `Get` permission to retrieve them. We recommend that you apply the policy shown below, which restricts access to both an AWS account and the ARN of a private CA. Alternatively, you can use the [aws:SourceOrgID](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourceorgid) condition key to constrain access to a specific organization in AWS Organizations. For more information about bucket policies, see [Bucket policies for Amazon Simple Storage Service](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html).
+Your S3 bucket must be secured by a permissions policy that allows AWS Private CA to access and write to the S3 bucket that you specify. Authorized users and service principals require `Put` permission to allow AWS Private CA to place objects in the bucket, and `Get` permission to retrieve them. We recommend that you apply the following policy, which restricts access to both an AWS account and the ARN of a private CA. Alternatively, you can use the [aws:SourceOrgID](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourceorgid) condition key to constrain access to a specific organization in AWS Organizations. For more information about bucket policies, see [Bucket policies for Amazon Simple Storage Service](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-policies.html).
+
+------
+#### [ JSON ]
+
+****  
+
+```json
+{
+   "Version":"2012-10-17",		 	 	 
+   "Statement":[
+      {
+         "Effect":"Allow",
+         "Principal":{
+            "Service":"acm-pca.amazonaws.com"
+         },
+         "Action":[
+            "s3:PutObject",
+            "s3:PutObjectAcl",
+            "s3:GetBucketAcl",
+            "s3:GetBucketLocation"
+         ],
+         "Resource":[
+            "arn:aws:s3:::{{amzn-s3-demo-bucket}}/*",
+            "arn:aws:s3:::{{amzn-s3-demo-bucket}}"
+         ],
+         "Condition":{
+            "StringEquals":{
+               "aws:SourceAccount":"{{111122223333}}",
+               "aws:SourceArn":"arn:aws:acm-pca:{{us-east-1}}:{{111122223333}}:certificate-authority/{{CA_ID}}"
+            }
+         }
+      }
+   ]
+}
+```
+
+------
 
 ## Create an audit report
 <a name="create-the-report"></a>
@@ -82,7 +119,7 @@ You can create an audit report from either the console or the AWS CLI.
 
 1. Sign in to your AWS account and open the AWS Private CA console at [https://console.aws.amazon.com/acm-pca/home](https://console.aws.amazon.com/acm-pca/home).
 
-1. On the **Private certificate authories** page, choose your private CA from the list.
+1. On the **Private certificate authorities** page, choose your private CA from the list.
 
 1. From the **Actions** menu, choose **Generate audit report**.
 
@@ -100,7 +137,7 @@ You can create an audit report from either the console or the AWS CLI.
 
 1. If you do not already have an S3 bucket to use, [create one](https://docs.aws.amazon.com/AmazonS3/latest/userguide/create-bucket.html).
 
-1. Attach a policy to your bucket. Use the policy pattern described in [Prepare an Amazon S3 bucket for audit reports](#s3-access). For information about attaching a policy, see [Adding a bucket policy using the Amazon S3 console](https://docs.aws.amazon.com/AmazonS3/latest/userguide/add-bucket-policy.html)
+1. Attach a policy to your bucket. Use the policy pattern described in [Prepare an Amazon S3 bucket for audit reports](#s3-access). For information about attaching a policy, see [Adding a bucket policy using the Amazon S3 console](https://docs.aws.amazon.com/AmazonS3/latest/userguide/add-bucket-policy.html).
 
 1. Use the [create-certificate-authority-audit-report](https://docs.aws.amazon.com/cli/latest/reference/acm-pca/create-certificate-authority-audit-report.html) command to create the audit report and to place it in the prepared S3 bucket.
 
@@ -189,7 +226,7 @@ Complete the following steps to enable encryption using a custom key.
 
 1. Choose **Save Changes**.
 
-1. (Optional) If you do not have an KMS key already, create one using the following AWS CLI [create-key](https://docs.aws.amazon.com/cli/latest/reference/kms/create-key.html) command:
+1. (Optional) If you do not have a KMS key already, create one using the following AWS CLI [create-key](https://docs.aws.amazon.com/cli/latest/reference/kms/create-key.html) command:
 
    ```
    $ aws kms create-key
@@ -212,7 +249,7 @@ Complete the following steps to enable encryption using a custom key.
    }
    ```
 
-1. Using the following steps, you give the AWS Private CA service principal permission to use the KMS key. By default, all KMS keys are private; only the resource owner can use a KMS key to encrypt and decrypt data. However, the resource owner can grant permissions to access the KMS key to other users and resources. The service principal must be in the same Region as where the KMS key is stored.
+1. Using the following steps, you give the AWS Private CA service principal permission to use the KMS key. By default, all KMS keys are private; only the resource owner can use a KMS key to encrypt and decrypt data. However, the resource owner can grant permissions to access the KMS key to other users and resources. The service principal must be in the same Region where the KMS key is stored.
 
    1. First, save the default policy for your KMS key as `policy.json` using the following [get-key-policy](https://docs.aws.amazon.com/cli/latest/reference/kms/get-key-policy.html) command:
 
@@ -274,5 +311,5 @@ Complete the following steps to enable encryption using a custom key.
    1. Finally, apply the updated policy using the following [put-key-policy](https://docs.aws.amazon.com/cli/latest/reference/kms/put-key-policy.html) command:
 
       ```
-      $ aws kms put-key-policy --key-id {{key_id}} --policy-name default --policy file://policy.json
+      $ aws kms put-key-policy --key-id {{key-id}} --policy-name default --policy file://policy.json
       ```
