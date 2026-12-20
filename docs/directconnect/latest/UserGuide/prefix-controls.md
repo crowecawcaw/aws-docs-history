@@ -32,7 +32,7 @@ The following table shows the prefix pool sizes for each connection speed.
 | 100 Gbps | 30,000 | 30,000 | 
 | 400 Gbps | 50,000 | 50,000 | 
 
-When you create or update a VIF, you specify how many prefixes to allocate to that VIF from the connection's pool. The default allocation is 100 prefixes per VIF for each address family (IPv4 and IPv6). You can increase the allocation up to 1,000 prefixes per VIF for each address family. To request a higher limit, contact your Solutions Architect (SA) or Technical Account Manager (TAM). Manual limit increase requests are reviewed on a case-by-case basis.
+When you create or update a VIF, you specify how many prefixes to allocate to that VIF from the connection's pool. The default allocation is 100 prefixes per VIF for each address family (IPv4 and IPv6). You can increase the allocation up to 1,000 prefixes per VIF for each address family. To request a higher limit, open a case with [AWS Support](https://aws.amazon.com/support/createCase). Requests are reviewed on a case-by-case basis.
 
 The prefix pool tracks the following four states:
 

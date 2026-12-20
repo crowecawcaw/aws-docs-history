@@ -31,6 +31,7 @@ The options available to connect to a Direct Connect location might vary by Part
 | Location | How to request a connection | 
 | --- | --- | 
 | Cologix COL2, Columbus | Contact Cologix at [sales@cologix.com](mailto:sales@cologix.com). | 
+| Edged, Columbus | Submit a request using the [Edged Contact Form](https://edged.us/contact) on the Edged website. | 
 | Cologix MIN3, Minneapolis | Contact Cologix at [sales@cologix.com](mailto:sales@cologix.com). | 
 | CyrusOne West III, Houston | Submit a request using the [customer contact](https://cyrusone.com/contact/) form. | 
 | Equinix CH2, Chicago | Contact Equinix at [https://digital.equinix.com/AWS-Direct-Connect](https://digital.equinix.com/AWS-Direct-Connect).  | 

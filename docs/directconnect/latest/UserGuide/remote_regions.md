@@ -166,6 +166,7 @@ Some associated Regions are [opt-in Regions](https://docs.aws.amazon.com/glossar
 | Markley, One Summer Street, Boston, MA | US East (N. Virginia) | 
 | QTS ATL1, Atlanta, GA | US East (N. Virginia) | 
 | Cologix COL2, Columbus, OH | US East (Ohio) | 
+| Edged, Columbus, OH | US East (Ohio) | 
 | Cologix MIN3, Minneapolis, MN | US East (Ohio) | 
 | CoreSite CH1, Chicago, IL | US East (Ohio) | 
 | CyrusOne Aurora A1 | US East (Ohio) | 
