@@ -20,10 +20,10 @@ In rare circumstances, AWS might apply critical updates to tunnel endpoints imme
 
 Turn on the tunnel endpoint lifecycle control feature for individual tunnels within a VPN connection. It can be enabled at the time of VPN creation or by modifying tunnel options for an existing VPN connection.
 
-After tunnel endpoint lifecycle control is enabled, you will gain additional visibility into upcoming tunnel maintenance events in two ways:
-+ You will receive AWS Health notifications for upcoming tunnel endpoint replacements.
+After tunnel endpoint lifecycle control is enabled, you gain additional visibility into upcoming tunnel maintenance events in two ways:
++ You receive AWS Health notifications for upcoming tunnel endpoint replacements.
 + The status of pending maintenance, along with the **Maintenance auto applied after** and **Last maintenance applied** timestamps, can be seen in the AWS Management Console or by using the [get-vpn-tunnel-replacement-status](https://docs.aws.amazon.com/cli/latest/reference/ec2/get-vpn-tunnel-replacement-status.html) AWS CLI command.
 
-When a tunnel endpoint maintenance is available, you will have the opportunity to accept the update at a time that is convenient for you, before the given **Maintenance auto applied after** timestamp.
+When a tunnel endpoint maintenance is available, you have the opportunity to accept the update at a time that is convenient for you, before the given **Maintenance auto applied after** timestamp.
 
-If you do not apply updates before the **Maintenance auto applied after** date, AWS will automatically perform the tunnel endpoint replacement soon after, as part of the regular maintenance update cycle.
+If you do not apply updates before the **Maintenance auto applied after** date, AWS automatically performs the tunnel endpoint replacement soon after, as part of the regular maintenance update cycle.

@@ -16,7 +16,7 @@ You can verify whether tunnel endpoint lifecycle control is enabled on an existi
 
 1. Select the **Tunnel details** tab.
 
-1. In the tunnel details, look for **Tunnel Endpoint Lifecycle Control**, which will report whether the feature is **Enabled** or **Disabled**. 
+1. In the tunnel details, look for **Tunnel endpoint lifecycle control**, which shows whether the feature is **On** or **Off**.
 
 **To verify if tunnel endpoint lifecycle control is enabled using the AWS CLI**  
 Use the [describe-vpn-connections](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-vpn-connections.html) command to verify if tunnel endpoint lifecycle control is enabled.

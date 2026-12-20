@@ -2,10 +2,10 @@
 
 # Enable AWS Site-to-Site VPN tunnel endpoint lifecycle control
 
-Endpoint lifecycle control can be enabled on an existing or new VPN connection. This can be done using either the AWS Management Console or AWS CLI.
+To choose when AWS updates your tunnel endpoints, turn on tunnel endpoint lifecycle control for an existing or new virtual private network (VPN) connection by using the AWS Management Console or the AWS Command Line Interface (AWS CLI).
 
 **Note**  
-By default when you turn on the feature for an existing VPN connection, a tunnel endpoint replacement will be initiated at the same time. If you want to turn the feature on, but not initiate an tunnel endpoint replacement immediately, you can use the **skip tunnel replacement** option.
+By default when you turn on the feature for an existing VPN connection, a tunnel endpoint replacement will be initiated at the same time. If you want to turn the feature on, but not initiate a tunnel endpoint replacement immediately, you can use the **Skip tunnel replacement** option.
 
 ------
 #### [ Existing VPN connection ]
@@ -24,7 +24,7 @@ The following steps demonstrate how to enable tunnel endpoint lifecycle control 
 
 1. Select the specific tunnel that you want to modify by choosing the appropriate **VPN tunnel outside IP address**.
 
-1. Under **Tunnel Endpoint Lifecycle Control**, select the **Enable** check box.
+1. Under **Tunnel maintenance**, for **Tunnel endpoint lifecycle control**, select the **Turn on** check box.
 
 1. (Optional) Select **Skip tunnel replacement**.
 
@@ -46,9 +46,9 @@ The following steps demonstrate how to enable tunnel endpoint lifecycle control 
 
 1. Choose **Create VPN connection**.
 
-1. In the sections for **Tunnel 1 options** and **Tunnel 2 options**, under **Tunnel Endpoint Lifecycle Control**, select **Enable**.
+1. In the sections for **Tunnel 1 options** and **Tunnel 2 options**, under **Tunnel maintenance**, for **Tunnel endpoint lifecycle control**, select the **Turn on** check box.
 
-1. Choose **Create VPN Connection**.
+1. Choose **Create VPN connection**.
 
 **To enable tunnel endpoint lifecycle control during creation of a new VPN connection using the AWS CLI**  
 Use the [create-vpn-connection](https://docs.aws.amazon.com/cli/latest/reference/ec2/create-vpn-connection.html) command to turn on tunnel endpoint lifecycle control.
