@@ -9,4 +9,7 @@ The following diagram shows the process of exporting a VM from your virtualizati
 ![VM Import/Export image import](https://docs.aws.amazon.com/vm-import/latest/userguide/images/vmimport-export-architecture-import-image.png)
 
 
+**Note**  
+During import, the conversion process reboots the operating system of your VM.
+
 Before you proceed with this process, see [VM Import/Export Requirements](vmie_prereqs.md).
