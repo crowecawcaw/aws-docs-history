@@ -4,11 +4,14 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # `Fn::GetAZs`
 
-The intrinsic function `Fn::GetAZs` returns an array that lists Availability Zones for a specified Region in alphabetical order. Because customers have access to different Availability Zones, the intrinsic function `Fn::GetAZs` enables template authors to write templates that adapt to the calling user's access. That way you don't have to hard-code a full list of Availability Zones for a specified Region.
+The intrinsic function `Fn::GetAZs` returns an array that lists Availability Zones for a specified Region. Because customers have access to different Availability Zones, the intrinsic function `Fn::GetAZs` enables template authors to write templates that adapt to the calling user's access. That way you don't have to hard-code a full list of Availability Zones for a specified Region.
 
 **Important**  
-The `Fn::GetAZs` function returns only Availability Zones that have a default subnet unless none of the Availability Zones has a default subnet; in that case, all Availability Zones are returned.  
-Similarly to the response from the `describe-availability-zones` AWS CLI command, the order of the results from the `Fn::GetAZs` function isn't guaranteed and can change when new Availability Zones are added.
+`Fn::GetAZs` returns a list of the Availability Zones in a Region that are available to your account. Starting December 31, 2026, the first time you use `Fn::GetAZs` in a stack operation in a given account and Region, the list is in alphabetical order. After that, each time AWS adds an Availability Zone to the Region, `Fn::GetAZs` returns the new Availability Zone at the end of the list. As a result, the list might not be in alphabetical order.  
+Similarly to the response from the `describe-availability-zones` AWS CLI command, the order of the results from the `Fn::GetAZs` function isn't guaranteed and can change when an Availability Zone is retired. If AWS plans to retire an Availability Zone, AWS notifies you in advance.
+
+**Important**  
+The `Fn::GetAZs` function returns only Availability Zones that have a default subnet unless none of the Availability Zones has a default subnet; in that case, all Availability Zones are returned.
 
 IAM permissions
 
