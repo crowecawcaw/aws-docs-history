@@ -50,6 +50,7 @@ The following events are emitted during MediaTailor interactions with the ad dec
 | MAKING\_ADS\_REQUEST | MediaTailor is requesting advertisements from the ADS. | 
 | MODIFIED\_TARGET\_URL | MediaTailor modified the outbound target URL. | 
 | NON\_AD\_MARKER\_FOUND | MediaTailor found a non-actionable ad marker in the manifest. | 
+| OBSERVED\_AVAIL | MediaTailor logs this event once for each ad break, when the ad break ends. It shows the values that MediaTailor observed for the ad break, such as the avail duration and the slate duration. | 
 | POST\_ADS\_RESPONSE\_FUNCTION\_COMPLETED | An individual function in the post-ads response hook completed. This is an opt-in event type. | 
 | POST\_ADS\_RESPONSE\_FUNCTION\_ERROR | An individual function in the post-ads response hook failed. | 
 | POST\_ADS\_RESPONSE\_HOOK\_ERROR | The post-ads response hook execution failed. | 
@@ -105,12 +106,14 @@ This section describes the properties of the ADS logs.
 | input | object | false | Before-values of variables targeted by output expressions. Present on function-level events only. | 
 | output | object | false | Values produced by the function. Present on PRE\_ADS\_REQUEST\_FUNCTION\_COMPLETED events only. | 
 | status | string | false | Hook execution outcome: SUCCESS or ERROR. Present on PRE\_ADS\_REQUEST\_HOOK\_SUMMARY events only. | 
+| observedAvail | object of type [observedAvail](#ads-logs-observedAvail) | false | Values that MediaTailor observed for an avail when the avail ended. Used by the OBSERVED\_AVAIL event type. | 
 | originId | string | true | The configuration name from the MediaTailor configuration. This is different from the video content source, which is also part of the configuration. | 
 | prefetchScheduleName | string | false | The name of the prefetch schedule associated with this ad event. | 
 | requestHeaders | array of type [requestheaders](#ads-logs-requestheaders) | false | The headers that MediaTailor included with the ADS request. Typically, the logs include these when a request to the ADS fails, to help with troubleshooting. | 
 | requestId | string | true | The MediaTailor request ID, which you can use to correlate multiple log entries for the same request. | 
 | sessionId | string | true | The unique numeric identifier that MediaTailor assigned to the player session. All requests that a player makes for a session have the same session ID. Example: e039fd39-09f0-46b2-aca9-9871cc116cde. | 
 | sessionType | string (legal values: [DASH, HLS]) | true | The player's stream type. | 
+| streamId | string | false | The customer-supplied stream identifier for the session, provided at session initialization via the streamId parameter. | 
 | vastAd | object of type [vastAd](#ads-logs-vastAd) | false | Information about a single ad parsed from the VAST response. | 
 | vastResponse | object of type [vastResponse](#ads-logs-vastResponse) | false | Information about the VAST response that MediaTailor received from the ADS. | 
 | vodCreativeOffsets | object of type [vodCreativeOffsets](#ads-logs-vodCreativeOffsets) | false | A map that indicates the time offsets in the manifest where MediaTailor will insert avails, based on the VMAP response. | 
@@ -180,6 +183,22 @@ This section describes the properties of the ADS logs creativeAd.
 | transcodedAdDuration | number | true | The duration of the ad, calculated from the transcoded asset. | 
 | uri | string | true | The URL of the mezzanine version of the ad, which is the input to the transcoder. | 
 | vastDuration | number | true | The duration of the ad, as parsed from the VAST response. | 
+
+### observedAvail
+<a name="ads-logs-observedAvail"></a>
+
+This section describes the properties of the ADS logs observedAvail.
+
+
+**ADS Logs observedAvail Properties**  
+
+| Property | Type | Required | Description | 
+| --- | --- | --- | --- | 
+| observedAvailDuration | number | true | The duration of the avail, in seconds, as observed when the avail ended. | 
+| observedAvailId | string | true | The unique identifier for the avail. This is the same availId as in the FILLED\_AVAIL event for the avail. For a partly filled DASH avail, the ID has a \_N suffix that FILLED\_AVAIL does not have. | 
+| observedOriginAvailDuration | number | true | The duration of the avail, in seconds, as specified in the content stream from the origin (CUE\_OUT or SCTE). This is the same originAvailDuration as in the avail of the FILLED\_AVAIL event for the avail. | 
+| observedSlateAdUri | string | false | The URL of the mezzanine version of the slate ad. This is the same uri as in the slateAd of the FILLED\_AVAIL event for the avail. Present when a slate ad is available for the avail, even if MediaTailor inserted no slate. To find if MediaTailor inserted slate, use slateDuration. Omitted when no slate ad is available for the avail, for example when the configuration has no slate ad. | 
+| slateDuration | number | true | The duration of slate, in seconds, that MediaTailor inserted in the avail. When the avail has no slate, the value is 0. | 
 
 ### requestheaders
 <a name="ads-logs-requestheaders"></a>
@@ -647,6 +666,47 @@ The following lists the JSON schema for the AWS Elemental MediaTailor ADS log.
       }
     },
 
+    "observedAvail": {
+      "$id": "#/properties/observedAvail",
+      "type": "object",
+      "title": "observedAvail",
+      "description": "Values that MediaTailor observed for an avail when the avail ended. Used by the <code>OBSERVED_AVAIL</code> event type.",
+      "required": [
+        "observedAvailId",
+        "observedAvailDuration",
+        "observedOriginAvailDuration",
+        "slateDuration"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "observedAvailId": {
+          "$id": "#/properties/observedAvail/observedAvailId",
+          "type": "string",
+          "description": "The unique identifier for the avail. This is the same <code>availId</code> as in the <code>FILLED_AVAIL</code> event for the avail. For a partly filled DASH avail, the ID has a <code>_N</code> suffix that <code>FILLED_AVAIL</code> does not have."
+        },
+        "observedAvailDuration": {
+          "$id": "#/properties/observedAvail/observedAvailDuration",
+          "type": "number",
+          "description": "The duration of the avail, in seconds, as observed when the avail ended."
+        },
+        "observedOriginAvailDuration": {
+          "$id": "#/properties/observedAvail/observedOriginAvailDuration",
+          "type": "number",
+          "description": "The duration of the avail, in seconds, as specified in the content stream from the origin (<code>CUE_OUT</code> or <code>SCTE</code>). This is the same <code>originAvailDuration</code> as in the <code>avail</code> of the <code>FILLED_AVAIL</code> event for the avail."
+        },
+        "slateDuration": {
+          "$id": "#/properties/observedAvail/slateDuration",
+          "type": "number",
+          "description": "The duration of slate, in seconds, that MediaTailor inserted in the avail. When the avail has no slate, the value is 0."
+        },
+        "observedSlateAdUri": {
+          "$id": "#/properties/observedAvail/observedSlateAdUri",
+          "type": "string",
+          "description": "The URL of the mezzanine version of the slate ad. This is the same <code>uri</code> as in the <code>slateAd</code> of the <code>FILLED_AVAIL</code> event for the avail. Present when a slate ad is available for the avail, even if MediaTailor inserted no slate. To find if MediaTailor inserted slate, use <code>slateDuration</code>. Omitted when no slate ad is available for the avail, for example when the configuration has no slate ad."
+        }
+      }
+    },
+
     "vastResponse": {
       "$id": "#/properties/vastResponse",
       "type": "object",
@@ -938,6 +998,11 @@ The following lists the JSON schema for the AWS Elemental MediaTailor ADS log.
         },
         "truncated": { "type": "boolean", "description": "True when request or response body was truncated to fit within log event size limits." }
       }
+    },
+    "streamId": {
+      "$id": "#/properties/streamId",
+      "type": "string",
+      "description": "The customer-supplied stream identifier for the session, provided at session initialization via the streamId parameter."
     }
   },
 
@@ -952,6 +1017,7 @@ The following lists the JSON schema for the AWS Elemental MediaTailor ADS log.
     { "$ref": "#/definitions/eventVastResponse" },
     { "$ref": "#/definitions/eventFilledAvail" },
     { "$ref": "#/definitions/eventFilledOverlayAvail" },
+    { "$ref": "#/definitions/eventObservedAvail" },
     { "$ref": "#/definitions/eventErrorFiringBeaconFailed" },
     { "$ref": "#/definitions/eventWarningNoAdvertisements" },
     { "$ref": "#/definitions/eventUnknownHost" },
@@ -1086,6 +1152,20 @@ The following lists the JSON schema for the AWS Elemental MediaTailor ADS log.
         "eventType": {
           "type": "string",
           "const": "FILLED_OVERLAY_AVAIL"
+        }
+      }
+    },
+
+    "eventObservedAvail": {
+      "$id": "#/definitions/eventObservedAvail",
+      "required": [
+        "eventType",
+        "observedAvail"
+      ],
+      "properties": {
+        "eventType": {
+          "type": "string",
+          "const": "OBSERVED_AVAIL"
         }
       }
     },

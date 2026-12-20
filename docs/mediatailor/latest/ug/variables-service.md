@@ -14,6 +14,7 @@ The following table lists the `aws.*` parameters you can use to control session-
 | --- | --- | --- | --- | --- | 
 | aws.startTime | ISO 8601 timestamp | For example, 2026-06-17T10:00:00Z | Not set (live-edge join) | Starts the session at a specific point in the DVR window. MediaTailor resolves the timestamp to the nearest segment boundary and emits EXT-X-START:TIME-OFFSET in the HLS manifest. | 
 | aws.preroll | String enum | enabled, disabled (case-insensitive) | enabled | Controls whether pre-roll ad insertion occurs for the session. When disabled, pre-roll is suppressed even if the playback configuration has a LivePreRollConfiguration. | 
+| aws.prerollMode | String enum | INSERT\_AT\_WINDOW\_START (case-insensitive) | Not set (pre-roll replaces content) | Controls where the live pre-roll plays. For more information, see [aws.prerollMode](#variables-service-prerollmode). | 
 | aws.overlayAvails | String enum | on, off (case-insensitive) | on | Controls whether overlay (non-linear) ad avails are processed for the session. When off, overlay ad markers in the source manifest are ignored and no overlay ads are inserted. | 
 | aws.logMode | String enum | DEBUG, DISABLED | DISABLED | Enables verbose debug logging for the session. When set to DEBUG, MediaTailor emits detailed session logs to CloudWatch Logs for troubleshooting. | 
 | aws.availSuppressionMode | String enum | OFF, BEHIND\_LIVE\_EDGE, AFTER\_LIVE\_EDGE (case-insensitive) | OFF | Controls whether ad avails are suppressed based on their position relative to the live edge. | 
@@ -127,8 +128,55 @@ The following table describes how `aws.preroll` behaves:
 | disabled | Pre-roll suppressed for this session | 
 | Invalid value | Logged as error, treated as enabled | 
 
+To control where the pre-roll plays, see [aws.prerollMode](#variables-service-prerollmode).
+
 **Limitations**  
 You cannot change this parameter after session initialization.
+
+## aws.prerollMode
+<a name="variables-service-prerollmode"></a>
+
+When `aws.prerollMode=INSERT_AT_WINDOW_START`, MediaTailor plays the live pre-roll before the start of the DVR window, without replacing content. For requirements and an example, see [Inserting the pre-roll at the window start](ad-behavior-preroll.md#ad-behavior-preroll-insert).
+
+**Usage**  
+The following example passes `aws.prerollMode` as a query parameter in the manifest request:
+
+```
+GET /v1/master/{hashed-account-id}/{origin-id}/{asset}.m3u8?start=1796948783&aws.prerollMode=INSERT_AT_WINDOW_START
+```
+
+The following example passes it in explicit session initialization, as a top-level field without the `aws.` prefix:
+
+```
+POST /v1/session/{hashed-account-id}/{origin-id}/{asset}.m3u8?start=1796948783
+
+{
+    "prerollMode": "INSERT_AT_WINDOW_START"
+}
+```
+
+`start` sets the window start of an AWS Elemental MediaPackage endpoint, in epoch seconds. Pass it in the request URL in both cases.
+
+**Behavior**  
+The following table describes how `aws.prerollMode` behaves:
+
+
+| Value | Result | 
+| --- | --- | 
+| INSERT\_AT\_WINDOW\_START | Pre-roll plays before the window start and doesn't replace content. Ignores aws.startTime | 
+| Not set | Pre-roll replaces content | 
+<a name="ad-behavior-preroll-insert-limitations"></a>
+**Limitations**  
+You cannot change this parameter after session initialization.
+
+
+| Limitation | Behavior | 
+| --- | --- | 
+| Sliding window | Not supported | 
+| VOD | Not supported | 
+| Dynamic avail sizing | Not supported | 
+| Low-latency HLS | Not supported | 
+| Time-based ad insertion | Not supported | 
 
 ## aws.overlayAvails
 <a name="variables-service-overlayavails"></a>
