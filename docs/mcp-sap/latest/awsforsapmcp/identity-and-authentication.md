@@ -127,3 +127,4 @@ The CloudFormation template supports the following identity providers:
 + Amazon Cognito
 + Microsoft Entra ID
 + Okta
++ PingOne

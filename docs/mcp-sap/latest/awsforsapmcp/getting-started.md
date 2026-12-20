@@ -159,3 +159,8 @@ Additionally, SAP and IdP related OAuth2/OIDC/SAML configuration are required as
 + Same as M2M Pattern 2 (External IdP with OIDC) prerequisites, plus:
   + Configure Okta for the OAuth 2.0 token exchange. For more information, see [Okta](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-idp-okta.html) and [On-behalf-of token exchange with AgentCore Identity](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/on-behalf-of-token-exchange.html).
   + Provide the Okta values through the CloudFormation template parameters: `DiscoveryUrl` and `AllowedAudiences` for inbound authentication, and `SapAuthorizeUrl`, `SapTokenUrl`, and `OboAudience` for the token exchange.
+
+ **Pattern: External IdP (PingOne) with token exchange** 
++ Same as M2M Pattern 2 (External IdP with OIDC) prerequisites, plus:
+  + Configure PingOne for the OAuth 2.0 token exchange. For more information, see [Ping Identity](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-idp-pingidentity.html) and [On-behalf-of token exchange with AgentCore Identity](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/on-behalf-of-token-exchange.html).
+  + Provide the PingOne values through the CloudFormation template parameters: `DiscoveryUrl` and `AllowedAudiences` for inbound authentication, and `SapAuthorizeUrl`, `SapTokenUrl`, and `OboAudience` for the token exchange.
