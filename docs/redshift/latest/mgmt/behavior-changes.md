@@ -12,6 +12,7 @@ As Amazon Redshift continues to evolve and improve, certain changes in behavior 
 The following describes upcoming behavior changes.
 
 **Topics**
++ [Amazon Redshift reports Iceberg tables with a dedicated ICEBERG TABLE subtype in SHOW TABLES starting with Patch 208](#iceberg-show-tables-subtype-patch208)
 + [Changes to Text and CSV external table scan behavior starting with Patch 208](#text-csv-scan-changes-patch208)
 + [Enhancements to Amazon Redshift materialized views (MVs) starting with patch release P206](#mv-enhancements-patch206)
 + [Amazon Redshift copies the most recent existing snapshot when cross-region snapshot copy is enabled after October 30, 2026](#crc-autocopy-existing-backup)
@@ -26,6 +27,15 @@ The following describes upcoming behavior changes.
 + [Amazon Redshift won’t support functions that access consumer information through datasharing after February 16, 2026](#datasharing-feb2026)
 + [Minimum Transport Layer Security (TLS) version changes effective starting October 31, 2026](#tls-changes-oct2026)
 + [Amazon Redshift won’t support the creation of new scalar Python UDFs after October 30, 2025](#python-udf-oct2025)
+
+### Amazon Redshift reports Iceberg tables with a dedicated ICEBERG TABLE subtype in SHOW TABLES starting with Patch 208
+<a name="iceberg-show-tables-subtype-patch208"></a>
+
+Starting with Patch 208, the `SHOW TABLES` command in Amazon Redshift returns the `table_subtype` as `ICEBERG TABLE` instead of `DATA CATALOG TABLE` for AWS Glue Data Catalog Iceberg tables. This change does not cover Iceberg tables that you access through a resource link; they continue to report `DATA CATALOG TABLE` as the `table_subtype`. For all other tables, the `table_subtype` remains unchanged.
+
+If you have applications, scripts, or tools that rely on a specific value of `table_subtype`, update them accordingly.
+
+For more information about the `SHOW TABLES` command, see [SHOW TABLES](https://docs.aws.amazon.com/redshift/latest/dg/r_SHOW_TABLES.html) in the *Amazon Redshift Database Developer Guide*.
 
 ### Changes to Text and CSV external table scan behavior starting with Patch 208
 <a name="text-csv-scan-changes-patch208"></a>

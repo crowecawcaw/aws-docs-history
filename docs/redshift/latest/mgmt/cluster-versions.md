@@ -16,6 +16,7 @@ SELECT version();
 Critical updates that affect Amazon Redshift behavior are introduced as Amazon Redshift evolves. To keep up with these changes, take actions, and avoid potential disruptions to your workloads, see [Behavior changes in Amazon Redshift](behavior-changes.md).
 
 **Topics**
++ [Amazon Redshift patch 208](#cluster-version-208)
 + [Amazon Redshift patch 207](#cluster-version-207)
 + [Amazon Redshift patch 206](#cluster-version-206)
 + [Amazon Redshift patch 205](#cluster-version-205)
@@ -57,10 +58,47 @@ Critical updates that affect Amazon Redshift behavior are introduced as Amazon R
 + [Amazon Redshift patch 169](#cluster-version-169)
 + [Amazon Redshift patch 168](#cluster-version-168)
 
+## Amazon Redshift patch 208
+<a name="cluster-version-208"></a>
+
+Cluster versions in this patch:
++ 1.0.613398 – **CURRENT Track** Amazon Redshift provisioned cluster version and Amazon Redshift Serverless workgroup version – Released December 14, 2026
+
+### New features and improvements in this patch
+<a name="cluster-version-2026-12-14-features"></a>
++ Amazon Redshift now supports result caching for queries on Apache Iceberg tables, including tables with AWS Lake Formation fine-grained access control. Repeated queries return cached results when the underlying Iceberg tables and their access policies have not changed, which reduces query latency.
++ Amazon Redshift now saves the table statistics is automatically collected on Amazon S3 Tables back to the catalog. Later queries reuse these statistics instead of collecting them again, so query plans stay optimized with less planning overhead. No customer action is required.
++ `SVV_INTEGRATION` now includes `snapshot_state` and `snapshot_progress_percent` columns that show the state and progress of the latest snapshot load in supported Amazon RDS and Aurora zero-ETL integrations.
++ We are enabling Redshift Managed Storage MVs on Iceberg V3 tables. MVs are incremental (bar our documented limitations).
++ Amazon Redshift now supports temporary tables on Concurrency Scaling clusters. Until now, queries that used temporary tables could only run on the main cluster. With this release, those queries can also run on Concurrency Scaling clusters, so workloads that rely on temporary tables can use the extra capacity during peak demand and run with better throughput and less queuing.
++ Improved the reliability of `VACUUM` and automatic vacuum on tables with many columns by reducing memory usage.
++ Upgrading Iceberg v2 table to v3 now returns an error that names the column when an Apache Iceberg v2 table has an unsupported in v3 column type.
++ Improved zero-ETL support for materialized views, so refreshed results on integration tables stay accurate when the source tables receive concurrent inserts and updates.
++ Improved zero-ETL integrations so that renaming a table in the source completes resynchronization reliably.
++ Improved zero-ETL background maintenance so that updates and deletes persistence is done within a bounded time, including on tables with infrequent changes. As a result, a `DELETE` on a history-mode table takes effect more quickly.
++ Improved start-up performance of queries that scan Parquet data in Amazon S3.
++ Improved node availability when a node runs low on memory while reading data.
++ Improved database stability when queries are canceled, time out, or lose their client connection, so active workloads keep running without interruption.
++ Improved query reliability so that queries reading large amounts of data finish as expected and no longer stop responding.
++ Fixed an issue where frequently interrupted scans could gradually slow queries until the cluster was restarted.
++ Fixed an issue where scan performance could gradually degrade until the cluster was restarted on workloads that process large `VARBYTE` values.
++ Improved database stability right after a cluster restarts or resumes. Databases with many tables now come back online and stay available, without an unexpected second restart.
++ Amazon Redshift now sends `REAL` and `DOUBLE PRECISION` arguments to Lambda UDFs with full floating-point precision.
++ We enable parse/analyze of queries on shared LBVs on consumer. This removes the previous overhead of parse/analyze of such queries on the producer.
++ Fixed query planning for deeply nested late-binding views that reference Amazon Redshift Spectrum tables with nested data.
++ Fixed an issue where `UPDATE` and `DELETE` statements that invoke Lambda UDFs could intermittently fail.
++ Fixed an issue where logins through native identity provider federation with Microsoft Azure AD could stop responding while fetching group membership.
++ Fixed an issue where `SHOW TABLES` and `SHOW COLUMNS` did not return matching external and datashared objects when the `LIKE` pattern contained an escaped wildcard, for example `'bsm\_%'`.
++ Improved the `DROP USER` error message to show the number of object ownership and privilege dependencies in the current database that must be resolved before the user can be dropped.
++ Fixed an issue where comparisons on the result of a `CASE` expression ignored the case-insensitive collation of a column returned by a `THEN` branch.
+
 ## Amazon Redshift patch 207
 <a name="cluster-version-207"></a>
 
 Cluster versions in this patch:
++ 1.0.635771 – **TRAILING Track** Amazon Redshift provisioned cluster version – Released December 17, 2026
++ 1.0.635771 – **CURRENT Track** Amazon Redshift provisioned cluster version and Amazon Redshift Serverless workgroup version – Released December 16, 2026
++ 1.0.635772 – **CURRENT Track** Amazon Redshift provisioned cluster version and Amazon Redshift Serverless workgroup version – Released December 15, 2026
 + 1.0.608197 – **CURRENT Track** Amazon Redshift provisioned cluster version and Amazon Redshift Serverless workgroup version – Released December 7, 2026
 + 1.0.608249 – **CURRENT Track** Amazon Redshift provisioned cluster version and Amazon Redshift Serverless workgroup version – Released December 7, 2026
 + 1.0.567997 – **CURRENT Track** Amazon Redshift provisioned cluster version and Amazon Redshift Serverless workgroup version – Released November 17, 2026

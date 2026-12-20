@@ -16,6 +16,7 @@ Following are descriptions for the options that you can specify for the Amazon R
 
 **Topics**
 + [AccessKeyID](#odbc20-accesskeyid-option)
++ [AllowSelfSignedServerCert](#odbc20-allowselfsignedservercert-option)
 + [app\_id](#odbc20-app-id-option)
 + [ApplicationName](#odbc20-application_name-option)
 + [app\_name](#odbc20-app-name-option)
@@ -24,6 +25,7 @@ Following are descriptions for the options that you can specify for the Amazon R
 + [AutoCreate](#odbc20-autocreate-option)
 + [BoolsAsChar](#odbc20-boolsaschar-option)
 + [CaFile](#odbc20-cafile-option)
++ [CheckCertRevocation](#odbc20-checkcertrevocation-option)
 + [client\_id](#odbc20-client-id-option)
 + [client\_ secret](#odbc20-client-secret-option)
 + [ClusterId](#odbc20-clusterid-option)
@@ -33,8 +35,10 @@ Following are descriptions for the options that you can specify for the Amazon R
 + [dbgroups\_filter](#odbc20-dbgroups-filter-option)
 + [Driver](#odbc20-driver-option)
 + [DSN](#odbc20-dsn-option)
++ [EnablePersistentCache](#odbc20-enablepersistentcache-option)
 + [EnableTableTypes](#odbc20-enabletabletypes-option)
 + [EndpointUrl](#odbc20-endpointurl-option)
++ [EnforceSingleStatement](#odbc20-enforcesinglestatement-option)
 + [Fetch](#odbc20-fetch-option)
 + [ForceLowercase](#odbc20-forcelowercase-option)
 + [group\_federation](#odbc20-group-federation-option)
@@ -92,6 +96,7 @@ Following are descriptions for the options that you can specify for the Amazon R
 + [token\_type](#jdbc20-token-type-option)
 + [UID \| User \| LogonID](#odbc20-uid-option)
 + [UseDeclareFetch](#odbc20-usedeclarefetch-option)
++ [UseSystemTrustStore](#odbc20-usesystemtruststore-option)
 + [UseUnicode](#odbc20-useunicode-option)
 + [web\_identity\_token](#odbc20-web-identity-token-option)
 
@@ -103,6 +108,27 @@ Following are descriptions for the options that you can specify for the Amazon R
  The IAM access key for the user or role. If you set this parameter, you must also specify **SecretAccessKey**.
 
 This parameter is optional.
+
+## AllowSelfSignedServerCert
+<a name="odbc20-allowselfsignedservercert-option"></a>
++ **Default Value** – 0
++ **Data Type** – Boolean
+
+Specifies whether the driver accepts a server certificate that is self signed and that no trusted certificate authority (CA) issued. Use this option only for development, test, and staging servers. When it is on, the driver can't verify that it is connected to your Amazon Redshift cluster, so another party on the network can impersonate the server.
++ 1 \| TRUE: The driver accepts a self-signed server certificate that it doesn't trust, and writes a warning to the driver log each time it does.
++ 0 \| FALSE: The driver refuses a self-signed server certificate that it doesn't trust.
+
+This option applies only when the driver verifies the server certificate, for example when `SSLMode` is `verify-ca` or `verify-full`. For more information about the `SSLMode` option, see [SSLMode](#odbc20-sslmode-option).
+
+The server's own certificate must be the self-signed one. The driver still refuses a certificate chain that ends at an unknown root CA, and a certificate that has expired or has an invalid signature. If you set `SSLMode` to `verify-full`, the server name must still match the certificate.
+
+If `UseSystemTrustStore` is on, the driver also refuses a certificate that is in the Windows Untrusted Certificates store for the local machine. For more information about the `UseSystemTrustStore` option, see [UseSystemTrustStore](#odbc20-usesystemtruststore-option).
+
+This option is available only on Windows. On Linux and macOS, the driver ignores it and doesn't accept a self-signed certificate.
+
+In the Windows DSN Setup dialog, the option is the **Allow Self-Signed Certificate** check box. The dialog shows a warning when you select it.
+
+This parameter is optional. It is available in driver versions 2.3.2 and later.
 
 ## app\_id
 <a name="odbc20-app-id-option"></a>
@@ -195,6 +221,27 @@ The file path to the CA certificate file used for some forms of IAM authenticati
 
 This parameter is optional.
 
+## CheckCertRevocation
+<a name="odbc20-checkcertrevocation-option"></a>
++ **Default Value** – 0
++ **Data Type** – Boolean
+
+Specifies whether the driver checks whether the certificates in the server's certificate chain have been revoked. A CA can revoke a certificate before it expires, for example after the certificate's private key is exposed.
++ 1 \| TRUE: After the TLS handshake, the driver asks Windows to check each certificate in the server's chain, except the trust anchor (normally the root certificate). Windows uses the certificate revocation list (CRL) or Online Certificate Status Protocol (OCSP) endpoint named in the certificate. The driver refuses the connection if a certificate is revoked, or if Windows can't determine its status, for example because it can't reach the endpoint.
++ 0 \| FALSE: The driver doesn't check for revocation.
+
+The check needs outbound network access from the client to the CRL or OCSP endpoints named in the server's certificates. Windows uses the Windows system proxy settings. The driver's `ProxyHost` option isn't used. For more information about the `ProxyHost` option, see [ProxyHost](#odbc20-proxyhost-option).
+
+The check can take up to 15 seconds. If you set a login timeout, the check uses the time left of it, but at least 1 second. If the time runs out before Windows determines the status, the driver refuses the connection. For more information about the login timeout, see [LoginTimeout](#odbc20-logintimeout-option).
+
+The driver skips the check, and writes a warning to the driver log, when the connection doesn't use SSL or when the driver doesn't verify the server certificate. For more information about the `SSLMode` option, see [SSLMode](#odbc20-sslmode-option).
+
+This option is available only on Windows. On Linux and macOS, the driver ignores it and writes a message to the driver log that revocation isn't checked.
+
+In the Windows DSN Setup dialog, the option is the **Check Certificate Revocation** check box.
+
+This parameter is optional. It is available in driver versions 2.3.2 and later.
+
 ## client\_id
 <a name="odbc20-client-id-option"></a>
 + **Default Value** – None
@@ -283,6 +330,31 @@ The name of the driver data source name. The application specifies the DSN in th
 
 This parameter is required if you do not set **Driver.**.
 
+## EnablePersistentCache
+<a name="odbc20-enablepersistentcache-option"></a>
++ **Default Value** – 0 (off)
++ **Data Type** – Boolean
+
+Specifies whether the driver keeps the credentials from a browser sign-in so that other processes of the same Windows user can reuse them. Turn on this option when your applications open connections from several processes. You then sign in through the browser once, instead of once in each process.
+
+This option applies only on Windows, and only when you set `plugin_name` to one of the following browser sign-in plugins of the Amazon Redshift ODBC driver:
++ `BrowserIdcAuthPlugin` – an authorization plugin that uses AWS IAM Identity Center
++ `BrowserSAML` – a browser plugin for SAML identity providers
+
+For more information, see [plugin\_name](#odbc20-plugin-name-option).
++ 1 \| TRUE: The driver stores the temporary credentials in Windows Credential Manager for the current Windows user. It encrypts them with the Windows Data Protection API (DPAPI). A later connection with the same settings can reuse the credentials. This works from any process of the same user. The driver reuses the credentials only while they remain valid for at least 5 more minutes. When several processes connect at the same time, one process signs in and the others wait for it, up to the time set by `idp_response_timeout`. A process that is still waiting then signs in through the browser itself. For more information, see [idp\_response\_timeout](#odbc20-idp-response-timeout-option).
++ 0 \| FALSE: The driver doesn't store the credentials, and each process signs in through the browser.
+
+The driver neither stores nor reuses credentials when you set `AuthProfile`. For more information, see [AuthProfile](#odbc20-authprofile-option).
+
+With `BrowserSAML`, the driver stores credentials only when you set `preferred_role`. It also doesn't store them if the SAML assertion supplies a database user, database groups, ForceLowercase, or AutoCreate value that you didn't set in the connection settings. For example, when you don't set the database user (DbUser), the driver takes it from the RoleSessionName attribute of the assertion, and then doesn't store the credentials. For more information, see [preferred\_role](#odbc20-preferred-role-option).
+
+With `BrowserSAML`, the driver also doesn't store credentials for Amazon Redshift Serverless endpoints, or when you turn on `group_federation`. For more information, see [group\_federation](#odbc20-group-federation-option).
+
+On Windows, you can set this option with the **Enable Persistent Cache** check box in the DSN setup dialog. On Linux and macOS, the driver ignores this option.
+
+This parameter is optional. It is available in driver versions 2.3.2 and later.
+
 ## EnableTableTypes
 <a name="odbc20-enabletabletypes-option"></a>
 + **Default Value** – 1
@@ -302,6 +374,27 @@ This parameter is optional. It is available in driver versions 2.2.1 and later.
 The overriding endpoint used to communicate with the Amazon Redshift Coral Service for IAM authentication.
 
 This parameter is optional.
+
+## EnforceSingleStatement
+<a name="odbc20-enforcesinglestatement-option"></a>
++ **Default Value** – 0 (off)
++ **Data Type** – Boolean
+
+Specifies whether the driver allows only one statement at a time to be in progress on a connection. Turn on this option when your application expects this behavior. The driver then rejects a second statement while the first is still in progress.
++ 1 \| TRUE: The driver fails a call that runs a statement while another statement on the same connection is still in progress. The failed call returns `SQL_ERROR` with SQLSTATE `HY014`, native error `140`, and the message `Error occurred while trying to run statement: a statement is already in progress`. The driver sends nothing to the server for the rejected call.
++ 0 \| FALSE: The driver doesn't check for a statement in progress, and runs each statement on the connection.
+
+The driver treats a statement as in progress in the following cases:
++ Its asynchronous execution is still running.
++ It is waiting for data at execution.
++ The server still has results of the statement to send.
++ It has an open cursor.
+
+A forward-only cursor ends when you fetch all of its rows. A scrollable cursor stays open until you close it. To close a cursor, call `SQLCloseCursor` or `SQLFreeStmt` with `SQL_CLOSE`.
+
+On Windows, you can set this option with the **Enforce Single Statement** check box in the **Advanced** tab of the DSN setup dialog.
+
+This parameter is optional. It is available in driver versions 2.3.2 and later.
 
 ## Fetch
 <a name="odbc20-fetch-option"></a>
@@ -935,6 +1028,27 @@ This parameter is optional.
 
 **Note**  
 If `UseDeclareFetch` is enabled, the driver disables streaming cursor mode and overrides `StreamingCursorRows` to 0, regardless of the value set in your DSN or connection string. For more information, see [StreamingCursorRows](#odbc20-streamingcursorrows-option).
+
+## UseSystemTrustStore
+<a name="odbc20-usesystemtruststore-option"></a>
++ **Default Value** – 1
++ **Data Type** – Boolean
+
+Specifies whether the driver also trusts the certificate authorities (CAs) in the Windows local machine certificate stores. The driver first checks the server certificate against the CA certificates in its `root.crt` file and in any CA file that you specify. If the certificate chain doesn't end at one of those CAs and this option is on, the driver asks Windows whether it trusts the chain.
++ 1 \| TRUE: The driver asks Windows when its own CA certificates don't trust the chain. This is the default.
++ 0 \| FALSE: The driver trusts only the CAs in `root.crt` and in the CA file.
+
+Windows checks the chain against the certificates in the local machine certificate stores, such as the Trusted Root Certification Authorities store. Windows also applies its own rules, such as certificate expiry. The driver refuses the connection if a certificate in the chain is in the Untrusted Certificates store of the local machine or of the current user. If an intermediate certificate is missing, Windows downloads it from the address in the certificate, which needs outbound network access.
+
+A root certificate that you install only for the current user isn't trusted. Ask an administrator to install it in the local machine store.
+
+With this option on, you can connect when, for example, your organization's own CA or a proxy that inspects TLS traffic signs the server certificate, and an administrator installed that CA on your computer. The driver still checks the server name when you set `SSLMode` to `verify-full`. For more information about the `SSLMode` option, see [SSLMode](#odbc20-sslmode-option).
+
+This option applies only when the driver verifies the server certificate. It is available only on Windows. On Linux and macOS, the driver ignores it.
+
+In the Windows DSN Setup dialog, the option is the **Use System Trust Store** check box, which is selected by default.
+
+This parameter is optional. It is available in driver versions 2.3.2 and later.
 
 ## UseUnicode
 <a name="odbc20-useunicode-option"></a>
