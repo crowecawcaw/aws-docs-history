@@ -36,6 +36,7 @@ You can also use AWS WAF to protect your applications that are hosted in Amazon 
 + [IP sets and regex pattern sets in AWS WAF](waf-referenced-set-managing.md)
 + [Customized web requests and responses in AWS WAF](waf-custom-request-response.md)
 + [Web request labeling in AWS WAF](waf-labels.md)
++ [IP category labels in AWS WAF](waf-ip-category-labels.md)
 + [Intelligent threat mitigation in AWS WAF](waf-managed-protections.md)
 + [AI traffic monetization](waf-ai-traffic-monetization.md)
 + [Data protection and logging for AWS WAF protection pack (web ACL) traffic](waf-data-protection-and-logging.md)

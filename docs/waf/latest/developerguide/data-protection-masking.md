@@ -18,11 +18,13 @@ Substitution refers to replacing content with the word `REDACTED`.
 
  Hashing refers to replacing content, from string to SHA-256 binary to Base64:
 
-1. First, the algorithm builds a string from account\_number and content.
+1. First, it builds a string from `account_number` and the content, using only the first 64 bytes of the content.
 
 1. It then applies SHA-256 to produce a binary hash.
 
 1. Finally, it encodes those bytes using Base64.
+
+Within an AWS account, two values that have the same first 64 bytes of content produce the same hash, regardless of whether they come from a header, cookie, or query string argument.
 
 **Tip**  
  You should review the characteristics of SHA-256 hashing to determine if it meets your requirements before you select the appropriate data protection method. We do not recommend relying on SHA-256 hashing if you intend to achieve an outcome equivalent to encryption or tokenization.

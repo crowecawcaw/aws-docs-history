@@ -32,6 +32,8 @@ You can only associate a protection pack (web ACL) to an Application Load Balanc
 
 You must create any protection pack (web ACL) that you want to associate with an Amplify Hosting app or an AWS Amplify Gen 3 app in the Global CloudFront Region. You might already have a Regional protection pack (web ACL) in your AWS account, but it isn't compatible with either.
 
+For an Amazon API Gateway REST API with an edge-optimized endpoint or an Amazon Cognito user pool with a custom domain, AWS WAF evaluates the IP address of the client, not the IP address of CloudFront. For details, see [Using forwarded IP addresses in AWS WAF](waf-rule-statement-forwarded-ip-address.md).
+
 The protection pack (web ACL) and any other AWS WAF resources that it uses must be located in the same Region as the protected resources. When monitoring and managing web requests for a protected regional resource, AWS WAF keeps all data in the same Region as the protected resource. 
 
 **Restrictions on multiple resource associations**  
