@@ -2,7 +2,7 @@
 
 # Sending proof of payment
 
-When your ERP shows an invoice as paid but AWS still shows it as open, the payment left your bank and AWS hasn't applied it to the invoice yet. Send AWS proof that you paid, and AWS traces the payment and applies it.
+When your enterprise resource planning (ERP) shows an invoice as paid but AWS still shows it as open, the payment left your bank and AWS hasn't applied it to the invoice yet. Send AWS proof that you paid, and AWS traces the payment and applies it.
 
 To find these invoices, choose **View = Status mismatch** on the **Invoices** tab. These invoices also appear under **View = Mismatches**.
 
@@ -35,9 +35,9 @@ The following table describes the fields in the **Payment proof** form.
 | AWS bank account paid | Yes | The last 4 digits of the AWS bank account that the money went to. Don't enter the whole account number. | 
 | Who you paid | Yes | The party that you paid. | 
 | How this payment applies to each invoice | Yes | An amount greater than zero for each selected invoice, in the payment's currency. The form shows each invoice's outstanding balance and the total that you have allocated. | 
-| Proof of payment | Yes | A remittance advice, bank confirmation, receipt, or statement extract: PDF, PNG, JPEG, CSV, or XLSX, up to 3 files of 5 MB each. You can submit after every file passes the malware check. | 
+| Proof of payment | Yes | A remittance advice, bank confirmation, receipt, or statement extract: PDF, PNG, JPEG, CSV, or XLSX, up to three files of 5 MB each. You can submit after every file passes the malware check. | 
 | Note for AWS | No | Included word for word in every request that this sends. Prefilled from any comments saved on these invoices. Don't include credentials or personal data. | 
 
 The form sends one request for each AWS account. You can't send a new request for an invoice that already has an open request.
 
-After we apply the payment, the invoices move to paid. We typically resolve a payment proof request in one to three days. To follow it, see [Tracking your requests](tracking-requests.md).
+After AWS applies the payment, the invoices move to paid. AWS typically resolves a payment proof request in one to three days. To follow it, see [Tracking your requests](tracking-requests.md).

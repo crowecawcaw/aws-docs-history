@@ -2,7 +2,7 @@
 
 # What is AWS Payments Manager?
 
-AWS Payments Manager is a management and governance tool for paying AWS. It helps you pay AWS efficiently, and helps you reduce manual work, which can lower the risk of late charges and account restrictions. It shows your invoices and payments to AWS next to the records that AWS keeps, so you can find and resolve payment issues before an invoice ages past due. It's built for enterprise customers, from senior business leaders who want to reduce business risk to central finance, cloud financial operations (FinOps), procurement, and accounts payable teams.
+AWS Payments Manager is a management and governance tool for paying AWS. It helps you pay AWS efficiently, and helps you reduce manual work, which can lower the risk of late charges and account restrictions. It shows your invoices and payments to AWS next to the records that AWS keeps. You can find and resolve payment issues before an invoice ages past due. It's built for enterprise customers. These range from senior business leaders who want to reduce business risk to central finance, cloud financial operations (FinOps), procurement, and accounts payable teams.
 
 Every payment to AWS has two records. One is in your own systems, such as your procurement portal (for example, SAP Ariba or Coupa), your accounts payable portal, or your enterprise resource planning (ERP) or financial system. It shows what you plan to pay. The other is the AWS record, which shows what payment arrived and how it was applied.
 

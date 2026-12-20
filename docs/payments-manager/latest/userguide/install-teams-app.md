@@ -23,7 +23,7 @@ Do these steps in the [Teams admin center](https://admin.teams.microsoft.com/pol
 
 1. On the **Manage apps** page, upload the app package.
 
-The uploaded app is available to people in your organization after a few hours. For Microsoft's steps, see [Upload a custom app using Teams admin center](https://learn.microsoft.com/en-us/microsoftteams/teams-custom-app-policies-and-settings#upload-a-custom-app-using-teams-admin-center) on the Microsoft Learn website.
+The uploaded app is available to people in your organization after a few hours. For the Microsoft steps, see [Upload a custom app using Teams admin center](https://learn.microsoft.com/en-us/microsoftteams/teams-custom-app-policies-and-settings#upload-a-custom-app-using-teams-admin-center) on the Microsoft Learn website.
 
 ### Step 2: Grant consent for the app's permissions
 <a name="step-2-grant-consent"></a>
@@ -34,7 +34,7 @@ The uploaded app is available to people in your organization after a few hours. 
 
 The app package requests the Teams permissions `TeamsActivity.Send.User`, `TeamsActivity.Send.Group`, and `TeamsActivity.Send.Chat`. Granting consent requires the Cloud Application Administrator or Global Administrator role in Microsoft Entra.
 
-For Microsoft's steps, see [Grant org-wide admin consent to an app's permissions](https://learn.microsoft.com/en-us/microsoftteams/manage-consent-app-permissions#grant-org-wide-admin-consent-to-an-apps-permissions) and [Resource-specific consent](https://learn.microsoft.com/en-us/microsoftteams/platform/graph-api/rsc/resource-specific-consent) on the Microsoft Learn website.
+For the Microsoft steps, see [Grant org-wide admin consent to an app's permissions](https://learn.microsoft.com/en-us/microsoftteams/manage-consent-app-permissions#grant-org-wide-admin-consent-to-an-apps-permissions) and [Resource-specific consent](https://learn.microsoft.com/en-us/microsoftteams/platform/graph-api/rsc/resource-specific-consent) on the Microsoft Learn website.
 
 ### Step 3: Control who can see the app
 <a name="step-3-control-visibility"></a>
@@ -43,7 +43,7 @@ For Microsoft's steps, see [Grant org-wide admin consent to an app's permissions
 
 1. On the **Users and groups** tab, choose who in your organization can see the app in the Teams app store.
 
-For Microsoft's steps, see [App centric management](https://learn.microsoft.com/en-us/microsoftteams/app-centric-management) on the Microsoft Learn website.
+For the Microsoft steps, see [App centric management](https://learn.microsoft.com/en-us/microsoftteams/app-centric-management) on the Microsoft Learn website.
 
 ## Microsoft roles
 <a name="microsoft-roles"></a>

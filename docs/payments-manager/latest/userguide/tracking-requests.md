@@ -15,6 +15,6 @@ The cards at the top count your requests:
 
 The cards count all your requests, whatever filters you apply to the list.
 
-The list shows open requests by default (**View** = **Open**). To see all requests, remove that filter. You can also filter by request ID, type, account, invoice or PO, status, and the date you filed the request. To download the list, choose **Export**.
+The list shows open requests by default (**View** = **Open**). To see all requests, remove that filter. You can also filter by request ID, type, account, invoice or purchase order (PO), status, and the date you filed the request. To download the list, choose **Export**.
 
 To see what you sent, select a request ID. If you contact AWS about a request, quote its request ID.

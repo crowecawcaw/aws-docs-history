@@ -4,7 +4,7 @@
 
 With an integration, you connect an AWS account to Microsoft Teams, where your team uses AWS Payments Manager. You complete four steps: open the setup page, select the AWS Identity and Access Management role, connect with Microsoft, and add authorized users. Repeat the steps in each AWS account that you want to use with the app. Each AWS account can connect to one Microsoft Entra directory (tenant).
 
-You need the administrator setup permissions described in [Prerequisites](#create-integration-prerequisites) below.
+You need the administrator setup permissions described in [Prerequisites](#create-integration-prerequisites).
 
 After you create your first integration, your Microsoft Teams administrator installs the app in your organization. See [Installing AWS Payments Manager in Microsoft Teams](install-teams-app.md).
 
@@ -63,15 +63,14 @@ To manage the integration later, on the **External integrations** tab, open the 
 
 **Warning**  
 Deleting the integration removes the setup and authorized users. You can't undo this action.
-+ **You can add or remove authorized users.**
++ **Add or remove authorized users.**
 + **Disable or enable the integration.** Disabling stops everyone from seeing this AWS account's information in Teams, and keeps your setup.
 + **Delete the integration.** This removes the setup and authorized users.
 
 ## Next steps
 <a name="create-integration-next-steps"></a>
 
-After you finish setup, do the following:
-+ [Install the app in Microsoft Teams](install-teams-app.md). Your Microsoft Teams administrator gets the app package from the **Microsoft Teams** page and installs it.
+After you finish setup, [install the app in Microsoft Teams](install-teams-app.md). Your Microsoft Teams administrator gets the app package from the **Microsoft Teams** page and installs it.
 
 ## Troubleshooting integration setup
 <a name="create-integration-troubleshooting"></a>

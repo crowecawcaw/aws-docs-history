@@ -4,7 +4,7 @@
 
 Dispute an invoice when you think a late charge or late invoice isn't your fault, or when there's another problem with the invoice. Late charges appear in the **Late charges** group on the **Overview** tab. Past-due invoices appear under **View = Past due** on the **Invoices** tab.
 
-You can't dispute an invoice that your ERP rejected or never received. To have AWS send it again, see [Requesting invoice redelivery](request-redelivery.md).
+You can't dispute an invoice that your enterprise resource planning (ERP) rejected or never received. To have AWS send it again, see [Requesting invoice redelivery](request-redelivery.md).
 
 **To dispute an invoice**
 

@@ -2,7 +2,7 @@
 
 # Requesting invoice redelivery
 
-Use **Request redelivery** to ask AWS to send an invoice or RFP to your ERP again. You use it for invoices that never reached your ERP (**Failed delivery**) or that your ERP rejected (**Rejected invoices**). You find both on the **Overview** tab, or under the views of the same names on the **Invoices** tab.
+Use **Request redelivery** to ask AWS to send an invoice or request for payment (RFP) to your enterprise resource planning (ERP) again. You use it for invoices that never reached your ERP (**Failed delivery**) or that your ERP rejected (**Rejected invoices**). You find both on the **Overview** tab, or under the views of the same names on the **Invoices** tab.
 
 You can't request redelivery for an invoice that your ERP already received. To dispute an invoice instead, see [Disputing an invoice](send-dispute.md).
 
@@ -16,7 +16,7 @@ You can't request redelivery for an invoice that your ERP already received. To d
 
 1. For **What are you contacting us about?**, choose **Request redelivery**.
 
-1. Enter a PO number for each invoice.
+1. Enter a purchase order (PO) number for each invoice.
 
 1. If you selected a rejected invoice, choose a **Rejection reason**.
 
