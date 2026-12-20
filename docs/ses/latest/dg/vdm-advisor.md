@@ -11,11 +11,13 @@ Open recommendations display in the Virtual Deliverability Manager advisor sorte
 ![Open recommendations displayed in the Virtual Deliverability Manager advisor sorted by impact level.](https://docs.aws.amazon.com/ses/latest/dg/images/vdm_advisor_overview.png)
 
 
-If you don't have any ongoing advisor notifications, a message will indicate that you don’t have any open recommendations. We recommend that you check the advisor on a regular basis. Optionally, you can integrate these advisor notification events with Amazon EventBridge to build scalable event-driven applications as explained in [Monitoring SES events using Amazon EventBridge](monitoring-eventbridge.md).
+If you don't have any ongoing advisor notifications, a message will indicate that you don’t have any open recommendations. We recommend that you check the advisor on a regular basis. Optionally, you can integrate these advisor notification events with Amazon EventBridge to build scalable event-driven applications as explained in [Monitoring SES events using Amazon EventBridge](monitoring-eventbridge.md). To be notified only about the recommendations with a high impact, see [Getting notified about Virtual Deliverability Manager advisor recommendations based on impact](monitoring-eventbridge.md#eventbridge-advisor-impact).
 
 You can also access the *Resolved recommendations* table from the Virtual Deliverability Manager advisor page, which lists infrastructure issues that you’ve resolved by implementing the advisor's guidance. Resolved recommendations are listed with an initial status that describes the issue before it was resolved. Resolved recommendations expire after 30 days.
 
 If you have global deliverability enabled, the advisor also generates recommendations when your monitored domains or IPs are listed on a blocklist. These recommendations include the blocklist name, listing reason, and delisting guidance. For more information, see [Blocklists](vdm-gd-blocklists.md).
+
+Account health shows your recommendations together with a health score and a status for your account. For more information about account health, see [Account health and recommendations](vdm-health.md).
 
 ## What the Virtual Deliverability Manager advisor's looking for
 <a name="vdm-advisor-checks"></a>

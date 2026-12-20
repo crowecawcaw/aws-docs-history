@@ -12,7 +12,7 @@ If you used [Easy DKIM](send-email-authentication-dkim-easy.md) or [BYODKIM](sen
 
 **Your domain's DKIM details in the Amazon SES console show *DKIM: waiting on sender verification... DKIM Verification Status: pending verification.***  
 If you complete the procedures in [Easy DKIM](send-email-authentication-dkim-easy.md) or [BYODKIM - Bring Your Own DKIM](send-email-authentication-dkim-bring-your-own.md) to configure DKIM for a domain, but the Amazon SES console still indicates that DKIM verification is pending, do the following:  
-+ Wait up to 72 hours. In rare cases, it can take time for the DNS records to become visible to Amazon SES.
++ Confirm that your DNS provider has published the records. You can look them up with a DNS lookup tool such as `dig` or `nslookup`.
 + Confirm that the CNAME record (for Easy DKIM) or the TXT record (for BYODKIM) uses the correct name. Some DNS providers automatically append the domain name to records that you create. For example, if you create a record with a Name of `example._domainkey.example.com`, your DNS provider might add the name of your domain to the end of this string, resulting in `example._domainkey.example.com.example.com`. For more information, see the documentation for your DNS provider.
 
 **You receive an email from Amazon SES that says your DKIM setup has been (or will be) revoked.**  

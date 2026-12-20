@@ -121,7 +121,7 @@ To successfully set up a custom MAIL FROM domain with Amazon SES, you must publi
 </table>
 
 
-   When Amazon SES detects that the records are in place, you receive an email informing you that your custom MAIL FROM domain was set up successfully. Depending on your DNS provider, there might be a delay of up to 72 hours before Amazon SES detects the MX record.
+   When Amazon SES detects that the records are in place, you receive an email informing you that your custom MAIL FROM domain was set up successfully.
 
 ### Setting up a custom MAIL FROM domain for a verified email address
 <a name="mail-from-setup-procedure-email-address"></a>
@@ -205,7 +205,7 @@ To successfully set up a custom MAIL FROM domain with Amazon SES, you must publi
 </table>
 
 
-   When Amazon SES detects that the records are in place, you receive an email informing you that your custom MAIL FROM domain was set up successfully. Depending on your DNS provider, there might be a delay of up to 72 hours before Amazon SES detects the MX record.
+   When Amazon SES detects that the records are in place, you receive an email informing you that your custom MAIL FROM domain was set up successfully.
 
 ## Custom MAIL FROM domain setup states with Amazon SES
 <a name="mail-from-states"></a>
@@ -216,7 +216,7 @@ After you configure an identity to use a custom MAIL FROM domain, the state of t
 
 | State | Email sending behavior | Amazon SES actions | 
 | --- | --- | --- | 
-| Pending | Uses custom MAIL FROM fallback setting | Amazon SES attempts to detect the required MX record for 72 hours. If unsuccessful, the state changes to "Failed". | 
+| Pending | Uses custom MAIL FROM fallback setting | If Amazon SES doesn't detect the required MX record within 72 hours, the state changes to "Failed." | 
 | Success | Uses custom MAIL FROM domain | Amazon SES continuously checks that the required MX record is in place.  | 
-| TemporaryFailure | Uses custom MAIL FROM fallback setting | Amazon SES attempts to detect the required MX record for 72 hours. If unsuccessful, the state changes to "Failed"; if successful, the state changes to "Success". | 
+| TemporaryFailure | Uses custom MAIL FROM fallback setting | If Amazon SES doesn't detect the required MX record within 72 hours, the state changes to "Failed." If it detects the record, the state changes to "Success." | 
 | Failed | Uses custom MAIL FROM fallback setting | Amazon SES no longer attempts to detect the required MX record. To use a custom MAIL FROM domain, you have to restart the setup process in [Configuring your custom MAIL FROM domain](#mail-from-set).  | 

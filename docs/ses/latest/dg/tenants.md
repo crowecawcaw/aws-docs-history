@@ -446,8 +446,8 @@ Don't use the detail-type alone to decide if a tenant can send email. The status
   "resources": [
     "arn:aws:ses:us-east-1:012345678901:tenant/{tenant-name}/{tenant-id}"
   ],
-  "detail": { 
-       "version": "1.0.0",
+  "detail": {
+       "version": "1.1.0",
        "data": "The bounce rate exceeded 15.0% based on a representative volume of 197 emails from July 11, 2025 at 14:43 (UTC) to July 11, 2025 at 16:13 (UTC).",
        "metadata":{"impact":"HIGH","type":"BOUNCE"}
   

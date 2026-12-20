@@ -17,9 +17,18 @@ We strongly recommend that you never put confidential or sensitive information, 
 **Topics**
 + [Data encryption at rest for Amazon SES](encryption-rest.md)
 + [Encryption in transit](#encryption-transit)
++ [Recommendation history in Virtual Deliverability Manager](#data-protection-vdm-health)
 + [Deleting personal data from Amazon SES](deleting-personal-data.md)
 
 ## Encryption in transit
 <a name="encryption-transit"></a>
 
 By default, Amazon SES uses opportunistic TLS. This means that Amazon SES always attempts to make a secure connection to the receiving mail server. If it can't establish a secure connection, it sends the message unencrypted. You can change this behavior so that Amazon SES sends the message to the receiving email server only if it can establish a secure connection. For more information, see [Amazon SES and security protocols](security-protocols.md).
+
+## Recommendation history in Virtual Deliverability Manager
+<a name="data-protection-vdm-health"></a>
+
+SES keeps a history of each account health recommendation. For more information, see [Viewing the history of a recommendation](vdm-health-recommendations.md#vdm-health-recommendations-history). The history can contain the names of your identities, including email address identities, and recipient domains. It doesn't contain recipient email addresses.
++ **Retention** – SES deletes each history event about 365 days after it happens. Evidence that lists email address identities is deleted about 30 days after SES records it.
++ **Encryption** – SES encrypts the history at rest with AWS KMS keys that SES manages. You can't use your own key.
++ **Deletion** – You can't delete the history. SES doesn't delete it when you turn off Virtual Deliverability Manager or delete an identity. It expires as described under retention.

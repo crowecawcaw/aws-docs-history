@@ -7,6 +7,9 @@ Amazon Simple Email Service (Amazon SES) sends and receives email for your domai
 [Sending email](getting-started-sending.md)  
 Send email from your application. You verify your domain, request production access, apply safe defaults, and send your first email.
 
+[Sending and monitoring transactional emails](getting-started-transactional.md)  
+This guide builds on [Sending email](getting-started-sending.md). The example application sends an order confirmation, then uses a test bounce to match the notification to the order.
+
 [Receiving and routing email](getting-started-mail-manager.md)  
 Receive email with Mail Manager, and filter, archive, deliver, or relay it. Mail Manager is the recommended way to receive and route email. You create a traffic policy, a rule set, and an ingress endpoint, and find your first received email.
 

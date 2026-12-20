@@ -217,7 +217,7 @@ After you configure a domain to use BYODKIM, you can use the SES console to veri
 
 1. In the list of identities, choose the identity whose DKIM status you want to verify.
 
-1. It can take up to 72 hours for changes to DNS settings to propagate. As soon as Amazon SES detects all of the required DKIM records in your domain’s DNS settings, the verification process is complete. If everything has been configured correctly, your domain’s **DKIM configuration** field displays **Successful** in the **DomainKeys Identified Mail (DKIM)** pane, and the **Identity status** field displays **Verified** in the **Summary** pane.
+1. As soon as Amazon SES detects all of the required DKIM records in your domain's DNS settings, the verification process is complete. If everything has been configured correctly, your domain's **DKIM configuration** field displays **Successful** in the **DomainKeys Identified Mail (DKIM)** pane, and the **Identity status** field displays **Verified** in the **Summary** pane.
 
 **To verify the DKIM status of a domain using the AWS CLI**
 

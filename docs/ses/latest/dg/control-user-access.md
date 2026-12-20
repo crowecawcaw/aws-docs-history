@@ -14,6 +14,8 @@ You can also control access to SES by using sending authorization policies. Wher
 
 If you are looking for information about how to generate SES SMTP credentials for an existing user, see [Obtaining Amazon SES SMTP credentials using IAM](smtp-credentials.md).
 
+For information about the permissions for account health and recommendations in Virtual Deliverability Manager, see [Permissions for account health and recommendations](vdm-health-permissions.md). That topic includes policies that limit a user to the recommendations about specific identities.
+
 ## Creating IAM Policies for Access to SES
 <a name="iam-and-ses"></a>
 

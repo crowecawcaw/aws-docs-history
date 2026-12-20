@@ -16,7 +16,7 @@ This procedure only displays a list of identities for the selected AWS Region.
    + **Verified** – your identity is successfully verified for sending in SES.
    + **Failure** – SES was unable to verify your identity. If it's a domain, it means SES was unable to detect the DNS records within 72 hours. If it's an email address, it means the verification email that was sent to the email address was not acknowledged within 24 hours.
    + **Pending** – SES is still trying to verify the identity.
-   + **Temporary Failure** – for a previously verified domain, SES will periodically check for the DNS record required for verification. If at some point, SES is unable to detect the record, the status would change to *Temporary Failure*. SES will recheck for the DNS record for 72 hours, and if it’s unable to detect the record, the domain status would change to *Failure*. If it’s able to detect the record, the domain status would change to *Verified*.
+   + **Temporary Failure** – for a previously verified domain, SES will periodically check for the DNS record required for verification. If at some point, SES is unable to detect the record, the status would change to *Temporary Failure*. SES will recheck for the DNS record for five days, and if it's unable to detect the record, the domain status would change to *Failure*. If it's able to detect the record, the domain status would change to *Verified*.
    + **Not started** – you have not yet started the verification process.
 
 1. To sort identities by verification status, choose the **Status** column.

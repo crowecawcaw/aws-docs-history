@@ -131,19 +131,88 @@ You have to delete the first and last lines (`-----BEGIN PRIVATE KEY-----` and `
 
 Now that you’ve created and configured your domain identity with DKIM, you must complete the verification process with your DNS provider - proceed to [Verifying a DKIM domain identity with your DNS provider](#just-verify-domain-proc) and follow the DNS authentication procedures for the type of DKIM you configured your identity with.
 
-**Note**  
-
+If your domain's DNS provider supports it, you can finish verifying your domain with automatic DNS setup instead of adding the records manually. For more information, see [To set up DNS records automatically](#automatic-dns-setup).
 
 ## Verifying a DKIM domain identity with your DNS provider
 <a name="just-verify-domain-proc"></a>
 
-After you’ve created your domain identity configured with DKIM, you must complete the verification process with your DNS provider by following the respective authentication procedures for the type of DKIM you chose.
+After you've created your domain identity configured with DKIM, you must complete the verification process with your DNS provider by following the respective authentication procedures for the type of DKIM you chose.
 
 If you haven't created a domain identity, see [Creating a domain identity](#verify-domain-procedure).
 
 **Note**  
-Verifying a domain identity requires access to the domain’s DNS settings. Changes to these settings can take up to 72 hours to propagate.
+Verifying a domain identity requires access to the domain's DNS settings.
 If you created a Global (replica) identity using Deterministic Easy DKIM (DEED), no additional DNS setup is required—you can skip this step. For more information, see [DEED](send-email-authentication-dkim-deed.md).
+
+You can set up the required DNS records automatically, when your DNS provider supports it, or manually. For more information, see [Setting up DNS records automatically](#automatic-dns-setup-section) and [Setting up DNS records manually](#manual-dns-setup-section).
+
+### Setting up DNS records automatically
+<a name="automatic-dns-setup-section"></a>
+
+When your domain's hosted zone is in Route 53 and in the same AWS account that you use to send email with Amazon SES, Amazon SES can publish the required DNS records for you. When you create the domain identity, the **Publish DNS records to Route53** option is selected by default, and Amazon SES publishes the records. You can also publish the records after you create the identity. When the hosted zone is in a different AWS account, add the records manually; for more information, see [Editing records](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-editing.html).
+
+<a name="automatic-dns-setup-route53"></a>
+
+**To publish DNS records to Route 53**
+
+1. From the **Loaded identities** table, select the domain you want to verify.
+
+1. On the **Authentication** tab of the identity details page, choose **Publish DNS records to Route53** in the **DomainKeys Identified Mail (DKIM)** container. For a custom MAIL FROM domain, choose **Publish DNS records to Route53** in the **Custom MAIL FROM domain** container.
+
+1. A banner confirms that Amazon SES published the records.
+
+If your domain's DNS is hosted at GoDaddy or Cloudflare, you can set up the required records automatically instead of copying them to your provider manually. Amazon SES identifies your DNS provider and generates a URL where you review and approve the exact records that Amazon SES needs. Your DNS provider publishes the records only after you sign in and approve them.
+
+If your domain uses Bring Your Own DKIM (BYODKIM), automatic DNS setup adds only the MX and SPF records for your custom MAIL FROM domain. You still add the DKIM record for your own key at your DNS provider. If your domain's DNS is hosted at another provider, see [Setting up DNS records manually](#manual-dns-setup-section).
+
+When you use automatic DNS setup, Amazon SES includes the following records in the URL:
++ The three Easy DKIM CNAME records
++ The MX and SPF records for your custom MAIL FROM domain, when you have configured one
++ A DMARC record for Easy DKIM domains, but only when no DMARC record already applies to your domain (Amazon SES never replaces an existing DMARC policy)
+
+**Note**  
+To approve the records, you must sign in at your DNS provider. Amazon SES never receives your DNS provider credentials.
+
+<a name="automatic-dns-setup"></a>
+
+**To set up DNS records automatically**
+
+1. From the **Loaded identities** table, select the domain you want to verify.
+
+1. On the **Authentication** tab of the identity details page, choose **Set up DNS records automatically** for an Easy DKIM domain. For a BYODKIM domain, choose **Set up MAIL FROM records automatically**. When Amazon SES identifies your DNS provider, the button name includes it, for example **Set up DNS records automatically with GoDaddy**. This option is also available on the page that appears right after you create the identity.
+
+1. In the new browser tab that opens, sign in to your DNS provider and approve the records.
+
+   The approval page lists the DNS records that Amazon SES adds. The record names and values are the ones that the **Authentication** tab shows for your identity.
+
+   At Cloudflare, the page titled **Authorize DNS records from Amazon SES** lists the type, name, and content of each record. Review the records, and then choose **Authorize**. The following image shows this page.  
+![Cloudflare page titled Authorize DNS records, with Cancel and Authorize buttons.](https://docs.aws.amazon.com/ses/latest/dg/images/automatic-dns-setup-cloudflare.png)
+
+   At GoDaddy, the **Domain Connect** page asks you to enable Domain Setup from Amazon SES for your domain. Choose **Connect**. The following image shows this page.  
+![GoDaddy Domain Connect page with Connect and Cancel buttons.](https://docs.aws.amazon.com/ses/latest/dg/images/automatic-dns-setup-godaddy.png)
+
+1. After you approve the records, close the provider tab and return to the console.
+
+1. For an Easy DKIM domain, confirm that your domain's **DKIM configuration** appears as **Successful** and the **Identity status** appears as **Verified**. For a BYODKIM domain, confirm that your custom MAIL FROM domain status changes to **Success**.
+
+If you manage your domain's DNS programmatically, you can obtain the same URL by calling the [CreateDnsSetupUrl](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_CreateDnsSetupUrl.html) API operation.
+
+The following table shows whether automatic DNS setup is available for a few widely used DNS providers. This list isn't exhaustive and doesn't signify endorsement.
+
+
+| DNS/Hosting provider | Automatic DNS setup | 
+| --- | --- | 
+| Route 53 | [Supported](#automatic-dns-setup-route53) | 
+| GoDaddy | [Supported](#automatic-dns-setup) | 
+| Cloudflare | [Supported](#automatic-dns-setup) | 
+| DreamHost | Currently not supported | 
+| HostGator | Currently not supported | 
+| Namecheap | Currently not supported | 
+| Names.co.uk | Currently not supported | 
+| Wix | Currently not supported | 
+
+### Setting up DNS records manually
+<a name="manual-dns-setup-section"></a>
 
 **To verify a DKIM domain identity with your DNS provider**
 
@@ -166,11 +235,11 @@ If you created a Global (replica) identity using Deterministic Easy DKIM (DEED),
 Each CNAME record's value is composed of the DKIM token followed by a hosted zone domain (for example, `{{token}}.dkim.{{us-west-2}}.amazonses.com`). The hosted zone portion varies by AWS Region and identity.  
 You can retrieve the hosted zone directly from the API response. Both the [CreateEmailIdentity](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_CreateEmailIdentity.html) and [GetEmailIdentity](https://docs.aws.amazon.com/ses/latest/APIReference-V2/API_GetEmailIdentity.html) responses include a `SigningHostedZone` field in the `DkimAttributes` object. Use this value to construct the full CNAME record value: `{{token}}.{{SigningHostedZone}}`.
 
-   1. Add the CNAME records to your domain’s DNS settings respective of your DNS host provider:
-      + **All DNS host providers** *(excluding Route 53)* – Login to your domain’s DNS or web hosting provider, and then add the CNAME records containing the values that you copied or saved previously. Different providers have different procedures for updating DNS records. See the [DNS/Hosting provider table](#dns-hosting-providing-table) following these procedures.
+   1. Add the CNAME records to your domain's DNS settings respective of your DNS host provider:
+      + **All DNS host providers** *(excluding Route 53)* – Login to your domain's DNS or web hosting provider, and then add the CNAME records containing the values that you copied or saved previously. Different providers have different procedures for updating DNS records. See the [DNS/Hosting provider table](#dns-hosting-providing-table) following these procedures.
 **Note**  
 A small number of DNS providers don't allow you to include underscores (\_) in record names. However, the underscore in the DKIM record name is required. If your DNS provider doesn't allow you to enter an underscore in the record name, contact the provider's customer support team for assistance.
-      + **Route 53 as your DNS host provider** – If you use Route 53 on the same account that you use when you send email using SES, and the domain is registered, SES automatically updates the DNS settings for your domain if you enabled SES to publish them at the time of creation. Otherwise, you can easily publish them to Route 53 with a button click after creation - see [Edit an identity using the SES console](edit-verified-domain.md). If your DNS settings don’t update automatically, or you want to add CNAME records to Route 53 that aren't on the same account you use when you send email using SES, complete the procedures in [Editing records](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-editing.html).
+      + **Route 53 as your DNS host provider** – If you use Route 53 on the same account that you use when you send email using SES, and the domain is registered, SES automatically updates the DNS settings for your domain if you enabled SES to publish them at the time of creation. Otherwise, you can easily publish them to Route 53 with a button click after creation - see [Edit an identity using the SES console](edit-verified-domain.md). If your DNS settings don't update automatically, or you want to add CNAME records to Route 53 that aren't on the same account you use when you send email using SES, complete the procedures in [Editing records](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/resource-record-sets-editing.html).
       + **If you're not sure who your DNS provider is** – Ask your system administrator for more information.
 
 ------
@@ -185,11 +254,11 @@ A small number of DNS providers don't allow you to include underscores (\_) in r
       The following image shows an example of the selector name record to publish to your DNS provider.  
 ![The DKIM section of a details page for an identity. Three fictitious CNAME records are shown.](https://docs.aws.amazon.com/ses/latest/dg/images/byodkim_records.png)
 
-   1. Login to your domain’s DNS or web hosting provider, and then add the selector name record you copied or saved previously. Different providers have different procedures for updating DNS records. See the [DNS/Hosting provider table](#dns-hosting-providing-table) following these procedures.
+   1. Login to your domain's DNS or web hosting provider, and then add the selector name record you copied or saved previously. Different providers have different procedures for updating DNS records. See the [DNS/Hosting provider table](#dns-hosting-providing-table) following these procedures.
 **Note**  
 A small number of DNS providers don't allow you to include underscores (\_) in record names. However, the underscore in the DKIM record name is required. If your DNS provider doesn't allow you to enter an underscore in the record name, contact the provider's customer support team for assistance.
 
-   1. If you haven't done so already, be sure to add the public key from your from your [self-generated public-private key pair](send-email-authentication-dkim-bring-your-own.md) to your domain's DNS or web hosting provider.
+   1. If you haven't done so already, be sure to add the public key from your [self-generated public-private key pair](send-email-authentication-dkim-bring-your-own.md) to your domain's DNS or web hosting provider.
 
       Note that in the **Publish DNS records** table, the public key record that appears in the **Value** column only displays, “p=*customerProvidedPublicKey*”, as a placeholder for the public key value you saved to your computer or supplied to your DNS provider.
 **Note**  
@@ -207,18 +276,18 @@ Example showing correct vs incorrect CNAME Record implementation:
 *Correct:* `abc123._domainkey.domain.com`
 *Incorrect:* `_abc123._domainkey.domain.com`
 
-1. It can take up to 72 hours for changes to DNS settings to propagate. As soon as Amazon SES detects all of the required DKIM records in your domain’s DNS settings, the verification process is complete. Your domain’s **DKIM configuration** appears as **Successful** and the **Identity status** appears as **Verified**.
+1. As soon as Amazon SES detects all of the required DKIM records in your domain's DNS settings, the verification process is complete. Your domain's **DKIM configuration** appears as **Successful** and the **Identity status** appears as **Verified**.
 
-1. If want to configure and verify a [custom MAIL FROM domain](mail-from.md), follow the procedures in [Configuring your custom MAIL FROM domain](mail-from.md#mail-from-set).
+1. If you want to configure and verify a [custom MAIL FROM domain](mail-from.md), follow the procedures in [Configuring your custom MAIL FROM domain](mail-from.md#mail-from-set).
 
-The following table includes links to the documentation for a few widely used DNS providers. This list isn't exhaustive and doesn't signify endorsement; likewise, if your DNS provider isn't listed, it doesn't imply you can't use the domain with Amazon SES. 
+The following table includes links to the documentation for a few widely used DNS providers. This list isn't exhaustive and doesn't signify endorsement; likewise, if your DNS provider isn't listed, it doesn't imply you can't use the domain with Amazon SES. If your provider supports automatic DNS setup, you can set up the records automatically instead of manually; for more information, see the [table of providers that support automatic DNS setup](#automatic-dns-setup-providers).
 
 
 | DNS/Hosting provider | Documentation link | 
 | --- | --- | 
-| GoDaddy | [Add a CNAME record](https://www.godaddy.com/help/add-a-cname-record-19236) (external link) | 
+| GoDaddy | Supports automatic DNS setup. For more information, see [To set up DNS records automatically](#automatic-dns-setup).<br />[Add a CNAME record](https://www.godaddy.com/help/add-a-cname-record-19236) (external link) | 
+| Cloudflare | Supports automatic DNS setup. For more information, see [To set up DNS records automatically](#automatic-dns-setup).<br />[Managing DNS records in Cloudflare](https://support.cloudflare.com/hc/en-us/articles/360019093151) (external link) | 
 | DreamHost | [How do I add custom DNS records?](https://help.dreamhost.com/hc/en-us/articles/215414867-How-do-I-add-custom-DNS-records-) (external link) | 
-| Cloudflare | [Managing DNS records in Cloudflare](https://support.cloudflare.com/hc/en-us/articles/360019093151) (external link) | 
 | HostGator | [Manage DNS Records with HostGator/eNom](https://www.hostgator.com/help/article/manage-dns-records-with-hostgatorenom) (external link) | 
 | Namecheap | [How do I add TXT/SPF/DKIM/DMARC records for my domain? ](https://www.namecheap.com/support/knowledgebase/article.aspx/317/2237/how-do-i-add-txtspfdkimdmarc-records-for-my-domain) (external link) | 
 | Names.co.uk | [Changing your domains DNS Settings](https://www.names.co.uk/support/1156-changing_your_domains_dns_settings.html) (external link) | 
@@ -227,11 +296,11 @@ The following table includes links to the documentation for a few widely used DN
 ### Troubleshooting domain verification
 <a name="troubleshooting-domain-verification"></a>
 
-If you completed the steps above, but your domain isn't verified after 72 hours, check the following:
+If you completed the preceding steps but your domain isn't verified, check the following:
 + Make sure that you entered the values for the DNS records in the correct fields. Some DNS providers refer to the **Name/host** field as **Host** or **Hostname**. In addition, some providers refer to the **Record value** field as **Points to** or **Result**.
 + Make sure that your provider didn't automatically append your domain name to the **Name/host** value that you entered in the DNS record. Some providers append the domain name without indicating that they've done so. If your provider appended your domain name to the **Name/host** value, remove the domain name from the end of the value. You can also try adding a period to the end of the value in the DNS record. This period indicates to the provider that the domain name is fully qualified.
 + The underscore character (\_) is required in the **Name/host** value of each DNS record. If your provider doesn't allow underscores in DNS record names, contact the provider's customer support department for additional assistance.
-+ The validation records that you have to add to your domain’s DNS settings are different for each AWS Region. If you want to use a domain to send email from multiple AWS Regions, you have to create and verify a separate domain identity for each of those Regions. 
++ The validation records that you have to add to your domain's DNS settings are different for each AWS Region. If you want to use a domain to send email from multiple AWS Regions, you have to create and verify a separate domain identity for each of those Regions. 
 
 ## Creating an email address identity
 <a name="verify-email-addresses-procedure"></a>

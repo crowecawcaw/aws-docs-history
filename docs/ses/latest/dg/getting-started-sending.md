@@ -132,7 +132,7 @@ Publishes a [Domain-based Message Authentication, Reporting, and Conformance (DM
 ### Optional: Publish the records with Route 53 using the AWS CLI
 <a name="getting-started-dns-route53"></a>
 
-This is a shortcut for domains that use Route 53 for DNS. SES doesn't require Route 53; with any other provider, add the records from the table by hand. Set `ZONE_ID` to your hosted zone ID and run these commands. Each record is created with `CREATE`, so an existing record is never overwritten; that command fails instead.
+This is a shortcut for domains that use Route 53 for DNS. SES doesn't require Route 53; with any other provider, add the records from the table manually. Set `ZONE_ID` to your hosted zone ID and run these commands. Each record is created with `CREATE`, so an existing record is never overwritten; that command fails instead.
 
 ```bash
 export ZONE_ID="<YOUR_HOSTED_ZONE_ID>"   # from: aws route53 list-hosted-zones-by-name --dns-name "$DOMAIN"
@@ -256,7 +256,7 @@ Shows how your mail performs with each mailbox provider and recommends fixes. Th
 ## Step 5: Check that setup is complete
 <a name="getting-started-verify"></a>
 
-SES looks for your DNS records on its own. It usually finds them within a few minutes, and it keeps checking for up to 72 hours.
+SES looks for your DNS records on its own. It usually finds them within a few minutes. If it doesn't find them within 72 hours, the domain's status changes to Failed.
 
 ------
 #### [ AWS CLI ]
@@ -504,6 +504,7 @@ aws sesv2 put-account-vdm-attributes --vdm-attributes VdmEnabled=DISABLED
 
 ## Next steps
 <a name="getting-started-next-steps"></a>
++ Send transactional email from your application, and act on bounces and complaints: [Sending and monitoring transactional emails](getting-started-transactional.md).
 + Send from your application: [Sending email through Amazon SES using an AWS SDK](send-an-email-using-sdk-programmatically.md) or [Using SMTP to send email](send-email-smtp.md).
 + Get bounce, complaint, and delivery events: [Step 2: Add an event destination](event-publishing-add-event-destination.md).
 + Raise your sending quota: [Managing your Amazon SES sending limits](request-production-access.md#manage-sending-quotas).
