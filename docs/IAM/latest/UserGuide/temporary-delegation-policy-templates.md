@@ -274,7 +274,7 @@ When ENABLE\_S3\_WRITE is set to "True", the conditional statement is included. 
 ## Additional Examples
 <a name="temporary-delegation-additional-examples"></a>
 
-The following examples demonstrate common patterns for using policy templates in temporary delegation. They focus on creating IAM roles with permission boundaries for long-term access and show different strategies for scoping permissions to specific resources. These examples illustrate how to balance flexibility with security by using techniques such as ARN prefixes, resource tagging, and permission boundary updates.
+The following examples demonstrate common patterns for using policy templates in temporary delegation. They focus on creating IAM roles with permission boundaries for long-term access and show different strategies for scoping permissions to specific resources. These examples illustrate how to balance flexibility with security by using techniques such as ARN prefixes and resource tagging.
 
 ### Example 1: Granting Long-Term Access to Specific Resources
 <a name="temporary-delegation-example-1"></a>
@@ -320,7 +320,6 @@ The following policy template is submitted for temporary access permissions:
             "Effect": "Allow",
             "Action": [
                 "iam:CreateRole",
-                "iam:PutRolePermissionsBoundary",
                 "iam:PutRolePolicy"
             ],
             "Resource": "arn:aws:iam::@{AccountId}:role/partner.com/SQSAccessor",
@@ -412,7 +411,6 @@ Policy template to tag pre-existing queues and create the role:
             "Effect": "Allow",
             "Action": [
                 "iam:CreateRole",
-                "iam:PutRolePermissionsBoundary",
                 "iam:PutRolePolicy"
             ],
             "Resource": "arn:aws:iam::@{AccountId}:role/partner.com/SQSAccessor",
@@ -427,54 +425,3 @@ Policy template to tag pre-existing queues and create the role:
 ```
 
 This approach allows customers to explicitly confirm which specific resources can be accessed long-term.
-
-### Example 4: Updating the Permission Boundary
-<a name="temporary-delegation-example-4"></a>
-
-To update a permission boundary, register a new version with a new date suffix and request permission to replace it.
-
-Updated permission boundary with additional permission:
-
-```json
-{
-    "Effect": "Allow",
-    "Action": [
-        "sqs:DeleteMessage",
-        "sqs:PurgeQueue",
-        "sqs:ReceiveMessage",
-        "sqs:SendMessage"
-    ],
-    "Resource": "arn:aws:sqs:*:*:*",
-    "Condition": {
-        "StringEquals": {
-            "aws:ResourceAccount": "${aws:PrincipalAccount}"
-        }
-    }
-}
-```
-
-As the second version, this policy has the ARN: arn:aws:iam::partner:policy/permissions-boundary/partner.com/SQSAccessorBoundary\_2025\_01\_20
-
-Policy template to update the permission boundary on the existing role:
-
-```json
-{
-    "Version": "2012-10-17",		 	 	 
-    "Statement": [
-        {
-            "Effect": "Allow",
-            "Action": [
-                "iam:PutRolePermissionsBoundary"
-            ],
-            "Resource": "arn:aws:iam::@{AccountId}:role/partner.com/SQSAccessor",
-            "Condition": {
-                "StringEquals": {
-                    "iam:PermissionsBoundary": "arn:aws:iam::partner:policy/permissions-boundary/partner.com/SQSAccessorBoundary_2025_01_20"
-                }
-            }
-        }
-    ]
-}
-```
-
-Customers must approve this delegation request to update the permission boundary on the existing role.

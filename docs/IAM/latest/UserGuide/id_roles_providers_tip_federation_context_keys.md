@@ -20,15 +20,16 @@ TIP context can contain core origin identity, optional identity provider runtime
 | Context category | Keys or namespace | What it represents | 
 | --- | --- | --- | 
 | Core origin identity | `aws:OriginIdentity/*` | The end user that originated the workflow, the authenticating identity provider, the AWS account that owns the IAM identity provider, the AWS organization that contains that account when applicable, and the optional Subject type | 
+| Initial session context | `aws:OriginIdentity/InitialAWSSessionIssueTime`<br />`aws:OriginIdentity/InitialAWSSessionAge` | When the initial IAM federation session was issued and how old that session is when a request is evaluated | 
 | Identity provider runtime claims | `aws:TransactionContext/IdentityProvider/*` | Additional session-specific values that the identity provider supplies from sources selected by the customer | 
 | Directory context | `aws:IdentityCenterInstanceArn` and `aws:IdentityStoreArn` | References to the IAM Identity Center instance and identity store that supported AWS services use to resolve the Subject's group membership | 
 
 Values enter TIP context in three ways:
 + **Identity-provider-supplied values:** The customer selects a SAML assertion field or OIDC token claim. The identity provider supplies its value during federation. AWS STS validates the SAML assertion or OIDC token before attaching the selected value. This applies to Subject, mapped Subject type, and runtime claims.
 + **Customer-configured values and associations:** The customer can configure a fixed Subject type or associate an IAM Identity Center instance with the IAM identity provider.
-+ **AWS-derived values:** AWS derives Issuer and the identity provider account from the configured IAM identity provider used for federation. When that account belongs to an AWS organization, AWS derives the identity provider organization ID. AWS derives the identity store ARN from the associated IAM Identity Center instance.
++ **AWS-derived values:** AWS derives Issuer and the identity provider account from the configured IAM identity provider used for federation. When that account belongs to an AWS organization, AWS derives the identity provider organization ID. AWS derives the identity store ARN from the associated IAM Identity Center instance. On the IAM federation path, AWS STS records `aws:OriginIdentity/InitialAWSSessionIssueTime` when it creates the initial TIP session. AWS derives `aws:OriginIdentity/InitialAWSSessionAge` for policy evaluation on requests made with a session that carries this issue time.
 
-Every IAM federation session with TIP context contains Subject, Issuer, the federated provider ARN, and the identity provider account. Subject type and runtime claims are optional. The identity provider organization ID is present only when the identity provider account belongs to an AWS organization. Directory context is included only when group-based access is configured.
+Every IAM federation session with TIP context contains Subject, Issuer, the federated provider ARN, the identity provider account, and `aws:OriginIdentity/InitialAWSSessionIssueTime`. Subject type and runtime claims are optional. The identity provider organization ID is present only when the identity provider account belongs to an AWS organization. Directory context is included only when group-based access is configured. AWS derives `aws:OriginIdentity/InitialAWSSessionAge` for requests made with a session that carries the initial session issue time.
 
 **Preview release**  
 Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
@@ -58,6 +59,23 @@ The following table lists each core origin identity key, when it appears, what i
 The selected Subject source must be present. Choose a source that is stable and unique within the identity provider. The value must meet the [source-value requirements](#id_roles_providers_tip_federation_context_keys_meet_source_value_requirements). For source-selection guidance, see [Configure TIP for a SAML provider](id_roles_providers_tip_federation_configure_saml.md) or [Configure TIP for an OIDC provider](id_roles_providers_tip_federation_configure_oidc.md).
 
 If you do not configure Subject type, AWS STS does not attach `aws:OriginIdentity/SubjectType`.
+
+## Evaluate the age of the initial IAM federation session
+<a name="id_roles_providers_tip_federation_context_keys_evaluate_initial_session_age"></a>
+
+These keys are available only for TIP context established through IAM federation. They remain available when that IAM federation context propagates through supported role assumptions. TIP context established directly through IAM Identity Center or IAM Roles Anywhere, and agent and workload identity sessions, do not include this key pair. `aws:OriginIdentity/InitialAWSSessionIssueTime` identifies when the initial IAM federation session was issued. `aws:OriginIdentity/InitialAWSSessionAge` identifies how old that initial session is when a request is evaluated. These are AWS-derived system keys. Customers do not configure them as runtime-claim mappings.
+
+The following table shows when each key is present, what it represents, and how AWS produces the value.
+
+
+| Context key | Presence | What it represents | Value source and behavior | 
+| --- | --- | --- | --- | 
+| `aws:OriginIdentity/InitialAWSSessionIssueTime` | Every IAM federation session with TIP context | When AWS STS created the initial TIP session | AWS STS records the value as whole epoch seconds during initial federation. AWS STS carries the value unchanged when TIP context propagates through supported role assumptions within the [TIP propagation boundary](id_roles_providers_tip.md#id_roles_providers_tip_propagation). | 
+| `aws:OriginIdentity/InitialAWSSessionAge` | Requests made with a session that carries `aws:OriginIdentity/InitialAWSSessionIssueTime`, including role chaining from that session. Absent when AWS STS evaluates the role trust policy for the initial `AssumeRoleWithSAML` or `AssumeRoleWithWebIdentity` request, and when an AWS service assumes a role with an extracted context assertion. | The number of seconds since the initial TIP session was issued | AWS derives the value for each of those requests. The value is not stored in the role session or propagated to another role session. | 
+
+Within the [TIP propagation boundary](id_roles_providers_tip.md#id_roles_providers_tip_propagation), the issue time does not reset when the session assumes another role. AWS STS propagates the original `aws:OriginIdentity/InitialAWSSessionIssueTime` value, and AWS derives a new `aws:OriginIdentity/InitialAWSSessionAge` value for each request made with the resulting session. Outside the boundary, AWS STS does not propagate the TIP context, so neither key is available from that context.
+
+Use date [condition operators](reference_policies_elements_condition_operators.md) with `aws:OriginIdentity/InitialAWSSessionIssueTime`. Use numeric condition operators with `aws:OriginIdentity/InitialAWSSessionAge`. A positive date or numeric condition does not match a request that omits the tested key. A `Deny` statement that uses a negated operator can also match a request that omits the key. Add a `Null` condition with the value `false` when the `Deny` should apply only to requests that contain the key.
 
 ## Map identity provider runtime claims
 <a name="id_roles_providers_tip_federation_context_keys_map_identity_provider_runtime_claims"></a>
@@ -151,7 +169,7 @@ The following examples distinguish the identity provider input, customer configu
 
 **Customer configuration.** The customer selects `sub` as the Subject, configures the fixed Subject type `workload`, and maps `environment` to the target-key suffix `environment`.
 
-**AWS-derived context.** AWS derives the Issuer, federated provider ARN, identity provider account, and identity provider organization ID from the configured OIDC provider and its owning account. The customer does not configure these values as runtime-claim mappings.
+**AWS-derived context.** AWS derives the Issuer, federated provider ARN, identity provider account, and identity provider organization ID from the configured OIDC provider and its owning account. The customer does not configure these values as runtime-claim mappings. AWS STS also records the initial AWS session issue time.
 
 **Resulting TIP context.** AWS STS attaches:
 
@@ -162,6 +180,7 @@ aws:OriginIdentity/FederatedProviderArn = "arn:aws:iam::111122223333:oidc-provid
 aws:OriginIdentity/IdentityProviderAccount = "111122223333"
 aws:OriginIdentity/IdentityProviderOrgID = "o-a1b2c3d4e5"
 aws:OriginIdentity/SubjectType = "workload"
+aws:OriginIdentity/InitialAWSSessionIssueTime = "1790000000"
 aws:TransactionContext/IdentityProvider/environment = "production"
 ```
 
@@ -172,7 +191,7 @@ aws:TransactionContext/IdentityProvider/environment = "production"
 
 **Customer configuration.** The customer selects `Subject/NameID` as the Subject, configures the fixed Subject type `user`, and maps the `department` attribute to the target-key suffix `department`.
 
-**AWS-derived context.** AWS derives the Issuer as the lowercase hexadecimal SHA-384 hash of the DER-encoded public key that it used to verify the assertion's signature. The value identifies the signing key, not the assertion's `<Issuer>` entity ID. AWS also derives the federated provider ARN and identity provider account from the configured SAML provider. The example account belongs to an AWS organization, so AWS derives the identity provider organization ID.
+**AWS-derived context.** AWS derives the Issuer as the lowercase hexadecimal SHA-384 hash of the DER-encoded public key that it used to verify the assertion's signature. The value identifies the signing key, not the assertion's `<Issuer>` entity ID. AWS also derives the federated provider ARN and identity provider account from the configured SAML provider. The example account belongs to an AWS organization, so AWS derives the identity provider organization ID. AWS STS also records the initial AWS session issue time.
 
 **Resulting TIP context.** AWS STS attaches:
 
@@ -183,8 +202,11 @@ aws:OriginIdentity/FederatedProviderArn = "arn:aws:iam::111122223333:saml-provid
 aws:OriginIdentity/IdentityProviderAccount = "111122223333"
 aws:OriginIdentity/IdentityProviderOrgID = "o-a1b2c3d4e5"
 aws:OriginIdentity/SubjectType = "user"
+aws:OriginIdentity/InitialAWSSessionIssueTime = "1790000000"
 aws:TransactionContext/IdentityProvider/department = "Finance"
 ```
+
+The examples do not show `aws:OriginIdentity/InitialAWSSessionAge` because AWS derives that key for requests made with the resulting session rather than storing it in TIP context.
 
 ## Preserve TIP context across the workflow
 <a name="id_roles_providers_tip_federation_context_keys_preserve_tip_context_across_the_workflow"></a>
@@ -192,6 +214,8 @@ aws:TransactionContext/IdentityProvider/department = "Finance"
 The following scenarios show when TIP context persists as a workflow uses additional IAM roles:
 + **A federated session directly assumes another role.** An end user federates into Role A with TIP context and then uses that session to assume Role B. AWS STS first applies the [TIP propagation boundary](id_roles_providers_tip.md#id_roles_providers_tip_propagation). If Role B is within the boundary, AWS STS carries TIP context into the new role session without requiring a customer-authored Allow for `sts:SetContext`. An applicable explicit Deny for `sts:AssumeRole` or `sts:SetContext` causes the complete request to fail. If Role B is outside the boundary, AWS STS does not carry TIP context into the new session. The role assumption can still succeed if `sts:AssumeRole` is otherwise authorized.
 + **An AWS service assumes an IAM service role.** An end user calls a supported AWS service with a TIP session. When the AWS service uses its own credentials to assume an [IAM service role](id_roles_create_for-service.md) for that workflow, AWS STS applies the [same TIP propagation boundary](id_roles_providers_tip.md#id_roles_providers_tip_propagation). Within the boundary, AWS STS reattaches the caller's TIP context to the service role credentials. Outside the boundary, the role assumption can still succeed, but the service role credentials do not contain TIP context.
+
+When TIP context that originated through IAM federation propagates within the [TIP propagation boundary](id_roles_providers_tip.md#id_roles_providers_tip_propagation), AWS STS carries `aws:OriginIdentity/InitialAWSSessionIssueTime` unchanged. AWS STS does not carry `aws:OriginIdentity/InitialAWSSessionAge`. AWS derives an updated age for each request made with the resulting session.
 
 TIP context has these properties:
 + **Attached after validation:** AWS STS attaches identity-provider values only after validating the SAML assertion or OIDC token.

@@ -26,7 +26,7 @@ To compare your condition against a request context with multiple key values, yo
 
 | Properties of the principal | Properties of a role session | Properties of the network | Properties of the resource | Properties of the request | Properties of an agent or workload identity | 
 | --- | --- | --- | --- | --- | --- | 
-| `aws:PrincipalArn`<br />`aws:PrincipalAccount`<br />`aws:PrincipalOrgPaths`<br />`aws:PrincipalOrgID`<br />`aws:PrincipalTag/*tag-key*`<br />`aws:PrincipalIsAWSService`<br />`aws:PrincipalServiceName`<br />`aws:PrincipalServiceNamesList`<br />`aws:PrincipalType`<br />`aws:userid`<br />`aws:username` | `aws:AssumedRoot`<br />`aws:FederatedProvider`<br />`aws:CrossPartitionSourceRegion`<br />`aws:TokenIssueTime`<br />`aws:SignInSessionArn`<br />`aws:MultiFactorAuthAge`<br />`aws:MultiFactorAuthPresent`<br />`aws:ChatbotSourceArn`<br />`aws:Ec2InstanceSourceVpc`<br />`aws:Ec2InstanceSourcePrivateIPv4`<br />`aws:SourceIdentity`<br />`aws:ViaCustomerDomain`<br />`ec2:RoleDelivery`<br />`ec2:SourceInstanceArn`<br />`glue:RoleAssumedBy`<br />`glue:CredentialIssuingService`<br />`codebuild:BuildArn`<br />`codebuild:ProjectArn`<br />`lambda:SourceFunctionArn`<br />`ssm:SourceInstanceArn`<br />`identitystore:UserId` | `aws:SourceIp`<br />`aws:SourceVpc`<br />`aws:SourceVpcArn`<br />`aws:SourceVpce`<br />`aws:VpceAccount`<br />`aws:VpceOrgID`<br />`aws:VpceOrgPaths`<br />`aws:VpcSourceIp` | `aws:ResourceAccount`<br />`aws:ResourceOrgID`<br />`aws:ResourceOrgPaths`<br />`aws:ResourceTag/*tag-key*` | `aws:CalledVia`<br />`aws:CalledViaFirst`<br />`aws:CalledViaLast`<br />`aws:CalledViaAWSMCP`<br />`aws:ViaAWSService`<br />`aws:ViaAWSMCPService`<br />`aws:CurrentTime`<br />`aws:EpochTime`<br />`aws:referer`<br />`aws:RequestedRegion`<br />`aws:RequestTag/*tag-key*`<br />`aws:TagKeys`<br />`aws:SecureTransport`<br />`aws:SourceAccount`<br />`aws:SourceArn`<br />`aws:SourceOrgID`<br />`aws:SourceOrgPaths`<br />`aws:UserAgent`<br />`aws:IsMcpServiceAction` | `aws:OriginIdentity/Subject`<br />`aws:OriginIdentity/SubjectType`<br />`aws:OriginIdentity/Issuer`<br />`aws:OriginIdentity/WorkloadIdentityTemplateArn`<br />`aws:OriginIdentity/IssuedFor`<br />`aws:OriginIdentity/IdentityProviderAccount`<br />`aws:OriginIdentity/IdentityProviderOrgID`<br />`aws:WorkloadAttestation/<tier>/<provider>/<key>` | 
+| `aws:PrincipalArn`<br />`aws:PrincipalAccount`<br />`aws:PrincipalOrgPaths`<br />`aws:PrincipalOrgID`<br />`aws:PrincipalTag/*tag-key*`<br />`aws:PrincipalIsAWSService`<br />`aws:PrincipalServiceName`<br />`aws:PrincipalServiceNamesList`<br />`aws:PrincipalType`<br />`aws:userid`<br />`aws:username` | `aws:AssumedRoot`<br />`aws:FederatedProvider`<br />`aws:CrossPartitionSourceRegion`<br />`aws:TokenIssueTime`<br />`aws:SignInSessionArn`<br />`aws:MultiFactorAuthAge`<br />`aws:MultiFactorAuthPresent`<br />`aws:ChatbotSourceArn`<br />`aws:Ec2InstanceSourceVpc`<br />`aws:Ec2InstanceSourcePrivateIPv4`<br />`aws:SourceIdentity`<br />`aws:ViaCustomerDomain`<br />`aws:CodaOperatorEntity`<br />`aws:CodaOperatorDepartment`<br />`aws:CodaOperatorTeam`<br />`aws:CodaDelegationArn`<br />`aws:CodaOperator`<br />`ec2:RoleDelivery`<br />`ec2:SourceInstanceArn`<br />`glue:RoleAssumedBy`<br />`glue:CredentialIssuingService`<br />`codebuild:BuildArn`<br />`codebuild:ProjectArn`<br />`lambda:SourceFunctionArn`<br />`ssm:SourceInstanceArn`<br />`identitystore:UserId` | `aws:SourceIp`<br />`aws:SourceVpc`<br />`aws:SourceVpcArn`<br />`aws:SourceVpce`<br />`aws:VpceAccount`<br />`aws:VpceOrgID`<br />`aws:VpceOrgPaths`<br />`aws:VpcSourceIp` | `aws:ResourceAccount`<br />`aws:ResourceOrgID`<br />`aws:ResourceOrgPaths`<br />`aws:ResourceTag/*tag-key*` | `aws:CalledVia`<br />`aws:CalledViaFirst`<br />`aws:CalledViaLast`<br />`aws:CalledViaAWSMCP`<br />`aws:ViaAWSService`<br />`aws:ViaAWSMCPService`<br />`aws:CurrentTime`<br />`aws:EpochTime`<br />`aws:referer`<br />`aws:RequestedRegion`<br />`aws:RequestTag/*tag-key*`<br />`aws:TagKeys`<br />`aws:SecureTransport`<br />`aws:SourceAccount`<br />`aws:SourceArn`<br />`aws:SourceOrgID`<br />`aws:SourceOrgPaths`<br />`aws:UserAgent`<br />`aws:IsMcpServiceAction` | `aws:OriginIdentity/Subject`<br />`aws:OriginIdentity/SubjectType`<br />`aws:OriginIdentity/Issuer`<br />`aws:OriginIdentity/WorkloadIdentityTemplateArn`<br />`aws:OriginIdentity/IssuedFor`<br />`aws:OriginIdentity/IdentityProviderAccount`<br />`aws:OriginIdentity/IdentityProviderOrgID`<br />`aws:WorkloadAttestation/<tier>/<provider>/<key>` | 
 
 ## Sensitive condition keys
 <a name="condition-keys-sensitive"></a>
@@ -814,6 +814,46 @@ The following role trust policy for `CriticalRole` in account `111122223333` con
 ------
 
 To learn more about using source identity information, see [Monitor and control actions taken with assumed roles](id_credentials_temp_control-access_monitor.md).
+
+### aws:CodaOperatorEntity
+<a name="condition-keys-codaoperatorentity"></a>
+
+Use this key to compare the entity or company name of the AWS IAM Cross Organization Delegation and Access (CODA) service provider operator who obtained the session with the entity that you specify in the policy. The value comes from the service provider and is not an identity that AWS has verified.
++ **Availability** – This key is included in the request context for every session obtained by redeeming a CODA context assertion.
++ **Data type** – [String](reference_policies_elements_condition_operators.md#Conditions_String)
++ **Value type** – Single-valued
+
+### aws:CodaOperatorDepartment
+<a name="condition-keys-codaoperatordepartment"></a>
+
+Use this key to compare the department of the CODA service provider operator who obtained the session with the department that you specify in the policy. The value comes from the service provider and is not an identity that AWS has verified.
++ **Availability** – This key is included in the request context only if the service provider has mapped this attribute. Sessions obtained without it do not include this key.
++ **Data type** – [String](reference_policies_elements_condition_operators.md#Conditions_String)
++ **Value type** – Single-valued
+
+### aws:CodaOperatorTeam
+<a name="condition-keys-codaoperatorteam"></a>
+
+Use this key to compare the team of the CODA service provider operator who obtained the session with the team that you specify in the policy. The value comes from the service provider and is not an identity that AWS has verified.
++ **Availability** – This key is included in the request context only if the service provider has mapped this attribute. Sessions obtained without it do not include this key.
++ **Data type** – [String](reference_policies_elements_condition_operators.md#Conditions_String)
++ **Value type** – Single-valued
+
+### aws:CodaDelegationArn
+<a name="condition-keys-codadelegationarn"></a>
+
+Use this key to compare the ARN of the CODA delegation that authorized the session with the ARN that you specify in the policy.
++ **Availability** – This key is included in the request context for every session obtained by redeeming a CODA context assertion.
++ **Data type** – [ARN](reference_policies_elements_condition_operators.md#Conditions_ARN)
++ **Value type** – Single-valued
+
+### aws:CodaOperator
+<a name="condition-keys-codaoperator"></a>
+
+Use this key to compare the identifier of the CODA service provider operator who obtained the session with the identifier that you specify in the policy. The value comes from the service provider and is not an identity that AWS has verified.
++ **Availability** – This key is included in the request context for every session obtained by redeeming a CODA context assertion.
++ **Data type** – [String](reference_policies_elements_condition_operators.md#Conditions_String)
++ **Value type** – Single-valued
 
 ### ec2:RoleDelivery
 <a name="condition-keys-ec2-role-delivery"></a>

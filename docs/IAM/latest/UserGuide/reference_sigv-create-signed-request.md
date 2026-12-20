@@ -114,7 +114,7 @@ To create a canonical request, concatenate the following strings, separated by n
   ```
 
   If the URI does not include a `?`, there is no query string in the request, and you set the canonical query string to an empty string (`""`). You will still need to include the newline character (`"\n"`).
-+ {{CanonicalHeaders}} – A list of request headers with their values. Individual header name and value pairs are separated by the newline character (`"\n"`). The following is an example of a CanonicalHeader:
++ {{CanonicalHeaders}} – A list of request headers with their values. Each header name and value pair is followed by the newline character (`"\n"`), including the last pair, so the `CanonicalHeaders` string ends with a newline. The canonical request template then adds a further newline before `SignedHeaders`. The following is an example of a CanonicalHeader:
 
   ```
   Lowercase({{<HeaderName1>}})+":"+Trim({{<value>}})+"\n"
@@ -205,7 +205,7 @@ To create a string to sign, concatenate the following strings, separated by newl
   + SigV4a – Use `AWS4-ECDSA-P256-SHA256` to specify the `ECDSA-P256-SHA-256` hash algorithm. 
 + {{RequestDateTime}} – The date and time used in the credential scope. This value is the current UTC time in ISO 8601 format (for example, `20130524T000000Z`).
 + {{CredentialScope}} – The credential scope, which restricts the resulting signature to the specified Region and service.
-  + SigV4 – Credentials include your access key ID, the date in `YYYYMMDD` format, the Region code, the service code, and the `aws4_request` termination string, separated by slashes (/). The Region code, service code, and termination string must use lowercase characters. The string has the following format: `YYYYMMDD/region/service/aws4_request`.
+  + SigV4 – The credential scope includes the date in `YYYYMMDD` format, the Region code, the service code, and the `aws4_request` termination string, separated by slashes (/). The Region code, service code, and termination string must use lowercase characters. The string has the following format: `YYYYMMDD/region/service/aws4_request`. Do not include your access key ID in the credential scope when you create the string to sign. The access key ID is added only in the `Credential` value when you add the signature to the request.
   + SigV4a – Credentials include the date in `YYYYMMDD` format, the service name, and the `aws4_request` termination string, separated by slashes (/). Note that credential scope does not include the region as the region is covered in a separate header `X-Amz-Region-Set`. The string has the following format: `YYYYMMDD/service/aws4_request`.
 + {{HashedCanonicalRequest}} – The hash of the canonical request, calculated in the previous step.
 

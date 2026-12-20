@@ -11,6 +11,8 @@
 
  To inspect the policy document that AWS evaluated at the time of the denial, call `GetRequestAuthorizationPolicy` with the same authorization ID and a [policy identifier](#access-troubleshooter-policy-uri) returned by `GetRequestAuthorizationDetails`. The returned document can differ from the policy you created. For more information about how the returned policy relates to your policy, see [How the returned policy relates to your policy](#access-troubleshooter-optimized-policy). 
 
+ Before you update a policy, you can [test a policy replacement](#access-troubleshooter-test-policy) with `TestRequestAuthorizationPolicies`. 
+
  The following example shows an access denied error message that includes a link to Access Troubleshooter in the [AWS Management Console](https://console.aws.amazon.com/) and an authorization ID: 
 
 ```
@@ -66,6 +68,8 @@ or call the GetRequestAuthorizationDetails API with the following authorization 
 
 1.  To inspect a policy document at the time of the denial, call `GetRequestAuthorizationPolicy`. See [Retrieve a policy evaluated for the denied request](#access-troubleshooter-retrieve-policy). 
 
+1.  Before you update a policy, you can test a policy replacement with `TestRequestAuthorizationPolicies`. See [Test a policy replacement](#access-troubleshooter-test-policy). 
+
 1.  Update the identified policies to resolve the access issue. For more information, see [Edit IAM policies](access_policies_manage-edit.md). 
 
 ### Retrieve a policy evaluated for the denied request
@@ -114,6 +118,71 @@ aws iam-toolbox get-request-authorization-policy \
 
  A placeholder statement doesn't mean that your policy is empty. Don't conclude from an optimized document that a statement is missing from your policy, and don't use the returned document as the new version of the policy. To see the complete policy, use its source or its current version. 
 
+### Test a policy replacement
+<a name="access-troubleshooter-test-policy"></a>
+
+ Before you update a policy, you can use [`TestRequestAuthorizationPolicies`](https://docs.aws.amazon.com/iam-toolbox/latest/APIReference/API_TestRequestAuthorizationPolicies.html) to test a replacement. AWS evaluates the denied request again with the replacement policy documents you supply. For the other policies, AWS uses the documents it recorded when it first evaluated the request. The test doesn't update policies, change the recorded request, or retry the original API request. 
+
+ To use `TestRequestAuthorizationPolicies`, find the policies you want to replace in the `policies` list returned by `GetRequestAuthorizationDetails`. For each one, add an entry to `policyOverrides`. Set `policyUri` to the policy's `uri` and `policyDocument` to the JSON document for the replacement policy. Then call `TestRequestAuthorizationPolicies` with the overrides and the same authorization ID you used for the details request and any calls to `GetRequestAuthorizationPolicy`. 
+
+ The following AWS CLI example reads those inputs from a JSON file named `test-request.json`. The policy URI identifies the SCP that denied `iam:CreateInstanceProfile`. The replacement narrows that deny so it doesn't apply to `janedoe`. 
+
+```json
+{
+    "authorizationId": "a0b1c2d3e4f5g6h7i8j9k0l1m",
+    "policyOverrides": [
+        {
+            "policyUri": "arn:aws:organizations::111111111111:policy/o-exampleorgid/service_control_policy/p-examplepolicyid111",
+            "policyDocument": {
+                "Version": "2012-10-17",
+                "Statement": [
+                    {
+                        "Sid": "DenyCreateInstanceProfileExceptJaneDoe",
+                        "Effect": "Deny",
+                        "Action": "iam:CreateInstanceProfile",
+                        "Resource": "*",
+                        "Condition": {
+                            "ArnNotEquals": {
+                                "aws:PrincipalArn": "arn:aws:iam::000111222333:user/janedoe"
+                            }
+                        }
+                    }
+                ]
+            }
+        }
+    ]
+}
+```
+
+ The following AWS CLI command tests the replacement in `us-east-1`, where the example denial occurred. For your own request, use the AWS Region where you received the access denied error. 
+
+```bash
+aws iam-toolbox test-request-authorization-policies \
+    --region us-east-1 \
+    --cli-input-json file://test-request.json
+```
+
+ The response includes the request context and the evaluations that the service produces with the replacement. In this example, the replacement allows the captured request: 
+
+```json
+{
+    "evaluations": [
+        {
+            "action": "iam:CreateInstanceProfile",
+            "context": {},
+            "evaluatedEffect": "ALLOW",
+            "resource": "arn:aws:iam::000111222333:instance-profile/my-instance-profile"
+        }
+    ],
+    "requestContext": {
+        "aws:PrincipalAccount": "000111222333",
+        "aws:PrincipalARN": "arn:aws:iam::000111222333:user/janedoe"
+    }
+}
+```
+
+ The `ALLOW` result shows that the replacement resolves the captured denial. Update the real policy as appropriate, and then retry the original request. 
+
 ## How checks work
 <a name="access-troubleshooter-policy-checks"></a>
 
@@ -153,7 +222,7 @@ aws iam-toolbox get-request-authorization-policy \
 ## Resolve a not-found response
 <a name="access-troubleshooter-not-found"></a>
 
- `GetRequestAuthorizationDetails` and `GetRequestAuthorizationPolicy` return the same `ResourceNotFoundException` in each of the following cases. For security reasons, the response doesn't indicate which case applies. 
+ `GetRequestAuthorizationDetails`, `GetRequestAuthorizationPolicy`, and `TestRequestAuthorizationPolicies` return the same `ResourceNotFoundException` in each of the following cases. For security reasons, the response doesn't indicate which case applies. 
 + AWS hasn't finished recording the authorization details yet.
 + You called the API in a different AWS Region from the one where the denial occurred.
 + The authorization ID is incorrect.
@@ -187,9 +256,9 @@ aws iam-toolbox get-request-authorization-policy \
 ## Additional considerations
 <a name="access-troubleshooter-considerations"></a>
 
- **Required permissions.** To call `GetRequestAuthorizationDetails`, you must have permissions for the `iam:GetRequestAuthorizationDetails` action. To retrieve a policy document with `GetRequestAuthorizationPolicy`, you must have permissions for the `iam:GetRequestAuthorizationPolicy` action. 
+ **Required permissions.** To call `GetRequestAuthorizationDetails`, you must have permissions for the `iam:GetRequestAuthorizationDetails` action. To retrieve a policy document with `GetRequestAuthorizationPolicy`, you must have permissions for the `iam:GetRequestAuthorizationPolicy` action. To test policy replacements with `TestRequestAuthorizationPolicies`, you must have permissions for the `iam:TestRequestAuthorizationPolicies` action. 
 
- **Who can retrieve policy documents.** When AWS records a denied request, it records the caller's AWS account and organization, if any. If an organization was recorded, you must call `GetRequestAuthorizationPolicy` from an account in that organization. Otherwise, you must call it from the recorded account. 
+ **Who can retrieve and test policy documents.** When AWS records a denied request, it records the caller's AWS account and organization, if any. If an organization was recorded, you must call `GetRequestAuthorizationPolicy` or `TestRequestAuthorizationPolicies` from an account in that organization. Otherwise, you must call the operation from the recorded account. 
 
  **Access to recorded SCPs and RCPs.** `GetRequestAuthorizationPolicy` returns every policy type evaluated for the request, including SCPs and RCPs. A principal in a member account who has permissions for `iam:GetRequestAuthorizationPolicy` can retrieve the recorded SCPs and RCPs, even without permissions to call `organizations:DescribePolicy`. The recorded documents include the full policy content, such as role names and other values in conditions. You can't allow retrieval of some policy types and deny others. To limit who can read recorded SCPs and RCPs, limit who has permissions for `iam:GetRequestAuthorizationPolicy`, for example with an SCP that denies the action. 
 
@@ -199,7 +268,7 @@ aws iam-toolbox get-request-authorization-policy \
 
  Details owned by another organization, such as that organization's policies or context key values, are not returned. 
 
- **Regional APIs.** `GetRequestAuthorizationDetails` and `GetRequestAuthorizationPolicy` are regional APIs. You must call them in the same AWS Region where you received the access denied error. 
+ **Regional APIs.** `GetRequestAuthorizationDetails`, `GetRequestAuthorizationPolicy`, and `TestRequestAuthorizationPolicies` are regional APIs. You must call them in the same AWS Region where you received the access denied error. 
 
  If you get an access denied error from a service or AWS Region that does not yet include an authorization ID, see [Troubleshoot access denied error messages](troubleshoot_access-denied.md). 
 

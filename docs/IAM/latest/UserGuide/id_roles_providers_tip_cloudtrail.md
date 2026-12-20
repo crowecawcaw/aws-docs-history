@@ -43,6 +43,13 @@ When AWS STS drops TIP context, the target account's CloudTrail event for the su
 
 Although AWS STS drops TIP context from the new role session, the target-account CloudTrail event records the TIP context that AWS STS evaluated for the `AssumeRole` request. The event includes `userIdentity.onBehalfOf` and any evaluated `userIdentity.transactionContext` values. Requests made with the new role session do not record the dropped TIP context. For an example, see [Cross-boundary role assumption](#id_roles_providers_tip_cloudtrail-cross-boundary-role-assumption).
 
+### Identify the background job for a role assumption
+<a name="id_roles_providers_tip_cloudtrail-identify-the-background-job"></a>
+
+When a supported AWS service uses a context assertion that is bound to a background job to assume a role, the CloudTrail event for the successful `AssumeRole` request includes `additionalEventData.backgroundJobResource`. The value is the job resource that AWS STS evaluated as `aws:BackgroundJobResource` during the request. The field is absent when the context assertion has no background-job binding. It is also absent when AWS STS drops the assertion's TIP context at the [TIP propagation boundary](id_roles_providers_tip.md#id_roles_providers_tip_propagation).
+
+AWS STS does not add `aws:BackgroundJobResource` to the resulting role session. Events for requests made with the resulting credentials do not include the job resource. For more information, see [Control background role sessions](id_roles_providers_tip.md#id_roles_providers_tip_background).
+
 ## Understand logging by request path
 <a name="id_roles_providers_tip_cloudtrail-understand-logging-by-request-path"></a>
 

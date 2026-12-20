@@ -14,6 +14,7 @@ Use this page to understand TIP across these identity sources and choose the app
 + [Why use TIP](#id_roles_providers_tip_why)
 + [How TIP works](#id_roles_providers_tip_how)
 + [Understand where TIP context propagates](#id_roles_providers_tip_propagation)
++ [Control background role sessions](#id_roles_providers_tip_background)
 + [Choose how to establish TIP context](#id_roles_providers_tip_choose)
 + [Understand TIP context](#id_roles_providers_tip_context)
 + [Use TIP context](#id_roles_providers_tip_use)
@@ -75,6 +76,39 @@ The origin account and the account that owns the target role determine whether A
 When a supported AWS service assumes an [IAM service role](id_roles_create_for-service.md) on your behalf, AWS STS uses the origin account and, when present, the origin organization in the TIP context to apply this boundary. AWS STS does not use the AWS service principal's account.
 
 This boundary applies to role assumptions that create new session credentials. A direct request to an AWS resource in an account that belongs to another AWS organization uses the original session credentials and does not create another role session. For direct cross-organization resource access, IAM can evaluate [supported TIP condition keys](#id_roles_providers_tip_context) carried in the request when an applicable resource policy references those keys.
+
+## Control background role sessions
+<a name="id_roles_providers_tip_background"></a>
+
+Some supported AWS services perform work for a user or workload after the initiating session would normally expire, such as a long-running job. For this background work, the AWS service extracts the TIP context from the initiating session and binds the resulting context assertion to a job resource. The job resource is an ARN or identifier that the integrated AWS service chooses.
+
+When the AWS service later uses that context assertion to assume a role, AWS STS sets `aws:BackgroundJobResource` to the bound job resource while it authorizes the `AssumeRole` request. You can use the key in the role trust policy to limit which jobs can obtain role credentials with TIP context.
+
+`aws:BackgroundJobResource` is a single-valued String key. It is present only when the context assertion is bound to a background job and AWS STS attaches the assertion's TIP context within the [TIP propagation boundary](#id_roles_providers_tip_propagation). AWS STS does not add the key to the resulting role session, so requests made with the resulting credentials do not contain it. When the AWS service renews the context assertion, the job binding stays the same.
+
+The following role trust policy statement denies `sts:AssumeRole` when the context assertion is bound to a job outside an approved path. `ArnNotLike` also matches a request without `aws:BackgroundJobResource`, so the statement also denies role assumptions that have no background-job binding. Add the statement to the trust policy of the role that the AWS service assumes:
+
+```json
+{
+  "Sid": "DenyUnapprovedBackgroundJobs",
+  "Effect": "Deny",
+  "Principal": "*",
+  "Action": "sts:AssumeRole",
+  "Condition": {
+    "ArnNotLike": {
+      "aws:BackgroundJobResource": "arn:aws:service:*:111122223333:job/approved-*"
+    }
+  }
+}
+```
+
+Replace the service, account, resource type, and path with the format that the integrated AWS service uses. If the service uses an identifier rather than an ARN, use a string condition operator, such as `StringNotLike`.
+
+When the role is outside the [TIP propagation boundary](#id_roles_providers_tip_propagation), AWS STS drops the TIP context and `aws:BackgroundJobResource` is absent. This statement then also denies role assumptions for approved jobs, which would otherwise succeed without TIP context. To allow those role assumptions, add the `Null` condition described in the next paragraph.
+
+To deny only role assumptions that are bound to an unapproved job, add a `Null` condition set to `false` for `aws:BackgroundJobResource` to the same statement. Role assumptions without a background-job binding are then evaluated by the role's other trust policy statements.
+
+This key controls which job can use a context assertion to obtain role credentials. It does not set how long the context assertion or the role credentials remain valid. For age-based authorization of TIP context from IAM federation, see [Evaluate the age of the initial IAM federation session](id_roles_providers_tip_federation_context_keys.md#id_roles_providers_tip_federation_context_keys_evaluate_initial_session_age).
 
 ## Choose how to establish TIP context
 <a name="id_roles_providers_tip_choose"></a>

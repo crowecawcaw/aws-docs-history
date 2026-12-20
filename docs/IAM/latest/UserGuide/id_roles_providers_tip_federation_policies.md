@@ -231,9 +231,11 @@ TIP context keys retain their documented `aws:` namespaces during policy evaluat
 | Identify the AWS account that owns the IAM identity provider | `aws:OriginIdentity/IdentityProviderAccount` | 
 | Identify the AWS organization that contains the identity provider account | `aws:OriginIdentity/IdentityProviderOrgID` | 
 | Restrict access to a human user or workload | `aws:OriginIdentity/SubjectType` | 
+| Require that the initial IAM federation session was issued after a cutoff date | `aws:OriginIdentity/InitialAWSSessionIssueTime` | 
+| Restrict access based on how long ago the initial IAM federation session was issued | `aws:OriginIdentity/InitialAWSSessionAge` | 
 | Evaluate a configured runtime claim | `aws:TransactionContext/IdentityProvider/<TargetKey>` | 
 
-Subject, Issuer, FederatedProviderArn, and IdentityProviderAccount are present in every IAM federation session with TIP context. IdentityProviderOrgID is present only when the identity provider account belongs to an AWS organization. SubjectType and runtime claims are optional. For value sources and presence rules, see [TIP context keys and runtime claims for IAM federation](id_roles_providers_tip_federation_context_keys.md).
+Subject, Issuer, FederatedProviderArn, and IdentityProviderAccount are present in every IAM federation session with TIP context. IdentityProviderOrgID is present only when the identity provider account belongs to an AWS organization. SubjectType and runtime claims are optional. InitialAWSSessionIssueTime is also present in every IAM federation session with TIP context, and AWS derives InitialAWSSessionAge for requests made with a session that carries it. For value sources and presence rules, see [TIP context keys and runtime claims for IAM federation](id_roles_providers_tip_federation_context_keys.md).
 
 Before using TIP context keys in a policy for an AWS service, confirm that the credentials evaluated by the policy carry TIP context. See [AWS services that support TIP](id_roles_providers_tip_services.md).
 
@@ -319,6 +321,31 @@ Only configured mappings create runtime-claim keys. If an optional source is abs
 
 **Important**  
 TIP context keys are absent from requests that do not carry TIP context, and optional keys can be absent from TIP sessions. In a Deny statement that uses a negated condition operator with a TIP key, include a `Null` condition when the Deny should apply only if the key is present. To deny requests that lack the key, use a separate Deny statement with a `Null` condition set to `true`.
+
+### Restrict access based on the age of the initial IAM federation session
+<a name="id_roles_providers_tip_federation_policies_restrict_access_by_initial_session_age"></a>
+
+Use `aws:OriginIdentity/InitialAWSSessionAge` to deny a request after the initial IAM federation session reaches a maximum age. The value is the number of seconds since AWS STS created the initial TIP session. Role chaining and supported AWS service workflows that carry TIP context do not reset the value. The key is absent when AWS STS evaluates the role trust policy for the initial `AssumeRoleWithSAML` or `AssumeRoleWithWebIdentity` request, and when an AWS service assumes a role with an extracted context assertion.
+
+The following role trust policy statement denies `sts:AssumeRole` when the initial IAM federation session is more than seven days old. It applies when the federated session, or a session chained from it, assumes the role. Add the statement to a role trust policy that already allows the intended principal to assume the role:
+
+```json
+{
+  "Sid": "DenyStaleInitialFederationSession",
+  "Effect": "Deny",
+  "Principal": "*",
+  "Action": "sts:AssumeRole",
+  "Condition": {
+    "NumericGreaterThan": {
+      "aws:OriginIdentity/InitialAWSSessionAge": "604800"
+    }
+  }
+}
+```
+
+`NumericGreaterThan` does not match a request that omits the key. The statement therefore does not limit role assumptions by sessions without TIP context from IAM federation, or by an AWS service that assumes the role with an extracted context assertion, such as for a background job. Don't add a `Null` condition set to `true` for this key to close that gap. The age is always absent when an AWS service assumes a role with an extracted context assertion, so that condition denies every such role assumption, however recent the initial session.
+
+To limit role assumptions that an AWS service makes with an extracted context assertion, use `aws:OriginIdentity/InitialAWSSessionIssueTime` with date condition operators to set a fixed cutoff. The issue time is present on those requests. For how AWS STS records and propagates these keys, see [Evaluate the age of the initial IAM federation session](id_roles_providers_tip_federation_context_keys.md#id_roles_providers_tip_federation_context_keys_evaluate_initial_session_age).
 
 ### Use TIP conditions with encrypted resources
 <a name="id_roles_providers_tip_federation_policies_use_tip_conditions_with_encrypted_resources"></a>
