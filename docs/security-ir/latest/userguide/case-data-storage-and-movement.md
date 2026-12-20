@@ -2,7 +2,10 @@
 
 # Case data storage and movement
 
- Case data remains in the AWS Region where you open the security incident case. When you create a case in a specific Region, all logs, metadata, and case information collected for that investigation are stored in that Region. This data doesn't move to other Regions. 
+ Case data remains in the AWS Region where you open the security incident case. When you create a case in a specific Region, all logs, metadata, and case information collected for that investigation are stored in that Region. Except as described in this section, this data doesn't move to other Regions. 
+
+**Important**  
+ Attachments that you upload to an AWS supported case are automatically scanned for malware. To perform the scan, an attachment might be temporarily processed in an AWS Region other than the Region where your case is stored. The temporary copy is deleted after the scan is complete, and the scan result is stored with your case in your case Region. Organizations with strict data residency requirements should evaluate whether this temporary cross-Region processing is compatible with their compliance obligations. 
 
  For standard AWS Regions (Regions available by default), case data stays in the Region where the case was created throughout the investigation lifecycle. Case data is retained for the life of the membership, and then deleted three years after the membership is cancelled or terminated. If the AWS account itself is closed, case data is deleted one week after account closure. 
 
