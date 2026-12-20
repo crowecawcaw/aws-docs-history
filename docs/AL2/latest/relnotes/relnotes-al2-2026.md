@@ -5,10 +5,13 @@
 The following are the release notes for Amazon Linux 2 for 2026.
 
 **Topics**
++ [2.0.20261218](relnotes-20261218.md)
++ [2.0.20261217](relnotes-20261217.md)
++ [2.0.20261215](relnotes-20261215.md)
 + [2.0.20261211](relnotes-20261211.md)
 + [2.0.20261210](relnotes-20261210.md)
 + [2.0.20261209](relnotes-20261209.md)
-+ [2.0.20261208](relnotes-20261208.md)
++ [2.0.20261208 (recalled)](relnotes-20261208.md)
 + [2.0.20261204](relnotes-20261204.md)
 + [2.0.20261127](relnotes-20261127.md)
 + [2.0.20261120](relnotes-20261120.md)
