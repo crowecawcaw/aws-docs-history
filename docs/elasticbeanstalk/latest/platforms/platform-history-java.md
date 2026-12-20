@@ -6,10 +6,28 @@ This page lists the current and previous versions of AWS Elastic Beanstalk's Tom
 
 See the [Supported platforms](platforms-supported.md) page for information on the latest version of each platform supported by Elastic Beanstalk. Detailed release notes are available for recent releases at [AWS Elastic Beanstalk Release Notes](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/). 
 
-## December 11, 2026 – present
+## December 17, 2026 – present
+<a name="platform-history-2026-12-17"></a>
+
+The following Elastic Beanstalk platform versions for Tomcat have been current since December 17, 2026:
+
+
+
+|  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  AWS X-Ray  |  Application Server  |  Proxy Server  | 
+| --- | --- | --- | --- | --- | --- | 
+|  ** Corretto 25 with Tomcat 11 AL2023 version 5.15.8** <br /> * 64bit Amazon Linux 2023 v5.15.8 running Tomcat 11 Corretto 25 *  | 2023.12.20261217 | Corretto 25.0.5.1.2 | 3.7.2 | Tomcat 11.0.30 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Corretto 21 with Tomcat 11 AL2023 version 5.15.8** <br /> * 64bit Amazon Linux 2023 v5.15.8 running Tomcat 11 Corretto 21 *  | 2023.12.20261217 | Corretto 21.0.13.1.2 | 3.7.2 | Tomcat 11.0.30 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Corretto 17 with Tomcat 11 AL2023 version 5.15.8** <br /> * 64bit Amazon Linux 2023 v5.15.8 running Tomcat 11 Corretto 17 *  | 2023.12.20261217 | Corretto 17.0.21.1.2 | 3.7.2 | Tomcat 11.0.30 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Corretto 21 with Tomcat 10 AL2023 version 5.15.8** <br /> * 64bit Amazon Linux 2023 v5.15.8 running Tomcat 10 Corretto 21 *  | 2023.12.20261217 | Corretto 21.0.13.1.2 | 3.7.2 | Tomcat 10.1.63 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Corretto 17 with Tomcat 10 AL2023 version 5.15.8** <br /> * 64bit Amazon Linux 2023 v5.15.8 running Tomcat 10 Corretto 17 *  | 2023.12.20261217 | Corretto 17.0.21.1.2 | 3.7.2 | Tomcat 10.1.63 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Corretto 17 with Tomcat 9 AL2023 version 5.15.8** <br /> * 64bit Amazon Linux 2023 v5.15.8 running Tomcat 9 Corretto 17 *  | 2023.12.20261217 | Corretto 17.0.21.1.2 | 3.7.2 | Tomcat 9.0.124 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Corretto 11 with Tomcat 9 AL2023 version 5.15.8** <br /> * 64bit Amazon Linux 2023 v5.15.8 running Tomcat 9 Corretto 11 *  | 2023.12.20261217 | Corretto 11.0.33.1.1 | 3.7.2 | Tomcat 9.0.124 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Corretto 8 with Tomcat 9 AL2023 version 5.15.8** <br /> * 64bit Amazon Linux 2023 v5.15.8 running Tomcat 9 Corretto 8 *  | 2023.12.20261217 | Corretto 8.514.01.1 | 3.7.2 | Tomcat 9.0.125 | nginx 1.30.8 (default), Apache 2.4.72 | 
+
+## December 11, 2026 – December 17, 2026
 <a name="platform-history-2026-12-11"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat have been current since December 11, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between December 11, 2026 and December 17, 2026:
 
 
 
@@ -24,10 +42,10 @@ The following Elastic Beanstalk platform versions for Tomcat have been current s
 |  ** Corretto 11 with Tomcat 9 AL2023 version 5.15.7** <br /> * 64bit Amazon Linux 2023 v5.15.7 running Tomcat 9 Corretto 11 *  | 2023.12.20261211 | Corretto 11.0.33.1.1 | 3.7.2 | Tomcat 9.0.124 | nginx 1.30.8 (default), Apache 2.4.72 | 
 |  ** Corretto 8 with Tomcat 9 AL2023 version 5.15.7** <br /> * 64bit Amazon Linux 2023 v5.15.7 running Tomcat 9 Corretto 8 *  | 2023.12.20261211 | Corretto 8.514.01.1 | 3.7.2 | Tomcat 9.0.125 | nginx 1.30.8 (default), Apache 2.4.72 | 
 
-## December 10, 2026 – December 10, 2026
+## December 10, 2026 – December 11, 2026
 <a name="platform-history-2026-12-10"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between December 10, 2026 and December 10, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between December 10, 2026 and December 11, 2026:
 
 
 
@@ -42,10 +60,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2023 version 5.15.6** <br /> * 64bit Amazon Linux 2023 v5.15.6 running Tomcat 9 Corretto 11 *  | 2023.12.20261209 | Corretto 11.0.33.1.1 | 3.7.2 | Tomcat 9.0.124 | nginx 1.30.8 (default), Apache 2.4.71 | 
 |  ** Corretto 8 with Tomcat 9 AL2023 version 5.15.6** <br /> * 64bit Amazon Linux 2023 v5.15.6 running Tomcat 9 Corretto 8 *  | 2023.12.20261209 | Corretto 8.514.01.1 | 3.7.2 | Tomcat 9.0.125 | nginx 1.30.8 (default), Apache 2.4.71 | 
 
-## December 4, 2026 – December 9, 2026
+## December 4, 2026 – December 10, 2026
 <a name="platform-history-2026-12-04"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between December 4, 2026 and December 9, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between December 4, 2026 and December 10, 2026:
 
 
 
@@ -60,10 +78,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2023 version 5.15.5** <br /> * 64bit Amazon Linux 2023 v5.15.5 running Tomcat 9 Corretto 11 *  | 2023.12.20261127 | Corretto 11.0.33.1.1 | 3.7.2 | Tomcat 9.0.123 | nginx 1.30.7 (default), Apache 2.4.71 | 
 |  ** Corretto 8 with Tomcat 9 AL2023 version 5.15.5** <br /> * 64bit Amazon Linux 2023 v5.15.5 running Tomcat 9 Corretto 8 *  | 2023.12.20261127 | Corretto 8.514.01.1 | 3.7.2 | Tomcat 9.0.124 | nginx 1.30.7 (default), Apache 2.4.71 | 
 
-## November 19, 2026 – December 3, 2026
+## November 19, 2026 – December 4, 2026
 <a name="platform-history-2026-11-19"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between November 19, 2026 and December 3, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between November 19, 2026 and December 4, 2026:
 
 
 
@@ -78,10 +96,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2023 version 5.15.4** <br /> * 64bit Amazon Linux 2023 v5.15.4 running Tomcat 9 Corretto 11 *  | 2023.12.20261119 | Corretto 11.0.33.1.1 | 3.7.2 | Tomcat 9.0.123 | nginx 1.30.7 (default), Apache 2.4.71 | 
 |  ** Corretto 8 with Tomcat 9 AL2023 version 5.15.4** <br /> * 64bit Amazon Linux 2023 v5.15.4 running Tomcat 9 Corretto 8 *  | 2023.12.20261119 | Corretto 8.514.01.1 | 3.7.2 | Tomcat 9.0.124 | nginx 1.30.7 (default), Apache 2.4.71 | 
 
-## November 13, 2026 – November 18, 2026
+## November 13, 2026 – November 19, 2026
 <a name="platform-history-2026-11-13"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between November 13, 2026 and November 18, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between November 13, 2026 and November 19, 2026:
 
 
 
@@ -96,10 +114,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2023 version 5.15.3** <br /> * 64bit Amazon Linux 2023 v5.15.3 running Tomcat 9 Corretto 11 *  | 2023.12.20261112 | Corretto 11.0.33.0.10 | 3.7.1 | Tomcat 9.0.122 | nginx 1.30.6 (default), Apache 2.4.71 | 
 |  ** Corretto 8 with Tomcat 9 AL2023 version 5.15.3** <br /> * 64bit Amazon Linux 2023 v5.15.3 running Tomcat 9 Corretto 8 *  | 2023.12.20261112 | Corretto 8.512.09.1 | 3.7.1 | Tomcat 9.0.123 | nginx 1.30.6 (default), Apache 2.4.71 | 
 
-## November 12, 2026 – November 12, 2026
+## November 12, 2026 – November 13, 2026
 <a name="platform-history-2026-11-12"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between November 12, 2026 and November 12, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between November 12, 2026 and November 13, 2026:
 
 
 
@@ -114,10 +132,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2023 version 5.15.2** <br /> * 64bit Amazon Linux 2023 v5.15.2 running Tomcat 9 Corretto 11 *  | 2023.12.20261109 | Corretto 11.0.33.0.10 | 3.7.1 | Tomcat 9.0.122 | nginx 1.30.6 (default), Apache 2.4.69 | 
 |  ** Corretto 8 with Tomcat 9 AL2023 version 5.15.2** <br /> * 64bit Amazon Linux 2023 v5.15.2 running Tomcat 9 Corretto 8 *  | 2023.12.20261109 | Corretto 8.512.09.1 | 3.7.1 | Tomcat 9.0.123 | nginx 1.30.6 (default), Apache 2.4.69 | 
 
-## November 4, 2026 – November 11, 2026
+## November 4, 2026 – November 12, 2026
 <a name="platform-history-2026-11-04"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between November 4, 2026 and November 11, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between November 4, 2026 and November 12, 2026:
 
 
 
@@ -132,10 +150,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2023 version 5.15.1** <br /> * 64bit Amazon Linux 2023 v5.15.1 running Tomcat 9 Corretto 11 *  | 2023.12.20261102 | Corretto 11.0.33.0.10 | 3.7.1 | Tomcat 9.0.122 | nginx 1.30.6 (default), Apache 2.4.69 | 
 |  ** Corretto 8 with Tomcat 9 AL2023 version 5.15.1** <br /> * 64bit Amazon Linux 2023 v5.15.1 running Tomcat 9 Corretto 8 *  | 2023.12.20261102 | Corretto 8.512.09.1 | 3.7.1 | Tomcat 9.0.123 | nginx 1.30.6 (default), Apache 2.4.69 | 
 
-## October 27, 2026 – November 3, 2026
+## October 27, 2026 – November 4, 2026
 <a name="platform-history-2026-10-27"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between October 27, 2026 and November 3, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between October 27, 2026 and November 4, 2026:
 
 
 
@@ -150,10 +168,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2023 version 5.15.0** <br /> * 64bit Amazon Linux 2023 v5.15.0 running Tomcat 9 Corretto 11 *  | 2023.12.20261026 | Corretto 11.0.33.0.9 | 3.7.1 | Tomcat 9.0.122 | nginx 1.30.6 (default), Apache 2.4.69 | 
 |  ** Corretto 8 with Tomcat 9 AL2023 version 5.15.0** <br /> * 64bit Amazon Linux 2023 v5.15.0 running Tomcat 9 Corretto 8 *  | 2023.12.20261026 | Corretto 8.512.08.1 | 3.7.1 | Tomcat 9.0.123 | nginx 1.30.6 (default), Apache 2.4.69 | 
 
-## October 20, 2026 – October 26, 2026
+## October 20, 2026 – October 27, 2026
 <a name="platform-history-2026-10-20"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between October 20, 2026 and October 26, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between October 20, 2026 and October 27, 2026:
 
 
 
@@ -168,10 +186,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2023 version 5.14.11** <br /> * 64bit Amazon Linux 2023 v5.14.11 running Tomcat 9 Corretto 11 *  | 2023.12.20261016 | Corretto 11.0.32.13.1 | 3.7.0 | Tomcat 9.0.122 | nginx 1.30.5 (default), Apache 2.4.69 | 
 |  ** Corretto 8 with Tomcat 9 AL2023 version 5.14.11** <br /> * 64bit Amazon Linux 2023 v5.14.11 running Tomcat 9 Corretto 8 *  | 2023.12.20261016 | Corretto 8.504.05.1 | 3.7.0 | Tomcat 9.0.123 | nginx 1.30.5 (default), Apache 2.4.69 | 
 
-## October 8, 2026 – October 19, 2026
+## October 8, 2026 – October 20, 2026
 <a name="platform-history-2026-10-08"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between October 8, 2026 and October 19, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between October 8, 2026 and October 20, 2026:
 
 
 
@@ -186,10 +204,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2023 version 5.14.10** <br /> * 64bit Amazon Linux 2023 v5.14.10 running Tomcat 9 Corretto 11 *  | 2023.12.20260930 | Corretto 11.0.32.10.1 | 3.7.0 | Tomcat 9.0.121 | nginx 1.30.5 (default), Apache 2.4.68 | 
 |  ** Corretto 8 with Tomcat 9 AL2023 version 5.14.10** <br /> * 64bit Amazon Linux 2023 v5.14.10 running Tomcat 9 Corretto 8 *  | 2023.12.20260930 | Corretto 8.504.01.1 | 3.7.0 | Tomcat 9.0.122 | nginx 1.30.5 (default), Apache 2.4.68 | 
 
-## September 24, 2026 – October 7, 2026
+## September 24, 2026 – October 8, 2026
 <a name="platform-history-2026-09-24"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between September 24, 2026 and October 7, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between September 24, 2026 and October 8, 2026:
 
 
 
@@ -204,10 +222,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2023 version 5.14.9** <br /> * 64bit Amazon Linux 2023 v5.14.9 running Tomcat 9 Corretto 11 *  | 2023.12.20260918 | Corretto 11.0.32.10.1 | 3.7.0 | Tomcat 9.0.121 | nginx 1.30.4 (default), Apache 2.4.68 | 
 |  ** Corretto 8 with Tomcat 9 AL2023 version 5.14.9** <br /> * 64bit Amazon Linux 2023 v5.14.9 running Tomcat 9 Corretto 8 *  | 2023.12.20260918 | Corretto 8.504.01.1 | 3.7.0 | Tomcat 9.0.122 | nginx 1.30.4 (default), Apache 2.4.68 | 
 
-## September 10, 2026 – September 23, 2026
+## September 10, 2026 – September 24, 2026
 <a name="platform-history-2026-09-10"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between September 10, 2026 and September 23, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between September 10, 2026 and September 24, 2026:
 
 
 
@@ -222,10 +240,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2023 version 5.14.8** <br /> * 64bit Amazon Linux 2023 v5.14.8 running Tomcat 9 Corretto 11 *  | 2023.12.20260831 | Corretto 11.0.32.10.1 | 3.7.0 | Tomcat 9.0.121 | nginx 1.30.4 (default), Apache 2.4.68 | 
 |  ** Corretto 8 with Tomcat 9 AL2023 version 5.14.8** <br /> * 64bit Amazon Linux 2023 v5.14.8 running Tomcat 9 Corretto 8 *  | 2023.12.20260831 | Corretto 8.504.01.1 | 3.7.0 | Tomcat 9.0.121 | nginx 1.30.4 (default), Apache 2.4.68 | 
 
-## August 24, 2026 – September 9, 2026
+## August 24, 2026 – September 10, 2026
 <a name="platform-history-2026-08-24"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between August 24, 2026 and September 9, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between August 24, 2026 and September 10, 2026:
 
 
 
@@ -240,10 +258,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2023 version 5.14.7** <br /> * 64bit Amazon Linux 2023 v5.14.7 running Tomcat 9 Corretto 11 *  | 2023.12.20260817 | Corretto 11.0.32.9.1 | 3.6.7 | Tomcat 9.0.120 | nginx 1.30.4 (default), Apache 2.4.68 | 
 |  ** Corretto 8 with Tomcat 9 AL2023 version 5.14.7** <br /> * 64bit Amazon Linux 2023 v5.14.7 running Tomcat 9 Corretto 8 *  | 2023.12.20260817 | Corretto 8.502.07.1 | 3.6.7 | Tomcat 9.0.121 | nginx 1.30.4 (default), Apache 2.4.68 | 
 
-## August 11, 2026 – August 23, 2026
+## August 11, 2026 – August 24, 2026
 <a name="platform-history-2026-08-11"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between August 11, 2026 and August 23, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between August 11, 2026 and August 24, 2026:
 
 
 
@@ -258,10 +276,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2023 version 5.14.6** <br /> * 64bit Amazon Linux 2023 v5.14.6 running Tomcat 9 Corretto 11 *  | 2023.12.20260803 | Corretto 11.0.32.9.1 | 3.6.7 | Tomcat 9.0.120 | nginx 1.30.4 (default), Apache 2.4.68 | 
 |  ** Corretto 8 with Tomcat 9 AL2023 version 5.14.6** <br /> * 64bit Amazon Linux 2023 v5.14.6 running Tomcat 9 Corretto 8 *  | 2023.12.20260803 | Corretto 8.502.07.1 | 3.6.7 | Tomcat 9.0.120 | nginx 1.30.4 (default), Apache 2.4.68 | 
 
-## August 6, 2026 – August 10, 2026
+## August 6, 2026 – August 11, 2026
 <a name="platform-history-2026-08-06"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between August 6, 2026 and August 10, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between August 6, 2026 and August 11, 2026:
 
 
 
@@ -276,10 +294,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2023 version 5.14.5** <br /> * 64bit Amazon Linux 2023 v5.14.5 running Tomcat 9 Corretto 11 *  | 2023.12.20260727 | Corretto 11.0.31.11.1 | 3.6.5 | Tomcat 9.0.120 | nginx 1.30.3 (default), Apache 2.4.68 | 
 |  ** Corretto 8 with Tomcat 9 AL2023 version 5.14.5** <br /> * 64bit Amazon Linux 2023 v5.14.5 running Tomcat 9 Corretto 8 *  | 2023.12.20260727 | Corretto 8.492.09.1 | 3.6.5 | Tomcat 9.0.120 | nginx 1.30.3 (default), Apache 2.4.68 | 
 
-## July 29, 2026 – August 5, 2026
+## July 29, 2026 – August 6, 2026
 <a name="platform-history-2026-07-29"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between July 29, 2026 and August 5, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between July 29, 2026 and August 6, 2026:
 
 
 
@@ -296,10 +314,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.14.5** <br /> * 64bit Amazon Linux 2 v4.14.5 running Tomcat 9 Corretto 11 *  | 2.0.20260727 | Corretto 11.0.31.11.1 | 3.6.5 | Tomcat 9.0.120 | nginx 1.30.3 (default), Apache 2.4.68 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.14.5** <br /> * 64bit Amazon Linux 2 v4.14.5 running Tomcat 9 Corretto 8 *  | 2.0.20260727 | Corretto 8.492.09.1 | 3.6.5 | Tomcat 9.0.120 | nginx 1.30.3 (default), Apache 2.4.68 | 
 
-## July 16, 2026 – July 28, 2026
+## July 16, 2026 – July 29, 2026
 <a name="platform-history-2026-07-16"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between July 16, 2026 and July 28, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between July 16, 2026 and July 29, 2026:
 
 
 
@@ -316,10 +334,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.14.4** <br /> * 64bit Amazon Linux 2 v4.14.4 running Tomcat 9 Corretto 11 *  | 2.0.20260710 | Corretto 11.0.31.11.1 | 3.6.5 | Tomcat 9.0.118 | nginx 1.30.3 (default), Apache 2.4.68 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.14.4** <br /> * 64bit Amazon Linux 2 v4.14.4 running Tomcat 9 Corretto 8 *  | 2.0.20260710 | Corretto 8.492.09.1 | 3.6.5 | Tomcat 9.0.118 | nginx 1.30.3 (default), Apache 2.4.68 | 
 
-## July 8, 2026 – July 15, 2026
+## July 8, 2026 – July 16, 2026
 <a name="platform-history-2026-07-08"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between July 8, 2026 and July 15, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between July 8, 2026 and July 16, 2026:
 
 
 
@@ -336,10 +354,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.14.3** <br /> * 64bit Amazon Linux 2 v4.14.3 running Tomcat 9 Corretto 11 *  | 2.0.20260629 | Corretto 11.0.31.11.1 | 3.6.5 | Tomcat 9.0.118 | nginx 1.30.2 (default), Apache 2.4.68 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.14.3** <br /> * 64bit Amazon Linux 2 v4.14.3 running Tomcat 9 Corretto 8 *  | 2.0.20260629 | Corretto 8.492.09.1 | 3.6.5 | Tomcat 9.0.118 | nginx 1.30.2 (default), Apache 2.4.68 | 
 
-## June 29, 2026 – July 7, 2026
+## June 29, 2026 – July 8, 2026
 <a name="platform-history-2026-06-29"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between June 29, 2026 and July 7, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between June 29, 2026 and July 8, 2026:
 
 
 
@@ -356,10 +374,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.14.2** <br /> * 64bit Amazon Linux 2 v4.14.2 running Tomcat 9 Corretto 11 *  | 2.0.20260622 | Corretto 11.0.31.11.1 | 3.6.5 | Tomcat 9.0.118 | nginx 1.30.2 (default), Apache 2.4.68 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.14.2** <br /> * 64bit Amazon Linux 2 v4.14.2 running Tomcat 9 Corretto 8 *  | 2.0.20260622 | Corretto 8.492.09.1 | 3.6.5 | Tomcat 9.0.118 | nginx 1.30.2 (default), Apache 2.4.68 | 
 
-## June 12, 2026 – June 28, 2026
+## June 12, 2026 – June 29, 2026
 <a name="platform-history-2026-06-12"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between June 12, 2026 and June 28, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between June 12, 2026 and June 29, 2026:
 
 
 
@@ -376,10 +394,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.14.1** <br /> * 64bit Amazon Linux 2 v4.14.1 running Tomcat 9 Corretto 11 *  | 2.0.20260608 | Corretto 11.0.31.11.1 | 3.6.5 | Tomcat 9.0.118 | nginx 1.30.2 (default), Apache 2.4.67 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.14.1** <br /> * 64bit Amazon Linux 2 v4.14.1 running Tomcat 9 Corretto 8 *  | 2.0.20260608 | Corretto 8.492.09.1 | 3.6.5 | Tomcat 9.0.118 | nginx 1.30.2 (default), Apache 2.4.67 | 
 
-## May 28, 2026 – June 11, 2026
+## May 28, 2026 – June 12, 2026
 <a name="platform-history-2026-05-28"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between May 28, 2026 and June 11, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between May 28, 2026 and June 12, 2026:
 
 
 
@@ -396,10 +414,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.14.0** <br /> * 64bit Amazon Linux 2 v4.14.0 running Tomcat 9 Corretto 11 *  | 2.0.20260526 | Corretto 11.0.31.11.1 | 3.6.4 | Tomcat 9.0.117 | nginx 1.30.1 (default), Apache 2.4.67 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.14.0** <br /> * 64bit Amazon Linux 2 v4.14.0 running Tomcat 9 Corretto 8 *  | 2.0.20260526 | Corretto 8.492.09.1 | 3.6.4 | Tomcat 9.0.117 | nginx 1.30.1 (default), Apache 2.4.67 | 
 
-## May 19, 2026 – May 27, 2026
+## May 19, 2026 – May 28, 2026
 <a name="platform-history-2026-05-19"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between May 19, 2026 and May 27, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between May 19, 2026 and May 28, 2026:
 
 
 
@@ -416,10 +434,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.13.3** <br /> * 64bit Amazon Linux 2 v4.13.3 running Tomcat 9 Corretto 11 *  | 2.0.20260515 | Corretto 11.0.31.11.1 | 3.6.2 | Tomcat 9.0.117 | nginx 1.28.3 (default), Apache 2.4.66 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.13.3** <br /> * 64bit Amazon Linux 2 v4.13.3 running Tomcat 9 Corretto 8 *  | 2.0.20260515 | Corretto 8.492.09.1 | 3.6.2 | Tomcat 9.0.117 | nginx 1.28.3 (default), Apache 2.4.66 | 
 
-## May 7, 2026 – May 18, 2026
+## May 7, 2026 – May 19, 2026
 <a name="platform-history-2026-05-07"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between May 7, 2026 and May 18, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between May 7, 2026 and May 19, 2026:
 
 
 
@@ -436,10 +454,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.13.2** <br /> * 64bit Amazon Linux 2 v4.13.2 running Tomcat 9 Corretto 11 *  | 2.0.20260504 | Corretto 11.0.31.11.1 | 3.6.2 | Tomcat 9.0.117 | nginx 1.28.3 (default), Apache 2.4.66 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.13.2** <br /> * 64bit Amazon Linux 2 v4.13.2 running Tomcat 9 Corretto 8 *  | 2.0.20260504 | Corretto 8.492.09.1 | 3.6.2 | Tomcat 9.0.117 | nginx 1.28.3 (default), Apache 2.4.66 | 
 
-## May 4, 2026 – May 6, 2026
+## May 4, 2026 – May 7, 2026
 <a name="platform-history-2026-05-04"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between May 4, 2026 and May 6, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between May 4, 2026 and May 7, 2026:
 
 
 
@@ -456,10 +474,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.13.1** <br /> * 64bit Amazon Linux 2 v4.13.1 running Tomcat 9 Corretto 11 *  | 2.0.20260427 | Corretto 11.0.31.11.1 | 3.6.2 | Tomcat 9.0.117 | nginx 1.28.3 (default), Apache 2.4.66 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.13.1** <br /> * 64bit Amazon Linux 2 v4.13.1 running Tomcat 9 Corretto 8 *  | 2.0.20260427 | Corretto 8.492.09.1 | 3.6.2 | Tomcat 9.0.117 | nginx 1.28.3 (default), Apache 2.4.66 | 
 
-## April 9, 2026 – May 3, 2026
+## April 9, 2026 – May 4, 2026
 <a name="platform-history-2026-04-09"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between April 9, 2026 and May 3, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between April 9, 2026 and May 4, 2026:
 
 
 
@@ -476,10 +494,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.13.0** <br /> * 64bit Amazon Linux 2 v4.13.0 running Tomcat 9 Corretto 11 *  | 2.0.20260406 | Corretto 11.0.30.7.1 | 3.6.2 | Tomcat 9.0.115 | nginx 1.28.2 (default), Apache 2.4.66 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.13.0** <br /> * 64bit Amazon Linux 2 v4.13.0 running Tomcat 9 Corretto 8 *  | 2.0.20260406 | Corretto 8.482.08.1 | 3.6.2 | Tomcat 9.0.115 | nginx 1.28.2 (default), Apache 2.4.66 | 
 
-## March 31, 2026 – April 8, 2026
+## March 31, 2026 – April 9, 2026
 <a name="platform-history-2026-03-31"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between March 31, 2026 and April 8, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between March 31, 2026 and April 9, 2026:
 
 
 
@@ -496,10 +514,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.12.0** <br /> * 64bit Amazon Linux 2 v4.12.0 running Tomcat 9 Corretto 11 *  | 2.0.20260302 | Corretto 11.0.30.7.1 | 3.6.2 | Tomcat 9.0.110 | nginx 1.28.2 (default), Apache 2.4.66 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.12.0** <br /> * 64bit Amazon Linux 2 v4.12.0 running Tomcat 9 Corretto 8 *  | 2.0.20260302 | Corretto 8.482.08.1 | 3.6.2 | Tomcat 9.0.110 | nginx 1.28.2 (default), Apache 2.4.66 | 
 
-## March 11, 2026 – March 30, 2026
+## March 11, 2026 – March 31, 2026
 <a name="platform-history-2026-03-11"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between March 11, 2026 and March 30, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between March 11, 2026 and March 31, 2026:
 
 
 
@@ -516,10 +534,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.12.0** <br /> * 64bit Amazon Linux 2 v4.12.0 running Tomcat 9 Corretto 11 *  | 2.0.20260302 | Corretto 11.0.30.7.1 | 3.6.2 | Tomcat 9.0.110 | nginx 1.28.2 (default), Apache 2.4.66 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.12.0** <br /> * 64bit Amazon Linux 2 v4.12.0 running Tomcat 9 Corretto 8 *  | 2.0.20260302 | Corretto 8.482.08.1 | 3.6.2 | Tomcat 9.0.110 | nginx 1.28.2 (default), Apache 2.4.66 | 
 
-## February 26, 2026 – March 10, 2026
+## February 26, 2026 – March 11, 2026
 <a name="platform-history-2026-02-26"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between February 26, 2026 and March 10, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between February 26, 2026 and March 11, 2026:
 
 
 
@@ -536,10 +554,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.11.0** <br /> * 64bit Amazon Linux 2 v4.11.0 running Tomcat 9 Corretto 11 *  | 2.0.20260216 | Corretto 11.0.30.7.1 | 3.6.2 | Tomcat 9.0.110 | nginx 1.28.2 (default), Apache 2.4.66 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.11.0** <br /> * 64bit Amazon Linux 2 v4.11.0 running Tomcat 9 Corretto 8 *  | 2.0.20260216 | Corretto 8.482.08.1 | 3.6.2 | Tomcat 9.0.110 | nginx 1.28.2 (default), Apache 2.4.66 | 
 
-## February 12, 2026 – February 25, 2026
+## February 12, 2026 – February 26, 2026
 <a name="platform-history-2026-02-12"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between February 12, 2026 and February 25, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between February 12, 2026 and February 26, 2026:
 
 
 
@@ -556,10 +574,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.10.4** <br /> * 64bit Amazon Linux 2 v4.10.4 running Tomcat 9 Corretto 11 *  | 2.0.20260202 | Corretto 11.0.30.7.1 | 3.6.1 | Tomcat 9.0.110 | nginx 1.28.1 (default), Apache 2.4.66 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.10.4** <br /> * 64bit Amazon Linux 2 v4.10.4 running Tomcat 9 Corretto 8 *  | 2.0.20260202 | Corretto 8.482.08.1 | 3.6.1 | Tomcat 9.0.110 | nginx 1.28.1 (default), Apache 2.4.66 | 
 
-## January 30, 2026 – February 11, 2026
+## January 30, 2026 – February 12, 2026
 <a name="platform-history-2026-01-30"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between January 30, 2026 and February 11, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between January 30, 2026 and February 12, 2026:
 
 
 
@@ -575,10 +593,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.10.3** <br /> * 64bit Amazon Linux 2 v4.10.3 running Tomcat 9 Corretto 11 *  | 2.0.20260120 | Corretto 11.0.29.7.1 | 3.6.1 | Tomcat 9.0.110 | nginx 1.28.1 (default), Apache 2.4.66 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.10.3** <br /> * 64bit Amazon Linux 2 v4.10.3 running Tomcat 9 Corretto 8 *  | 2.0.20260120 | Corretto 8.472.08.1 | 3.6.1 | Tomcat 9.0.110 | nginx 1.28.1 (default), Apache 2.4.66 | 
 
-## January 15, 2026 – January 29, 2026
+## January 15, 2026 – January 30, 2026
 <a name="platform-history-2026-01-15"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between January 15, 2026 and January 29, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between January 15, 2026 and January 30, 2026:
 
 
 
@@ -594,10 +612,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.10.2** <br /> * 64bit Amazon Linux 2 v4.10.2 running Tomcat 9 Corretto 11 *  | 2.0.20260109 | Corretto 11.0.29.7.1 | 3.6.1 | Tomcat 9.0.110 | nginx 1.28.0 (default), Apache 2.4.66 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.10.2** <br /> * 64bit Amazon Linux 2 v4.10.2 running Tomcat 9 Corretto 8 *  | 2.0.20260109 | Corretto 8.472.08.1 | 3.6.1 | Tomcat 9.0.110 | nginx 1.28.0 (default), Apache 2.4.66 | 
 
-## January 13, 2026 – January 14, 2026
+## January 13, 2026 – January 15, 2026
 <a name="platform-history-2026-01-13"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between January 13, 2026 and January 14, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between January 13, 2026 and January 15, 2026:
 
 
 
@@ -613,10 +631,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.10.1** <br /> * 64bit Amazon Linux 2 v4.10.1 running Tomcat 9 Corretto 11 *  | 2.0.20251208 | Corretto 11.0.29.7.1 | 3.6.1 | Tomcat 9.0.110 | nginx 1.28.0 (default), Apache 2.4.65 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.10.1** <br /> * 64bit Amazon Linux 2 v4.10.1 running Tomcat 9 Corretto 8 *  | 2.0.20251208 | Corretto 8.472.08.1 | 3.6.1 | Tomcat 9.0.110 | nginx 1.28.0 (default), Apache 2.4.65 | 
 
-## December 16, 2025 – January 12, 2026
+## December 16, 2025 – January 13, 2026
 <a name="platform-history-2025-12-16"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between December 16, 2025 and January 12, 2026:
+The following Elastic Beanstalk platform versions for Tomcat were current between December 16, 2025 and January 13, 2026:
 
 
 
@@ -632,10 +650,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.10.1** <br /> * 64bit Amazon Linux 2 v4.10.1 running Tomcat 9 Corretto 11 *  | 2.0.20251208 | Corretto 11.0.29.7.1 | 3.6.1 | Tomcat 9.0.110 | nginx 1.28.0 (default), Apache 2.4.65 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.10.1** <br /> * 64bit Amazon Linux 2 v4.10.1 running Tomcat 9 Corretto 8 *  | 2.0.20251208 | Corretto 8.472.08.1 | 3.6.1 | Tomcat 9.0.110 | nginx 1.28.0 (default), Apache 2.4.65 | 
 
-## November 20, 2025 – December 15, 2025
+## November 20, 2025 – December 16, 2025
 <a name="platform-history-2025-11-20"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between November 20, 2025 and December 15, 2025:
+The following Elastic Beanstalk platform versions for Tomcat were current between November 20, 2025 and December 16, 2025:
 
 
 
@@ -651,10 +669,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.10.0** <br /> * 64bit Amazon Linux 2 v4.10.0 running Tomcat 9 Corretto 11 *  | 2.0.20251110 | Corretto 11.0.29.7.1 | 3.6.1 | Tomcat 9.0.110 | nginx 1.28.0 (default), Apache 2.4.65 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.10.0** <br /> * 64bit Amazon Linux 2 v4.10.0 running Tomcat 9 Corretto 8 *  | 2.0.20251110 | Corretto 8.472.08.1 | 3.6.1 | Tomcat 9.0.110 | nginx 1.28.0 (default), Apache 2.4.65 | 
 
-## November 5, 2025 – November 19, 2025
+## November 5, 2025 – November 20, 2025
 <a name="platform-history-2025-11-05"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between November 5, 2025 and November 19, 2025:
+The following Elastic Beanstalk platform versions for Tomcat were current between November 5, 2025 and November 20, 2025:
 
 
 
@@ -670,10 +688,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.9.8** <br /> * 64bit Amazon Linux 2 v4.9.8 running Tomcat 9 Corretto 11 *  | 2.0.20251027 | Corretto 11.0.29.7.1 | 3.3.15 | Tomcat 9.0.108 | nginx 1.28.0 (default), Apache 2.4.65 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.9.8** <br /> * 64bit Amazon Linux 2 v4.9.8 running Tomcat 9 Corretto 8 *  | 2.0.20251027 | Corretto 8.472.08.1 | 3.3.15 | Tomcat 9.0.108 | nginx 1.28.0 (default), Apache 2.4.65 | 
 
-## October 27, 2025 – November 4, 2025
+## October 27, 2025 – November 5, 2025
 <a name="platform-history-2025-10-27"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between October 27, 2025 and November 4, 2025:
+The following Elastic Beanstalk platform versions for Tomcat were current between October 27, 2025 and November 5, 2025:
 
 
 
@@ -689,10 +707,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.9.7** <br /> * 64bit Amazon Linux 2 v4.9.7 running Tomcat 9 Corretto 11 *  | 2.0.20251014 | Corretto 11.0.28.6.1 | 3.3.15 | Tomcat 9.0.108 | nginx 1.28.0 (default), Apache 2.4.65 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.9.7** <br /> * 64bit Amazon Linux 2 v4.9.7 running Tomcat 9 Corretto 8 *  | 2.0.20251014 | Corretto 8.462.08.1 | 3.3.15 | Tomcat 9.0.108 | nginx 1.28.0 (default), Apache 2.4.65 | 
 
-## October 16, 2025 – October 26, 2025
+## October 16, 2025 – October 27, 2025
 <a name="platform-history-2025-10-16"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between October 16, 2025 and October 26, 2025:
+The following Elastic Beanstalk platform versions for Tomcat were current between October 16, 2025 and October 27, 2025:
 
 
 
@@ -707,10 +725,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.9.7** <br /> * 64bit Amazon Linux 2 v4.9.7 running Tomcat 9 Corretto 11 *  | 2.0.20251014 | Corretto 11.0.28.6.1 | 3.3.15 | Tomcat 9.0.108 | nginx 1.28.0 (default), Apache 2.4.65 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.9.7** <br /> * 64bit Amazon Linux 2 v4.9.7 running Tomcat 9 Corretto 8 *  | 2.0.20251014 | Corretto 8.462.08.1 | 3.3.15 | Tomcat 9.0.108 | nginx 1.28.0 (default), Apache 2.4.65 | 
 
-## October 7, 2025 – October 15, 2025
+## October 7, 2025 – October 16, 2025
 <a name="platform-history-2025-10-07"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between October 7, 2025 and October 15, 2025:
+The following Elastic Beanstalk platform versions for Tomcat were current between October 7, 2025 and October 16, 2025:
 
 
 
@@ -725,10 +743,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.9.6** <br /> * 64bit Amazon Linux 2 v4.9.6 running Tomcat 9 Corretto 11 *  | 2.0.20250929 | Corretto 11.0.28.6.1 | 3.3.15 | Tomcat 9.0.108 | nginx 1.28.0 (default), Apache 2.4.65 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.9.6** <br /> * 64bit Amazon Linux 2 v4.9.6 running Tomcat 9 Corretto 8 *  | 2.0.20250929 | Corretto 8.462.08.1 | 3.3.15 | Tomcat 9.0.108 | nginx 1.28.0 (default), Apache 2.4.65 | 
 
-## September 16, 2025 – October 6, 2025
+## September 16, 2025 – October 7, 2025
 <a name="platform-history-2025-09-16"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between September 16, 2025 and October 6, 2025:
+The following Elastic Beanstalk platform versions for Tomcat were current between September 16, 2025 and October 7, 2025:
 
 
 
@@ -743,10 +761,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.9.5** <br /> * 64bit Amazon Linux 2 v4.9.5 running Tomcat 9 Corretto 11 *  | 2.0.20250902 | Corretto 11.0.28.6.1 | 3.3.15 | Tomcat 9.0.108 | nginx 1.28.0 (default), Apache 2.4.65 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.9.5** <br /> * 64bit Amazon Linux 2 v4.9.5 running Tomcat 9 Corretto 8 *  | 2.0.20250902 | Corretto 8.462.08.1 | 3.3.15 | Tomcat 9.0.108 | nginx 1.28.0 (default), Apache 2.4.65 | 
 
-## August 22, 2025 – September 15, 2025
+## August 22, 2025 – September 16, 2025
 <a name="platform-history-2025-08-22"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between August 22, 2025 and September 15, 2025:
+The following Elastic Beanstalk platform versions for Tomcat were current between August 22, 2025 and September 16, 2025:
 
 
 
@@ -761,10 +779,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.9.3** <br /> * 64bit Amazon Linux 2 v4.9.4 running Tomcat 9 Corretto 11 *  | 2.0.20250818 | Corretto 11.0.28.6.1 | 3.3.15 | Tomcat 9.0.107 | nginx 1.28.0 (default), Apache 2.4.64 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.9.4** <br /> * 64bit Amazon Linux 2 v4.9.4 running Tomcat 9 Corretto 8 *  | 2.0.20250818 | Corretto 8.462.08.1 | 3.3.15 | Tomcat 9.0.107 | nginx 1.28.0 (default), Apache 2.4.64 | 
 
-## August 20, 2025 – August 21, 2025
+## August 20, 2025 – August 22, 2025
 <a name="platform-history-2025-08-20"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between August 20, 2025 and August 21, 2025:
+The following Elastic Beanstalk platform versions for Tomcat were current between August 20, 2025 and August 22, 2025:
 
 
 
@@ -779,10 +797,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.9.3** <br /> * 64bit Amazon Linux 2 v4.9.3 running Tomcat 9 Corretto 11 *  | 2.0.20250804 | Corretto 11.0.28.6.1 | 3.3.15 | Tomcat 9.0.107 | nginx 1.28.0 (default), Apache 2.4.64 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.9.3** <br /> * 64bit Amazon Linux 2 v4.9.3 running Tomcat 9 Corretto 8 *  | 2.0.20250804 | Corretto 8.462.08.1 | 3.3.15 | Tomcat 9.0.107 | nginx 1.28.0 (default), Apache 2.4.64 | 
 
-## August 7, 2025 – August 19, 2025
+## August 7, 2025 – August 20, 2025
 <a name="platform-history-2025-08-07"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between August 7, 2025 and August 19, 2025:
+The following Elastic Beanstalk platform versions for Tomcat were current between August 7, 2025 and August 20, 2025:
 
 
 
@@ -797,10 +815,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.9.3** <br /> * 64bit Amazon Linux 2 v4.9.3 running Tomcat 9 Corretto 11 *  | 2.0.20250804 | Corretto 11.0.28.6.1 | 3.3.15 | Tomcat 9.0.107 | nginx 1.28.0 (default), Apache 2.4.64 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.9.3** <br /> * 64bit Amazon Linux 2 v4.9.3 running Tomcat 9 Corretto 8 *  | 2.0.20250804 | Corretto 8.462.08.1 | 3.3.15 | Tomcat 9.0.107 | nginx 1.28.0 (default), Apache 2.4.64 | 
 
-## July 31, 2025 – August 6, 2025
+## July 31, 2025 – August 7, 2025
 <a name="platform-history-2025-07-31"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between July 31, 2025 and August 6, 2025:
+The following Elastic Beanstalk platform versions for Tomcat were current between July 31, 2025 and August 7, 2025:
 
 
 
@@ -815,10 +833,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.9.2** <br /> * 64bit Amazon Linux 2 v4.9.2 running Tomcat 9 Corretto 11 *  | 2.0.20250721 | Corretto 11.0.28.6.1 | 3.3.15 | Tomcat 9.0.106 | nginx 1.28.0 (default), Apache 2.4.62 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.9.2** <br /> * 64bit Amazon Linux 2 v4.9.2 running Tomcat 9 Corretto 8 *  | 2.0.20250721 | Corretto 8.452.09.2 | 3.3.15 | Tomcat 9.0.106 | nginx 1.28.0 (default), Apache 2.4.62 | 
 
-## July 30, 2025 – July 30, 2025
+## July 30, 2025 – July 31, 2025
 <a name="platform-history-2025-07-30"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between July 30, 2025 and July 30, 2025:
+The following Elastic Beanstalk platform versions for Tomcat were current between July 30, 2025 and July 31, 2025:
 
 
 
@@ -833,10 +851,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.9.2** <br /> * 64bit Amazon Linux 2 v4.9.2 running Tomcat 9 Corretto 11 *  | 2.0.20250721 | Corretto 11.0.28.6.1 | 3.3.15 | Tomcat 9.0.106 | nginx 1.28.0 (default), Apache 2.4.62 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.9.2** <br /> * 64bit Amazon Linux 2 v4.9.2 running Tomcat 9 Corretto 8 *  | 2.0.20250721 | Corretto 8.452.09.2 | 3.3.15 | Tomcat 9.0.106 | nginx 1.28.0 (default), Apache 2.4.62 | 
 
-## July 17, 2025 – July 29, 2025
+## July 17, 2025 – July 30, 2025
 <a name="platform-history-2025-07-17"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between July 17, 2025 and July 29, 2025:
+The following Elastic Beanstalk platform versions for Tomcat were current between July 17, 2025 and July 30, 2025:
 
 
 
@@ -851,10 +869,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.9.1** <br /> * 64bit Amazon Linux 2 v4.9.1 running Tomcat 9 Corretto 11 *  | 2.0.20250707 | Corretto 11.0.27.6.1 | 3.3.15 | Tomcat 9.0.106 | nginx 1.28.0 (default), Apache 2.4.62 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.9.1** <br /> * 64bit Amazon Linux 2 v4.9.1 running Tomcat 9 Corretto 8 *  | 2.0.20250707 | Corretto 8.452.09.2 | 3.3.15 | Tomcat 9.0.106 | nginx 1.28.0 (default), Apache 2.4.62 | 
 
-## June 27, 2025 – July 16, 2025
+## June 27, 2025 – July 17, 2025
 <a name="platform-history-2025-06-27"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between June 27, 2025 and July 16, 2025:
+The following Elastic Beanstalk platform versions for Tomcat were current between June 27, 2025 and July 17, 2025:
 
 
 
@@ -869,10 +887,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.9.0** <br /> * 64bit Amazon Linux 2 v4.9.0 running Tomcat 9 Corretto 11 *  | 2.0.20250623 | Corretto 11.0.27.6.1 | 3.3.14 | Tomcat 9.0.105 | nginx 1.28.0 (default), Apache 2.4.62 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.9.0** <br /> * 64bit Amazon Linux 2 v4.9.0 running Tomcat 9 Corretto 8 *  | 2.0.20250623 | Corretto 8.452.09.2 | 3.3.14 | Tomcat 9.0.105 | nginx 1.28.0 (default), Apache 2.4.62 | 
 
-## June 26, 2025 – June 26, 2025
+## June 26, 2025 – June 27, 2025
 <a name="platform-history-2025-06-26"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between June 26, 2025 and June 26, 2025:
+The following Elastic Beanstalk platform versions for Tomcat were current between June 26, 2025 and June 27, 2025:
 
 
 
@@ -887,10 +905,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.9.0** <br /> * 64bit Amazon Linux 2 v4.9.0 running Tomcat 9 Corretto 11 *  | 2.0.20250623 | Corretto 11.0.27.6.1 | 3.3.14 | Tomcat 9.0.105 | nginx 1.28.0 (default), Apache 2.4.62 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.9.0** <br /> * 64bit Amazon Linux 2 v4.9.0 running Tomcat 9 Corretto 8 *  | 2.0.20250623 | Corretto 8.452.09.2 | 3.3.14 | Tomcat 9.0.105 | nginx 1.28.0 (default), Apache 2.4.62 | 
 
-## May 20, 2025 – June 25, 2025
+## May 20, 2025 – June 26, 2025
 <a name="platform-history-2025-05-20"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between May 20, 2025 and June 25, 2025:
+The following Elastic Beanstalk platform versions for Tomcat were current between May 20, 2025 and June 26, 2025:
 
 
 
@@ -905,10 +923,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.8.2** <br /> * 64bit Amazon Linux 2 v4.8.2 running Tomcat 9 Corretto 11 *  | 2.0.20250512 | Corretto 11.0.27.6.1 | 3.3.14 | Tomcat 9.0.102 | nginx 1.26.3 (default), Apache 2.4.62 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.8.2** <br /> * 64bit Amazon Linux 2 v4.8.2 running Tomcat 9 Corretto 8 *  | 2.0.20250512 | Corretto 8.452.09.2 | 3.3.14 | Tomcat 9.0.102 | nginx 1.26.3 (default), Apache 2.4.62 | 
 
-## April 24, 2025 – May 19, 2025
+## April 24, 2025 – May 20, 2025
 <a name="platform-history-2025-04-24"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between April 24, 2025 and May 19, 2025:
+The following Elastic Beanstalk platform versions for Tomcat were current between April 24, 2025 and May 20, 2025:
 
 
 
@@ -923,10 +941,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.8.1** <br /> * 64bit Amazon Linux 2 v4.8.1 running Tomcat 9 Corretto 11 *  | 2.0.20250414 | Corretto 11.0.26.4.1 | 3.3.14 | Tomcat 9.0.102 | nginx 1.26.3 (default), Apache 2.4.62 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.8.1** <br /> * 64bit Amazon Linux 2 v4.8.1 running Tomcat 9 Corretto 8 *  | 2.0.20250414 | Corretto 8.442.06.1 | 3.3.14 | Tomcat 9.0.102 | nginx 1.26.3 (default), Apache 2.4.62 | 
 
-## April 22, 2025 – April 23, 2025
+## April 22, 2025 – April 24, 2025
 <a name="platform-history-2025-04-22"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between April 22, 2025 and April 23, 2025:
+The following Elastic Beanstalk platform versions for Tomcat were current between April 22, 2025 and April 24, 2025:
 
 
 
@@ -941,10 +959,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.8.0** <br /> * 64bit Amazon Linux 2 v4.8.0 running Tomcat 9 Corretto 11 *  | 2.0.20250321 | Corretto 11.0.26.4.1 | 3.3.14 | Tomcat 9.0.98 | nginx 1.26.3 (default), Apache 2.4.62 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.8.0** <br /> * 64bit Amazon Linux 2 v4.8.0 running Tomcat 9 Corretto 8 *  | 2.0.20250321 | Corretto 8.442.06.1 | 3.3.14 | Tomcat 9.0.98 | nginx 1.26.3 (default), Apache 2.4.62 | 
 
-## March 28, 2025 – April 21, 2025
+## March 28, 2025 – April 22, 2025
 <a name="platform-history-2025-03-28"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between March 28, 2025 and April 21, 2025:
+The following Elastic Beanstalk platform versions for Tomcat were current between March 28, 2025 and April 22, 2025:
 
 
 
@@ -959,10 +977,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.8.0** <br /> * 64bit Amazon Linux 2 v4.8.0 running Tomcat 9 Corretto 11 *  | 2.0.20250321 | Corretto 11.0.26.4.1 | 3.3.14 | Tomcat 9.0.98 | nginx 1.26.3 (default), Apache 2.4.62 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.8.0** <br /> * 64bit Amazon Linux 2 v4.8.0 running Tomcat 9 Corretto 8 *  | 2.0.20250321 | Corretto 8.442.06.1 | 3.3.14 | Tomcat 9.0.98 | nginx 1.26.3 (default), Apache 2.4.62 | 
 
-## February 27, 2025 – March 27, 2025
+## February 27, 2025 – March 28, 2025
 <a name="platform-history-2025-02-27"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between February 27, 2025 and March 27, 2025:
+The following Elastic Beanstalk platform versions for Tomcat were current between February 27, 2025 and March 28, 2025:
 
 
 
@@ -977,10 +995,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.7.7** <br /> * 64bit Amazon Linux 2 v4.7.7 running Tomcat 9 Corretto 11 *  | 2.0.20250220 | Corretto 11.0.26.4.1 | 3.3.14 | Tomcat 9.0.98 | nginx 1.22.1 (default), Apache 2.4.62 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.7.7** <br /> * 64bit Amazon Linux 2 v4.7.7 running Tomcat 9 Corretto 8 *  | 2.0.20250220 | Corretto 8.442.06.1 | 3.3.14 | Tomcat 9.0.98 | nginx 1.22.1 (default), Apache 2.4.62 | 
 
-## February 25, 2025 – February 26, 2025
+## February 25, 2025 – February 27, 2025
 <a name="platform-history-2025-02-25"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between February 25, 2025 and February 26, 2025:
+The following Elastic Beanstalk platform versions for Tomcat were current between February 25, 2025 and February 27, 2025:
 
 
 
@@ -995,10 +1013,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.7.6** <br /> * 64bit Amazon Linux 2 v4.7.6 running Tomcat 9 Corretto 11 *  | 2.0.20250123 | Corretto 11.0.25.9.1 | 3.3.13 | Tomcat 9.0.98 | nginx 1.22.1 (default), Apache 2.4.62 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.7.6** <br /> * 64bit Amazon Linux 2 v4.7.6 running Tomcat 9 Corretto 8 *  | 2.0.20250123 | Corretto 8.432.06.1 | 3.3.13 | Tomcat 9.0.98 | nginx 1.22.1 (default), Apache 2.4.62 | 
 
-## January 28, 2025 – February 24, 2025
+## January 28, 2025 – February 25, 2025
 <a name="platform-history-2025-01-28"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between January 28, 2025 and February 24, 2025:
+The following Elastic Beanstalk platform versions for Tomcat were current between January 28, 2025 and February 25, 2025:
 
 
 
@@ -1011,10 +1029,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.7.6** <br /> * 64bit Amazon Linux 2 v4.7.6 running Tomcat 9 Corretto 11 *  | 2.0.20250123 | Corretto 11.0.25.9.1 | 3.3.13 | Tomcat 9.0.98 | nginx 1.22.1 (default), Apache 2.4.62 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.7.6** <br /> * 64bit Amazon Linux 2 v4.7.6 running Tomcat 9 Corretto 8 *  | 2.0.20250123 | Corretto 8.432.06.1 | 3.3.13 | Tomcat 9.0.98 | nginx 1.22.1 (default), Apache 2.4.62 | 
 
-## January 3, 2025 – January 27, 2025
+## January 3, 2025 – January 28, 2025
 <a name="platform-history-2025-01-03"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between January 3, 2025 and January 27, 2025:
+The following Elastic Beanstalk platform versions for Tomcat were current between January 3, 2025 and January 28, 2025:
 
 
 
@@ -1027,10 +1045,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.7.5** <br /> * 64bit Amazon Linux 2 v4.7.5 running Tomcat 9 Corretto 11 *  | 2.0.20241217 | Corretto 11.0.25.9.1 | 3.3.13 | Tomcat 9.0.91 | nginx 1.22.1 (default), Apache 2.4.62 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.7.5** <br /> * 64bit Amazon Linux 2 v4.7.5 running Tomcat 9 Corretto 8 *  | 2.0.20241217 | Corretto 8.432.06.1 | 3.3.13 | Tomcat 9.0.91 | nginx 1.22.1 (default), Apache 2.4.62 | 
 
-## December 19, 2024 – January 2, 2025
+## December 19, 2024 – January 3, 2025
 <a name="platform-history-2024-12-19"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between December 19, 2024 and January 2, 2025:
+The following Elastic Beanstalk platform versions for Tomcat were current between December 19, 2024 and January 3, 2025:
 
 
 
@@ -1043,10 +1061,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.7.4** <br /> * 64bit Amazon Linux 2 v4.7.4 running Tomcat 9 Corretto 11 *  | 2.0.20241113 | Corretto 11.0.25.9.1 | 3.3.13 | Tomcat 9.0.91 | nginx 1.22.1 (default), Apache 2.4.62 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.7.4** <br /> * 64bit Amazon Linux 2 v4.7.4 running Tomcat 9 Corretto 8 *  | 2.0.20241113 | Corretto 8.432.06.1 | 3.3.13 | Tomcat 9.0.91 | nginx 1.22.1 (default), Apache 2.4.62 | 
 
-## November 21, 2024 – December 18, 2024
+## November 21, 2024 – December 19, 2024
 <a name="platform-history-2024-11-21"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between November 21, 2024 and December 18, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between November 21, 2024 and December 19, 2024:
 
 
 
@@ -1059,10 +1077,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.7.4** <br /> * 64bit Amazon Linux 2 v4.7.4 running Tomcat 9 Corretto 11 *  | 2.0.20241113 | Corretto 11.0.25.9.1 | 3.3.13 | Tomcat 9.0.91 | nginx 1.22.1 (default), Apache 2.4.62 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.7.4** <br /> * 64bit Amazon Linux 2 v4.7.4 running Tomcat 9 Corretto 8 *  | 2.0.20241113 | Corretto 8.432.06.1 | 3.3.13 | Tomcat 9.0.91 | nginx 1.22.1 (default), Apache 2.4.62 | 
 
-## November 19, 2024 – November 20, 2024
+## November 19, 2024 – November 21, 2024
 <a name="platform-history-2024-11-19"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between November 19, 2024 and November 20, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between November 19, 2024 and November 21, 2024:
 
 
 
@@ -1075,10 +1093,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.7.4** <br /> * 64bit Amazon Linux 2 v4.7.4 running Tomcat 9 Corretto 11 *  | 2.0.20241113 | Corretto 11.0.25.9.1 | 3.3.13 | Tomcat 9.0.91 | nginx 1.22.1 (default), Apache 2.4.62 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.7.4** <br /> * 64bit Amazon Linux 2 v4.7.4 running Tomcat 9 Corretto 8 *  | 2.0.20241113 | Corretto 8.432.06.1 | 3.3.13 | Tomcat 9.0.91 | nginx 1.22.1 (default), Apache 2.4.62 | 
 
-## November 8, 2024 – November 18, 2024
+## November 8, 2024 – November 19, 2024
 <a name="platform-history-2024-11-08"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between November 8, 2024 and November 18, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between November 8, 2024 and November 19, 2024:
 
 
 
@@ -1091,10 +1109,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.7.3** <br /> * 64bit Amazon Linux 2 v4.7.3 running Tomcat 9 Corretto 11 *  | 2.0.20241031 | Corretto 11.0.25.9.1 | 3.3.13 | Tomcat 9.0.91 | nginx 1.22.1 (default), Apache 2.4.62 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.7.3** <br /> * 64bit Amazon Linux 2 v4.7.3 running Tomcat 9 Corretto 8 *  | 2.0.20241031 | Corretto 8.432.06.1 | 3.3.13 | Tomcat 9.0.91 | nginx 1.22.1 (default), Apache 2.4.62 | 
 
-## October 10, 2024 – November 7, 2024
+## October 10, 2024 – November 8, 2024
 <a name="platform-history-2024-10-10"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between October 10, 2024 and November 7, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between October 10, 2024 and November 8, 2024:
 
 
 
@@ -1107,10 +1125,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 9 AL2 version 4.7.2** <br /> * 64bit Amazon Linux 2 v4.7.2 running Tomcat 9 Corretto 11 *  | 2.0.20241001 | Corretto 11.0.24.8.1 | 3.3.13 | Tomcat 9.0.91 | nginx 1.22.1 (default), Apache 2.4.62 | 
 |  ** Corretto 8 with Tomcat 9 AL2 version 4.7.2** <br /> * 64bit Amazon Linux 2 v4.7.2 running Tomcat 9 Corretto 8 *  | 2.0.20241001 | Corretto 8.422.05.1 | 3.3.13 | Tomcat 9.0.91 | nginx 1.22.1 (default), Apache 2.4.62 | 
 
-## October 8, 2024 – October 9, 2024
+## October 8, 2024 – October 10, 2024
 <a name="platform-history-2024-10-08"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between October 8, 2024 and October 9, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between October 8, 2024 and October 10, 2024:
 
 
 
@@ -1125,10 +1143,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.7.2** <br /> * 64bit Amazon Linux 2 v4.7.2 running Tomcat 8.5 Corretto 11 *  | 2.0.20241001 | Corretto 11.0.24.8.1 | 3.3.13 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.62 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.7.2** <br /> * 64bit Amazon Linux 2 v4.7.2 running Tomcat 8.5 Corretto 8 *  | 2.0.20241001 | Corretto 8.422.05.1 | 3.3.13 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.62 | 
 
-## October 4, 2024 – October 7, 2024
+## October 4, 2024 – October 8, 2024
 <a name="platform-history-2024-10-04"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between October 4, 2024 and October 7, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between October 4, 2024 and October 8, 2024:
 
 
 
@@ -1143,10 +1161,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.7.2** <br /> * 64bit Amazon Linux 2 v4.7.2 running Tomcat 8.5 Corretto 11 *  | 2.0.20241001 | Corretto 11.0.24.8.1 | 3.3.13 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.62 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.7.2** <br /> * 64bit Amazon Linux 2 v4.7.2 running Tomcat 8.5 Corretto 8 *  | 2.0.20241001 | Corretto 8.422.05.1 | 3.3.13 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.62 | 
 
-## September 12, 2024 – October 3, 2024
+## September 12, 2024 – October 4, 2024
 <a name="platform-history-2024-09-12"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between September 12, 2024 and October 3, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between September 12, 2024 and October 4, 2024:
 
 
 
@@ -1161,10 +1179,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.7.1** <br /> * 64bit Amazon Linux 2 v4.7.1 running Tomcat 8.5 Corretto 11 *  | 2.0.20240903 | Corretto 11.0.24.8.1 | 3.3.13 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.62 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.7.1** <br /> * 64bit Amazon Linux 2 v4.7.1 running Tomcat 8.5 Corretto 8 *  | 2.0.20240903 | Corretto 8.422.05.1 | 3.3.13 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.62 | 
 
-## September 10, 2024 – September 11, 2024
+## September 10, 2024 – September 12, 2024
 <a name="platform-history-2024-09-10"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between September 10, 2024 and September 11, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between September 10, 2024 and September 12, 2024:
 
 
 
@@ -1179,10 +1197,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.7.0** <br /> * 64bit Amazon Linux 2 v4.7.0 running Tomcat 8.5 Corretto 11 *  | 2.0.20240809 | Corretto 11.0.24.8.1 | 3.3.12 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.62 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.7.0** <br /> * 64bit Amazon Linux 2 v4.7.0 running Tomcat 8.5 Corretto 8 *  | 2.0.20240809 | Corretto 8.422.05.1 | 3.3.12 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.62 | 
 
-## August 16, 2024 – September 9, 2024
+## August 16, 2024 – September 10, 2024
 <a name="platform-history-2024-08-16"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between August 16, 2024 and September 9, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between August 16, 2024 and September 10, 2024:
 
 
 
@@ -1197,10 +1215,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.7.0** <br /> * 64bit Amazon Linux 2 v4.7.0 running Tomcat 8.5 Corretto 11 *  | 2.0.20240809 | Corretto 11.0.24.8.1 | 3.3.12 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.62 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.7.0** <br /> * 64bit Amazon Linux 2 v4.7.0 running Tomcat 8.5 Corretto 8 *  | 2.0.20240809 | Corretto 8.422.05.1 | 3.3.12 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.62 | 
 
-## August 12, 2024 – August 15, 2024
+## August 12, 2024 – August 16, 2024
 <a name="platform-history-2024-08-12"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between August 12, 2024 and August 15, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between August 12, 2024 and August 16, 2024:
 
 
 
@@ -1214,10 +1232,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.6.0** <br /> * 64bit Amazon Linux 2 v4.6.0 running Tomcat 8.5 Corretto 11 *  | 2.0.20240709 | Corretto 11.0.23.9.1 | 3.3.12 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.59 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.6.0** <br /> * 64bit Amazon Linux 2 v4.6.0 running Tomcat 8.5 Corretto 8 *  | 2.0.20240709 | Corretto 8.412.08.1 | 3.3.12 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.59 | 
 
-## July 29, 2024 – August 11, 2024
+## July 29, 2024 – August 12, 2024
 <a name="platform-history-2024-07-29"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between July 29, 2024 and August 11, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between July 29, 2024 and August 12, 2024:
 
 
 
@@ -1231,10 +1249,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.6.0** <br /> * 64bit Amazon Linux 2 v4.6.0 running Tomcat 8.5 Corretto 11 *  | 2.0.20240709 | Corretto 11.0.23.9.1 | 3.3.12 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.59 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.6.0** <br /> * 64bit Amazon Linux 2 v4.6.0 running Tomcat 8.5 Corretto 8 *  | 2.0.20240709 | Corretto 8.412.08.1 | 3.3.12 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.59 | 
 
-## July 18, 2024 – July 28, 2024
+## July 18, 2024 – July 29, 2024
 <a name="platform-history-2024-07-18"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between July 18, 2024 and July 28, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between July 18, 2024 and July 29, 2024:
 
 
 
@@ -1248,10 +1266,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.6.0** <br /> * 64bit Amazon Linux 2 v4.6.0 running Tomcat 8.5 Corretto 11 *  | 2.0.20240709 | Corretto 11.0.23.9.1 | 3.3.12 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.59 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.6.0** <br /> * 64bit Amazon Linux 2 v4.6.0 running Tomcat 8.5 Corretto 8 *  | 2.0.20240709 | Corretto 8.412.08.1 | 3.3.12 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.59 | 
 
-## July 3, 2024 – July 17, 2024
+## July 3, 2024 – July 18, 2024
 <a name="platform-history-2024-07-03"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between July 3, 2024 and July 17, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between July 3, 2024 and July 18, 2024:
 
 
 
@@ -1265,10 +1283,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.5.3** <br /> * 64bit Amazon Linux 2 v4.5.3 running Tomcat 8.5 Corretto 11 *  | 2.0.20240610 | Corretto 11.0.23.9.1 | 3.2.0 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.59 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.5.3** <br /> * 64bit Amazon Linux 2 v4.5.3 running Tomcat 8.5 Corretto 8 *  | 2.0.20240610 | Corretto 8.412.08.1 | 3.2.0 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.59 | 
 
-## June 18, 2024 – July 2, 2024
+## June 18, 2024 – July 3, 2024
 <a name="platform-history-2024-06-18"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between June 18, 2024 and July 2, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between June 18, 2024 and July 3, 2024:
 
 
 
@@ -1281,10 +1299,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.5.3** <br /> * 64bit Amazon Linux 2 v4.5.3 running Tomcat 8.5 Corretto 11 *  | 2.0.20240610 | Corretto 11.0.23.9.1 | 3.2.0 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.59 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.5.3** <br /> * 64bit Amazon Linux 2 v4.5.3 running Tomcat 8.5 Corretto 8 *  | 2.0.20240610 | Corretto 8.412.08.1 | 3.2.0 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.59 | 
 
-## June 13, 2024 – June 17, 2024
+## June 13, 2024 – June 18, 2024
 <a name="platform-history-2024-06-13"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between June 13, 2024 and June 17, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between June 13, 2024 and June 18, 2024:
 
 
 
@@ -1297,10 +1315,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.5.2** <br /> * 64bit Amazon Linux 2 v4.5.2 running Tomcat 8.5 Corretto 11 *  | 2.0.20240521 | Corretto 11.0.23.9.1 | 3.2.0 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.59 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.5.2** <br /> * 64bit Amazon Linux 2 v4.5.2 running Tomcat 8.5 Corretto 8 *  | 2.0.20240521 | Corretto 8.412.08.1 | 3.2.0 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.59 | 
 
-## May 28, 2024 – June 12, 2024
+## May 28, 2024 – June 13, 2024
 <a name="platform-history-2024-05-28"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between May 28, 2024 and June 12, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between May 28, 2024 and June 13, 2024:
 
 
 
@@ -1313,10 +1331,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.5.2** <br /> * 64bit Amazon Linux 2 v4.5.2 running Tomcat 8.5 Corretto 11 *  | 2.0.20240521 | Corretto 11.0.23.9.1 | 3.2.0 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.59 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.5.2** <br /> * 64bit Amazon Linux 2 v4.5.2 running Tomcat 8.5 Corretto 8 *  | 2.0.20240521 | Corretto 8.412.08.1 | 3.2.0 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.59 | 
 
-## May 16, 2024 – May 27, 2024
+## May 16, 2024 – May 28, 2024
 <a name="platform-history-2024-05-16"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between May 16, 2024 and May 27, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between May 16, 2024 and May 28, 2024:
 
 
 
@@ -1329,10 +1347,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.5.1** <br /> * 64bit Amazon Linux 2 v4.5.1 running Tomcat 8.5 Corretto 11 *  | 2.0.20240412 | Corretto 11.0.22.7.1 | 3.2.0 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.58 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.5.1** <br /> * 64bit Amazon Linux 2 v4.5.1 running Tomcat 8.5 Corretto 8 *  | 2.0.20240412 | Corretto 8.402.08.1 | 3.2.0 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.58 | 
 
-## April 26, 2024 – May 15, 2024
+## April 26, 2024 – May 16, 2024
 <a name="platform-history-2024-04-26"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between April 26, 2024 and May 15, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between April 26, 2024 and May 16, 2024:
 
 
 
@@ -1345,10 +1363,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.5.1** <br /> * 64bit Amazon Linux 2 v4.5.1 running Tomcat 8.5 Corretto 11 *  | 2.0.20240412 | Corretto 11.0.22.7.1 | 3.2.0 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.58 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.5.1** <br /> * 64bit Amazon Linux 2 v4.5.1 running Tomcat 8.5 Corretto 8 *  | 2.0.20240412 | Corretto 8.402.08.1 | 3.2.0 | Tomcat 8.5.100 | nginx 1.22.1 (default), Apache 2.4.58 | 
 
-## April 23, 2024 – April 25, 2024
+## April 23, 2024 – April 26, 2024
 <a name="platform-history-2024-04-23"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between April 23, 2024 and April 25, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between April 23, 2024 and April 26, 2024:
 
 
 
@@ -1361,10 +1379,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.5.0** <br /> * 64bit Amazon Linux 2 v4.5.0 running Tomcat 8.5 Corretto 11 *  | 2.0.20240318 | Corretto 11.0.22.7.1 | 3.2.0 | Tomcat 8.5.95 | nginx 1.22.1 (default), Apache 2.4.58 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.5.0** <br /> * 64bit Amazon Linux 2 v4.5.0 running Tomcat 8.5 Corretto 8 *  | 2.0.20240318 | Corretto 8.402.08.1 | 3.2.0 | Tomcat 8.5.95 | nginx 1.22.1 (default), Apache 2.4.58 | 
 
-## March 28, 2024 – April 22, 2024
+## March 28, 2024 – April 23, 2024
 <a name="platform-history-2024-03-28"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between March 28, 2024 and April 22, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between March 28, 2024 and April 23, 2024:
 
 
 
@@ -1377,10 +1395,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.5.0** <br /> * 64bit Amazon Linux 2 v4.5.0 running Tomcat 8.5 Corretto 11 *  | 2.0.20240318 | Corretto 11.0.22.7.1 | 3.2.0 | Tomcat 8.5.95 | nginx 1.22.1 (default), Apache 2.4.58 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.5.0** <br /> * 64bit Amazon Linux 2 v4.5.0 running Tomcat 8.5 Corretto 8 *  | 2.0.20240318 | Corretto 8.402.08.1 | 3.2.0 | Tomcat 8.5.95 | nginx 1.22.1 (default), Apache 2.4.58 | 
 
-## March 26, 2024 – March 27, 2024
+## March 26, 2024 – March 28, 2024
 <a name="platform-history-2024-03-26"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between March 26, 2024 and March 27, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between March 26, 2024 and March 28, 2024:
 
 
 
@@ -1393,10 +1411,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.4.1** <br /> * 64bit Amazon Linux 2 v4.4.1 running Tomcat 8.5 Corretto 11 *  | 2.0.20240223 | Corretto 11.0.22.7.1 | 3.2.0 | Tomcat 8.5.95 | nginx 1.22.1 (default), Apache 2.4.58 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.4.1** <br /> * 64bit Amazon Linux 2 v4.4.1 running Tomcat 8.5 Corretto 8 *  | 2.0.20240223 | Corretto 8.402.08.1 | 3.2.0 | Tomcat 8.5.95 | nginx 1.22.1 (default), Apache 2.4.58 | 
 
-## February 28, 2024 – March 25, 2024
+## February 28, 2024 – March 26, 2024
 <a name="platform-history-2024-02-28"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between February 28, 2024 and March 25, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between February 28, 2024 and March 26, 2024:
 
 
 
@@ -1409,10 +1427,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.4.1** <br /> * 64bit Amazon Linux 2 v4.4.1 running Tomcat 8.5 Corretto 11 *  | 2.0.20240223 | Corretto 11.0.22.7.1 | 3.2.0 | Tomcat 8.5.95 | nginx 1.22.1 (default), Apache 2.4.58 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.4.1** <br /> * 64bit Amazon Linux 2 v4.4.1 running Tomcat 8.5 Corretto 8 *  | 2.0.20240223 | Corretto 8.402.08.1 | 3.2.0 | Tomcat 8.5.95 | nginx 1.22.1 (default), Apache 2.4.58 | 
 
-## February 22, 2024 – February 27, 2024
+## February 22, 2024 – February 28, 2024
 <a name="platform-history-2024-02-22"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between February 22, 2024 and February 27, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between February 22, 2024 and February 28, 2024:
 
 
 
@@ -1425,10 +1443,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.4.0** <br /> * 64bit Amazon Linux 2 v4.4.0 running Tomcat 8.5 Corretto 11 *  | 2.0.20240124 | Corretto 11.0.22.7.1 | 3.2.0 | Tomcat 8.5.95 | nginx 1.22.1 (default), Apache 2.4.58 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.4.0** <br /> * 64bit Amazon Linux 2 v4.4.0 running Tomcat 8.5 Corretto 8 *  | 2.0.20240124 | Corretto 8.402.06.1 | 3.2.0 | Tomcat 8.5.95 | nginx 1.22.1 (default), Apache 2.4.58 | 
 
-## January 29, 2024 – February 21, 2024
+## January 29, 2024 – February 22, 2024
 <a name="platform-history-2024-01-29"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between January 29, 2024 and February 21, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between January 29, 2024 and February 22, 2024:
 
 
 
@@ -1441,10 +1459,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.4.0** <br /> * 64bit Amazon Linux 2 v4.4.0 running Tomcat 8.5 Corretto 11 *  | 2.0.20240124 | Corretto 11.0.22.7.1 | 3.2.0 | Tomcat 8.5.95 | nginx 1.22.1 (default), Apache 2.4.58 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.4.0** <br /> * 64bit Amazon Linux 2 v4.4.0 running Tomcat 8.5 Corretto 8 *  | 2.0.20240124 | Corretto 8.402.06.1 | 3.2.0 | Tomcat 8.5.95 | nginx 1.22.1 (default), Apache 2.4.58 | 
 
-## January 25, 2024 – January 28, 2024
+## January 25, 2024 – January 29, 2024
 <a name="platform-history-2024-01-25"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between January 25, 2024 and January 28, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between January 25, 2024 and January 29, 2024:
 
 
 
@@ -1456,10 +1474,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.3.15** <br /> * 64bit Amazon Linux 2 v4.3.15 running Tomcat 8.5 Corretto 11 *  | 2.0.20231206 | Corretto 11.0.21.9.1 | 3.2.0 | Tomcat 8.5.95 | nginx 1.22.1 (default), Apache 2.4.58 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.3.15** <br /> * 64bit Amazon Linux 2 v4.3.15 running Tomcat 8.5 Corretto 8 *  | 2.0.20231206 | Corretto 8.392.08.1 | 3.2.0 | Tomcat 8.5.95 | nginx 1.22.1 (default), Apache 2.4.58 | 
 
-## December 19, 2023 – January 24, 2024
+## December 19, 2023 – January 25, 2024
 <a name="platform-history-2023-12-19"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between December 19, 2023 and January 24, 2024:
+The following Elastic Beanstalk platform versions for Tomcat were current between December 19, 2023 and January 25, 2024:
 
 
 
@@ -1471,10 +1489,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.3.15** <br /> * 64bit Amazon Linux 2 v4.3.15 running Tomcat 8.5 Corretto 11 *  | 2.0.20231206 | Corretto 11.0.21.9.1 | 3.2.0 | Tomcat 8.5.95 | nginx 1.22.1 (default), Apache 2.4.58 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.3.15** <br /> * 64bit Amazon Linux 2 v4.3.15 running Tomcat 8.5 Corretto 8 *  | 2.0.20231206 | Corretto 8.392.08.1 | 3.2.0 | Tomcat 8.5.95 | nginx 1.22.1 (default), Apache 2.4.58 | 
 
-## December 15, 2023 – December 18, 2023
+## December 15, 2023 – December 19, 2023
 <a name="platform-history-2023-12-15"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between December 15, 2023 and December 18, 2023:
+The following Elastic Beanstalk platform versions for Tomcat were current between December 15, 2023 and December 19, 2023:
 
 
 
@@ -1486,10 +1504,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.3.15** <br /> * 64bit Amazon Linux 2 v4.3.15 running Tomcat 8.5 Corretto 11 *  | 2.0.20231206 | Corretto 11.0.21.9.1 | 3.2.0 | Tomcat 8.5.95 | nginx 1.22.1 (default), Apache 2.4.58 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.3.15** <br /> * 64bit Amazon Linux 2 v4.3.15 running Tomcat 8.5 Corretto 8 *  | 2.0.20231206 | Corretto 8.392.08.1 | 3.2.0 | Tomcat 8.5.95 | nginx 1.22.1 (default), Apache 2.4.58 | 
 
-## November 17, 2023 – December 14, 2023
+## November 17, 2023 – December 15, 2023
 <a name="platform-history-2023-11-17"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between November 17, 2023 and December 14, 2023:
+The following Elastic Beanstalk platform versions for Tomcat were current between November 17, 2023 and December 15, 2023:
 
 
 
@@ -1501,10 +1519,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.3.14** <br /> * 64bit Amazon Linux 2 v4.3.14 running Tomcat 8.5 Corretto 11 *  | 2.0.20231101 | Corretto 11.0.21.9.1 | 3.2.0 | Tomcat 8.5.95 | nginx 1.22.1 (default), Apache 2.4.58 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.3.14** <br /> * 64bit Amazon Linux 2 v4.3.14 running Tomcat 8.5 Corretto 8 *  | 2.0.20231101 | Corretto 8.392.08.1 | 3.2.0 | Tomcat 8.5.95 | nginx 1.22.1 (default), Apache 2.4.58 | 
 
-## November 15, 2023 – November 16, 2023
+## November 15, 2023 – November 17, 2023
 <a name="platform-history-2023-11-15"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between November 15, 2023 and November 16, 2023:
+The following Elastic Beanstalk platform versions for Tomcat were current between November 15, 2023 and November 17, 2023:
 
 
 
@@ -1516,10 +1534,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.3.14** <br /> * 64bit Amazon Linux 2 v4.3.14 running Tomcat 8.5 Corretto 11 *  | 2.0.20231101 | Corretto 11.0.21.9.1 | 3.2.0 | Tomcat 8.5.95 | nginx 1.22.1 (default), Apache 2.4.58 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.3.14** <br /> * 64bit Amazon Linux 2 v4.3.14 running Tomcat 8.5 Corretto 8 *  | 2.0.20231101 | Corretto 8.392.08.1 | 3.2.0 | Tomcat 8.5.95 | nginx 1.22.1 (default), Apache 2.4.58 | 
 
-## October 24, 2023 – November 14, 2023
+## October 24, 2023 – November 15, 2023
 <a name="platform-history-2023-10-24"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between October 24, 2023 and November 14, 2023:
+The following Elastic Beanstalk platform versions for Tomcat were current between October 24, 2023 and November 15, 2023:
 
 
 
@@ -1531,10 +1549,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.3.13** <br /> * 64bit Amazon Linux 2 v4.3.13 running Tomcat 8.5 Corretto 11 *  | 2.0.20231012 | Corretto 11.0.21.9.1 | 3.2.0 | Tomcat 8.5.94 | nginx 1.22.1 (default), Apache 2.4.57 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.3.13** <br /> * 64bit Amazon Linux 2 v4.3.13 running Tomcat 8.5 Corretto 8 *  | 2.0.20231012 | Corretto 8.392.08.1 | 3.2.0 | Tomcat 8.5.94 | nginx 1.22.1 (default), Apache 2.4.57 | 
 
-## October 19, 2023 – October 23, 2023
+## October 19, 2023 – October 24, 2023
 <a name="platform-history-2023-10-19"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between October 19, 2023 and October 23, 2023:
+The following Elastic Beanstalk platform versions for Tomcat were current between October 19, 2023 and October 24, 2023:
 
 
 
@@ -1546,10 +1564,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.3.12** <br /> * 64bit Amazon Linux 2 v4.3.12 running Tomcat 8.5 Corretto 11 *  | 2.0.20230926 | Corretto 11.0.20.9.1 | 3.2.0 | Tomcat 8.5.93 | nginx 1.22.1 (default), Apache 2.4.57 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.3.12** <br /> * 64bit Amazon Linux 2 v4.3.12 running Tomcat 8.5 Corretto 8 *  | 2.0.20230926 | Corretto 8.382.05.1 | 3.2.0 | Tomcat 8.5.93 | nginx 1.22.1 (default), Apache 2.4.57 | 
 
-## October 6, 2023 – October 18, 2023
+## October 6, 2023 – October 19, 2023
 <a name="platform-history-2023-10-06"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between October 6, 2023 and October 18, 2023:
+The following Elastic Beanstalk platform versions for Tomcat were current between October 6, 2023 and October 19, 2023:
 
 
 
@@ -1559,10 +1577,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.3.12** <br /> * 64bit Amazon Linux 2 v4.3.12 running Tomcat 8.5 Corretto 11 *  | 2.0.20230926 | Corretto 11.0.20.9.1 | 3.2.0 | Tomcat 8.5.93 | nginx 1.22.1 (default), Apache 2.4.57 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.3.12** <br /> * 64bit Amazon Linux 2 v4.3.12 running Tomcat 8.5 Corretto 8 *  | 2.0.20230926 | Corretto 8.382.05.1 | 3.2.0 | Tomcat 8.5.93 | nginx 1.22.1 (default), Apache 2.4.57 | 
 
-## September 13, 2023 – October 5, 2023
+## September 13, 2023 – October 6, 2023
 <a name="platform-history-2023-09-13"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between September 13, 2023 and October 5, 2023:
+The following Elastic Beanstalk platform versions for Tomcat were current between September 13, 2023 and October 6, 2023:
 
 
 
@@ -1572,10 +1590,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.3.11** <br /> * 64bit Amazon Linux 2 v4.3.11 running Tomcat 8.5 Corretto 11 *  | 2.0.20230822 | Corretto 11.0.20.8.1 | 3.2.0 | Tomcat 8.5.89 | nginx 1.22.1 (default), Apache 2.4.57 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.3.11** <br /> * 64bit Amazon Linux 2 v4.3.11 running Tomcat 8.5 Corretto 8 *  | 2.0.20230822 | Corretto 8.382.05.1 | 3.2.0 | Tomcat 8.5.89 | nginx 1.22.1 (default), Apache 2.4.57 | 
 
-## September 5, 2023 – September 12, 2023
+## September 5, 2023 – September 13, 2023
 <a name="platform-history-2023-09-05"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between September 5, 2023 and September 12, 2023:
+The following Elastic Beanstalk platform versions for Tomcat were current between September 5, 2023 and September 13, 2023:
 
 
 
@@ -1585,10 +1603,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.3.11** <br /> * 64bit Amazon Linux 2 v4.3.11 running Tomcat 8.5 Corretto 11 *  | 2.0.20230822 | Corretto 11.0.20.8.1 | 3.2.0 | Tomcat 8.5.89 | nginx 1.22.1 (default), Apache 2.4.57 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.3.11** <br /> * 64bit Amazon Linux 2 v4.3.11 running Tomcat 8.5 Corretto 8 *  | 2.0.20230822 | Corretto 8.382.05.1 | 3.2.0 | Tomcat 8.5.89 | nginx 1.22.1 (default), Apache 2.4.57 | 
 
-## August 4, 2023 – September 4, 2023
+## August 4, 2023 – September 5, 2023
 <a name="platform-history-2023-08-04"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between August 4, 2023 and September 4, 2023:
+The following Elastic Beanstalk platform versions for Tomcat were current between August 4, 2023 and September 5, 2023:
 
 
 
@@ -1598,10 +1616,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.3.10** <br /> * 64bit Amazon Linux 2 v4.3.10 running Tomcat 8.5 Corretto 11 *  | 2.0.20230719 | Corretto 11.0.20.8.1 | 3.2.0 | Tomcat 8.5.89 | nginx 1.22.1 (default), Apache 2.4.57 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.3.10** <br /> * 64bit Amazon Linux 2 v4.3.10 running Tomcat 8.5 Corretto 8 *  | 2.0.20230719 | Corretto 8.382.05.1 | 3.2.0 | Tomcat 8.5.89 | nginx 1.22.1 (default), Apache 2.4.57 | 
 
-## July 28, 2023 – August 3, 2023
+## July 28, 2023 – August 4, 2023
 <a name="platform-history-2023-07-28"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between July 28, 2023 and August 3, 2023:
+The following Elastic Beanstalk platform versions for Tomcat were current between July 28, 2023 and August 4, 2023:
 
 
 
@@ -1611,10 +1629,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.3.10** <br /> * 64bit Amazon Linux 2 v4.3.10 running Tomcat 8.5 Corretto 11 *  | 2.0.20230719 | Corretto 11.0.20.8.1 | 3.2.0 | Tomcat 8.5.89 | nginx 1.22.1 (default), Apache 2.4.57 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.3.10** <br /> * 64bit Amazon Linux 2 v4.3.10 running Tomcat 8.5 Corretto 8 *  | 2.0.20230719 | Corretto 8.382.05.1 | 3.2.0 | Tomcat 8.5.89 | nginx 1.22.1 (default), Apache 2.4.57 | 
 
-## July 13, 2023 – July 27, 2023
+## July 13, 2023 – July 28, 2023
 <a name="platform-history-2023-07-13"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between July 13, 2023 and July 27, 2023:
+The following Elastic Beanstalk platform versions for Tomcat were current between July 13, 2023 and July 28, 2023:
 
 
 
@@ -1624,10 +1642,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.3.9** <br /> * 64bit Amazon Linux 2 v4.3.9 running Tomcat 8.5 Corretto 11 *  | 2.0.20230612 | Corretto 11.0.19.7.1 | 3.2.0 | Tomcat 8.5.89 | nginx 1.22.1 (default), Apache 2.4.57 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.3.9** <br /> * 64bit Amazon Linux 2 v4.3.9 running Tomcat 8.5 Corretto 8 *  | 2.0.20230612 | Corretto 8.372.07.1 | 3.2.0 | Tomcat 8.5.89 | nginx 1.22.1 (default), Apache 2.4.57 | 
 
-## June 30, 2023 – July 12, 2023
+## June 30, 2023 – July 13, 2023
 <a name="platform-history-2023-06-30"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between June 30, 2023 and July 12, 2023:
+The following Elastic Beanstalk platform versions for Tomcat were current between June 30, 2023 and July 13, 2023:
 
 
 
@@ -1636,10 +1654,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.3.9** <br /> * 64bit Amazon Linux 2 v4.3.9 running Tomcat 8.5 Corretto 11 *  | 2.0.20230612 | Corretto 11.0.19.7.1 | 3.2.0 | Tomcat 8.5.89 | nginx 1.22.1 (default), Apache 2.4.57 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.3.9** <br /> * 64bit Amazon Linux 2 v4.3.9 running Tomcat 8.5 Corretto 8 *  | 2.0.20230612 | Corretto 8.372.07.1 | 3.2.0 | Tomcat 8.5.89 | nginx 1.22.1 (default), Apache 2.4.57 | 
 
-## May 31, 2023 – June 29, 2023
+## May 31, 2023 – June 30, 2023
 <a name="platform-history-2023-05-31"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between May 31, 2023 and June 29, 2023:
+The following Elastic Beanstalk platform versions for Tomcat were current between May 31, 2023 and June 30, 2023:
 
 
 
@@ -1648,10 +1666,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.3.8** <br /> * 64bit Amazon Linux 2 v4.3.8 running Tomcat 8.5 Corretto 11 *  | 2.0.20230515 | Corretto 11.0.19.7.1 | 3.2.0 | Tomcat 8.5.87 | nginx 1.22.1 (default), Apache 2.4.57 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.3.8** <br /> * 64bit Amazon Linux 2 v4.3.8 running Tomcat 8.5 Corretto 8 *  | 2.0.20230515 | Corretto 8.372.07.1 | 3.2.0 | Tomcat 8.5.87 | nginx 1.22.1 (default), Apache 2.4.57 | 
 
-## April 28, 2023 – May 30, 2023
+## April 28, 2023 – May 31, 2023
 <a name="platform-history-2023-04-28"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between April 28, 2023 and May 30, 2023:
+The following Elastic Beanstalk platform versions for Tomcat were current between April 28, 2023 and May 31, 2023:
 
 
 
@@ -1660,10 +1678,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.3.7** <br /> * 64bit Amazon Linux 2 v4.3.7 running Tomcat 8.5 Corretto 11 *  | 2.0.20230418 | Corretto 11.0.18.10.1 | 3.2.0 | Tomcat 8.5.79 | nginx 1.22.1 (default), Apache 2.4.56 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.3.7** <br /> * 64bit Amazon Linux 2 v4.3.7 running Tomcat 8.5 Corretto 8 *  | 2.0.20230418 | Corretto 8.362.08.1 | 3.2.0 | Tomcat 8.5.79 | nginx 1.22.1 (default), Apache 2.4.56 | 
 
-## April 3, 2023 – April 27, 2023
+## April 3, 2023 – April 28, 2023
 <a name="platform-history-2023-04-03"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between April 3, 2023 and April 27, 2023:
+The following Elastic Beanstalk platform versions for Tomcat were current between April 3, 2023 and April 28, 2023:
 
 
 
@@ -1672,10 +1690,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.3.6** <br /> * 64bit Amazon Linux 2 v4.3.6 running Tomcat 8.5 Corretto 11 *  | 2.0.20230320 | Corretto 11.0.18.10.1 | 3.2.0 | Tomcat 8.5.79 | nginx 1.22.1 (default), Apache 2.4.56 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.3.6** <br /> * 64bit Amazon Linux 2 v4.3.6 running Tomcat 8.5 Corretto 8 *  | 2.0.20230320 | Corretto 8.362.08.1 | 3.2.0 | Tomcat 8.5.79 | nginx 1.22.1 (default), Apache 2.4.56 | 
 
-## March 7, 2023 – April 2, 2023
+## March 7, 2023 – April 3, 2023
 <a name="platform-history-2023-03-07"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between March 7, 2023 and April 2, 2023:
+The following Elastic Beanstalk platform versions for Tomcat were current between March 7, 2023 and April 3, 2023:
 
 
 
@@ -1684,10 +1702,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.3.5** <br /> * 64bit Amazon Linux 2 v4.3.5 running Tomcat 8.5 Corretto 11 *  | 2.0.20230221 | Corretto 11.0.18.10.1 | 3.2.0 | Tomcat 8.5.79 | nginx 1.22.1 (default), Apache 2.4.55 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.3.5** <br /> * 64bit Amazon Linux 2 v4.3.5 running Tomcat 8.5 Corretto 8 *  | 2.0.20230221 | Corretto 8.362.08.1 | 3.2.0 | Tomcat 8.5.79 | nginx 1.22.1 (default), Apache 2.4.55 | 
 
-## February 1, 2023 – March 6, 2023
+## February 1, 2023 – March 7, 2023
 <a name="platform-history-2023-02-01"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between February 1, 2023 and March 6, 2023:
+The following Elastic Beanstalk platform versions for Tomcat were current between February 1, 2023 and March 7, 2023:
 
 
 
@@ -1696,10 +1714,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.3.4** <br /> * 64bit Amazon Linux 2 v4.3.4 running Tomcat 8.5 Corretto 11 *  | 2.0.20230119 | Corretto 11.0.18.10.1 | 3.2.0 | Tomcat 8.5.79 | nginx 1.22.1 (default), Apache 2.4.54 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.3.4** <br /> * 64bit Amazon Linux 2 v4.3.4 running Tomcat 8.5 Corretto 8 *  | 2.0.20230119 | Corretto 8.362.08.1 | 3.2.0 | Tomcat 8.5.79 | nginx 1.22.1 (default), Apache 2.4.54 | 
 
-## December 29, 2022 – January 31, 2023
+## December 29, 2022 – February 1, 2023
 <a name="platform-history-2022-12-29"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between December 29, 2022 and January 31, 2023:
+The following Elastic Beanstalk platform versions for Tomcat were current between December 29, 2022 and February 1, 2023:
 
 
 
@@ -1708,10 +1726,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.3.3** <br /> * 64bit Amazon Linux 2 v4.3.3 running Tomcat 8.5 Corretto 11 *  | 2.0.20221210 | Corretto 11.0.17.8.1 | 3.2.0 | Tomcat 8.5.79 | nginx 1.22.0 (default), Apache 2.4.54 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.3.3** <br /> * 64bit Amazon Linux 2 v4.3.3 running Tomcat 8.5 Corretto 8 *  | 2.0.20221210 | Corretto 8.352.08.1 | 3.2.0 | Tomcat 8.5.79 | nginx 1.22.0 (default), Apache 2.4.54 | 
 
-## December 6, 2022 – December 28, 2022
+## December 6, 2022 – December 29, 2022
 <a name="platform-history-2022-12-06"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between December 6, 2022 and December 28, 2022:
+The following Elastic Beanstalk platform versions for Tomcat were current between December 6, 2022 and December 29, 2022:
 
 
 
@@ -1720,10 +1738,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.3.2** <br /> * 64bit Amazon Linux 2 v4.3.2 running Tomcat 8.5 Corretto 11 *  | 2.0.20221103 | Corretto 11.0.17.8.1 | 3.2.0 | Tomcat 8.5.79 | nginx 1.22.0 (default), Apache 2.4.54 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.3.2** <br /> * 64bit Amazon Linux 2 v4.3.2 running Tomcat 8.5 Corretto 8 *  | 2.0.20221103 | Corretto 8.352.08.1 | 3.2.0 | Tomcat 8.5.79 | nginx 1.22.0 (default), Apache 2.4.54 | 
 
-## November 4, 2022 – December 5, 2022
+## November 4, 2022 – December 6, 2022
 <a name="platform-history-2022-11-04"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between November 4, 2022 and December 5, 2022:
+The following Elastic Beanstalk platform versions for Tomcat were current between November 4, 2022 and December 6, 2022:
 
 
 
@@ -1732,10 +1750,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.3.1** <br /> * 64bit Amazon Linux 2 v4.3.1 running Tomcat 8.5 Corretto 11 *  | 2.0.20221004 | Corretto 11.0.17.8.1 | 3.2.0 | Tomcat 8.5.79 | nginx 1.22.0 (default), Apache 2.4.54 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.3.1** <br /> * 64bit Amazon Linux 2 v4.3.1 running Tomcat 8.5 Corretto 8 *  | 2.0.20221004 | Corretto 8.352.08.1 | 3.2.0 | Tomcat 8.5.79 | nginx 1.22.0 (default), Apache 2.4.54 | 
 
-## October 3, 2022 – November 3, 2022
+## October 3, 2022 – November 4, 2022
 <a name="platform-history-2022-10-03"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between October 3, 2022 and November 3, 2022:
+The following Elastic Beanstalk platform versions for Tomcat were current between October 3, 2022 and November 4, 2022:
 
 
 
@@ -1744,10 +1762,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.3.0** <br /> * 64bit Amazon Linux 2 v4.3.0 running Tomcat 8.5 Corretto 11 *  | 2.0.20220912 | Corretto 11.0.16.9.1 | 3.2.0 | Tomcat 8.5.79 | nginx 1.20.0 (default), Apache 2.4.54 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.3.0** <br /> * 64bit Amazon Linux 2 v4.3.0 running Tomcat 8.5 Corretto 8 *  | 2.0.20220912 | Corretto 8.342.07.4 | 3.2.0 | Tomcat 8.5.79 | nginx 1.20.0 (default), Apache 2.4.54 | 
 
-## August 31, 2022 – October 2, 2022
+## August 31, 2022 – October 3, 2022
 <a name="platform-history-2022-08-31"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between August 31, 2022 and October 2, 2022:
+The following Elastic Beanstalk platform versions for Tomcat were current between August 31, 2022 and October 3, 2022:
 
 
 
@@ -1756,10 +1774,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.2.18** <br /> * 64bit Amazon Linux 2 v4.2.18 running Tomcat 8.5 Corretto 11 *  | 2.0.20220805 | Corretto 11.0.16.9.1 | 3.2.0 | Tomcat 8.5.79 | nginx 1.20.0 (default), Apache 2.4.54 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.2.18** <br /> * 64bit Amazon Linux 2 v4.2.18 running Tomcat 8.5 Corretto 8 *  | 2.0.20220805 | Corretto 8.342.07.4 | 3.2.0 | Tomcat 8.5.79 | nginx 1.20.0 (default), Apache 2.4.54 | 
 
-## August 8, 2022 – August 30, 2022
+## August 8, 2022 – August 31, 2022
 <a name="platform-history-2022-08-08"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between August 8, 2022 and August 30, 2022:
+The following Elastic Beanstalk platform versions for Tomcat were current between August 8, 2022 and August 31, 2022:
 
 
 
@@ -1768,10 +1786,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.2.17** <br /> * 64bit Amazon Linux 2 v4.2.17 running Tomcat 8.5 Corretto 11 *  | 2.0.20220719 | Corretto 11.0.16.8.1 | 3.2.0 | Tomcat 8.5.79 | nginx 1.20.0 (default), Apache 2.4.54 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.2.17** <br /> * 64bit Amazon Linux 2 v4.2.17 running Tomcat 8.5 Corretto 8 *  | 2.0.20220719 | Corretto 8.342.07.3 | 3.2.0 | Tomcat 8.5.79 | nginx 1.20.0 (default), Apache 2.4.54 | 
 
-## July 18, 2022 – August 7, 2022
+## July 18, 2022 – August 8, 2022
 <a name="platform-history-2022-07-18"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between July 18, 2022 and August 7, 2022:
+The following Elastic Beanstalk platform versions for Tomcat were current between July 18, 2022 and August 8, 2022:
 
 
 
@@ -1780,10 +1798,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 11 with Tomcat 8.5 AL2 version 4.2.16** <br /> * 64bit Amazon Linux 2 v4.2.16 running Tomcat 8.5 Corretto 11 *  | 2.0.20220606 | Corretto 11.0.15.9.1 | 3.2.0 | Tomcat 8.5.75 | nginx 1.20.0 (default), Apache 2.4.53 | 
 |  ** Corretto 8 with Tomcat 8.5 AL2 version 4.2.16** <br /> * 64bit Amazon Linux 2 v4.2.16 running Tomcat 8.5 Corretto 8 *  | 2.0.20220606 | Corretto 8.332.08.1 | 3.2.0 | Tomcat 8.5.75 | nginx 1.20.0 (default), Apache 2.4.53 | 
 
-## June 29, 2022 – July 17, 2022
+## June 29, 2022 – July 18, 2022
 <a name="platform-history-2022-06-29"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between June 29, 2022 and July 17, 2022:
+The following Elastic Beanstalk platform versions for Tomcat were current between June 29, 2022 and July 18, 2022:
 
 
 
@@ -1794,10 +1812,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.21** <br /> * 64bit Amazon Linux 2018.03 v3.4.21 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_312 | 3.1.0 | Tomcat 8.5.75 | Apache 2.4.53 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.21** <br /> * 64bit Amazon Linux 2018.03 v3.4.21 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.109 | Apache 2.4.53 (default), Nginx 1.18.0 | 
 
-## June 22, 2022 – June 28, 2022
+## June 22, 2022 – June 29, 2022
 <a name="platform-history-2022-06-22"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between June 22, 2022 and June 28, 2022:
+The following Elastic Beanstalk platform versions for Tomcat were current between June 22, 2022 and June 29, 2022:
 
 
 
@@ -1810,10 +1828,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.21** <br /> * 64bit Amazon Linux 2018.03 v3.4.21 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_312 | 3.1.0 | Tomcat 8.5.75 | Apache 2.4.53 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.21** <br /> * 64bit Amazon Linux 2018.03 v3.4.21 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.109 | Apache 2.4.53 (default), Nginx 1.18.0 | 
 
-## May 26, 2022 – June 21, 2022
+## May 26, 2022 – June 22, 2022
 <a name="platform-history-2022-05-26"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between May 26, 2022 and June 21, 2022:
+The following Elastic Beanstalk platform versions for Tomcat were current between May 26, 2022 and June 22, 2022:
 
 
 
@@ -1826,10 +1844,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.20** <br /> * 64bit Amazon Linux 2018.03 v3.4.20 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_312 | 3.1.0 | Tomcat 8.5.75 | Apache 2.4.53 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.20** <br /> * 64bit Amazon Linux 2018.03 v3.4.20 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.109 | Apache 2.4.53 (default), Nginx 1.18.0 | 
 
-## April 29, 2022 – May 25, 2022
+## April 29, 2022 – May 26, 2022
 <a name="platform-history-2022-04-29"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between April 29, 2022 and May 25, 2022:
+The following Elastic Beanstalk platform versions for Tomcat were current between April 29, 2022 and May 26, 2022:
 
 
 
@@ -1842,10 +1860,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.19** <br /> * 64bit Amazon Linux 2018.03 v3.4.19 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_312 | 3.1.0 | Tomcat 8.5.75 | Apache 2.4.52 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.19** <br /> * 64bit Amazon Linux 2018.03 v3.4.19 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.109 | Apache 2.4.52 (default), Nginx 1.18.0 | 
 
-## March 31, 2022 – April 28, 2022
+## March 31, 2022 – April 29, 2022
 <a name="platform-history-2022-03-31"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between March 31, 2022 and April 28, 2022:
+The following Elastic Beanstalk platform versions for Tomcat were current between March 31, 2022 and April 29, 2022:
 
 
 
@@ -1858,10 +1876,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.18** <br /> * 64bit Amazon Linux 2018.03 v3.4.18 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_312 | 3.1.0 | Tomcat 8.5.75 | Apache 2.4.52 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.18** <br /> * 64bit Amazon Linux 2018.03 v3.4.18 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.109 | Apache 2.4.52 (default), Nginx 1.18.0 | 
 
-## March 2, 2022 – March 30, 2022
+## March 2, 2022 – March 31, 2022
 <a name="platform-history-2022-03-02"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between March 2, 2022 and March 30, 2022:
+The following Elastic Beanstalk platform versions for Tomcat were current between March 2, 2022 and March 31, 2022:
 
 
 
@@ -1874,10 +1892,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.17** <br /> * 64bit Amazon Linux 2018.03 v3.4.17 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_312 | 3.1.0 | Tomcat 8.5.72 | Apache 2.4.52 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.17** <br /> * 64bit Amazon Linux 2018.03 v3.4.17 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.109 | Apache 2.4.52 (default), Nginx 1.18.0 | 
 
-## February 3, 2022 – March 1, 2022
+## February 3, 2022 – March 2, 2022
 <a name="platform-history-2022-02-03"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between February 3, 2022 and March 1, 2022:
+The following Elastic Beanstalk platform versions for Tomcat were current between February 3, 2022 and March 2, 2022:
 
 
 
@@ -1890,10 +1908,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.16** <br /> * 64bit Amazon Linux 2018.03 v3.4.16 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_312 | 3.1.0 | Tomcat 8.5.72 | Apache 2.4.52 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.16** <br /> * 64bit Amazon Linux 2018.03 v3.4.16 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.109 | Apache 2.4.52 (default), Nginx 1.18.0 | 
 
-## December 28, 2021 – February 2, 2022
+## December 28, 2021 – February 3, 2022
 <a name="platform-history-2021-12-28"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between December 28, 2021 and February 2, 2022:
+The following Elastic Beanstalk platform versions for Tomcat were current between December 28, 2021 and February 3, 2022:
 
 
 
@@ -1906,10 +1924,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.15** <br /> * 64bit Amazon Linux 2018.03 v3.4.15 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_312 | 3.1.0 | Tomcat 8.5.72 | Apache 2.4.51 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.15** <br /> * 64bit Amazon Linux 2018.03 v3.4.15 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.109 | Apache 2.4.51 (default), Nginx 1.18.0 | 
 
-## December 21, 2021 – December 27, 2021
+## December 21, 2021 – December 28, 2021
 <a name="platform-history-2021-12-21"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between December 21, 2021 and December 27, 2021:
+The following Elastic Beanstalk platform versions for Tomcat were current between December 21, 2021 and December 28, 2021:
 
 
 
@@ -1922,10 +1940,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.14** <br /> * 64bit Amazon Linux 2018.03 v3.4.14 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_312 | 3.1.0 | Tomcat 8.5.72 | Apache 2.4.51 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.14** <br /> * 64bit Amazon Linux 2018.03 v3.4.14 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.109 | Apache 2.4.51 (default), Nginx 1.18.0 | 
 
-## November 24, 2021 – December 20, 2021
+## November 24, 2021 – December 21, 2021
 <a name="platform-history-2021-11-24"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between November 24, 2021 and December 20, 2021:
+The following Elastic Beanstalk platform versions for Tomcat were current between November 24, 2021 and December 21, 2021:
 
 
 
@@ -1938,10 +1956,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.13** <br /> * 64bit Amazon Linux 2018.03 v3.4.13 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_302 | 3.1.0 | Tomcat 8.5.72 | Apache 2.4.51 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.13** <br /> * 64bit Amazon Linux 2018.03 v3.4.13 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.109 | Apache 2.4.51 (default), Nginx 1.18.0 | 
 
-## November 19, 2021 – November 23, 2021
+## November 19, 2021 – November 24, 2021
 <a name="platform-history-2021-11-19"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between November 19, 2021 and November 23, 2021:
+The following Elastic Beanstalk platform versions for Tomcat were current between November 19, 2021 and November 24, 2021:
 
 
 
@@ -1954,10 +1972,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.12** <br /> * 64bit Amazon Linux 2018.03 v3.4.12 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_302 | 3.1.0 | Tomcat 8.5.69 | Apache 2.4.51 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.12** <br /> * 64bit Amazon Linux 2018.03 v3.4.12 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.109 | Apache 2.4.51 (default), Nginx 1.18.0 | 
 
-## October 21, 2021 – November 18, 2021
+## October 21, 2021 – November 19, 2021
 <a name="platform-history-2021-10-21"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between October 21, 2021 and November 18, 2021:
+The following Elastic Beanstalk platform versions for Tomcat were current between October 21, 2021 and November 19, 2021:
 
 
 
@@ -1970,10 +1988,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.12** <br /> * 64bit Amazon Linux 2018.03 v3.4.12 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_302 | 3.1.0 | Tomcat 8.5.69 | Apache 2.4.51 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.12** <br /> * 64bit Amazon Linux 2018.03 v3.4.12 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.109 | Apache 2.4.51 (default), Nginx 1.18.0 | 
 
-## October 3, 2021 – October 20, 2021
+## October 3, 2021 – October 21, 2021
 <a name="platform-history-2021-10-03"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between October 3, 2021 and October 20, 2021:
+The following Elastic Beanstalk platform versions for Tomcat were current between October 3, 2021 and October 21, 2021:
 
 
 
@@ -1986,10 +2004,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.11** <br /> * 64bit Amazon Linux 2018.03 v3.4.11 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_302 | 3.1.0 | Tomcat 8.5.69 | Apache 2.4.48 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.11** <br /> * 64bit Amazon Linux 2018.03 v3.4.11 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.109 | Apache 2.4.48 (default), Nginx 1.18.0 | 
 
-## September 2, 2021 – October 2, 2021
+## September 2, 2021 – October 3, 2021
 <a name="platform-history-2021-09-02"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between September 2, 2021 and October 2, 2021:
+The following Elastic Beanstalk platform versions for Tomcat were current between September 2, 2021 and October 3, 2021:
 
 
 
@@ -2002,10 +2020,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.10** <br /> * 64bit Amazon Linux 2018.03 v3.4.10 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_292 | 3.1.0 | Tomcat 8.5.63 | Apache 2.4.48 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.10** <br /> * 64bit Amazon Linux 2018.03 v3.4.10 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.108 | Apache 2.4.48 (default), Nginx 1.18.0 | 
 
-## July 30, 2021 – September 1, 2021
+## July 30, 2021 – September 2, 2021
 <a name="platform-history-2021-07-30"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between July 30, 2021 and September 1, 2021:
+The following Elastic Beanstalk platform versions for Tomcat were current between July 30, 2021 and September 2, 2021:
 
 
 
@@ -2018,10 +2036,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.10** <br /> * 64bit Amazon Linux 2018.03 v3.4.10 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_292 | 3.1.0 | Tomcat 8.5.63 | Apache 2.4.48 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.10** <br /> * 64bit Amazon Linux 2018.03 v3.4.10 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.108 | Apache 2.4.48 (default), Nginx 1.18.0 | 
 
-## July 21, 2021 – July 29, 2021
+## July 21, 2021 – July 30, 2021
 <a name="platform-history-2021-07-21"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between July 21, 2021 and July 29, 2021:
+The following Elastic Beanstalk platform versions for Tomcat were current between July 21, 2021 and July 30, 2021:
 
 
 
@@ -2034,10 +2052,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.9** <br /> * 64bit Amazon Linux 2018.03 v3.4.9 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_292 | 3.1.0 | Tomcat 8.5.63 | Apache 2.4.48 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.9** <br /> * 64bit Amazon Linux 2018.03 v3.4.9 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.108 | Apache 2.4.48 (default), Nginx 1.18.0 | 
 
-## July 8, 2021 – July 20, 2021
+## July 8, 2021 – July 21, 2021
 <a name="platform-history-2021-07-08"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between July 8, 2021 and July 20, 2021:
+The following Elastic Beanstalk platform versions for Tomcat were current between July 8, 2021 and July 21, 2021:
 
 
 
@@ -2050,10 +2068,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.8** <br /> * 64bit Amazon Linux 2018.03 v3.4.8 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_282 | 3.1.0 | Tomcat 8.5.63 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.8** <br /> * 64bit Amazon Linux 2018.03 v3.4.8 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.108 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 
-## July 7, 2021 – July 7, 2021
+## July 7, 2021 – July 8, 2021
 <a name="platform-history-2021-07-07"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between July 7, 2021 and July 7, 2021:
+The following Elastic Beanstalk platform versions for Tomcat were current between July 7, 2021 and July 8, 2021:
 
 
 
@@ -2066,10 +2084,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 8 with Tomcat 7 AL2 version 4.2.2** <br /> * 64bit Amazon Linux 2 v4.2.2 running Tomcat 7 Corretto 8 *  | 2.0.20210617 | Corretto 8.292.10.1 | 3.2.0 | Tomcat 7.0.76 | nginx 1.20.0 (default), Apache 2.4.46 | 
 |  ** Java 7 with Tomcat 7 version 3.4.7** <br /> * 64bit Amazon Linux 2018.03 v3.4.7 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.108 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 
-## June 11, 2021 – July 6, 2021
+## June 11, 2021 – July 7, 2021
 <a name="platform-history-2021-06-11"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between June 11, 2021 and July 6, 2021:
+The following Elastic Beanstalk platform versions for Tomcat were current between June 11, 2021 and July 7, 2021:
 
 
 
@@ -2082,10 +2100,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 8 with Tomcat 7 AL2 version 4.2.1** <br /> * 64bit Amazon Linux 2 v4.2.1 running Tomcat 7 Corretto 8 *  | 2.0.20210525 | Corretto 8.292.10.1 | 3.2.0 | Tomcat 7.0.76 | nginx 1.20.0 (default), Apache 2.4.46 | 
 |  ** Java 7 with Tomcat 7 version 3.4.7** <br /> * 64bit Amazon Linux 2018.03 v3.4.7 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.108 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 
-## June 1, 2021 – June 10, 2021
+## June 1, 2021 – June 11, 2021
 <a name="platform-history-2021-06-01"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between June 1, 2021 and June 10, 2021:
+The following Elastic Beanstalk platform versions for Tomcat were current between June 1, 2021 and June 11, 2021:
 
 
 
@@ -2098,10 +2116,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 8 with Tomcat 7 AL2 version 4.2.0** <br /> * 64bit Amazon Linux 2 v4.2.0 running Tomcat 7 Corretto 8 *  | 2.0.20210427 | Corretto 8.292.10.1 | 3.2.0 | Tomcat 7.0.76 | nginx 1.20.0 (default), Apache 2.4.46 | 
 |  ** Java 7 with Tomcat 7 version 3.4.7** <br /> * 64bit Amazon Linux 2018.03 v3.4.7 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.108 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 
-## May 26, 2021 – May 31, 2021
+## May 26, 2021 – June 1, 2021
 <a name="platform-history-2021-05-26"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between May 26, 2021 and May 31, 2021:
+The following Elastic Beanstalk platform versions for Tomcat were current between May 26, 2021 and June 1, 2021:
 
 
 
@@ -2114,10 +2132,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 8 with Tomcat 7 AL2 version 4.1.8** <br /> * 64bit Amazon Linux 2 v4.1.8 running Tomcat 7 Corretto 8 *  | 2.0.20210421 | Corretto 8.292.10.1 | 3.2.0 | Tomcat 7.0.76 | nginx 1.18.0 (default), Apache 2.4.46 | 
 |  ** Java 7 with Tomcat 7 version 3.4.7** <br /> * 64bit Amazon Linux 2018.03 v3.4.7 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.108 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 
-## May 3, 2021 – May 25, 2021
+## May 3, 2021 – May 26, 2021
 <a name="platform-history-2021-05-03"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between May 3, 2021 and May 25, 2021:
+The following Elastic Beanstalk platform versions for Tomcat were current between May 3, 2021 and May 26, 2021:
 
 
 
@@ -2130,10 +2148,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Corretto 8 with Tomcat 7 AL2 version 4.1.8** <br /> * 64bit Amazon Linux 2 v4.1.8 running Tomcat 7 Corretto 8 *  | 2.0.20210421 | Corretto 8.292.10.1 | 3.2.0 | Tomcat 7.0.76 | nginx 1.18.0 (default), Apache 2.4.46 | 
 |  ** Java 7 with Tomcat 7 version 3.4.6** <br /> * 64bit Amazon Linux 2018.03 v3.4.6 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.108 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 
-## April 21, 2021 – May 2, 2021
+## April 21, 2021 – May 3, 2021
 <a name="platform-history-2021-04-21"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between April 21, 2021 and May 2, 2021:
+The following Elastic Beanstalk platform versions for Tomcat were current between April 21, 2021 and May 3, 2021:
 
 
 
@@ -2146,10 +2164,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.6** <br /> * 64bit Amazon Linux 2018.03 v3.4.6 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_282 | 3.1.0 | Tomcat 8.5.63 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.6** <br /> * 64bit Amazon Linux 2018.03 v3.4.6 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.108 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 
-## March 31, 2021 – April 20, 2021
+## March 31, 2021 – April 21, 2021
 <a name="platform-history-2021-03-31"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between March 31, 2021 and April 20, 2021:
+The following Elastic Beanstalk platform versions for Tomcat were current between March 31, 2021 and April 21, 2021:
 
 
 
@@ -2162,10 +2180,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.5** <br /> * 64bit Amazon Linux 2018.03 v3.4.5 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_282 | 3.1.0 | Tomcat 8.5.63 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.5** <br /> * 64bit Amazon Linux 2018.03 v3.4.5 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.107 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 
-## March 30, 2021 – March 30, 2021
+## March 30, 2021 – March 31, 2021
 <a name="platform-history-2021-03-30"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between March 30, 2021 and March 30, 2021:
+The following Elastic Beanstalk platform versions for Tomcat were current between March 30, 2021 and March 31, 2021:
 
 
 
@@ -2178,10 +2196,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.5** <br /> * 64bit Amazon Linux 2018.03 v3.4.5 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_282 | 3.1.0 | Tomcat 8.5.63 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.5** <br /> * 64bit Amazon Linux 2018.03 v3.4.5 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.107 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 
-## March 1, 2021 – March 29, 2021
+## March 1, 2021 – March 30, 2021
 <a name="platform-history-2021-03-01"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between March 1, 2021 and March 29, 2021:
+The following Elastic Beanstalk platform versions for Tomcat were current between March 1, 2021 and March 30, 2021:
 
 
 
@@ -2194,10 +2212,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.4** <br /> * 64bit Amazon Linux 2018.03 v3.4.4 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_272 | 3.1.0 | Tomcat 8.5.60 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.4** <br /> * 64bit Amazon Linux 2018.03 v3.4.4 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.107 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 
-## February 26, 2021 – February 28, 2021
+## February 26, 2021 – March 1, 2021
 <a name="platform-history-2021-02-26"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between February 26, 2021 and February 28, 2021:
+The following Elastic Beanstalk platform versions for Tomcat were current between February 26, 2021 and March 1, 2021:
 
 
 
@@ -2210,10 +2228,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.3** <br /> * 64bit Amazon Linux 2018.03 v3.4.3 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_272 | 3.1.0 | Tomcat 8.5.60 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.3** <br /> * 64bit Amazon Linux 2018.03 v3.4.3 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.107 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 
-## January 29, 2021 – February 25, 2021
+## January 29, 2021 – February 26, 2021
 <a name="platform-history-2021-01-29"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between January 29, 2021 and February 25, 2021:
+The following Elastic Beanstalk platform versions for Tomcat were current between January 29, 2021 and February 26, 2021:
 
 
 
@@ -2226,10 +2244,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.3** <br /> * 64bit Amazon Linux 2018.03 v3.4.3 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_272 | 3.1.0 | Tomcat 8.5.60 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.3** <br /> * 64bit Amazon Linux 2018.03 v3.4.3 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.107 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 
-## January 28, 2021 – January 28, 2021
+## January 28, 2021 – January 29, 2021
 <a name="platform-history-2021-01-28"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between January 28, 2021 and January 28, 2021:
+The following Elastic Beanstalk platform versions for Tomcat were current between January 28, 2021 and January 29, 2021:
 
 
 
@@ -2242,10 +2260,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.3** <br /> * 64bit Amazon Linux 2018.03 v3.4.3 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_272 | 3.1.0 | Tomcat 8.5.60 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.3** <br /> * 64bit Amazon Linux 2018.03 v3.4.3 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.107 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 
-## December 30, 2020 – January 27, 2021
+## December 30, 2020 – January 28, 2021
 <a name="platform-history-2020-12-30"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between December 30, 2020 and January 27, 2021:
+The following Elastic Beanstalk platform versions for Tomcat were current between December 30, 2020 and January 28, 2021:
 
 
 
@@ -2258,10 +2276,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.2** <br /> * 64bit Amazon Linux 2018.03 v3.4.2 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_265 | 3.1.0 | Tomcat 8.5.57 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.2** <br /> * 64bit Amazon Linux 2018.03 v3.4.2 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.104 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 
-## December 29, 2020 – December 29, 2020
+## December 29, 2020 – December 30, 2020
 <a name="platform-history-2020-12-29"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between December 29, 2020 and December 29, 2020:
+The following Elastic Beanstalk platform versions for Tomcat were current between December 29, 2020 and December 30, 2020:
 
 
 
@@ -2274,10 +2292,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.1** <br /> * 64bit Amazon Linux 2018.03 v3.4.1 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_265 | 3.1.0 | Tomcat 8.5.57 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.1** <br /> * 64bit Amazon Linux 2018.03 v3.4.1 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.104 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 
-## November 11, 2020 – December 28, 2020
+## November 11, 2020 – December 29, 2020
 <a name="platform-history-2020-11-11"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between November 11, 2020 and December 28, 2020:
+The following Elastic Beanstalk platform versions for Tomcat were current between November 11, 2020 and December 29, 2020:
 
 
 
@@ -2290,10 +2308,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8.5 version 3.4.1** <br /> * 64bit Amazon Linux 2018.03 v3.4.1 running Tomcat 8.5 Java 8 *  | 2018.03.0 | Java 1.8.0\_265 | 3.1.0 | Tomcat 8.5.57 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 |  ** Java 7 with Tomcat 7 version 3.4.1** <br /> * 64bit Amazon Linux 2018.03 v3.4.1 running Tomcat 7 Java 7 *  | 2018.03.0 | Java 1.7.0\_261 | 3.1.0 | Tomcat 7.0.104 | Apache 2.4.46 (default), Nginx 1.18.0 | 
 
-## November 10, 2020 – November 10, 2020
+## November 10, 2020 – November 11, 2020
 <a name="platform-history-2020-11-10"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between November 10, 2020 and November 10, 2020:
+The following Elastic Beanstalk platform versions for Tomcat were current between November 10, 2020 and November 11, 2020:
 
 
 
@@ -2308,10 +2326,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8 version 3.4.0** <br /> * 64bit Amazon Linux 2018.03 v3.4.0 running Tomcat 8 Java 8 *  | 2018.03.0 | Java 1.8.0\_265 | 3.1.0 | Tomcat 8.0.53 | Apache 2.4.46 (default), Apache 2.2.34, Nginx 1.18.0 | 
 |  ** Java 6 with Tomcat 7 version 3.4.0** <br /> * 64bit Amazon Linux 2018.03 v3.4.0 running Tomcat 7 Java 6 *  | 2018.03.0 | Java 1.6.0\_41 | 3.1.0 | Tomcat 7.0.104 | Apache 2.4.46 (default), Apache 2.2.34, Nginx 1.18.0 | 
 
-## October 7, 2020 – November 9, 2020
+## October 7, 2020 – November 10, 2020
 <a name="platform-history-2020-10-07"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between October 7, 2020 and November 9, 2020:
+The following Elastic Beanstalk platform versions for Tomcat were current between October 7, 2020 and November 10, 2020:
 
 
 
@@ -2326,10 +2344,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8 version 3.4.0** <br /> * 64bit Amazon Linux 2018.03 v3.4.0 running Tomcat 8 Java 8 *  | 2018.03.0 | Java 1.8.0\_265 | 3.1.0 | Tomcat 8.0.53 | Apache 2.4.46 (default), Apache 2.2.34, Nginx 1.18.0 | 
 |  ** Java 6 with Tomcat 7 version 3.4.0** <br /> * 64bit Amazon Linux 2018.03 v3.4.0 running Tomcat 7 Java 6 *  | 2018.03.0 | Java 1.6.0\_41 | 3.1.0 | Tomcat 7.0.104 | Apache 2.4.46 (default), Apache 2.2.34, Nginx 1.18.0 | 
 
-## October 6, 2020 – October 6, 2020
+## October 6, 2020 – October 7, 2020
 <a name="platform-history-2020-10-06"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between October 6, 2020 and October 6, 2020:
+The following Elastic Beanstalk platform versions for Tomcat were current between October 6, 2020 and October 7, 2020:
 
 
 
@@ -2344,10 +2362,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8 version 3.3.10** <br /> * 64bit Amazon Linux 2018.03 v3.3.10 running Tomcat 8 Java 8 *  | 2018.03.0 | Java 1.8.0\_252 | 3.1.0 | Tomcat 8.0.53 | Apache 2.4.46 (default), Apache 2.2.34, Nginx 1.16.1 | 
 |  ** Java 6 with Tomcat 7 version 3.3.10** <br /> * 64bit Amazon Linux 2018.03 v3.3.10 running Tomcat 7 Java 6 *  | 2018.03.0 | Java 1.6.0\_41 | 3.1.0 | Tomcat 7.0.104 | Apache 2.4.46 (default), Apache 2.2.34, Nginx 1.16.1 | 
 
-## September 10, 2020 – October 5, 2020
+## September 10, 2020 – October 6, 2020
 <a name="platform-history-2020-09-10"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between September 10, 2020 and October 5, 2020:
+The following Elastic Beanstalk platform versions for Tomcat were current between September 10, 2020 and October 6, 2020:
 
 
 
@@ -2362,10 +2380,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8 version 3.3.10** <br /> * 64bit Amazon Linux 2018.03 v3.3.10 running Tomcat 8 Java 8 *  | 2018.03.0 | Java 1.8.0\_252 | 3.1.0 | Tomcat 8.0.53 | Apache 2.4.46 (default), Apache 2.2.34, Nginx 1.16.1 | 
 |  ** Java 6 with Tomcat 7 version 3.3.10** <br /> * 64bit Amazon Linux 2018.03 v3.3.10 running Tomcat 7 Java 6 *  | 2018.03.0 | Java 1.6.0\_41 | 3.1.0 | Tomcat 7.0.104 | Apache 2.4.46 (default), Apache 2.2.34, Nginx 1.16.1 | 
 
-## September 3, 2020 – September 9, 2020
+## September 3, 2020 – September 10, 2020
 <a name="platform-history-2020-09-03"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between September 3, 2020 and September 9, 2020:
+The following Elastic Beanstalk platform versions for Tomcat were current between September 3, 2020 and September 10, 2020:
 
 
 
@@ -2380,10 +2398,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8 version 3.3.9** <br /> * 64bit Amazon Linux 2018.03 v3.3.9 running Tomcat 8 Java 8 *  | 2018.03.0 | Java 1.8.0\_252 | 3.1.0 | Tomcat 8.0.53 | Apache 2.4.43 (default), Apache 2.2.34, Nginx 1.16.1 | 
 |  ** Java 6 with Tomcat 7 version 3.3.9** <br /> * 64bit Amazon Linux 2018.03 v3.3.9 running Tomcat 7 Java 6 *  | 2018.03.0 | Java 1.6.0\_41 | 3.1.0 | Tomcat 7.0.104 | Apache 2.4.43 (default), Apache 2.2.34, Nginx 1.16.1 | 
 
-## August 7, 2020 – September 2, 2020
+## August 7, 2020 – September 3, 2020
 <a name="platform-history-2020-08-07"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between August 7, 2020 and September 2, 2020:
+The following Elastic Beanstalk platform versions for Tomcat were current between August 7, 2020 and September 3, 2020:
 
 
 
@@ -2398,10 +2416,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8 version 3.3.9** <br /> * 64bit Amazon Linux 2018.03 v3.3.9 running Tomcat 8 Java 8 *  | 2018.03.0 | Java 1.8.0\_252 | 3.1.0 | Tomcat 8.0.53 | Apache 2.4.43 (default), Apache 2.2.34, Nginx 1.16.1 | 
 |  ** Java 6 with Tomcat 7 version 3.3.9** <br /> * 64bit Amazon Linux 2018.03 v3.3.9 running Tomcat 7 Java 6 *  | 2018.03.0 | Java 1.6.0\_41 | 3.1.0 | Tomcat 7.0.104 | Apache 2.4.43 (default), Apache 2.2.34, Nginx 1.16.1 | 
 
-## August 4, 2020 – August 6, 2020
+## August 4, 2020 – August 7, 2020
 <a name="platform-history-2020-08-04"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between August 4, 2020 and August 6, 2020:
+The following Elastic Beanstalk platform versions for Tomcat were current between August 4, 2020 and August 7, 2020:
 
 
 
@@ -2416,10 +2434,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8 version 3.3.8** <br /> * 64bit Amazon Linux 2018.03 v3.3.8 running Tomcat 8 Java 8 *  | 2018.03.0 | Java 1.8.0\_252 | 3.1.0 | Tomcat 8.0.53 | Apache 2.4.43 (default), Apache 2.2.34, Nginx 1.16.1 | 
 |  ** Java 6 with Tomcat 7 version 3.3.8** <br /> * 64bit Amazon Linux 2018.03 v3.3.8 running Tomcat 7 Java 6 *  | 2018.03.0 | Java 1.6.0\_41 | 3.1.0 | Tomcat 7.0.104 | Apache 2.4.43 (default), Apache 2.2.34, Nginx 1.16.1 | 
 
-## July 6, 2020 – August 3, 2020
+## July 6, 2020 – August 4, 2020
 <a name="platform-history-2020-07-06"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between July 6, 2020 and August 3, 2020:
+The following Elastic Beanstalk platform versions for Tomcat were current between July 6, 2020 and August 4, 2020:
 
 
 
@@ -2434,10 +2452,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8 version 3.3.8** <br /> * 64bit Amazon Linux 2018.03 v3.3.8 running Tomcat 8 Java 8 *  | 2018.03.0 | Java 1.8.0\_252 | 3.1.0 | Tomcat 8.0.53 | Apache 2.4.43 (default), Apache 2.2.34, Nginx 1.16.1 | 
 |  ** Java 6 with Tomcat 7 version 3.3.8** <br /> * 64bit Amazon Linux 2018.03 v3.3.8 running Tomcat 7 Java 6 *  | 2018.03.0 | Java 1.6.0\_41 | 3.1.0 | Tomcat 7.0.104 | Apache 2.4.43 (default), Apache 2.2.34, Nginx 1.16.1 | 
 
-## June 23, 2020 – July 5, 2020
+## June 23, 2020 – July 6, 2020
 <a name="platform-history-2020-06-23"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between June 23, 2020 and July 5, 2020:
+The following Elastic Beanstalk platform versions for Tomcat were current between June 23, 2020 and July 6, 2020:
 
 
 
@@ -2452,10 +2470,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8 version 3.3.7** <br /> * 64bit Amazon Linux 2018.03 v3.3.7 running Tomcat 8 Java 8 *  | 2018.03.0 | Java 1.8.0\_252 | 3.1.0 | Tomcat 8.0.53 | Apache 2.4.43 (default), Apache 2.2.34, Nginx 1.16.1 | 
 |  ** Java 6 with Tomcat 7 version 3.3.7** <br /> * 64bit Amazon Linux 2018.03 v3.3.7 running Tomcat 7 Java 6 *  | 2018.03.0 | Java 1.6.0\_41 | 3.1.0 | Tomcat 7.0.100 | Apache 2.4.43 (default), Apache 2.2.34, Nginx 1.16.1 | 
 
-## June 5, 2020 – June 22, 2020
+## June 5, 2020 – June 23, 2020
 <a name="platform-history-2020-06-05"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between June 5, 2020 and June 22, 2020:
+The following Elastic Beanstalk platform versions for Tomcat were current between June 5, 2020 and June 23, 2020:
 
 
 
@@ -2470,10 +2488,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8 version 3.3.7** <br /> * 64bit Amazon Linux 2018.03 v3.3.7 running Tomcat 8 Java 8 *  | 2018.03.0 | Java 1.8.0\_252 | 3.1.0 | Tomcat 8.0.53 | Apache 2.4.43 (default), Apache 2.2.34, Nginx 1.16.1 | 
 |  ** Java 6 with Tomcat 7 version 3.3.7** <br /> * 64bit Amazon Linux 2018.03 v3.3.7 running Tomcat 7 Java 6 *  | 2018.03.0 | Java 1.6.0\_41 | 3.1.0 | Tomcat 7.0.100 | Apache 2.4.43 (default), Apache 2.2.34, Nginx 1.16.1 | 
 
-## June 3, 2020 – June 4, 2020
+## June 3, 2020 – June 5, 2020
 <a name="platform-history-2020-06-03"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between June 3, 2020 and June 4, 2020:
+The following Elastic Beanstalk platform versions for Tomcat were current between June 3, 2020 and June 5, 2020:
 
 
 
@@ -2488,10 +2506,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8 version 3.3.6** <br /> * 64bit Amazon Linux 2018.03 v3.3.6 running Tomcat 8 Java 8 *  | 2018.03.0 | Java 1.8.0\_242 | 3.1.0 | Tomcat 8.0.53 | Apache 2.4.41 (default), Apache 2.2.34, Nginx 1.16.1 | 
 |  ** Java 6 with Tomcat 7 version 3.3.6** <br /> * 64bit Amazon Linux 2018.03 v3.3.6 running Tomcat 7 Java 6 *  | 2018.03.0 | Java 1.6.0\_41 | 3.1.0 | Tomcat 7.0.100 | Apache 2.4.41 (default), Apache 2.2.34, Nginx 1.16.1 | 
 
-## May 4, 2020 – June 2, 2020
+## May 4, 2020 – June 3, 2020
 <a name="platform-history-2020-05-04"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between May 4, 2020 and June 2, 2020:
+The following Elastic Beanstalk platform versions for Tomcat were current between May 4, 2020 and June 3, 2020:
 
 
 
@@ -2502,10 +2520,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8 version 3.3.6** <br /> * 64bit Amazon Linux 2018.03 v3.3.6 running Tomcat 8 Java 8 *  | 2018.03.0 | Java 1.8.0\_242 | 3.1.0 | Tomcat 8.0.53 | Apache 2.4.41 (default), Apache 2.2.34, Nginx 1.16.1 | 
 |  ** Java 6 with Tomcat 7 version 3.3.6** <br /> * 64bit Amazon Linux 2018.03 v3.3.6 running Tomcat 7 Java 6 *  | 2018.03.0 | Java 1.6.0\_41 | 3.1.0 | Tomcat 7.0.100 | Apache 2.4.41 (default), Apache 2.2.34, Nginx 1.16.1 | 
 
-## March 27, 2020 – May 3, 2020
+## March 27, 2020 – May 4, 2020
 <a name="platform-history-2020-03-27"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between March 27, 2020 and May 3, 2020:
+The following Elastic Beanstalk platform versions for Tomcat were current between March 27, 2020 and May 4, 2020:
 
 
 
@@ -2516,10 +2534,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8 version 3.3.4** <br /> * 64bit Amazon Linux 2018.03 v3.3.4 running Tomcat 8 Java 8 *  | 2018.03.0 | Java 1.8.0\_242 | 3.1.0 | Tomcat 8.0.53 | Apache 2.4.41 (default), Apache 2.2.34, Nginx 1.16.1 | 
 |  ** Java 6 with Tomcat 7 version 3.3.4** <br /> * 64bit Amazon Linux 2018.03 v3.3.4 running Tomcat 7 Java 6 *  | 2018.03.0 | Java 1.6.0\_41 | 3.1.0 | Tomcat 7.0.100 | Apache 2.4.41 (default), Apache 2.2.34, Nginx 1.16.1 | 
 
-## February 28, 2020 – March 26, 2020
+## February 28, 2020 – March 27, 2020
 <a name="platform-history-2020-02-28"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between February 28, 2020 and March 26, 2020:
+The following Elastic Beanstalk platform versions for Tomcat were current between February 28, 2020 and March 27, 2020:
 
 
 
@@ -2530,10 +2548,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8 version 3.3.3** <br /> * 64bit Amazon Linux 2018.03 v3.3.3 running Tomcat 8 Java 8 *  | 2018.03.0 | Java 1.8.0\_232 | 3.1.0 | Tomcat 8.0.53 | Apache 2.4.41 (default), Apache 2.2.34, Nginx 1.16.1 | 
 |  ** Java 6 with Tomcat 7 version 3.3.3** <br /> * 64bit Amazon Linux 2018.03 v3.3.3 running Tomcat 7 Java 6 *  | 2018.03.0 | Java 1.6.0\_41 | 3.1.0 | Tomcat 7.0.94 | Apache 2.4.41 (default), Apache 2.2.34, Nginx 1.16.1 | 
 
-## January 21, 2020 – February 27, 2020
+## January 21, 2020 – February 28, 2020
 <a name="platform-history-2020-01-21"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between January 21, 2020 and February 27, 2020:
+The following Elastic Beanstalk platform versions for Tomcat were current between January 21, 2020 and February 28, 2020:
 
 
 
@@ -2544,10 +2562,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8 version 3.3.2** <br /> * 64bit Amazon Linux 2018.03 v3.3.2 running Tomcat 8 Java 8 *  | 2018.03.0 | Java 1.8.0\_232 | 3.1.0 | Tomcat 8.0.53 | Apache 2.4.41 (default), Apache 2.2.34, Nginx 1.16.1 | 
 |  ** Java 6 with Tomcat 7 version 3.3.2** <br /> * 64bit Amazon Linux 2018.03 v3.3.2 running Tomcat 7 Java 6 *  | 2018.03.0 | Java 1.6.0\_41 | 3.1.0 | Tomcat 7.0.94 | Apache 2.4.41 (default), Apache 2.2.34, Nginx 1.16.1 | 
 
-## November 25, 2019 – January 20, 2020
+## November 25, 2019 – January 21, 2020
 <a name="platform-history-2019-11-25"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between November 25, 2019 and January 20, 2020:
+The following Elastic Beanstalk platform versions for Tomcat were current between November 25, 2019 and January 21, 2020:
 
 
 
@@ -2558,10 +2576,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8 version 3.3.1** <br /> * 64bit Amazon Linux 2018.03 v3.3.1 running Tomcat 8 Java 8 *  | 2018.03.0 | Java 1.8.0\_222 | 3.1.0 | Tomcat 8.0.53 | Apache 2.4.41 (default), Apache 2.2.34, Nginx 1.16.1 | 
 |  ** Java 6 with Tomcat 7 version 3.3.1** <br /> * 64bit Amazon Linux 2018.03 v3.3.1 running Tomcat 7 Java 6 *  | 2018.03.0 | Java 1.6.0\_41 | 3.1.0 | Tomcat 7.0.94 | Apache 2.4.41 (default), Apache 2.2.34, Nginx 1.16.1 | 
 
-## October 17, 2019 – November 24, 2019
+## October 17, 2019 – November 25, 2019
 <a name="platform-history-2019-10-17"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between October 17, 2019 and November 24, 2019:
+The following Elastic Beanstalk platform versions for Tomcat were current between October 17, 2019 and November 25, 2019:
 
 
 
@@ -2572,10 +2590,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8 version 3.3.0** <br /> * 64bit Amazon Linux 2018.03 v3.3.0 running Tomcat 8 Java 8 *  | 2018.03.0 | Java 1.8.0\_222 | 3.1.0 | Tomcat 8.0.53 | Apache 2.4.39 (default), Apache 2.2.34, Nginx 1.16.1 | 
 |  ** Java 6 with Tomcat 7 version 3.3.0** <br /> * 64bit Amazon Linux 2018.03 v3.3.0 running Tomcat 7 Java 6 *  | 2018.03.0 | Java 1.6.0\_41 | 3.1.0 | Tomcat 7.0.94 | Apache 2.4.39 (default), Apache 2.2.34, Nginx 1.16.1 | 
 
-## September 6, 2019 – October 16, 2019
+## September 6, 2019 – October 17, 2019
 <a name="platform-history-2019-09-06"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between September 6, 2019 and October 16, 2019:
+The following Elastic Beanstalk platform versions for Tomcat were current between September 6, 2019 and October 17, 2019:
 
 
 
@@ -2586,10 +2604,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8 version 3.2.2** <br /> * 64bit Amazon Linux 2018.03 v3.2.2 running Tomcat 8 Java 8 *  | 2018.03.0 | Java 1.8.0\_222 | 3.1.0 | Tomcat 8.0.53 | Apache 2.4.39 (default), Apache 2.2.34, Nginx 1.14.1 | 
 |  ** Java 6 with Tomcat 7 version 3.2.2** <br /> * 64bit Amazon Linux 2018.03 v3.2.2 running Tomcat 7 Java 6 *  | 2018.03.0 | Java 1.6.0\_41 | 3.1.0 | Tomcat 7.0.94 | Apache 2.4.39 (default), Apache 2.2.34, Nginx 1.14.1 | 
 
-## August 8, 2019 – September 5, 2019
+## August 8, 2019 – September 6, 2019
 <a name="platform-history-2019-08-08"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between August 8, 2019 and September 5, 2019:
+The following Elastic Beanstalk platform versions for Tomcat were current between August 8, 2019 and September 6, 2019:
 
 
 
@@ -2600,10 +2618,10 @@ The following Elastic Beanstalk platform versions for Tomcat were current betwee
 |  ** Java 8 with Tomcat 8 version 3.2.1** <br /> * 64bit Amazon Linux 2018.03 v3.2.1 running Tomcat 8 Java 8 *  | 2018.03.0 | Java 1.8.0\_201 | 3.1.0 | Tomcat 8.0.53 | Apache 2.4.39 (default), Apache 2.2.34, Nginx 1.14.1 | 
 |  ** Java 6 with Tomcat 7 version 3.2.1** <br /> * 64bit Amazon Linux 2018.03 v3.2.1 running Tomcat 7 Java 6 *  | 2018.03.0 | Java 1.6.0\_41 | 3.1.0 | Tomcat 7.0.94 | Apache 2.4.39 (default), Apache 2.2.34, Nginx 1.14.1 | 
 
-## June 17, 2019 – August 7, 2019
+## June 17, 2019 – August 8, 2019
 <a name="platform-history-2019-06-17"></a>
 
-The following Elastic Beanstalk platform versions for Tomcat were current between June 17, 2019 and August 7, 2019:
+The following Elastic Beanstalk platform versions for Tomcat were current between June 17, 2019 and August 8, 2019:
 
 
 

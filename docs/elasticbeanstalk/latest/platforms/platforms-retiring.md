@@ -29,8 +29,8 @@ Elastic Beanstalk has scheduled the following .NET Core on Linux platform versio
 
 |  Platform Version and *Solution Stack Name*   |  Framework  |  Proxy Server  |  AMI  |  AWS X-Ray  |  End Date  | 
 | --- | --- | --- | --- | --- | --- | 
-|  ** .NET 9 on AL2023 version 3.13.2** <br /> * 64bit Amazon Linux 2023 v3.13.2 running .NET 9 *  | .NET 9.0.23, supports 9.0.23 | nginx 1.30.8 | 2023.12.20261211 | 3.7.2 | 2027-03-31 | 
-|  ** .NET 8 on AL2023 version 3.13.2** <br /> * 64bit Amazon Linux 2023 v3.13.2 running .NET 8 *  | .NET 8.0.34, supports 8.0.34 | nginx 1.30.8 | 2023.12.20261211 | 3.7.2 | 2027-03-31 | 
+|  ** .NET 9 on AL2023 version 3.13.3** <br /> * 64bit Amazon Linux 2023 v3.13.3 running .NET 9 *  | .NET 9.0.23, supports 9.0.23 | nginx 1.30.8 | 2023.12.20261217 | 3.7.2 | 2027-03-31 | 
+|  ** .NET 8 on AL2023 version 3.13.3** <br /> * 64bit Amazon Linux 2023 v3.13.3 running .NET 8 *  | .NET 8.0.34, supports 8.0.34 | nginx 1.30.8 | 2023.12.20261217 | 3.7.2 | 2027-03-31 | 
 
 For information about current platform versions, see [.NET Core on Linux](platforms-supported.md#platforms-supported.dotnetlinux).
 
@@ -43,7 +43,7 @@ Elastic Beanstalk has scheduled the following Node.js platform versions for reti
 
 |  Platform Version and *Solution Stack Name*   |  AMI  |  Node.js versions (npm versions)  |  Proxy Server  |  Git  |  AWS X-Ray  |  End Date  | 
 | --- | --- | --- | --- | --- | --- | --- | 
-|  ** Node.js 22 AL2023 version 6.12.7** <br /> * 64bit Amazon Linux 2023 v6.12.7 running Node.js 22 *  | 2023.12.20261211 | 22.24.0 (10.9.9)<br /> Default version: v22.24.0 | nginx 1.30.8 (default), Apache 2.4.72 | 2.50.1 | 3.7.2 | 2027-07-31 | 
+|  ** Node.js 22 AL2023 version 6.12.8** <br /> * 64bit Amazon Linux 2023 v6.12.8 running Node.js 22 *  | 2023.12.20261217 | 22.24.0 (10.9.9)<br /> Default version: v22.24.0 | nginx 1.30.8 (default), Apache 2.4.72 | 2.50.1 | 3.7.2 | 2027-07-31 | 
 
 For information about current platform versions, see [Node.js](platforms-supported.md#platforms-supported.nodejs).
 
@@ -56,7 +56,7 @@ Elastic Beanstalk has scheduled the following PHP platform versions for retireme
 
 |  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  Package Manager  |  Proxy Server  |  End Date  | 
 | --- | --- | --- | --- | --- | --- | 
-|  ** PHP 8.2 AL2023 version 4.15.1** <br /> * 64bit Amazon Linux 2023 v4.15.1 running PHP 8.2 *  | 2023.12.20261211 | PHP 8.2.36 | Composer 2.11.4, PIE 1.6.4 | nginx 1.30.8 (default), Apache 2.4.72 | 2027-03-31 | 
+|  ** PHP 8.2 AL2023 version 4.15.2** <br /> * 64bit Amazon Linux 2023 v4.15.2 running PHP 8.2 *  | 2023.12.20261217 | PHP 8.2.37 | Composer 2.11.4, PIE 1.6.4 | nginx 1.30.8 (default), Apache 2.4.72 | 2027-03-31 | 
 
 For information about current platform versions, see [PHP](platforms-supported.md#platforms-supported.PHP).
 
@@ -69,6 +69,6 @@ Elastic Beanstalk has scheduled the following Ruby platform versions for retirem
 
 |  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  Package Manager  |  Application Server  |  AWS X-Ray  |  Proxy Server  |  End Date  | 
 | --- | --- | --- | --- | --- | --- | --- | --- | 
-|  ** Ruby 3.3 AL2023 version 4.15.7** <br /> * 64bit Amazon Linux 2023 v4.15.7 running Ruby 3.3 *  | 2023.12.20261211 | Ruby 3.3.14-p208 | RubyGems 3.5.22 | Puma 8.2.0 | 3.7.2 | nginx 1.30.8 | 2027-07-31 | 
+|  ** Ruby 3.3 AL2023 version 4.15.8** <br /> * 64bit Amazon Linux 2023 v4.15.8 running Ruby 3.3 *  | 2023.12.20261217 | Ruby 3.3.14-p208 | RubyGems 3.5.22 | Puma 8.2.0 | 3.7.2 | nginx 1.30.8 | 2027-07-31 | 
 
 For information about current platform versions, see [Ruby](platforms-supported.md#platforms-supported.ruby).

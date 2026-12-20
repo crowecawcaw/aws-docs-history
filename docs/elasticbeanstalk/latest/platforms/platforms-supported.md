@@ -35,8 +35,8 @@ See [Deploying Elastic Beanstalk Applications from Docker Containers](https://do
 
 |  Platform Version and *Solution Stack Name*   |  AMI  |  ECS Agent  |  Docker  |  Docker Compose  |  Proxy Server  | 
 | --- | --- | --- | --- | --- | --- | 
-|  ** Docker AL2023 version 4.15.1** <br /> * 64bit Amazon Linux 2023 v4.15.1 running Docker *  | 2023.12.20261211 |  | 25.0.18 | 5.8.1 | nginx 1.30.8 | 
-|  ** ECS AL2023 version 4.8.7** <br /> * 64bit Amazon Linux 2023 v4.8.7 running ECS *  | 2023.12.20261211 | 1.108.3 | 25.0.18 |  |  | 
+|  ** Docker AL2023 version 4.15.2** <br /> * 64bit Amazon Linux 2023 v4.15.2 running Docker *  | 2023.12.20261217 |  | 25.0.18 | 5.8.1 | nginx 1.30.8 | 
+|  ** ECS AL2023 version 4.8.8** <br /> * 64bit Amazon Linux 2023 v4.8.8 running ECS *  | 2023.12.20261217 | 1.108.3 | 25.0.18 |  |  | 
 
  For information about previous platform versions, see [Docker platform history](platform-history-docker.md).
 
@@ -49,7 +49,7 @@ Elastic Beanstalk supports the following Go platform versions.
 
 |  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  AWS X-Ray  |  Proxy Server  | 
 | --- | --- | --- | --- | --- | 
-|  ** Go 1 AL2023 version 4.11.7** <br /> * 64bit Amazon Linux 2023 v4.11.7 running Go 1 *  | 2023.12.20261211 | Go 1.26.11 | 3.7.2 | nginx 1.30.8 | 
+|  ** Go 1 AL2023 version 4.11.8** <br /> * 64bit Amazon Linux 2023 v4.11.8 running Go 1 *  | 2023.12.20261217 | Go 1.26.12 | 3.7.2 | nginx 1.30.8 | 
 
  For information about previous platform versions, see [Go platform history](platform-history-go.md).
 
@@ -62,11 +62,11 @@ Elastic Beanstalk supports the following Java SE platform versions.
 
 |  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  Tools  |  AWS X-Ray  |  Proxy Server  | 
 | --- | --- | --- | --- | --- | --- | 
-|  ** Corretto 25 AL2023 version 4.14.7** <br /> * 64bit Amazon Linux 2023 v4.14.7 running Corretto 25 *  | 2023.12.20261211 | Corretto 25.0.5.1.2 | Ant 1.10.18, Gradle 9.9.4, Maven 3.10.3 | 3.7.2 | nginx 1.30.8 | 
-|  ** Corretto 21 AL2023 version 4.14.7** <br /> * 64bit Amazon Linux 2023 v4.14.7 running Corretto 21 *  | 2023.12.20261211 | Corretto 21.0.13.1.2 | Ant 1.10.18, Gradle 9.9.4, Maven 3.10.3 | 3.7.2 | nginx 1.30.8 | 
-|  ** Corretto 17 AL2023 version 4.14.7** <br /> * 64bit Amazon Linux 2023 v4.14.7 running Corretto 17 *  | 2023.12.20261211 | Corretto 17.0.21.1.2 | Ant 1.10.18, Gradle 9.9.4, Maven 3.10.3 | 3.7.2 | nginx 1.30.8 | 
-|  ** Corretto 11 AL2023 version 4.14.7** <br /> * 64bit Amazon Linux 2023 v4.14.7 running Corretto 11 *  | 2023.12.20261211 | Corretto 11.0.33.1.1 | Ant 1.10.18, Gradle 8.14.9, Maven 3.10.3 | 3.7.2 | nginx 1.30.8 | 
-|  ** Corretto 8 AL2023 version 4.14.7** <br /> * 64bit Amazon Linux 2023 v4.14.7 running Corretto 8 *  | 2023.12.20261211 | Corretto 8.514.01.1 | Ant 1.10.18, Gradle 8.14.9, Maven 3.10.3 | 3.7.2 | nginx 1.30.8 | 
+|  ** Corretto 25 AL2023 version 4.14.8** <br /> * 64bit Amazon Linux 2023 v4.14.8 running Corretto 25 *  | 2023.12.20261217 | Corretto 25.0.5.1.2 | Ant 1.10.18, Gradle 9.9.4, Maven 3.10.3 | 3.7.2 | nginx 1.30.8 | 
+|  ** Corretto 21 AL2023 version 4.14.8** <br /> * 64bit Amazon Linux 2023 v4.14.8 running Corretto 21 *  | 2023.12.20261217 | Corretto 21.0.13.1.2 | Ant 1.10.18, Gradle 9.9.4, Maven 3.10.3 | 3.7.2 | nginx 1.30.8 | 
+|  ** Corretto 17 AL2023 version 4.14.8** <br /> * 64bit Amazon Linux 2023 v4.14.8 running Corretto 17 *  | 2023.12.20261217 | Corretto 17.0.21.1.2 | Ant 1.10.18, Gradle 9.9.4, Maven 3.10.3 | 3.7.2 | nginx 1.30.8 | 
+|  ** Corretto 11 AL2023 version 4.14.8** <br /> * 64bit Amazon Linux 2023 v4.14.8 running Corretto 11 *  | 2023.12.20261217 | Corretto 11.0.33.1.1 | Ant 1.10.18, Gradle 8.14.9, Maven 3.10.3 | 3.7.2 | nginx 1.30.8 | 
+|  ** Corretto 8 AL2023 version 4.14.8** <br /> * 64bit Amazon Linux 2023 v4.14.8 running Corretto 8 *  | 2023.12.20261217 | Corretto 8.514.01.1 | Ant 1.10.18, Gradle 8.14.9, Maven 3.10.3 | 3.7.2 | nginx 1.30.8 | 
 
  For information about previous platform versions, see [Java SE platform history](platform-history-javase.md).
 
@@ -79,14 +79,14 @@ Elastic Beanstalk supports the following Tomcat platform versions.
 
 |  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  AWS X-Ray  |  Application Server  |  Proxy Server  | 
 | --- | --- | --- | --- | --- | --- | 
-|  ** Corretto 25 with Tomcat 11 AL2023 version 5.15.7** <br /> * 64bit Amazon Linux 2023 v5.15.7 running Tomcat 11 Corretto 25 *  | 2023.12.20261211 | Corretto 25.0.5.1.2 | 3.7.2 | Tomcat 11.0.30 | nginx 1.30.8 (default), Apache 2.4.72 | 
-|  ** Corretto 21 with Tomcat 11 AL2023 version 5.15.7** <br /> * 64bit Amazon Linux 2023 v5.15.7 running Tomcat 11 Corretto 21 *  | 2023.12.20261211 | Corretto 21.0.13.1.2 | 3.7.2 | Tomcat 11.0.30 | nginx 1.30.8 (default), Apache 2.4.72 | 
-|  ** Corretto 17 with Tomcat 11 AL2023 version 5.15.7** <br /> * 64bit Amazon Linux 2023 v5.15.7 running Tomcat 11 Corretto 17 *  | 2023.12.20261211 | Corretto 17.0.21.1.2 | 3.7.2 | Tomcat 11.0.30 | nginx 1.30.8 (default), Apache 2.4.72 | 
-|  ** Corretto 21 with Tomcat 10 AL2023 version 5.15.7** <br /> * 64bit Amazon Linux 2023 v5.15.7 running Tomcat 10 Corretto 21 *  | 2023.12.20261211 | Corretto 21.0.13.1.2 | 3.7.2 | Tomcat 10.1.63 | nginx 1.30.8 (default), Apache 2.4.72 | 
-|  ** Corretto 17 with Tomcat 10 AL2023 version 5.15.7** <br /> * 64bit Amazon Linux 2023 v5.15.7 running Tomcat 10 Corretto 17 *  | 2023.12.20261211 | Corretto 17.0.21.1.2 | 3.7.2 | Tomcat 10.1.63 | nginx 1.30.8 (default), Apache 2.4.72 | 
-|  ** Corretto 17 with Tomcat 9 AL2023 version 5.15.7** <br /> * 64bit Amazon Linux 2023 v5.15.7 running Tomcat 9 Corretto 17 *  | 2023.12.20261211 | Corretto 17.0.21.1.2 | 3.7.2 | Tomcat 9.0.124 | nginx 1.30.8 (default), Apache 2.4.72 | 
-|  ** Corretto 11 with Tomcat 9 AL2023 version 5.15.7** <br /> * 64bit Amazon Linux 2023 v5.15.7 running Tomcat 9 Corretto 11 *  | 2023.12.20261211 | Corretto 11.0.33.1.1 | 3.7.2 | Tomcat 9.0.124 | nginx 1.30.8 (default), Apache 2.4.72 | 
-|  ** Corretto 8 with Tomcat 9 AL2023 version 5.15.7** <br /> * 64bit Amazon Linux 2023 v5.15.7 running Tomcat 9 Corretto 8 *  | 2023.12.20261211 | Corretto 8.514.01.1 | 3.7.2 | Tomcat 9.0.125 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Corretto 25 with Tomcat 11 AL2023 version 5.15.8** <br /> * 64bit Amazon Linux 2023 v5.15.8 running Tomcat 11 Corretto 25 *  | 2023.12.20261217 | Corretto 25.0.5.1.2 | 3.7.2 | Tomcat 11.0.30 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Corretto 21 with Tomcat 11 AL2023 version 5.15.8** <br /> * 64bit Amazon Linux 2023 v5.15.8 running Tomcat 11 Corretto 21 *  | 2023.12.20261217 | Corretto 21.0.13.1.2 | 3.7.2 | Tomcat 11.0.30 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Corretto 17 with Tomcat 11 AL2023 version 5.15.8** <br /> * 64bit Amazon Linux 2023 v5.15.8 running Tomcat 11 Corretto 17 *  | 2023.12.20261217 | Corretto 17.0.21.1.2 | 3.7.2 | Tomcat 11.0.30 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Corretto 21 with Tomcat 10 AL2023 version 5.15.8** <br /> * 64bit Amazon Linux 2023 v5.15.8 running Tomcat 10 Corretto 21 *  | 2023.12.20261217 | Corretto 21.0.13.1.2 | 3.7.2 | Tomcat 10.1.63 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Corretto 17 with Tomcat 10 AL2023 version 5.15.8** <br /> * 64bit Amazon Linux 2023 v5.15.8 running Tomcat 10 Corretto 17 *  | 2023.12.20261217 | Corretto 17.0.21.1.2 | 3.7.2 | Tomcat 10.1.63 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Corretto 17 with Tomcat 9 AL2023 version 5.15.8** <br /> * 64bit Amazon Linux 2023 v5.15.8 running Tomcat 9 Corretto 17 *  | 2023.12.20261217 | Corretto 17.0.21.1.2 | 3.7.2 | Tomcat 9.0.124 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Corretto 11 with Tomcat 9 AL2023 version 5.15.8** <br /> * 64bit Amazon Linux 2023 v5.15.8 running Tomcat 9 Corretto 11 *  | 2023.12.20261217 | Corretto 11.0.33.1.1 | 3.7.2 | Tomcat 9.0.124 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Corretto 8 with Tomcat 9 AL2023 version 5.15.8** <br /> * 64bit Amazon Linux 2023 v5.15.8 running Tomcat 9 Corretto 8 *  | 2023.12.20261217 | Corretto 8.514.01.1 | 3.7.2 | Tomcat 9.0.125 | nginx 1.30.8 (default), Apache 2.4.72 | 
 
  For information about previous platform versions, see [Tomcat platform history](platform-history-java.md).
 
@@ -99,10 +99,10 @@ Elastic Beanstalk supports the following .NET Core on Linux platform versions.
 
 |  Platform Version and *Solution Stack Name*   |  Framework  |  Proxy Server  |  AMI  |  AWS X-Ray  | 
 | --- | --- | --- | --- | --- | 
-|  ** .NET 11 on AL2023 version 3.13.2** <br /> * 64bit Amazon Linux 2023 v3.13.2 running .NET 11 *  | .NET 11.0.1, supports 11.0.1 | nginx 1.30.8 | 2023.12.20261211 | 3.7.2 | 
-|  ** .NET 10 on AL2023 version 3.13.2** <br /> * 64bit Amazon Linux 2023 v3.13.2 running .NET 10 *  | .NET 10.0.16, supports 10.0.16 | nginx 1.30.8 | 2023.12.20261211 | 3.7.2 | 
-|  ** .NET 9 on AL2023 version 3.13.2** <br /> * 64bit Amazon Linux 2023 v3.13.2 running .NET 9 *  | .NET 9.0.23, supports 9.0.23 | nginx 1.30.8 | 2023.12.20261211 | 3.7.2 | 
-|  ** .NET 8 on AL2023 version 3.13.2** <br /> * 64bit Amazon Linux 2023 v3.13.2 running .NET 8 *  | .NET 8.0.34, supports 8.0.34 | nginx 1.30.8 | 2023.12.20261211 | 3.7.2 | 
+|  ** .NET 11 on AL2023 version 3.13.3** <br /> * 64bit Amazon Linux 2023 v3.13.3 running .NET 11 *  | .NET 11.0.1, supports 11.0.1 | nginx 1.30.8 | 2023.12.20261217 | 3.7.2 | 
+|  ** .NET 10 on AL2023 version 3.13.3** <br /> * 64bit Amazon Linux 2023 v3.13.3 running .NET 10 *  | .NET 10.0.16, supports 10.0.16 | nginx 1.30.8 | 2023.12.20261217 | 3.7.2 | 
+|  ** .NET 9 on AL2023 version 3.13.3** <br /> * 64bit Amazon Linux 2023 v3.13.3 running .NET 9 *  | .NET 9.0.23, supports 9.0.23 | nginx 1.30.8 | 2023.12.20261217 | 3.7.2 | 
+|  ** .NET 8 on AL2023 version 3.13.3** <br /> * 64bit Amazon Linux 2023 v3.13.3 running .NET 8 *  | .NET 8.0.34, supports 8.0.34 | nginx 1.30.8 | 2023.12.20261217 | 3.7.2 | 
 
  For information about platform versions scheduled for retirement as published in [Platform Support Policy](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-support-policy.html), see [.NET Core on Linux](platforms-retiring.md#platforms-retiring.dotnetlinux) on the *Retiring Platform Versions* page. For information about previous platform versions, see [.NET Core on Linux platform history](platform-history-dotnetlinux.md).
 
@@ -162,9 +162,9 @@ Elastic Beanstalk supports the following Node.js platform versions.
 
 |  Platform Version and *Solution Stack Name*   |  AMI  |  Node.js versions (npm versions)  |  Proxy Server  |  Git  |  AWS X-Ray  | 
 | --- | --- | --- | --- | --- | --- | 
-|  ** Node.js 26 AL2023 version 6.12.7** <br /> * 64bit Amazon Linux 2023 v6.12.7 running Node.js 26 *  | 2023.12.20261211 | 26.15.0 (11.21.3)<br /> Default version: v26.15.0 | nginx 1.30.8 (default), Apache 2.4.72 | 2.50.1 | 3.7.2 | 
-|  ** Node.js 24 AL2023 version 6.12.7** <br /> * 64bit Amazon Linux 2023 v6.12.7 running Node.js 24 *  | 2023.12.20261211 | 24.24.0 (11.21.3)<br /> Default version: v24.24.0 | nginx 1.30.8 (default), Apache 2.4.72 | 2.50.1 | 3.7.2 | 
-|  ** Node.js 22 AL2023 version 6.12.7** <br /> * 64bit Amazon Linux 2023 v6.12.7 running Node.js 22 *  | 2023.12.20261211 | 22.24.0 (10.9.9)<br /> Default version: v22.24.0 | nginx 1.30.8 (default), Apache 2.4.72 | 2.50.1 | 3.7.2 | 
+|  ** Node.js 26 AL2023 version 6.12.8** <br /> * 64bit Amazon Linux 2023 v6.12.8 running Node.js 26 *  | 2023.12.20261217 | 26.15.1 (11.21.3)<br /> Default version: v26.15.1 | nginx 1.30.8 (default), Apache 2.4.72 | 2.50.1 | 3.7.2 | 
+|  ** Node.js 24 AL2023 version 6.12.8** <br /> * 64bit Amazon Linux 2023 v6.12.8 running Node.js 24 *  | 2023.12.20261217 | 24.24.0 (11.21.3)<br /> Default version: v24.24.0 | nginx 1.30.8 (default), Apache 2.4.72 | 2.50.1 | 3.7.2 | 
+|  ** Node.js 22 AL2023 version 6.12.8** <br /> * 64bit Amazon Linux 2023 v6.12.8 running Node.js 22 *  | 2023.12.20261217 | 22.24.0 (10.9.9)<br /> Default version: v22.24.0 | nginx 1.30.8 (default), Apache 2.4.72 | 2.50.1 | 3.7.2 | 
 
  For information about platform versions scheduled for retirement as published in [Platform Support Policy](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-support-policy.html), see [Node.js](platforms-retiring.md#platforms-retiring.nodejs) on the *Retiring Platform Versions* page. For information about previous platform versions, see [Node.js platform history](platform-history-nodejs.md).
 
@@ -177,11 +177,11 @@ Elastic Beanstalk supports the following PHP platform versions.
 
 |  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  Package Manager  |  Proxy Server  | 
 | --- | --- | --- | --- | --- | 
-|  ** PHP 8.6 AL2023 version 4.15.1** <br /> * 64bit Amazon Linux 2023 v4.15.1 running PHP 8.6 *  | 2023.12.20261211 | PHP 8.6.0 | Composer 2.11.4, PIE 1.6.4 | nginx 1.30.8 (default), Apache 2.4.72 | 
-|  ** PHP 8.5 AL2023 version 4.15.1** <br /> * 64bit Amazon Linux 2023 v4.15.1 running PHP 8.5 *  | 2023.12.20261211 | PHP 8.5.13 | Composer 2.11.4, PIE 1.6.4 | nginx 1.30.8 (default), Apache 2.4.72 | 
-|  ** PHP 8.4 AL2023 version 4.15.1** <br /> * 64bit Amazon Linux 2023 v4.15.1 running PHP 8.4 *  | 2023.12.20261211 | PHP 8.4.28 | Composer 2.11.4, PIE 1.6.4 | nginx 1.30.8 (default), Apache 2.4.72 | 
-|  ** PHP 8.3 AL2023 version 4.15.1** <br /> * 64bit Amazon Linux 2023 v4.15.1 running PHP 8.3 *  | 2023.12.20261211 | PHP 8.3.37 | Composer 2.11.4, PIE 1.6.4 | nginx 1.30.8 (default), Apache 2.4.72 | 
-|  ** PHP 8.2 AL2023 version 4.15.1** <br /> * 64bit Amazon Linux 2023 v4.15.1 running PHP 8.2 *  | 2023.12.20261211 | PHP 8.2.36 | Composer 2.11.4, PIE 1.6.4 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** PHP 8.6 AL2023 version 4.15.2** <br /> * 64bit Amazon Linux 2023 v4.15.2 running PHP 8.6 *  | 2023.12.20261217 | PHP 8.6.1 | Composer 2.11.4, PIE 1.6.4 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** PHP 8.5 AL2023 version 4.15.2** <br /> * 64bit Amazon Linux 2023 v4.15.2 running PHP 8.5 *  | 2023.12.20261217 | PHP 8.5.14 | Composer 2.11.4, PIE 1.6.4 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** PHP 8.4 AL2023 version 4.15.2** <br /> * 64bit Amazon Linux 2023 v4.15.2 running PHP 8.4 *  | 2023.12.20261217 | PHP 8.4.29 | Composer 2.11.4, PIE 1.6.4 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** PHP 8.3 AL2023 version 4.15.2** <br /> * 64bit Amazon Linux 2023 v4.15.2 running PHP 8.3 *  | 2023.12.20261217 | PHP 8.3.38 | Composer 2.11.4, PIE 1.6.4 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** PHP 8.2 AL2023 version 4.15.2** <br /> * 64bit Amazon Linux 2023 v4.15.2 running PHP 8.2 *  | 2023.12.20261217 | PHP 8.2.37 | Composer 2.11.4, PIE 1.6.4 | nginx 1.30.8 (default), Apache 2.4.72 | 
 
  For information about platform versions scheduled for retirement as published in [Platform Support Policy](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-support-policy.html), see [PHP](platforms-retiring.md#platforms-retiring.PHP) on the *Retiring Platform Versions* page. For information about previous platform versions, see [PHP platform history](platform-history-php.md).
 
@@ -194,11 +194,11 @@ Elastic Beanstalk supports the following Python platform versions.
 
 |  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  Package Manager  |  AWS X-Ray  |  Proxy Server  | 
 | --- | --- | --- | --- | --- | --- | 
-|  ** Python 3.15 AL2023 version 4.15.1** <br /> * 64bit Amazon Linux 2023 v4.15.1 running Python 3.15 *  | 2023.12.20261211 | Python 3.15.3 | pip 26.3.1, pipenv 2026.12.6, uv 0.13.14 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.72 | 
-|  ** Python 3.14 AL2023 version 4.15.1** <br /> * 64bit Amazon Linux 2023 v4.15.1 running Python 3.14 *  | 2023.12.20261211 | Python 3.14.11 | pip 26.3.1, pipenv 2026.12.6, uv 0.13.14 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.72 | 
-|  ** Python 3.13 AL2023 version 4.15.1** <br /> * 64bit Amazon Linux 2023 v4.15.1 running Python 3.13 *  | 2023.12.20261211 | Python 3.13.18 | pip 26.3.1, pipenv 2026.12.6, uv 0.13.14 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.72 | 
-|  ** Python 3.12 AL2023 version 4.15.1** <br /> * 64bit Amazon Linux 2023 v4.15.1 running Python 3.12 *  | 2023.12.20261211 | Python 3.12.16 | pip 26.3.1, pipenv 2026.12.6, uv 0.13.14 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.72 | 
-|  ** Python 3.11 AL2023 version 4.15.1** <br /> * 64bit Amazon Linux 2023 v4.15.1 running Python 3.11 *  | 2023.12.20261211 | Python 3.11.18 | pip 26.3.1, pipenv 2026.12.6, uv 0.13.14 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Python 3.15 AL2023 version 4.15.2** <br /> * 64bit Amazon Linux 2023 v4.15.2 running Python 3.15 *  | 2023.12.20261217 | Python 3.15.3 | pip 26.3.1, pipenv 2026.14.1, uv 0.13.17 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Python 3.14 AL2023 version 4.15.2** <br /> * 64bit Amazon Linux 2023 v4.15.2 running Python 3.14 *  | 2023.12.20261217 | Python 3.14.11 | pip 26.3.1, pipenv 2026.14.1, uv 0.13.17 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Python 3.13 AL2023 version 4.15.2** <br /> * 64bit Amazon Linux 2023 v4.15.2 running Python 3.13 *  | 2023.12.20261217 | Python 3.13.18 | pip 26.3.1, pipenv 2026.14.1, uv 0.13.17 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Python 3.12 AL2023 version 4.15.2** <br /> * 64bit Amazon Linux 2023 v4.15.2 running Python 3.12 *  | 2023.12.20261217 | Python 3.12.16 | pip 26.3.1, pipenv 2026.14.1, uv 0.13.17 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Python 3.11 AL2023 version 4.15.2** <br /> * 64bit Amazon Linux 2023 v4.15.2 running Python 3.11 *  | 2023.12.20261217 | Python 3.11.18 | pip 26.3.1, pipenv 2026.14.1, uv 0.13.17 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.72 | 
 
  For information about previous platform versions, see [Python platform history](platform-history-python.md).
 
@@ -211,8 +211,8 @@ Elastic Beanstalk supports the following Ruby platform versions.
 
 |  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  Package Manager  |  Application Server  |  AWS X-Ray  |  Proxy Server  | 
 | --- | --- | --- | --- | --- | --- | --- | 
-|  ** Ruby 4.0 AL2023 version 4.15.7** <br /> * 64bit Amazon Linux 2023 v4.15.7 running Ruby 4.0 *  | 2023.12.20261211 | Ruby 4.0.10 | RubyGems 4.0.20 | Puma 8.2.0 | 3.7.2 | nginx 1.30.8 | 
-|  ** Ruby 3.4 AL2023 version 4.15.7** <br /> * 64bit Amazon Linux 2023 v4.15.7 running Ruby 3.4 *  | 2023.12.20261211 | Ruby 3.4.13-p195 | RubyGems 3.6.9 | Puma 8.2.0 | 3.7.2 | nginx 1.30.8 | 
-|  ** Ruby 3.3 AL2023 version 4.15.7** <br /> * 64bit Amazon Linux 2023 v4.15.7 running Ruby 3.3 *  | 2023.12.20261211 | Ruby 3.3.14-p208 | RubyGems 3.5.22 | Puma 8.2.0 | 3.7.2 | nginx 1.30.8 | 
+|  ** Ruby 4.0 AL2023 version 4.15.8** <br /> * 64bit Amazon Linux 2023 v4.15.8 running Ruby 4.0 *  | 2023.12.20261217 | Ruby 4.0.10 | RubyGems 4.0.20 | Puma 8.2.0 | 3.7.2 | nginx 1.30.8 | 
+|  ** Ruby 3.4 AL2023 version 4.15.8** <br /> * 64bit Amazon Linux 2023 v4.15.8 running Ruby 3.4 *  | 2023.12.20261217 | Ruby 3.4.13-p195 | RubyGems 3.6.9 | Puma 8.2.0 | 3.7.2 | nginx 1.30.8 | 
+|  ** Ruby 3.3 AL2023 version 4.15.8** <br /> * 64bit Amazon Linux 2023 v4.15.8 running Ruby 3.3 *  | 2023.12.20261217 | Ruby 3.3.14-p208 | RubyGems 3.5.22 | Puma 8.2.0 | 3.7.2 | nginx 1.30.8 | 
 
  For information about platform versions scheduled for retirement as published in [Platform Support Policy](https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/platforms-support-policy.html), see [Ruby](platforms-retiring.md#platforms-retiring.ruby) on the *Retiring Platform Versions* page. For information about previous platform versions, see [Ruby platform history](platform-history-ruby.md).
