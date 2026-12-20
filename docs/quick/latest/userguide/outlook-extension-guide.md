@@ -12,14 +12,14 @@ Key capabilities include:
 + **Draft replies with enterprise context:** Ask about the open email thread and draft replies grounded in your spaces, knowledge bases, connected tools, and the web.
 + **Capture decisions and action items:** Pull the decisions and action items out of email threads so that nothing slips.
 + **Connect your work across tools:** Run flows and use your [connectors](https://docs.aws.amazon.com/quicksuite/latest/userguide/action-connectors.html) to act on an email, such as creating a ticket or logging a meeting outcome in your CRM. Pick up where you left off, such as sharing results from the AWS Quick desktop application by email.
-+ **Get personalized replies:** Quick learns your preferences and writing style over time. For more information, see [Memory and response personalization](using-quick-chat.md#chat-memory).
++ **Get personalized replies:** Quick learns your preferences and writing style over time. For more information, see [How memories work](knowledge-graph.md#chat-memory).
 
 **Important**  
 The AWS Quick Outlook extension uses generative AI to create and execute code within your Outlook application sandbox. AI can make mistakes and perform inaccurate actions within your Outlook mailbox. No email or content is read when the side panel is closed, and no data is sent to AWS Quick unless you explicitly send a prompt.
 AWS Quick does not use your user data for service improvement or for training its underlying large language models (LLMs).
 
 **Note**  
-Some features, such as inbox prioritization, calendar management, and email organization, require Microsoft Graph API permissions that must be granted by your administrator. If you are unable to perform these tasks, contact your administrator to ensure the required Graph API permissions have been approved for your organization. For more information, see [Microsoft Outlook extension permissions](outlook-extension.md#outlook-permissions) in the admin guide.
+Some features, such as inbox prioritization, calendar management, and email organization, require Microsoft Graph API permissions that must be granted by your administrator. If you are unable to perform these tasks, contact your administrator to ensure the required Graph API permissions have been approved for your organization. For more information, see [Microsoft Outlook extension permissions](deploying-microsoft-outlook-extension.md#outlook-permissions) in the admin guide.
 
 **Note**  
 The AWS Quick Microsoft Outlook extension supports two runtimes. On Windows, it uses the Microsoft Edge WebView2 runtime. On macOS, it uses the WebKit2 runtime.  

@@ -115,7 +115,7 @@ When you switch between spaces or open up a space during an on-going chat AWS Qu
 
    1. From the **Add a resource** menu, from **Spaces**, select the space you want to chat with. Then, start chatting.
 
-You can also attach a space to a conversation directly from the chat composer's data controls. In the desktop app, you can attach a space from the **All data and apps** panel. While a space is attached, Quick grounds its responses in that space's content. For more information, see [Ask questions, explore data, and get insights with chat in AWS Quick](using-quick-chat.md).
+You can also attach a space to a conversation directly from the chat composer's data controls. In the desktop app, you can attach a space from the **All data and apps** panel. While a space is attached, Quick grounds its responses in that space's content. For more information, see [Working with your data in AWS Quick chat](working-with-your-data.md).
 
 ## Sharing a space
 <a name="sharing-spaces"></a>

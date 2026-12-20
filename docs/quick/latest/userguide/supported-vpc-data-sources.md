@@ -54,7 +54,7 @@ The following knowledge base data sources can't use a Quick VPC connection:
 If you attach a VPC connection to one of these data sources, the request fails with an invalid parameter error.
 
 **Note**  
-You can still restrict Amazon S3 bucket access to a VPC endpoint. That is a separate mechanism, and you control it through your bucket policy. For more information about restricting Amazon S3 bucket access to a VPC endpoint, see [Configure VPC access for the Amazon S3 connector](https://docs.aws.amazon.com/quick/latest/userguide/s3-admin-setup.html).
+You can still restrict Amazon S3 bucket access to a VPC endpoint. That is a separate mechanism, and you control it through your bucket policy. For more information about restricting Amazon S3 bucket access to a VPC endpoint, see [Configure VPC access for the Amazon S3 connector](https://docs.aws.amazon.com/quick/latest/userguide/configuring-access-to-amazon-s3-for-knowledge-bases.html).
 
 ## Requirements for a VPC data source
 <a name="vpc-data-source-requirements"></a>

@@ -15,7 +15,7 @@ Before you begin, make sure you have the following:
 Your Microsoft administrator might need to grant organizational consent before users can create a OneDrive knowledge base. Administrators can grant organization-wide consent by signing in and choosing **Consent on behalf of your organization** during the integration creation flow. For more information, see [Admin consent for Microsoft 365](#onedrive-kb-user-admin-consent).
 
 **Important**  
-User-managed setup does not support document-level access control (ACL). All indexed content is accessible to any user who has access to the knowledge base in AWS Quick. Individual permissions in OneDrive are not enforced. Carefully review which content you include when creating a knowledge base. If you require document-level access control, use [Admin-managed setup (service credentials)](onedrive-kb-admin-managed.md) instead.
+User-managed setup does not support document-level access control (ACL). All indexed content is accessible to any user who has access to the knowledge base in AWS Quick. Individual permissions in OneDrive are not enforced. Carefully review which content you include when creating a knowledge base. If you require document-level access control, use [Configuring access to Microsoft OneDrive](configuring-access-to-microsoft-onedrive.md) instead.
 
 ## Create the OneDrive knowledge base
 <a name="onedrive-kb-user-create"></a>
@@ -99,7 +99,7 @@ For additional troubleshooting, including sync monitoring and reports, see [Trou
 
 ## Known limitations
 <a name="onedrive-kb-user-limitations"></a>
-+ Document-level access control (ACL) is not supported with user-managed setup. If you require document-level access control, use [Admin-managed setup (service credentials)](onedrive-kb-admin-managed.md).
++ Document-level access control (ACL) is not supported with user-managed setup. If you require document-level access control, use [Configuring access to Microsoft OneDrive](configuring-access-to-microsoft-onedrive.md).
 + File comments synchronization is not supported.
 
 ## Next steps

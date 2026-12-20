@@ -44,4 +44,4 @@ We strongly recommend that you make sure that your manifest file is valid. If AW
 
 In addition, verify that your Amazon S3 dataset was created according to the steps in [Creating a dataset using Amazon S3 files](create-a-data-set-s3.md).
 
-If you use Athena to connect to Amazon S3, see [I can't connect to Amazon Athena](troubleshoot-connect-athena.md).
+If you use Athena to connect to Amazon S3, see [I can't connect to Amazon Athena](i-cant-connect-to-amazon-athena.md).

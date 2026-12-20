@@ -1,0 +1,69 @@
+
+
+# Managing access for IAM Identity Center users
+
+In accounts that are integrated with IAM Identity Center, you control access through the groups in your identity source that you map to Quick roles. The information in this section also applies to Quick accounts that use Active Directory.
+
+For the permissions you need to manage users, and the rules for user names, see [Managing user access in AWS Quick](managing-user-access.md).
+
+**Important**  
+You can't remap AWS Quick users or groups from one identity store to another. For example, if you are migrating from an on-premises Active Directory to Directory Service, or the other way around, you unsubscribe and resubscribe to AWS Quick. You do this because even if the user's aliases remain the same, the underlying identity data changes. To make the transition easier, request in advance that your users document all their AWS Quick assets and settings before the migration. 
+
+## Adding users
+<a name="add-user-accounts-enterprise"></a>
+
+With IAM Identity Center, add users to AWS Quick by associating their IAM Identity Center group to an Admin, Admin Pro, Author, Author Pro, Reader, or Reader Pro role in Quick. All users in the selected groups are authorized to sign in to Quick.
+
+For more information about Pro roles in Quick, see [Get started with Generative BI](generative-bi-get-started.md).
+
+To see which groups are integrated with your Quick account, follow the procedure in [Managing user access](#view-user-accounts-enterprise).
+
+## Managing user access
+<a name="view-user-accounts-enterprise"></a>
+
+Use the following procedure to view groups that are assigned to a role that grants access to Quick. 
+
+1. Open the [Quick console](https://quicksight.aws.amazon.com/).
+
+1. Choose your user name on the application bar and then choose **Manage account**.
+
+1. Under **Identity**, choose **Manage users**.
+
+1. Choose **Manage role groups**.
+
+1. In the **Manage role groups** page, use the tables to add or remove groups in IAM Identity Center or Active Directory from the Admin, User, or Reader roles in Quick.
+
+## Deactivating user accounts
+<a name="deactivate-user-groups-enterprise"></a>
+
+Deactivating a AWS Quick group or user account removes that group or user's access to Quick resources, like analyses or datasets. IAM Identity Center or Active Directory users that are removed from a group that grants them access to Quick lose access to Quick. These users appear in the **Inactive users** list in Quick and remain there until an administrator removes them. Before you deactivate a user, you can reassign their resources to another user with the asset management console.
+
+If you later need to reactivate a Quick user's account, put the user into a group with access to Quick. Doing this restores their access to Quick and to any existing resources that are still associated with that user. 
+
+**Note**  
+For instructions on changing a user's role by moving them to another group, see [Changing a user's role](#updating-user-accounts-enterprise). In accounts that use other identity types, you change a user's role on the user's account instead of by moving the user between groups.
+
+You can activate or deactivate multiple users at once by adding or removing one or more IAM Identity Center or Active Directory groups that are associated with a role in AWS Quick. 
+
+## Changing a user's role
+<a name="updating-user-accounts-enterprise"></a>
+
+If you're using IAM Identity Center or Active Directory, you can change a user's role by adding or removing them from a group that's mapped to the role that you want to assign them in Quick. You can also perform this task by adding a new group to a role in Quick. To do this, you need both administrative privileges in Quick and also appropriate AWS permissions.
+
+With IAM Identity Center integrated users, you can change role types for a user by moving them to a group that is associated with a different Quick role. If a user belongs to multiple groups that are mapped to different role types, the user is able to access Quick with the role that offers the broadest level of access.
+
+When you make changes to users or groups in Quick, it can take up to five minutes for the change to take effect. Examples of such changes are the following:
++ Deleting a user
++ Changing a user from an admin to an author
++ Adding or removing group members
+
+The five-minute time period allows changes to propagate throughout the system.
+
+## Deleting Enterprise accounts
+<a name="delete-a-user-account-enterprise"></a>
+
+If a user is deleted from IAM Identity Center or Active Directory or is removed from a group that's associated with a role in Quick, the user no longer exists in Quick. You do not need to delete the user in the Quick application. The deleted user will appear in the **Inactive users** list in Quick until the first day of the following month. After that date passes, the user is automatically removed from the list.
+
+When a user is removed from your identity provider, the user's assets are not transferred or deleted automatically. Administrators can review deleted users and transfer their assets to another user. To transfer assets that no longer have an owner, see [Managing assets in AWS Quick](managing-assets.md). For the full model of how user removal affects assets and data, see [Removing users and handling their data in AWS Quick](removing-users-and-handling-their-data.md).
+
+Removing a user affects billing for the current billing period. For how billing works when you remove a user, see [Understanding user billing in AWS Quick](understanding-user-billing.md).

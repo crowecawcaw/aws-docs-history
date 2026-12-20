@@ -65,7 +65,7 @@ To set up Lake Formation, the person or team who works on it needs access to cre
      Status: 200
      ```
 
-     If you don't have any AWS Quick groups, add a group by using the AWS CLI to run the `create-group` command. There currently isn't an option to do this from the AWS Quick console. For more information, see [Creating and managing groups in AWS Quick](creating-quicksight-groups.md).
+     If you don't have any AWS Quick groups, add a group by using the AWS CLI to run the `create-group` command. There currently isn't an option to do this from the AWS Quick console. For more information, see [Creating and managing groups in AWS Quick](creating-and-managing-groups.md).
 
      To avoid using the AWS CLI, you can construct the ARNs for each group manually.
 

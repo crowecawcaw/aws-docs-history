@@ -1,6 +1,6 @@
 
 
-# Document-level access controls
+# Microsoft OneDrive document-level access controls
 
 Admin-managed OneDrive knowledge bases include built-in document-level access control. Because admin-managed setup crawls the OneDrive content of every user in your organization, ACL is always enabled and cannot be turned off. AWS Quick syncs access control lists (ACLs) from OneDrive during each crawl. The system verifies each user's permissions at query time, so users only see answers from documents they are authorized to access in OneDrive.
 
@@ -72,4 +72,4 @@ For detailed instructions on granting admin consent through the consent dialog o
 ## Next steps
 <a name="onedrive-kb-acl-next-steps"></a>
 
-For more information about ACL best practices, see [Best practices for managing ACLs in knowledge bases](acl-best-practices-kb.md). For information about creating admin-managed OneDrive knowledge bases, see [Admin-managed setup (service credentials)](onedrive-kb-admin-managed.md).
+For more information about ACL best practices, see [Best practices for managing ACLs in knowledge bases](acl-best-practices-kb.md). For information about creating admin-managed OneDrive knowledge bases, see [Configuring access to Microsoft OneDrive](configuring-access-to-microsoft-onedrive.md).

@@ -12,7 +12,7 @@ Author capabilities for Slack extensions:
 + Manage sharing and access permissions (available with limited or full permissions).
 
 **Note**  
-Before you deploy a Slack extension as an author, your Quick admin must [configure AWS Quick access to Slack](https://docs.aws.amazon.com/quicksuite/latest/userguide/slack-extension.html).
+Before you deploy a Slack extension as an author, your Quick admin must [configure AWS Quick access to Slack](https://docs.aws.amazon.com/quick/latest/userguide/setting-up-slack-extension.html).
 
 **Topics**
 + [Deploy a Slack extension](#add-extensions-slack)

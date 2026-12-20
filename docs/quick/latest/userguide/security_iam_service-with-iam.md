@@ -44,7 +44,7 @@ You can specify multiple actions using wildcards (\*). For example, to specify a
 
 
 
-AWS Quick provides a number of AWS Identity and Access Management (IAM) actions. All AWS Quick actions are prefixed with `quicksight:`, such as `quicksight:Subscribe`. For information about using AWS Quick actions in an IAM policy, see [IAM policy examples for Quick](iam-policy-examples.md).
+AWS Quick provides a number of AWS Identity and Access Management (IAM) actions. All AWS Quick actions are prefixed with `quicksight:`, such as `quicksight:Subscribe`. For information about using AWS Quick actions in an IAM policy, see [IAM policy examples for AWS Quick](iam-policy-examples.md).
 
 To see the most up-to-date list of AWS Quick actions, see [Actions Defined by AWS Quick](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonquicksight.html#amazonquicksight-actions-as-permissions) in the *IAM User Guide*. 
 
@@ -106,7 +106,7 @@ AWS Quick does not provide any service-specific condition keys, but it does supp
 
 
 
-To view examples of AWS Quick identity-based policies, see [IAM policy examples for Quick](iam-policy-examples.md).
+To view examples of AWS Quick identity-based policies, see [IAM policy examples for AWS Quick](iam-policy-examples.md).
 
 ## AWS Quick policies (resource-based)
 <a name="security_iam_service-with-iam-resource-based-policies"></a>
@@ -128,4 +128,4 @@ AWS Quick doesn't support the following role features:
 + Service roles.
 + Temporary credentials (direct use): However, AWS Quick uses temporary credentials to allow users to assume an IAM role to access embedded dashboards. For more information, see [Embedded analytics for AWS Quick](https://docs.aws.amazon.com/quicksight/latest/user/embedded-analytics.html).
 
-For more information on how AWS Quick uses IAM roles, see [Using Quick with IAM](security_iam_service-with-iam.md) and [IAM policy examples for Quick](iam-policy-examples.md).
+For more information on how AWS Quick uses IAM roles, see [Using Quick with IAM](security_iam_service-with-iam.md) and [IAM policy examples for AWS Quick](iam-policy-examples.md).

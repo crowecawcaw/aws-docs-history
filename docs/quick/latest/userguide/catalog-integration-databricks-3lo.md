@@ -14,13 +14,13 @@ Before a Quick administrator configures the OAuth client application, a Databric
 
 1. Sign in to the Databricks account console as an account administrator. Choose **Settings**, choose **App connections**, and then choose **Add connection**.
 
-1. Enter the connection name and complete the app-connection settings, including **Redirect URLs** and **Access scopes**. Register the Quick OAuth callback URL for your account's Region.
+1. Enter the connection name and complete the app-connection settings. For **Redirect URLs**, register the Quick OAuth callback URL for your account's Region, which is `https://{{region}}.quicksight.aws.amazon.com/sn/oauthcallback`. For **Access scopes**, select **SQL**.
 
 1. Configure the token-lifetime settings if needed, generate the client secret, and then save the connection.
 
 1. Securely retain the client ID and client secret for the Quick configuration. The client secret is shown only once.
 
-For more information, see [Enable or disable OAuth token authentication](https://docs.databricks.com/aws/en/integrations/enable-disable-oauth) in the Databricks documentation.
+For more information, see [Enable or disable partner OAuth applications](https://docs.databricks.com/aws/en/integrations/enable-disable-oauth) in the Databricks documentation.
 
 ## Administrator setup: Client application configuration
 <a name="catalog-integration-databricks-3lo-admin"></a>
@@ -34,9 +34,9 @@ The Quick account administrator configures the OAuth client application before a
    + OAuth client application name
    + Client ID
    + Client secret
-   + Token endpoint URL
-   + Authorization endpoint URL
-   + OAuth scopes
+   + Token endpoint URL: `https://{{workspace-host}}/oidc/v1/token`
+   + Authorization endpoint URL: `https://{{workspace-host}}/oidc/v1/authorize`
+   + OAuth scopes: `sql offline_access`. The `offline_access` scope is required, because without it Quick doesn't receive a refresh token.
    + VPC connection ARN (if applicable)
    + Data source type (select **DATABRICKS**)
 

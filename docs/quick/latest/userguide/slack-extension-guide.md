@@ -3,7 +3,7 @@
 # AWS Quick Slack extension
 
 **Note**  
-Before you deploy a Slack extension as an author, your AWS Quick admin must [configure AWS Quick access to Slack](https://docs.aws.amazon.com/quicksuite/latest/userguide/slack-extension.html).
+Before you deploy a Slack extension as an author, your AWS Quick admin must [configure AWS Quick access to Slack](https://docs.aws.amazon.com/quick/latest/userguide/setting-up-slack-extension.html).
 
 The AWS Quick Slack extension brings AI-powered assistance directly into team conversations, enabling access to organizational knowledge and document analysis without leaving Slack.
 

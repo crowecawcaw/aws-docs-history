@@ -9,6 +9,6 @@ Where you create users and groups depends on your identity method. With AWS IAM 
 You can manage users and groups in the admin console or with the AWS Quick API. Some tasks, such as deleting a group, are available only with the API or the AWS Command Line Interface (AWS CLI). For more information, see the [AWS Quick API Reference](https://docs.aws.amazon.com/quicksight/latest/APIReference/Welcome.html).
 
 **Topics**
-+ [Managing user access in AWS Quick](managing-users.md)
-+ [Creating and managing groups in AWS Quick](creating-quicksight-groups.md)
++ [Managing user access in AWS Quick](managing-user-access.md)
++ [Creating and managing groups in AWS Quick](creating-and-managing-groups.md)
 + [Supporting multitenancy with isolated namespaces](supporting-multitenancy-with-isolated-namespaces.md)

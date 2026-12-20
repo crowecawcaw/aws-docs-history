@@ -316,7 +316,7 @@ Before creating automations with REST API integration, ensure you have:
 + **Connected Integration to Automation Group**
   + Link your configured REST API integration to your automation group
   + Verify integration appears in available actions
-  + Step-by-step guide: [AWS service connectors](builtin-services-integration.md)
+  + Step-by-step guide: [Configuring access to AWS service connectors](configuring-access-to-aws-service-connectors.md)
 + **Authentication Configured**
   + OAuth 2.0 credentials obtained from your API provider
 

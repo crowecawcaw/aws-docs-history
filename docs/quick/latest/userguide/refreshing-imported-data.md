@@ -34,7 +34,7 @@ Use the following procedure to refresh a [SPICE](spice.md) dataset based on an A
 | --- |
 |  Applies to:  Enterprise Edition  | 
 
-For SQL-based data sources, such as Amazon Redshift, Amazon Athena, PostgreSQL, or Snowflake, you can refresh your data incrementally within a look-back window of time. 
+For SQL-based data sources, such as Amazon Redshift, Amazon Athena, PostgreSQL, Snowflake, or Google BigQuery, you can refresh your data incrementally within a look-back window of time. 
 
 An *incremental refresh* queries only data defined by the dataset within a specified look-back window. It transfers all insertions, deletions, and modifications to the dataset, within that window's timeframe, from its source to the dataset. The data currently in SPICE that's within that window is deleted and replaced with the updates.
 
@@ -126,7 +126,7 @@ Using the Quick console, you can create five schedules for each dataset. When yo
 | --- |
 |  Applies to:  Enterprise Edition  | 
 
-For SQL-based data sources, such as Amazon Redshift, Athena, PostgreSQL, or Snowflake, you can schedule incremental refreshes. Use the following procedure to incrementally refresh a [SPICE](spice.md) dataset based on a SQL data source in the **Datasets** tab.
+For SQL-based data sources, such as Amazon Redshift, Athena, PostgreSQL, Snowflake, or Google BigQuery, you can schedule incremental refreshes. Use the following procedure to incrementally refresh a [SPICE](spice.md) dataset based on a SQL data source in the **Datasets** tab.
 
 **To set an incremental refresh schedule for a SQL-based SPICE dataset**
 

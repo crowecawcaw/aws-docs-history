@@ -55,7 +55,7 @@ If your administrator turns off knowledge graph extraction, you can't edit the e
 ### Knowledge graph extraction limit
 <a name="knowledge-local-limits"></a>
 
-To control how much of your monthly usage goes to knowledge graph extraction, choose **Settings** next to **Add folder**. Set **Pause knowledge graph extraction** to a percentage of your total monthly entitlement, or set it to **Off**. When usage reaches that percentage, Quick pauses extraction, and the new limit applies right away. If your plan has no total monthly entitlement limit, extraction doesn't pause, and the dialog says so. For more information about your knowledge graph, see [Your knowledge graph and My context](knowledge-graph.md).
+To control how much of your monthly usage goes to knowledge graph extraction, choose **Settings** next to **Add folder**. Set **Pause knowledge graph extraction** to a percentage of your total monthly entitlement, or set it to **Off**. When usage reaches that percentage, Quick pauses extraction, and the new limit applies right away. If your plan has no total monthly entitlement limit, extraction doesn't pause, and the dialog says so. For more information about your knowledge graph, see [Your knowledge graph and memories](knowledge-graph.md).
 
 ### Folder access permissions
 <a name="knowledge-local-permissions"></a>

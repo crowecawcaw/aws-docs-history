@@ -4,12 +4,12 @@
 
 Agents are configurable AIs in AWS Quick. You give each agent its own instructions, knowledge sources, and tools so it can answer questions and get work done for you. You can use agents on the web and in the desktop app. Your agents, conversations, and routines are available across both.
 
-Quick is the system agent provided with AWS Quick. You can also create your own agents, or install agents that others share with you. Each agent maintains memory of its own work. For more information, see [Memory and response personalization](using-quick-chat.md#chat-memory).
+Quick is the system agent provided with AWS Quick. You can also create your own agents, or install agents that others share with you. Each agent maintains memory of its own work. For more information, see [How memories work](knowledge-graph.md#chat-memory).
 
 Agents can access only the content and actions that you have access to. Two people who use the same agent can get different answers if they have access to different content.
 
 **Note**  
-To learn more about chatting with agents, see [Using AWS Quick chat](https://docs.aws.amazon.com/quicksuite/latest/userguide/using-quick-chat.html).
+For more information about chatting with agents, see [Chat in AWS Quick](chat-in-aws-quick.md).
 
 **Topics**
 + [The Quick system agent](#default-assistant)

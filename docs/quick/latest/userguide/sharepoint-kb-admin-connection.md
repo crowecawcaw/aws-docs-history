@@ -1,10 +1,10 @@
 
 
-# Create the knowledge base in AWS Quick
+# Creating a Microsoft SharePoint Online knowledge base
 
 After you complete the service credentials setup, create the knowledge base in AWS Quick and provide the credentials. Any enterprise user can complete this step. AWS Quick administrator access is not required.
 
-You need the following values from [Set up service credentials](sharepoint-kb-admin-config.md). If an administrator completed the setup on your behalf, collect these values before you proceed:
+You need the following values from [Setting up service credentials for Microsoft SharePoint Online](sharepoint-kb-admin-config.md). If an administrator completed the setup on your behalf, collect these values before you proceed:
 + KMS key ARN (from Step 1)
 + Certificate thumbprint in base64url format (from Step 2)
 + Entra application (client) ID (from Step 3)

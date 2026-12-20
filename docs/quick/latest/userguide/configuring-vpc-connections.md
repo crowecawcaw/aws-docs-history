@@ -8,7 +8,7 @@ When you create a VPC connection, AWS Quick adds elastic network interfaces in y
 
 You don't need to be a networking expert to connect a VPC to AWS Quick, because the console has a page for adding your network information. To gather that information, you must understand networking concepts and VPCs, and you must have read-only access to the services. Change your network configuration only with help from a networking expert.
 
-To record data access, you can log Quick operations with AWS CloudTrail, as described in [Monitoring with AWS CloudTrail in AWS Quick](monitoring-cloudtrail.md). You can create a dashboard to analyze your CloudTrail logs, and combine Quick logs with logs from your other AWS services to see how your data is used.
+To record data access, you can log Quick operations with AWS CloudTrail, as described in [Monitoring with AWS CloudTrail in AWS Quick](monitoring-with-aws-cloudtrail.md). You can create a dashboard to analyze your CloudTrail logs, and combine Quick logs with logs from your other AWS services to see how your data is used.
 
 **Topics**
 + [VPC terminology](vpc-terminology.md)

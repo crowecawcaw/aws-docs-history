@@ -1,6 +1,6 @@
 
 
-# IAM policy examples for Quick
+# IAM policy examples for AWS Quick
 
 Use the following example IAM policies as a starting point when you grant administrators and developers permissions for Quick tasks.
 

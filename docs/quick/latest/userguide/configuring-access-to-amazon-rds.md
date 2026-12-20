@@ -46,7 +46,7 @@ Use the following procedure to enable AWS Quick Sight access to an Amazon RDS DB
    + For **Port Range**, enter the port number or range of the Amazon RDS cluster. This port number (or range) is the one that you noted previously.
    + For **Source**, choose **Custom** from the list. Next to the word "Custom", enter the CIDR address block for the AWS Region where you plan to use AWS Quick. 
 
-     For example, for Europe (Ireland) you would enter Europe (Ireland)'s CIDR address block: `52.210.255.224/27`. For more information on the IP address ranges for AWS Quick in supported AWS Regions, see [AWS Regions, websites, IP address ranges, and endpoints](https://docs.aws.amazon.com/quicksight/latest/user/regions.html).
+     For example, for Europe (Ireland) you would enter Europe (Ireland)'s CIDR address block: `52.210.255.224/27`. For more information on the IP address ranges for AWS Quick in supported AWS Regions, see [AWS Regions, websites, IP address ranges, and endpoints](https://docs.aws.amazon.com/quick/latest/userguide/regions-and-ip-ranges.html).
 **Note**  
 If you have activated AWS Quick in multiple AWS Regions, you can create inbound rules for each AWS Quick endpoint CIDR. Doing this allows AWS Quick to have access to the Amazon RDS DB instance from any AWS Region defined in the inbound rules.   
 Anyone who uses AWS Quick in multiple AWS Regions is treated as a single user. In other words, even if you are using AWS Quick in every AWS Region, both your AWS Quick subscription (sometimes called an 'account') and your users are global.
@@ -99,7 +99,7 @@ This section included for backwards compatibility purposes.
 
 1. For **Connection Type**, choose **CIDR/IP**.
 
-1. For **CIDR/IP to Authorize**, enter the appropriate CIDR address block. For more information on the IP address ranges for AWS Quick in supported AWS Regions, see [AWS Regions, websites, IP address ranges, and endpoints](https://docs.aws.amazon.com/quicksight/latest/user/regions.html).
+1. For **CIDR/IP to Authorize**, enter the appropriate CIDR address block. For more information on the IP address ranges for AWS Quick in supported AWS Regions, see [AWS Regions, websites, IP address ranges, and endpoints](https://docs.aws.amazon.com/quick/latest/userguide/regions-and-ip-ranges.html).
 
 1. Choose **Authorize**.
 

@@ -171,7 +171,7 @@ The `Resource` uses the `*` wildcard. We recommend that you update it to include
 ### Configure your Quick account to use the IAM role
 <a name="athena-trusted-identity-propagation-configure-role"></a>
 
-After configuring the IAM role in the previous step, you must configure your Quick account to use it. For information about how to do that, see [Using existing IAM roles in Quick](security-create-iam-role.md#security-create-iam-role-use).
+After configuring the IAM role in the previous step, you must configure your Quick account to use it. For information about how to do that, see [Using existing IAM roles in Quick](passing-iam-roles-to-quick.md#security-create-iam-role-use).
 
 ### Update the identity propogation config with the AWS CLI
 <a name="athena-trusted-identity-propagation-update-config"></a>
@@ -211,7 +211,7 @@ This route reuses the Amazon Athena service setup and query-results prerequisite
 **Note**  
 Before you use this route, note the following:  
 Set up IAM federation and trusted identity propagation on your identity provider first (context provider and federation role). See [Step 6 (recommended): Configure trusted identity propagation](setting-up-saml-identity-provider.md#external-identity-providers-tip) and [Trusted identity propagation in AWS Quick](trusted-identity-propagation.md).
-Use the same AWS Regions documented for trusted identity propagation with Athena in Quick. See [URLs, endpoints, and IP addresses](regions.md#regions-qs).
+Use the same AWS Regions documented for trusted identity propagation with Athena in Quick. See [URLs, endpoints, and IP addresses](regions-and-ip-ranges.md#regions-qs).
 Data permissions are enforced in AWS Lake Formation against the end user and the groups the user belongs to. Do fine-tuned access control in Lake Formation.
 The same dataset restrictions as the IAM Identity Center route apply: DirectQuery datasets only. SPICE datasets and Custom SQL on data sources are not supported. For the full list of disabled features, see [Key callouts, considerations, and limits](#athena-trusted-identity-propagation-callouts-considerations).
 

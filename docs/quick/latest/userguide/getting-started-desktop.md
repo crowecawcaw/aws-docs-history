@@ -41,7 +41,7 @@ Verify that your system meets the following requirements.
 <a name="desktop-download-install"></a>
 
 **Important**  
-If your organization uses an Enterprise account, make sure an administrator has turned on desktop access before you distribute the application. For instructions, see [Turning on desktop access](desktop-enterprise-setup.md#desktop-enterprise-turn-on).
+If your organization uses an Enterprise account, make sure an administrator has turned on desktop access before you distribute the application. For instructions, see [Turning on desktop access](setting-up-quick-on-desktop.md#desktop-enterprise-turn-on).
 
 To download the AWS Quick desktop application, use the following links.
 
@@ -104,7 +104,7 @@ When you open the application, the sign-in screen shows the available options.
 
 1. The browser returns you to the application, and the Home screen loads.
 
-You stay signed in for up to 30 days. For more information, see [How sign-in works](desktop-enterprise-setup.md#desktop-enterprise-sign-in).
+You stay signed in for up to 30 days. For more information, see [How sign-in works](setting-up-quick-on-desktop.md#desktop-enterprise-sign-in).
 
 **To sign in if your organization uses a dedicated identity provider configuration**
 

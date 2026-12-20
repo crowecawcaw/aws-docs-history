@@ -13,3 +13,4 @@ For more information about setting up your AWS Quick instance, see [Setting up a
 + [Configuring IAM Identity Center for AWS Quick](configuring-iam-identity-center.md)
 + [Configuring IAM federation for AWS Quick](configuring-iam-federation.md)
 + [Connecting Microsoft Active Directory to AWS Quick](connecting-microsoft-active-directory.md)
++ [Trusted identity propagation in AWS Quick](trusted-identity-propagation.md)

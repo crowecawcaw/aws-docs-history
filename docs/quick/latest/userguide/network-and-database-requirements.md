@@ -38,7 +38,7 @@ If you are configuring an AWS instance in a nondefault VPC, make sure that the i
   + Allow inbound traffic from the appropriate AWS Quick IP address range and all ports to the IP address and port that the database is listening on.
   + Allow outbound traffic from the database’s IP address and port to the appropriate AWS Quick IP address range and all ports.
 
-  For more information about AWS Quick IP address ranges, see [IP address ranges for AWS Quick](https://docs.aws.amazon.com/quicksuite/latest/userguide/regions.html) following.
+  For more information about AWS Quick IP address ranges, see [IP address ranges for AWS Quick](https://docs.aws.amazon.com/quick/latest/userguide/regions-and-ip-ranges.html) following.
 
   For more information about configuring VPC ACLs, see [Network ACLs](https://docs.aws.amazon.com/vpc/latest/userguide/VPC_ACLs.html).
 + Security group rules that allow traffic between the cluster or instance and AWS Quick servers. For more information, see [Authorizing connections to AWS data stores](#enabling-access).
@@ -62,7 +62,7 @@ If you are configuring an AWS instance that is not in a VPC, make sure that the 
 
 To use SSL to secure your connections to your database (*recommended*), make sure that you have a certificate signed by a recognized certificate authority (CA). AWS Quick doesn't accept certificates that are self-signed or issued from a nonpublic CA. For more information, see [AWS Quick SSL and CA certificates](#ca-certificates).
 
-If your database is on a server other than AWS, you must change that server's firewall configuration to accept traffic from the appropriate AWS Quick IP address range. For more information about AWS Quick IP address ranges, see [IP address ranges for AWS Quick](https://docs.aws.amazon.com/quicksuite/latest/userguide/regions.html). For any other steps that you need to take to enable internet connectivity, see your operating system documentation.
+If your database is on a server other than AWS, you must change that server's firewall configuration to accept traffic from the appropriate AWS Quick IP address range. For more information about AWS Quick IP address ranges, see [IP address ranges for AWS Quick](https://docs.aws.amazon.com/quick/latest/userguide/regions-and-ip-ranges.html). For any other steps that you need to take to enable internet connectivity, see your operating system documentation.
 
 #### AWS Quick SSL and CA certificates
 <a name="ca-certificates"></a>
@@ -72,7 +72,7 @@ We recommend that you use a public certificate issued by [AWS Certificate Manage
 #### IP address ranges for AWS Quick
 <a name="ip-address-ranges"></a>
 
-For more information on the IP address ranges for AWS Quick in supported Regions, see [AWS Regions, websites, IP address ranges, and endpoints](https://docs.aws.amazon.com/quicksight/latest/user/regions.html).
+For more information on the IP address ranges for AWS Quick in supported Regions, see [AWS Regions, websites, IP address ranges, and endpoints](https://docs.aws.amazon.com/quick/latest/userguide/regions-and-ip-ranges.html).
 
 ## Database configuration requirements for self-administered instances
 <a name="database-configuration-requirements"></a>

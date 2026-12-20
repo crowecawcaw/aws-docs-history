@@ -86,7 +86,7 @@ This route reuses the Amazon Redshift permissions and network prerequisites that
 **Note**  
 Before you use this route, note the following:  
 Set up IAM federation and trusted identity propagation on your identity provider first (context provider and federation role). See [Step 6 (recommended): Configure trusted identity propagation](setting-up-saml-identity-provider.md#external-identity-providers-tip) and [Trusted identity propagation in AWS Quick](trusted-identity-propagation.md).
-Use the same AWS Regions documented for trusted identity propagation with Amazon Redshift in Quick. See [URLs, endpoints, and IP addresses](regions.md#regions-qs).
+Use the same AWS Regions documented for trusted identity propagation with Amazon Redshift in Quick. See [URLs, endpoints, and IP addresses](regions-and-ip-ranges.md#regions-qs).
 Data permissions are enforced in AWS Lake Formation and resolve to the individual end user. For Amazon Redshift, access is through a Lake Formation external schema or catalog mount.
 The same dataset restrictions as the IAM Identity Center route apply: DirectQuery datasets only. SPICE datasets and Custom SQL on data sources are not supported.
 Cross-account access is not supported, and Amazon Redshift Serverless requires separate configuration.

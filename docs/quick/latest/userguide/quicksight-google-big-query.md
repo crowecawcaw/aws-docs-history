@@ -51,7 +51,7 @@ Use the following procedure to connect your Quick account with your Google BigQu
 ## Adding a new Quick Sight dataset for Google BigQuery
 <a name="quicksight-google-big-query-create"></a>
 
-After you create a data source connection with Google BigQuery, you can create Google BigQuery datasets for analysis. Datasets that use Google BigQuery can only be stored in SPICE.
+After you create a data source connection with Google BigQuery, you can create Google BigQuery datasets for analysis. Datasets that use Google BigQuery can use SPICE or direct query.
 
 **To create a dataset using Google BigQuery**
 

@@ -11,7 +11,7 @@ Key capabilities include:
 + **Edit and refine:** Ask Quick to rewrite, restructure, shorten, or change the tone of any section or selection. Quick matches your document's existing styles and formatting, or applies a template that you provide. Review every change that Quick makes and keep only what you want.
 + **Review and redline against your rules:** Ask Quick to review your document against your criteria, policies, or reference documents. Suggestions appear in Word's track changes and comments, so you decide what gets accepted.
 + **Connect your work across tools:** Run flows and use your [connectors](https://docs.aws.amazon.com/quicksuite/latest/userguide/action-connectors.html) to act on your document, such as filing tickets for open issues or adding redlined terms to a deal record. Pick up where you left off, such as turning an analysis from the AWS Quick desktop application into a Word document. Add your document to a space to curate your organization's knowledge for future drafts.
-+ **Get personalized drafts:** Quick learns your preferences and writing style over time. For more information, see [Memory and response personalization](using-quick-chat.md#chat-memory).
++ **Get personalized drafts:** Quick learns your preferences and writing style over time. For more information, see [How memories work](knowledge-graph.md#chat-memory).
 
 **Important**  
 The AWS Quick Word extension uses generative AI to create and execute code within your Word application sandbox. AI can make mistakes and perform inaccurate actions within your Word document. No document content is read when the side panel is closed, and no data is sent to AWS Quick unless you explicitly send a prompt.

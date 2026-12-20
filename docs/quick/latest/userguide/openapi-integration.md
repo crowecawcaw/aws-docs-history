@@ -72,6 +72,27 @@ Default option when no security schemes are defined in the specification.
 **Note**  
 Unsupported authentication schemes in the OpenAPI specification will be ignored, and the connector will default to no authentication.
 
+#### OAuth scopes that AWS Quick requests
+<a name="openapi-integration-oauth-scopes"></a>
+
+When you sign in to an OAuth 2.0 connector, you grant the scopes that AWS Quick requests from the provider. Knowing how AWS Quick chooses these scopes helps you request only the access that your operations need.
+
+AWS Quick chooses the scopes from your OpenAPI specification as follows:
+
+1. AWS Quick reads the scopes in each operation's own `security` field and keeps the ones that also appear in the `scopes` map of the security scheme.
+
+1. AWS Quick combines the scopes of all operations in the specification.
+
+1. AWS Quick requests the combined scopes.
+
+If no operation lists any scopes, AWS Quick requests every scope in the `scopes` map of the security scheme instead.
+
+AWS Quick doesn't read a `security` field at the root of the specification. To request only the scopes that your operations need, add a `security` field to each operation and list the scopes that the operation needs.
+
+To check which scopes you're asked to grant, sign in to the connector and look at the `scope` parameter in the URL of the provider's authorization page.
+
+For more information about operation and root `security` fields, see [Security Requirement Object](https://spec.openapis.org/oas/v3.0.3#security-requirement-object) on the OpenAPI Initiative website.
+
 ## Set up OpenAPI Specification integration
 <a name="openapi-integration-setup"></a>
 

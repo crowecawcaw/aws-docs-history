@@ -66,4 +66,4 @@ After a few seconds, the data source appears in your data sources list.
 **Note**  
 Amazon S3 Tables datasets support a maximum of 2 billion rows.
 
-For information about supported AWS Regions, see [Supported AWS Regions](https://docs.aws.amazon.com/quicksuite/latest/userguide/regions.html).
+For information about supported AWS Regions, see [Supported AWS Regions](https://docs.aws.amazon.com/quick/latest/userguide/regions-and-ip-ranges.html).

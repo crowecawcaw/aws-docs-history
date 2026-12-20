@@ -1,6 +1,6 @@
 
 
-# Set up service credentials
+# Setting up service credentials for Microsoft SharePoint Online
 
 Before you create the knowledge base in AWS Quick, complete the following configuration steps in AWS and Microsoft Entra ID. You create a KMS signing key, generate a certificate, register an application in Entra, and grant AWS Quick permission to use the key.
 
@@ -549,4 +549,4 @@ If your organization manages its own AWS Quick IAM service role, the following c
 ## Next steps
 <a name="sharepoint-kb-admin-config-next-steps"></a>
 
-After you complete the setup, create the SharePoint Online knowledge base connection in AWS Quick. For instructions, see [Create the knowledge base in AWS Quick](sharepoint-kb-admin-connection.md).
+After you complete the setup, create the SharePoint Online knowledge base connection in AWS Quick. For instructions, see [Creating a Microsoft SharePoint Online knowledge base](sharepoint-kb-admin-connection.md).

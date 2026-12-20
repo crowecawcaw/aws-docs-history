@@ -5,7 +5,7 @@
 Use the following section to help you troubleshoot login and access issues with the Quick Sight console.
 
 **Topics**
-+ [Insufficient permissions when using Athena with AWS Quick Sight](troubleshoot-athena-insufficient-permissions.md)
++ [Insufficient permissions when using Athena with AWS Quick Sight](insufficient-permissions-with-athena.md)
 + [AWS Quick Sight isn't working in my browser](troubleshoot-browser.md)
 + [How do I delete my AWS Quick Sight account?](troubleshoot-delete-quicksight-account.md)
 + [Individuals in my organization get an "External Login is Unauthorized" message when they try to access Quick Sight](troubleshoot-webidentity-federation.md)

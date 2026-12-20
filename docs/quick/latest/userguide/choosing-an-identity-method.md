@@ -5,7 +5,7 @@
 With an *identity method*, you choose how people sign in to Quick and where you create their users and groups. You choose it when you sign up, and you can't change it after you create your account. Choose from the following methods, listed in the order that we recommend:
 + **AWS IAM Identity Center** – People sign in with the workforce identities in IAM Identity Center, and you manage users and groups there. We recommend IAM Identity Center for new accounts. For setup, see [Configuring IAM Identity Center for AWS Quick](configuring-iam-identity-center.md).
 + **IAM federation** – People sign in through your SAML 2.0 or OpenID Connect identity provider, and IAM roles authenticate them. For setup, see [Configuring IAM federation for AWS Quick](configuring-iam-federation.md).
-+ **Quick-managed users and groups** – You create users and groups in Quick, and people sign in with a Quick user name and password. At sign-up, this method and IAM federation are one option. For instructions on inviting and managing these users, see [Managing access for AWS Quick and IAM users](managing-user-access-qs-iam.md).
++ **Quick-managed users and groups** – You create users and groups in Quick, and people sign in with a Quick user name and password. At sign-up, this method and IAM federation are one option. For instructions on inviting and managing these users, see [Managing access for AWS Quick and IAM users](managing-access-for-aws-quick-and-iam-users.md).
 + **Microsoft Active Directory** – People sign in with their directory credentials, and you manage users and groups in Active Directory. For setup, see [Connecting Microsoft Active Directory to AWS Quick](connecting-microsoft-active-directory.md).
 
 **Note**  

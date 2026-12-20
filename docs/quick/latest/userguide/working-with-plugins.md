@@ -130,4 +130,4 @@ Administrators can restrict plugins through custom permissions. Custom permissio
 + **Plugins** – restricts access to plugins, including sharing them. This is the parent capability; denying it restricts the plugin's full feature set.
 + **Share plugins with individuals** – a child of the Plugins capability. When denied, users cannot share plugins with individuals.
 
-For how administrators configure custom permissions profiles and how precedence is resolved across the account, role, and user levels, see [Managing custom permissions in AWS Quick](custom-permissions.md).
+For how administrators configure custom permissions profiles and how precedence is resolved across the account, role, and user levels, see [Managing custom permissions in AWS Quick](managing-custom-permissions.md).

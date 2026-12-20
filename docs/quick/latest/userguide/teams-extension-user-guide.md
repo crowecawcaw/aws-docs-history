@@ -104,4 +104,4 @@ The following are known limitations of the AWS Quick Microsoft Teams extension:
 + [Actions](https://docs.aws.amazon.com/quicksuite/latest/userguide/action-connectors.html) (using your action integrations) can only be performed in direct messages with the Microsoft Teams extension.
 + Actions that require file uploads as inputs are not supported by the Microsoft Teams extension at this time.
 + [Flows](https://docs.aws.amazon.com/quicksuite/latest/userguide/flows.html) are not supported in the Microsoft Teams extension at this time.
-+ File upload limitations are the same as those in the web experience. For more information see [Upload files and chat](https://docs.aws.amazon.com/quicksuite/latest/userguide/using-quick-chat.html#file-uploads).
++ File upload limitations are the same as those in the web experience. For more information, see [Uploading files](working-with-your-data.md#file-uploads).

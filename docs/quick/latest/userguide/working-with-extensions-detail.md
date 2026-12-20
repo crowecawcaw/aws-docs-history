@@ -3,7 +3,7 @@
 # Connect AWS Quick to your existing tools with extensions
 
 **Note**  
-The AWS Quick browser extension, Microsoft Outlook extension, Microsoft Word extension, Microsoft Excel extension, and Microsoft PowerPoint extension don't require admin setup to install and use. For the Slack and Microsoft Teams extensions, your Quick admin must [configure AWS Quick access](https://docs.aws.amazon.com/quicksuite/latest/userguide/extension-access.html) before authors can deploy them.
+The AWS Quick browser extension, Microsoft Outlook extension, Microsoft Word extension, Microsoft Excel extension, and Microsoft PowerPoint extension don't require admin setup to install and use. For the Slack and Microsoft Teams extensions, your Quick admin must [configure AWS Quick access](https://docs.aws.amazon.com/quick/latest/userguide/configuring-extensions.html) before authors can deploy them.
 
 AWS Quick extensions enable you to optimize your daily tasks with assistance from an AI tool added to the tools you already use. Whether you're browsing the web, collaborating in team channels, managing emails, or creating documents, Quick extensions bring AI-powered assistance directly into your existing workflows without requiring you to switch between applications.
 

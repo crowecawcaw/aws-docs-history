@@ -50,7 +50,7 @@ Voice mode is in preview and available in English only.
 
 **Which languages does Quick support for files in spaces and knowledge bases?**
 
-Indexing and retrieval of files in spaces and connected knowledge bases is the only capability that depends on your AWS Region and the language of your files. All other agentic features work in every AWS Region where Quick agentic features are available. If your language and AWS Region aren't listed in the following table, Quick still answers in your language, but it might not reliably find or cite your files in that language. For the full list of Quick AWS Regions, see [AWS Regions and related information](regions.md).
+Indexing and retrieval of files in spaces and connected knowledge bases is the only capability that depends on your AWS Region and the language of your files. All other agentic features work in every AWS Region where Quick agentic features are available. If your language and AWS Region aren't listed in the following table, Quick still answers in your language, but it might not reliably find or cite your files in that language. For the full list of Quick AWS Regions, see [Regions and IP ranges for AWS Quick](regions-and-ip-ranges.md).
 
 
 **Languages supported for indexing and retrieval of files in spaces and knowledge bases**  

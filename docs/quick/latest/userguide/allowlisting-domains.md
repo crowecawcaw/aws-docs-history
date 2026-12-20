@@ -24,7 +24,7 @@ We strongly recommend that you don't use the AWS root user for your everyday tas
 
 Users open the Quick console at `<region>.quicksight.aws.amazon.com`, where `<region>` is the AWS Region code, such as `us-east-1`. Allowlist `*.quicksight.aws.amazon.com`, or the address for each Region that your users work in.
 
-For the address of each Region, see [URLs, endpoints, and IP addresses](regions.md#regions-qs).
+For the address of each Region, see [URLs, endpoints, and IP addresses](regions-and-ip-ranges.md#regions-qs).
 
 ## Domains for AWS Quick on desktop
 <a name="desktop-network-access"></a>

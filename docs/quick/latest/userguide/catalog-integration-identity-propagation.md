@@ -15,5 +15,5 @@ The agentic catalog experience (natural language discovery, bulk creation of dat
 If you do not enable identity propagation, you can manage data permissions manually by using row-level security (RLS) and column-level security (CLS) rules in Quick.
 
 The following identity propagation methods are available:
-+ **AWS Glue Data Catalog** – Trusted identity propagation through AWS IAM Identity Center and Lake Formation. For setup instructions, see [Setting up trusted identity propagation for AWS Glue Data Catalog](catalog-integration-glue-tip.md).
++ **AWS Glue Data Catalog** – Trusted identity propagation through AWS IAM Identity Center and Lake Formation. For setup instructions, see [Setting up trusted identity propagation for AWS Glue Data Catalog](using-trusted-identity-propagation-with-aws-glue-data-catalog.md).
 + **Databricks Unity Catalog** – OAuth 3LO (three-legged OAuth) with end-user identities. For setup instructions, see [Connecting to Databricks using 3LO](catalog-integration-databricks-3lo.md).

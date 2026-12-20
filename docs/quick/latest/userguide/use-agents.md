@@ -61,7 +61,7 @@ You can add an agent to your favorites so you can find it with the **Favorites**
 **Tip**  
 You can also use your agents while automating your routine tasks with Quick Flows. For more information, see [Flows](working-with-flows.md).
 
-To learn more about chatting with agents, see [Using AWS Quick chat](https://docs.aws.amazon.com/quicksuite/latest/userguide/using-quick-chat.html).
+For more information about chatting with agents, see [Chat in AWS Quick](chat-in-aws-quick.md).
 
 ## Multi-agent orchestration
 <a name="multi-agent-orchestration"></a>

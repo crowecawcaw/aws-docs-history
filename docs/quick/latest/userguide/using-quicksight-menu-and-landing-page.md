@@ -19,7 +19,7 @@ When you sign in, Quick opens to a chat-first homepage, where you start by typin
 
 The homepage shows a time-aware greeting, with the chat composer as the main entry point. It also surfaces connection setup cards for data sources that you have not set up yet. In addition, it shows **Quick Briefs**, a summary of your highest-priority feed items, with a link to open the full feed.
 
-From the chat composer, you choose which agent handles the conversation. You set the response mode to **Fast**, **Balanced**, or **Smart**. You also set the thinking effort to **Off**, **Low**, **Medium**, or **High**. You can start an **Incognito** chat, a private conversation that Quick does not save to your history. You can also start voice mode from the chat composer. For more information, see [Using voice mode (Preview)](using-voice-mode.md).
+From the chat composer, you choose which agent handles the conversation. You set the response mode to **Fast**, **Balanced**, or **Smart**. You also set the thinking effort to **Off**, **Low**, **Medium**, or **High**. You can start an **Incognito** chat, a private conversation that Quick does not save to your history. You can also start voice mode from the chat composer. For more information, see [Using voice mode in AWS Quick (Preview)](using-voice-mode.md).
 
 The following are all the available AWS Quick capabilities:
 + **Chat** – Start and continue conversations with Quick. Chat is the primary way that you work.
@@ -60,7 +60,7 @@ Your account icon is also where you view your current session usage.
 
 The following options are available from the account menu:
 + **Settings** – Configure Quick, including your account, appearance, chat, privacy, and more. For more information, see [Settings](settings.md).
-+ **My context** – Review and manage what Quick knows about you and your work, including your memories and your knowledge graph. For more information, see [Your knowledge graph and My context](knowledge-graph.md).
++ **My context** – Review and manage what Quick knows about you and your work, including your memories and your knowledge graph. For more information, see [Your knowledge graph and memories](knowledge-graph.md).
 + **Manage Quick** – If you have appropriate permissions, you can access administrative functions such as managing users, subscriptions, [SPICE](spice.md) capacity, and account settings.
 + **Language setting** – Choose the language you want to use in the AWS Quick user interface.
 + **Region setting** – Choose the AWS Region that you want to work in.

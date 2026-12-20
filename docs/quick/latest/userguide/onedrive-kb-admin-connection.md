@@ -1,10 +1,10 @@
 
 
-# Create the knowledge base in AWS Quick
+# Creating a Microsoft OneDrive knowledge base
 
 After you complete the service credentials setup, create the knowledge base in AWS Quick and provide the credentials. Any enterprise user can complete this step. AWS Quick administrator access is not required.
 
-You need the following values from [Set up service credentials](onedrive-kb-admin-config.md). If an administrator completed the setup on your behalf, collect these values before you proceed:
+You need the following values from [Setting up service credentials for Microsoft OneDrive](onedrive-kb-admin-config.md). If an administrator completed the setup on your behalf, collect these values before you proceed:
 + KMS key ARN (from Step 1)
 + Certificate thumbprint in base64url format (from Step 2)
 + Entra application (client) ID (from Step 3)
@@ -58,7 +58,7 @@ Choose **Next**.
 Because admin-managed setup syncs all users' OneDrive content, the Entra app registration must have tenant-wide `Sites.Read.All` permission. For the full permission set, see [Permissions](onedrive-kb-admin-config.md#onedrive-kb-admin-config-permissions).
 
 **Note**  
-Folders shared with a user are not crawled in admin-managed setup. Shared folders are stored in SharePoint and cannot be accessed with application credentials. To sync shared content, create a SharePoint knowledge base instead. For more information, see [Known limitations](onedrive-kb-admin-managed.md#onedrive-kb-admin-managed-limitations).
+Folders shared with a user are not crawled in admin-managed setup. Shared folders are stored in SharePoint and cannot be accessed with application credentials. To sync shared content, create a SharePoint knowledge base instead. For more information, see [Known limitations](configuring-access-to-microsoft-onedrive.md#onedrive-kb-admin-managed-limitations).
 
 ## Configure additional settings
 <a name="onedrive-kb-admin-connection-settings"></a>

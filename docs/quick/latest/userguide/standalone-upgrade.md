@@ -5,7 +5,7 @@
 You can upgrade your AWS Quick plan to the Plus or Max plan at any time. This page walks you through the full upgrade process, including entering contact information, verifying your phone number, and adding a payment method.
 
 **Note**  
-This page applies to AWS Quick accounts created with email or social at [aws.com/quick](https://aws.com/quick). For information about subscription management for AWS Quick accessed through the AWS Management Console, see [Administering AWS Quick](https://docs.aws.amazon.com/quicksuite/latest/userguide/qsysadmin.html).
+This page applies to AWS Quick accounts created with email or social at [aws.com/quick](https://aws.com/quick). For information about subscription management for AWS Quick accessed through the AWS Management Console, see [Administering AWS Quick](https://docs.aws.amazon.com/quick/latest/userguide/enterprise-accounts.html).
 
 **Topics**
 + [Accessing plan management](#standalone-upgrade-access)

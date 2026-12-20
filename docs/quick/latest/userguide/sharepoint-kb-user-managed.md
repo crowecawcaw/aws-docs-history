@@ -13,7 +13,7 @@ Before you begin, make sure you have the following:
 + A browser that allows popups from the AWS Quick console domain.
 
 **Important**  
-User-managed setup does not support document-level access control (ACL). All indexed content is accessible to any user who has access to the knowledge base in AWS Quick. Individual permissions in SharePoint are not enforced. Carefully review which content you include when creating a knowledge base. If you require document-level access control, use [Admin-managed setup (service credentials)](sharepoint-kb-admin-managed.md) instead.
+User-managed setup does not support document-level access control (ACL). All indexed content is accessible to any user who has access to the knowledge base in AWS Quick. Individual permissions in SharePoint are not enforced. Carefully review which content you include when creating a knowledge base. If you require document-level access control, use [Configuring access to Microsoft SharePoint Online](configuring-access-to-microsoft-sharepoint-online.md) instead.
 
 ## Create the SharePoint knowledge base
 <a name="sharepoint-kb-user-create"></a>

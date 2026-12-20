@@ -5,7 +5,7 @@
 This topic describes how to view and manage account-level settings for AWS Quick Free and Plus accounts created at [aws.com/quick](https://aws.com/quick). Account settings include your profile information, account details, and support access.
 
 **Note**  
-This section applies to AWS Quick Free and Plus accounts. If your organization manages AWS Quick through the AWS Management Console, account settings are managed through your AWS account and IAM Identity Center. For more information, see [Administering AWS Quick](https://docs.aws.amazon.com/quicksuite/latest/userguide/qsysadmin.html).
+This section applies to AWS Quick Free and Plus accounts. If your organization manages AWS Quick through the AWS Management Console, account settings are managed through your AWS account and IAM Identity Center. For more information, see [Administering AWS Quick](https://docs.aws.amazon.com/quick/latest/userguide/enterprise-accounts.html).
 
 **Topics**
 + [Accessing account settings](#standalone-account-settings-access)

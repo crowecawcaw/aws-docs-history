@@ -1,6 +1,6 @@
 
 
-# Creating a knowledge base in AWS Quick
+# Creating a Google Drive knowledge base
 
 In this phase, you create a knowledge base in AWS Quick and provide the service account credentials from the Google Workspace configuration. Any enterprise user can complete this phase. AWS Quick administrator access is not required.
 

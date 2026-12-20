@@ -39,7 +39,7 @@ The richer your enrichment metadata and custom instructions, the more accurately
 
 To chat with a Topic:
 + Navigate to the Topic and choose the chat icon. Your Topic is automatically available as the context.
-+ Or, from AWS Quick chat, use the data filter to select **Specific data and apps** and choose your Topic.
++ Or, in AWS Quick chat, name the Topic in your question. For more information, see [Asking about topics](working-with-your-data.md#chatting-with-topics).
 
 Ask natural language questions that span multiple datasets. For example:
 + "Show total sales by customer segment and store region"

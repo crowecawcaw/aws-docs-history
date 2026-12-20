@@ -10,7 +10,7 @@ Here are some common reasons to use the asset manager:
 + **Support authors** – Better support authors in tenancies by giving support engineers temporary access to the author's dashboard.
 + **Revoke access** – Quickly audit and revoke permissions, for example after implementations, customer support, or unexpected events.
 
-For how removing a user affects that user's assets and data, see [Removing users and handling their data in AWS Quick](user-lifecycle-data-handling.md).
+For how removing a user affects that user's assets and data, see [Removing users and handling their data in AWS Quick](removing-users-and-handling-their-data.md).
 
 **To manage AWS Quick assets**
 
@@ -31,4 +31,4 @@ For how removing a user affects that user's assets and data, see [Removing users
    + Use the **Share** button to share all of the selected assets. A popup window displays sharing options to apply to the users or groups you specify. 
    + Select one or more assets, then choose the **Transfer** button to transfer the selected assets from one user or group to another. The **Transfer** button only appears after you select at least one asset. A popup window displays transferring options to apply to the users or groups you specify.
 
-When you need to share a AWS Quick asset with 100 or more users, consider using AWS Quick groups. For more information on AWS Quick groups, see [Creating and managing groups in AWS Quick](creating-quicksight-groups.md).
+When you need to share a AWS Quick asset with 100 or more users, consider using AWS Quick groups. For more information on AWS Quick groups, see [Creating and managing groups in AWS Quick](creating-and-managing-groups.md).

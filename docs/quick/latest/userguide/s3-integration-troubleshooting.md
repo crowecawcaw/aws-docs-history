@@ -16,7 +16,7 @@ If you encounter issues connecting to your Amazon S3 bucket, review the followin
 
 **Issue:** Your administrator hasn't granted access to use Amazon S3 buckets from other AWS accounts in AWS Quick.
 
-**Solution:** Ask your administrator to grant cross-account Amazon S3 access. For more information, see [Grant AWS Quick access to Amazon S3 buckets](s3-admin-setup.md#s3-grant-bucket-access).
+**Solution:** Ask your administrator to grant cross-account Amazon S3 access. For more information, see [Grant AWS Quick access to Amazon S3 buckets](configuring-access-to-amazon-s3-for-knowledge-bases.md#s3-grant-bucket-access).
 
 ## Bucket not in approved list
 <a name="s3-troubleshooting-bucket-not-approved"></a>

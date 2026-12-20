@@ -12,6 +12,7 @@ AWS Quick applies the following limits to your account. These limits apply acros
 | Sessions | Maximum number of tools an agent can run at the same time | 20 | 
 | Sessions | How long an approval remains valid before Quick asks again | 12 hours | 
 | Files and storage | Maximum size of a file you attach to a message | 50 MB | 
+| Files and storage | Maximum size of an image you attach to a message | 20 MB | 
 | Files and storage | Maximum size of a reference file | 50 MB | 
 | Files and storage | Maximum size of a single generated artifact | 500 MB | 
 | Files and storage | Maximum total artifact storage per user | 50 GB | 
@@ -30,3 +31,4 @@ AWS Quick applies the following limits to your account. These limits apply acros
 | Agents, skills, and connectors | Maximum number of skills per user | 1,000 | 
 | Agents, skills, and connectors | Maximum size of a skill | 6 MB | 
 | Agents, skills, and connectors | Maximum number of installed connectors | 100 | 
+| Voice mode | How long a voice session stays open with no activity | 15 minutes | 

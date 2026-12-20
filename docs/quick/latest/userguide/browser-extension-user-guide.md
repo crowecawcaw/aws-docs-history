@@ -12,7 +12,7 @@ Key capabilities include:
 + **Reach your enterprise knowledge:** Type **@Quick** in your address bar or open Quick from your browser toolbar to ask anything. Get answers from your spaces, knowledge bases, dashboards, and connected apps, or switch to a specialized agent for curated responses.
 + **Curate your organization's knowledge:** Ask Quick to add a web page to a space so that your team can use it in future work.
 + **Connect your work across tools:** Use your [connectors](https://docs.aws.amazon.com/quicksuite/latest/userguide/action-connectors.html) to act on the page, such as updating a ticket's status or logging a prospect in your CRM. Run flows with the page as context, and turn your web research into a Word document or a PowerPoint deck.
-+ **Get personalized responses:** Quick learns your preferences and writing style over time. For more information, see [Memory and response personalization](using-quick-chat.md#chat-memory).
++ **Get personalized responses:** Quick learns your preferences and writing style over time. For more information, see [How memories work](knowledge-graph.md#chat-memory).
 
 **Topics**
 + [Supported browsers](#browser-extension-supported-browsers)
@@ -247,4 +247,4 @@ AWS Quick keeps each conversation for 365 days. It keeps conversations that you 
 <a name="browser-extension-known-limitations"></a>
 
 The following are known limitations of the AWS Quick browser extension:
-+ The browser extension supports up to a total of 20 web pages and uploaded files at a time. For more information, see [Upload files and chat](https://docs.aws.amazon.com/quicksuite/latest/userguide/using-quick-chat.html#file-uploads).
++ The browser extension supports up to a total of 20 web pages and uploaded files at a time. For more information, see [Uploading files](working-with-your-data.md#file-uploads).

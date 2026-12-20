@@ -31,7 +31,7 @@ For users to access your embedded dashboard, grant them access to view it. You c
 ## Step 2: Put the domain where you want to embed the visual or dashboard on your allow list
 <a name="embedded-analytics-1-click-allow-list"></a>
 
-To embed visuals and dashboards in your internal application, make sure that the domain where you're embedding is allow-listed in your AWS Quick Sight account. For more information, see [Allow listing static domains](manage-domains.md#embedding-static).
+To embed visuals and dashboards in your internal application, make sure that the domain where you're embedding is allow-listed in your AWS Quick Sight account. For more information, see [Allow listing static domains](managing-domains.md#embedding-static).
 
 ## Step 3: Get the embed code
 <a name="embedded-analytics-1-click-code"></a>

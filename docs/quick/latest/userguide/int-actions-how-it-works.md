@@ -8,7 +8,7 @@ Connectors in AWS Quick create secure connections between AWS Quick and external
 <a name="qbs-actions-how-it-works-qbs-actions-core-components"></a>
 
 **Connectors**  
-The foundational resources that integrate with external services. For a list of supported connectors, see [Supported integrations](supported-integrations.md). For information about setting up AWS built-in service connectors, see [AWS service connectors](builtin-services-integration.md).
+The foundational resources that integrate with external services. For a list of supported connectors, see [Supported integrations](supported-integrations.md). For information about setting up AWS built-in service connectors, see [Configuring access to AWS service connectors](configuring-access-to-aws-service-connectors.md).
 
 **Authentication methods**  
 Connectors support multiple authentication methods including Default OAuth app, Custom OAuth app, Service-to-Service OAuth, and API key. For detailed information about each authentication method, see [Authentication methods](quick-action-auth.md).

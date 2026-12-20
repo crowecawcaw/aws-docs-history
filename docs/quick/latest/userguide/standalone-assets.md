@@ -5,7 +5,7 @@
 In a AWS Quick Free or Plus account, assets represent the resources created and used within your account – including chat agents, spaces, automations, and other AI-powered tools. The Assets page in the Manage Account interface lets administrators view, search, filter, and manage all assets across the account.
 
 **Note**  
-This section applies to AWS Quick Free and Plus accounts created at [aws.com/quick](https://aws.com/quick). For information about managing resources in AWS Console–based accounts, see [Administering AWS Quick](https://docs.aws.amazon.com/quicksuite/latest/userguide/qsysadmin.html).
+This section applies to AWS Quick Free and Plus accounts created at [aws.com/quick](https://aws.com/quick). For information about managing resources in AWS Console–based accounts, see [Administering AWS Quick](https://docs.aws.amazon.com/quick/latest/userguide/enterprise-accounts.html).
 
 **Topics**
 + [Navigating to asset management](#standalone-assets-navigate)

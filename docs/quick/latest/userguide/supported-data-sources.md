@@ -49,7 +49,7 @@ Amazon Redshift clusters, Amazon Athena databases, and Amazon RDS instances must
 + Local (on-premises) databases
 + Data in a data center or some other internet-accessible environment
 
-For more information, see [Infrastructure security in AWS Quick](infrastructure-and-network-access.md).
+For more information, see [Infrastructure security and resilience in AWS Quick](infrastructure-security-and-resilience.md).
 
 ## Importing file data
 <a name="file-data-sources"></a>
@@ -125,4 +125,4 @@ SaaS sources that use OAuth require that you authorize the connection on the Saa
 
 To connect to on premises data sources, you need to add your data sources and a Quick-specific network interface to Amazon Virtual Private Cloud (Amazon VPC). When configured properly, a VPC based on Amazon VPC resembles a traditional network that you operate in your own data center. It enables you to secure and isolate traffic between resources. You define and control the network elements to suit your requirements, while still getting the benefit of cloud networking and the scalable infrastructure of AWS.
 
-For detailed information, see [Infrastructure security in AWS Quick](infrastructure-and-network-access.md).
+For detailed information, see [Infrastructure security and resilience in AWS Quick](infrastructure-security-and-resilience.md).

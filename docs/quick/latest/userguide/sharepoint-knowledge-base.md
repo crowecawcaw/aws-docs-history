@@ -6,7 +6,7 @@ Microsoft SharePoint Online is a collaborative platform for building websites, m
 
 AWS Quick supports two authentication methods for connecting to SharePoint Online:
 + **User-managed setup** – You sign in to SharePoint directly to authorize the connection. This is the simplest way to get started. For more information, see [User-managed setup](sharepoint-kb-user-managed.md).
-+ **Admin-managed setup (service credentials)** – An Entra ID app registration authenticates on behalf of the application using certificate-based credentials. A key benefit of admin-managed setup is built-in document-level access control (ACL). AWS Quick automatically syncs access control lists from SharePoint and verifies each user's permissions at query time. Users see answers only from documents that they are authorized to access. For more information, see [Admin-managed setup (service credentials)](sharepoint-kb-admin-managed.md).
++ **Admin-managed setup (service credentials)** – An Entra ID app registration authenticates on behalf of the application using certificate-based credentials. A key benefit of admin-managed setup is built-in document-level access control (ACL). AWS Quick automatically syncs access control lists from SharePoint and verifies each user's permissions at query time. Users see answers only from documents that they are authorized to access. For more information, see [Configuring access to Microsoft SharePoint Online](configuring-access-to-microsoft-sharepoint-online.md).
 
 After connecting, AWS Quick indexes your SharePoint document libraries, sites, lists, and pages into a knowledge base. Your AWS Quick agents can then search this content and generate answers grounded in your SharePoint data.
 
@@ -18,7 +18,7 @@ Before you set up the SharePoint knowledge base integration, make sure that you 
 + A Microsoft 365 account with SharePoint Online access.
 + For subscription requirements, see [Set up integrations in the console](integration-console-setup-process.md).
 
-For admin-managed setup, additional prerequisites apply. For more information, see [Admin-managed setup (service credentials)](sharepoint-kb-admin-managed.md).
+For admin-managed setup, additional prerequisites apply. For more information, see [Configuring access to Microsoft SharePoint Online](configuring-access-to-microsoft-sharepoint-online.md).
 
 **Tip**  
 Custom SharePoint domains are supported. If your organization uses a custom domain instead of the default `https://{{tenant}}.sharepoint.com` format, you can use your custom SharePoint URL when configuring the knowledge base.

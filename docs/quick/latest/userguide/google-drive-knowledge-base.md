@@ -6,7 +6,7 @@ With the Google Drive knowledge base integration, you can index your Google Driv
 
 AWS Quick supports two authentication methods for connecting to Google Drive:
 + **User-managed setup** – You sign in to Google Drive directly to authorize the connection. This is the simplest way to get started. For more information, see [User-managed setup](google-drive-kb-user-managed.md).
-+ **Admin-managed setup (service credentials)** – A Google Workspace administrator creates a service account with domain-wide delegation to authorize the connection. A key benefit of admin-managed setup is built-in document-level access control (ACL). AWS Quick automatically syncs access control lists from Google Drive. It verifies each user's permissions at query time, so users see answers only from documents that they are authorized to access. For more information, see [Admin-managed Google Drive knowledge base setup](google-drive-kb-admin-managed.md).
++ **Admin-managed setup (service credentials)** – A Google Workspace administrator creates a service account with domain-wide delegation to authorize the connection. A key benefit of admin-managed setup is built-in document-level access control (ACL). AWS Quick automatically syncs access control lists from Google Drive. It verifies each user's permissions at query time, so users see answers only from documents that they are authorized to access. For more information, see [Configuring access to Google Drive](configuring-access-to-google-drive.md).
 
 After you connect, AWS Quick indexes your Google Drive files and folders into a knowledge base. Your AWS Quick agents can then search this content and generate answers that are grounded in your Google Drive data.
 
@@ -17,7 +17,7 @@ Before you set up the Google Drive knowledge base integration, make sure that yo
 + A Google account with Google Drive access.
 + For subscription requirements, see [Set up integrations in the console](integration-console-setup-process.md).
 
-For admin-managed setup, additional prerequisites apply. For more information, see [Admin-managed Google Drive knowledge base setup](google-drive-kb-admin-managed.md).
+For admin-managed setup, additional prerequisites apply. For more information, see [Configuring access to Google Drive](configuring-access-to-google-drive.md).
 
 ## Supported content types
 <a name="google-drive-kb-content-types"></a>

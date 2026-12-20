@@ -5,7 +5,7 @@
 AWS Quick Free, Plus, and Max accounts – created through the direct signup process at [aws.com/quick](https://aws.com/quick) – include a built-in administration interface for managing your account, users, assets, billing, and support. This interface is accessible directly within the AWS Quick web application, without requiring access to the AWS Management Console.
 
 **Note**  
-This section applies to AWS Quick Free, Plus, and Max accounts only. If your organization accesses AWS Quick through the AWS Management Console, see [Administering AWS Quick](https://docs.aws.amazon.com/quicksuite/latest/userguide/qsysadmin.html) for information about managing your account using IAM, IAM Identity Center, and other AWS services.
+This section applies to AWS Quick Free, Plus, and Max accounts only. If your organization accesses AWS Quick through the AWS Management Console, see [Administering AWS Quick](https://docs.aws.amazon.com/quick/latest/userguide/enterprise-accounts.html) for information about managing your account using IAM, IAM Identity Center, and other AWS services.
 
 **Topics**
 + [Account administration overview](#standalone-admin-overview)

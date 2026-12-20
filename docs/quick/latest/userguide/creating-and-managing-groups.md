@@ -1,0 +1,121 @@
+
+
+# Creating and managing groups in AWS Quick
+
+**Note**  
+If your AWS Quick account is integrated with IAM Identity Center (recommended), groups are not managed in the Quick application. Instead, groups are managed in IAM Identity Center or in the third-party identity provider that you configured in IAM Identity Center. Groups are synced automatically between Quick and IAM Identity Center.
+
+Groups let you manage access and security for many users at once instead of one user at a time. Admins with IAM credentials who have access to the Quick console can organize sets of users into groups. For example, you can create a group of users that you can share AWS Quick assets with all at once. You can create and manage groups using the AWS Quick console or the AWS Command Line Interface (AWS CLI). You can create up to 10,000 groups in a namespace. If you want to create more than 10,000 groups in a namespace, contact [AWS Support](https://aws.amazon.com/contact-us/).
+
+You can create and modify groups in the AWS Quick console or with the AWS CLI.
+
+## Create a group with the AWS Quick console
+<a name="creating-groups-console"></a>
+
+Use the following procedure to create a group in the Quick console.
+
+**To create a user group in the AWS Quick console:**
+
+1. On the AWS Quick start page, choose **Manage account**, and then under **Identity**, choose **Manage groups**.
+
+1. Choose **NEW GROUP**.
+
+1. On the **Create new group** page, enter the name and description of the new group in the corresponding boxes.
+
+1. When you're finished, choose **Create** to create the new group.
+
+**Note**  
+You can't delete a group from the AWS Quick console, but you can delete a group with the AWS CLI. For more information on deleting a AWS Quick group with the AWS CLI, see [Create and manage groups with the AWS CLI](#creating-groups-cli).
+
+## Change a group description with the AWS Quick console
+<a name="group-description-console"></a>
+
+After you have created a new group, you can't change the group's title but you can change the group's description.
+
+**To change the description of a group:**
+
+1. On the AWS Quick start page, choose **Manage account**, and then under **Identity**, choose **Manage groups**.
+
+1. Choose the group that you want to change, and then choose the **Edit** link next to the group description.
+
+1. In the **Edit description** box that appears, enter the new description and choose **Save**.
+
+## Manage group membership in the AWS Quick console
+<a name="group-add-users-console"></a>
+
+After you create a group, you can add and remove users from the **Manage groups** page. You can't add a user to a group if you haven't added the user to your account. For more information on adding users to your AWS Quick account, see [Managing user access in AWS Quick](managing-user-access.md).
+
+**To add a user to a group**
+
+1. On the AWS Quick start page, choose **Manage account**, and then under **Identity**, choose **Manage groups**.
+
+1. Choose the group that you want to add a user to, and choose **ADD USER** at the page's upper right.
+
+1. Enter the user name or email of the user that you want to add, and choose the correct user for **Search users**.
+
+**To remove a user from a group:**
+
+1. On the AWS Quick start page, choose **Manage account**, and then under **Identity**, choose **Manage groups**.
+
+1. Choose the group that you want to remove a user from.
+
+1. Find the user that you want to remove and choose **Remove**.
+
+Choosing **remove** automatically removes the selected user from the group.
+
+You can also search for a group member by entering the user's full user name into the search bar on the right-hand side of the group's page.
+
+## Create and manage groups with the AWS CLI
+<a name="creating-groups-cli"></a>
+
+Before you begin, make sure that you have the AWS CLI installed. For more information, see [Installing the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-chap-install.html) in the *AWS CLI User Guide. *
+
+Use the following procedure to create an Quick user group.
+
+1. Open a terminal window. If you are using Microsoft Windows, open a command prompt.
+
+1. Enter the following command at the prompt to create a group. Substitute the correct values for your parameters.
+
+   ```
+   aws quicksight create-group --aws-account-id={{111122223333}} --namespace={{default}} --group-name="{{Sales-Management}}" --description="{{Sales Management - Forecasting}}" 
+   ```
+
+   You might find it easier to create the command in a text editor before entering it at the prompt. For more information on `create-group` and other available commands, see the [AWS Quick API reference](https://docs.aws.amazon.com/quicksight/latest/APIReference/Welcome.html). 
+
+1. Verify that the group exists by using a command similar to one of the following. The following command lists all groups.
+
+   ```
+   aws quicksight list-groups --aws-account-id {{111122223333}} --namespace {{default}} 
+   ```
+
+   The following command describes a specific group.
+
+   ```
+   aws quicksight describe-group --aws-account-id {{11112222333}} --namespace {{default}} --group-name {{Sales}}
+   ```
+
+   The following command searches for groups in a specified AWS Quick namespace.
+
+   ```
+   aws quicksight search-groups --region {{us-west-2}} --aws-account-id {{11112222333}} --namespace {{default}} --filters "[{\"Operator\": \"StartsWith\", \"Name\": \"GROUP_NAME\", \"Value\": \"Mar\"}]"
+   ```
+
+1. Add a member to the new group by using a command similar to the following.
+
+   ```
+    aws quicksight create-group-membership --aws-account-id {{111122223333}} --namespace {{default}} --group-name {{Sales}} --member-name {{Pat}}
+   ```
+
+   The following command determines if a user is a member of a specified group.
+
+   ```
+   aws quicksight describe-group-membership --region {{us-west-2}} --aws-account-id {{11112222333}} --namespace {{default}} --group-name {{Marketing-East}} --member-name {{user}}
+   ```
+
+Enter the following command at the prompt to delete a group. Substitute the correct values for your parameters.
+
+```
+aws quicksight delete-group --aws-account-id {{111122223333}} --namespace {{default}} --group-name {{Marketing-East}}
+```
+
+You might find it easier to create the command in a text editor before entering it at the prompt. For more information on `delete-group` and other available commands, see the [AWS Quick API reference](https://docs.aws.amazon.com/quicksight/latest/APIReference/Welcome.html). 

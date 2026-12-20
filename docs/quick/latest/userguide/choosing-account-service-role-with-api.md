@@ -16,7 +16,7 @@ Before you update the service role, prepare a customer-managed IAM role that mee
 + The trust policy allows the `quicksight.amazonaws.com` service principal to call `sts:AssumeRole`.
 + The role has permissions policies that allow access to the AWS resources that your account uses.
 
-For role setup instructions, see [Passing IAM roles to Quick](https://docs.aws.amazon.com/quick/latest/userguide/security-create-iam-role.html).
+For role setup instructions, see [Passing IAM roles to Quick](https://docs.aws.amazon.com/quick/latest/userguide/passing-iam-roles-to-quick.html).
 
 The IAM identity that calls the API needs these permissions:
 + `quicksight:DescribeResourcePermissions` to inspect the configuration.

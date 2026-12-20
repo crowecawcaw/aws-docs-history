@@ -5,7 +5,7 @@
 ## Prerequisites
 <a name="action-connectors-in-dashboards-prerequisites"></a>
 
-Before you begin, make sure to [create at least one connector](builtin-services-integration.md).
+Before you begin, make sure to [create at least one connector](configuring-access-to-aws-service-connectors.md).
 
 The connector must meet these requirements:
 + Uses the **User Auth** authentication method
@@ -68,7 +68,7 @@ The connector must meet these requirements:
 **Custom Permissions/Capability Customization**
 + **Actions** capability: You cannot see or use actions if your user or role is restricted the permission to use the Actions capability
 
-To learn more about custom permissions, see [Custom permissions in AWS Quick](custom-permissions.md).
+To learn more about custom permissions, see [Custom permissions in AWS Quick](managing-custom-permissions.md).
 
 **Row Level Security (RLS) / Column Level Security (CLS)**
 + You cannot see or use actions on visuals that are based on datasets that use RLS or CLS.

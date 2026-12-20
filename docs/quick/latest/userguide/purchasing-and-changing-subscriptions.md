@@ -119,7 +119,7 @@ For a full comparison of the capabilities included with each subscription and cu
 ### Upgrading from Professional to Enterprise
 <a name="upgrade-to-enterprise"></a>
 
-To upgrade a user from the AWS Quick Professional subscription to the AWS Quick Enterprise subscription, move the user to a group that is mapped to the Author Pro role. If you use IAM Identity Center or Active Directory, you make this change by updating the user's group membership in your identity provider. For the procedure, see [Changing a user's role](managing-user-access-idc.md#updating-user-accounts-enterprise).
+To upgrade a user from the AWS Quick Professional subscription to the AWS Quick Enterprise subscription, move the user to a group that is mapped to the Author Pro role. If you use IAM Identity Center or Active Directory, you make this change by updating the user's group membership in your identity provider. For the procedure, see [Changing a user's role](managing-access-for-iam-identity-center-users.md#updating-user-accounts-enterprise).
 
 Users can also request an upgrade themselves when they encounter a feature or usage limit that requires the Enterprise subscription. Depending on your organization's settings, these requests can process automatically or require administrator approval. For more information, see [Managing user-driven subscription upgrades in AWS Quick](managing-user-driven-subscription-upgrades.md).
 
@@ -128,7 +128,7 @@ After the change takes effect, the user has immediate access to Enterprise capab
 ### Downgrading from Enterprise to Professional
 <a name="downgrade-to-professional"></a>
 
-To downgrade a user from the AWS Quick Enterprise subscription to the AWS Quick Professional subscription, move the user out of the group that is mapped to the Author Pro role and into a group that is mapped to the Reader Pro role. As with an upgrade, you make this change through your identity provider when you use IAM Identity Center or Active Directory. For the procedure, see [Changing a user's role](managing-user-access-idc.md#updating-user-accounts-enterprise).
+To downgrade a user from the AWS Quick Enterprise subscription to the AWS Quick Professional subscription, move the user out of the group that is mapped to the Author Pro role and into a group that is mapped to the Reader Pro role. As with an upgrade, you make this change through your identity provider when you use IAM Identity Center or Active Directory. For the procedure, see [Changing a user's role](managing-access-for-iam-identity-center-users.md#updating-user-accounts-enterprise).
 
 **Important**  
 If a user belongs to multiple groups that are mapped to different roles, they keep the subscription that grants the broadest level of access. To complete a downgrade, remove the user from every group that is mapped to the Author Pro role.

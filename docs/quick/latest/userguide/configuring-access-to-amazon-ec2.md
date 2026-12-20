@@ -27,7 +27,7 @@ Enabling connection from Quick servers to your instance is just one of several p
    + For **Type**, choose **Custom TCP Rule**.
    + For **Protocol**, choose **TCP**.
    + (Optional) For **Port Range**, enter the port number used by the instance on this Amazon EC2 instance to which you are providing access.
-   + For **Source**, enter the CIDR address block for the AWS Region where you plan to use AWS Quick. For example, here is the CIDR address block for Europe (Ireland): `52.210.255.224/27`. For more information on the IP address ranges for AWS Quick in supported AWS Regions, see [AWS Regions, websites, IP address ranges, and endpoints](https://docs.aws.amazon.com/quicksight/latest/user/regions.html).
+   + For **Source**, enter the CIDR address block for the AWS Region where you plan to use AWS Quick. For example, here is the CIDR address block for Europe (Ireland): `52.210.255.224/27`. For more information on the IP address ranges for AWS Quick in supported AWS Regions, see [AWS Regions, websites, IP address ranges, and endpoints](https://docs.aws.amazon.com/quick/latest/userguide/regions-and-ip-ranges.html).
 **Note**  
 If you have activated AWS Quick in multiple AWS Regions, you can create inbound rules for each AWS Quick endpoint CIDR. Doing this allows AWS Quick to have access to the Amazon RDS DB instance from any AWS Region defined in the inbound rules.   
 An AWS Quick user or administrator who uses AWS Quick in multiple AWS Regions is treated as a single user. In other words, even if you are using AWS Quick in every AWS Region, both your AWS Quick account and your users are global.

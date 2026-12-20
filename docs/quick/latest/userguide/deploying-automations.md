@@ -171,7 +171,7 @@ Attach a policy that grants the `quicksight:DescribeAutomationJob` action. The r
 ```
 
 AWS recommends scoping each permission to the most specific resource ARN possible to follow the principle of least privilege. For more information, see the following:
-+ [IAM policy examples for Quick](iam-policy-examples.md)
++ [IAM policy examples for AWS Quick](iam-policy-examples.md)
 + [Actions, resources, and condition keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_amazonquicksight.html)
 + [IAM JSON policy elements](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html)
 

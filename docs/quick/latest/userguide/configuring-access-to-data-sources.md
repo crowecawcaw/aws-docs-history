@@ -19,6 +19,3 @@ Databases that you run yourself must accept network traffic from Quick, and must
 + [Configuring access to Amazon OpenSearch Service](configuring-access-to-amazon-opensearch-service.md)
 + [Configuring VPC connections in AWS Quick](configuring-vpc-connections.md)
 + [Exploring your AWS data in AWS Quick](exploring-your-aws-data.md)
-+ [Data access integrations](data-access-integrations.md)
-+ [AWS service connectors](builtin-services-integration.md)
-+ [Trusted identity propagation in AWS Quick](trusted-identity-propagation.md)

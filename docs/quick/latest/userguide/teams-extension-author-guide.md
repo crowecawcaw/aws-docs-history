@@ -14,7 +14,7 @@ Author capabilities for Microsoft Teams extensions include:
 + Download manifest files for advanced Microsoft Teams customization (requires full permissions).
 
 **Note**  
-Before you deploy a Microsoft Teams extension as an author, your Quick admin must [configure AWS Quick access to Microsoft Teams](https://docs.aws.amazon.com/quicksuite/latest/userguide/teams-extension.html).
+Before you deploy a Microsoft Teams extension as an author, your Quick admin must [configure AWS Quick access to Microsoft Teams](https://docs.aws.amazon.com/quick/latest/userguide/setting-up-microsoft-teams-extension.html).
 
 **Topics**
 + [Deploy Microsoft Teams extension](#add-extensions-teams)

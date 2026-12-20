@@ -42,7 +42,7 @@ In the desktop app, when you connect Quick to your running browser, follow the s
 ## Privacy controls
 <a name="settings-privacy-controls"></a>
 
-On the **Privacy controls** tab, you control whether Quick learns from your conversations, searches your conversation history, and extracts entities from connected services. You can also view, edit, and delete individual memories. For more information, see [Your knowledge graph and My context](knowledge-graph.md).
+On the **Privacy controls** tab, you control whether Quick learns from your conversations, searches your conversation history, and extracts entities from connected services. You can also view, edit, and delete individual memories. For more information, see [Your knowledge graph and memories](knowledge-graph.md).
 
 ## Advanced
 <a name="settings-advanced"></a>
@@ -54,6 +54,6 @@ On the **Advanced** tab, you can export diagnostics. In the desktop app, choose 
 
 My context is where you review and manage what Quick knows about you and your work. You open it from the account menu. It groups two things: your memories and your knowledge graph.
 
-Your memories are the facts and preferences that Quick learns from your conversations. You review, edit, and delete memories from your chat preferences. For more information, see [Memory and response personalization](using-quick-chat.md#chat-memory) and [Managing your memories](using-quick-chat.md#manage-memories).
+Your memories are the facts and preferences that Quick learns from your conversations. You review, edit, and forget memories in **My context** > **Memories**. For more information, see [How memories work](knowledge-graph.md#chat-memory) and [Reviewing and changing your memories](knowledge-graph.md#manage-memories).
 
-Your knowledge graph captures the entities and relationships that Quick extracts from your connected data sources and files. The following page describes how to view, work with, configure, and reset it.
+Your knowledge graph captures the entities and relationships that Quick extracts from your connected data sources and files. The following page describes how to view, work with, configure, and reset it, and how to manage your memories.

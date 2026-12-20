@@ -1,6 +1,6 @@
 
 
-# Document-level access controls
+# Microsoft SharePoint Online document-level access controls
 
 Admin-managed SharePoint knowledge bases optionally support document-level access control. When enabled, AWS Quick syncs access control lists (ACLs) from SharePoint during each crawl. The system verifies each user's permissions at query time, so users only see answers from documents they are authorized to access in SharePoint.
 
@@ -75,4 +75,4 @@ For detailed instructions on granting admin consent through the consent dialog o
 ## Next steps
 <a name="sharepoint-kb-acl-next-steps"></a>
 
-For more information about ACL best practices, see [Best practices for managing ACLs in knowledge bases](acl-best-practices-kb.md). For information about creating admin-managed SharePoint knowledge bases, see [Admin-managed setup (service credentials)](sharepoint-kb-admin-managed.md).
+For more information about ACL best practices, see [Best practices for managing ACLs in knowledge bases](acl-best-practices-kb.md). For information about creating admin-managed SharePoint knowledge bases, see [Configuring access to Microsoft SharePoint Online](configuring-access-to-microsoft-sharepoint-online.md).

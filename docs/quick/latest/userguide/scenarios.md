@@ -24,6 +24,6 @@ Use the following topics to create and work with scenarios in AWS Quick Sight.
 
 The following considerations apply to AWS Quick Sight scenarios.
 + AWS Quick Sight scenarios are available to all users.
-+ Scenarios are available in specific AWS Regions listed in [Supported AWS Regions for Amazon Q in Quick](regions.md#regions-aqs).
++ Scenarios are available in specific AWS Regions listed in [Supported AWS Regions for Amazon Q in Quick](regions-and-ip-ranges.md#regions-aqs).
 
 After you review the considerations for Quick Sight scenarios, see [Creating an AWS Quick Sight scenario](scenarios-create.md) to get started with scenarios in AWS Quick Sight.

@@ -4,7 +4,7 @@
 
 In Enterprise edition, AWS Quick provides a way for you to set up detailed access to resources in AWS services. Like every other AWS service, Quick uses IAM policies to control access for users and groups.
 
-Before you begin, ask an administrator to set up the necessary IAM policies ahead of time. If these are set up, you can select them as part of the procedure in this section. For information about creating IAM policies to use with Quick, see [Using IAM with AWS Quick](iam.md).
+Before you begin, ask an administrator to set up the necessary IAM policies ahead of time. If these are set up, you can select them as part of the procedure in this section. For information about creating IAM policies to use with Quick, see [Using IAM with AWS Quick](using-iam.md).
 
 **To assign an IAM policy to a user or group**
 

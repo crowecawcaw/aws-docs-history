@@ -35,7 +35,7 @@ Each agent has a menu whose actions depend on your ownership and whether the age
 
 Uninstalling and deleting are different. **Uninstall** removes the agent from your list only, and the agent stays available to everyone else it is shared with.
 
-**Deleting an agent is permanent**  
+**Warning**  
 Deleting an agent removes it for everyone it is shared with, not just you. This can't be undone.
 
 **Delete** removes an agent that you own.
@@ -57,4 +57,4 @@ Administrators set permissions for agents with [custom permissions](https://docs
 Blocked words and guardrails  
 Administrators set blocked words and phrases for the account. These apply to every agent, including Quick.
 
-To learn how to customize the Quick system agent as an administrator owner, see [Managing chat agent customization](https://docs.aws.amazon.com/quicksuite/latest/userguide/manage-agent.html).
+To learn how to customize the Quick system agent as an administrator owner, see [Managing chat agent customization](https://docs.aws.amazon.com/quick/latest/userguide/managing-chat-customization.html).

@@ -28,4 +28,4 @@ Any Quick administrator can upgrade a user to a Pro role with the following proc
 
 1. To change the role of an existing user, locate that user on the **Manage Users** table and choose the role that you want to grant them from the **Role** dropdown.
 
-For more information about managing Quick users, see [Managing user access in AWS Quick](managing-users.md).
+For more information about managing Quick users, see [Managing user access in AWS Quick](managing-user-access.md).

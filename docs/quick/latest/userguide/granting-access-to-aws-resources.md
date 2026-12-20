@@ -8,7 +8,7 @@ Before you begin, your system administrator must grant you permissions for the f
 + **`quicksight:AccountConfigurations`** – Set default access to AWS resources.
 + **`quicksight:ScopeDownPolicy`** – Assign scoped-down IAM policies for access to AWS resources.
 
-You can also bring your own IAM roles into AWS Quick. For more information, see [Passing IAM roles to AWS Quick](security-create-iam-role.md).
+You can also bring your own IAM roles into AWS Quick. For more information, see [Passing IAM roles to Quick](passing-iam-roles-to-quick.md).
 
 **To enable or disable the AWS services that AWS Quick can access**
 

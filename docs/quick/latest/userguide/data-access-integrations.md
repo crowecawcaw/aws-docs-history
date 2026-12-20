@@ -53,7 +53,7 @@ Some application integrations support data ingestion and read/write actions. The
 
 1. When the knowledge base is ready, use the chat to ask questions and interact with it.
 **Note**  
-By default, the chat uses 'all data and apps' that you have access to and that are set up on your behalf. If you want to chat with a single knowledge base, select the knowledge base in the chat data picker.
+By default, chat can use the knowledge bases that you have access to. To focus a conversation on one knowledge base, add it to a space, and then attach that space in chat. For more information, see [Chatting with a space](working-with-your-data.md#chat-with-spaces).
 **Note**  
 You can also attach a knowledge base to a Space by navigating to the Space and adding it.
 

@@ -4,7 +4,7 @@
 
 Brand assets help your organization keep a consistent brand style across the documents and presentations that people create in AWS Quick. On the **Brand assets** page, brand managers upload your organization's brand templates or retrieve them from a connected file store. Quick extracts style elements and brand rules from those files and shows what it found so a person can review, edit, and publish it. After a brand is published, Quick can suggest its templates to users across your organization, choosing a suitable template for each task, so users don't need to find and attach a template in every chat.
 
-Administrators control who manages brand assets by using [custom permissions](custom-permissions.md).
+Administrators control who manages brand assets by using [custom permissions](managing-custom-permissions.md).
 
 ## How brand assets work
 <a name="ba-concepts"></a>
@@ -64,18 +64,18 @@ Brand assets are available only in AWS Quick Enterprise edition.
 
 Before your organization can use brand assets, make sure that:
 + Users sign in to Quick with your organization's credentials.
-+ Users have access to create Word documents and PowerPoint presentations in Quick. For an overview of document generation, see [Create documents and business visuals](document-and-visual-creation.md). For access controls, see [Managing custom permissions in AWS Quick](custom-permissions.md).
++ Users have access to create Word documents and PowerPoint presentations in Quick. For an overview of document generation, see [Create documents and business visuals](document-and-visual-creation.md). For access controls, see [Managing custom permissions in AWS Quick](managing-custom-permissions.md).
 + To extract a template directly from a file store, brand managers have access to that service and have enabled its connector in their account.
 
 ### Assigning brand managers
 <a name="ba-admin-delegate"></a>
 
-Administrators configure [custom permissions](custom-permissions.md) for the **Create and update brand kits** capability. Brand asset publishing is restricted by default if the user, or their account, is not part of any custom permission profile. An account administrator must set up a profile with the **Create and update brand kits** capability enabled before those users can extract, refine, or publish brand assets.
+Administrators configure [custom permissions](managing-custom-permissions.md) for the **Create and update brand kits** capability. Brand asset publishing is restricted by default if the user, or their account, is not part of any custom permission profile. An account administrator must set up a profile with the **Create and update brand kits** capability enabled before those users can extract, refine, or publish brand assets.
 
 **Most users are unaffected**  
 This affects only an edge case today, because almost all Quick users already have a profile assigned, either explicitly or implicitly through the account or role profile.
 
-For guidance on restricting capabilities by default, see [Restricting capability categories with Deny by Default](custom-permissions-governance.md).
+For guidance on restricting capabilities by default, see [Restricting capability categories with Deny by Default](restricting-capability-categories-with-deny-by-default.md).
 
 ## Extracting, refining, and publishing templates
 <a name="ba-manager"></a>

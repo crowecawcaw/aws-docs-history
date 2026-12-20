@@ -20,7 +20,7 @@ Before you begin, make sure to have the following items in place:
 + If you're embedding dashboards, make sure to have the ID of the dashboards you want to embed. The dashboard ID is the code in the URL of the dashboard. You can also get it from the dashboard URL.
 + A AWS Quick Sight administrator must explicitly enable domains where you plan to embed your AWS Quick Sight analytics. You can do this by using the **Manage AWS Quick Sight**, **Domains and Embedding** from the profile menu, or you can use the `AllowedDomains` parameter of a `GenerateEmbedUrlForAnonymousUser` or `GenerateEmbedUrlForRegisteredUser` API call.
 
-  This option is only visible to AWS Quick Sight administrators. You can also add subdomains as part of a domain. For more information, see [Allow listing domains at runtime with the AWS Quick API](manage-domains.md#embedding-run-time).
+  This option is only visible to AWS Quick Sight administrators. You can also add subdomains as part of a domain. For more information, see [Allow listing domains at runtime with the AWS Quick API](managing-domains.md#embedding-run-time).
 
   All domains in your static allow list (such as development, staging, and production) must be explicitly allowed, and they must use HTTPS. You can add up to 100 domains to the allow list. You can add domains at runtime with AWS Quick Sight API operations.
 

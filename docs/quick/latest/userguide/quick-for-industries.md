@@ -33,7 +33,7 @@ Quick for industries is available on the AWS Quick desktop application and on th
 ### Availability
 <a name="quick-for-industries-availability"></a>
 
-During preview, Quick for industries is available in the commercial AWS Regions where AWS Quick agentic features are available. For the list of Regions, see [AWS Regions and related information](regions.md).
+During preview, Quick for industries is available in the commercial AWS Regions where AWS Quick agentic features are available. For the list of Regions, see [Regions and IP ranges for AWS Quick](regions-and-ip-ranges.md).
 
 ## Quick for industries glossary
 <a name="quick-for-industries-glossary"></a>

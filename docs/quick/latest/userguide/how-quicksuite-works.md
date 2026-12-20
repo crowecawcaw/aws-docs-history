@@ -7,7 +7,7 @@ When you use Quick, the following components work together to process your reque
 ## You start in chat
 <a name="how-quick-works-chat"></a>
 
-Chat is the primary interface for Quick. You type a question, give an instruction, or describe what you need. Quick interprets your request and determines how to respond: answering from connected data, generating content, running a workflow, conducting research, or taking action in an external application. For more information, see [Ask questions, explore data, and get insights with chat in AWS Quick](using-quick-chat.md).
+Chat is the primary interface for Quick. You type a question, give an instruction, or describe what you need. Quick interprets your request and determines how to respond: answering from connected data, generating content, running a workflow, conducting research, or taking action in an external application. For more information about chat, see [Chat in AWS Quick](chat-in-aws-quick.md).
 
 ## Agents process your requests
 <a name="how-quick-works-agents"></a>
@@ -62,7 +62,7 @@ AWS Quick runs in the cloud. Your conversations, memory, knowledge graph, agent-
 <a name="how-quick-works-next-steps"></a>
 
 
-| I want to... | Go to | 
+| Goal | Go to | 
 | --- | --- | 
 | Set up Quick for my organization | [Setting up and signing into AWS Quick](setting-up.md) | 
 | Start using Quick | [Getting started with AWS Quick](getting-started.md) | 

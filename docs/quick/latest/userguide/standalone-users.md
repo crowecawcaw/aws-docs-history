@@ -5,7 +5,7 @@
 In a AWS Quick Free or Plus account, the account administrator can invite team members by email, monitor user activity, and manage pending invitations. User management is handled directly within the AWS Quick web application through the Manage Account page.
 
 **Note**  
-This section applies to AWS Quick Free and Plus accounts created at [aws.com/quick](https://aws.com/quick). For information about managing users in AWS Console–based accounts, see [Managing user access inside AWS Quick](https://docs.aws.amazon.com/quicksuite/latest/userguide/managing-users.html).
+This section applies to AWS Quick Free and Plus accounts created at [aws.com/quick](https://aws.com/quick). For information about managing users in AWS Console–based accounts, see [Managing user access inside AWS Quick](https://docs.aws.amazon.com/quick/latest/userguide/managing-user-access.html).
 
 **Topics**
 + [User limits by plan](#standalone-users-limits)

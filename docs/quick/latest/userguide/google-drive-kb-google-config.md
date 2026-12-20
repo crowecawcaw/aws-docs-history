@@ -1,6 +1,6 @@
 
 
-# Configure Google Workspace
+# Configuring Google Workspace
 
 To connect AWS Quick to Google Drive, complete the following tasks in the Google Cloud console and Google Workspace Admin Console. You create a Google Cloud project, turn on the required APIs, generate service account credentials, and configure domain-wide delegation. You also create a dedicated admin user for the service account to impersonate.
 

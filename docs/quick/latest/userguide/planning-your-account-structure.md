@@ -17,7 +17,7 @@ If your account uses IAM federation, you can use namespaces to keep teams, proje
 
 Your AWS Quick account works in every AWS Region where AWS Quick is available. Any resource that you create stays in the Region where you create it.
 
-Not every capability is available in every Region. In some Regions, AWS Quick offers only AWS Quick Sight business intelligence features. To see which capabilities each Region has, see [URLs, endpoints, and IP addresses](regions.md#regions-qs).
+Not every capability is available in every Region. In some Regions, AWS Quick offers only AWS Quick Sight business intelligence features. To see which capabilities each Region has, see [URLs, endpoints, and IP addresses](regions-and-ip-ranges.md#regions-qs).
 
 You configure capacity separately in each Region where you work with data. Quick Index stores the files that agents use to answer questions in chat, and SPICE (Super-fast, Parallel, In-memory Calculation Engine) is the in-memory storage for business intelligence. For details, see [Managing index capacity in AWS Quick](managing-index-capacity.md) and [Managing SPICE capacity in AWS Quick](managing-spice-capacity.md).
 
@@ -26,4 +26,4 @@ You configure capacity separately in each Region where you work with data. Quick
 
 Your home Region is the AWS Region that you select when you set up your AWS Quick subscription. It's also called your account's identity Region, because it holds your account identity and handles user sign-in. It must be a supported AWS Quick Region. AWS Quick creates your index in your home Region. For how Index storage is allocated across Regions, see [Managing index capacity in AWS Quick](managing-index-capacity.md).
 
-For the list of supported Regions, and for how AWS Quick processes AI inference across Regions within your geography, see [AWS Regions and related information](regions.md) and [Cross-Region inference](regions.md#cross-region-inference).
+For the list of supported Regions, and for how AWS Quick processes AI inference across Regions within your geography, see [Regions and IP ranges for AWS Quick](regions-and-ip-ranges.md) and [Cross-Region inference](regions-and-ip-ranges.md#cross-region-inference).

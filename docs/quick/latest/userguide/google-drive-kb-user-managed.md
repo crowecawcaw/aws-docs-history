@@ -16,7 +16,7 @@ Before you set up a user-managed Google Drive knowledge base, verify the followi
 If your organization restricts third-party app access in Google Workspace, your Google Workspace administrator might need to allow the AWS Quick app before users can sign in. Contact your Google Workspace administrator if you encounter an error during sign-in.
 
 **Note**  
-User-managed setup does not support document-level access control (ACL). ACL is a mechanism that controls which users can access specific documents. If you need document-level access control, use [Admin-managed Google Drive knowledge base setup](google-drive-kb-admin-managed.md) instead.
+User-managed setup does not support document-level access control (ACL). ACL is a mechanism that controls which users can access specific documents. If you need document-level access control, use [Configuring access to Google Drive](configuring-access-to-google-drive.md) instead.
 
 ## Permissions granted during consent
 <a name="google-drive-kb-user-managed-permissions"></a>
@@ -61,7 +61,7 @@ After you choose **Create**, the data sync starts automatically.
 **Important**  
 When AWS Quick indexes Google Drive content through user-managed setup, it does not sync access control lists (ACLs) from Google Drive. All indexed content is accessible to any user who has access to the knowledge base in AWS Quick, regardless of their permissions in Google Drive. Carefully review which content you include when you create a knowledge base.
 
-If you require document-level access control, use the [Admin-managed Google Drive knowledge base setup](google-drive-kb-admin-managed.md) instead.
+If you require document-level access control, use the [Configuring access to Google Drive](configuring-access-to-google-drive.md) instead.
 
 ## Manage and troubleshoot your integration
 <a name="google-drive-kb-user-managed-manage"></a>
@@ -80,5 +80,5 @@ For more information about knowledge base troubleshooting, including sync issues
 
 ## Known limitations
 <a name="google-drive-kb-user-managed-limitations"></a>
-+ Document-level access control (ACL) is not supported with user-managed setup. If you require document-level access control, use [Admin-managed Google Drive knowledge base setup](google-drive-kb-admin-managed.md).
++ Document-level access control (ACL) is not supported with user-managed setup. If you require document-level access control, use [Configuring access to Google Drive](configuring-access-to-google-drive.md).
 + Synchronization of file comments is not supported.

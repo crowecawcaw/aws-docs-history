@@ -42,7 +42,7 @@ If you ask AWS Quick to complete a coding task, AWS Quick offers to connect to t
 If your organization signs in to AWS Quick with AWS IAM Identity Center, Kiro can use your Quick sign-in. You don't sign in to Kiro separately or see a Kiro consent screen. Kiro runs as the same IAM Identity Center user who is signed in to Quick.
 
 **Before you begin**
-+ Your administrator has set up Kiro to use AWS Quick sign-in. For more information, see [Setting up Kiro to use AWS Quick sign-in](desktop-kiro-sign-in.md).
++ Your administrator has set up Kiro to use AWS Quick sign-in. For more information, see [Setting up Kiro sign-in with AWS Quick](setting-up-kiro-sign-in.md).
 + You have a Kiro subscription.
 + Your administrator has added the desktop connector, and you sign in to the Quick desktop application with your Quick sign-in.
 + Your Quick desktop application is version 1.1.4053 or later.

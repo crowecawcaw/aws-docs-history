@@ -6,7 +6,7 @@ Microsoft OneDrive is a cloud storage service for storing, sharing, and collabor
 
 AWS Quick supports two authentication methods for connecting to OneDrive:
 + **User-managed setup** – You sign in to OneDrive directly to authorize the connection. This is the simplest way to get started. For more information, see [User-managed setup](onedrive-kb-user-managed.md).
-+ **Admin-managed setup (service credentials)** – An Entra ID app registration authenticates on behalf of the application using certificate-based credentials, and AWS Quick crawls the OneDrive content of every user in your organization. Admin-managed setup includes built-in document-level access control (ACL). AWS Quick automatically syncs access control lists from OneDrive and verifies each user's permissions at query time. Users see answers only from documents that they are authorized to access. For more information, see [Admin-managed setup (service credentials)](onedrive-kb-admin-managed.md).
++ **Admin-managed setup (service credentials)** – An Entra ID app registration authenticates on behalf of the application using certificate-based credentials, and AWS Quick crawls the OneDrive content of every user in your organization. Admin-managed setup includes built-in document-level access control (ACL). AWS Quick automatically syncs access control lists from OneDrive and verifies each user's permissions at query time. Users see answers only from documents that they are authorized to access. For more information, see [Configuring access to Microsoft OneDrive](configuring-access-to-microsoft-onedrive.md).
 
 After connecting, AWS Quick indexes your OneDrive files and folders into a knowledge base. Your AWS Quick agents can then search this content and generate answers grounded in your OneDrive data.
 
@@ -18,7 +18,7 @@ Before you set up the OneDrive knowledge base integration, make sure that you ha
 + A Microsoft 365 account with OneDrive access.
 + For subscription requirements, see [Set up integrations in the console](integration-console-setup-process.md).
 
-For admin-managed setup, additional prerequisites apply. For more information, see [Admin-managed setup (service credentials)](onedrive-kb-admin-managed.md).
+For admin-managed setup, additional prerequisites apply. For more information, see [Configuring access to Microsoft OneDrive](configuring-access-to-microsoft-onedrive.md).
 
 ## Supported content types
 <a name="onedrive-kb-content-types"></a>

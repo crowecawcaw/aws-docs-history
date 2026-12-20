@@ -3,7 +3,7 @@
 # AWS Quick Microsoft Teams extension
 
 **Note**  
-Before you deploy a Microsoft Teams extension as an author, your Quick admin must [configure AWS Quick access to Microsoft Teams](https://docs.aws.amazon.com/quicksuite/latest/userguide/teams-extension.html).
+Before you deploy a Microsoft Teams extension as an author, your Quick admin must [configure AWS Quick access to Microsoft Teams](https://docs.aws.amazon.com/quick/latest/userguide/setting-up-microsoft-teams-extension.html).
 
 The AWS Quick Microsoft Teams extension brings AI-powered assistance directly into team conversations, enabling access to organizational knowledge and document analysis without leaving Microsoft Teams.
 

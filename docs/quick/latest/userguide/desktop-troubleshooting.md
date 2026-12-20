@@ -11,7 +11,7 @@
 <a name="desktop-ts-connection"></a>
 + A messaging, email, or calendar connection fails: disconnect and reconnect in **Customize**, on the **Connectors** tab, verify your permissions in the third-party service, and check your internet connection.
 + A connection shows Not synced: verify connectivity, then disconnect and reconnect; if it persists, the service might be having an outage.
-+ Sign-in or responses fail only on a corporate network or virtual private network (VPN): confirm the required Quick domains are reachable, and address Transport Layer Security (TLS) inspection with your network administrator (see [Security, privacy, and architecture of AWS Quick on desktop](desktop-security.md)). If it persists, export logs and contact AWS Support.
++ Sign-in or responses fail only on a corporate network or virtual private network (VPN): confirm the required Quick domains are reachable, and address Transport Layer Security (TLS) inspection with your network administrator (see [Security, privacy, and architecture in AWS Quick](security-privacy-and-architecture.md)). If it persists, export logs and contact AWS Support.
 
 ## Performance issues
 <a name="desktop-ts-performance"></a>
@@ -52,7 +52,7 @@ View current session usage by selecting your profile. The session limit is a ser
 ## Kiro asks you to sign in
 <a name="desktop-ts-kiro-sign-in"></a>
 
-Quick couldn't use your sign-in for Kiro. Ask your administrator to check the setup. For more information, see [Setting up Kiro to use AWS Quick sign-in](desktop-kiro-sign-in.md).
+Quick couldn't use your sign-in for Kiro. Ask your administrator to check the setup. For more information, see [Setting up Kiro sign-in with AWS Quick](setting-up-kiro-sign-in.md).
 
 ## Exporting diagnostics
 <a name="desktop-ts-diagnostics"></a>

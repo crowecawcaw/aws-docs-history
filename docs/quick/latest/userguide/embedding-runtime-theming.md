@@ -31,7 +31,7 @@ The following terminology can be useful when working with embedded runtime themi
 <a name="runtime-theming-setup"></a>
 
 Make sure that you have the following information ready to get started working with runtime theming.
-+ The theme ARNs of the themes that you want to use. You can choose an existing theme, or you can create a new one. To obtain a list all themes and theme ARNs in your AWS Quick Sight account, make a call to the [ListThemes](https://docs.aws.amazon.com/quicksight/latest/APIReference/API_ListThemes.html) API operation. For information on preset AWS Quick Sight themes, see [Setting the default analysis theme with the API](customizing-quicksight-default-theme.md).
++ The theme ARNs of the themes that you want to use. You can choose an existing theme, or you can create a new one. To obtain a list all themes and theme ARNs in your AWS Quick Sight account, make a call to the [ListThemes](https://docs.aws.amazon.com/quicksight/latest/APIReference/API_ListThemes.html) API operation. For information on preset AWS Quick Sight themes, see [Setting the default analysis theme with the API](setting-default-analysis-theme-with-api.md).
 + If you are using registered user embedding, make sure that the user has access to the themes that you want to use.
 
   If you are using anonymous user embedding, pass a list of theme ARNs to the `AuthorizedResourceArns` parameter of the `GenerateEmbedUrlForAnonymousUser` API. Anonymous users are granted access to any theme that is listed in the `AuthorizedResourceArns` parameter.

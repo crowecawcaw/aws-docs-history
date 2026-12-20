@@ -35,7 +35,7 @@ You choose your identity method when you sign up, and you can't change it after 
 
 1. Choose the identity method that you planned for. You can't change it after you create the account.
    + **IAM Identity Center** – People sign in with the identities in IAM Identity Center, including those from a connected identity provider. Choose the IAM Identity Center application name, and then add your groups to the Quick roles. For setup, see [Configuring IAM Identity Center for AWS Quick](configuring-iam-identity-center.md).
-   + **Password-based or Single-Sign On** – You manage users in Quick, or federate users through SAML or OpenID Connect with IAM federation. For setup, see [Configuring IAM federation for AWS Quick](configuring-iam-federation.md) and [Managing access for AWS Quick and IAM users](managing-user-access-qs-iam.md).
+   + **Password-based or Single-Sign On** – You manage users in Quick, or federate users through SAML or OpenID Connect with IAM federation. For setup, see [Configuring IAM federation for AWS Quick](configuring-iam-federation.md) and [Managing access for AWS Quick and IAM users](managing-access-for-aws-quick-and-iam-users.md).
    + **Single-Sign On Only** – Only users who federate through SAML or OpenID Connect with IAM federation can sign in. For setup, see [Configuring IAM federation for AWS Quick](configuring-iam-federation.md).
    + **Active Directory** – People sign in with their Active Directory credentials. For setup, see [Connecting Microsoft Active Directory to AWS Quick](connecting-microsoft-active-directory.md).
 
