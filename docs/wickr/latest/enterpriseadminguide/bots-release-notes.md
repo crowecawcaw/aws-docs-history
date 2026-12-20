@@ -11,3 +11,4 @@ The bots release notes provide details about the client versions that are suppor
 + [Bots 6.32 release](bots-release-notes-6.32.md)
 + [Bots 6.34 release](bots-release-notes-6.34.md)
 + [Bots 6.66 release](bots-release-notes-6.66.md)
++ [Bots 6.76 release](bots-release-notes-6.76.md)
