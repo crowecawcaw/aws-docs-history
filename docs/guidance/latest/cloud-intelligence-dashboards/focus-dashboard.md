@@ -16,6 +16,9 @@ The CID FOCUS Dashboard is an open-source and customizable dashboard that provid
 + Support of organizational taxonomy from tags
 + Effective discount rate calculations
 
+[![AWS Videos](https://img.youtube.com/vi/p6CYE_kI_KE/0.jpg)](https://www.youtube.com/watch?v=p6CYE_kI_KE)
+
+
 ## High Level Architecture
 <a name="high-level-architecture"></a>
 
@@ -268,7 +271,7 @@ This updates the dashboard, datasets and all dependent Athena views. You will be
 <a name="contributors"></a>
 + Petro Kashlikov, Senior Solutions Architect
 
-## Feedback & Support
+## Feedback Support
 <a name="focus-dashboard-feedback-support"></a>
 
 Follow [Feedback & Support](feedback-support.md) guide

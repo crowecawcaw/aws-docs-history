@@ -17,6 +17,43 @@ Subscribe to the RSS feed to get notified about new releases automatically: [clo
 
 The highlights below cover notable releases from the past year, most recent first.
 
+## Ops Agent Spaces, Insights & Statistics Dashboard (OASIS) v1.0.0: new dashboard for AWS Ops Agent (December 17, 2026)
+<a name="whats-new-oasis-100"></a>
+
+A new dashboard, Ops Agent Spaces, Insights & Statistics (OASIS), is a single pane of glass for AWS Ops Agent usage across one or many AWS organizations, their accounts, and Regions. It is based on the journal that the agent writes while it works.
++  **Executive Summary** — agent runs, accounts and Agent Spaces using the agent, active and billed agent hours, monthly trends by a dimension you choose, metered hours reported by AWS, the most used tools and skills, and code change risk analysis verdicts.
++  **Investigations** — outcomes by result, root causes identified, time to first finding and to conclusion, how investigations start, gaps and tool errors grouped by the fix needed, and the mitigations the agent proposed.
++  **Chats** — chats by intent, conversation depth, time of day, the tools, AWS services, skills, and custom agents used, and the actions taken from chat.
+
+You can also ask the AWS Quick chat agent about the OASIS datasets in plain language.
+
+Requires CID Data Collection v3.14.13 or later with the AWS Ops Agent module enabled.
+
+See the [OASIS Dashboard](oasis-dashboard.md), or explore the [demo dashboard with synthetic data](https://cid.workshops.aws.dev/demo?dashboard=oasis&sheet=default).
+
+View the [changelog entry](https://github.com/aws-solutions-library-samples/cloud-intelligence-dashboards-framework/blob/main/changes/CHANGELOG-oasis.md).
+
+## Extended Support Cost Projection v5.4.0: Amazon DocumentDB (December 17, 2026)
+<a name="whats-new-extended-support-540"></a>
++  **DocumentDB Extended Support (Cost Projection)** — a new sheet for Amazon DocumentDB 3.6 instance-based clusters. It shows the instances in Extended Support, the estimated monthly cost for years 1–2 and year 3, usage by account or engine version, and a per-instance cost breakdown with the cluster ID.
+
+Requires CID Data Collection v3.14.13 or later with the Inventory module, which now collects Amazon DocumentDB instances. A forced and recursive update is required:
+
+```bash
+cid-cmd update --dashboard-id extended-support-cost-projection --force --recursive
+```
+
+See the [Extended Support Cost Projection Dashboard](extended-support.md).
+
+View the [changelog entry](https://github.com/aws-solutions-library-samples/cloud-intelligence-dashboards-framework/blob/main/changes/CHANGELOG-extended-support-cost-projection.md).
+
+## Data Collection v3.14.13: AWS Ops Agent module and Amazon DocumentDB inventory (December 17, 2026)
+<a name="whats-new-data-collection-3-14-13"></a>
++  **AWS Ops Agent module** — a new module that collects AWS Ops Agent usage, Agent Spaces, tasks, journal records, and chats from every account and Region in scope, for the [OASIS Dashboard](oasis-dashboard.md). It is read-only in member accounts. Enable it with `IncludeOpsAgentModule`, and use `OpsAgentIncludeMessageText` to choose whether truncated chat and finding text is stored.
++  **Inventory module** — now collects Amazon DocumentDB instances (`inventory_docdb_instances_data`), used by the DocumentDB sheet of the [Extended Support Cost Projection Dashboard](extended-support.md). DocumentDB elastic clusters are not collected.
+
+See [Deploy the AWS Ops Agent module](oasis-dashboard.md).
+
 ## Bedrock Unified Insights Lens Dashboard (BUILD) v1.0.0: new dashboard for Amazon Bedrock (November 24, 2026)
 <a name="whats-new-build-100"></a>
 

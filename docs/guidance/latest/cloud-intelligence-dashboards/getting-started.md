@@ -69,6 +69,8 @@ At any moment, please contact your AWS or Partner Account Team to discuss how yo
 +  [Automating multi-cloud cost management at scale: a2a’s FinOps platform powered by AWS](https://aws.amazon.com/blogs/aws-cloud-financial-management/automating-multi-cloud-cost-management-at-scale-a2as-finops-platform-powered-by-aws/) 
 +  [Analyzing unit costs using Cloud Intelligence Dashboards on AWS with NXP](https://aws.amazon.com/solutions/case-studies/nxp-cid/) 
 +  [GlobalFoundries’s journey to building a FinOps operating model on AWS](https://aws.amazon.com/blogs/aws-cloud-financial-management/globalfoundriess-journey-to-building-a-finops-operating-model-on-aws/) 
++  [Amazon’s central data team lowers Redshift costs and improves SLAs with RG (uses the CUDOS RA3 to RG view)](https://aws.amazon.com/blogs/big-data/amazons-central-data-team-lowers-redshift-costs-improves-slas-with-rg/) 
++  [Max Mara: multicloud FinOps with the FOCUS Dashboard (re:Invent 2026 HMC302 recording)](https://www.youtube.com/watch?v=p6CYE_kI_KE) 
 
 ## AWS Blog posts referring to Cloud Intelligence Dashboards
 <a name="aws-blog-posts-referring-to-cloud-intelligence-dashboards"></a>
@@ -91,8 +93,12 @@ At any moment, please contact your AWS or Partner Account Team to discuss how yo
 +  [How to monitor, optimize, and secure Amazon Cognito machine-to-machine authorization](https://aws.amazon.com/blogs/security/how-to-monitor-optimize-and-secure-amazon-cognito-machine-to-machine-authorization/) 
 +  [Reduce your Amazon ElastiCache costs by up to 60% with Valkey and CUDOS](https://aws.amazon.com/blogs/database/reduce-your-amazon-elasticache-costs-by-up-to-60-with-valkey-and-cudos/) 
 +  [AWS End User Computing (EUC) Dashboard Guide: Optimizing WorkSpaces Personal and WorkSpaces Applications with Cloud Intelligence Dashboards](https://aws.amazon.com/blogs/desktop-and-application-streaming/aws-end-user-computing-euc-dashboard-guide-optimizing-workspaces-and-workspaces-applications-with-cloud-intelligence-dashboards/) 
++  [Deploy the AWS Marketplace SPG Dashboard for Unified Insights](https://aws.amazon.com/blogs/awsmarketplace/deploy-aws-marketplace-spg-dashboard-unified-insights/) 
 +  [Which AI tool for which FinOps Use Case?](https://aws.amazon.com/blogs/aws-cloud-financial-management/which-ai-tool-for-which-finops-use-case/) 
++  [Improve your monthly cloud variance analysis with a weekly FinOps checkpoint](https://aws.amazon.com/blogs/aws-cloud-financial-management/improve-your-monthly-cloud-variance-analysis-with-a-weekly-finops-checkpoint/) 
 +  [Amazon Bedrock cost attribution with Amazon Athena and CUDOS](https://aws.amazon.com/blogs/machine-learning/part-2-amazon-bedrock-cost-attribution-with-amazon-athena-and-cudos/) 
++  [Getting started with Tokenomics on AWS](https://aws.amazon.com/blogs/aws-cloud-financial-management/getting-started-with-tokenomics-on-aws/) 
++  [Kiro usage and cost, Part 2: dashboards for continuous visibility (blog post in Japanese)](https://aws.amazon.com/jp/blogs/news/kiro-usage-and-cost-part-2-dashboards-for-continuous-visibility/) 
 +  [Assess and track your Amazon Redshift RA3 to RG modernization with CUDOS](https://aws.amazon.com/blogs/big-data/assess-and-track-your-amazon-redshift-ra3-to-rg-modernization-with-cudos/) 
 
 ## Costs

@@ -60,6 +60,28 @@ It presents the estimated monthly cost of extended support, and allows you to dr
 See also:
 +  [Using Amazon OpenSearch Extended Support](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html#standard-support-extended-suppport) 
 
+ **Amazon DocumentDB Extended Support** 
+
+With Amazon DocumentDB Extended Support, you can continue running your instance-based clusters on a major engine version past the end of standard support date for an additional cost.
+
+Extended Support provides the following updates and technical support:
++ Security updates for critical and high common vulnerabilities and exposures (CVEs) for your instance or cluster
++ Bug fixes and patches for critical issues
++ The ability to open support cases and receive troubleshooting help within the standard Amazon DocumentDB service level agreement
+
+Currently, only Amazon DocumentDB version 3.6 is affected. Its standard support ended on March 30, 2026, and Amazon DocumentDB started charging the Extended Support premium on July 1, 2026. Year 3 pricing starts on March 31, 2028.
+
+The dashboard covers instance-based clusters only. Amazon DocumentDB elastic clusters are compatible with MongoDB 5.0 only, so Amazon DocumentDB 3.6 Extended Support doesn’t apply to them.
+
+This dashboard provides a clear view on Amazon DocumentDB clusters reaching extended support in the next 3, 6, 12 months, and beyond.
+
+It presents the estimated monthly cost of extended support. You can drill down to the instance level to review your usage and estimated cost when your clusters enter the extended support period.
+
+See also:
++  [Amazon DocumentDB Extended Support](https://docs.aws.amazon.com/documentdb/latest/devguide/extended-support.html) 
++  [Amazon DocumentDB engine version support dates](https://docs.aws.amazon.com/documentdb/latest/devguide/docdb-version-support-dates.html) 
++  [Amazon DocumentDB pricing](https://aws.amazon.com/documentdb/pricing/) 
+
 ## Demo Dashboard
 <a name="demo-dashboard"></a>
 
@@ -73,7 +95,7 @@ Get more familiar with the Dashboard using the live, interactive demo dashboard 
 
 1. Deploy the [Foundational dashboards (CUDOS, CID, KPI)](deployment-in-global-regions.md) to ensure cost and usage information is available to produce the cost projection for RDS Extended Support based on actual usage for a given period of time.
 
-1. Deploy or update [Data Collection Lab](data-collection.md) and make sure Inventory Data collection module is enabled. Version 3.2.0 or higher required.
+1. Deploy or update [Data Collection Lab](data-collection.md) and make sure Inventory Data collection module is enabled. Version 3.14.13 or higher required. This version adds Amazon DocumentDB instances to the Inventory module.
 
 ## Deployment
 <a name="deployment"></a>
@@ -125,6 +147,13 @@ Please note that dashboards are not updated with update of CloudFormation Stack.
 
 ```bash
 cid-cmd update --dashboard-id extended-support-cost-projection
+```
+
+**Note**  
+When you update the dashboard to v5.4.0 or later, which adds the Amazon DocumentDB sheet, first update your Data Collection stack to version 3.14.13 or later, which adds Amazon DocumentDB instances to the Inventory module and the permissions to read them in your linked accounts. Then run the update with `--force` and `--recursive` to create the new Amazon DocumentDB view and dataset:  
+
+```bash
+cid-cmd update --dashboard-id extended-support-cost-projection --force --recursive
 ```
 
 ## Authors
