@@ -41,6 +41,7 @@ For detailed information about Regional support and service endpoints for Amazon
 | Israel (Tel Aviv) | il-central-1 |  arc-region-switch.il-central-1.api.aws  | HTTPS | 
 | Mexico (Central) | mx-central-1 |  arc-region-switch.mx-central-1.api.aws  | HTTPS | 
 | Middle East (UAE) | me-central-1 |  arc-region-switch.me-central-1.api.aws  | HTTPS | 
+| South America (Chile) | sa-west-1 |  arc-region-switch.sa-west-1.api.aws  | HTTPS | 
 | South America (São Paulo) | sa-east-1 |  arc-region-switch.sa-east-1.api.aws  | HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  arc-region-switch.us-gov-east-1.api.aws <br /> arc-region-switch-fips.us-gov-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  arc-region-switch.us-gov-west-1.api.aws <br /> arc-region-switch-control-plane-fips.us-gov-west-1.api.aws <br /> arc-region-switch-fips.us-gov-west-1.api.aws <br /> arc-region-switch-control-plane.us-gov-west-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 
