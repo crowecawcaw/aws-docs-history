@@ -26,6 +26,7 @@ The following differences apply to AWS Private Certificate Authority:
 + The ARNs for certificate templates used with the `IssueCertificate` API action have a AWS GovCloud (US) pattern of `arn:aws-us-gov:acm-pca:::template/<TemplateName>/V1` 
 
   For example, `arn:aws-us-gov:acm-pca:::template/EndEntityCertificate/V1`. For the complete list of available template names, see [Using certificate templates](https://docs.aws.amazon.com/privateca/latest/userguide/UsingTemplates.html) in the AWS Private Certificate Authority User Guide.
++ The service-affiliated operating mode for private CAs (the `SERVICE_AFFILIATED` value of the `UsageMode` parameter in [`CreateCertificateAuthority`](https://docs.aws.amazon.com/privateca/latest/APIReference/API_CreateCertificateAuthority.html)) is not available.
 
 ## Documentation
 <a name="govcloud-acmpca-docs"></a>

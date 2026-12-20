@@ -15,7 +15,6 @@ This service is available in the following AWS GovCloud (US) Regions:
 <a name="govcloud-cw-diffs"></a>
 
 The following differences apply to Amazon CloudWatch:
-+ Transaction Search is not available.
 + The GetMetricWidgetImage API is not available.
 +  [Dashboard sharing](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/cloudwatch-dashboard-sharing.html) is not available.
 + You cannot create CloudWatch alarms for Trusted Advisor metrics.

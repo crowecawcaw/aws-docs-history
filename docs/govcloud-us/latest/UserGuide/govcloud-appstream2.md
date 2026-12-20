@@ -12,6 +12,7 @@ The following differences apply to Amazon WorkSpaces Applications:
 + The Windows Server 2012 image is not available in the AWS GovCloud (US-East) Region.
 + Copying WorkSpaces Applications images from the AWS GovCloud (US) Regions to other AWS Regions is not available.
 + The WorkSpaces Applications user pool is not available.
++ Agent access for WorkSpaces for AI agents is not available.
 + The following CloudFormation resources are not available in AWS GovCloud (US):
   +  [AWS::AppStream::User](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-appstream-user.html) 
   +  [AWS::AppStream::StackUserAssociation](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-appstream-stackuserassociation.html) 
