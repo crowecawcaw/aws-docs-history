@@ -89,3 +89,9 @@ When set to `1`, the driver saves the Athena connection credentials that Amazon 
 | **Connection string name** | **Parameter type** | **Default value** | **Connection string example** | 
 | --- | --- | --- | --- | 
 | SageMakerCredentialsCache | Optional | 0 | SageMakerCredentialsCache=1; | 
+
+## Sign-in host and outbound access
+<a name="odbc-v2-driver-sagemaker-idc-sign-in-host"></a>
+
+**Note**  
+Starting with driver version 2.7.0.0, the driver redeems the IAM Identity Center access token at `https://signin.datazone.{{region}}.on.aws`. If your network allows outbound HTTPS only to listed hosts, add `signin.datazone.{{region}}.on.aws`. If this host cannot be reached, or rejects the call as the wrong endpoint, the driver retries once at `https://datazone.{{region}}.api.aws` and logs a warning. The driver does not retry when you set `SageMakerSignInEndpointOverride` or `SageMakerEndpointOverride`. For more information, see [SageMaker sign-in endpoint override](odbc-v2-driver-endpoint-overrides.md#odbc-v2-driver-endpoint-overrides-sagemaker-signin).

@@ -51,10 +51,11 @@ Use this parameter to set the proxy password. This parameter corresponds to the 
 
 Use this optional parameter to specify a host that the driver connects to without using a proxy. This parameter corresponds to the `ClientConfiguration.nonProxyHosts` parameter in the AWS SDK. For more information, see [AWS Client configuration](https://docs.aws.amazon.com/sdk-for-cpp/v1/developer-guide/client-config.html) in the *AWS SDK for C\+\+ Developer Guide*.
 
-The driver passes this value to the AWS SDK client configuration and applies it to HTTP clients that the SDK creates internally. On Linux and macOS, the SDK forwards the value to the `CURLOPT_NOPROXY` curl option. For information about the `CURLOPT_NOPROXY` format, see [CURLOPT\_NOPROXY](https://curl.se/libcurl/c/CURLOPT_NOPROXY.html) in the curl documentation.
+The driver passes this value to the AWS SDK client configuration and applies it to HTTP clients that the SDK creates internally. On Linux and macOS, the SDK forwards the value to the `CURLOPT_NOPROXY` curl option. On Windows, starting with driver version 2.6.0.0, the SDK passes the entries to WinHTTP as the proxy bypass list. For information about the `CURLOPT_NOPROXY` format, see [CURLOPT\_NOPROXY](https://curl.se/libcurl/c/CURLOPT_NOPROXY.html) in the curl documentation.
 
 **Windows behavior**  <a name="odbc-v2-driver-proxy-options-non-proxy-host-windows"></a>
-In driver version 2.4.0.0, this parameter has no effect on Windows. The Windows HTTP client does not apply a proxy bypass list, so the driver routes all traffic through the proxy that you specify in `ProxyHost`.
+Starting with driver version 2.6.0.0, the hosts that you list in this parameter bypass the proxy on Windows too. Separate entries with `,`, list host names, and write IPv6 addresses in brackets. Starting with driver version 2.7.0.0, when `UseProxy=1` and `ProxyHost` are set, the driver checks each entry at connect. An entry that contains `;` or a space fails the connection. An entry that Windows does not accept as a bypass entry also fails the connection, for example `10.0.0.0/8`, `host/path`, or an IPv6 address without brackets such as `fe80::1`. The error names the entry.  
+In driver versions 2.5.0.0 and earlier, this parameter has no effect on Windows. The Windows HTTP client does not apply a proxy bypass list, so the driver routes all traffic through the proxy that you specify in `ProxyHost`.
 
 
 

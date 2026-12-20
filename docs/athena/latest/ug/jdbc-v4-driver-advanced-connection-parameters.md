@@ -73,7 +73,7 @@ The following table shows which explicit fetchers the driver accepts for each en
 | S3 | Accepted | Rejected | Accepted | 
 | S3V2 | Accepted | Rejected | Rejected | 
 
-The `GetQueryResultStream` fetcher requires usable Arrow buffers. For information about configuring the JVM, see [Configure the JVM for Arrow](jdbc-v4-driver-getting-started.md#jdbc-v4-driver-arrow-jvm-configuration).
+The `GetQueryResultStream` fetcher requires usable Arrow buffers. The Arrow library included with the driver requires Java 11 or later. See [Installation artifacts](jdbc-v4-driver.md#jdbc-v4-driver-installation-artifacts). For information about configuring the JVM, see [Configure the JVM for Arrow](jdbc-v4-driver-getting-started.md#jdbc-v4-driver-arrow-jvm-configuration).
 
 With `auto`, DuckDB queries using Athena-managed results use `GetQueryResultStream` when Arrow buffers are available, and `GetQueryResults` otherwise.
 
@@ -374,7 +374,7 @@ This section describes parameters related to logging.
 ### LogLevel
 <a name="jdbc-v4-driver-logging-parameters-log-level"></a>
 
-Set `LogPath` to enable driver file logging. `LogLevel` defaults to `TRACE` and accepts `TRACE`, `DEBUG`, `INFO`, `WARN`, and `ERROR`. The driver also emits messages through SLF4J, configured by your application.
+Set `LogPath` to enable driver file logging. `LogLevel` defaults to `TRACE` and accepts `TRACE`, `DEBUG`, `INFO`, `WARN`, `ERROR`, and `OFF`. The driver also emits messages through SLF4J, configured by your application.
 
 ### Log path
 <a name="jdbc-v4-driver-logging-parameters-log-path"></a>
@@ -386,6 +386,18 @@ The path to a directory on the computer that runs the driver where driver logs a
 | Parameter name | Alias | Parameter type | Default value | 
 | --- | --- | --- | --- | 
 | LogPath | none | Optional | none | 
+
+### Log rotation
+<a name="jdbc-v4-driver-logging-parameters-log-rotation"></a>
+
+The driver rotates the log file of a connection only when you set `MaxFileSize` or `MaxFileCount`. If you set only one, the other uses its default value. `MaxFileSize` requires a unit: `KB`, `MB`, or `GB`.
+
+
+
+| Parameter name | Alias | Parameter type | Default value | 
+| --- | --- | --- | --- | 
+| MaxFileSize | none | Optional | 20 MB | 
+| MaxFileCount | none | Optional | 50 | 
 
 ## Application name
 <a name="jdbc-v4-driver-application-name"></a>
@@ -439,7 +451,7 @@ The maximum number of times the driver should resend a retriable request to Athe
 ## Logging configuration
 <a name="jdbc-v4-driver-logging-migration"></a>
 
-JDBC 4.x does not define `MaxFileSize` or `MaxFileCount` connection parameters. Configure file logging with `LogPath` and `LogLevel`.
+For log file rotation with `MaxFileSize` and `MaxFileCount`, see [Log rotation](#jdbc-v4-driver-logging-parameters-log-rotation). Configure file logging with `LogPath` and `LogLevel`.
 
 The driver supports SLF4J logging and optional file logging through `LogPath` and `LogLevel`. Its file appender creates a log file with a timestamp and identifier when started.
 

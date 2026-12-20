@@ -13,7 +13,7 @@ The Windows system you use must meet the following requirements:
 + You have administrator rights
 + One of the following operating systems:
   + Windows 11, 10, or 8.1
-  + Windows Server 2019, 2016, or 2012
+  + Windows Server 2025, 2022, 2019, 2016, or 2012
   + Supported processor architecture: x86\_64
 + At least 100 MB of available disk space
 + [Microsoft Visual C\+\+ Redistributable for Visual Studio](https://visualstudio.microsoft.com/downloads/#microsoft-visual-c-redistributable-for-visual-studio-2022) for 64-bit Windows is installed.

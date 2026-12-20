@@ -121,7 +121,7 @@ The Amazon Resource Name (ARN) of the role to assume. For information about ARN 
 ## Role session duration
 <a name="jdbc-v4-driver-role-okta-session-duration"></a>
 
-The duration, in seconds, of the role session. For more information, see [AssumeRole](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html) in the *AWS Security Token Service API Reference*.
+The duration, in seconds, of the role session. For more information, see [AssumeRole](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html) in the *AWS Security Token Service API Reference*. The accepted value range is 900 to 43,200.
 
 
 
@@ -139,3 +139,14 @@ Specifies whether to use the [AssumeDecoratedRoleWithSAML](https://docs.aws.amaz
 | Parameter name | Alias | Parameter type | Default value | 
 | --- | --- | --- | --- | 
 | LakeFormationEnabled | none | Optional | FALSE | 
+
+## Enable token caching
+<a name="jdbc-v4-driver-okta-enable-token-caching"></a>
+
+Set `EnableTokenCaching=true` to reuse the credentials from an earlier login for new connections. The driver logs in again when the cached credentials are within 180 seconds of expiring. The default is `false`.
+
+
+
+| Parameter name | Alias | Parameter type | Default value | 
+| --- | --- | --- | --- | 
+| EnableTokenCaching | none | Optional | FALSE | 

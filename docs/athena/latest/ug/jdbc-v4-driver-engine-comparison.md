@@ -18,6 +18,9 @@ For engine version 3 streaming, follow the [legacy streaming policy requirements
 | Requirement | Engine version 3 | DuckDB | 
 | --- | --- | --- | 
 | Workgroup lookup | athena:GetWorkGroup | athena:GetWorkGroup | 
+| Catalog listing | athena:ListDataCatalogs | athena:ListDataCatalogs | 
+| Schema, table, and column listing | athena:ListDatabases, athena:ListTableMetadata, and athena:GetTableMetadata | athena:ListDatabases, athena:ListTableMetadata, and athena:GetTableMetadata | 
+| Connection test | athena:StartQueryExecution, athena:GetQueryExecution, and a query result location | athena:StartQueryExecution, athena:GetQueryExecution, and a query result location | 
 | EngineVersion value | Athena engine version 3 | DuckDB | 
 | Streaming authorization | [Legacy streaming policy requirements](jdbc-v3-driver.md#jdbc-v3-driver-download) | The driver calls GetQueryResultStream with the connection credentials. | 
 | Stream endpoint | The legacy stream uses port 444 by default. | The Arrow stream uses the Athena API endpoint configuration. | 

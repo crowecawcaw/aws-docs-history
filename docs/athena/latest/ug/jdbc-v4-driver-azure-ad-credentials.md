@@ -86,7 +86,7 @@ The Amazon Resource Name (ARN) of the role to assume. For information about ARN 
 ## Role session duration
 <a name="jdbc-v4-driver-role-session-duration"></a>
 
-The duration, in seconds, of the role session. For more information, see [AssumeRole](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html) in the *AWS Security Token Service API Reference*.
+The duration, in seconds, of the role session. For more information, see [AssumeRole](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html) in the *AWS Security Token Service API Reference*. The accepted value range is 900 to 43,200.
 
 
 

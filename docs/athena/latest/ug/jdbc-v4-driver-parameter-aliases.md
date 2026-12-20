@@ -55,6 +55,8 @@ The following table describes parameter names and aliases.
 | ListenPort | None | listen\_port | 
 | LogLevel | None | None | 
 | LogPath | None | None | 
+| MaxFileCount | None | None | 
+| MaxFileSize | None | None | 
 | MaxQueryExecutionPollingIntervalMillis | None | MaxQueryExecutionPollingInterval | 
 | MaxResultReuseAgeInMinutes | None | None | 
 | MinQueryExecutionPollingIntervalMillis | None | MinQueryExecutionPollingInterval | 

@@ -19,10 +19,34 @@ Describes Amazon Athena features, improvements, and bug fixes by release date.
 ## Athena release notes for 2026
 <a name="release-notes-2026"></a>
 
+### December 16, 2026
+<a name="release-note-2026-12-16"></a>
+
+AWS releases the Athena JDBC driver version 4.1.0. This release includes faster table listing, log file rotation, and credential caching for the AD FS, Okta, and Ping authentication plugins, along with additional improvements and fixes. For more information about this version of the driver, see [Release notes](jdbc-v4-driver-release-notes.md). To download the latest JDBC driver, see [Installation artifacts](jdbc-v4-driver.md#jdbc-v4-driver-installation-artifacts).
+
+### December 14, 2026
+<a name="release-note-2026-12-14"></a>
+
+AWS releases Amazon Athena ODBC driver version 2.7.0.0. This release fixes SageMaker Unified Studio connections to projects with more than one Athena connection, checks query status more often so short queries return sooner, and makes numeric conversions follow the ODBC specification. Some numeric conversions, some Windows proxy and certificate settings, and malformed connection option values return different results. Review the action required notes in the release notes before you upgrade. This driver version is available in all AWS Regions where Athena is supported. For more information about this version of the driver, see [Amazon Athena ODBC 2.x release notes](odbc-v2-driver-release-notes.md). To download the ODBC 2.x driver, see [ODBC 2.x driver download](odbc-v2-driver.md#odbc-v2-driver-download).
+
 ### December 10, 2026
 <a name="release-note-2026-12-10"></a>
 
 AWS releases the Athena JDBC driver version 3.9.0. This release includes faster database and table listing, log file rotation, and credential caching for the AD FS, Okta, and Ping authentication plugins, along with additional improvements and fixes. For more information about this version of the driver, see [Amazon Athena JDBC 3.x release notes](jdbc-v3-driver-release-notes.md). To download the latest JDBC driver, see [JDBC 3.x driver download](jdbc-v3-driver.md#jdbc-v3-driver-download).
+
+### December 10, 2026
+<a name="release-note-2026-12-10-jdbc-v2"></a>
+
+Published on 2026-12-10
+
+Athena releases Java Database Connectivity (JDBC) 2.x driver version 2.3.0. This release includes the following changes.
++ Each connection now keeps its own AWS credentials, so browser-based authentication providers sign in once for each connection. To share cached credentials across connections in a single-user application, set `DisableSharedCache=0`.
++ Added support for Java 25.
++ Updated `jackson-annotations` from 2.21 to 2.22
++ Updated `jackson-core` from 2.21.2 to 2.22.4
++ Updated `jackson-databind` from 2.21.2 to 2.22.4
+
+To learn more about the JDBC 2.x driver, see [Athena JDBC 2.x driver](jdbc-v2.md).
 
 ### December 1, 2026
 <a name="release-note-2026-12-01"></a>

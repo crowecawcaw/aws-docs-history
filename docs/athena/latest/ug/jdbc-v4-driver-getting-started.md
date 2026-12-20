@@ -47,7 +47,7 @@ Use Maven to download the Amazon Athena JDBC 4.x driver from Maven Central and m
 <dependency>
     <groupId>software.amazon.athena</groupId>
     <artifactId>athena-jdbc</artifactId>
-    <version>4.0.0</version>
+    <version>4.1.0</version>
 </dependency>
 ```
 
@@ -69,7 +69,7 @@ To upgrade the driver, change the `version` value in the dependency and rebuild 
 The `GetQueryResultStream` fetcher uses Apache Arrow off-heap buffers. On Java 9 or later, start the JVM with `--add-opens=java.base/java.nio=ALL-UNNAMED` to allow Arrow to allocate these buffers.
 
 ```bash
-java --add-opens=java.base/java.nio=ALL-UNNAMED -cp "athena-jdbc-4.0.0-with-dependencies.jar:." AthenaExample
+java --add-opens=java.base/java.nio=ALL-UNNAMED -cp "athena-jdbc-4.1.0-with-dependencies.jar:." AthenaExample
 ```
 
 With `ResultFetcher=auto`, a DuckDB query using Athena-managed results falls back to `GetQueryResults` if Arrow buffers are unavailable.

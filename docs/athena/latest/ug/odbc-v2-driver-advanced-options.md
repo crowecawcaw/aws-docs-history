@@ -175,7 +175,7 @@ Use the following operating-system guidance to configure certificate verificatio
 
 | Operating system | Default behavior | Private CA configuration | 
 | --- | --- | --- | 
-| Windows | The driver uses the operating system trust store for certificate verification. The Windows WinHTTP client does not use the path in the TrustedCerts parameter. | Configure the private CA in Windows so that WinHTTP trusts it. | 
+| Windows | The driver uses the operating system trust store for certificate verification. The Windows WinHTTP client does not use the path in the TrustedCerts parameter. Starting with driver version 2.7.0.0, a connection that sets TrustedCerts fails with HY000 when the driver would verify a certificate with it: when VerifySSL is on, when identity-provider certificate verification is on (SSL\_Insecure is not 1), and always for ADFS Windows Integrated Authentication. | Import the private CA certificate into the Windows certificate store so that WinHTTP trusts it, and remove TrustedCerts from the connection settings. | 
 | Linux | If you do not set this parameter, the driver checks the CURL\_CA\_BUNDLE and SSL\_CERT\_FILE environment variables. It then checks a set of well-known system paths. The driver caches the resolved CA path for the lifetime of the process. Restart the application after changing either environment variable. | Set TrustedCerts or one of the environment variables to the path of your CA bundle. The parameter takes precedence over the environment variables and system paths. | 
 | macOS | If you do not set this parameter, certificate verification uses the system curl library's default trust store. | Set TrustedCerts to the path of your trust store file. | 
 
@@ -214,24 +214,30 @@ Specifies the minimum value in milliseconds to wait before polling Athena for qu
 ## Max poll period
 <a name="odbc-v2-driver-advanced-options-max-poll-period"></a>
 
-Specifies the maximum value in milliseconds to wait before polling Athena for the query execution status.
+Specifies the maximum value in milliseconds to wait before polling Athena for the query execution status. Starting with driver version 2.7.0.0, the default is 5000. Earlier versions use 60000.
+
+Earlier drivers saved 60000 into every DSN. When the driver reads the value 60000 from a DSN, it treats the value as not set and uses the default. To keep 60000, set `MaxQueryExecutionPollingInterval=60000` in the connection string.
 
 
 
 | **Connection string name** | **Parameter type** | **Default value** | **Connection string example** | 
 | --- | --- | --- | --- | 
-| MaxQueryExecutionPollingInterval | Optional | 60000 | MaxQueryExecutionPollingInterval=1000; | 
+| MaxQueryExecutionPollingInterval | Optional | 5000 | MaxQueryExecutionPollingInterval=1000; | 
 
 ## Poll multiplier
 <a name="odbc-v2-driver-advanced-options-poll-multiplier"></a>
 
-Specifies the factor for increasing the poll period. By default, polling begins with the value of min poll period and doubles with each poll until it reaches the value of max poll period.
+Specifies the factor for increasing the poll period. Polling begins with the value of min poll period and grows by this factor with each poll until it reaches the value of max poll period. Starting with driver version 2.7.0.0, the default is 1.25 and the value can be any number of 1 or more, including decimals such as 1.5. Earlier versions use a default of 2.
+
+If the value is not a number or is below 1, the driver uses 1.25 and writes a warning to the log. The connection then returns `SQL_SUCCESS_WITH_INFO` with SQLSTATE `01000`.
+
+Earlier drivers saved 2 into every DSN. When the driver reads the value 2 from a DSN, it treats the value as not set and uses the default. To keep 2, set `QueryExecutionPollingIntervalMultiplier=2` in the connection string.
 
 
 
 | **Connection string name** | **Parameter type** | **Default value** | **Connection string example** | 
 | --- | --- | --- | --- | 
-| QueryExecutionPollingIntervalMultiplier | Optional | 2 | QueryExecutionPollingIntervalMultiplier=2; | 
+| QueryExecutionPollingIntervalMultiplier | Optional | 1.25 | QueryExecutionPollingIntervalMultiplier=1.5; | 
 
 ## Max poll duration
 <a name="odbc-v2-driver-advanced-options-max-poll-duration"></a>

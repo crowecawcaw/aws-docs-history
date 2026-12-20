@@ -110,8 +110,25 @@ The `ClientConfiguration.endpointOverride` method uses this value to override th
 
 The `ClientConfiguration.endpointOverride` method uses this value to override the default HTTP endpoint for the DataZone client. For more information, see [ClientConfiguration](https://docs.aws.amazon.com/sdk-for-cpp/v1/developer-guide/client-config.html).
 
+For `SageMakerBrowserIdc` authentication, the driver also uses this value for the sign-in token call when `SageMakerSignInEndpointOverride` is not set. The driver then does not retry the call at `https://datazone.{{region}}.api.aws`. For more information, see [SageMaker sign-in endpoint override](#odbc-v2-driver-endpoint-overrides-sagemaker-signin).
+
 
 
 | **Connection string name** | **Parameter type** | **Default value** | **Connection string example** | 
 | --- | --- | --- | --- | 
 | SageMakerEndpointOverride | Optional | none | SageMakerEndpointOverride=datazone.us-east-1.amazonaws.com | 
+
+## SageMaker sign-in endpoint override
+<a name="odbc-v2-driver-endpoint-overrides-sagemaker-signin"></a>
+
+This parameter applies to `SageMakerBrowserIdc` authentication only. The driver uses this value as the host for the call that redeems the IAM Identity Center access token. By default, this call goes to `https://signin.datazone.{{region}}.on.aws`. The parameter applies to this call only. The other Amazon DataZone calls use `SageMakerEndpointOverride` or their default endpoint. When this parameter is set, the driver does not retry the call at `https://datazone.{{region}}.api.aws`. For more information, see [Sign-in host and outbound access](odbc-v2-driver-sagemaker-idc.md#odbc-v2-driver-sagemaker-idc-sign-in-host).
+
+The value must be `https://` followed by a host name or an IPv6 address in brackets, an optional port from 1 to 65535, and no path. The driver ignores one trailing `/`. The driver checks the value when you connect, for every authentication type, and before the browser opens. Any other value fails the connection. On Windows, the DSN configuration dialog shows this parameter as **SageMaker Sign-in** under **Endpoint Overrides**. This parameter is available in driver version 2.7.0.0 and later.
+
+Set this parameter only to an AWS endpoint or your own VPC endpoint. The driver sends your IAM Identity Center access token to this host.
+
+
+
+| **Connection string name** | **Parameter type** | **Default value** | **Connection string example** | 
+| --- | --- | --- | --- | 
+| SageMakerSignInEndpointOverride | Optional | none | SageMakerSignInEndpointOverride=https://signin.datazone.us-east-2.on.aws; | 

@@ -16,4 +16,4 @@ The following table describes datazone iam parameters.
 | DataZoneEnvironmentId | Unset | Environment identifier for a legacy environment connection. | 
 | DataZoneEndpointOverride | Unset | Optional DataZone endpoint URI. | 
 | User / Password | Default credentials provider chain | Optionally supply both static signing keys; supplying only one fails validation. | 
-| WorkGroup | primary | Workgroup for query execution. | 
+| WorkGroup | primary | Workgroup name of the project's Athena connection, not the connection name such as project.athena. If the project has more than one Athena connection, the driver uses the connection whose workgroup matches this value. Queries run in this workgroup. | 

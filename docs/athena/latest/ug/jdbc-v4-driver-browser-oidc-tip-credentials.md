@@ -99,7 +99,7 @@ The scope string passed to the identity provider authorization request. When omi
 ## Role session duration
 <a name="jdbc-v4-driver-browser-oidc-tip-role-session-duration"></a>
 
-The duration, in seconds, of the role session. For more information, see [AssumeRole](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html).
+The duration, in seconds, of the role session. For more information, see [AssumeRole](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html). The accepted value range is 900 to 43,200.
 
 
 

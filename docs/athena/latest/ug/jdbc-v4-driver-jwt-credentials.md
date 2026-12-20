@@ -51,7 +51,7 @@ The session name included in the AWS STS request. Use a value that meets the `Ro
 ## Role session duration
 <a name="jdbc-v4-driver-jwt-role-session-duration"></a>
 
-The duration, in seconds, of the role session. For more information, see [AssumeRoleWithWebIdentity](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html) in the *AWS Security Token Service API Reference*.
+The duration, in seconds, of the role session. For more information, see [AssumeRoleWithWebIdentity](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html) in the *AWS Security Token Service API Reference*. The accepted value range is 900 to 43,200.
 
 
 

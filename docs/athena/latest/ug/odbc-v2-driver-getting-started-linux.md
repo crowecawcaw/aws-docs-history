@@ -46,7 +46,7 @@ Use the following procedure to install the Amazon Athena ODBC driver on a Linux 
      Output:
 
      ```
-     amazon-athena-odbc-driver.x86_64 2.6.0.0-1.amzn2023 installed
+     amazon-athena-odbc-driver.x86_64 2.7.0.0-1.amzn2023 installed
      ```
    + 
 
@@ -57,7 +57,7 @@ Use the following procedure to install the Amazon Athena ODBC driver on a Linux 
      Output:
 
      ```
-     amazon-athena-odbc-driver-2.6.0.0-1.amzn2023.x86_64
+     amazon-athena-odbc-driver-2.7.0.0-1.amzn2023.x86_64
      ```
 
 ## Configuring a data source name on Linux
@@ -172,16 +172,16 @@ Follow these steps to verify the signature of the Athena ODBC driver RPM package
 1. **Prepare the templates**
 
    Prepare the commands with the appropriate public key, RPM signature, and RPM package hosted in Amazon S3. Download the following files to your device:
-   + To download the Athena ODBC driver, choose [Athena ODBC driver](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/ODBC/v2.6.0.0/Linux/AmazonAthenaODBC-2.6.0.0-x86_64.rpm).
-   + To download the public key, choose [Public Key](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/ODBC/v2.6.0.0/Linux/public_key.pem).
-   + To download the Athena ODBC RPM signature, choose [Athena ODBC RPM signature](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/ODBC/v2.6.0.0/Linux/signature.bin).
+   + To download the Athena ODBC driver, choose [Athena ODBC driver](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/ODBC/v2.7.0.0/Linux/AmazonAthenaODBC-2.7.0.0-x86_64.rpm).
+   + To download the public key, choose [Public Key](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/ODBC/v2.7.0.0/Linux/public_key.pem).
+   + To download the Athena ODBC RPM signature, choose [Athena ODBC RPM signature](https://aws-analytics-downloads-us-east-1.s3.us-east-1.amazonaws.com/athena/ODBC/v2.7.0.0/Linux/signature.bin).
 
 1. Download the Athena ODBC driver, public key, and Athena ODBC RPM signature to your device. 
 
 1. Run the following command to verify ODBC driver signature:
 
    ```
-   openssl dgst -sha256 -verify public_key.pem -signature signature.bin AmazonAthenaODBC-2.6.0.0-x86_64.rpm
+   openssl dgst -sha256 -verify public_key.pem -signature signature.bin AmazonAthenaODBC-2.7.0.0-x86_64.rpm
    ```
 
    If verification passes, you will see a message similar to `Verified OK`. This means you can now proceed to install the Athena ODBC driver. 
