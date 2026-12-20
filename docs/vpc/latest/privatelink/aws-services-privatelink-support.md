@@ -532,9 +532,6 @@ Choose the link in the **AWS service** column to see the documentation for servi
 - ** [AWS IoT Greengrass](https://docs.aws.amazon.com/greengrass/v2/developerguide/vpc-interface-endpoints.html) **
   - com.amazonaws.{{region}}.greengrass
 
-- **AWS IoT RoboRunner**
-  - com.amazonaws.{{region}}.iotroborunner
-
 - ** [AWS IoT SiteWise](https://docs.aws.amazon.com/iot-sitewise/latest/userguide/vpc-interface-endpoints.html) **
   - com.amazonaws.{{region}}.iotsitewise.api
   - com.amazonaws.{{region}}.iotsitewise.data
@@ -591,9 +588,6 @@ Choose the link in the **AWS service** column to see the documentation for servi
   - com.amazonaws.{{region}}.geo.geofencing
   - com.amazonaws.{{region}}.geo.tracking
   - com.amazonaws.{{region}}.geo.metadata
-
-- ** [Amazon Lookout for Equipment](https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/vpc-interface-endpoints.html) **
-  - com.amazonaws.{{region}}.lookoutequipment
 
 - **[Amazon Macie](https://docs.aws.amazon.com/macie/latest/user/vpc-interface-endpoints-macie.html)**
   - com.amazonaws.{{region}}.macie2
