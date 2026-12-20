@@ -7,6 +7,7 @@ The following table lists the AWS SDK service integrations added to Step Functio
 
 | Date | Services added | 
 | --- | --- | 
+| December 9, 2026 | AWS Continuum, AWS End User Messaging, Amazon SageMaker Training Session Runtime | 
 | November 4, 2026 | AWS Lambda Web | 
 | October 14, 2026 | AWS Network Security Manager, Amazon CloudWatch Omni, Amazon EventBridge V2 | 
 | September 25, 2026 | AWS Agent Registry, AWS Agent Registry Control, AWS IAM Account Access Manager, AWS IAM Toolbox, AWS Pricing Plan Manager | 
@@ -27,6 +28,7 @@ The following AWS SDK service integrations are now deprecated:
 
 | Date | Services deprecated | 
 | --- | --- | 
+| December 9, 2026 | AWS IoT Analytics, AWS Marketplace Commerce Analytics, AWS Private 5G, AWS Server Migration Service, AWS SimSpace Weaver, Amazon Lookout for Equipment, Amazon Lookout for Vision, Amazon Mechanical Turk | 
 | October 14, 2026 | AWS Panorama | 
 | September 25, 2026 | AWS IoT Events, AWS IoT Events Data | 
 | August 18, 2026 | AWS IoT Fleet Hub, Amazon Honeycode, Amazon Inspector V1 | 

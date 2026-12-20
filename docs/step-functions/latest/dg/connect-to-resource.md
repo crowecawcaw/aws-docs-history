@@ -29,7 +29,7 @@ Standard Workflows and Express Workflows support the same **integrations** but n
 
 | Integrated service | Request Response | Run a Job - *.sync* | Wait for Callback - *.waitForTaskToken* | 
 | --- | --- | --- | --- | 
-| [Over two hundred services](supported-services-awssdk.md#supported-services-awssdk-list) | Standard & Express | Not supported | Standard | 
+| [Over 400 services](supported-services-awssdk.md#supported-services-awssdk-list) | Standard & Express | Not supported | Standard | 
 
 **Optimized integrations in Step Functions**
 

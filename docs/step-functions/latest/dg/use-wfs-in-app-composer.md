@@ -2,9 +2,12 @@
 
 # Using Workflow Studio in Infrastructure Composer to build Step Functions workflows
 
-Workflow Studio is available in Infrastructure Composer to help you design and build your workflows. Workflow Studio in Infrastructure Composer provides a visual infrastructure as code (IaC) environment that makes it easy for you to incorporate workflows in your serverless applications built using IaC tools, such as CloudFormation templates. 
+Workflow Studio is available in Infrastructure Composer in the AWS Toolkit for Visual Studio Code to help you design and build your workflows. Workflow Studio in Infrastructure Composer provides a visual infrastructure as code (IaC) environment that makes it easy for you to incorporate workflows in your serverless applications built using IaC tools, such as CloudFormation templates. 
 
 AWS Infrastructure Composer is a visual builder that helps you develop AWS SAM and AWS CloudFormation templates using a simple graphical interface. With Infrastructure Composer, you design an application architecture by dragging, grouping, and connecting AWS services in a visual canvas. Infrastructure Composer then creates an IaC template from your design that you can use to deploy your application with the AWS SAM Command Line Interface (AWS SAM CLI) or CloudFormation. To learn more about Infrastructure Composer, see [What is Infrastructure Composer](https://docs.aws.amazon.com/application-composer/latest/dg/what-is-composer.html).
+
+**Note**  
+The standalone Infrastructure Composer console is ending support. To continue using Workflow Studio in Infrastructure Composer, use the AWS Toolkit for Visual Studio Code. For more information, see [AWS Infrastructure Composer end of support](https://docs.aws.amazon.com/application-composer/latest/dg/infrastructure-composer-end-of-support.html).
 
 When you use Workflow Studio in Infrastructure Composer, Infrastructure Composer connects the individual workflow steps to AWS resources and generates the resource configurations in an AWS SAM template. Infrastructure Composer also adds the IAM permissions required for your workflow to run. Using Workflow Studio in Infrastructure Composer, you can create prototypes of your applications and turn them into production-ready applications.
 
@@ -14,23 +17,20 @@ When you use Workflow Studio in Infrastructure Composer, you can switch back and
 + [Using Workflow Studio in Infrastructure Composer](#procedure-use-wfs-in-app-composer)
 + [Dynamically reference resources using CloudFormation definition substitutions](#use-cfn-sub-edit-state-machine-resource)
 + [Connect service integration tasks to enhanced component cards](#connect-service-integrations-enhanced-cards)
-+ [Import existing projects and sync them locally](#import-projects-local-sync)
-+ [Export Step Functions workflows directly into AWS Infrastructure Composer](#export-wsf-projects-into-app-composer)
 + [Unavailable Workflow Studio features in AWS Infrastructure Composer](#wfs-features-unavailable-app-composer)
 
 ## Using Workflow Studio in Infrastructure Composer to build a serverless workflow
 <a name="procedure-use-wfs-in-app-composer"></a>
 
-1. Open the [Infrastructure Composer console](https://console.aws.amazon.com/composer/home) and choose **Create project** to create a project.
+1. Install the [AWS Toolkit for Visual Studio Code](https://marketplace.visualstudio.com/items?itemName=AmazonWebServices.aws-toolkit-vscode).
+
+1. Open a CloudFormation or AWS SAM template in VS Code, and then choose the Infrastructure Composer button in the upper-right corner of the editor.
 
 1. In the search field in the **Resources** palette, enter **state machine**.
 
 1. Drag the **Step Functions State machine** resource onto the canvas. 
 
 1. Choose **Edit in Workflow Studio** to edit your state machine resource.
-
-   The following animation shows how you can switch to the Workflow Studio for editing your state machine definition.  
-![An animation that illustrates how you can use Workflow Studio in Infrastructure Composer.](https://docs.aws.amazon.com/step-functions/latest/dg/images/use-wfs-in-app-composer.gif)
 
    The integration with Workflow Studio to edit state machines resources created in Infrastructure Composer is only available for [`AWS::Serverless::StateMachine`](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/sam-resource-statemachine.html) resource. This integration is not available for templates that use the [`AWS::StepFunctions::StateMachine`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-stepfunctions-statemachine.html) resource.
 
@@ -66,16 +66,6 @@ The following animation shows how you can manually update the placeholder substi
 ![Animation showing how to update placeholder substitution mapping in the resource properties panel.](https://docs.aws.amazon.com/step-functions/latest/dg/images/manual-update-placeholder-mapping.gif)
 
 
-## Import existing projects and sync them locally
-<a name="import-projects-local-sync"></a>
-
-You can open existing CloudFormation and AWS SAM projects in Infrastructure Composer to visualize them for better understanding and modify their designs. Using Infrastructure Composer's [local sync](https://docs.aws.amazon.com/application-composer/latest/dg/reference-features-local-sync.html) feature, you can automatically sync and save your template and code files to your local build machine. Using the local sync mode can compliment your existing development flows. Make sure that your browser supports the [File System Access API](https://docs.aws.amazon.com/application-composer/latest/dg/reference-fsa.html), which allows web applications to read, write, and save files in your local file system. We recommend using either Google Chrome or Microsoft Edge.
-
-## Export Step Functions workflows directly into AWS Infrastructure Composer
-<a name="export-wsf-projects-into-app-composer"></a>
-
-The AWS Step Functions console provides the ability to export a saved state machine workflow as a template that's recognized as an advanced IaC resource by Infrastructure Composer. This feature creates an IaC template as an AWS SAM schema and navigates you to Infrastructure Composer. For more information, see [Exporting your workflow to IaC templates](exporting-iac-templates.md).
-
 ## Unavailable Workflow Studio features in AWS Infrastructure Composer
 <a name="wfs-features-unavailable-app-composer"></a>
 
@@ -85,5 +75,5 @@ The following list describes the Workflow Studio features that are unavailable w
 + [Starter templates](starter-templates.md) – Starter templates are ready-to-run sample projects that automatically create the workflow prototypes and definitions. These templates deploys all the related AWS resources that your project needs to your AWS account.
 + [Config mode](workflow-studio.md#wfs-interface-config-mode) – This mode lets you manage the configuration of your state machines. You can update your state machine configurations in your IaC templates or use the **Resource properties** panel in Infrastructure Composer canvas. For information about updating configurations in the **Resource properties** panel, see [Connect service integration tasks to enhanced component cards](#connect-service-integrations-enhanced-cards).
 + [TestState](test-state-isolation.md) API
-+ Option to import or export workflow definitions from the **Actions** dropdown button in Workflow Studio. Instead, from the Infrastructure Composer **menu**, select **Open** > **Project folder**. Make sure that you've enabled the [local sync](https://docs.aws.amazon.com/application-composer/latest/dg/reference-features-local-sync.html) mode to automatically save your changes in the Infrastructure Composer canvas directly to your local machine.
++ Option to import or export workflow definitions from the **Actions** dropdown button in Workflow Studio.
 + **Execute** button. When you use Workflow Studio in Infrastructure Composer, Infrastructure Composer generates the IaC code for your workflow. Therefore, you must first deploy the template. Then, run the workflow in the console or through the AWS Command Line Interface (AWS CLI).

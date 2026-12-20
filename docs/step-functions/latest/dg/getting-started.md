@@ -284,7 +284,7 @@ What do you expect if you run a new execution with *hello\_world* set to **false
 ## Step 4 - Integrate a service
 <a name="step-4-integrate-a-service"></a>
 
- Step Functions state machines can call over 220 AWS services using [AWS SDK integrations](https://docs.aws.amazon.com/step-functions/latest/dg/supported-services-awssdk.html). AWS services provide over 10,000 potential API actions for your state machines. 
+ Step Functions state machines can call over 400 AWS services using [AWS SDK integrations](supported-services-awssdk.md). AWS services provide over 19,000 potential API actions for your state machines. 
 
  In this step, you will integrate an Amazon Comprehend task for **sentiment analysis** to process your state machine input. 
 

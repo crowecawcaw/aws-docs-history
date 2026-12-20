@@ -16,7 +16,7 @@ To learn more, see [Service integration patterns](connect-to-resource.md). And t
 
 AWS SDK integrations work exactly like an API call using the AWS SDK.
 
-Using [AWS SDK integrations](supported-services-awssdk.md), your state machines can call over nine thousand API actions for over two hundred AWS services.
+Using [AWS SDK integrations](supported-services-awssdk.md), your state machines can call over 19,000 API actions for over 400 AWS services.
 
 **Example integrations you might use:**  
 + Invoke a AWS Lambda function.

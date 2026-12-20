@@ -183,12 +183,13 @@ Exception prefix: `Batch`
 
 **Amazon Bedrock**  
 Task state resource: `arn:aws:states:::aws-sdk:bedrock:{{[apiAction]}}`  
-Exception prefix: `Bedrock`
+Exception prefix: `Bedrock`  
+**Unsupported operations:** `StartTrustedAccessProgramAccountApplication`, `StartTrustedAccessProgramOrganizationApplication`, `StartTrustedAccessProgramProjectApplication`
 
 **Amazon Bedrock AgentCore**  
 Task state resource: `arn:aws:states:::aws-sdk:bedrockagentcore:{{[apiAction]}}`  
 Exception prefix: `BedrockAgentCore`  
-**Unsupported operations:** `InvokeCodeInterpreter`, `InvokeAgentRuntimeCommand`, `InvokeHarness`
+**Unsupported operations:** `InvokeCodeInterpreter`, `InvokeAgentRuntimeCommand`, `InvokeHarness`, `CreateBuyerApprovalUrl`
 
 **Amazon Bedrock AgentCore Control Plane**  
 Task state resource: `arn:aws:states:::aws-sdk:bedrockagentcorecontrol:{{[apiAction]}}`  
@@ -355,7 +356,8 @@ Exception prefix: `ObservabilityAdmin`
 
 **Amazon CloudWatch Omni {{New}}**  
 Task state resource: `arn:aws:states:::aws-sdk:cloudwatchomni:{{[apiAction]}}`  
-Exception prefix: `CloudWatchOmni`
+Exception prefix: `CloudWatchOmni`  
+**Unsupported operations:** `GetSpaceDataAccess`
 
 **AWS CloudWatch RUM**  
 Task state resource: `arn:aws:states:::aws-sdk:rum:{{[apiAction]}}`  
@@ -424,7 +426,8 @@ Exception prefix: `CognitoSync`
 
 **Amazon Cognito User Pools**  
 Task state resource: `arn:aws:states:::aws-sdk:cognitoidentityprovider:{{[apiAction]}}`  
-Exception prefix: `CognitoIdentityProvider`
+Exception prefix: `CognitoIdentityProvider`  
+**Unsupported operations:** `GetDerivedToken`
 
 **Amazon Comprehend**  
 Task state resource: `arn:aws:states:::aws-sdk:comprehend:{{[apiAction]}}`  
@@ -487,6 +490,10 @@ Exception prefix: `VoiceId`
 **Amazon Connect Wisdom**  
 Task state resource: `arn:aws:states:::aws-sdk:wisdom:{{[apiAction]}}`  
 Exception prefix: `Wisdom`
+
+**AWS Continuum {{New}}**  
+Task state resource: `arn:aws:states:::aws-sdk:continuum:{{[apiAction]}}`  
+Exception prefix: `Continuum`
 
 **AWS Control Catalog**  
 Task state resource: `arn:aws:states:::aws-sdk:controlcatalog:{{[apiAction]}}`  
@@ -630,7 +637,7 @@ Exception prefix: `Ecs`
 **Amazon EFS**  
 Task state resource: `arn:aws:states:::aws-sdk:efs:{{[apiAction]}}`  
 Exception prefix: `Efs`  
-**Unsupported operations:** `CreateTags`
+**Unsupported operations:** `CreateTags`, `CreateMountSession`
 
 **Amazon EKS**  
 Task state resource: `arn:aws:states:::aws-sdk:eks:{{[apiAction]}}`  
@@ -684,6 +691,10 @@ Exception prefix: `Elasticsearch`
 **AWS Elemental Inference**  
 Task state resource: `arn:aws:states:::aws-sdk:elementalinference:{{[apiAction]}}`  
 Exception prefix: `ElementalInference`
+
+**AWS End User Messaging {{New}}**  
+Task state resource: `arn:aws:states:::aws-sdk:endusermessaging:{{[apiAction]}}`  
+Exception prefix: `EndUserMessaging`
 
 **AWS End User Messaging Social**  
 Task state resource: `arn:aws:states:::aws-sdk:socialmessaging:{{[apiAction]}}`  
@@ -783,7 +794,8 @@ Exception prefix: `MedicalImaging`
 
 **Amazon HealthLake**  
 Task state resource: `arn:aws:states:::aws-sdk:healthlake:{{[apiAction]}}`  
-Exception prefix: `HealthLake`
+Exception prefix: `HealthLake`  
+**Unsupported operations:** `UpdateProfileWithAgent`
 
 **AWS IAM**  
 Task state resource: `arn:aws:states:::aws-sdk:iam:{{[apiAction]}}`  
@@ -849,10 +861,6 @@ Exception prefix: `Invoicing`
 Task state resource: `arn:aws:states:::aws-sdk:iot:{{[apiAction]}}`  
 Exception prefix: `Iot`  
 **Unsupported operations:** `AttachPrincipalPolicy`, `AttachSecurityProfile`, `CancelDetectMitigationActionsTask`, `CreateCustomMetric`, `CreateDimension`, `CreateSecurityProfile`, `DeleteCustomMetric`, `DeleteDimension`, `DeleteSecurityProfile`, `DescribeCustomMetric`, `DescribeDetectMitigationActionsTask`, `DescribeDimension`, `DescribeSecurityProfile`, `DetachPrincipalPolicy`, `DetachSecurityProfile`, `GetBehaviorModelTrainingSummaries`, `ListActiveViolations`, `ListCustomMetrics`, `ListDetectMitigationActionsExecutions`, `ListDetectMitigationActionsTasks`, `ListDimensions`, `ListPolicyPrincipals`, `ListPrincipalPolicies`, `ListSecurityProfiles`, `ListSecurityProfilesForTarget`, `ListTargetsForSecurityProfile`, `ListViolationEvents`, `PutVerificationStateOnViolation`, `StartDetectMitigationActionsTask`, `UpdateCustomMetric`, `UpdateDimension`, `UpdateSecurityProfile`, `ValidateSecurityProfileBehaviors`
-
-**AWS IoT Analytics**  
-Task state resource: `arn:aws:states:::aws-sdk:iotanalytics:{{[apiAction]}}`  
-Exception prefix: `IoTAnalytics`
 
 **AWS IoT Device Advisor**  
 Task state resource: `arn:aws:states:::aws-sdk:iotdeviceadvisor:{{[apiAction]}}`  
@@ -959,18 +967,19 @@ Exception prefix: `KinesisVideoWebRtcStorage`
 
 **AWS Lake Formation**  
 Task state resource: `arn:aws:states:::aws-sdk:lakeformation:{{[apiAction]}}`  
-Exception prefix: `LakeFormation`
+Exception prefix: `LakeFormation`  
+**Unsupported operations:** `GetTemporaryGlueFunctionCredentials`
 
 **AWS Lambda**  
 Task state resource: `arn:aws:states:::aws-sdk:lambda:{{[apiAction]}}`  
 Exception prefix: `Lambda`  
 **Unsupported operations:** `InvokeAsync`, `InvokeWithResponseStream`
 
-**AWS Lambda Core {{New}}**  
+**AWS Lambda Core**  
 Task state resource: `arn:aws:states:::aws-sdk:lambdacore:{{[apiAction]}}`  
 Exception prefix: `LambdaCore`
 
-**AWS Lambda MicroVMs {{New}}**  
+**AWS Lambda MicroVMs**  
 Task state resource: `arn:aws:states:::aws-sdk:lambdamicrovms:{{[apiAction]}}`  
 Exception prefix: `LambdaMicrovms`
 
@@ -1023,14 +1032,6 @@ Exception prefix: `GeoPlaces`
 Task state resource: `arn:aws:states:::aws-sdk:georoutes:{{[apiAction]}}`  
 Exception prefix: `GeoRoutes`
 
-**Amazon Lookout for Equipment**  
-Task state resource: `arn:aws:states:::aws-sdk:lookoutequipment:{{[apiAction]}}`  
-Exception prefix: `LookoutEquipment`
-
-**Amazon Lookout for Vision**  
-Task state resource: `arn:aws:states:::aws-sdk:lookoutvision:{{[apiAction]}}`  
-Exception prefix: `LookoutVision`
-
 **Amazon MQ**  
 Task state resource: `arn:aws:states:::aws-sdk:mq:{{[apiAction]}}`  
 Exception prefix: `Mq`
@@ -1049,7 +1050,8 @@ Exception prefix: `Mwaa`
 
 **Amazon MWAA Serverless**  
 Task state resource: `arn:aws:states:::aws-sdk:mwaaserverless:{{[apiAction]}}`  
-Exception prefix: `MwaaServerless`
+Exception prefix: `MwaaServerless`  
+**Unsupported operations:** `CreateAirflowUiUrl`
 
 **Amazon Macie V2**  
 Task state resource: `arn:aws:states:::aws-sdk:macie2:{{[apiAction]}}`  
@@ -1079,10 +1081,6 @@ Exception prefix: `Grafana`
 Task state resource: `arn:aws:states:::aws-sdk:marketplacecatalog:{{[apiAction]}}`  
 Exception prefix: `MarketplaceCatalog`
 
-**AWS Marketplace Commerce Analytics**  
-Task state resource: `arn:aws:states:::aws-sdk:marketplacecommerceanalytics:{{[apiAction]}}`  
-Exception prefix: `MarketplaceCommerceAnalytics`
-
 **AWS Marketplace Discovery**  
 Task state resource: `arn:aws:states:::aws-sdk:marketplacediscovery:{{[apiAction]}}`  
 Exception prefix: `MarketplaceDiscovery`
@@ -1098,10 +1096,6 @@ Exception prefix: `MarketplaceMetering`
 **AWS Marketplace Reporting Service**  
 Task state resource: `arn:aws:states:::aws-sdk:marketplacereporting:{{[apiAction]}}`  
 Exception prefix: `MarketplaceReporting`
-
-**Amazon Mechanical Turk**  
-Task state resource: `arn:aws:states:::aws-sdk:mturk:{{[apiAction]}}`  
-Exception prefix: `MTurk`
 
 **AWS MediaConnect**  
 Task state resource: `arn:aws:states:::aws-sdk:mediaconnect:{{[apiAction]}}`  
@@ -1244,7 +1238,7 @@ Exception prefix: `PartnerCentralBenefits`
 Task state resource: `arn:aws:states:::aws-sdk:partnercentralchannel:{{[apiAction]}}`  
 Exception prefix: `PartnerCentralChannel`
 
-**AWS Partner Central Revenue Measurement {{New}}**  
+**AWS Partner Central Revenue Measurement**  
 Task state resource: `arn:aws:states:::aws-sdk:partnercentralrevenuemeasurement:{{[apiAction]}}`  
 Exception prefix: `PartnerCentralRevenueMeasurement`
 
@@ -1300,10 +1294,6 @@ Exception prefix: `Pricing`
 **AWS Pricing Plan Manager {{New}}**  
 Task state resource: `arn:aws:states:::aws-sdk:pricingplanmanager:{{[apiAction]}}`  
 Exception prefix: `PricingPlanManager`
-
-**AWS Private 5G**  
-Task state resource: `arn:aws:states:::aws-sdk:privatenetworks:{{[apiAction]}}`  
-Exception prefix: `PrivateNetworks`
 
 **AWS Private CA Connector for Active Directory**  
 Task state resource: `arn:aws:states:::aws-sdk:pcaconnectorad:{{[apiAction]}}`  
@@ -1379,7 +1369,7 @@ Exception prefix: `Rekognition`
 Task state resource: `arn:aws:states:::aws-sdk:resiliencehub:{{[apiAction]}}`  
 Exception prefix: `Resiliencehub`
 
-**AWS Resilience Hub V2 {{New}}**  
+**AWS Resilience Hub V2**  
 Task state resource: `arn:aws:states:::aws-sdk:resiliencehubv2:{{[apiAction]}}`  
 Exception prefix: `Resiliencehubv2`
 
@@ -1455,7 +1445,8 @@ Exception prefix: `S3Control`
 
 **Amazon S3 Files**  
 Task state resource: `arn:aws:states:::aws-sdk:s3files:{{[apiAction]}}`  
-Exception prefix: `S3Files`
+Exception prefix: `S3Files`  
+**Unsupported operations:** `CreateMountSession`
 
 **Amazon S3 Glacier**  
 Task state resource: `arn:aws:states:::aws-sdk:glacier:{{[apiAction]}}`  
@@ -1517,7 +1508,7 @@ Exception prefix: `SageMakerFeatureStoreRuntime`
 Task state resource: `arn:aws:states:::aws-sdk:sagemakergeospatial:{{[apiAction]}}`  
 Exception prefix: `SageMakerGeospatial`
 
-**Amazon SageMaker Job Runtime {{New}}**  
+**Amazon SageMaker Job Runtime**  
 Task state resource: `arn:aws:states:::aws-sdk:sagemakerjobruntime:{{[apiAction]}}`  
 Exception prefix: `SagemakerJobRuntime`
 
@@ -1534,6 +1525,10 @@ Exception prefix: `SageMakerRuntime`
 Task state resource: `arn:aws:states:::aws-sdk:sagemakerruntimehttp2:{{[apiAction]}}`  
 Exception prefix: `SageMakerRuntimeHttp2`  
 **Unsupported operations:** `InvokeEndpointWithBidirectionalStream`
+
+**Amazon SageMaker Training Session Runtime {{New}}**  
+Task state resource: `arn:aws:states:::aws-sdk:sagemakertrainingsessionruntime:{{[apiAction]}}`  
+Exception prefix: `SageMakerTrainingSessionRuntime`
 
 **AWS Savings Plans**  
 Task state resource: `arn:aws:states:::aws-sdk:savingsplans:{{[apiAction]}}`  
@@ -1564,11 +1559,7 @@ Exception prefix: `SecurityLake`
 **AWS Security Token Service**  
 Task state resource: `arn:aws:states:::aws-sdk:sts:{{[apiAction]}}`  
 Exception prefix: `Sts`  
-**Unsupported operations:** `AssumeRole`, `AssumeRoleWithSAML`, `AssumeRoleWithWebIdentity`
-
-**AWS Server Migration Service**  
-Task state resource: `arn:aws:states:::aws-sdk:sms:{{[apiAction]}}`  
-Exception prefix: `Sms`
+**Unsupported operations:** `AssumeRole`, `AssumeRoleWithSAML`, `AssumeRoleWithWebIdentity`, `GetScopedCredentials`
 
 **AWS Serverless Application Repository**  
 Task state resource: `arn:aws:states:::aws-sdk:serverlessapplicationrepository:{{[apiAction]}}`  
@@ -1593,7 +1584,8 @@ Exception prefix: `Shield`
 
 **AWS Sign-In Service**  
 Task state resource: `arn:aws:states:::aws-sdk:signin:{{[apiAction]}}`  
-Exception prefix: `Signin`
+Exception prefix: `Signin`  
+**Unsupported operations:** `CreateBearerToken`, `CreateOAuth2Token`, `CreateOAuth2TokenWithIAM`, `CreateOAuth2TokenWithTokenExchange`
 
 **AWS Signer**  
 Task state resource: `arn:aws:states:::aws-sdk:signer:{{[apiAction]}}`  
@@ -1602,10 +1594,6 @@ Exception prefix: `Signer`
 **AWS Signer Data Plane**  
 Task state resource: `arn:aws:states:::aws-sdk:signerdata:{{[apiAction]}}`  
 Exception prefix: `SignerData`
-
-**AWS SimSpace Weaver**  
-Task state resource: `arn:aws:states:::aws-sdk:simspaceweaver:{{[apiAction]}}`  
-Exception prefix: `SimSpaceWeaver`
 
 **Amazon SimpleDB v2**  
 Task state resource: `arn:aws:states:::aws-sdk:simpledbv2:{{[apiAction]}}`  
@@ -1639,7 +1627,7 @@ Exception prefix: `Support`
 Task state resource: `arn:aws:states:::aws-sdk:supportapp:{{[apiAction]}}`  
 Exception prefix: `SupportApp`
 
-**AWS Support Authorization {{New}}**  
+**AWS Support Authorization**  
 Task state resource: `arn:aws:states:::aws-sdk:supportauthz:{{[apiAction]}}`  
 Exception prefix: `SupportAuthz`
 
