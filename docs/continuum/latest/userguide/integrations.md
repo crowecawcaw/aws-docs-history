@@ -46,6 +46,14 @@ If your GitHub organization restricts access with an IP allow list, first add th
 
 Use a GitHub account that can install the GitHub app, or request approval from an organization owner.
 
+A GitHub integration authenticates with GitHub authorization or with a GitHub access token. An access token works only for a GitHub organization. To use an access token, make sure that you have the following:
++ A fine-grained personal access token, created by an organization owner, with the organization as the resource owner
++ Read access to the **Administration** organization permission, and no other permissions
++ A short expiration
++ An organization that allows access with fine-grained personal access tokens
+
+AWS Continuum validates the token when you create the integration, and doesn't store it. If the token can't access the organization, AWS Continuum doesn't create the integration. For more information, see [Creating a fine-grained personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-fine-grained-personal-access-token) in the GitHub documentation.
+
 **To configure a GitHub integration**
 
 1. Open the AWS Continuum console at [https://console.aws.amazon.com/continuum/](https://console.aws.amazon.com/continuum/).
@@ -58,28 +66,57 @@ Use a GitHub account that can install the GitHub app, or request approval from a
 
 1. For **Name**, enter an integration name.
 
-1. For **GitHub account**, select **Personal account** or **Organization**.
+1. For **Connect with**, choose one of the following:
+   + **Authorize with GitHub**
 
-1. If you selected **Organization**, enter the GitHub organization name for **Organization name**.
+     1. For **GitHub account**, select **Personal account** or **Organization**.
 
-1. If the GitHub app is not installed, choose **Install GitHub app**. Install the app in the account that you selected.
+     1. If you selected **Organization**, enter the GitHub organization name for **Organization name**.
 
-1. If GitHub requires organization approval, wait for an owner to approve the installation.
+     1. If the GitHub app isn't installed, choose **Install GitHub app**. Install the app in the account that you selected.
 
-1. If you opened the GitHub installation tab, close it and return to the AWS Continuum console.
+     1. If GitHub requires organization approval, wait for an owner to approve the installation.
 
-1. Choose **Authorize with GitHub and create**.
+     1. If you opened the GitHub installation tab, close it and return to the AWS Continuum console.
 
-1. Complete authorization in the GitHub window.
+     1. Choose **Authorize with GitHub and create**.
 
-1. Return to the AWS Continuum console.
+     1. Complete authorization in the GitHub window.
 
-1. If the console still shows **Waiting for GitHub** after you authorize, choose **Cancel authorization**. Start authorization again.
+     1. Return to the AWS Continuum console.
+
+     1. If the console still shows **Waiting for GitHub** after you authorize, choose **Cancel authorization**. Start authorization again.
+   + **Access token**
+
+     1. For **Organization name**, enter the GitHub organization name as it appears in its URL.
+
+     1. For **GitHub access token**, enter the token.
+
+     1. If the GitHub app isn't installed in the organization, choose **Install GitHub app**. Install the app in the organization. The access token doesn't install the app.
+
+     1. If GitHub requires organization approval, wait for an owner to approve the installation.
+
+     1. Return to the AWS Continuum console.
+
+     1. Select **I confirm the GitHub app is installed in this account**.
+
+     1. Choose **Create integration**. If the console shows an error, see [Access token errors](#integrations-github-troubleshooting-token).
+
+If you don't plan to use the access token to create other integrations, we recommend that you delete it in GitHub. For more information, see [Deleting a personal access token](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#deleting-a-personal-access-token) in the GitHub documentation.
 
 After you create the integration, you can choose it when you create an environment. For more information, see [Next steps](#integrations-next-steps).
 
 ### Troubleshooting GitHub integrations
 <a name="integrations-github-troubleshooting"></a>
+
+#### Access token errors
+<a name="integrations-github-troubleshooting-token"></a>
+
+If AWS Continuum can't create an integration with an access token, the console shows one of the following errors. AWS Continuum doesn't create the integration, so correct the problem and choose **Create integration** again.
++ **GitHub app installation not found**: The GitHub app isn't installed in the organization, or an owner hasn't approved the installation. Choose **Install GitHub app**, install the app, and then create the integration again.
++ **The access token cannot read the organization's installations**: An organization owner didn't create the token, or the token lacks read access to the **Administration** organization permission. If the organization enforces SAML single sign-on, the token also needs to be authorized for the organization. Create a new token with the settings described earlier in this section.
++ **Could not connect to GitHub**: The token isn't valid, or it has expired. Check that the token's resource owner is the organization and that the app is installed in it. Correct the token and create the integration again.
++ **The organization's IP allow list blocked the request**: Ask an organization owner to allow the AWS Continuum GitHub app in the IP allow list of the organization. For more information, see [AWS Continuum IP addresses](#integrations-ip-addresses).
 
 #### Incorrect GitHub account
 <a name="integrations-github-troubleshooting-account"></a>

@@ -2,6 +2,8 @@
 
 # Pricing and billing for penetration testing
 
+Continuum for penetration testing and penetration testing in AWS Security Agent are the same AWS service. They share one free trial, whether you run penetration tests through AWS Continuum or AWS Security Agent.
+
 With Continuum for penetration testing, you pay for the task hours that each run uses. Task hours measure the time that AWS Continuum spends reasoning and acting, not the time that you wait for a run to finish. Penetration testing costs $50 for each task hour.
 
 AWS Continuum bills penetration testing, including threat modeling, for each second of task time. It converts the total to hours on your bill, so you pay for partial hours. You also pay for the other AWS resources that you use, such as the resources that host the application that you test. Eligible AWS discounts and credits might apply to AWS Continuum charges. For current rates and worked examples, see [AWS Continuum pricing](https://aws.amazon.com/continuum/pricing/) on the AWS website.
@@ -23,7 +25,9 @@ If you stop a run before it finishes, you pay for the task hours that accrued un
 With the free trial, you can evaluate penetration testing before you commit to paid usage. New customers get a 2-month free trial that starts with their first penetration test run.
 
 **Important**  
-Each trial month includes up to 400 task hours. Standard pricing applies to usage beyond that limit and after the trial ends, so you incur charges after you exceed the free allotment.
+The free trial applies to your payer account, the account that pays your AWS bill. All accounts that the payer account pays for share one free trial. The trial starts when any of these accounts starts its first penetration test run, and it ends on the same date for all of them.  
+Each trial month includes up to 400 task hours, shared by all accounts under the payer account. Standard pricing applies to usage beyond that limit and after the trial ends, so you incur charges after you exceed the free allotment.  
+Continuum for penetration testing and penetration testing in AWS Security Agent are the same service, so they share one free trial. Runs that you start through AWS Continuum or AWS Security Agent count toward the same task hours. If you already ran a penetration test in AWS Security Agent, your free trial started with that run.
 
 You aren't charged for the first three revalidations of each finding. Additional revalidations are charged by task hours. For more information about revalidating findings, see [Revalidating penetration test findings](pt-revalidating-findings.md).
 

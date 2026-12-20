@@ -16,6 +16,7 @@ You can also set up and use AWS Continuum for code vulnerabilities from a coding
 + [Adding AWS context](cv-adding-context.md)
 + [Connecting an Amazon EKS cluster to AWS Continuum](cv-onboard-eks-cluster.md)
 + [Triggering a scan](cv-triggering-scan.md)
++ [Submitting custom findings](cv-submitting-findings.md)
 + [Controlling which findings AWS Continuum pursues](cv-focus-mode-issue-budget.md)
 + [Viewing discovered issues](cv-viewing-issues.md)
 + [Viewing generated patches](cv-viewing-patches.md)

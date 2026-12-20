@@ -2,7 +2,9 @@
 
 # Comparing Continuum for penetration testing and AWS Security Agent
 
-You can run Continuum for penetration testing from either the AWS Continuum console or the AWS Security Agent console. It's the same penetration testing capability in both. Each console keeps its own data, so manage a given application's penetration tests and findings in one console.
+Continuum for penetration testing and penetration testing in AWS Security Agent are the same AWS service. You can use it through AWS Continuum or AWS Security Agent. Both share one free trial. For more information, see [Pricing and billing for penetration testing](pt-pricing.md).
+
+AWS Continuum and AWS Security Agent keep separate data, so manage a given application's penetration tests and findings in one of them.
 
 Some features are currently available in only one console. Use the following tables to choose the console that fits your needs. If a feature that you need isn't yet available in the AWS Continuum console, you can use it in the AWS Security Agent console. For more information about AWS Security Agent, see the [AWS Security Agent User Guide](https://docs.aws.amazon.com/securityagent/latest/userguide/what-is.html).
 
