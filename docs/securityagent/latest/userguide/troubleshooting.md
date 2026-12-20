@@ -51,6 +51,7 @@ If the penetration test agent is unable to make calls to the configured target U
 + If your endpoint makes calls to domains outside the configured target URL, verify the additional domains are added as **Accessible URLs** in your penetration test configuration
 + If your application serves traffic on a non-standard port, include the port in the target URL (for example, `https://example.com:8443`)
 + If you have a WAF configured, check that you WAF is not blocking penetration test traffic. You can allowlist penetration test traffic by `User-Agent` header, which will be set to `securityagent` by default
++ AWS Security Agent doesn’t currently support WebSocket connections (`ws://` or `wss://`)
 
 ## Endpoint validation failed during a penetration test
 <a name="_endpoint_validation_failed_during_a_penetration_test"></a>

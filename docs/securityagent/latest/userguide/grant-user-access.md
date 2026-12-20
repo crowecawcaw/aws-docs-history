@@ -29,6 +29,11 @@ If you configured your Agent Space with IAM Identity Center, you can assign indi
 
 1. Confirm the user assignments.
 
+**Note**  
+To create new users from the AWS Security Agent console, use the account that manages your IAM Identity Center users. For an organization instance, this is the AWS Organizations management account or the delegated administrator account.  
+If you try to create a user from another member account, you receive an access denied error. For information about registering a delegated administrator, see [Register a member account](https://docs.aws.amazon.com/singlesignon/latest/userguide/delegated-admin-how-to-register.html) in the *IAM Identity Center User Guide*.  
+If you use an external identity provider, create users in that provider.
+
 **Tip**  
 Users assigned to the Agent Space can access the web application by logging in through IAM Identity Center with their SSO credentials.
 

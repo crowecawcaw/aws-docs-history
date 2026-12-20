@@ -455,7 +455,7 @@ After you create the penetration test, you can request an estimate of the billab
 
 Estimates are available only for penetration tests that use the **Web application** test scope. For more information, see [Choose a test scope](#choose-a-test-scope). The number of estimates that your account can request each month is limited.
 
-When you request an estimate, AWS Security Agent runs a short preliminary analysis of your application’s scope, without starting a penetration test. It then draws on expertise from past penetration tests to estimate the task hours that your penetration test is likely to need. The estimate shows the number of task hours that most similar applications finish within. When a few applications take noticeably longer, the estimate also shows the higher range that those applications require, for example: *Most similar applications finish within 19 task hours, and a few take up to 28 task hours.* 
+When you request an estimate, AWS Security Agent runs a short preliminary analysis of your application’s scope, without starting a penetration test. It then draws on expertise from past penetration tests in your account to estimate the task hours that your penetration test is likely to need. The estimate shows the number of task hours based on signals we receive from your application, including number of endpoints, credentials, and learning resources. When a few applications take noticeably longer, the estimate also shows the higher range that those applications require. More complex applications will return a higher task hour range.
 
 If you haven’t changed the penetration test’s configuration since its recent runs, AWS Security Agent can base the estimate on the task hours that those runs used, instead of running an analysis.
 

@@ -21,6 +21,17 @@ The following table describes which capabilities AWS Security Agent bills for.
 
 AWS Security Agent bills penetration testing, including continuous pentest runs, and threat modeling for each second of task time. It converts the total to hours on your bill, so you pay for partial hours. You still pay for the other AWS resources you use, such as hosting the application you test. For more information, see [Run penetration tests from your CI/CD pipeline](cicd-pentest.md).
 
+## Free trial
+<a name="_free_trial"></a>
+
+Penetration testing in AWS Security Agent and Continuum for penetration testing are the same AWS service. They share one free trial, whether you run penetration tests through AWS Security Agent or AWS Continuum.
+
+New customers get a 2-month free trial that starts with their first penetration test run in AWS Security Agent or AWS Continuum. The free trial applies to your payer account, the account that pays your AWS bill. All accounts that the payer account pays for share one free trial, and it ends on the same date for all of them.
+
+Each trial month includes up to 400 task hours. Runs that you start through AWS Security Agent or AWS Continuum, from any account under the payer account, count toward the same 400 task hours. Standard pricing applies to usage beyond that limit and after the trial ends.
+
+For more information, see [Pricing and billing for penetration testing](https://docs.aws.amazon.com/continuum/latest/userguide/pt-pricing.html) in the *AWS Continuum User Guide*.
+
 ## What counts as a task hour
 <a name="_what_counts_as_a_task_hour"></a>
 
