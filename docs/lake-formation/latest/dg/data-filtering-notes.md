@@ -49,6 +49,7 @@ Keep in mind the following notes and restrictions for row-level and cell-level f
 + There is no limit to the number of data filters that can be defined on a table, but there is a limit of 100 data filter for a single principal on a table.
 + To apply a data filter with a row filter expression, you must have `SELECT` with the grant option on all table columns. This restriction doesn't apply to administrators in external accounts when the grant was made to the external account.
 + If a principal is a member of a group and both the principal and the group are granted permissions on a subset of rows, the principal's effective row permissions are the union of the principal's permissions and the group's permissions.
++ For a principal with the `INSERT`, `DELETE`, or `ALL` permission on a table, row filtering has no effect. This applies to row filters in data filters and to row-level security (RLS) policies. For more information about RLS policies, see [Row-level security policies in AWS Lake Formation](rls-policies.md).
 + The following column names are restricted in a table for row-level and cell-level filtering:
   + ctid
   + oid

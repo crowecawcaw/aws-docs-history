@@ -4,6 +4,9 @@
 
 You don't need to migrate your existing Lake Formation permissions. After you enable enhanced trusted identity propagation, grants to Identity Store user and group IDs continue to apply, and you can add grants to user names and group names. Both kinds of permissions coexist and continue to work.
 
+**Important**  
+To avoid interrupting access, verify per-user access before you remove grants from carrier roles.
+
 **To move to enhanced trusted identity propagation**
 
 1. Enable enhanced trusted identity propagation in IAM Identity Center. For more information, see [Using enhanced trusted identity propagation with IAM Identity Center](tip-enhanced-identity-center.md).
@@ -18,6 +21,3 @@ Your existing Lake Formation connection with IAM Identity Center and your grants
 
 **Note**  
 When you move from legacy to enhanced trusted identity propagation, Lake Formation uses only grants to users and groups by default, and ignores carrier role grants. For more information, see [Using only user and group permissions](tip-idp-settings.md#tip-idp-settings-union).
-
-**Important**  
-To avoid interrupting access, verify per-user access before you remove grants from carrier roles.

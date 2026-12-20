@@ -59,6 +59,7 @@ How RLS interacts with a principal's existing permissions on the table:
 + **SELECT permission, no RLS policy attached** – The principal sees all rows, limited to the columns their Lake Formation `SELECT` permission grants.
 + **SELECT permission, RLS policy attached** – The principal sees all columns they are granted, with rows restricted to those matching the filter.
 + **ALL or SUPER\_USER permission** – The principal sees the full table. RLS scopes down `SELECT`, so a broader `ALL` or `SUPER_USER` grant is not affected by an RLS attachment.
++ **INSERT or DELETE permission** – The principal sees all rows. RLS policies, including the default policy, have no effect on a principal with `INSERT` or `DELETE` on the table.
 + **No permission on the table** – The principal has no access. An RLS attachment alone does not grant `SELECT`.
 
 To let a principal see all rows on a table that has RLS in effect, either grant `ALL` on the table or attach an RLS policy whose filter matches every row.

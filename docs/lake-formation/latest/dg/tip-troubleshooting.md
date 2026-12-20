@@ -35,7 +35,7 @@ A grant to the carrier role, a grant to the `IAM_ALLOWED_PRINCIPALS` group, or a
 ## Not a supported datalake principal identifier format
 <a name="tip-trouble-unsupported-format"></a>
 
-The principal is misspelled. Use the `user:` or `group:` prefix, or the exact value `IdpUsers`. For more information, see [Specifying principals in Lake Formation](tip-principals.md).
+The principal is misspelled. Use the `user:`, `group:`, or `workload:` prefix, or the exact value `IdpUsers`. For more information, see [Specifying principals in Lake Formation](tip-principals.md).
 
 ## Unsupported condition expression
 <a name="tip-trouble-unsupported-condition"></a>

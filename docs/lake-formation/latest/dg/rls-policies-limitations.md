@@ -46,6 +46,8 @@ Only IAM principal attributes are supported for attribute-based access control (
 **Operation limitations**  
 RLS policies apply to `SELECT` operations only. They filter the rows a principal can read and do not filter or authorize write operations. Write operations such as `INSERT`, `UPDATE`, and `DELETE` are governed by the principal's separate Lake Formation table permissions and are not restricted by an RLS policy.
 
+If a principal has the `INSERT`, `DELETE`, or `ALL` permission on a table, RLS policies have no effect on that principal's reads from the table. This includes the table's default policy. The principal can read all rows, even when it also has a `SELECT` permission and an RLS policy attached. To restrict the rows that a principal can read, don't grant it `INSERT`, `DELETE`, or `ALL` on the table.
+
 **Interaction with data cell filters**  
 RLS policies and data cell filters (DCF) can apply to the same table at the same time. When a principal is subject to both a DCF row filter and an RLS policy, Lake Formation combines the two row filters using union (OR) semantics: the principal sees every row that matches either filter. Because the filters are additive, using both together can only expand the rows a principal sees.
 

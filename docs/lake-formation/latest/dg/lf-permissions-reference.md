@@ -271,7 +271,26 @@ Example:
 --principal DataLakePrincipalIdentifier=arn:aws:organizations::111122223333:ou/o-abcdefghijkl/ou-ab00-cdefghij
 ```
 
-**Principal is an IAM Identity Center identity user or group**  
+**Principal is a trusted identity propagation user, group, or workload**  
+User:  
+
+```
+--principal DataLakePrincipalIdentifier=user:{{<subject>}}
+```
+Group:  
+
+```
+--principal DataLakePrincipalIdentifier=group:{{<group-name>}}
+```
+Workload:  
+
+```
+--principal DataLakePrincipalIdentifier=workload:{{<subject>}}
+```
+For more information, see [Specifying principals in Lake Formation](tip-principals.md).
+
+**Principal is an IAM Identity Center identity user or group (legacy)**  
+Use these Identity Store UUID formats only with legacy trusted identity propagation.  
 Example:User  
 
 ```
@@ -282,7 +301,7 @@ Example:Group:
 ```
 --principal DataLakePrincipalIdentifier=arn:aws:identitystore:::group/{{<GroupID>}}
 ```
-For trusted identity propagation principal formats, including IdP `user:` and `group:` subjects, see [Specifying principals in Lake Formation](tip-principals.md). For an overview, see [Granting permissions to users and groups](identity-center-integration.md).
+For all trusted identity propagation principal formats, see [Specifying principals in Lake Formation](tip-principals.md). For an overview, see [Granting permissions to users and groups](identity-center-integration.md).
 
 **Principal is an IAM group - `IAMAllowedPrincipals`**  
 Lake Formation sets `Super` permission on all databases and tables in the Data Catalog to a group called `IAMAllowedPrincipals` by default. If this group permission exists on a database or a table, all principals in your account will have access to the resource through the IAM principal policies for AWS Glue. It provides backward compatibility when you start using Lake Formation permissions to secure the Data Catalog resources that were earlier protected by IAM policies for AWS Glue.  

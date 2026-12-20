@@ -8,12 +8,14 @@ You can grant Lake Formation permissions to the following principals:
 + An individual user, by subject
 + A group
 + All users whose attributes match a condition, such as `department=finance`
++ An agent or workload that has an IAM agent and workload identity, by subject
 
 You can also filter the rows that each user sees based on the user's attributes.
 
 **Topics**
 + [Prerequisites](#tip-prerequisites-iam-federation)
 + [Granting permissions to users and groups](#tip-setup-iam-federation-grant)
++ [Granting permissions to agents and workloads](#tip-grant-workload)
 + [Granting permissions based on user attributes](#tip-abac-idp-attributes)
 + [Filtering rows based on user attributes](#tip-rls-idp-attributes)
 
@@ -57,6 +59,20 @@ aws lakeformation grant-permissions \
 ```
 
 For all principal formats, see [Specifying principals in Lake Formation](tip-principals.md).
+
+## Granting permissions to agents and workloads
+<a name="tip-grant-workload"></a>
+
+Before you grant permissions to an agent or workload, set up agent and workload identity in IAM. For more information, see [Agent and workload identity](https://docs.aws.amazon.com/IAM/latest/UserGuide/agent-workload-identity.html) in the *IAM User Guide*.
+
+To grant permissions to an agent or workload, set `DataLakePrincipalIdentifier` to `workload:{{subject}}`. The following example grants `SELECT` on all tables in the `retail` database to an agent.
+
+```bash
+aws lakeformation grant-permissions \
+--principal '{"DataLakePrincipalIdentifier": "workload:{{spiffe://corp.example.com/retail/payments/order-agent}}"}' \
+--permissions "SELECT" \
+--resource '{"Table": {"DatabaseName": "{{retail}}", "TableWildcard": {}}}'
+```
 
 ## Granting permissions based on user attributes
 <a name="tip-abac-idp-attributes"></a>

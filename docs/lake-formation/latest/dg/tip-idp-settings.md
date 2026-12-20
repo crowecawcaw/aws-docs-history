@@ -2,7 +2,7 @@
 
 # Configuring data lake settings for trusted identity propagation
 
-The following account-level settings control how Lake Formation authorizes requests that carry a user's identity. You configure them in the `IdpSettings` of your data lake settings, with the Lake Formation console or the `PutDataLakeSettings` operation. The settings apply to all grants to `user:`, `group:`, and `IdpUsers` principals in the account.
+The following account-level settings control how Lake Formation authorizes requests that carry a user's identity. You configure them in the `IdpSettings` of your data lake settings, with the Lake Formation console or the `PutDataLakeSettings` operation. The settings apply to all grants to `user:`, `group:`, `workload:`, and `IdpUsers` principals in the account.
 + **Cross-account access** (`Scope`) – The AWS accounts, organizations, and organizational units (OUs) whose users can access the resources and grants in your account.
 + **Carrier role permissions** (`UseIAMRoleGrants`) – Whether Lake Formation combines the carrier role's permissions with the permissions granted to the user and the user's groups.
 
@@ -14,7 +14,7 @@ The following account-level settings control how Lake Formation authorizes reque
 
 By default, Lake Formation accepts a request that carries a user's identity only when the carrier role is in the account that owns the Data Catalog. To allow users whose carrier role is in another account, add the account ID, the organization ARN, or the OU ARN to `Scope`. When you change `Scope`, Lake Formation creates or updates an AWS Resource Access Manager (AWS RAM) resource share with the accounts that you list.
 
-Users from the accounts in `Scope` receive only the permissions that you grant to their `user:`, `group:`, or `IdpUsers` principals in your account.
+Users from the accounts in `Scope` receive only the permissions that you grant to their `user:`, `group:`, `workload:`, or `IdpUsers` principals in your account.
 
 ------
 #### [ AWS Management Console ]

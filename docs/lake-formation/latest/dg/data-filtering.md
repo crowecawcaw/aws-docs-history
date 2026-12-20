@@ -22,6 +22,8 @@ Continuing the example of the persons table, you can create a *data filter* at t
 
 Filters apply only to read operations. Therefore, you can grant only the `SELECT` Lake Formation permission with filters.
 
+Column-level, row-level, and cell-level security take effect only when `SELECT` is the only data access permission that a principal has on a table.
+
 **Cell-level security on nested columns**  
 Lake Formation allows you to define and apply data filters with cell-level security on nested columns. However, the integrated analytical engines such as Amazon Athena, Amazon EMR, and Amazon Redshift Spectrum support executing queries against Lake Formation managed nested tables with row and column-level security. 
 

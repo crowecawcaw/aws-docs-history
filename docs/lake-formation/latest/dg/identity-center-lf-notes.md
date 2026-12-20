@@ -8,11 +8,10 @@ The following considerations and limitations apply when you grant permissions to
 The following apply to enhanced trusted identity propagation.
 + Lake Formation combines a user's permissions with the carrier role's permissions. If a carrier role has a Lake Formation grant, every user who uses that role receives that grant. For more information, see [How Lake Formation combines user and carrier role permissions](tip-how-it-works.md#tip-grant-union).
 + By default, Lake Formation accepts requests that carry a user's identity only when the carrier role is in the account that owns the Data Catalog. To allow other accounts, see [Allowing access from other accounts](tip-idp-settings.md#tip-idp-settings-cross-account).
-+ A `user:` or `group:` grant must match the identity in the session exactly. Lake Formation doesn't validate the subject or group name when you grant permissions.
-+ You can't designate `user:`, `group:`, or `IdpUsers` principals as data lake administrators.
++ A `user:`, `group:`, or `workload:` grant must match the identity in the session exactly. Lake Formation doesn't validate the subject or group name when you grant permissions.
++ You can't designate `user:`, `group:`, `workload:`, or `IdpUsers` principals as data lake administrators.
 + User attributes are available only for users who sign in through IAM federation. They aren't available for IAM Identity Center users.
 + Grants to `IdpUsers` with a condition don't support the grant option, and a grant on a table doesn't give `DESCRIBE` on its database.
-+ Workload identities aren't supported. Only human user identities are propagated.
 
 **Legacy trusted identity propagation**  
 The following apply to legacy trusted identity propagation.

@@ -37,6 +37,8 @@ Lake Formation matches a `user:` grant against the subject that the session carr
 
 Lake Formation doesn't validate the subject when you grant permissions. If the subject in a grant doesn't match the subject in the session exactly, the grant has no effect.
 
+Lake Formation matches a `workload:` grant in the same way, against the subject of the agent or workload identity that the role session carries. For more information, see [Agent and workload identity](https://docs.aws.amazon.com/IAM/latest/UserGuide/agent-workload-identity.html) in the *IAM User Guide*.
+
 ## How Lake Formation uses user attributes
 <a name="tip-transaction-context"></a>
 
@@ -58,7 +60,7 @@ Enhanced trusted identity propagation removes the setup that legacy trusted iden
 | --- | --- | --- | 
 | Sign-in methods | IAM federation (AssumeRoleWithSAML and AssumeRoleWithWebIdentity) and IAM Identity Center | IAM Identity Center only | 
 | Setup | IAM federation: no setup. IAM Identity Center: enable once in IAM Identity Center. | Connect Lake Formation with IAM Identity Center. | 
-| Principals in grants | User names and group names, such as user:mary\_major@example.com | Identity Store user and group IDs | 
+| Principals in grants | User names, group names, and agent and workload identities, such as user:mary\_major@example.com | Identity Store user and group IDs | 
 | User attributes in grants | IAM federation: supported. IAM Identity Center: not supported. | Not supported | 
 | CloudTrail logs | The user's subject, the IdP issuer, and the identity provider ARN, next to the carrier role | The Identity Store user ID and Identity Store ARN | 
 | Lake Formation console | Shows user names | Shows Identity Store IDs | 
