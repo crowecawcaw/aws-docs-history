@@ -20,13 +20,13 @@ Both languages expose the same objects. A C handle such as `aws_ivs_realtime_sta
 <a name="broadcast-linux-install"></a>
 
 Both C and Go use the same native SDK archive. Download the archive for your architecture:
-+ x86\_64: [Linux x86\_64 broadcast SDK archive](https://broadcast.live-video.net/1.49.0/aws-ivs-realtime-1.49.0-linux-amd64.tar.gz)
-+ arm64: [Linux arm64 broadcast SDK archive](https://broadcast.live-video.net/1.49.0/aws-ivs-realtime-1.49.0-linux-arm64.tar.gz)
++ x86\_64: [Linux x86\_64 broadcast SDK archive](https://broadcast.live-video.net/1.50.0/aws-ivs-realtime-1.50.0-linux-amd64.tar.gz)
++ arm64: [Linux arm64 broadcast SDK archive](https://broadcast.live-video.net/1.50.0/aws-ivs-realtime-1.50.0-linux-arm64.tar.gz)
 
 Each archive contains the library in `lib`, the headers in `include`, and a pkg-config file in `lib/pkgconfig`. The same folder holds `SHA256SUMS`, to check the download. The following shell commands download, verify, and extract the SDK archive into its own directory. Replace `VERSION` with the SDK version and `ARCH` with your architecture, `amd64` or `arm64`:
 
 ```shell
-VERSION=1.49.0
+VERSION=1.50.0
 ARCH=amd64   # or arm64
 curl -fsSLO "https://broadcast.live-video.net/$VERSION/aws-ivs-realtime-$VERSION-linux-$ARCH.tar.gz"
 curl -fsSL "https://broadcast.live-video.net/$VERSION/SHA256SUMS" | sha256sum --check --ignore-missing

@@ -4,6 +4,59 @@
 
 This document contains all Amazon IVS Real-Time Streaming release notes, latest first, organized by date of release.
 
+## December 17, 2026
+<a name="dec17-26-broadcast-web-rt"></a>
+
+### IVS Broadcast SDK: Web 1.43.0 (Real-Time Streaming)
+<a name="dec17-26-broadcast-web-rt-1430"></a>
+
+
+| Platform | Downloads and Changes | 
+| --- | --- | 
+| [Web Broadcast SDK 1.43.0](broadcast-web.md) | **Reference documentation:** [https://aws.github.io/amazon-ivs-web-broadcast/docs/sdk-reference](https://aws.github.io/amazon-ivs-web-broadcast/docs/sdk-reference)<br />+  Promoted `StageEvents.STAGE_SUBSCRIBER_COUNT_CHANGED` out of beta. It fires when the number of participants subscribed to at least one publisher in the stage changes. <br />+  Bug fixes and stability improvements.  | 
+
+## December 17, 2026
+<a name="dec17-26-broadcast-mobile-rt"></a>
+
+### Amazon IVS Broadcast SDK: Android 1.50.0, iOS 1.50.0 (Real-Time Streaming)
+<a name="dec17-26-broadcast-mobile-rt-1500"></a>
+
+
+| Platform | Downloads and Changes | 
+| --- | --- | 
+| [Android Broadcast SDK 1.50.0](broadcast-android.md) | **Reference documentation:** [https://aws.github.io/amazon-ivs-broadcast-docs/1.50.0/android/](https://aws.github.io/amazon-ivs-broadcast-docs/1.50.0/android/)<br />+  Promoted `StageRenderer.onSubscriberCountChanged` out of beta. The SDK invokes it when the number of subscribers to the stage changes. <br />+  Fixed an issue where `SubscribeConfiguration.initialGain` was sometimes not applied to a newly subscribed participant. <br />+  Fixed an issue where deleting a stage could report the `Disconnected` state twice, each time with a different error. <br />+  Fixed a rare crash when a participant's preview view is released at the same time as its image source. <br />+  Fixed a few small memory leaks.  | 
+| [iOS Broadcast SDK 1.50.0](broadcast-ios.md) | **Download for real-time streaming: ** [https://broadcast.live-video.net/1.50.0/AmazonIVSBroadcast-Stages.xcframework.zip](https://broadcast.live-video.net/1.50.0/AmazonIVSBroadcast-Stages.xcframework.zip)<br />**Reference documentation:** [https://aws.github.io/amazon-ivs-broadcast-docs/1.50.0/ios/](https://aws.github.io/amazon-ivs-broadcast-docs/1.50.0/ios/)<br />+  Promoted `IVSStageRenderer` `stage:didChangeSubscriberCount:` out of beta. The SDK now invokes it when the number of subscribers to the stage changes. <br />+  Fixed a bug where camera video did not follow device rotation in apps built with Xcode 27. <br />+  Fixed an issue where `IVSSubscribeConfiguration.initialGain` was sometimes not applied to a newly subscribed participant. <br />+  Fixed an issue where deleting a stage could report the `Disconnected` state twice, each time with a different error. <br />+  Fixed a few small memory leaks.  | 
+
+#### Broadcast SDK Size: Android
+<a name="broadcast-1500-rt-sdk-size-android"></a>
+
+
+| Architecture | Compressed Size | Uncompressed Size | 
+| --- | --- | --- | 
+| arm64-v8a | 6.264 MB | 15.242 MB | 
+| armeabi-v7a | 5.414 MB | 10.526 MB | 
+| x86\_64 | 6.378 MB | 15.845 MB | 
+| x86 | 6.672 MB | 16.539 MB | 
+
+#### Broadcast SDK Size: iOS
+<a name="broadcast-1500-rt-sdk-size-ios"></a>
+
+
+| Architecture | Compressed Size | Uncompressed Size | 
+| --- | --- | --- | 
+| arm64 | 4.223 MB | 8.599 MB | 
+
+## December 17, 2026
+<a name="dec17-26-broadcast-linux-rt"></a>
+
+### Amazon IVS Broadcast SDK: Linux 1.50.0 (Real-Time Streaming)
+<a name="dec17-26-broadcast-linux-rt-1500"></a>
+
+
+| Platform | Downloads and Changes | 
+| --- | --- | 
+| [Linux Broadcast SDK 1.50.0](broadcast-linux.md) | **Reference Documentation:** [https://aws.github.io/amazon-ivs-broadcast-docs/1.50.0/linux/c](https://aws.github.io/amazon-ivs-broadcast-docs/1.50.0/linux/c)<br />+  Fixed a Go crash ("invalid pointer found on stack") when calling `LocalSubtitleSource.SendCue` with a callback. <br />+  Added the `AWS_IVS_REALTIME_VERSION_PRERELEASE` macro to `aws_ivs_realtime.h`. It holds the prerelease tag, such as `-rc.1`, or `""` for a release. <br />+  Fixed a few small memory leaks.  | 
+
 ## December 10, 2026
 <a name="dec10-26-metrics-rt"></a>
 
@@ -97,10 +150,10 @@ Added four Amazon CloudWatch metrics in the `AWS/IVSRealTime` namespace: `TimeTo
 | arm64 | 1.060 MB | 2.322 MB | 
 
 ## October 22, 2026
-<a name="oct22-26-connection-reuse-rt"></a>
+<a name="oct22-26-revoke-connection-token-rt"></a>
 
-### Connection Reuse Across Stages
-<a name="oct22-26-connection-reuse-rt-desc"></a>
+### Revoke connection tokens
+<a name="oct22-26-revoke-connection-token-rt-desc"></a>
 
 Added `RevokeConnectionToken` API to revoke the specified connection token so that it can no longer connect to a stage. This operation disconnects any participant currently connected with the revoked token. API changes are described in the [API Reference](doc-history.md#history-real-time-api-reference) table of the Document History.
 

@@ -9,7 +9,7 @@ The SDK is one shared library, `libaws-ivs-realtime.so`, with a C API declared i
 + Subscribe to audio from other participants in the stage, mixed or for each participant
 + Publish audio to other participants in the stage
 
-**Latest version of Linux broadcast SDK:** 1.49.0 ([Release Notes](release-notes.md))
+**Latest version of Linux broadcast SDK:** 1.50.0 ([Release Notes](release-notes.md))
 
 **Reference documentation:** For information on the methods available in the IVS Linux Broadcast SDK, see the reference documentation for [C](https://aws.github.io/amazon-ivs-broadcast-docs/latest/linux/c/index.html) and [Go](https://pkg.go.dev/github.com/aws/amazon-ivs-client-go/realtime).
 
