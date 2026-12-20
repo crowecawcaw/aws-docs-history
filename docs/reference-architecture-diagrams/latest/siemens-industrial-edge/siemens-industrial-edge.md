@@ -22,7 +22,7 @@ The following steps describe the architecture:
 
 1. Use AWS IoT SiteWise Monitor, AWS IoT TwinMaker, or [Amazon Managed Grafana](https://docs.aws.amazon.com/grafana/latest/userguide/) to visualize collected industrial data.
 
-1. Use [Athena](https://docs.aws.amazon.com/athena/latest/ug/) to query cold IoT data from [Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/) for analytics with Grafana, [Quick](https://docs.aws.amazon.com/quicksight/latest/user/welcome.html), or Mendix apps.
+1. Use [Athena](https://docs.aws.amazon.com/athena/latest/ug/) to query cold IoT data from [Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/) for analytics with Grafana, [Quick](https://docs.aws.amazon.com/quick/latest/userguide/), or Mendix apps.
 
 1. Use AWS AI and ML services with data from Amazon S3 to train ML models. Combine with the Siemens AI SDK to package and deploy models back to the edge.
 
