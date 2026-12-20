@@ -76,7 +76,7 @@ You can change the network behavior by changing parameters such as upload/downlo
 ## Mocking location
 <a name="how-to-use-location-mocking"></a>
 
-You can mock a location on the device by providing the latitude and longitude of your desired location. This does not physically get a device in that region but when an app queries the OS for its location, the device returns the location you entered. If your app uses multiple data points such as Wi-Fi, cellular signal, and other methods rather than just querying the OS for location then this feature will most likely not work for your app. Click the **Set location** button in the left-side menu. This opens up a right hand side overlay where you can input the latitude and longitude of your desired location. 
+You can mock a location on both physical and virtual devices by providing the latitude and longitude of your desired location. This does not physically get a device in that region but when an app queries the OS for its location, the device returns the location you entered. If your app uses multiple data points such as Wi-Fi, cellular signal, and other methods rather than just querying the OS for location then this feature will most likely not work for your app. Click the **Set location** button in the left-side menu. This opens up a right hand side overlay where you can input the latitude and longitude of your desired location. 
 
 ![Mock location](https://docs.aws.amazon.com/devicefarm/latest/developerguide/images/mock_location.gif)
 

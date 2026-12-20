@@ -6,7 +6,7 @@ During a remote access session, you can control the device from your own compute
 
 With Device Connect, you install apps, run shell commands, copy files, and forward ports, as you do with a device that is connected locally through USB. For example, you can install a new app build with `adb install`. Then you can run the app's Espresso tests with `adb shell am instrument`.
 
-Device Connect works with public devices that run Android 9 or later. For now, Device Connect supports only public devices that use the metered, pay-as-you-go billing method. For more information, see [Supported platforms and features](device-connect-support.md).
+Device Connect works with public physical and virtual devices that run Android 9 or later. For now, Device Connect supports only public devices that use the metered, pay-as-you-go billing method. For more information, see [Supported platforms and features](device-connect-support.md).
 
 Device Connect doesn't support some features of a local adb server. For the list, see [Unsupported features](device-connect-support.md#device-connect-unsupported).
 

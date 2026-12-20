@@ -34,6 +34,7 @@ You can use the Device Farm console, AWS CLI, or API to create a device pool.
       + To include devices by their form factor (tablet or phone), choose **Form Factor**.
       + To include devices by their availability status based on load, choose **Availability**.
       + To include only public or private devices, choose **Fleet Type**.
+      + To include only virtual devices or only physical devices, choose **Device Type**. A device pool can't contain both virtual and physical devices. For more information, see [Testing on virtual devices in Device Farm](virtual-devices.md).
       + To include devices by their operating system, choose **Platform**.
       + Some devices have an additional label tag or description about the device. You can find devices based on their label contents by choosing **Instance labels**.
       + To include devices by their operating system version, choose **OS Version**.

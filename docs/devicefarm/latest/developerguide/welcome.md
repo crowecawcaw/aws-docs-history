@@ -2,7 +2,7 @@
 
 # What is AWS Device Farm?
 
-Device Farm is an app testing service that you can use to test and interact with your Android, iOS, and web apps on real, physical phones and tablets that are hosted by Amazon Web Services (AWS).
+Device Farm is an app testing service that you can use to test and interact with your Android, iOS, and web apps on real, physical phones and tablets, and on [Android emulators and iOS simulators](virtual-devices.md) that Amazon Web Services (AWS) hosts.
 
 There are two main ways to use Device Farm:
 + Remotely access a device from your local computer, either interactively in your web browser or automatically testing it using Appium from a local client. For Android devices, you can also use your local Android Debug Bridge (adb) tools.
@@ -57,7 +57,7 @@ Contains information about a run, which is a request for Device Farm to test a s
 A specific build of your app, with a specific set of tests, to be run on a specific set of devices. A run produces a report of the results. A run contains one or more jobs. For more information, see [Runs](test-runs.md).
 
 **session**  
-A real-time interaction with an actual, physical device through your web browser. For more information, see [Sessions](sessions.md).
+A real-time interaction with a physical or virtual device through your web browser. For more information, see [Sessions](sessions.md).
 
 **suite**  
 The hierarchical organization of tests in a test package. A suite contains one or more tests.

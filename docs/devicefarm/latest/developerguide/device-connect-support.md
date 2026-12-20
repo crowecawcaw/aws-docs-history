@@ -36,7 +36,7 @@ The following table lists the adb and device versions that Device Connect suppor
 | Component | Supported versions | Notes | 
 | --- | --- | --- | 
 | adb on your computer | Android Debug Bridge version 1.0.41, from Android SDK Platform-Tools 29.0.0 or later | `adb version` prints the version. | 
-| Device | Public devices with Android 9 or later | At this time, Device Connect works only with metered public devices. It doesn't work with private devices or unmetered public slots. It doesn't support iOS devices. | 
+| Device | Public physical and virtual devices with Android 9 or later | At this time, Device Connect works only with metered public devices. It doesn't work with private devices or unmetered public slots. It doesn't support iOS devices. | 
 
 Your adb must be version 1.0.41. An adb with another version can't connect through the bridge, so every command fails. In Android Studio, update **Android SDK Platform-Tools** in the SDK Manager. To check every adb on your computer, run `devicefarm-connect doctor` with `--session-arn`. For more information, see [`adb server version doesn't match this client`](device-connect-troubleshooting.md#device-connect-troubleshooting-adb-version).
 
