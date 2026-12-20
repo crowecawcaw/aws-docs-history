@@ -28,6 +28,8 @@ Therefore, you must plan the profile fields carefully:
 
   You won't be able to add or delete output groups, outputs, or streams. Therefore, for example, make sure that you create all the audio encodes that you need in a specific output. For example, if you know that you will sometimes need two audio encodes and sometimes three audio encodes, you must create two profiles.
 
+In Conductor Live version 3.28.3 and later, you can choose the **Perceptual** filter or the **Auto** filter for the noise reducer in a video stream. For information about when to use each filter, see [Noise reduction](https://docs.aws.amazon.com/elemental-live/latest/ug/vq-noise-reduction.html) in the *AWS Elemental Live User Guide*.
+
 ## Create the profile
 <a name="crud-profile-create"></a>
 

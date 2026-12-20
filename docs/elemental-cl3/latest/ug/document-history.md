@@ -10,6 +10,7 @@ The following table describes the documentation for this release of AWS Elementa
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [Noise reducer filters](creating-a-profile-from-scratch.md#crud-profile-create-design) | In Conductor Live version 3.28.3 and later, you can use the **Perceptual** filter or the **Auto** filter for the noise reducer in a profile, to improve video quality. | December 17, 2026 | 
 | [Section on planning resiliency](cl3-resiliency.md) | The guide now includes information about planning for resiliency in a cluster. The information node redundancy for AWS Elemental Conductor Live, AWS Elemental Liveand AWS Elemental Statmux nodes, and resiliency features available in AWS Elemental Statmux. | April 12, 2022 | 
 | [Section on designing a cluster](container-cluster-design.md) | The guide now includes information about designing a AWS Elemental Conductor Live cluster so that it contains sufficient nodes to handle your encoding and statmuxing requirements.  | April 12, 2022 | 
 | [Passing through programs](mpts-passthrough-program.md) | The guide now includes information about including third-party programs in an Elemental Statmux MPTS. This program passthrough feature was introduced in version AWS Elemental Statmux 2.23.4 (Conductor Live version 3.23.4). | April 12, 2022 | 
