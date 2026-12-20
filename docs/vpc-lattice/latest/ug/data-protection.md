@@ -57,7 +57,7 @@ The following example shows the encryption context in the output of an operation
 
 ```json
 "encryptionContextEquals": {
-    "aws:acm:arn": "arn:aws:acm:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+    "aws:acm:arn": "arn:aws:acm:us-west-2:111122223333:certificate/1234abcd-12ab-34cd-56ef-1234567890ab",
     "aws:vpc-lattice:arn": "arn:aws:vpc-lattice:us-west-2:111122223333:service/svc-0b23c1234567890ab"
 }
 ```
@@ -113,7 +113,7 @@ The following is an example event record in the CloudTrail event history for the
         ],
         "constraints": {
             "encryptionContextEquals": {
-                "aws:acm:arn": "arn:aws:acm:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+                "aws:acm:arn": "arn:aws:acm:us-west-2:111122223333:certificate/1234abcd-12ab-34cd-56ef-1234567890ab",
                 "aws:vpc-lattice:arn": "arn:aws:vpc-lattice:us-west-2:111122223333:service/svc-0b23c1234567890ab"
             }
         },
@@ -169,7 +169,7 @@ The following is example output.
             "CreationDate": "2023-02-06T23:30:50Z", 
             "Constraints": {
                 "encryptionContextEquals": {
-                  "aws:acm:arn": "arn:aws:acm:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+                  "aws:acm:arn": "arn:aws:acm:us-west-2:111122223333:certificate/1234abcd-12ab-34cd-56ef-1234567890ab",
                   "aws:vpc-lattice:arn": "arn:aws:vpc-lattice:us-west-2:111122223333:service/svc-0b23c1234567890ab"
                 }
             }
@@ -200,7 +200,7 @@ The following is an example event record in the CloudTrail event history for the
     "userAgent": "tlsconnectionmanager.amazonaws.com",
     "requestParameters": {
         "encryptionContext": {
-            "aws:acm:arn": "arn:aws:acm:us-west-2:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
+            "aws:acm:arn": "arn:aws:acm:us-west-2:111122223333:certificate/1234abcd-12ab-34cd-56ef-1234567890ab",
             "aws:vpc-lattice:arn": "arn:aws:vpc-lattice:us-west-2:111122223333:service/svc-0b23c1234567890ab"
         },
         "encryptionAlgorithm": "SYMMETRIC_DEFAULT"
