@@ -189,9 +189,9 @@ When you want to secure the policy for multiple devices, you can use `${iot:Thin
                   "Effect": "Allow",
                   "Action": [
                       "iot:DescribeJobExecution",
-                      "iot:GetPendingJobExecutions",
-                      "iot:StartNextPendingJobExecution",
-                      "iot:UpdateJobExecution"
+                      "iotjobsdata:GetPendingJobExecutions",
+                      "iotjobsdata:StartNextPendingJobExecution",
+                      "iotjobsdata:UpdateJobExecution"
                   ],
                   "Resource": [
                       "arn:aws:iot:{{us-west-2:123456789012}}:topic/$aws/things/{{uniqueThingName}}"
