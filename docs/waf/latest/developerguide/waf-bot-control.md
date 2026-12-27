@@ -47,7 +47,7 @@ For guidance on choosing the right protection level and configuring Bot Control 
 
 AWS WAF Bot Control now supports Web Bot Authentication (WBA) as a cryptographic verification method for bots and AI agents. WBA applies to your CloudFront distributions and Regional resources in the commercial AWS Regions. This feature enables legitimate AI crawlers and agents to prove their identity without requiring traditional challenge-response mechanisms.
 
-Version requirement: `AWSManagedRulesBotControlRuleSet` Version\_4.0 or later. (The static version must be explicitly selected.) For detailed label taxonomy and rule behavior, see: 
+Version requirement: `AWSManagedRulesBotControlRuleSet` Version\_4.0 or later for CloudFront distributions, and Version\_6.0 or later for Regional resources. (The static version must be explicitly selected.) For detailed label taxonomy and rule behavior, see: 
 + [AWS WAF Bot Control rule group](aws-managed-rule-groups-bot.md)
 + [Web request labeling in AWS WAF](waf-labels.md)
 + [AWS Managed Rules changelog](aws-managed-rule-groups-changelog.md)

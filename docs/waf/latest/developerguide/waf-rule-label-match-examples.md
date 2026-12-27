@@ -21,7 +21,7 @@ These JSON listings were created in the console by adding a rule to a protection
 ## Match against a local label
 <a name="waf-rule-label-match-examples-local-label"></a>
 
-The following JSON listing shows a label match statement for a label that's been added to the web request locally, in the same context as this rule.
+The following JSON listing shows a label match statement for a label that's been added to the web request locally, in the same context as this rule. Because the label is in the same protection pack (web ACL), you provide only the local label name and omit the prefix. AWS WAF adds the prefix for you.
 
 ```
 Rule: {

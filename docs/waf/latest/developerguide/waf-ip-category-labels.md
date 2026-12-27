@@ -16,7 +16,11 @@ You can't disable automatic IP category label generation, and the labels aren't 
 
 Most AWS WAF labels are added by a rule after the rule matches. IP category labels are different. AWS WAF adds them before rule evaluation, independently of any rule. Automatic label generation doesn't use web ACL capacity units (WCUs) and doesn't change how AWS WAF handles a request. A custom rule that you add to match or act on the labels uses the WCUs for that rule statement.
 
-This capability evolves the Anonymous IP list experience by making the network classification signal available without the managed rule group. The Anonymous IP list continues to provide AWS-managed blocking rules, while the automatic labels let you define custom handling or pass the classification to your application.
+This capability evolves the Anonymous IP list experience by making the network classification signal available without the managed rule group. If you want AWS managed blocking rules, you can continue using the Anonymous IP list. If you want custom handling or want to pass the classification to your application, you can use the automatic labels without the managed rule group.
+
+The automatic labels and the Anonymous IP list are separate classification experiences and don't guarantee matching results for an individual IP address. For example, an IP address that matches an Anonymous IP list rule might not receive an automatic IP category label.
+
+Automatic IP category labels are separate from Bot Control confidence levels. At the targeted protection level, Bot Control can use changes in IP category between token acquisition and use to add `awswaf:managed:aws:bot-control:token_provenance:ip_category_mismatch:{{<level>}}` labels. For more information, see [Bot Control labels](aws-managed-rule-groups-bot.md#aws-managed-rule-groups-bot-labels-rg).
 
 **Important**  
 An IP category label classifies the client IP address, not an individual request, session, or user. NAT gateways, carrier-grade NAT, shared networks, and proxy services can mix traffic from many users. For example, a `residential_proxy` label doesn't mean that every request from the IP address was proxied or that the current request is malicious.  
@@ -55,6 +59,8 @@ If AWS WAF doesn't identify a provider, it doesn't add a provider label.
 
 ## Using IP category labels
 <a name="waf-ip-category-labels-using"></a>
+
+IP category labels are request-time labels. They don't appear as configuration in your protection pack (web ACL), and AWS WAF doesn't provide the underlying list of classified IP addresses. To inspect the labels on requests, enable AWS WAF logging, review sampled requests or label metrics, or add a rule with the Count action that matches the `awswaf:clientip:network:` namespace.
 
 Use IP category labels with request context such as the URI path and request rate. For example, you can do the following:
 + Rate limit requests from residential proxy IP addresses on login, sign-up, or checkout paths.

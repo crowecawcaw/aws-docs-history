@@ -30,3 +30,6 @@ In the match string for the label match statement, you specify either a label or
   Example specifications: 
   + `testNS1:testNS2:`
   + `awswaf:managed:aws:managed-rule-set:testNS1:`
+
+**Note**  
+Use the fully qualified prefix form to match a label from a different context, such as another rule group, a managed rule group, or a different protection pack (web ACL). For a label that a rule adds in the same protection pack (web ACL) or the same rule group as your match statement, specify only the local label name (`Scope` `LABEL`) or the local namespace (`Scope` `NAMESPACE`). Omit the prefix. AWS WAF automatically uses the label match rule's own prefix. 

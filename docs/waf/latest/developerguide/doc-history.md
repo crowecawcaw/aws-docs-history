@@ -12,6 +12,10 @@ Service features are sometimes rolled out incrementally to the AWS Regions where
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [Updated AWS Managed Rules for AWS WAF](aws-managed-rule-groups-changelog.md) | Released static version 2.9 of the Windows operating system managed rule group. | December 23, 2026 | 
+| [Updated AWS Managed Rules for AWS WAF](https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-changelog.html) | Released static version 2.9 of the Windows operating system managed rule group. | December 23, 2026 | 
+| [Updated AWS Managed Rules for AWS WAF](aws-managed-rule-groups-changelog.md) | Released static version 3.4 of the POSIX operating system managed rule group. | December 21, 2026 | 
+| [Updated AWS Managed Rules for AWS WAF](https://docs.aws.amazon.com/waf/latest/developerguide/aws-managed-rule-groups-changelog.html) | Released static version 3.4 of the POSIX operating system managed rule group. | December 21, 2026 | 
 | [Updated AWS Managed Rules for AWS WAF](aws-managed-rule-groups-changelog.md) | Released static version 2.7 of the PHP application managed rule group. | December 17, 2026 | 
 | [Updated AWS Managed Rules for AWS WAF](aws-managed-rule-groups-changelog.md) | Released static version 2.6 of the SQL database managed rule group. | December 17, 2026 | 
 | [Updated AWS Managed Rules for AWS WAF](aws-managed-rule-groups-changelog.md) | Released static version 2.7 of the SQL database managed rule group. | December 17, 2026 | 
