@@ -47,7 +47,10 @@ To see a complete list of actions associated with the `cloudformation` service p
 
 The following shows an example of a permissions policy that grants permissions to view CloudFormation stacks.
 
-**Example 1: A sample policy that grants view stack permissions**    
+**Example 1: A sample policy that grants view stack permissions**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -66,9 +69,14 @@ The following shows an example of a permissions policy that grants permissions t
 }
 ```
 
+------
+
 Users who create or delete stacks need additional permissions based on their stack templates. For example, if your template describes an Amazon SQS queue, users must have permissions for both CloudFormation and Amazon SQS actions, as shown in the following sample policy.
 
-**Example 2: A sample policy that grants create and view stack actions and all Amazon SQS actions**    
+**Example 2: A sample policy that grants create and view stack actions and all Amazon SQS actions**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -89,6 +97,8 @@ Users who create or delete stacks need additional permissions based on their sta
     }]
 }
 ```
+
+------
 
 ### Console-specific actions for CloudFormation
 <a name="console-specific-actions"></a>
@@ -123,7 +133,10 @@ For a complete list of CloudFormation resource types and their ARNs, see [Resour
 
 You can specify actions for a specific stack, as shown in the following policy example. When you provide an ARN, replace the `{{placeholder text}}` with your resource-specific information. 
 
-**Example 1: A sample policy that denies the delete and update stack actions for the specified stack**    
+**Example 1: A sample policy that denies the delete and update stack actions for the specified stack**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -142,6 +155,8 @@ You can specify actions for a specific stack, as shown in the following policy e
 }
 ```
 
+------
+
 The policy above uses a wild card at the end of the stack name so that delete stack and update stack are denied on both the full stack ID (such as `arn:aws:cloudformation:{{region}}:{{account-id}}:stack/{{MyProductionStack}}/{{abc9dbf0-43c2-11e3-a6e8-50fa526be49c}}`) and the stack name (such as `{{MyProductionStack}}`).
 
 A stack alias is an alternate name for a stack. An alias isn't a separate resource and doesn't have its own ARN. CloudFormation resolves an alias to the ARN of its stack before it evaluates permissions, so authorization always applies to the resolved stack ARN and never to the alias name. This applies to the `cloudformation:SetAlias` and `cloudformation:RemoveAlias` actions, and to every operation that accepts an alias in place of a stack name.
@@ -152,7 +167,10 @@ For an example policy, see [Allow alias management for a specific stack](securit
 
 To allow `AWS::Serverless` transforms to create a change set, include the `arn:aws:cloudformation:{{region}}:aws:transform/Serverless-2016-10-31` resource-level permission, as shown in the following policy.
 
-**Example 2: A sample policy that allows the create change set action for the specified transform**    
+**Example 2: A sample policy that allows the create change set action for the specified transform**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -169,6 +187,8 @@ To allow `AWS::Serverless` transforms to create a change set, include the `arn:a
     ]
 }
 ```
+
+------
 
 ### Policy condition keys for CloudFormation
 <a name="using-iam-conditions"></a>

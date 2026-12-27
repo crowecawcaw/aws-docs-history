@@ -514,7 +514,10 @@ When using StackSets, define the global keys `aws:SourceAccount` and `aws:Source
 ```
 
 **Example StackSets ARNs**  
-Specify your associated StackSets ARNs for finer control.    
+Specify your associated StackSets ARNs for finer control.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -540,5 +543,7 @@ Specify your associated StackSets ARNs for finer control.
     ]
 }
 ```
+
+------
 
 ------

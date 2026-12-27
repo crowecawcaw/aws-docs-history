@@ -59,7 +59,10 @@ To enable or disable termination protection on stacks, a user requires permissio
 
 For more information on specifying permissions in CloudFormation, see [Control CloudFormation access with AWS Identity and Access Management](control-access-with-iam.md).
 
-**Example A sample policy that grants permissions to change stack termination protection**    
+**Example A sample policy that grants permissions to change stack termination protection**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -74,3 +77,5 @@ For more information on specifying permissions in CloudFormation, see [Control C
     }]
 }
 ```
+
+------

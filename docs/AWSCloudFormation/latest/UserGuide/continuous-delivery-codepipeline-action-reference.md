@@ -81,6 +81,9 @@ For stacks that contain certain resources, explicit acknowledgment that CloudFor
 This property is conditional. If you have IAM resources in your stack template, you must specify this property.  
 You can specify multiple capabilities. The following example adds the `CAPABILITY_IAM` and `CAPABILITY_AUTO_EXPAND` properties to the template:  
 
+------
+#### [ YAML ]
+
 ```yaml
 configuration:
   ActionMode: CHANGE_SET_REPLACE
@@ -91,6 +94,9 @@ configuration:
   TemplateConfiguration: 'my-pipeline-stack::template-configuration.json'
   TemplatePath: 'my-pipeline-stack::template-export.yml'
 ```
+
+------
+#### [ JSON ]
 
 ```json
  "configuration": {
@@ -104,6 +110,8 @@ configuration:
     }
 ```
 
+------
+
 `ChangeSetName`  
 The name of an existing change set or a new change set that you want to create for the specified stack.  
 This property is required for the following action modes: `CHANGE_SET_REPLACE` and `CHANGE_SET_EXECUTE`. For all other action modes, this property is ignored.
@@ -115,6 +123,9 @@ This property is optional. If you don't specify a name, CodePipeline doesn't gen
 `ParameterOverrides`  
 Parameters are defined in your template and allow you to input custom values when you create or update a stack. You can specify a JSON object that overrides template parameter values in the template configuration file. All parameter names must be present in the stack template. For more information, see [CloudFormation template Parameters syntax](parameters-section-structure.md).  
 The following example adds the `InstanceType` and `KeyName` parameter overrides to the template:  
+
+------
+#### [ YAML ]
 
 ```yaml
 configuration:
@@ -128,6 +139,9 @@ configuration:
   TemplatePath: 'my-pipeline-stack::template-export.yml'
 ```
 
+------
+#### [ JSON ]
+
 ```json
 "configuration": {
         "ActionMode": "CHANGE_SET_REPLACE",
@@ -140,6 +154,8 @@ configuration:
         "TemplatePath": "my-pipeline-stack::template-export.yml"
     }
 ```
+
+------
 The maximum size for the JSON object that can be stored in the `ParameterOverrides` property is 1 kilobyte.
 We recommend that you use the template configuration file to specify most of your parameter values. Use parameter overrides to specify dynamic parameter values only. Dynamic parameter values are unknown until you run the pipeline.  
 The following example defines a value for the `ParameterName` parameter by using a parameter override function. The function retrieves a value from a CodePipeline input artifact. For more information about parameter override functions, see [Using parameter override functions with CodePipeline pipelines](continuous-delivery-codepipeline-parameter-override-functions.md).  
