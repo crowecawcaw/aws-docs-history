@@ -5,6 +5,9 @@
 **Important**  
 The XGBoost 0.72 is deprecated by Amazon SageMaker AI. You can still use this old version of XGBoost (as a built-in algorithm) by pulling its image URI as shown in the following code sample. For XGBoost, the image URI ending with `:1` is for the old version.  
 
+------
+#### [ SageMaker Python SDK v1 ]
+
 ```py
 import boto3
 from sagemaker.amazon.amazon_estimator import get_image_uri
@@ -12,12 +15,17 @@ from sagemaker.amazon.amazon_estimator import get_image_uri
 xgb_image_uri = get_image_uri(boto3.Session().region_name, "xgboost", repo_version="1")
 ```
 
+------
+#### [ SageMaker Python SDK v2 ]
+
 ```py
 import boto3
 from sagemaker import image_uris
 
 xgb_image_uri = image_uris.retrieve("xgboost", boto3.Session().region_name, "1")
 ```
+
+------
 If you want to use newer versions, you have to explicitly specify the image URI tags (see [Supported versions](xgboost.md#xgboost-supported-versions)).
 
 This previous release of the Amazon SageMaker AI XGBoost algorithm is based on the 0.72 release. [XGBoost](https://github.com/dmlc/xgboost) (eXtreme Gradient Boosting) is a popular and efficient open-source implementation of the gradient boosted trees algorithm. Gradient boosting is a supervised learning algorithm that attempts to accurately predict a target variable by combining the estimates of a set of simpler, weaker models. XGBoost has done remarkably well in machine learning competitions because it robustly handles a variety of data types, relationships, and distributions, and because of the large number of hyperparameters that can be tweaked and tuned for improved fits. This flexibility makes XGBoost a solid choice for problems in regression, classification (binary and multiclass), and ranking.

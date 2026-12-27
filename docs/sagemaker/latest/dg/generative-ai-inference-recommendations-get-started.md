@@ -107,7 +107,7 @@ You can also specify the following optional parameters:
 
 `ComputeSpec`  
 Restrict the instance types to evaluate (maximum three, each named once; see [Limit the instance types and accelerators for a recommendation job](generative-ai-inference-recommendations-limits.md)). For example: `{"InstanceTypes": ["ml.g5.12xlarge", "ml.p4d.24xlarge"]}`  
-With `ResourceLimits`, you can also limit the accelerators a deployment can use (with the latest version of an AWS SDK or the AWS CLI). See [Limit the accelerators a deployment can use](generative-ai-inference-recommendations-limits.md#generative-ai-inference-recommendations-limits-accelerators).
+With `ResourceLimits`, you can also limit the accelerators a deployment can use (with the AWS SDK for Python (Boto3) and botocore version 1.45.2 or later, the AWS CLI v2 version 2.44.2 or later, or the latest version of another AWS SDK). See [Limit the accelerators a deployment can use](generative-ai-inference-recommendations-limits.md#generative-ai-inference-recommendations-limits-accelerators).
 
 `OptimizeModel`  
 Set to `true` to allow model optimizations such as speculative decoding.

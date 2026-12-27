@@ -2024,6 +2024,9 @@ After the data has been transferred, use the following procedure to access the d
 **Important**  
 Before you try to access your data, make sure your IAM role has the following policy:  
 
+------
+#### [ JSON ]
+
 ****  
 
 ```json
@@ -2042,6 +2045,8 @@ Before you try to access your data, make sure your IAM role has the following po
     ]
 }
 ```
+
+------
 By default, the IAM role that you use to access Data Wrangler is the `SageMakerExecutionRole`. For more information about adding policies, see [Adding IAM identity permissions (console)](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-attach-detach.html#add-policies-console).
 
 To connect to a data source, do the following.

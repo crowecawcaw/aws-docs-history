@@ -105,6 +105,9 @@ To respond to inference requests, your container must meet the following require
 
 **Example invocation functions**  
 The following examples demonstrate how the code in your container can process inference requests. These examples handle requests that client applications send by using the InvokeEndpoint action.  
+
+------
+#### [ FastAPI ]
 FastAPI is a web framework for building APIs with Python.  
 
 ```python
@@ -126,6 +129,9 @@ async def invocations(request: Request):
 . . .
 ```
 In this example, the `invocations` function handles the inference request that SageMaker AI sends to the `/invocations` endpoint.
+
+------
+#### [ Flask ]
 Flask is a framework for developing web applications with Python.  
 
 ```python
@@ -141,9 +147,14 @@ def invoke(request):
 ```
 In this example, the `invoke` function handles the inference request that SageMaker AI sends to the `/invocations` endpoint.
 
+------
+
 **Example invocation functions for streaming requests**  
 The following examples demonstrate how the code in your inference container can process streaming inference requests. These examples handle requests that client applications send by using the InvokeEndpointWithResponseStream action.  
 When a container handles a streaming inference request, it returns the model's inference as a series of parts incrementally as the model generates them. Client applications start receiving responses immediately when they're available. They don't need to wait for the model to generate the entire response. You can implement streaming to support fast interactive experiences, such as chatbots, virtual assistants, and music generators.  
+
+------
+#### [ FastAPI ]
 FastAPI is a web framework for building APIs with Python.  
 
 ```python
@@ -169,6 +180,9 @@ async def invocations(request: Request):
 . . .
 ```
 In this example, the `invocations` function handles the inference request that SageMaker AI sends to the `/invocations` endpoint. To stream the response, the example uses the `StreamingResponse` class from the Starlette framework.
+
+------
+#### [ Flask ]
 Flask is a framework for developing web applications with Python.  
 
 ```python
@@ -190,9 +204,14 @@ def invocations(request):
 ```
 In this example, the `invocations` function handles the inference request that SageMaker AI sends to the `/invocations` endpoint. To stream the response, the example uses the `flask.stream_with_context` function from the Flask framework.
 
+------
+
 **Example invocation functions for bidirectional streaming**  
 The following examples demonstrate how the code in your container can process streaming inference request and responses. These examples handle streaming requests that client applications send by using the InvokeEndpointWithBidirectionalStream action.  
 A container with bidirectional streaming capability handles streaming inference requests where parts are incrementally generated at the client and streamed to the container. It returns the model's inference back to the client as a series of parts as the model generates them. Client applications start receiving responses immediately when they're available. They don't need to wait for request to the fully generated at the client or for the model to generate the entire response. You can implement bidirectional streaming to support fast interactive experiences, such as chatbots, interactive voice AI assistants and real-time translations for a more real-time experience.  
+
+------
+#### [ FastAPI ]
 FastAPI is a web framework for building APIs with Python.  
 
 ```python
@@ -336,6 +355,8 @@ if __name__ == "__main__":
     main()
 ```
 In this example, the `websocket_invoke` function handles the inference request that SageMaker AI sends to the `/invocations-bidirectional-stream` endpoint. It shows handling stream requests and stream responses back to the client.
+
+------
 
 ## How Your Container Should Respond to Health Check (Ping) Requests
 <a name="your-algorithms-inference-algo-ping-requests"></a>

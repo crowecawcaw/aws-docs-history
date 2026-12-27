@@ -7,6 +7,9 @@ You can register the models that you've deployed from Amazon SageMaker JumpStart
 **Important**  
 To migrate your models to Amazon Bedrock, we recommend attaching [AmazonBedrockFullAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonBedrockFullAccess.html) policy to your IAM role. If you can't attach the managed policy, make sure your IAM role has the following permissions:  
 
+------
+#### [ JSON ]
+
 ****  
 
 ```json
@@ -179,6 +182,8 @@ To migrate your models to Amazon Bedrock, we recommend attaching [AmazonBedrockF
     	]
     }
 ```
+
+------
 The Amazon Bedrock Full Access policy only provides permissions to the Amazon Bedrock API. To use Amazon Bedrock in the AWS Management Console, your IAM role must also have the following permissions:  
 
 ```json
@@ -196,6 +201,9 @@ The Amazon Bedrock Full Access policy only provides permissions to the Amazon Be
     }
 ```
 If you’re writing your own policy, you must include the policy statement that allows the Amazon Bedrock Marketplace action for the resource. For example, the following policy allows Amazon Bedrock to use the `InvokeModel` operation for a model that you’ve deployed to an endpoint.  
+
+------
+#### [ JSON ]
 
 ****  
 
@@ -230,6 +238,8 @@ If you’re writing your own policy, you must include the policy statement that 
     
 }
 ```
+
+------
 
 After you've deployed a model, you might be able to use it in Amazon Bedrock. To see if you can use it in Amazon Bedrock, navigate to the model detail card in the Studio UI. If the model card says that it's **Bedrock Ready**, you can register the model with Amazon Bedrock.
 

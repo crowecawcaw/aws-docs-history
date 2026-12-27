@@ -36,7 +36,10 @@ Amazon SageMaker AI supports only one type of resource policy. The SageMaker AI 
 "sagemaker:QueryLineage"
 ```
 
-**Example The following is a SageMaker AI resource policy created using AWS Resource Access Manager for creating a resource share for an accounts lineage group.**    
+**Example The following is a SageMaker AI resource policy created using AWS Resource Access Manager for creating a resource share for an accounts lineage group.**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -63,6 +66,8 @@ Amazon SageMaker AI supports only one type of resource policy. The SageMaker AI 
   ]
 }
 ```
+
+------
 
 ## Tracking Cross-Account Lineage Entities
 <a name="tracking-lineage-xaccount"></a>

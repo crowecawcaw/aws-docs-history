@@ -50,6 +50,26 @@ Here are some signals that point toward it:
 | Gemma-4-31B-it | PDX (us-west-2) | 
 | Qwen 3.6 27B | PDX (us-west-2) | 
 | Qwen 3.8 27B | PDX (us-west-2) | 
+| Qwen 3.6 35B-A3B | IAD (us-east-1), PDX (us-west-2) | 
+| Nemotron 3.5 Lightning 30B (A3B) | IAD (us-east-1), PDX (us-west-2) | 
+| Gemma-4-E2B-it | PDX (us-west-2) | 
+
+### Context length limits
+<a name="model-customize-mtrl-context-length"></a>
+
+Each supported model has a maximum context length, which is the total number of tokens in one sequence, including the prompt and the response. The limits for training and evaluation jobs can differ, and you can't adjust them. The following table lists the maximum context length, in tokens, for each model.
+
+
+| Model | Training jobs | Evaluation jobs | 
+| --- | --- | --- | 
+| Nova Lite 2.0 | 32,768 | 65,536 | 
+| GPT-OSS-20B | 65,536 | 65,536 | 
+| Gemma-4-31B-it | 65,536 | 131,072 | 
+| Qwen 3.6 27B | 65,536 | 65,536 | 
+| Qwen 3.8 27B | 65,536 | 65,536 | 
+| Qwen 3.6 35B-A3B | 65,536 | 131,072 | 
+| Nemotron 3.5 Lightning 30B (A3B) | 65,536 | 131,072 | 
+| Gemma-4-E2B-it | 65,536 | 131,072 | 
 
 ### Pricing
 <a name="model-customize-mtrl-pricing"></a>

@@ -133,6 +133,9 @@ The following examples show how to add a file system to an existing domain or us
 **Example file system settings file**  
 The file in the preceding examples, `file-system-settings.json`, has the following settings:  
 
+------
+#### [ For your FSx for Lustre file systems ]
+
 ```json
 {
     "CustomFileSystemConfigs":
@@ -157,6 +160,9 @@ The ID of your Amazon EFS file system.
 `FileSystemPath`  
 The path to the file system directory that is accessible to the domain users in their spaces in Studio. Permitted users can access only this directory and below. The default path is the file system root: `/`.
 
+------
+#### [ For your Amazon EFS file systems ]
+
 ```json
 {
     "CustomFileSystemConfigs":
@@ -180,6 +186,9 @@ Settings for custom Amazon EFS file systems.
 The ID of your Amazon EFS file system.  
 `FileSystemPath`  
 The path to the file system directory that is accessible to the domain users in their spaces in Studio. Permitted users can access only this directory and below. The default path is the file system root: `/`.
+
+------
+#### [ For your Amazon S3 locations ]
 Save the following example as `file-system-settings.json`. It declares an S3 location that you can attach to a space. Replace the bucket name, S3 prefix, and local mount folder name placeholders with your own values.  
 
 ```json
@@ -203,6 +212,8 @@ The configuration for an S3 storage location.
 The S3 bucket and optional prefix that you make available to spaces. A space can attach this location or a child prefix within it.  
 `MountPath`  
 An optional local mount folder name. In this example, the name is `team-files`. This name is separate from the S3 prefix.
+
+------
 When you assign a file system to the default space settings for a domain, you must also include the execution role in the settings:  
 
 ```

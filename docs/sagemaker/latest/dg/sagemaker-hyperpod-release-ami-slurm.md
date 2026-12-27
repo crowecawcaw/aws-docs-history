@@ -7,6 +7,184 @@ The following release notes track the latest updates for Amazon SageMaker HyperP
 **Note**  
 To update existing HyperPod clusters with the latest DLAMI, see [Update the SageMaker HyperPod platform software of a cluster](sagemaker-hyperpod-operate-slurm-cli-command.md#sagemaker-hyperpod-operate-slurm-cli-command-update-cluster-software).
 
+## SageMaker HyperPod AMI releases for Slurm: December 16, 2026
+<a name="sagemaker-hyperpod-release-ami-slurm-20261216"></a>
+
+ **AMI general updates** 
++ Released updates for SageMaker HyperPod AMI for Slurm versions 25.11.
++ For the base DLAMI release notes, see [Base AMI release notes](https://docs.aws.amazon.com/dlami/latest/devguide/appendix-ami-release-notes.html#appendix-ami-release-notes-base).
+
+ **SageMaker HyperPod DLAMI for Slurm support** 
+
+This release includes the following updates:
+
+------
+#### [ Slurm v25.11 ]
++ Ubuntu 22.04 (ARM64):
+  + Slurm version: 25.11.8
+  + Linux Kernel version: 6.8.0-1073-aws
+  + NVIDIA Driver version: 595.112.13
+  + CUDA version: 12.8, 12.9, 13.0, 13.2
+  + NVIDIA CUDA Default version: 13.2
+  + NVIDIA Fabric Manager version: 595.112.13-1ubuntu1
+  + NVIDIA Container Toolkit version: 1.20.3-1
+  + nvidia-imex version: 595.112.13-1ubuntu1
+  + EFA Installer version: 1.52.0
+  + Glibc version: 2.35-0ubuntu3.19
+  + OpenSSL version: 3.0.2-0ubuntu1.31
+  + Runc version: 1.5.3
+  + Containerd version: 2.4.3
+  + aws CLI version: 2.44.0
+  + aws SSM Agent version: 3.3.0.0-1
+  + cloudwatch-agent version: 1.300075.0b2061-1
+  + nvme-cli version: 1.16-3ubuntu0.3
+  + collectd version: 5.12.0-10ubuntu0.1
+  + acl version: 2.3.1-1
+  + rsyslog version: 8.2112.0-2ubuntu2.8
+  + systemd version: 249.11-0ubuntu3.23
+  + openssh version: 8.9p1-3ubuntu0.18
+  + sudo version: 1.9.9-1ubuntu2.8
+  + chrony version: 4.2-2ubuntu2.1
+  + ufw version: 0.36.1-4ubuntu0.1
+  + cmake version: 3.22.1-1ubuntu1.22.04.2
+  + git version: 2.34.1-1ubuntu1.20
+  + fluent-bit version: 5.2.2
+  + nfs-utils version: 2.6.1-1ubuntu1.2
+  + lvm2 version: 2.03.11-2.1ubuntu5
+  + mdadm version: 4.2-0ubuntu2
+  + ec2-instance-connect version: 1.1.14-0ubuntu1.1
+  + openmpi version: 4.1.2-2ubuntu1
+  + rdma-core version: 65.0-1
+  + hwloc version: 2.7.0-2ubuntu1
++ Ubuntu 22.04 (x86\_64):
+  + Slurm version: 25.11.8
+  + Linux Kernel version: 6.8.0-1073-aws
+  + NVIDIA Driver version: 595.112.13
+  + CUDA version: 12.8, 12.9, 13.0, 13.2
+  + NVIDIA CUDA Default version: 13.2
+  + NVIDIA Fabric Manager version: 595.112.13-1ubuntu1
+  + NVIDIA Container Toolkit version: 1.20.3-1
+  + nvidia-imex version: 595.112.13-1ubuntu1
+  + EFA Installer version: 1.52.0
+  + aws Neuronx DKMS version: 2.32.6.0
+  + Glibc version: 2.35-0ubuntu3.19
+  + OpenSSL version: 3.0.2-0ubuntu1.31
+  + Runc version: 1.5.3
+  + Containerd version: 2.4.3
+  + aws CLI version: 2.44.0
+  + aws SSM Agent version: 3.3.0.0-1
+  + cloudwatch-agent version: 1.300075.0b2061-1
+  + nvme-cli version: 1.16-3ubuntu0.3
+  + stress version: 1.0.5-1
+  + collectd version: 5.12.0-10ubuntu0.1
+  + acl version: 2.3.1-1
+  + rsyslog version: 8.2112.0-2ubuntu2.8
+  + systemd version: 249.11-0ubuntu3.23
+  + openssh version: 8.9p1-3ubuntu0.18
+  + sudo version: 1.9.9-1ubuntu2.8
+  + chrony version: 4.2-2ubuntu2.1
+  + ufw version: 0.36.1-4ubuntu0.1
+  + cmake version: 3.22.1-1ubuntu1.22.04.2
+  + fluent-bit version: 5.2.2
+  + nfs-utils version: 2.6.1-1ubuntu1.2
+  + lvm2 version: 2.03.11-2.1ubuntu5
+  + mdadm version: 4.2-0ubuntu2
+  + ec2-instance-connect version: 1.1.14-0ubuntu1.1
+  + openmpi version: 4.1.2-2ubuntu1
+  + rdma-core version: 65.0-1
+  + hwloc version: 2.7.0-2ubuntu1
+
+------
+
+## SageMaker HyperPod AMI releases for Slurm: December 12, 2026
+<a name="sagemaker-hyperpod-release-ami-slurm-20261212"></a>
+
+ **AMI general updates** 
++ Released updates for SageMaker HyperPod AMI for Slurm versions 25.11.
++ For the base DLAMI release notes, see [Base AMI release notes](https://docs.aws.amazon.com/dlami/latest/devguide/appendix-ami-release-notes.html#appendix-ami-release-notes-base).
+
+ **SageMaker HyperPod DLAMI for Slurm support** 
+
+This release includes the following updates:
+
+------
+#### [ Slurm v25.11 ]
++ Ubuntu 22.04 (ARM64):
+  + Slurm version: 25.11.8
+  + Linux Kernel version: 6.8.0-1073-aws
+  + NVIDIA Driver version: 595.112.13
+  + CUDA version: 12.8, 12.9, 13.0, 13.2
+  + NVIDIA CUDA Default version: 13.2
+  + NVIDIA Fabric Manager version: 595.112.13-1ubuntu1
+  + NVIDIA Container Toolkit version: 1.20.2-1
+  + nvidia-imex version: 595.112.13-1ubuntu1
+  + EFA Installer version: 1.52.0
+  + Glibc version: 2.35-0ubuntu3.19
+  + OpenSSL version: 3.0.2-0ubuntu1.31
+  + Runc version: 1.5.3
+  + Containerd version: 2.4.3
+  + aws CLI version: 2.43.7
+  + aws SSM Agent version: 3.3.0.0-1
+  + cloudwatch-agent version: 1.300075.0b2061-1
+  + nvme-cli version: 1.16-3ubuntu0.3
+  + collectd version: 5.12.0-10ubuntu0.1
+  + acl version: 2.3.1-1
+  + rsyslog version: 8.2112.0-2ubuntu2.8
+  + systemd version: 249.11-0ubuntu3.23
+  + openssh version: 8.9p1-3ubuntu0.18
+  + sudo version: 1.9.9-1ubuntu2.7
+  + chrony version: 4.2-2ubuntu2.1
+  + ufw version: 0.36.1-4ubuntu0.1
+  + cmake version: 3.22.1-1ubuntu1.22.04.2
+  + git version: 2.34.1-1ubuntu1.20
+  + fluent-bit version: 5.2.1
+  + nfs-utils version: 2.6.1-1ubuntu1.2
+  + lvm2 version: 2.03.11-2.1ubuntu5
+  + mdadm version: 4.2-0ubuntu2
+  + ec2-instance-connect version: 1.1.14-0ubuntu1.1
+  + openmpi version: 4.1.2-2ubuntu1
+  + rdma-core version: 65.0-1
+  + hwloc version: 2.7.0-2ubuntu1
++ Ubuntu 22.04 (x86\_64):
+  + Slurm version: 25.11.8
+  + Linux Kernel version: 6.8.0-1073-aws
+  + NVIDIA Driver version: 595.112.13
+  + CUDA version: 12.8, 12.9, 13.0, 13.2
+  + NVIDIA CUDA Default version: 13.2
+  + NVIDIA Fabric Manager version: 595.112.13-1ubuntu1
+  + NVIDIA Container Toolkit version: 1.20.2-1
+  + nvidia-imex version: 595.112.13-1ubuntu1
+  + EFA Installer version: 1.52.0
+  + aws Neuronx DKMS version: 2.32.6.0
+  + Glibc version: 2.35-0ubuntu3.19
+  + OpenSSL version: 3.0.2-0ubuntu1.31
+  + Runc version: 1.5.3
+  + Containerd version: 2.4.3
+  + aws CLI version: 2.43.7
+  + aws SSM Agent version: 3.3.0.0-1
+  + cloudwatch-agent version: 1.300075.0b2061-1
+  + nvme-cli version: 1.16-3ubuntu0.3
+  + stress version: 1.0.5-1
+  + collectd version: 5.12.0-10ubuntu0.1
+  + acl version: 2.3.1-1
+  + rsyslog version: 8.2112.0-2ubuntu2.8
+  + systemd version: 249.11-0ubuntu3.23
+  + openssh version: 8.9p1-3ubuntu0.18
+  + sudo version: 1.9.9-1ubuntu2.7
+  + chrony version: 4.2-2ubuntu2.1
+  + ufw version: 0.36.1-4ubuntu0.1
+  + cmake version: 3.22.1-1ubuntu1.22.04.2
+  + fluent-bit version: 5.2.1
+  + nfs-utils version: 2.6.1-1ubuntu1.2
+  + lvm2 version: 2.03.11-2.1ubuntu5
+  + mdadm version: 4.2-0ubuntu2
+  + ec2-instance-connect version: 1.1.14-0ubuntu1.1
+  + openmpi version: 4.1.2-2ubuntu1
+  + rdma-core version: 65.0-1
+  + hwloc version: 2.7.0-2ubuntu1
+
+------
+
 ## SageMaker HyperPod AMI releases for Slurm: November 17, 2026
 <a name="sagemaker-hyperpod-release-ami-slurm-20261117"></a>
 

@@ -38,6 +38,9 @@ In order to fine-tune a JumpStart model reference in your curated hub, do the fo
 **Note**  
 If your curated hub is shared across accounts and the hub content is owned by another account, make sure that your `HubContent` (the model reference resource) has a resource-based IAM policy that also grants the `TrainHubModel` permission to the requesting account, as shown in the following example.  
 
+   ------
+   #### [ JSON ]
+
 ****  
 
    ```json
@@ -60,6 +63,8 @@ If your curated hub is shared across accounts and the hub content is owned by an
        ]
    }
    ```
+
+   ------
 
 1. Have a private curated hub with a model reference to a JumpStart model that you want to fine-tune. For more information about creating a private hub, see [Create a private model hub](jumpstart-curated-hubs-admin-guide-create.md). To learn how to add publicly available JumpStart models to your private hub, see [Add models to a private hub](jumpstart-curated-hubs-admin-guide-add-models.md).
 **Note**  

@@ -5,7 +5,7 @@
  These options apply to every recommendation job, with or without a numeric performance target. You set them in [ComputeSpec](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_AIRecommendationComputeSpec.html) when you create the job. 
 
 **Note**  
-To set `ResourceLimits`, use the latest version of an AWS SDK or the AWS CLI. An earlier version rejects it as an unknown parameter.
+To set `ResourceLimits`, use the AWS SDK for Python (Boto3) and botocore version 1.45.2 or later, the AWS CLI v2 version 2.44.2 or later, or the latest version of another AWS SDK. An earlier version rejects it as an unknown parameter.
 
 ## Name the instance types to compare
 <a name="generative-ai-inference-recommendations-limits-instance-types"></a>

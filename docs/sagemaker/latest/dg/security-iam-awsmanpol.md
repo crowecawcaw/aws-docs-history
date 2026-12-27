@@ -12,6 +12,7 @@ Additionally, AWS supports managed policies for job functions that span multiple
 We recommend that you use the most restricted policy that allows you to perform your use case.
 
 The following AWS managed policies, which you can attach to users in your account, are specific to Amazon SageMaker AI:
++ **`AmazonSageMakerAICoreAccess`** – With this policy, you can manage agent conversations and sessions, private JupyterLab spaces, Amazon Bedrock model invocation, AWS Glue Data Catalog and Amazon Athena access, AWS CodeCommit, and Virtual Private Cloud (VPC) network interfaces.
 + **`AmazonSageMakerFullAccess`** – Grants full access to Amazon SageMaker AI and SageMaker AI geospatial resources and the supported operations. This does not provide unrestricted Amazon S3 access, but supports buckets and objects with specific `sagemaker` tags. This policy allows all IAM roles to be passed to Amazon SageMaker AI, but only allows IAM roles with "AmazonSageMaker" in them to be passed to the AWS Glue, AWS Step Functions, and AWS RoboMaker services.
 + **`AmazonSageMakerReadOnly`** – Grants read-only access to Amazon SageMaker AI resources. 
 
@@ -25,6 +26,7 @@ You can also create your own custom IAM policies to allow permissions for Amazon
 
 **Topics**
 + [AWS managed policy: AmazonSageMakerFullAccess](#security-iam-awsmanpol-AmazonSageMakerFullAccess)
++ [AWS managed policy: AmazonSageMakerAICoreAccess](#security-iam-awsmanpol-AmazonSageMakerAICoreAccess)
 + [AWS managed policy: AmazonSageMakerReadOnly](#security-iam-awsmanpol-AmazonSageMakerReadOnly)
 + [AWS managed policies for Amazon SageMaker Canvas](security-iam-awsmanpol-canvas.md)
 + [AWS managed policies for Amazon SageMaker Feature Store](security-iam-awsmanpol-feature-store.md)
@@ -46,7 +48,7 @@ You can also create your own custom IAM policies to allow permissions for Amazon
 ## AWS managed policy: AmazonSageMakerFullAccess
 <a name="security-iam-awsmanpol-AmazonSageMakerFullAccess"></a>
 
-This policy grants administrative permissions that allow a principal full access to all Amazon SageMaker AI and SageMaker AI geospatial resources and operations. The policy also provides select access to related services. This policy allows all IAM roles to be passed to Amazon SageMaker AI, but only allows IAM roles with "AmazonSageMaker" in them to be passed to the AWS Glue, AWS Step Functions, and AWS RoboMaker services. This policy does not include permissions to create an Amazon SageMaker AI domain. For information on the policy needed to create a domain, see [Complete Amazon SageMaker AI prerequisites](gs-set-up.md).
+This policy grants administrative permissions that allow a principal full access to all Amazon SageMaker AI and SageMaker AI geospatial resources and operations. The policy also provides select access to related services. This policy allows all IAM roles to be passed to Amazon SageMaker AI, but only allows IAM roles with "AmazonSageMaker" in them to be passed to the AWS Glue, AWS Step Functions, and AWS RoboMaker services. This policy does not include permissions to create an Amazon SageMaker AI domain. For information on the policy needed to create a domain, see [Complete Amazon SageMaker AI prerequisites](gs-set-up.md). For SageMaker AI optimizer, you can manage agent conversations and sessions for your own user profile.
 
 **Note**  
 If multiple users share your domain, restrict each user to presigned URLs for their own profile. With this policy, you have `sagemaker:CreatePresignedDomainUrl` permission on all resources. You can create a presigned URL for any user profile in the domain. Opening that URL signs you in as that user. For more information, see [Restricting presigned domain URLs to a user's own profile](security_iam_id-based-policy-examples.md#studio-presigned-url-own-profile).
@@ -78,6 +80,7 @@ This policy includes the following permissions.
 + `s3, s3express` – Allows principals to have full access to Amazon S3 and Amazon S3 Express resources pertaining to SageMaker AI, but not all of Amazon S3 or Amazon S3 Express.
 + `sagemaker` – Allows principals to list tags on SageMaker AI user profiles, and add tags to SageMaker AI apps and spaces. Allows access only to SageMaker AI flow-definitions of sagemaker:WorkteamType "private-crowd" or "vendor-crowd". Allows the use and description of SageMaker AI training plans and reserved capacity in SageMaker training jobs, and SageMaker HyperPod clusters, across all AWS Regions where the training plans feature is accessible. 
 + `sagemaker` and `sagemaker-geospatial` – Allows principals read-only access to SageMaker AI domains and user profiles.
++ `sagemaker` – For SageMaker AI optimizer, you can create, get, update, delete, and invoke agent conversations, send turn actions, and start, get, and update agent sessions. You can use these permissions only for your own user profile and AWS account.
 + `secretsmanager` – Allows principals to have full access to AWS Secrets Manager. The principals can securely encrypt, store, and retrieve credentials for databases and other services. This is also needed for SageMaker AI notebook instances with SageMaker AI code repositories that use GitHub.
 + `servicecatalog` – Allows principals to use Service Catalog. The principals can create, get a list of, update, or terminate provisioned products, such as servers, databases, websites, or applications deployed using AWS resources. This is needed for SageMaker AI JumpStart and Projects to find and read service catalog products and launch AWS resources in users.
 + `sns` – Allows principals to get a list of Amazon SNS topics. This is needed for endpoints with Async Inference enabled for notifying users that their inference has completed.
@@ -804,6 +807,25 @@ This policy includes the following permissions.
 
 ------
 
+For the latest policy contents, see [AmazonSageMakerFullAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonSageMakerFullAccess.html) in the AWS Managed Policy Reference Guide.
+
+## AWS managed policy: AmazonSageMakerAICoreAccess
+<a name="security-iam-awsmanpol-AmazonSageMakerAICoreAccess"></a>
+
+With this policy, you can manage agent conversations and sessions, use private JupyterLab spaces in Studio Classic, invoke Amazon Bedrock models, read the AWS Glue Data Catalog, run Amazon Athena queries, use AWS CodeCommit repositories, and manage network interfaces for Virtual Private Cloud (VPC) access.
+
+Permissions details
+
+With this policy, you can perform the following actions.
++ `sagemaker` – You can create, get, update, delete, and invoke agent conversations, send turn actions, and start, get, and update agent sessions. You can also use private spaces and read Studio resources.
++ `bedrock` – You can discover and invoke Amazon Bedrock models.
++ `aws-marketplace` – You can subscribe to and view subscriptions for third-party models in AWS Marketplace when Amazon Bedrock makes the request.
++ `aws-catalog`, `glue`, and `athena` – You can read catalog discovery settings and AWS Glue Data Catalog resources, and run Amazon Athena queries.
++ `codecommit`, `ec2`, `logs`, `cloudwatch`, and `servicequotas` – You can use AWS CodeCommit repositories, manage network interfaces for VPC access, query logs and metrics, and read service quotas.
++ `iam` – You can pass SageMaker service roles to SageMaker AI and inspect roles with SageMaker in the name.
+
+For more information about this policy, see [AmazonSageMakerAICoreAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonSageMakerAICoreAccess.html) in the AWS Managed Policy Reference Guide.
+
 ## AWS managed policy: AmazonSageMakerReadOnly
 <a name="security-iam-awsmanpol-AmazonSageMakerReadOnly"></a>
 
@@ -881,6 +903,8 @@ View details about updates to AWS managed policies for SageMaker AI since this s
 
 | Policy | Version | Change | Date | 
 | --- | --- | --- | --- | 
+| [AmazonSageMakerAICoreAccess](https://docs.aws.amazon.com/sagemaker/latest/dg/security-iam-awsmanpol.html#security-iam-awsmanpol-AmazonSageMakerAICoreAccess) – Update to an existing policy | 2 | You can now read catalog discovery settings with `aws-catalog:GetCatalogDiscovery` and subscribe to third-party models in AWS Marketplace with `aws-marketplace:Subscribe` and `aws-marketplace:ViewSubscriptions`. Only Amazon Bedrock can make these AWS Marketplace requests on your behalf. | December 18, 2026 | 
+| [AmazonSageMakerFullAccess](https://docs.aws.amazon.com/sagemaker/latest/dg/security-iam-awsmanpol.html#security-iam-awsmanpol-AmazonSageMakerFullAccess) – Update to an existing policy | 30 | You can now create, get, update, delete, and invoke agent conversations, send turn actions, and start, get, and update agent sessions for your own user profile and AWS account. | December 18, 2026 | 
 | [AmazonSageMakerJobRuntimeAccess](security-iam-awsmanpol-job-runtime.md#security-iam-awsmanpol-AmazonSageMakerJobRuntimeAccess) – New policy | 1 | Initial policy | June 4, 2026 | 
 | [AmazonSageMakerJobFullAccess](security-iam-awsmanpol-jobs.md#security-iam-awsmanpol-AmazonSageMakerJobFullAccess) – New policy | 1 | Initial policy | June 4, 2026 | 
 | [AmazonSageMakerFullAccess](#security-iam-awsmanpol-AmazonSageMakerFullAccess) - Update to an existing policy | 27 |  +  Add Statement ID `AllowUseOfTrainingPlanResources` with the following actions: `sagemaker:CreateTrainingJob`, `sagemaker:CreateCluster`, `sagemaker:UpdateCluster`, `sagemaker:DescribeTrainingPlan`. <br />+   Add Partner Apps, training plans, and Reserved Capacity among the excluded resources of the `AllowAllNonAdminSageMakerActions` policy statement.    | December 4, 2024 | 
