@@ -832,6 +832,9 @@ In many cases, the `PollForSourceChanges` parameter defaults to true when you cr
 **Example**  
 When you create these resources with CloudFormation, your pipeline is triggered when files in your repository are created or updated. Here is the final template snippet:  
 
+------
+#### [ YAML ]
+
 ```yaml
 Resources:
   EventRole:
@@ -909,6 +912,9 @@ Resources:
 
 ...
 ```
+
+------
+#### [ JSON ]
 
 ```json
     "Resources": {
@@ -1087,6 +1093,8 @@ Resources:
 
 ...
 ```
+
+------
 
 
 ## Migrate polling pipelines with an S3 source enabled for events
@@ -1608,6 +1616,9 @@ When you create a pipeline with this method, the `PollForSourceChanges` paramete
 When you use CloudFormation to create these resources, your pipeline is triggered when files in your repository are created or updated.   
 Do not stop here. Although your pipeline is created, you must create a second CloudFormation template for your Amazon S3 pipeline. If you do not create the second template, your pipeline does not have any change detection functionality.
 
+------
+#### [ YAML ]
+
 ```yaml
 Parameters:
   SourceObjectKey:
@@ -1825,7 +1836,13 @@ Resources:
             !Join [ '', [ 'arn:aws:codepipeline:', !Ref 'AWS::Region', ':', !Ref 'AWS::AccountId', ':', !Ref AppPipeline ] ]
           RoleArn: !GetAtt EventRole.Arn
           Id: codepipeline-AppPipeline
-```  
+```
+
+------
+#### [ JSON ]
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -1848,6 +1865,10 @@ Resources:
     ]
 }
 ```
+
+------
+
+------
 
 ## Migrate polling pipelines with an S3 source and CloudTrail trail
 <a name="update-change-detection-S3"></a>
@@ -2715,6 +2736,9 @@ When you create a pipeline with this method, the `PollForSourceChanges` paramete
 When you use CloudFormation to create these resources, your pipeline is triggered when files in your repository are created or updated.   
 Do not stop here. Although your pipeline is created, you must create a second CloudFormation template for your Amazon S3 pipeline. If you do not create the second template, your pipeline does not have any change detection functionality.
 
+------
+#### [ YAML ]
+
 ```yaml
 Resources:
   SourceBucket:
@@ -2925,6 +2949,9 @@ Outputs:
     Export:
       Name: SourceBucketARN
 ```
+
+------
+#### [ JSON ]
 
 ```json
     "Resources": {
@@ -3324,6 +3351,8 @@ Outputs:
 
 ...
 ```
+
+------
 
 ## Migrate polling pipelines for a GitHub (via OAuth app) source action to connections
 <a name="update-change-detection-github-connection"></a>
@@ -3910,6 +3939,9 @@ When you create a pipeline with this method, the `PollForSourceChanges` paramete
 **Example**  
 When you create these resources with CloudFormation, the webhook defined is created in the specified GitHub repository. Your pipeline is triggered on commit.   
 
+------
+#### [ YAML ]
+
 ```yaml
 Parameters:
   GitHubOwner:
@@ -3960,6 +3992,9 @@ Resources:
 
 ...
 ```
+
+------
+#### [ JSON ]
 
 ```json
 {
@@ -4066,3 +4101,5 @@ Resources:
 
 ...
 ```
+
+------

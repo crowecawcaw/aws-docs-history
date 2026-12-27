@@ -56,6 +56,8 @@ Required: Conditional
 + **Literal**: When **InputType** is set to **Literal** (default), this field is optional. 
 
   If provided, the **Input** field is used directly as the input for the state machine execution. Otherwise, the state machine is invoked with an empty JSON object `{}`.
+
+  When the action runs, the **Input** value must be 0–800 characters after pipeline variables resolve, or the action fails. This limit is fixed. To pass a longer input, set **InputType** to **FilePath** and set **Input** to the path of a JSON file in the input artifact.
 + **FilePath**: When **InputType** is set to **FilePath**, this field is required.
 
   An input artifact is also required when **InputType** is set to **FilePath**.

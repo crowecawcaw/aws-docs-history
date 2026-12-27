@@ -41,6 +41,7 @@ For information about structural requirements, see [CodePipeline pipeline struct
 | Length of time before an action times out | CodeBuild build action: 36 hours<br />Test action: 8 hours<br />Custom actions: 24 hours<br />Step Functions invoke action: 7 days<br />Build timeout for the Commands action: 55 minutes | 
 | Maximum length of the action configuration key (for example, the CodeBuild configuration keys are `ProjectName`, `PrimarySource`, and `EnvironmentVariables`) | 50 characters | 
 | Maximum length of the action configuration value (for example, the value of the `RepositoryName` configuration in the CodeCommit action configuration should be less than 1000 characters: <br />`"RepositoryName": "my-repo-name-less-than-1000-characters"`) | 1000 characters | 
+| Length of the `Input` configuration value for the AWS Step Functions invoke action when `InputType` is `Literal`, after pipeline variables resolve | 0–800 characters | 
 | Maximum number of actions per pipeline | 1000 | 
 | Maximum number of concurrent pipeline executions per pipeline (QUEUED\|PARALLEL mode) | 50 | 
 | Maximum number of concurrent action executions per PARALLEL mode pipeline execution | 5 | 
