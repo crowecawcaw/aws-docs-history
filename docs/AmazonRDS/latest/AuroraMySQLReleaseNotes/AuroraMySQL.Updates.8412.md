@@ -23,7 +23,34 @@ If you have any questions or concerns, AWS Support is available on the community
 For more information about patch releases and how to apply them, see [About patch releases](AuroraMySQL.Updates.84Updates.md#AuroraMySQL.Updates.84Updates.PatchReleases).
 
 **Topics**
++ [Aurora MySQL 8.4.12.1, December 23, 2026](#AuroraMySQL.Updates.84121)
 + [Aurora MySQL 8.4.12, November 20, 2026](#AuroraMySQL.Updates.8412.GA)
+
+## Aurora MySQL 8.4.12.1, December 23, 2026
+<a name="AuroraMySQL.Updates.84121"></a>
+
+<a name="8.4.12.1"></a>
+
+### Security fixes
+<a name="AuroraMySQL.Updates.84121.SecurityFixes"></a>
+
+This release includes fixes for the following high severity CVEs. Each CVE ID links to its record on the CVE website:
++ [CVE-2026-92392](https://www.cve.org/CVERecord?id=CVE-2026-92392)
++ [CVE-2026-114949](https://www.cve.org/CVERecord?id=CVE-2026-114949)
++ [CVE-2026-114950](https://www.cve.org/CVERecord?id=CVE-2026-114950)
++ [CVE-2026-114951](https://www.cve.org/CVERecord?id=CVE-2026-114951)
++ [CVE-2026-127428](https://www.cve.org/CVERecord?id=CVE-2026-127428)
+
+This release includes fixes for the following medium severity CVEs. Each CVE ID links to its record on the CVE website:
++ [CVE-2026-114953](https://www.cve.org/CVERecord?id=CVE-2026-114953)
+
+### Availability improvements
+<a name="AuroraMySQL.Updates.84121.AvailabilityImprovements"></a>
++ Fixed an issue that could cause a DB instance with enhanced binlog and GTID enabled to restart after a transaction that modified an InnoDB temporary table.
+
+### General improvements
+<a name="AuroraMySQL.Updates.84121.GeneralImprovements"></a>
++ Fixed an issue where binary log rotation could fail to complete on a binlog replica with enhanced binlog enabled, causing replication to stop making progress.
 
 ## Aurora MySQL 8.4.12, November 20, 2026
 <a name="AuroraMySQL.Updates.8412.GA"></a>

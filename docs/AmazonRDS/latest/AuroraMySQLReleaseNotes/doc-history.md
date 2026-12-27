@@ -6,6 +6,9 @@ The following table describes the documentation releases for Aurora MySQL Releas
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [Aurora MySQL version 8.4.12.1](AuroraMySQL.Updates.8412.md) | Aurora MySQL version 8.4.12.1 is available. This patch is for Aurora MySQL version 8.4.12. | December 23, 2026 | 
+| [Aurora MySQL version 3.14.1, compatible with MySQL 8.0.46](AuroraMySQL.Updates.3141.md) | Aurora MySQL version 3.14.1 is available. This version is compatible with MySQL 8.0.46. For more information about this release, see [Aurora MySQL database engine updates 2026-12-23 (version 3.14.1, compatible with MySQL 8.0.46)](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.Updates.3141.html). | December 23, 2026 | 
+| [Aurora MySQL version 3.10.7, compatible with MySQL 8.0.42](AuroraMySQL.Updates.3107.md) | Aurora MySQL version 3.10.7 is available. This version is compatible with MySQL 8.0.42. For more information, see [Aurora MySQL database engine updates 2026-12-23 (version 3.10.7, compatible with MySQL 8.0.42)](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.Updates.3107.html). | December 23, 2026 | 
 | [Aurora MySQL version 8.4.900](AuroraMySQL.Updates.84900.md) | Aurora MySQL version 8.4.900 is available in preview for database cluster groups for Aurora. This version is compatible with MySQL 8.4.12. | December 2, 2026 | 
 | [Aurora MySQL version 8.4.12](AuroraMySQL.Updates.8412.md) | Aurora MySQL version 8.4.12 is available. This version is compatible with MySQL 8.4.12. | November 20, 2026 | 
 | [Aurora MySQL version 8.4.7.1](AuroraMySQL.Updates.847.md) | Aurora MySQL version 8.4.7.1 is available. This patch for Aurora MySQL version 8.4.7 includes security and stability fixes. | November 9, 2026 | 
