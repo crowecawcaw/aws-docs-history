@@ -72,6 +72,9 @@ If you view the policy in the AWS Management Console, the console shows warnings
 
 **Example**  
 
+------
+#### [ eksctl ]
+
 1. Replace {{my-cluster}} with the name of your cluster, {{111122223333}} with your account ID, and then run the command.
 
    ```shell
@@ -83,6 +86,9 @@ If you view the policy in the AWS Management Console, the console shows warnings
      --attach-policy-arn=arn:aws:iam::111122223333:policy/AWSLoadBalancerControllerIAMPolicy \
      --approve
    ```
+
+------
+#### [  AWS CLI and kubectl ]
 
 1. Retrieve your cluster’s OIDC provider ID and store it in a variable.
 
@@ -160,6 +166,8 @@ If you view the policy in the AWS Management Console, the console shows warnings
    kubectl apply -f aws-load-balancer-controller-service-account.yaml
    ```
 
+------
+
 ## Step 2: Install `cert-manager`
 <a name="lbc-cert"></a>
 
@@ -169,6 +177,9 @@ We recommend using the `quay.io` container registry to install `cert-manager`. I
 
 **Example**  
 
+------
+#### [ Quay.io ]
+
 1. If your nodes have access to the `quay.io` container registry, install `cert-manager` to inject certificate configuration into the webhooks.
 
    ```shell
@@ -176,6 +187,9 @@ We recommend using the `quay.io` container registry to install `cert-manager`. I
        --validate=false \
        -f https://github.com/jetstack/cert-manager/releases/download/v1.13.5/cert-manager.yaml
    ```
+
+------
+#### [ Amazon ECR ]
 
 1. Install `cert-manager` using one of the following methods to inject certificate configuration into the webhooks. For more information, see [Getting Started](https://cert-manager.io/docs/installation/#getting-started) in the *cert-manager Documentation*.
 
@@ -206,6 +220,8 @@ We recommend using the `quay.io` container registry to install `cert-manager`. I
        --validate=false \
        -f ./cert-manager.yaml
    ```
+
+------
 
 ## Step 3: Install AWS Load Balancer Controller
 <a name="lbc-install"></a>

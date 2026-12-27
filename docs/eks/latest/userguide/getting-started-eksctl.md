@@ -33,13 +33,21 @@ Create your Amazon EKS cluster with the following command. You can replace {{my-
 
 **Example**  
 
+------
+#### [ Fargate - Linux ]
+
 ```bash
 eksctl create cluster --name my-cluster --region region-code --fargate
 ```
 
+------
+#### [ Managed nodes - Linux ]
+
 ```bash
 eksctl create cluster --name my-cluster --region region-code
 ```
+
+------
 
 Cluster creation takes several minutes. During creation you’ll see several lines of output. The last line of output is similar to the following example line.
 

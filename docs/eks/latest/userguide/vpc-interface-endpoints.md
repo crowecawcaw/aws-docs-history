@@ -39,6 +39,8 @@ Create an interface endpoint for Amazon EKS using the following service names:
 + com.amazonaws.region-code.eks
 + com.amazonaws.region-code.eks-fips (for FIPS-compliant endpoints)
 
+If anything in your VPC reads the cluster’s OIDC discovery document or keys, also create the cluster OIDC endpoint. For more information, see [Private DNS and dual-stack names](#oidc-vpc-endpoint-private-dns).
+
 ### EKS Auth API (EKS Pod Identity)
 <a name="_eks_auth_api_eks_pod_identity"></a>
 + com.amazonaws.region-code.eks-auth
@@ -117,3 +119,6 @@ The dual-stack hostname is `oidc-eks.region-code.api.aws`, which resolves to bot
 The dual-stack hostname isn’t an issuer. The discovery document from either hostname has the same `issuer` and `jwks_uri` values, and both use the `oidc.eks` hostname.
 
 The interface endpoint registers both hostnames as private DNS names. With private DNS enabled (the default), both hostnames resolve to your interface endpoint. A client that follows a token’s issuer URL, or that uses the dual-stack hostname, reaches the endpoint privately.
+
+**The EKS API endpoint affects the issuer hostname**  
+When your VPC has an interface endpoint for the EKS API (`com.amazonaws.region-code.eks`) with private DNS enabled, the issuer hostname `oidc.eks.region-code.amazonaws.com` doesn’t resolve in the VPC. This happens even if the VPC has internet access. The private DNS zone for `eks.region-code.amazonaws.com` also covers the issuer hostname, but has no record for it. Applications in the VPC that validate service account tokens against the issuer URL then fail with a DNS error. To resolve the issuer hostname, create the `com.amazonaws.region-code.oidc-eks` endpoint in the same VPC with private DNS enabled.

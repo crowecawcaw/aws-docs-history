@@ -34,11 +34,11 @@ If you’re self-managing this add-on, the versions in the preceding list might 
 The `kube-proxy` container image is based on a [minimal base image](https://gallery.ecr.aws/eks-distro-build-tooling/eks-distro-minimal-base-iptables) maintained by Amazon EKS Distro, which contains minimal packages and doesn’t have shells. For more information, see [Amazon EKS Distro](https://distro.eks.amazonaws.com/).
 
 The following list shows the latest available self-managed `kube-proxy` container image version for each Amazon EKS cluster version:
-+ Amazon EKS cluster version 1.37 – `kube-proxy` container image v1.37.0-eksbuild.39
-+ Amazon EKS cluster version 1.36 – `kube-proxy` container image v1.36.0-eksbuild.65
-+ Amazon EKS cluster version 1.35 – `kube-proxy` container image v1.35.3-eksbuild.69
-+ Amazon EKS cluster version 1.34 – `kube-proxy` container image v1.34.6-eksbuild.69
-+ Amazon EKS cluster version 1.33 – `kube-proxy` container image v1.33.10-minimal-eksbuild.69
-+ Amazon EKS cluster version 1.32 – `kube-proxy` container image v1.32.13-minimal-eksbuild.72
++ Amazon EKS cluster version 1.37 – `kube-proxy` container image v1.37.0-eksbuild.51
++ Amazon EKS cluster version 1.36 – `kube-proxy` container image v1.36.0-eksbuild.77
++ Amazon EKS cluster version 1.35 – `kube-proxy` container image v1.35.3-eksbuild.81
++ Amazon EKS cluster version 1.34 – `kube-proxy` container image v1.34.6-eksbuild.81
++ Amazon EKS cluster version 1.33 – `kube-proxy` container image v1.33.10-minimal-eksbuild.81
++ Amazon EKS cluster version 1.32 – `kube-proxy` container image v1.32.13-minimal-eksbuild.84
 
 When you [update an Amazon EKS add-on type](updating-an-add-on.md), you specify a valid Amazon EKS add-on version, which might not be a version listed in this table. This is because [Amazon EKS add-on](workloads-add-ons-available-eks.md#add-ons-kube-proxy) versions don’t always match container image versions specified when updating the self-managed type of this add-on. When you update the self-managed type of this add-on, you specify a valid container image version listed in this table.

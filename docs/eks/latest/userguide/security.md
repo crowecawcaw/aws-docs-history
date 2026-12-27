@@ -34,6 +34,7 @@ When a workload needs stronger isolation than shared-kernel containers provide, 
 + [Analyze vulnerabilities in Amazon EKS](configuration-vulnerability-analysis.md)
 + [Compliance validation for Amazon EKS clusters](compliance.md)
 + [Security considerations for Amazon Elastic Kubernetes Service](security-eks.md)
++ [AWS Support access to Amazon EKS cluster metadata](support-metadata-access.md)
 + [Security considerations for Kubernetes](security-k8s.md)
 + [Security considerations for Amazon EKS Auto Mode](auto-security.md)
 + [Security considerations for EKS Capabilities](capabilities-security.md)

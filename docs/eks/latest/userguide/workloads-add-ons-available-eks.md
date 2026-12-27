@@ -403,6 +403,26 @@ eksctl create iamserviceaccount \
     --approve
 ```
 
+### Considerations
+<a name="amazon-cloudwatch-observability-considerations"></a>
++  **Log retention** – The add-on creates CloudWatch Logs log groups that keep log data indefinitely by default. To control storage costs, set a retention policy on each log group. For more information, see [Set log retention](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/container-insights-eks-otel-logs.html#container-insights-eks-otel-logs-retention) in the *Amazon CloudWatch User Guide*.
++  **GPU metrics on new instance types** – By default, the add-on schedules the NVIDIA Data Center GPU Manager (DCGM) exporter by using a list of GPU instance types. A GPU node whose instance type isn’t in the list for your add-on version doesn’t run the exporter and reports no DCGM metrics. To run the exporter on these nodes, set `dcgmExporter.affinity` in the add-on configuration values to a label that all of your GPU nodes have. The following example selects every NVIDIA GPU node that EKS Auto Mode manages:
+
+  ```yaml
+  dcgmExporter:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+            - matchExpressions:
+                - key: eks.amazonaws.com/instance-gpu-manufacturer
+                  operator: In
+                  values:
+                    - nvidia
+  ```
+
+  This setting replaces the default list. If your cluster also has GPU nodes that EKS Auto Mode doesn’t manage, add a term to `nodeSelectorTerms` that matches them. To change the configuration values, see [Update an Amazon EKS add-on](updating-an-add-on.md).
+
 ### Additional information
 <a name="amazon-cloudwatch-observability-information"></a>
 

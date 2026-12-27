@@ -132,6 +132,9 @@ Apply this policy before you set `networkPolicy: DefaultDeny` in your NodeClass.
 
 **Example**  
 
+------
+#### [ IPv4 ]
+
 ```yaml
 apiVersion: networking.k8s.aws/v1alpha1
 kind: ClusterNetworkPolicy
@@ -159,6 +162,9 @@ spec:
 ```
 Replace with your cluster’s CoreDNS IP address, the `.10` address of the Service CIDR. EKS Auto Mode runs CoreDNS on each node and doesn’t create a `kube-dns` Service. For more information, see [Determining the CoreDNS IP address](#auto-net-pol-coredns-ip). Using the specific CoreDNS IP (`/32`) rather than the entire service CIDR limits port 53 access to only the DNS service.
 
+------
+#### [ IPv6 ]
+
 ```yaml
 apiVersion: networking.k8s.aws/v1alpha1
 kind: ClusterNetworkPolicy
@@ -185,6 +191,8 @@ spec:
       name: allow-dns
 ```
 Replace with your cluster’s CoreDNS IPv6 address, the Service CIDR’s network address with `a` appended. EKS Auto Mode runs CoreDNS on each node and doesn’t create a `kube-dns` Service. For more information, see [Determining the CoreDNS IP address](#auto-net-pol-coredns-ip). Using the specific CoreDNS IP (`/128`) rather than the entire service CIDR limits port 53 access to only the DNS service.
+
+------
 
 **Note**  
 On IPv6 clusters, network policies don’t filter a Pod’s IPv4 egress. Pods on an IPv6 cluster also have an IPv4 interface for egress to IPv4 destinations. After a policy selects a Pod, such as this DNS policy, the Pod’s IPv4 egress isn’t restricted.

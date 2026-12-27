@@ -55,7 +55,7 @@ Reference this Node Class in your Node Pool configuration. For more information,
 
 ## Field descriptions
 <a name="_field_descriptions"></a>
-+  `fips` (boolean, optional): When set to `true`, provisions nodes using AMIs with FIPS 140-3 validated cryptographic modules. This setting selects FIPS-compliant AMIs; customers are responsible for managing their compliance requirements. For more information, see [AWS FIPS compliance](https://aws.amazon.com/compliance/fips/). Default: `false`.
++  `fips` (boolean, optional): When set to `true`, provisions nodes using AMIs with Federal Information Processing Standard (FIPS) 140-3 validated cryptographic modules. This setting selects FIPS-compliant AMIs; customers are responsible for managing their compliance requirements. For more information, see [AWS FIPS compliance](https://aws.amazon.com/compliance/fips/). Default: `false`.
 +  `kernelLockdown` (string, optional): Controls the kernel lockdown security module mode. Accepted values:
   +  `integrity`: Blocks methods for overwriting kernel memory or modifying kernel code. Prevents unsigned kernel modules from loading.
   +  `none`: Disables kernel lockdown protection.
@@ -64,7 +64,7 @@ Reference this Node Class in your Node Pool configuration. For more information,
 
 ## Considerations
 <a name="_considerations"></a>
-+ FIPS-compliant AMIs are available in AWS US East/West, AWS GovCloud (US), and AWS Canada (Central/West) Regions. For more information, see [AWS FIPS compliance](https://aws.amazon.com/compliance/fips/).
++ You can use FIPS-compliant AMIs in the AWS US East and US West Regions and the AWS GovCloud (US) Regions.
 + When using `kernelLockdown: "integrity"`, ensure your workloads don’t require loading unsigned kernel modules or modifying kernel memory.
 
 ## Related resources

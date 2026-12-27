@@ -16,9 +16,20 @@ When you create a new cluster, Amazon EKS creates an endpoint for the managed Ku
 EKS creates a unique dual-stack endpoint in the following format for new `IPv6` clusters that are made after October 2024. An *IPv6 cluster* is a cluster that you select `IPv6` in the IP family (`ipFamily`) setting of the cluster.
 
 **Example**  
+
+------
+#### [  AWS  ]
 EKS cluster public/private endpoint: `eks-cluster.{{region}}.api.aws` 
+
+------
+#### [  AWS GovCloud (US) ]
 EKS cluster public/private endpoint: `eks-cluster.{{region}}.api.aws` 
+
+------
+#### [ Amazon Web Services in China ]
 EKS cluster public/private endpoint: `eks-cluster.{{region}}.api.amazonwebservices.com.cn` 
+
+------
 
 Some `IPv6` clusters in the US East (N. Virginia), US East (Ohio), and US West (Oregon) AWS Regions use a different dual-stack endpoint naming convention. Their endpoints end in `us-east-1.eks.global.api.aws`, `us-east-2.eks.global.api.aws`, or `us-west-2.eks.global.api.aws`. This is only a difference in the domain name, and both formats are fully supported. If you allow access by domain name, such as in a VPN or proxy allow list, include both formats. To find the endpoint of your cluster, see the `endpoint` value in the output of the `aws eks describe-cluster` AWS CLI command.
 
@@ -31,9 +42,20 @@ The dual-stack cluster endpoint was introduced in October 2024. For more informa
 EKS creates a unique endpoint in the following format for each cluster that selects `IPv4` in the IP family (`ipFamily`) setting of the cluster:
 
 **Example**  
+
+------
+#### [  AWS  ]
 EKS cluster public/private endpoint `eks-cluster.{{region}}.eks.amazonaws.com` 
+
+------
+#### [  AWS GovCloud (US) ]
 EKS cluster public/private endpoint `eks-cluster.{{region}}.eks.amazonaws.com` 
+
+------
+#### [ Amazon Web Services in China ]
 EKS cluster public/private endpoint `eks-cluster.{{region}}.amazonwebservices.com.cn` 
+
+------
 
 **Note**  
 Before October 2024, `IPv6` clusters used this endpoint format also. For those clusters, both the public endpoint and the private endpoint have only `IPv4` addresses resolve from this endpoint.

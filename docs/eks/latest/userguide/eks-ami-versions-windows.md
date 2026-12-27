@@ -32,6 +32,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 **Example**  
 
+------
+#### [ Kubernetes version 1.37 ]
+
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
@@ -39,6 +42,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.37-2026.11.14`  |  `1.37.1`  |  `2.2.3`  |  `1.2.1`  | Nov AMI release | 
 |  `1.37-2026.10.16`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.37-2026.09.19`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.36 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -51,6 +57,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.36-2026.07.18`  |  `1.36.2`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.36-2026.06.18`  |  `1.36.2`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.36-2026.05.19`  |  `1.36.1`  |  `2.2.3`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.35 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -67,12 +76,17 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.35-2026.02.16`  |  `1.35.0`  |  `2.1.6`  |  `1.2.1`  |  | 
 |  `1.35-2026-01-22`  |  `1.35.0`  |  `2.1.6`  |  `1.2.1`  |  | 
 
+------
+
 ## Amazon EKS optimized Windows Server 2025 Full AMI
 <a name="eks-ami-versions-windows-2025-full"></a>
 
 The following tables list the current and previous versions of the Amazon EKS optimized Windows Server 2025 Full AMI.
 
 **Example**  
+
+------
+#### [ Kubernetes version 1.37 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -81,6 +95,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.37-2026.11.14`  |  `1.37.1`  |  `2.2.3`  |  `1.2.1`  | Nov AMI release | 
 |  `1.37-2026.10.16`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.37-2026.09.19`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.36 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -93,6 +110,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.36-2026.07.18`  |  `1.36.2`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.36-2026.06.18`  |  `1.36.2`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.36-2026.05.19`  |  `1.36.1`  |  `2.2.3`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.35 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -108,6 +128,8 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.35-2026.04.18`  |  `1.35.3`  |  `2.1.6`  |  `1.2.1`  |  | 
 |  `1.35-2026.02.16`  |  `1.35.0`  |  `2.1.6`  |  `1.2.1`  |  | 
 |  `1.35-2026-01-22`  |  `1.35.0`  |  `2.1.6`  |  `1.2.1`  |  | 
+
+------
 
 ## Amazon EKS optimized Windows Server 2022 Core AMI
 <a name="eks-ami-versions-windows-2022-core"></a>
@@ -116,6 +138,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 
 **Example**  
 
+------
+#### [ Kubernetes version 1.37 ]
+
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
@@ -123,6 +148,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.37-2026.11.14`  |  `1.37.1`  |  `2.2.3`  |  `1.2.1`  | Nov AMI release | 
 |  `1.37-2026.10.16`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.37-2026.09.19`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.36 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -135,6 +163,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.36-2026.07.18`  |  `1.36.2`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.36-2026.06.18`  |  `1.36.2`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.36-2026.05.19`  |  `1.36.1`  |  `2.2.3`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.35 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -150,6 +181,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.35-2026.04.18`  |  `1.35.3`  |  `2.1.6`  |  `1.2.1`  |  | 
 |  `1.35-2026.02.16`  |  `1.35.0`  |  `2.1.6`  |  `1.2.1`  |  | 
 |  `1.35-2026-01-22`  |  `1.35.0`  |  `2.1.6`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.34 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -169,6 +203,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.34-2025.11.14`  |  `1.34.1`  |  `2.1.4`  |  `1.2.1`  |  | 
 |  `1.34-2025.10.18`  |  `1.34.1`  |  `2.1.4`  |  `1.2.1`  |  | 
 |  `1.34-2025.09.13`  |  `1.34.0`  |  `2.1.4`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.33 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -192,6 +229,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.33-2025.07.16`  |  `1.33.1`  |  `1.7.27`  |  `1.2.1`  |  | 
 |  `1.33-2025.06.13`  |  `1.33.1`  |  `1.7.27`  |  `1.2.1`  |  | 
 |  `1.33-2025.05.17`  |  `1.33.1`  |  `1.7.27`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.32 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -219,6 +259,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.32-2025.03.14`  |  `1.32.1`  |  `1.7.20`  |  `1.1.3`  |  | 
 |  `1.32-2025.02.18`  |  `1.32.1`  |  `1.7.20`  |  `1.1.3`  |  | 
 |  `1.32-2025.01.15`  |  `1.32.0`  |  `1.7.20`  |  `1.1.3`  |  | 
+
+------
+#### [ Kubernetes version 1.31 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -252,6 +295,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.31-2024.10.01`  |  `1.31.1`  |  `1.7.20`  |  `1.1.3`  |  | 
 |  `1.31-2024.09.10`  |  `1.31.0`  |  `1.7.20`  |  `1.1.3`  |  | 
 
+------
+#### [ Kubernetes version 1.30 ]
+
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
@@ -282,6 +328,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.30-2024.07.10`  |  `1.30.2`  |  `1.7.14`  |  `1.1.2`  | Includes patches for `CVE-2024-5321`. | 
 |  `1.30-2024.06.17`  |  `1.30.0`  |  `1.7.14`  |  `1.1.2`  | Upgraded `containerd` to `1.7.14`. | 
 |  `1.30-2024.05.15`  |  `1.30.0`  |  `1.6.28`  |  `1.1.2`  |  | 
+
+------
+#### [ Kubernetes version 1.29 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -314,6 +363,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.29-2024.02.13`  |  `1.29.0`  |  `1.6.25`  |  `1.1.2`  |  | 
 |  `1.29-2024.02.06`  |  `1.29.0`  |  `1.6.25`  |  `1.1.2`  | Fixed a bug where the pause image was incorrectly deleted by `kubelet` garbage collection process. | 
 |  `1.29-2024.01.11`  |  `1.29.0`  |  `1.6.18`  |  `1.1.2`  | Excluded Standalone Windows Update [KB5034439](https://support.microsoft.com/en-au/topic/kb5034439-windows-recovery-environment-update-for-azure-stack-hci-version-22h2-and-windows-server-2022-january-9-2024-6f9d26e6-784c-4503-a3c6-0beedda443ca) on Windows Server 2022 Core AMIs. The KB applies only to Windows installations with a separate WinRE partition, which aren’t included with any of our Amazon EKS Optimized Windows AMIs. | 
+
+------
+#### [ Kubernetes version 1.28 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -348,12 +400,17 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.28-2023-09.27`  |  `1.28.2`  |  `1.6.6`  |  `1.1.2`  | Fixed a [security advisory](https://github.com/advisories/GHSA-6xv5-86q9-7xr8) in `kubelet`. | 
 |  `1.28-2023.09.12`  |  `1.28.1`  |  `1.6.6`  |  `1.1.2`  |  | 
 
+------
+
 ## Amazon EKS optimized Windows Server 2022 Full AMI
 <a name="eks-ami-versions-windows-2022-full"></a>
 
 The following tables list the current and previous versions of the Amazon EKS optimized Windows Server 2022 Full AMI.
 
 **Example**  
+
+------
+#### [ Kubernetes version 1.37 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -362,6 +419,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.37-2026.11.14`  |  `1.37.1`  |  `2.2.3`  |  `1.2.1`  | Nov AMI release | 
 |  `1.37-2026.10.16`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.37-2026.09.19`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.36 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -374,6 +434,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.36-2026.07.18`  |  `1.36.2`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.36-2026.06.18`  |  `1.36.2`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.36-2026.05.19`  |  `1.36.1`  |  `2.2.3`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.35 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -389,6 +452,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.35-2026.04.18`  |  `1.35.3`  |  `2.1.6`  |  `1.2.1`  |  | 
 |  `1.35-2026.02.16`  |  `1.35.0`  |  `2.1.6`  |  `1.2.1`  |  | 
 |  `1.35-2026-01-22`  |  `1.35.0`  |  `2.1.6`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.34 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -408,6 +474,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.34-2025.11.14`  |  `1.34.1`  |  `2.1.4`  |  `1.2.1`  |  | 
 |  `1.34-2025.10.18`  |  `1.34.1`  |  `2.1.4`  |  `1.2.1`  |  | 
 |  `1.34-2025.09.13`  |  `1.34.0`  |  `2.1.4`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.33 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -431,6 +500,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.33-2025.07.16`  |  `1.33.1`  |  `1.7.27`  |  `1.2.1`  |  | 
 |  `1.33-2025.06.13`  |  `1.33.1`  |  `1.7.27`  |  `1.2.1`  |  | 
 |  `1.33-2025.05.17`  |  `1.33.1`  |  `1.7.27`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.32 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -458,6 +530,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.32-2025.03.14`  |  `1.32.1`  |  `1.7.20`  |  `1.1.3`  |  | 
 |  `1.32-2025.02.18`  |  `1.32.1`  |  `1.7.20`  |  `1.1.3`  |  | 
 |  `1.32-2025.01.01`  |  `1.32.0`  |  `1.7.20`  |  `1.1.3`  |  | 
+
+------
+#### [ Kubernetes version 1.31 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -491,6 +566,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.31-2024.10.01`  |  `1.31.1`  |  `1.7.20`  |  `1.1.3`  |  | 
 |  `1.31-2024.09.10`  |  `1.31.0`  |  `1.7.20`  |  `1.1.3`  |  | 
 
+------
+#### [ Kubernetes version 1.30 ]
+
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
@@ -521,6 +599,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.30-2024.07.10`  |  `1.30.2`  |  `1.7.14`  |  `1.1.2`  | Includes patches for `CVE-2024-5321`. | 
 |  `1.30-2024.06.17`  |  `1.30.0`  |  `1.7.14`  |  `1.1.2`  | Upgraded `containerd` to `1.7.14`. | 
 |  `1.30-2024.05.15`  |  `1.30.0`  |  `1.6.28`  |  `1.1.2`  |  | 
+
+------
+#### [ Kubernetes version 1.29 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -553,6 +634,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.29-2024.02.13`  |  `1.29.0`  |  `1.6.25`  |  `1.1.2`  |  | 
 |  `1.29-2024.02.06`  |  `1.29.0`  |  `1.6.25`  |  `1.1.2`  | Fixed a bug where the pause image was incorrectly deleted by `kubelet` garbage collection process. | 
 |  `1.29-2024.01.09`  |  `1.29.0`  |  `1.6.18`  |  `1.1.2`  |  | 
+
+------
+#### [ Kubernetes version 1.28 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -587,12 +671,17 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.28-2023-09.27`  |  `1.28.2`  |  `1.6.6`  |  `1.1.2`  | Fixed a [security advisory](https://github.com/advisories/GHSA-6xv5-86q9-7xr8) in `kubelet`. | 
 |  `1.28-2023.09.12`  |  `1.28.1`  |  `1.6.6`  |  `1.1.2`  |  | 
 
+------
+
 ## Amazon EKS optimized Windows Server 2019 Core AMI
 <a name="eks-ami-versions-windows-2019-core"></a>
 
 The following tables list the current and previous versions of the Amazon EKS optimized Windows Server 2019 Core AMI.
 
 **Example**  
+
+------
+#### [ Kubernetes version 1.37 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -601,6 +690,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.37-2026.11.14`  |  `1.37.1`  |  `2.2.3`  |  `1.2.1`  | Nov AMI release | 
 |  `1.37-2026.10.16`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.37-2026.09.19`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.36 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -613,6 +705,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.36-2026.07.18`  |  `1.36.2`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.36-2026.06.18`  |  `1.36.2`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.36-2026.05.19`  |  `1.36.1`  |  `2.2.3`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.35 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -628,6 +723,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.35-2026.04.18`  |  `1.35.3`  |  `2.1.6`  |  `1.2.1`  |  | 
 |  `1.35-2026.02.16`  |  `1.35.0`  |  `2.1.6`  |  `1.2.1`  |  | 
 |  `1.35-2026-01-22`  |  `1.35.0`  |  `2.1.6`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.34 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -647,6 +745,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.34-2025.11.14`  |  `1.34.1`  |  `2.1.4`  |  `1.2.1`  |  | 
 |  `1.34-2025.10.18`  |  `1.34.1`  |  `2.1.4`  |  `1.2.1`  |  | 
 |  `1.34-2025.09.13`  |  `1.34.0`  |  `2.1.4`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.33 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -670,6 +771,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.33-2025.07.16`  |  `1.33.1`  |  `1.7.27`  |  `1.2.1`  |  | 
 |  `1.33-2025.06.13`  |  `1.33.1`  |  `1.7.27`  |  `1.2.1`  |  | 
 |  `1.33-2025.05.17`  |  `1.33.1`  |  `1.7.27`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.32 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -697,6 +801,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.32-2025.03.14`  |  `1.32.1`  |  `1.7.20`  |  `1.1.3`  |  | 
 |  `1.32-2025.02.18`  |  `1.32.1`  |  `1.7.20`  |  `1.1.3`  |  | 
 |  `1.32-2025.01.15`  |  `1.32.4`  |  `1.7.20`  |  `1.1.3`  |  | 
+
+------
+#### [ Kubernetes version 1.31 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -730,6 +837,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.31-2024.10.01`  |  `1.31.1`  |  `1.7.20`  |  `1.1.3`  |  | 
 |  `1.31-2024.09.10`  |  `1.31.0`  |  `1.7.20`  |  `1.1.3`  |  | 
 
+------
+#### [ Kubernetes version 1.30 ]
+
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
@@ -760,6 +870,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.30-2024.07.10`  |  `1.30.2`  |  `1.7.14`  |  `1.1.2`  | Includes patches for `CVE-2024-5321`. | 
 |  `1.30-2024.06.17`  |  `1.30.0`  |  `1.7.14`  |  `1.1.2`  | Upgraded `containerd` to `1.7.14`. | 
 |  `1.30-2024.05.15`  |  `1.30.0`  |  `1.6.28`  |  `1.1.2`  |  | 
+
+------
+#### [ Kubernetes version 1.29 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -792,6 +905,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.29-2024.02.13`  |  `1.29.0`  |  `1.6.25`  |  `1.1.2`  |  | 
 |  `1.29-2024.02.06`  |  `1.29.0`  |  `1.6.25`  |  `1.1.2`  | Fixed a bug where the pause image was incorrectly deleted by `kubelet` garbage collection process. | 
 |  `1.29-2024.01.09`  |  `1.29.0`  |  `1.6.18`  |  `1.1.2`  |  | 
+
+------
+#### [ Kubernetes version 1.28 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -826,12 +942,17 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.28-2023-09.27`  |  `1.28.2`  |  `1.6.6`  |  `1.1.2`  | Fixed a [security advisory](https://github.com/advisories/GHSA-6xv5-86q9-7xr8) in `kubelet`. | 
 |  `1.28-2023.09.12`  |  `1.28.1`  |  `1.6.6`  |  `1.1.2`  |  | 
 
+------
+
 ## Amazon EKS optimized Windows Server 2019 Full AMI
 <a name="eks-ami-versions-windows-2019-full"></a>
 
 The following tables list the current and previous versions of the Amazon EKS optimized Windows Server 2019 Full AMI.
 
 **Example**  
+
+------
+#### [ Kubernetes version 1.37 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -840,6 +961,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.37-2026.11.14`  |  `1.37.1`  |  `2.2.3`  |  `1.2.1`  | Nov AMI release | 
 |  `1.37-2026.10.16`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.37-2026.09.19`  |  `1.37.0`  |  `2.2.3`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.36 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -852,6 +976,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.36-2026.07.18`  |  `1.36.2`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.36-2026.06.18`  |  `1.36.2`  |  `2.2.3`  |  `1.2.1`  |  | 
 |  `1.36-2026.05.19`  |  `1.36.1`  |  `2.2.3`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.35 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -867,6 +994,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.35-2026.04.18`  |  `1.35.3`  |  `2.1.6`  |  `1.2.1`  |  | 
 |  `1.35-2026.02.16`  |  `1.35.0`  |  `2.1.6`  |  `1.2.1`  |  | 
 |  `1.35-2026-01-22`  |  `1.35.0`  |  `2.1.6`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.34 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -886,6 +1016,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.34-2025.11.14`  |  `1.34.1`  |  `2.1.4`  |  `1.2.1`  |  | 
 |  `1.34-2025.10.18`  |  `1.34.1`  |  `2.1.4`  |  `1.2.1`  |  | 
 |  `1.34-2025.09.13`  |  `1.34.0`  |  `2.1.4`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.33 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -909,6 +1042,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.33-2025.07.16`  |  `1.33.1`  |  `1.7.27`  |  `1.2.1`  |  | 
 |  `1.33-2025.06.13`  |  `1.33.1`  |  `1.7.27`  |  `1.2.1`  |  | 
 |  `1.33-2025.05.17`  |  `1.33.1`  |  `1.7.27`  |  `1.2.1`  |  | 
+
+------
+#### [ Kubernetes version 1.32 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -936,6 +1072,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.32-2025.03.14`  |  `1.32.1`  |  `1.7.20`  |  `1.1.3`  |  | 
 |  `1.32-2025.02.18`  |  `1.32.1`  |  `1.7.20`  |  `1.1.3`  |  | 
 |  `1.32-2025.01.15`  |  `1.32.0`  |  `1.7.20`  |  `1.1.3`  |  | 
+
+------
+#### [ Kubernetes version 1.31 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -969,6 +1108,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.31-2024.10.01`  |  `1.31.1`  |  `1.7.20`  |  `1.1.3`  |  | 
 |  `1.31-2024.09.10`  |  `1.31.0`  |  `1.7.20`  |  `1.1.3`  |  | 
 
+------
+#### [ Kubernetes version 1.30 ]
+
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
@@ -999,6 +1141,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.30-2024.07.10`  |  `1.30.2`  |  `1.7.14`  |  `1.1.2`  | Includes patches for `CVE-2024-5321`. | 
 |  `1.30-2024.06.17`  |  `1.30.0`  |  `1.7.14`  |  `1.1.2`  | Upgraded `containerd` to `1.7.14`. | 
 |  `1.30-2024.05.15`  |  `1.30.0`  |  `1.6.28`  |  `1.1.2`  |  | 
+
+------
+#### [ Kubernetes version 1.29 ]
 
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
@@ -1032,6 +1177,9 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.29-2024.02.06`  |  `1.29.0`  |  `1.6.25`  |  `1.1.2`  | Fixed a bug where the pause image was incorrectly deleted by `kubelet` garbage collection process. | 
 |  `1.29-2024.01.09`  |  `1.29.0`  |  `1.6.18`  |  `1.1.2`  |  | 
 
+------
+#### [ Kubernetes version 1.28 ]
+
 
 | AMI version | kubelet version | containerd version | csi-proxy version | Release notes | 
 | --- | --- | --- | --- | --- | 
@@ -1064,3 +1212,5 @@ The following tables list the current and previous versions of the Amazon EKS op
 |  `1.28-2023.10.19`  |  `1.28.2`  |  `1.6.18`  |  `1.1.2`  | Upgraded `containerd` to `1.6.18`. Added new [bootstrap script environment variables](eks-optimized-windows-ami.md#bootstrap-script-configuration-parameters) (`SERVICE_IPV4_CIDR` and `EXCLUDED_SNAT_CIDRS`). | 
 |  `1.28-2023-09.27`  |  `1.28.2`  |  `1.6.6`  |  `1.1.2`  | Fixed a [security advisory](https://github.com/advisories/GHSA-6xv5-86q9-7xr8) in `kubelet`. | 
 |  `1.28-2023.09.12`  |  `1.28.1`  |  `1.6.6`  |  `1.1.2`  |  | 
+
+------

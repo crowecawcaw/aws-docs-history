@@ -57,6 +57,9 @@ Only the traffic listed in this table is affected by your egress configuration. 
 You can specify the control plane egress mode when you create a new cluster.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 Run the following command. Replace the {{placeholder values}} with your own.  
 
 ```bash
@@ -67,6 +70,8 @@ aws eks create-cluster \
     --kubernetes-network-config "ipFamily=ipv4" \
     --region region-code
 ```
+
+------
 
 You can use `ipFamily=ipv6` for IPv6 clusters. When using IPv6 with `CUSTOMER_ROUTED` mode, ensure your subnets have an egress-only internet gateway for IPv6 traffic in addition to a NAT gateway for IPv4 traffic.
 
