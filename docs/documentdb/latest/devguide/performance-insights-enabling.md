@@ -71,16 +71,24 @@ Call the `modify-db-instance` AWS AWS CLI command and provide the following valu
 **Example**  
 The following example enables Performance Insights for `sample-db-instance`:  
 
+------
+#### [ For Linux, macOS, or Unix: ]
+
 ```
 aws docdb modify-db-instance \
     --db-instance-identifier sample-db-instance \
     --enable-performance-insights
 ```
 
+------
+#### [ For Windows: ]
+
 ```
 aws docdb modify-db-instance ^
     --db-instance-identifier sample-db-instance ^
     --enable-performance-insights
 ```
+
+------
 
 ------

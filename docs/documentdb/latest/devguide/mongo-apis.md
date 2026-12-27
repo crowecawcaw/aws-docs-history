@@ -624,13 +624,13 @@ The `cursor.min()` and `cursor.max()` methods require a `hint` that names the in
 | Command | 3.6 | 4.0 | 5.0 | 8.0 | Elastic cluster | 
 | --- | --- | --- | --- | --- | --- | 
 | [$dateAdd](dateAdd.md) | No | No | Yes | Yes | Yes | 
-| [$dateDiff](dateDiff.md) | - | - | Yes | Yes | No | 
-| [$dateFromParts](dateFromParts.md) | No | No | Yes (5.0.1\+) | No | No | 
+| [$dateDiff](dateDiff.md) | No | No | Yes | Yes | No | 
+| [$dateFromParts](dateFromParts.md) | No | No | Yes (5.0.1\+) | Yes | No | 
 | [$dateFromString](dateFromString.md) | Yes | Yes | Yes | Yes | Yes | 
 | [$dateSubtract](dateSubtract.md) | No | No | Yes | Yes | Yes | 
-| [$dateToParts](dateToParts.md) | No | No | Yes (5.0.1\+) | No | No | 
+| [$dateToParts](dateToParts.md) | No | No | Yes (5.0.1\+) | Yes | No | 
 | [$dateToString](dateToString.md) | Yes | Yes | Yes | Yes | Yes | 
-| [$dateTrunc](dateTrunc.md) | - | - | No | Yes | No | 
+| [$dateTrunc](dateTrunc.md) | No | No | No | Yes | No | 
 | [$dayOfMonth](dayOfMonth.md) | Yes | Yes | Yes | Yes | Yes | 
 | [$dayOfWeek](dayOfWeek.md) | Yes | Yes | Yes | Yes | Yes | 
 | [$dayOfYear](dayOfYear.md) | Yes | Yes | Yes | Yes | Yes | 

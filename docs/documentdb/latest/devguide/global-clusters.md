@@ -19,7 +19,7 @@ A global cluster consists of one primary Region and up to 10 read-only secondary
 <a name="w2aac31b9b7"></a>
 + Global clusters are not supported on Amazon DocumentDB v3.6.
 + Global clusters are supported on all instance types except db.t3, db.t4g, and db.r4.
-+ Global clusters are not available in the following Regions: South America (São Paulo), Europe (Milan), China (Beijing), and China (Ningxia).
++ Global clusters are not available in the following Regions: China (Beijing) and China (Ningxia).
 + Switchover and global failover are not supported when Regions are on different engine versions. Manual failover is supported when there's an engine version mismatch.
 + Only the primary cluster performs write operations. Clients that perform write operations connect to the cluster endpoint of the primary cluster.
 + You can have a maximum of 10 secondary Regions and one primary Region for your cluster.

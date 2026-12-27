@@ -328,6 +328,11 @@ On engine 3.6 and 4.0, these read-availability features don't apply: an engine p
 
 Engine-patch downtime varies. The biggest factors are CPU utilization and memory pressure on the instance at the time of the patch, so right-sizing your instances matters. To minimize downtime, run the latest Amazon DocumentDB major engine version and spread instances across multiple Availability Zones.
 
+### Pending parameter changes during patching
+<a name="patch-pending-parameter-changes"></a>
+
+When you apply an engine patch, each instance restarts. The restart also applies any pending static parameter changes. This clears their `pending-reboot` status. You do not need to reboot again. For more information about static parameters, see [Managing Amazon DocumentDB cluster parameter groups](cluster_parameter_groups.md).
+
 ### Patch updates and replacements
 <a name="disappearing-engine-patches"></a>
 

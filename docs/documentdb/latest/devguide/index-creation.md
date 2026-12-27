@@ -14,7 +14,7 @@ This section helps you answer these questions and provides the commands and moni
 <a name="index-creation-guidelines"></a>
 
 The following guidelines include basic limits and configuration tradeoffs when creating new indexes:
-+ **Amazon DocumentDB version support** - While single worker indexing is supported on all Amazon DocumentDB versions, multiple worker indexing is supported only on Amazon DocumentDB versions 4.0 and 5.0.
++ **Amazon DocumentDB version support** - While single-worker indexing is supported on all Amazon DocumentDB versions, multiple-worker indexing is supported on Amazon DocumentDB version 4.0 and later.
 + **Performance trade-off** - Increasing the number of workers in the index creation process increases CPU utilization and read IO on the primary instance of your Amazon DocumentDB database. The resources needed to create a new index will not be available to your running workload.
 + **Elastic clusters** - Parallel indexing is not supported on Amazon DocumentDB elastic clusters.
 + **Serverless clusters** - Parallel indexing on serverless clusters requires a minimum capacity of at least 32 DCUs. Below this threshold, the `workers` parameter is accepted but the index build executes with a single worker. The maximum number of parallel workers scales with your configured minimum capacity: approximately `min_DCU / 8` workers are available. For example, at 32 DCUs you can use up to 4 workers, and at 64 DCUs you can use up to 8 workers.
