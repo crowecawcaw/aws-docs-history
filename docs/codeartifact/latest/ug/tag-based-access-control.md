@@ -23,7 +23,10 @@ The following examples demonstrate how to specify tag conditions in policies for
 
 **Example 1: Limit actions based on tags in the request**  
 The `AWSCodeArtifactAdminAccess` managed user policy gives users unlimited permission to perform any CodeArtifact action on any resource.  
-The following policy limits this power and denies unauthorized users permission to create repositories unless the request contains certain tags. To do that, it denies the `CreateRepository` action if the request does not specify a tag named `costcenter` with one of the values `1` or `2`. A customer's administrator must attach this IAM policy to unauthorized IAM users, in addition to the managed user policy.    
+The following policy limits this power and denies unauthorized users permission to create repositories unless the request contains certain tags. To do that, it denies the `CreateRepository` action if the request does not specify a tag named `costcenter` with one of the values `1` or `2`. A customer's administrator must attach this IAM policy to unauthorized IAM users, in addition to the managed user policy.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -57,9 +60,14 @@ The following policy limits this power and denies unauthorized users permission 
 }
 ```
 
+------
+
 **Example 2: Limit actions based on resource tags**  
 The `AWSCodeArtifactAdminAccess` managed user policy gives users unlimited permission to perform any CodeArtifact action on any resource.  
-The following policy limits this power and denies unauthorized users permission to perform actions on repositories in specified domains. To do that, it denies some actions if the resource has a tag named `Key1` with one of the values `Value1` or `Value2`. (The `aws:ResourceTag` condition key is used to control access to the resources based on the tags on those resources.) A customer's administrator must attach this IAM policy to unauthorized IAM users, in addition to the managed user policy.    
+The following policy limits this power and denies unauthorized users permission to perform actions on repositories in specified domains. To do that, it denies some actions if the resource has a tag named `Key1` with one of the values `Value1` or `Value2`. (The `aws:ResourceTag` condition key is used to control access to the resources based on the tags on those resources.) A customer's administrator must attach this IAM policy to unauthorized IAM users, in addition to the managed user policy.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -92,9 +100,14 @@ The following policy limits this power and denies unauthorized users permission 
 }
 ```
 
+------
+
 **Example 3: Allow actions based on resource tags**  
 The following policy grants users permission to perform actions on, and get information about, repositories and packages in CodeArtifact.  
-To do that, it allows specific actions if the repository has a tag named `Key1` with the value `Value1`. (The `aws:RequestTag` condition key is used to control which tags can be passed in an IAM request.) The `aws:TagKeys` condition ensures tag key case sensitivity. This policy is useful for IAM users who don't have the `AWSCodeArtifactAdminAccess` managed user policy attached. The managed policy gives users unlimited permission to perform any CodeArtifact action on any resource.    
+To do that, it allows specific actions if the repository has a tag named `Key1` with the value `Value1`. (The `aws:RequestTag` condition key is used to control which tags can be passed in an IAM request.) The `aws:TagKeys` condition ensures tag key case sensitivity. This policy is useful for IAM users who don't have the `AWSCodeArtifactAdminAccess` managed user policy attached. The managed policy gives users unlimited permission to perform any CodeArtifact action on any resource.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -119,9 +132,14 @@ To do that, it allows specific actions if the repository has a tag named `Key1` 
 }
 ```
 
+------
+
 **Example 4: Allow actions based on tags in the request**  
 The following policy grants users permission to create repositories in specified domains in CodeArtifact.  
-To do that, it allows the `CreateRepository` and `TagResource` actions if the create resource API in the request specifies a tag named `Key1` with the value `Value1`. (The `aws:RequestTag` condition key is used to control which tags can be passed in an IAM request.) The `aws:TagKeys` condition ensures tag key case sensitivity. This policy is useful for IAM users who don't have the `AWSCodeArtifactAdminAccess` managed user policy attached. The managed policy gives users unlimited permission to perform any CodeArtifact action on any resource.    
+To do that, it allows the `CreateRepository` and `TagResource` actions if the create resource API in the request specifies a tag named `Key1` with the value `Value1`. (The `aws:RequestTag` condition key is used to control which tags can be passed in an IAM request.) The `aws:TagKeys` condition ensures tag key case sensitivity. This policy is useful for IAM users who don't have the `AWSCodeArtifactAdminAccess` managed user policy attached. The managed policy gives users unlimited permission to perform any CodeArtifact action on any resource.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -144,3 +162,5 @@ To do that, it allows the `CreateRepository` and `TagResource` actions if the cr
   ]
 }
 ```
+
+------
