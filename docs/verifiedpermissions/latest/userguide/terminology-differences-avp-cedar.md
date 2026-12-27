@@ -69,6 +69,9 @@ The JSON formatting of entities in Verified Permissions using the `entityList` p
 **Example - Lists**  
 The following examples show how a list of entities is expressed in Cedar and Verified Permissions, respectively.  
 
+------
+#### [ Cedar ]
+
 ```JSON
 [
   {
@@ -82,6 +85,9 @@ The following examples show how a list of entities is expressed in Cedar and Ver
   }
 ]
 ```
+
+------
+#### [ Verified Permissions ]
 
 ```JSON
 {
@@ -111,8 +117,13 @@ The following examples show how a list of entities is expressed in Cedar and Ver
 }
 ```
 
+------
+
 **Example - Policy evaluation**  
 The following examples shows how entities are formatted for evaluating a policy in an authorization request in Cedar and Verified Permissions, respectively.  
+
+------
+#### [ Cedar ]
 
 ```JSON
 [
@@ -171,6 +182,9 @@ The following examples shows how entities are formatted for evaluating a policy 
     }
 ]
 ```
+
+------
+#### [ Verified Permissions ]
 
 ```JSON
 [
@@ -235,6 +249,8 @@ The following examples shows how entities are formatted for evaluating a policy 
     }
 ]
 ```
+
+------
 
 ## Length and size limits
 <a name="differences-length-limits"></a>
