@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/APIReference/).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-authentication-and-access-control.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/sqs/sqs.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/sqs/sqs.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by Amazon SQS](#list_sqs-operations)
@@ -295,6 +295,9 @@ You can specify the following actions in the `Action` element of an IAM policy s
 <a name="list_sqs-resources-for-iam-policies"></a>
 
 The following resource types are defined by this service and can be used in the `Resource` element of IAM permission policy statements.
+
+**Note**  
+The ARN of the queue is used only in IAM permission policies. In API and CLI calls, you use the queue's URL instead.
 
 
 

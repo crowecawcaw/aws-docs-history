@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/awssupport/latest/user/trusted-advisor.html).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/awssupport/latest/APIReference/).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/awssupport/latest/user/security.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/trustedadvisor/trustedadvisor.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/trustedadvisor/trustedadvisor.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by AWS Trusted Advisor](#list_trustedadvisor-operations)
@@ -98,6 +98,9 @@ The following table maps API operations to the IAM actions they authorize. Only 
 <a name="list_trustedadvisor-actions-as-permissions"></a>
 
 You can specify the following actions in the `Action` element of an IAM policy statement. For each action, the table lists the resource types and condition keys supported by that action. Use policies to grant permissions to perform an operation in AWS. When you use an action in a policy, you usually allow or deny access to the API operation or CLI command with the same name. However, in some cases, a single action controls access to more than one operation. Alternatively, some operations require several different actions.
+
+**Note**  
+The IAM Trusted Advisor policy description details apply only to the Trusted Advisor console. If you want to manage programmatic access to Trusted Advisor, use the Trusted Advisor operations in the AWS Support API.
 
 
 
@@ -370,6 +373,9 @@ The following actions are defined by AWS Trusted Advisor but are not directly in
 <a name="list_trustedadvisor-resources-for-iam-policies"></a>
 
 The following resource types are defined by this service and can be used in the `Resource` element of IAM permission policy statements.
+
+**Note**  
+The ARN for the checks resource type should not include a region. In the format instead of '${Region}' use a '\*' or the policy will not work correctly.
 
 
 

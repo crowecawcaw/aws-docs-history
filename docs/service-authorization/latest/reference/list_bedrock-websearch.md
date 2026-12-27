@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/bedrock/latest/userguide/web-search.html).
 + View a list of the [API operations available for this service](${UserGuideDocPage}).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/bedrock/latest/userguide/security-web-search.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/bedrock-websearch/bedrock-websearch.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/bedrock-websearch/bedrock-websearch.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [Actions defined by Amazon Bedrock Web Search](#list_bedrock-websearch-actions-as-permissions)

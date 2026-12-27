@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/awssupport/latest/user/getting-started.html).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/awssupport/latest/APIReference/Welcome.html).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/awssupport/latest/user/security.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/support/support.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/support/support.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by AWS Support](#list_support-operations)
@@ -141,6 +141,9 @@ The following table maps API operations to the IAM actions they authorize. Only 
 <a name="list_support-actions-as-permissions"></a>
 
 You can specify the following actions in the `Action` element of an IAM policy statement. For each action, the table lists the resource types and condition keys supported by that action. Use policies to grant permissions to perform an operation in AWS. When you use an action in a policy, you usually allow or deny access to the API operation or CLI command with the same name. However, in some cases, a single action controls access to more than one operation. Alternatively, some operations require several different actions.
+
+**Note**  
+Support provides the ability to access, modify and resolve cases, as well as use Trusted Advisor actions. When you use the Support API to call Trusted Advisor-related actions, none of the "trustedadvisor:\*" actions restrict your access. The "trustedadvisor:\*" actions apply only to Trusted Advisor in the AWS Management Console.
 
 
 

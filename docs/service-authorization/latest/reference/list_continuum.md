@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/continuum/latest/userguide/what-is-continuum.html).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/continuum/latest/APIReference/).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/continuum/latest/userguide/security-iam.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/continuum/continuum.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/continuum/continuum.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by AWS Continuum](#list_continuum-operations)
@@ -90,6 +90,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   CreateCollector  **
   - **IAM action:**  [continuum:CreateCollector](#list_continuum-action-CreateCollector)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [continuum:TagResource](#list_continuum-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** collector.continuum.amazonaws.com / **Access level:** Write
 
 - **   CreateEnvironment  **
@@ -487,61 +488,61 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [AssociateCollector](https://docs.aws.amazon.com/continuum/latest/APIReference/API_AssociateCollector.html)  **
   - **Description:** Grants permission to associate a collector with an environment
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:** [continuum:CollectorArn](#list_continuum-continuum_CollectorArn)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[continuum:CollectorArn](#list_continuum-continuum_CollectorArn)
   - **Access level:** Write
 
 - **   [BatchDeletePentests](https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchDeletePentests.html)  **
   - **Description:** Grants permission to delete multiple penetration tests in a single request
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [BatchGetPentestFindings](https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentestFindings.html)  **
   - **Description:** Grants permission to retrieve multiple penetration test findings in a single request
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [BatchGetPentestJobContentMetadata](https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentestJobContentMetadata.html)  **
   - **Description:** Grants permission to retrieve the content metadata of multiple penetration test jobs in a single request
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [BatchGetPentestJobTasks](https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentestJobTasks.html)  **
   - **Description:** Grants permission to retrieve multiple penetration test job tasks in a single request
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [BatchGetPentestJobs](https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentestJobs.html)  **
   - **Description:** Grants permission to retrieve multiple penetration test jobs in a single request
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [BatchGetPentestLoginValidationRuns](https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentestLoginValidationRuns.html)  **
   - **Description:** Grants permission to retrieve multiple login validation runs in a single request
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [BatchGetPentestThreatModelRuns](https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentestThreatModelRuns.html)  **
   - **Description:** Grants permission to retrieve multiple threat model runs in a single request
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [BatchGetPentestThreats](https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentestThreats.html)  **
   - **Description:** Grants permission to retrieve multiple threats in a single request
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [BatchGetPentests](https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetPentests.html)  **
   - **Description:** Grants permission to retrieve multiple penetration tests in a single request
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [BatchGetTargetDomains](https://docs.aws.amazon.com/continuum/latest/APIReference/API_BatchGetTargetDomains.html)  **
@@ -553,31 +554,31 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [CreateCodeFinding](https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreateCodeFinding.html)  **
   - **Description:** Grants permission to create a code finding in an environment
   - **Resource types (\*required):** [code-findings\*](#list_continuum-resource-code-findings) / **Condition keys:**  
-  - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments) / **Condition keys:**  
+  - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [CreateCodeScan](https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreateCodeScan.html)  **
   - **Description:** Grants permission to start a code scan of an environment
   - **Resource types (\*required):** [code-scans\*](#list_continuum-resource-code-scans) / **Condition keys:**  
-  - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments) / **Condition keys:**  
+  - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [CreateCollector](https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreateCollector.html)  **
   - **Description:** Grants permission to create a collector
   - **Resource types (\*required):** [collectors\*](#list_continuum-resource-collectors)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_continuum-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)
   - **Access level:** Write
 
 - **   [CreateEnvironment](https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreateEnvironment.html)  **
   - **Description:** Grants permission to create an environment
-  - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments) / **Condition keys:** [continuum:RepositoryName](#list_continuum-continuum_RepositoryName)
-  - **Resource types (\*required):** [integrations](#list_continuum-resource-integrations) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[continuum:RepositoryName](#list_continuum-continuum_RepositoryName)
+  - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_continuum-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)<br />[continuum:RepositoryName](#list_continuum-continuum_RepositoryName)
+  - **Resource types (\*required):** [integrations](#list_continuum-resource-integrations) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_continuum-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)<br />[continuum:RepositoryName](#list_continuum-continuum_RepositoryName)
   - **Access level:** Write
 
 - **   [CreateIntegration](https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreateIntegration.html)  **
   - **Description:** Grants permission to create an integration with an external source provider
-  - **Resource types (\*required):** [integrations\*](#list_continuum-resource-integrations)
-  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_continuum-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)<br />[continuum:S3BucketName](#list_continuum-continuum_S3BucketName)
+  - **Resource types (\*required):** [integrations\*](#list_continuum-resource-integrations) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_continuum-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)<br />[continuum:S3BucketName](#list_continuum-continuum_S3BucketName)
+  - **Resource types (\*required):** [private-connections](#list_continuum-resource-private-connections) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_continuum-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)<br />[continuum:S3BucketName](#list_continuum-continuum_S3BucketName)
   - **Access level:** Write
 
 - **   [CreatePackageDecision](https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreatePackageDecision.html)  **
@@ -589,7 +590,13 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [CreatePentest](https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreatePentest.html)  **
   - **Description:** Grants permission to create a penetration test in an environment
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [CreatePrivateConnection](https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreatePrivateConnection.html)  **
+  - **Description:** Grants permission to create a private connection
+  - **Resource types (\*required):** [private-connections\*](#list_continuum-resource-private-connections)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_continuum-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)
   - **Access level:** Write
 
 - **   [CreateSupplyChainPolicy](https://docs.aws.amazon.com/continuum/latest/APIReference/API_CreateSupplyChainPolicy.html)  **
@@ -613,18 +620,24 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [DeleteCollector](https://docs.aws.amazon.com/continuum/latest/APIReference/API_DeleteCollector.html)  **
   - **Description:** Grants permission to delete a collector
   - **Resource types (\*required):** [collectors\*](#list_continuum-resource-collectors)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [DeleteEnvironment](https://docs.aws.amazon.com/continuum/latest/APIReference/API_DeleteEnvironment.html)  **
   - **Description:** Grants permission to delete an environment
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [DeleteIntegration](https://docs.aws.amazon.com/continuum/latest/APIReference/API_DeleteIntegration.html)  **
   - **Description:** Grants permission to delete an integration
   - **Resource types (\*required):** [integrations\*](#list_continuum-resource-integrations)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeletePrivateConnection](https://docs.aws.amazon.com/continuum/latest/APIReference/API_DeletePrivateConnection.html)  **
+  - **Description:** Grants permission to delete a private connection
+  - **Resource types (\*required):** [private-connections\*](#list_continuum-resource-private-connections)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
@@ -649,7 +662,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [DisassociateCollector](https://docs.aws.amazon.com/continuum/latest/APIReference/API_DisassociateCollector.html)  **
   - **Description:** Grants permission to disassociate a collector from an environment
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:** [continuum:CollectorArn](#list_continuum-continuum_CollectorArn)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[continuum:CollectorArn](#list_continuum-continuum_CollectorArn)
   - **Access level:** Write
 
 - **   [GetCodeFinding](https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetCodeFinding.html)  **
@@ -679,19 +692,19 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [GetCollector](https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetCollector.html)  **
   - **Description:** Grants permission to get a collector
   - **Resource types (\*required):** [collectors\*](#list_continuum-resource-collectors)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [GetCollectorDataAccessAuthorization](https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetCollectorDataAccessAuthorization.html)  **
   - **Description:** Grants permission to access the data of a collector from an environment
   - **Resource types (\*required):** [collectors\*](#list_continuum-resource-collectors)
-  - **Condition keys:** [continuum:EnvironmentArn](#list_continuum-continuum_EnvironmentArn)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[continuum:EnvironmentArn](#list_continuum-continuum_EnvironmentArn)
   - **Access level:** Read
 
 - **   [GetEnvironment](https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetEnvironment.html)  **
   - **Description:** Grants permission to get an environment
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [GetIntegration](https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetIntegration.html)  **
@@ -706,10 +719,28 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** Read
 
+- **   [GetPentestEstimate](https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetPentestEstimate.html)  **
+  - **Description:** Grants permission to get the estimate for a penetration test
+  - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetPrivateConnection](https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetPrivateConnection.html)  **
+  - **Description:** Grants permission to get a private connection
+  - **Resource types (\*required):** [private-connections\*](#list_continuum-resource-private-connections)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetProviderRegistrationManifest](https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetProviderRegistrationManifest.html)  **
+  - **Description:** Grants permission to retrieve the provider registration manifest used for browser-based integration registration
+  - **Resource types (\*required):** [integrations\*](#list_continuum-resource-integrations)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
 - **   [GetResourcePolicy](https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetResourcePolicy.html)  **
   - **Description:** Grants permission to get the resource policy attached to a resource
   - **Resource types (\*required):** [collectors\*](#list_continuum-resource-collectors)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [GetSupplyChainManagedPolicy](https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetSupplyChainManagedPolicy.html)  **
@@ -739,19 +770,19 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [ListAssociatedCollectors](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListAssociatedCollectors.html)  **
   - **Description:** Grants permission to list the collectors associated with an environment
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListAssociatedEnvironments](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListAssociatedEnvironments.html)  **
   - **Description:** Grants permission to list the environments associated with a collector
   - **Resource types (\*required):** [collectors\*](#list_continuum-resource-collectors)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListCodeFindings](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListCodeFindings.html)  **
   - **Description:** Grants permission to list the code findings in an environment
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListCodeIssueArtifacts](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListCodeIssueArtifacts.html)  **
@@ -763,19 +794,19 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [ListCodeIssues](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListCodeIssues.html)  **
   - **Description:** Grants permission to list the code issues in an environment
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListCodeScans](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListCodeScans.html)  **
   - **Description:** Grants permission to list the code scans of an environment
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListCollectors](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListCollectors.html)  **
   - **Description:** Grants permission to list collectors
   - **Resource types (\*required):** [collectors\*](#list_continuum-resource-collectors)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListDecisionEvidence](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListDecisionEvidence.html)  **
@@ -787,7 +818,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [ListEnvironments](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListEnvironments.html)  **
   - **Description:** Grants permission to list environments
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListIntegrations](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListIntegrations.html)  **
@@ -805,43 +836,43 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [ListPentestActorMessages](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestActorMessages.html)  **
   - **Description:** Grants permission to list the MFA messages received for a penetration test actor at its service-generated address
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListPentestDiscoveredDomains](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestDiscoveredDomains.html)  **
   - **Description:** Grants permission to list the domains discovered by a penetration test
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListPentestDiscoveredEndpoints](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestDiscoveredEndpoints.html)  **
   - **Description:** Grants permission to list the endpoints discovered by a penetration test job
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListPentestFindings](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestFindings.html)  **
   - **Description:** Grants permission to list penetration test findings
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListPentestIntegratedResources](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestIntegratedResources.html)  **
   - **Description:** Grants permission to list the integrated resources of an environment
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListPentestJobTasks](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestJobTasks.html)  **
   - **Description:** Grants permission to list the tasks of a penetration test job
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListPentestJobs](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestJobs.html)  **
   - **Description:** Grants permission to list penetration test jobs
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListPentestResourcesFromIntegration](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestResourcesFromIntegration.html)  **
@@ -853,19 +884,25 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [ListPentestThreatModelRuns](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestThreatModelRuns.html)  **
   - **Description:** Grants permission to list threat model runs
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListPentestThreats](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentestThreats.html)  **
   - **Description:** Grants permission to list the threats found by a threat model run
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListPentests](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPentests.html)  **
   - **Description:** Grants permission to list penetration tests
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
+  - **Access level:** List
+
+- **   [ListPrivateConnections](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListPrivateConnections.html)  **
+  - **Description:** Grants permission to list private connections
+  - **Resource types (\*required):** [private-connections\*](#list_continuum-resource-private-connections)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListSupplyChainPolicies](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListSupplyChainPolicies.html)  **
@@ -882,7 +919,10 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [ListTagsForResource](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ListTagsForResource.html)  **
   - **Description:** Grants permission to list tags for a Continuum resource
+  - **Resource types (\*required):** [collectors](#list_continuum-resource-collectors) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [environments](#list_continuum-resource-environments) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [integrations](#list_continuum-resource-integrations) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [private-connections](#list_continuum-resource-private-connections) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [supply-chain-policy](#list_continuum-resource-supply-chain-policy) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [supply-chain-policy-exception](#list_continuum-resource-supply-chain-policy-exception) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [target-domain](#list_continuum-resource-target-domain) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
@@ -897,54 +937,75 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [PutResourcePolicy](https://docs.aws.amazon.com/continuum/latest/APIReference/API_PutResourcePolicy.html)  **
   - **Description:** Grants permission to attach a resource policy to a resource
   - **Resource types (\*required):** [collectors\*](#list_continuum-resource-collectors)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [ResumePentestJob](https://docs.aws.amazon.com/continuum/latest/APIReference/API_ResumePentestJob.html)  **
+  - **Description:** Grants permission to resume a paused or stopped penetration test job
+  - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [StartIntegrationAuthorization](https://docs.aws.amazon.com/continuum/latest/APIReference/API_StartIntegrationAuthorization.html)  **
   - **Description:** Grants permission to start an OAuth authorization for a new integration
-  - **Resource types (\*required):** 
-  - **Condition keys:**  
+  - **Resource types (\*required):** [private-connections](#list_continuum-resource-private-connections)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [StartPentestCodeRemediation](https://docs.aws.amazon.com/continuum/latest/APIReference/API_StartPentestCodeRemediation.html)  **
   - **Description:** Grants permission to start code remediation for penetration test findings
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [StartPentestEstimationRun](https://docs.aws.amazon.com/continuum/latest/APIReference/API_StartPentestEstimationRun.html)  **
+  - **Description:** Grants permission to start an estimation run for a penetration test
+  - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [StartPentestJob](https://docs.aws.amazon.com/continuum/latest/APIReference/API_StartPentestJob.html)  **
   - **Description:** Grants permission to start a penetration test job
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [StartPentestLoginValidationRun](https://docs.aws.amazon.com/continuum/latest/APIReference/API_StartPentestLoginValidationRun.html)  **
   - **Description:** Grants permission to start a login validation run for a penetration test
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [StartPentestThreatModelRun](https://docs.aws.amazon.com/continuum/latest/APIReference/API_StartPentestThreatModelRun.html)  **
   - **Description:** Grants permission to start a threat model run for a penetration test
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [StopPentestEstimationRun](https://docs.aws.amazon.com/continuum/latest/APIReference/API_StopPentestEstimationRun.html)  **
+  - **Description:** Grants permission to stop a running estimation run for the penetration test
+  - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [StopPentestJob](https://docs.aws.amazon.com/continuum/latest/APIReference/API_StopPentestJob.html)  **
   - **Description:** Grants permission to stop a running penetration test job
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [StopPentestThreatModelRun](https://docs.aws.amazon.com/continuum/latest/APIReference/API_StopPentestThreatModelRun.html)  **
   - **Description:** Grants permission to stop a running threat model run
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [TagResource](https://docs.aws.amazon.com/continuum/latest/APIReference/API_TagResource.html)  **
   - **Description:** Grants permission to add tags to a Continuum resource
+  - **Resource types (\*required):** [collectors](#list_continuum-resource-collectors) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_continuum-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)
+  - **Resource types (\*required):** [environments](#list_continuum-resource-environments) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_continuum-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)
   - **Resource types (\*required):** [integrations](#list_continuum-resource-integrations) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_continuum-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)
+  - **Resource types (\*required):** [private-connections](#list_continuum-resource-private-connections) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_continuum-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)
   - **Resource types (\*required):** [supply-chain-policy](#list_continuum-resource-supply-chain-policy) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_continuum-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)
   - **Resource types (\*required):** [supply-chain-policy-exception](#list_continuum-resource-supply-chain-policy-exception) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_continuum-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)
   - **Resource types (\*required):** [target-domain](#list_continuum-resource-target-domain) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_continuum-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)
@@ -952,7 +1013,10 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [UntagResource](https://docs.aws.amazon.com/continuum/latest/APIReference/API_UntagResource.html)  **
   - **Description:** Grants permission to remove tags from a Continuum resource
+  - **Resource types (\*required):** [collectors](#list_continuum-resource-collectors) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)
+  - **Resource types (\*required):** [environments](#list_continuum-resource-environments) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)
   - **Resource types (\*required):** [integrations](#list_continuum-resource-integrations) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)
+  - **Resource types (\*required):** [private-connections](#list_continuum-resource-private-connections) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)
   - **Resource types (\*required):** [supply-chain-policy](#list_continuum-resource-supply-chain-policy) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)
   - **Resource types (\*required):** [supply-chain-policy-exception](#list_continuum-resource-supply-chain-policy-exception) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)
   - **Resource types (\*required):** [target-domain](#list_continuum-resource-target-domain) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_continuum-aws_TagKeys)
@@ -961,12 +1025,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [UpdateCollector](https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdateCollector.html)  **
   - **Description:** Grants permission to update a collector
   - **Resource types (\*required):** [collectors\*](#list_continuum-resource-collectors)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [UpdateEnvironment](https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdateEnvironment.html)  **
   - **Description:** Grants permission to update an environment
-  - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments) / **Condition keys:** [continuum:RepositoryName](#list_continuum-continuum_RepositoryName)
+  - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[continuum:RepositoryName](#list_continuum-continuum_RepositoryName)
   - **Resource types (\*required):** [integrations](#list_continuum-resource-integrations) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)<br />[continuum:RepositoryName](#list_continuum-continuum_RepositoryName)
   - **Access level:** Write
 
@@ -979,25 +1043,31 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [UpdatePentest](https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdatePentest.html)  **
   - **Description:** Grants permission to update a penetration test
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [UpdatePentestDiscoveredDomains](https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdatePentestDiscoveredDomains.html)  **
   - **Description:** Grants permission to update the classification of domains discovered by a penetration test
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [UpdatePentestFinding](https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdatePentestFinding.html)  **
   - **Description:** Grants permission to update a penetration test finding
   - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments)
-  - **Condition keys:**  
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [UpdatePentestIntegratedResources](https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdatePentestIntegratedResources.html)  **
   - **Description:** Grants permission to update the integrated resources of an environment
-  - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments) / **Condition keys:**  
+  - **Resource types (\*required):** [environments\*](#list_continuum-resource-environments) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [integrations\*](#list_continuum-resource-integrations) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [UpdatePrivateConnectionCertificate](https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdatePrivateConnectionCertificate.html)  **
+  - **Description:** Grants permission to update the certificate of a private connection
+  - **Resource types (\*required):** [private-connections\*](#list_continuum-resource-private-connections)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [UpdateSupplyChainPolicy](https://docs.aws.amazon.com/continuum/latest/APIReference/API_UpdateSupplyChainPolicy.html)  **
@@ -1038,9 +1108,10 @@ The following resource types are defined by this service and can be used in the 
 |  [code-findings](https://docs.aws.amazon.com/continuum/latest/APIReference/code-findings.html)  | arn:${Partition}:continuum:${Region}:${Account}:environments/${EnvironmentId}/code-findings/${FindingId} |   | 
 |  [code-issues](https://docs.aws.amazon.com/continuum/latest/APIReference/code-issues.html)  | arn:${Partition}:continuum:${Region}:${Account}:environments/${EnvironmentId}/code-issues/${IssueId} |   | 
 |  [code-scans](https://docs.aws.amazon.com/continuum/latest/APIReference/code-scans.html)  | arn:${Partition}:continuum:${Region}:${Account}:environments/${EnvironmentId}/code-scans/${ScanRunId} |   | 
-|  [collectors](https://docs.aws.amazon.com/continuum/latest/APIReference/collectors.html)  | arn:${Partition}:continuum:${Region}:${Account}:collectors/${CollectorId} |   | 
-|  [environments](https://docs.aws.amazon.com/continuum/latest/APIReference/environments.html)  | arn:${Partition}:continuum:${Region}:${Account}:environments/${EnvironmentId} |   | 
+|  [collectors](https://docs.aws.amazon.com/continuum/latest/APIReference/collectors.html)  | arn:${Partition}:continuum:${Region}:${Account}:collectors/${CollectorId} | [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_) | 
+|  [environments](https://docs.aws.amazon.com/continuum/latest/APIReference/environments.html)  | arn:${Partition}:continuum:${Region}:${Account}:environments/${EnvironmentId} | [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_) | 
 |  [integrations](https://docs.aws.amazon.com/continuum/latest/APIReference/integrations.html)  | arn:${Partition}:continuum:${Region}:${Account}:integrations/${IntegrationId} | [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_) | 
+|  [private-connections](https://docs.aws.amazon.com/continuum/latest/APIReference/integrations.html)  | arn:${Partition}:continuum:${Region}:${Account}:private-connections/${PrivateConnectionId} | [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_) | 
 |  [supply-chain-managed-policy](https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetSupplyChainManagedPolicy.html)  | arn:${Partition}:continuum:${Region}:${Account}:supply-chain-managed-policy/${ManagedPolicyId} |   | 
 |  [supply-chain-policy](https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetSupplyChainPolicy.html)  | arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy/${PolicyId} | [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_) | 
 |  [supply-chain-policy-exception](https://docs.aws.amazon.com/continuum/latest/APIReference/API_GetSupplyChainPolicyException.html)  | arn:${Partition}:continuum:${Region}:${Account}:supply-chain-policy-exception/${PolicyExceptionId} | [aws:ResourceTag/${TagKey}](#list_continuum-aws_ResourceTag___TagKey_) | 

@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/securityhub/latest/userguide/).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/securityhub/1.0/APIReference/).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-access.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/securityhub/securityhub.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/securityhub/securityhub.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by AWS Security Hub](#list_securityhub-operations)
@@ -225,6 +225,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   DeleteMembers  **
   - **IAM action:**  [securityhub:DeleteMembers](#list_securityhub-action-DeleteMembers) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteProviderDeployment  **
+  - **IAM action:**  [securityhub:DeleteProviderDeployment](#list_securityhub-action-DeleteProviderDeployment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteProviderTenant  **
+  - **IAM action:**  [securityhub:DeleteProviderTenant](#list_securityhub-action-DeleteProviderTenant) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -477,6 +489,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   GetProviderDeployment  **
+  - **IAM action:**  [securityhub:GetProviderDeployment](#list_securityhub-action-GetProviderDeployment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetProviderTenant  **
+  - **IAM action:**  [securityhub:GetProviderTenant](#list_securityhub-action-GetProviderTenant) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
 - **   GetRecommendedPolicyV2  **
   - **IAM action:**  [securityhub:GetRecommendedPolicyV2](#list_securityhub-action-GetRecommendedPolicyV2) 
   - **Condition key:** 
@@ -627,6 +651,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** List
 
+- **   ListProviderDeployments  **
+  - **IAM action:**  [securityhub:ListProviderDeployments](#list_securityhub-action-ListProviderDeployments) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListProviderTenants  **
+  - **IAM action:**  [securityhub:ListProviderTenants](#list_securityhub-action-ListProviderTenants) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
 - **   ListSecurityControlDefinitions  **
   - **IAM action:**  [securityhub:ListSecurityControlDefinitions](#list_securityhub-action-ListSecurityControlDefinitions) 
   - **Condition key:** 
@@ -643,6 +679,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Read
 
+- **   PutProviderParameters  **
+  - **IAM action:**  [securityhub:PutProviderParameters](#list_securityhub-action-PutProviderParameters) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   StartConfigurationPolicyAssociation  **
   - **IAM action:**  [securityhub:StartConfigurationPolicyAssociation](#list_securityhub-action-StartConfigurationPolicyAssociation) 
   - **Condition key:** 
@@ -658,6 +700,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   StartExportJobV2  **
   - **IAM action:**  [securityhub:GetFindings](#list_securityhub-action-GetFindings)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [securityhub:StartExportJobV2](#list_securityhub-action-StartExportJobV2)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+
+- **   StartProviderDeployment  **
+  - **IAM action:**  [securityhub:StartProviderDeployment](#list_securityhub-action-StartProviderDeployment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
 
 - **   TagResource  **
   - **IAM action:**  [securityhub:TagResource](#list_securityhub-action-TagResource) 
@@ -727,6 +775,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   UpdateOrganizationConfiguration  **
   - **IAM action:**  [securityhub:UpdateOrganizationConfiguration](#list_securityhub-action-UpdateOrganizationConfiguration) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateProviderDeployment  **
+  - **IAM action:**  [securityhub:UpdateProviderDeployment](#list_securityhub-action-UpdateProviderDeployment) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateProviderTenant  **
+  - **IAM action:**  [securityhub:UpdateProviderTenant](#list_securityhub-action-UpdateProviderTenant) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write

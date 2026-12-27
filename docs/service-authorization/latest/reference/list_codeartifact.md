@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/codeartifact/latest/ug/).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/codeartifact/latest/APIReference/).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/codeartifact/latest/ug/auth-and-access-control.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/codeartifact/codeartifact.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/codeartifact/codeartifact.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [Actions defined by AWS CodeArtifact](#list_codeartifact-actions-as-permissions)
@@ -338,6 +338,9 @@ You can specify the following actions in the `Action` element of an IAM policy s
 <a name="list_codeartifact-resources-for-iam-policies"></a>
 
 The following resource types are defined by this service and can be used in the `Resource` element of IAM permission policy statements.
+
+**Note**  
+The ARN of the package groups resource must use an encoded package group pattern.
 
 
 

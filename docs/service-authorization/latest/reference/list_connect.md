@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/connect/latest/adminguide/).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/connect/latest/APIReference/).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/connect/latest/adminguide/security-iam.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/connect/connect.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/connect/connect.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by Amazon Connect](#list_connect-operations)
@@ -252,6 +252,16 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [connect:CreateAgentStatus](#list_connect-action-CreateAgentStatus)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [connect:TagResource](#list_connect-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
+- **   CreateAnalyticsDashboard  **
+  - **SDK client:** connect
+  - **IAM action:**  [connect:CreateAnalyticsDashboard](#list_connect-action-CreateAnalyticsDashboard)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [connect:TagResource](#list_connect-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
+- **   CreateAnalyticsWidget  **
+  - **SDK client:** connect
+  - **IAM action:**  [connect:CreateAnalyticsWidget](#list_connect-action-CreateAnalyticsWidget)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [connect:TagResource](#list_connect-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
 - **   CreateAttachedFile  **
   - **SDK client:** connect
   - **IAM action:**  [connect:CreateAttachedFile](#list_connect-action-CreateAttachedFile) 
@@ -478,6 +488,20 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   DeactivateEvaluationForm  **
   - **SDK client:** connect
   - **IAM action:**  [connect:DeactivateEvaluationForm](#list_connect-action-DeactivateEvaluationForm) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteAnalyticsDashboard  **
+  - **SDK client:** connect
+  - **IAM action:**  [connect:DeleteAnalyticsDashboard](#list_connect-action-DeleteAnalyticsDashboard) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteAnalyticsWidget  **
+  - **SDK client:** connect
+  - **IAM action:**  [connect:DeleteAnalyticsWidget](#list_connect-action-DeleteAnalyticsWidget) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -744,6 +768,20 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   DescribeAgentStatus  **
   - **SDK client:** connect
   - **IAM action:**  [connect:DescribeAgentStatus](#list_connect-action-DescribeAgentStatus) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   DescribeAnalyticsDashboard  **
+  - **SDK client:** connect
+  - **IAM action:**  [connect:DescribeAnalyticsDashboard](#list_connect-action-DescribeAnalyticsDashboard) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   DescribeAnalyticsWidget  **
+  - **SDK client:** connect
+  - **IAM action:**  [connect:DescribeAnalyticsWidget](#list_connect-action-DescribeAnalyticsWidget) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Read
@@ -1250,6 +1288,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** List
 
+- **   ListAnalyticsDashboards  **
+  - **SDK client:** connect
+  - **IAM action:**  [connect:ListAnalyticsDashboards](#list_connect-action-ListAnalyticsDashboards) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
 - **   ListAnalyticsDataAssociations  **
   - **SDK client:** connect
   - **IAM action:**  [connect:ListAnalyticsDataAssociations](#list_connect-action-ListAnalyticsDataAssociations) 
@@ -1260,6 +1305,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   ListAnalyticsDataLakeDataSets  **
   - **SDK client:** connect
   - **IAM action:**  [connect:ListAnalyticsDataLakeDataSets](#list_connect-action-ListAnalyticsDataLakeDataSets) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListAnalyticsWidgets  **
+  - **SDK client:** connect
+  - **IAM action:**  [connect:ListAnalyticsWidgets](#list_connect-action-ListAnalyticsWidgets) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** List
@@ -1787,6 +1839,16 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [connect:DescribeAgentStatus](#list_connect-action-DescribeAgentStatus)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [connect:SearchAgentStatuses](#list_connect-action-SearchAgentStatuses)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
 
+- **   SearchAnalyticsDashboards  **
+  - **SDK client:** connect
+  - **IAM action:**  [connect:DescribeAnalyticsDashboard](#list_connect-action-DescribeAnalyticsDashboard)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [connect:SearchAnalyticsDashboards](#list_connect-action-SearchAnalyticsDashboards)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+
+- **   SearchAnalyticsWidgets  **
+  - **SDK client:** connect
+  - **IAM action:**  [connect:DescribeAnalyticsWidget](#list_connect-action-DescribeAnalyticsWidget)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [connect:SearchAnalyticsWidgets](#list_connect-action-SearchAnalyticsWidgets)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+
 - **   SearchAvailablePhoneNumbers  **
   - **SDK client:** connect
   - **IAM action:**  [connect:SearchAvailablePhoneNumbers](#list_connect-action-SearchAvailablePhoneNumbers) 
@@ -2023,10 +2085,8 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   StartOutboundVoiceContact  **
   - **SDK client:** connect
-  - **IAM action:**  [connect:StartOutboundVoiceContact](#list_connect-action-StartOutboundVoiceContact) 
-  - **Condition key:** 
-  - **Possible value(s):** 
-  - **Access level:** Write
+  - **IAM action:**  [connect:StartOutboundVoiceContact](#list_connect-action-StartOutboundVoiceContact)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [connect:TagResource](#list_connect-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
 - **   StartScreenSharing  **
   - **SDK client:** connect
@@ -2129,6 +2189,34 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   UpdateAgentStatus  **
   - **SDK client:** connect
   - **IAM action:**  [connect:UpdateAgentStatus](#list_connect-action-UpdateAgentStatus) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateAnalyticsDashboardContent  **
+  - **SDK client:** connect
+  - **IAM action:**  [connect:UpdateAnalyticsDashboardContent](#list_connect-action-UpdateAnalyticsDashboardContent) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateAnalyticsDashboardMetadata  **
+  - **SDK client:** connect
+  - **IAM action:**  [connect:UpdateAnalyticsDashboardMetadata](#list_connect-action-UpdateAnalyticsDashboardMetadata) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateAnalyticsWidgetContent  **
+  - **SDK client:** connect
+  - **IAM action:**  [connect:UpdateAnalyticsWidgetContent](#list_connect-action-UpdateAnalyticsWidgetContent) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   UpdateAnalyticsWidgetMetadata  **
+  - **SDK client:** connect
+  - **IAM action:**  [connect:UpdateAnalyticsWidgetMetadata](#list_connect-action-UpdateAnalyticsWidgetMetadata) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -2889,6 +2977,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_connect-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_connect-aws_TagKeys)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
   - **Access level:** Write
 
+- **   [CreateAnalyticsDashboard](https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateAnalyticsDashboard.html)  **
+  - **Description:** Grants permission to create an analytics dashboard in an Amazon Connect instance
+  - **Resource types (\*required):** [analytics-dashboard\*](#list_connect-resource-analytics-dashboard)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_connect-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_connect-aws_TagKeys)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
+  - **Access level:** Write
+
+- **   [CreateAnalyticsWidget](https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateAnalyticsWidget.html)  **
+  - **Description:** Grants permission to create an analytics widget in an Amazon Connect instance
+  - **Resource types (\*required):** [analytics-widget\*](#list_connect-resource-analytics-widget)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_connect-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_connect-aws_TagKeys)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
+  - **Access level:** Write
+
 - **   [CreateAttachedFile](https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateAttachedFile.html)  **
   - **Description:** Grants permission to create an attached file upload in an Amazon Connect instance
   - **Resource types (\*required):** [attached-file\*](#list_connect-resource-attached-file)
@@ -3147,6 +3247,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
   - **Access level:** Write
 
+- **   [DeleteAnalyticsDashboard](https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteAnalyticsDashboard.html)  **
+  - **Description:** Grants permission to delete an analytics dashboard in an Amazon Connect instance
+  - **Resource types (\*required):** [analytics-dashboard\*](#list_connect-resource-analytics-dashboard)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
+  - **Access level:** Write
+
+- **   [DeleteAnalyticsWidget](https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteAnalyticsWidget.html)  **
+  - **Description:** Grants permission to delete an analytics widget in an Amazon Connect instance
+  - **Resource types (\*required):** [analytics-widget\*](#list_connect-resource-analytics-widget)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
+  - **Access level:** Write
+
 - **   [DeleteAttachedFile](https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteAttachedFile.html)  **
   - **Description:** Grants permission to delete an attached file from an Amazon Connect instance
   - **Resource types (\*required):** [attached-file\*](#list_connect-resource-attached-file)
@@ -3372,6 +3484,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [DescribeAgentStatus](https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeAgentStatus.html)  **
   - **Description:** Grants permission to describe agent status in an Amazon Connect instance
   - **Resource types (\*required):** [agent-status\*](#list_connect-resource-agent-status)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
+  - **Access level:** Read
+
+- **   [DescribeAnalyticsDashboard](https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeAnalyticsDashboard.html)  **
+  - **Description:** Grants permission to describe an analytics dashboard in an Amazon Connect instance
+  - **Resource types (\*required):** [analytics-dashboard\*](#list_connect-resource-analytics-dashboard)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
+  - **Access level:** Read
+
+- **   [DescribeAnalyticsWidget](https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeAnalyticsWidget.html)  **
+  - **Description:** Grants permission to describe an analytics widget in an Amazon Connect instance
+  - **Resource types (\*required):** [analytics-widget\*](#list_connect-resource-analytics-widget)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
   - **Access level:** Read
 
@@ -3821,6 +3945,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**  
   - **Access level:** List
 
+- **   [ListAnalyticsDashboards](https://docs.aws.amazon.com/connect/latest/APIReference/API_ListAnalyticsDashboards.html)  **
+  - **Description:** Grants permission to list analytics dashboards in an Amazon Connect instance
+  - **Resource types (\*required):** [instance\*](#list_connect-resource-instance)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
+  - **Access level:** List
+
 - **   [ListAnalyticsDataAssociations](API_ListAnalyticsDataAssociations.html)  **
   - **Description:** Grants permission to list the association status of a dataset for a given Amazon Connect instance
   - **Resource types (\*required):** [instance\*](#list_connect-resource-instance)
@@ -3829,6 +3959,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [ListAnalyticsDataLakeDataSets](API_ListAnalyticsDataLakeDataSets.html)  **
   - **Description:** Grants permission to list data lake datasets available to associate with for a given Amazon Connect instance
+  - **Resource types (\*required):** [instance\*](#list_connect-resource-instance)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
+  - **Access level:** List
+
+- **   [ListAnalyticsWidgets](https://docs.aws.amazon.com/connect/latest/APIReference/API_ListAnalyticsWidgets.html)  **
+  - **Description:** Grants permission to list analytics widgets in an Amazon Connect instance
   - **Resource types (\*required):** [instance\*](#list_connect-resource-instance)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
   - **Access level:** List
@@ -4160,6 +4296,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [ListTagsForResource](https://docs.aws.amazon.com/connect/latest/APIReference/API_ListTagsForResource.html)  **
   - **Description:** Grants permission to list tags for an Amazon Connect resource
   - **Resource types (\*required):** [agent-status](#list_connect-resource-agent-status) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [analytics-dashboard](#list_connect-resource-analytics-dashboard) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [analytics-widget](#list_connect-resource-analytics-widget) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [contact-evaluation](#list_connect-resource-contact-evaluation) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [contact-flow](#list_connect-resource-contact-flow) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [contact-flow-module](#list_connect-resource-contact-flow-module) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)
@@ -4320,6 +4458,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [SearchAgentStatuses](https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchAgentStatuses.html)  **
   - **Description:** Grants permission to search agent status resources in an Amazon Connect instance
+  - **Resource types (\*required):** [instance\*](#list_connect-resource-instance)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)<br />[connect:SearchTag/${TagKey}](#list_connect-connect_SearchTag___TagKey_)
+  - **Access level:** Read
+
+- **   [SearchAnalyticsDashboards](https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchAnalyticsDashboards.html)  **
+  - **Description:** Grants permission to search analytics dashboards in an Amazon Connect instance
+  - **Resource types (\*required):** [instance\*](#list_connect-resource-instance)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)<br />[connect:SearchTag/${TagKey}](#list_connect-connect_SearchTag___TagKey_)
+  - **Access level:** Read
+
+- **   [SearchAnalyticsWidgets](https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchAnalyticsWidgets.html)  **
+  - **Description:** Grants permission to search analytics widgets in an Amazon Connect instance
   - **Resource types (\*required):** [instance\*](#list_connect-resource-instance)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)<br />[connect:SearchTag/${TagKey}](#list_connect-connect_SearchTag___TagKey_)
   - **Access level:** Read
@@ -4633,6 +4783,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [TagResource](https://docs.aws.amazon.com/connect/latest/APIReference/API_TagResource.html)  **
   - **Description:** Grants permission to tag an Amazon Connect resource
   - **Resource types (\*required):** [agent-status](#list_connect-resource-agent-status) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_connect-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_connect-aws_TagKeys)
+  - **Resource types (\*required):** [analytics-dashboard](#list_connect-resource-analytics-dashboard) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_connect-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_connect-aws_TagKeys)
+  - **Resource types (\*required):** [analytics-widget](#list_connect-resource-analytics-widget) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_connect-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_connect-aws_TagKeys)
   - **Resource types (\*required):** [contact-evaluation](#list_connect-resource-contact-evaluation) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_connect-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_connect-aws_TagKeys)
   - **Resource types (\*required):** [contact-flow](#list_connect-resource-contact-flow) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_connect-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_connect-aws_TagKeys)
   - **Resource types (\*required):** [contact-flow-module](#list_connect-resource-contact-flow-module) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_connect-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_connect-aws_TagKeys)
@@ -4676,6 +4828,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [UntagResource](https://docs.aws.amazon.com/connect/latest/APIReference/API_UntagResource.html)  **
   - **Description:** Grants permission to untag an Amazon Connect resource
   - **Resource types (\*required):** [agent-status](#list_connect-resource-agent-status) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_connect-aws_TagKeys)
+  - **Resource types (\*required):** [analytics-dashboard](#list_connect-resource-analytics-dashboard) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_connect-aws_TagKeys)
+  - **Resource types (\*required):** [analytics-widget](#list_connect-resource-analytics-widget) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_connect-aws_TagKeys)
   - **Resource types (\*required):** [contact-evaluation](#list_connect-resource-contact-evaluation) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_connect-aws_TagKeys)
   - **Resource types (\*required):** [contact-flow](#list_connect-resource-contact-flow) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_connect-aws_TagKeys)
   - **Resource types (\*required):** [contact-flow-module](#list_connect-resource-contact-flow-module) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_connect-aws_TagKeys)
@@ -4706,6 +4860,30 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [UpdateAgentStatus](https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateAgentStatus.html)  **
   - **Description:** Grants permission to update agent status in an Amazon Connect instance
   - **Resource types (\*required):** [agent-status\*](#list_connect-resource-agent-status)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
+  - **Access level:** Write
+
+- **   [UpdateAnalyticsDashboardContent](https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateAnalyticsDashboardContent.html)  **
+  - **Description:** Grants permission to update the content of an analytics dashboard in an Amazon Connect instance
+  - **Resource types (\*required):** [analytics-dashboard\*](#list_connect-resource-analytics-dashboard)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
+  - **Access level:** Write
+
+- **   [UpdateAnalyticsDashboardMetadata](https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateAnalyticsDashboardMetadata.html)  **
+  - **Description:** Grants permission to update the metadata of an analytics dashboard in an Amazon Connect instance
+  - **Resource types (\*required):** [analytics-dashboard\*](#list_connect-resource-analytics-dashboard)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
+  - **Access level:** Write
+
+- **   [UpdateAnalyticsWidgetContent](https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateAnalyticsWidgetContent.html)  **
+  - **Description:** Grants permission to update the content of an analytics widget in an Amazon Connect instance
+  - **Resource types (\*required):** [analytics-widget\*](#list_connect-resource-analytics-widget)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
+  - **Access level:** Write
+
+- **   [UpdateAnalyticsWidgetMetadata](https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateAnalyticsWidgetMetadata.html)  **
+  - **Description:** Grants permission to update the metadata of an analytics widget in an Amazon Connect instance
+  - **Resource types (\*required):** [analytics-widget\*](#list_connect-resource-analytics-widget)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_)<br />[connect:InstanceId](#list_connect-connect_InstanceId)
   - **Access level:** Write
 
@@ -5183,6 +5361,8 @@ The following resource types are defined by this service and can be used in the 
 | --- | --- | --- | 
 |  [agent-status](https://docs.aws.amazon.com/connect/latest/adminguide/metrics-agent-status.html)  | arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}/agent-state/${AgentStatusId} | [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_) | 
 |  [ai-agent](https://docs.aws.amazon.com/connect/latest/adminguide/create-ai-agents.html)  | arn:${Partition}:wisdom:${Region}:${Account}:ai-agent/${AssistantId}/${AIAgentId}:${Version} | [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_) | 
+|  [analytics-dashboard](https://docs.aws.amazon.com/connect/latest/adminguide/dashboards.html)  | arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}/analytics-dashboard/${AnalyticsDashboardId} | [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_) | 
+|  [analytics-widget](https://docs.aws.amazon.com/connect/latest/adminguide/analytics-widgets.html)  | arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}/analytics-widget/${AnalyticsWidgetId} | [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_) | 
 |  [application](https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-app-integrations_CreateApplication.html)  | arn:${Partition}:app-integrations:${Region}:${Account}:application/${ApplicationId} | [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_) | 
 |  [attached-file](https://docs.aws.amazon.com/connect/latest/adminguide/enable-attachments.html)  | arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}/file/${FileId} | [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_) | 
 |  [authentication-profile](https://docs.aws.amazon.com/connect/latest/adminguide/connect-authentication-profiles.html)  | arn:${Partition}:connect:${Region}:${Account}:instance/${InstanceId}/authentication-profile/${AuthenticationProfileId} | [aws:ResourceTag/${TagKey}](#list_connect-aws_ResourceTag___TagKey_) | 

@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/bedrock/latest/APIReference/).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/bedrock/latest/APIReference/welcome.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/bedrock/bedrock.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/bedrock/bedrock.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by Amazon Bedrock](#list_bedrock-operations)
@@ -459,10 +459,8 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   GetTrustedAccessProgramAccountEnrollment  **
   - **SDK client:** bedrock
-  - **IAM action:**  [bedrock:GetTrustedAccessProgramAccountEnrollment](#list_bedrock-action-GetTrustedAccessProgramAccountEnrollment) 
-  - **Condition key:** 
-  - **Possible value(s):** 
-  - **Access level:** Read
+  - **IAM action:**  [bedrock:CallWithBearerToken](#list_bedrock-action-CallWithBearerToken)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [bedrock:GetTrustedAccessProgramAccountEnrollment](#list_bedrock-action-GetTrustedAccessProgramAccountEnrollment)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
 
 - **   GetTrustedAccessProgramOrganizationEnrollment  **
   - **SDK client:** bedrock
@@ -719,10 +717,8 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   StartTrustedAccessProgramOrganizationApplication  **
   - **SDK client:** bedrock
-  - **IAM action:**  [bedrock:StartTrustedAccessProgramOrganizationApplication](#list_bedrock-action-StartTrustedAccessProgramOrganizationApplication) 
-  - **Condition key:** 
-  - **Possible value(s):** 
-  - **Access level:** Write
+  - **IAM action:**  [bedrock:CallWithBearerToken](#list_bedrock-action-CallWithBearerToken)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
+  - **IAM action:**  [bedrock:StartTrustedAccessProgramOrganizationApplication](#list_bedrock-action-StartTrustedAccessProgramOrganizationApplication)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   StartTrustedAccessProgramProjectApplication  **
   - **SDK client:** bedrock

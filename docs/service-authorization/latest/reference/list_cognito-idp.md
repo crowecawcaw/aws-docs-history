@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/cognito/latest/developerguide/).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/cognito/latest/developerguide/security_iam_service-with-iam.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/cognito-idp/cognito-idp.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/cognito-idp/cognito-idp.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by Amazon Cognito User Pools](#list_cognito-idp-operations)
@@ -1808,8 +1808,8 @@ The following actions are defined by Amazon Cognito User Pools but are not direc
 
 - **   [AssociateWebACL](${UserGuideDocPage}user-pool-waf.html)  **
   - **Description:** Grants permission to associate the user pool with an AWS WAF web ACL
-  - **Resource types (\*required):** [userpool\*](#list_cognito-idp-resource-userpool) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_cognito-idp-aws_ResourceTag___TagKey_)
-  - **Resource types (\*required):** [webacl\*](#list_cognito-idp-resource-webacl) / **Condition keys:**  
+  - **Resource types (\*required):** [userpool\*](#list_cognito-idp-resource-userpool)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_cognito-idp-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [DisassociateWebACL](${UserGuideDocPage}user-pool-waf.html)  **
@@ -1826,7 +1826,7 @@ The following actions are defined by Amazon Cognito User Pools but are not direc
 
 - **   [ListResourcesForWebACL](${UserGuideDocPage}user-pool-waf.html)  **
   - **Description:** Grants permission to list the user pools that are associated with an AWS WAF web ACL
-  - **Resource types (\*required):** [webacl\*](#list_cognito-idp-resource-webacl)
+  - **Resource types (\*required):** 
   - **Condition keys:**  
   - **Access level:** List
 
@@ -1842,7 +1842,6 @@ The following resource types are defined by this service and can be used in the 
 | Resource types | ARN | Condition keys | 
 | --- | --- | --- | 
 |  [userpool](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-identity-pools.html)  | arn:${Partition}:cognito-idp:${Region}:${Account}:userpool/${UserPoolId} | [aws:ResourceTag/${TagKey}](#list_cognito-idp-aws_ResourceTag___TagKey_) | 
-|  [webacl](https://docs.aws.amazon.com/cognito/latest/developerguide/user-pool-waf.html)  | arn:${Partition}:wafv2:${Region}:${Account}:${Scope}/webacl/${Name}/${Id} |   | 
 
 ## Condition keys for Amazon Cognito User Pools
 <a name="list_cognito-idp-policy-keys"></a>

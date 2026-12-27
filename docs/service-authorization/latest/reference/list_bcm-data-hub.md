@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/data-hub.html).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/security-iam.html#sec-policies).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/security-iam.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/bcm-data-hub/bcm-data-hub.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/bcm-data-hub/bcm-data-hub.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [Actions defined by AWS Billing and Cost Management Data Hub](#list_bcm-data-hub-actions-as-permissions)

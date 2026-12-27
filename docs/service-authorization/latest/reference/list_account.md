@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/accounts/latest/reference/accounts-welcome.html).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/accounts/latest/reference/api-reference.html).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/accounts/latest/reference/security-iam.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/account/account.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/account/account.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by AWS Account Management](#list_account-operations)
@@ -31,6 +31,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   DeleteAlternateContact  **
   - **IAM action:**  [account:DeleteAlternateContact](#list_account-action-DeleteAlternateContact) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DeleteMpaConfiguration  **
+  - **IAM action:**  [account:DeleteMpaConfiguration](#list_account-action-DeleteMpaConfiguration) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -67,6 +73,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   GetGovCloudAccountInformation  **
   - **IAM action:**  [account:GetGovCloudAccountInformation](#list_account-action-GetGovCloudAccountInformation) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Read
+
+- **   GetMpaConfiguration  **
+  - **IAM action:**  [account:GetMpaConfiguration](#list_account-action-GetMpaConfiguration) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Read
@@ -111,6 +123,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   PutMpaConfiguration  **
+  - **IAM action:**  [account:PutMpaConfiguration](#list_account-action-PutMpaConfiguration) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   SendPhoneNumberVerification  **
   - **IAM action:**  [account:SendPhoneNumberVerification](#list_account-action-SendPhoneNumberVerification) 
   - **Condition key:** 
@@ -149,6 +167,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [accountInOrganization](#list_account-resource-accountInOrganization) / **Condition keys:** [account:AlternateContactTypes](#list_account-account_AlternateContactTypes)
   - **Access level:** Write
 
+- **   [DeleteMpaConfiguration](https://docs.aws.amazon.com/accounts/latest/reference/API_DeleteMpaConfiguration.html)  **
+  - **Description:** Grants permission to remove MPA protection from the caller's management account
+  - **Resource types (\*required):** [account](#list_account-resource-account)
+  - **Condition keys:**  
+  - **Access level:** Write
+
 - **   [DisableRegion](https://docs.aws.amazon.com/accounts/latest/reference/API_DisableRegion.html)  **
   - **Description:** Grants permission to disable use of a Region
   - **Resource types (\*required):** [account](#list_account-resource-account) / **Condition keys:** [account:TargetRegion](#list_account-account_TargetRegion)
@@ -183,6 +207,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to retrieve the linked GovCloud account information for an account
   - **Resource types (\*required):** [account](#list_account-resource-account) / **Condition keys:**  
   - **Resource types (\*required):** [accountInOrganization](#list_account-resource-accountInOrganization) / **Condition keys:**  
+  - **Access level:** Read
+
+- **   [GetMpaConfiguration](https://docs.aws.amazon.com/accounts/latest/reference/API_GetMpaConfiguration.html)  **
+  - **Description:** Grants permission to retrieve the MPA configuration for the caller's management account
+  - **Resource types (\*required):** [account](#list_account-resource-account)
+  - **Condition keys:**  
   - **Access level:** Read
 
 - **   [GetPrimaryEmail](https://docs.aws.amazon.com/accounts/latest/reference/API_GetPrimaryEmail.html)  **
@@ -225,6 +255,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to update the primary contact information for an account
   - **Resource types (\*required):** [account](#list_account-resource-account) / **Condition keys:**  
   - **Resource types (\*required):** [accountInOrganization](#list_account-resource-accountInOrganization) / **Condition keys:**  
+  - **Access level:** Write
+
+- **   [PutMpaConfiguration](https://docs.aws.amazon.com/accounts/latest/reference/API_PutMpaConfiguration.html)  **
+  - **Description:** Grants permission to enable or update MPA protection for the caller's management account
+  - **Resource types (\*required):** [account](#list_account-resource-account)
+  - **Condition keys:** [account:MpaApprovalTeamArn](#list_account-account_MpaApprovalTeamArn)
   - **Access level:** Write
 
 - **   [SendPhoneNumberVerification](https://docs.aws.amazon.com/accounts/latest/reference/API_SendPhoneNumberVerification.html)  **
@@ -294,4 +330,5 @@ AWS Account Management defines the following condition keys that can be used in 
 |   [account:AccountResourceOrgTags/${TagKey}](https://docs.aws.amazon.com/accounts/latest/reference/security_iam_service-with-iam.html#security_iam_service-with-iam-id-based-policies-conditionkeys)  | Filters access by resource tags for an account in an organization | String | 
 |   [account:AlternateContactTypes](https://docs.aws.amazon.com/accounts/latest/reference/security_iam_service-with-iam.html#security_iam_service-with-iam-id-based-policies-conditionkeys)  | Filters access by alternate contact types | ArrayOfString | 
 |   [account:EmailTargetDomain](https://docs.aws.amazon.com/accounts/latest/reference/security_iam_service-with-iam.html#security_iam_service-with-iam-id-based-policies-conditionkeys)  | Filters access by email domain of the target email address | String | 
+|   [account:MpaApprovalTeamArn](https://docs.aws.amazon.com/accounts/latest/reference/security_iam_service-with-iam.html#security_iam_service-with-iam-id-based-policies-conditionkeys)  | Filters access by the Multi-party approval team ARN specified in the request | ARN | 
 |   [account:TargetRegion](https://docs.aws.amazon.com/accounts/latest/reference/security_iam_service-with-iam.html#security_iam_service-with-iam-id-based-policies-conditionkeys)  | Filters access by a list of Regions. Enables or disables all the Regions specified here | String | 

@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_amazon_cd.html).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/directoryservice/latest/APIReference/).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/UsingWithDS_IAM_AuthNAccess.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/clouddirectory/clouddirectory.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/clouddirectory/clouddirectory.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by Amazon Cloud Directory](#list_clouddirectory-operations)

@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/awscloudtraildata/latest/APIReference/).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/security_iam_service-with-iam.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/cloudtrail-data/cloudtrail-data.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/cloudtrail-data/cloudtrail-data.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by AWS CloudTrail Data](#list_cloudtrail-data-operations)
@@ -52,6 +52,9 @@ You can specify the following actions in the `Action` element of an IAM policy s
 <a name="list_cloudtrail-data-resources-for-iam-policies"></a>
 
 The following resource types are defined by this service and can be used in the `Resource` element of IAM permission policy statements.
+
+**Note**  
+For policies that control access to CloudTrail actions, the Resource element is always set to "\*". For information about using resource ARNs in an IAM policy, see [How AWS CloudTrail works with IAM](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/security_iam_service-with-iam.html) in the *AWS CloudTrail User Guide*.
 
 
 

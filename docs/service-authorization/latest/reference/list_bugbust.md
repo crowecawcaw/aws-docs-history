@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/codeguru/latest/bugbust-ug/).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/codeguru/latest/bugbust-ug/auth-and-access-control-permissions-reference.html).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/codeguru/latest/bugbust-ug/security-iam.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/bugbust/bugbust.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/bugbust/bugbust.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [Actions defined by AWS BugBust](#list_bugbust-actions-as-permissions)

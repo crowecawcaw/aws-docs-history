@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/awssupport/latest/user/account-resolution-center.html).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/awssupport/latest/user/account-resolution-center.html).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/awssupport/latest/user/account-resolution-center.html#arc-who-can-access) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/account-resolution-center/account-resolution-center.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/account-resolution-center/account-resolution-center.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [Actions defined by AWS Account Resolution Center](#list_account-resolution-center-actions-as-permissions)

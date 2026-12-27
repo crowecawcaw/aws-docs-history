@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/elemental-appliances-software/).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/elemental-appliances-software/).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/elemental-appliances-software/) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/elemental-support-cases/elemental-support-cases.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/elemental-support-cases/elemental-support-cases.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [Actions defined by AWS Elemental Support Cases](#list_elemental-support-cases-actions-as-permissions)

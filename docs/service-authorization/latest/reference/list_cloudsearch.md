@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/cloudsearch/latest/developerguide/).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/cloudsearch/latest/developerguide/api-ref.html).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/cloudsearch/latest/developerguide/access_permissions.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/cloudsearch/cloudsearch.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/cloudsearch/cloudsearch.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by Amazon CloudSearch](#list_cloudsearch-operations)
@@ -425,6 +425,9 @@ The following actions are defined by Amazon CloudSearch but are not directly inv
 <a name="list_cloudsearch-resources-for-iam-policies"></a>
 
 The following resource types are defined by this service and can be used in the `Resource` element of IAM permission policy statements.
+
+**Note**  
+For information about using Amazon CloudSearch resource ARNs in an IAM policy, see [Amazon CloudSearch ARNs](https://docs.aws.amazon.com/cloudsearch/latest/developerguide/configuring-access.html#cloudsearch-arns) in the *Amazon CloudSearch Developer Guide*.
 
 
 

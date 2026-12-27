@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/UsingWithRDS.IAM.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/rds-db/rds-db.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/rds-db/rds-db.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [Actions defined by Amazon RDS IAM Authentication](#list_rds-db-actions-as-permissions)
@@ -46,6 +46,9 @@ The following resource types are defined by this service and can be used in the 
 <a name="list_rds-db-policy-keys"></a>
 
 Amazon RDS IAM Authentication defines the following condition keys that can be used in the `Condition` element of an IAM policy.
+
+**Note**  
+For rds-db:connect, aws:ResourceTag/${TagKey} is evaluated using the tags associated with the parent RDS DB instance or Aurora DB cluster of the db-user
 
 
 

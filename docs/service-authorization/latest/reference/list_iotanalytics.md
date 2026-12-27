@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/iotanalytics/latest/userguide/).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/iotanalytics/latest/APIReference/).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/iotanalytics/latest/userguide/getting-started.html#aws-iot-analytics-step-create-role) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/iotanalytics/iotanalytics.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/iotanalytics/iotanalytics.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [Actions defined by AWS IoT Analytics](#list_iotanalytics-actions-as-permissions)

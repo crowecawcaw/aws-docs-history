@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/cur/latest/userguide/what-is-data-exports.html).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_Operations_AWS_Billing_and_Cost_Management_Data_Exports.html).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/cur/latest/userguide/bcm-data-exports-access.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/bcm-data-exports/bcm-data-exports.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/bcm-data-exports/bcm-data-exports.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by AWS Billing And Cost Management Data Exports](#list_bcm-data-exports-operations)

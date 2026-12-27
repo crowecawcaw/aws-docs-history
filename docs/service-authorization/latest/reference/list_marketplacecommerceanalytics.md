@@ -6,7 +6,7 @@ AWS Marketplace Commerce Analytics Service (service prefix: `marketplacecommerce
 
 References:
 + Learn how to [configure this service](https://s3.amazonaws.com/awsmp-loadforms/AWS-Marketplace-Commerce-Analytics-Service-Onboarding-and-Technical-Guide.pdf).
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/marketplacecommerceanalytics/marketplacecommerceanalytics.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/marketplacecommerceanalytics/marketplacecommerceanalytics.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [Actions defined by AWS Marketplace Commerce Analytics Service](#list_marketplacecommerceanalytics-actions-as-permissions)

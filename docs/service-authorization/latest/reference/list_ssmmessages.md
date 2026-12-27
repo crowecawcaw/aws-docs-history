@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager.html).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-setting-up-messageAPIs.html).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/systems-manager/latest/userguide/setup-instance-permissions.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/ssmmessages/ssmmessages.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/ssmmessages/ssmmessages.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [Actions defined by Amazon Message Gateway Service](#list_ssmmessages-actions-as-permissions)

@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/connect/latest/adminguide/what-is-amazon-connect.html).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/wisdom/latest/APIReference/API_Operations.html).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/connect/latest/adminguide/security-iam.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/wisdom/wisdom.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/wisdom/wisdom.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by Amazon Q in Connect](#list_q-in-connect-operations)

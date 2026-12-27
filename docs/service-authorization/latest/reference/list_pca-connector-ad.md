@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/privateca/latest/userguide/connector-for-ad.html).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/pca-connector-ad/latest/APIReference/).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/privateca/latest/userguide/security-iam.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/pca-connector-ad/pca-connector-ad.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/pca-connector-ad/pca-connector-ad.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by AWS Private CA Connector for Active Directory](#list_pca-connector-ad-operations)

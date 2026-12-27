@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-private-image-build.html).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-private-image-build.html).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/marketplace/latest/buyerguide/completing-prerequisite-steps.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/aws-marketplace/aws-marketplace.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/aws-marketplace/aws-marketplace.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [Actions defined by AWS Marketplace Image Building Service](#list_marketplace-image-build-actions-as-permissions)

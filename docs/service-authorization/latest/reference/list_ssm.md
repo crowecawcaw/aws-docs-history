@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-systems-manager.html).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/systems-manager/latest/APIReference/Welcome.html).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/systems-manager/latest/userguide/security-iam.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/ssm/ssm.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/ssm/ssm.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by AWS Systems Manager](#list_ssm-operations)
@@ -1976,6 +1976,9 @@ The following actions are defined by AWS Systems Manager but are not directly in
 <a name="list_ssm-resources-for-iam-policies"></a>
 
 The following resource types are defined by this service and can be used in the `Resource` element of IAM permission policy statements.
+
+**Note**  
+Some State Manager API parameters have been deprecated. This might lead to unexpected behavior. For more information, see [Working with associations using IAM](https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-state-manager-iam.html).
 
 
 

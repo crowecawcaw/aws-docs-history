@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/lambda/latest/dg/welcome.html).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/lambda/latest/dg/API_Reference.html).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/lambda/latest/dg/lambda-auth-and-access-control.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/lambda/lambda.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/lambda/lambda.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by AWS Lambda](#list_lambda-operations)
@@ -1397,9 +1397,9 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [DeleteResourcePolicy](https://docs.aws.amazon.com/lambda/latest/dg/API_DeleteResourcePolicy.html)  **
   - **Description:** Grants permission to detach a policy from an AWS Lambda resource, additionally requiring lambda:RemovePermission only for a function resource
-  - **Resource types (\*required):** [function](#list_lambda-resource-function) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[lambda:Principal](#list_lambda-lambda_Principal)
-  - **Resource types (\*required):** [runtime](#list_lambda-resource-runtime) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[lambda:Principal](#list_lambda-lambda_Principal)
-  - **Resource types (\*required):** [webFunction](#list_lambda-resource-webFunction) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[lambda:Principal](#list_lambda-lambda_Principal)
+  - **Resource types (\*required):** [function](#list_lambda-resource-function) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [runtime](#list_lambda-resource-runtime) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [webFunction](#list_lambda-resource-webFunction) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
   - **Access level:** Permissions management, Write
 
 - **   [DeleteRuntime](https://docs.aws.amazon.com/lambda/latest/lambda-core/API_DeleteRuntime.html)  **
@@ -1874,8 +1874,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [PutFunctionCodeSigningConfig](https://docs.aws.amazon.com/lambda/latest/dg/API_PutFunctionCodeSigningConfig.html)  **
   - **Description:** Grants permission to attach a code signing config to an AWS Lambda function
-  - **Resource types (\*required):** [code signing config\*](#list_lambda-resource-codesigningconfig) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[lambda:CodeSigningConfigArn](#list_lambda-lambda_CodeSigningConfigArn)
-  - **Resource types (\*required):** [function\*](#list_lambda-resource-function) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[lambda:CodeSigningConfigArn](#list_lambda-lambda_CodeSigningConfigArn)
+  - **Resource types (\*required):** [function\*](#list_lambda-resource-function)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[lambda:CodeSigningConfigArn](#list_lambda-lambda_CodeSigningConfigArn)
   - **Access level:** Write
 
 - **   [PutFunctionConcurrency](https://docs.aws.amazon.com/lambda/latest/dg/API_PutFunctionConcurrency.html)  **
@@ -1910,9 +1910,9 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [PutResourcePolicy](https://docs.aws.amazon.com/lambda/latest/dg/API_PutResourcePolicy.html)  **
   - **Description:** Grants permission to attach a policy to an AWS Lambda resource, additionally requiring lambda:AddPermission and lambda:RemovePermission only for a function resource
-  - **Resource types (\*required):** [function](#list_lambda-resource-function) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[lambda:Principal](#list_lambda-lambda_Principal)
-  - **Resource types (\*required):** [runtime](#list_lambda-resource-runtime) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[lambda:Principal](#list_lambda-lambda_Principal)
-  - **Resource types (\*required):** [webFunction](#list_lambda-resource-webFunction) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)<br />[lambda:Principal](#list_lambda-lambda_Principal)
+  - **Resource types (\*required):** [function](#list_lambda-resource-function) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [runtime](#list_lambda-resource-runtime) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [webFunction](#list_lambda-resource-webFunction) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_lambda-aws_ResourceTag___TagKey_)
   - **Access level:** Permissions management, Write
 
 - **   [PutRuntimeManagementConfig](https://docs.aws.amazon.com/lambda/latest/dg/API_PutRuntimeManagementConfig.html)  **

@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/codepipeline/latest/userguide/).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/codepipeline/latest/APIReference/).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/codepipeline/latest/userguide/security-iam.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/codepipeline/codepipeline.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/codepipeline/codepipeline.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by AWS CodePipeline](#list_codepipeline-operations)
@@ -43,6 +43,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   CreatePipeline  **
   - **IAM action:**  [codepipeline:CreatePipeline](#list_codepipeline-action-CreatePipeline)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [codepipeline:TagResource](#list_codepipeline-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [codeconnections:PassConnection](https://docs.aws.amazon.com/dtconsole/latest/userguide/security-iam.html#permissions-reference-connections-passconnection)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [codestar-connections:PassConnection](https://docs.aws.amazon.com/dtconsole/latest/userguide/security-iam.html#permissions-reference-connections-passconnection)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** cloudformation.amazonaws.com, codebuild.amazonaws.com, codepipeline.amazonaws.com / **Access level:** Write
 
@@ -281,6 +282,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   UpdatePipeline  **
   - **IAM action:**  [codepipeline:UpdatePipeline](#list_codepipeline-action-UpdatePipeline)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [codeconnections:PassConnection](https://docs.aws.amazon.com/dtconsole/latest/userguide/security-iam.html#permissions-reference-connections-passconnection)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [codestar-connections:PassConnection](https://docs.aws.amazon.com/dtconsole/latest/userguide/security-iam.html#permissions-reference-connections-passconnection)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** cloudformation.amazonaws.com, codebuild.amazonaws.com, codepipeline.amazonaws.com / **Access level:** Write
 

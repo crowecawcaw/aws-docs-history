@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/waf/latest/developerguide/fms-chapter.html).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/fms/2018-01-01/APIReference/).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/waf/latest/developerguide/fms-auth-and-access-control.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/fms/fms.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/fms/fms.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by AWS Firewall Manager](#list_fms-operations)

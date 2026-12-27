@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/amazondynamodb/latest/APIReference/).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/security-iam.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/dynamodb/dynamodb.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/dynamodb/dynamodb.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by Amazon DynamoDB](#list_dynamodb-operations)
@@ -1042,6 +1042,9 @@ The following resource types are defined by this service and can be used in the 
 <a name="list_dynamodb-policy-keys"></a>
 
 Amazon DynamoDB defines the following condition keys that can be used in the `Condition` element of an IAM policy.
+
+**Note**  
+For information about how to use context keys to refine DynamoDB access using an IAM policy, see [Using IAM Policy Conditions for Fine-Grained Access Control](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/specifying-conditions.html) in the *Amazon DynamoDB Developer Guide*.
 
 
 

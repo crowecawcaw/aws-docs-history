@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/healthlake/latest/devguide/).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/healthlake/latest/APIReference/).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/healthlake/latest/devguide/auth-and-access-control.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/healthlake/healthlake.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/healthlake/healthlake.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by AWS HealthLake](#list_healthlake-operations)
@@ -274,6 +274,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_healthlake-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
+- **   [DescribeFHIRProviderMemberMatchJob](https://docs.aws.amazon.com/healthlake/latest/devguide/reference-fhir-operations-provider-member-match.html)  **
+  - **Description:** Grants permission to describe a FHIR Provider Member Match Job
+  - **Resource types (\*required):** [datastore\*](#list_healthlake-resource-datastore)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_healthlake-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
 - **   [ExpandValueSetWithGet](https://docs.aws.amazon.com/healthlake/latest/devguide/reference-fhir-operations-expand.html)  **
   - **Description:** Grants permission to search and expand ValueSet resource
   - **Resource types (\*required):** [datastore\*](#list_healthlake-resource-datastore)
@@ -504,6 +510,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [StartFHIRImportJob](https://docs.aws.amazon.com/healthlake/latest/APIReference/API_StartFHIRImportJob.html)  **
   - **Description:** Grants permission to begin a FHIR Import job
+  - **Resource types (\*required):** [datastore\*](#list_healthlake-resource-datastore)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_healthlake-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [StartFHIRProviderMemberMatchJob](https://docs.aws.amazon.com/healthlake/latest/devguide/reference-fhir-operations-provider-member-match.html)  **
+  - **Description:** Grants permission to begin a FHIR Provider Member Match Job
   - **Resource types (\*required):** [datastore\*](#list_healthlake-resource-datastore)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_healthlake-aws_ResourceTag___TagKey_)
   - **Access level:** Write

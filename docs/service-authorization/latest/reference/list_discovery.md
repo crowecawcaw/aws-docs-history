@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/application-discovery/latest/userguide/).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/application-discovery/latest/APIReference/).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/application-discovery/latest/userguide/security_iam_service-with-iam.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/discovery/discovery.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/discovery/discovery.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by AWS Application Discovery Service](#list_discovery-operations)
@@ -237,6 +237,9 @@ You can specify the following actions in the `Action` element of an IAM policy s
 <a name="list_discovery-resources-for-iam-policies"></a>
 
 AWS Application Discovery Service does not support specifying a resource ARN in the `Resource` element of an IAM policy statement.
+
+**Note**  
+To separate access, create and use separate AWS accounts.
 
 ## Condition keys for AWS Application Discovery Service
 <a name="list_discovery-policy-keys"></a>

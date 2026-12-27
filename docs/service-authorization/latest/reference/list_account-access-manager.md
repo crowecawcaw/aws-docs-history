@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/IAM/latest/UserGuide/account-access-manager.html).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/account-access/latest/APIReference/API_Operations.html).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/aam-security.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/account-access/account-access.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/account-access/account-access.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by Account access manager](#list_account-access-manager-operations)

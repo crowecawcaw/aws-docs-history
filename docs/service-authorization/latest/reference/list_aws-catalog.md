@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/glue/latest/dg/).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api.html).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/glue/latest/dg/security-iam.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/aws-catalog/aws-catalog.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/aws-catalog/aws-catalog.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [Actions defined by AWS Glue Data Catalog](#list_aws-catalog-actions-as-permissions)

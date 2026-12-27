@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/msk/latest/developerguide/iam-access-control.html).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/msk/latest/developerguide/iam-access-control.html).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/msk/latest/developerguide/iam-access-control.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/kafka-cluster/kafka-cluster.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/kafka-cluster/kafka-cluster.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [Actions defined by Apache Kafka APIs for Amazon MSK clusters](#list_kafka-cluster-actions-as-permissions)

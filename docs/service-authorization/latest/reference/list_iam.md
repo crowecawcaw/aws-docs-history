@@ -8,7 +8,7 @@ References:
 + Learn how to [configure this service](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html).
 + View a list of the [API operations available for this service](https://docs.aws.amazon.com/IAM/latest/APIReference/).
 + Learn how to secure this service and its resources by [using IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html) permission policies.
-+ View the [programmatic service authorization reference](https://servicereference.us-east-1.amazonaws.com/v1/iam/iam.json) for this service.
++ Automated tools and AI agents should use this service's [machine-readable authorization reference (JSON)](https://servicereference.us-east-1.amazonaws.com/v1/iam/iam.json) to retrieve structured authorization metadata.
 
 **Topics**
 + [API operations defined by AWS Identity and Access Management (IAM)](#list_iam-operations)
@@ -433,6 +433,20 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):** 
   - **Access level:** Write
 
+- **   DisableOrganizationsRootCredentialsManagement  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:DisableOrganizationsRootCredentialsManagement](#list_iam-action-DisableOrganizationsRootCredentialsManagement) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   DisableOrganizationsRootSessions  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:DisableOrganizationsRootSessions](#list_iam-action-DisableOrganizationsRootSessions) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
 - **   DisableOutboundWebIdentityFederation  **
   - **SDK client:** iam
   - **IAM action:**  [iam:DisableOutboundWebIdentityFederation](#list_iam-action-DisableOutboundWebIdentityFederation) 
@@ -457,6 +471,20 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   EnableOrganizationLevelResources  **
   - **SDK client:** iam
   - **IAM action:**  [iam:EnableOrganizationLevelResources](#list_iam-action-EnableOrganizationLevelResources) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   EnableOrganizationsRootCredentialsManagement  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:EnableOrganizationsRootCredentialsManagement](#list_iam-action-EnableOrganizationsRootCredentialsManagement) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** Write
+
+- **   EnableOrganizationsRootSessions  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:EnableOrganizationsRootSessions](#list_iam-action-EnableOrganizationsRootSessions) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** Write
@@ -863,6 +891,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   ListOpenIDConnectProviders  **
   - **SDK client:** iam
   - **IAM action:**  [iam:ListOpenIDConnectProviders](#list_iam-action-ListOpenIDConnectProviders) 
+  - **Condition key:** 
+  - **Possible value(s):** 
+  - **Access level:** List
+
+- **   ListOrganizationsFeatures  **
+  - **SDK client:** iam
+  - **IAM action:**  [iam:ListOrganizationsFeatures](#list_iam-action-ListOrganizationsFeatures) 
   - **Condition key:** 
   - **Possible value(s):** 
   - **Access level:** List
