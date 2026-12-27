@@ -240,7 +240,10 @@ For generic step-by-step instructions on granting cross-account access, see [Del
 The following example policies demonstrate how you can control user access to your Kinesis Video Streams
 
 **Example 1: Allow users to get data from any Kinesis video stream**  
-This policy allows a user or group to perform the `DescribeStream`, `GetDataEndpoint`, `GetMedia`, `ListStreams`, and `ListTagsForStream` operations on any Kinesis video stream. This policy is appropriate for users who can get data from any video stream.     
+This policy allows a user or group to perform the `DescribeStream`, `GetDataEndpoint`, `GetMedia`, `ListStreams`, and `ListTagsForStream` operations on any Kinesis video stream. This policy is appropriate for users who can get data from any video stream.   
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -259,6 +262,8 @@ This policy allows a user or group to perform the `DescribeStream`, `GetDataEndp
     ]
 }
 ```
+
+------
 
 **Example 2: Allow a user to create a Kinesis video stream and write data to it**  
 This policy allows a user or group to perform the `CreateStream` and `PutMedia` operations. This policy is appropriate for a security camera that can create a video stream and send data to it.  
@@ -279,7 +284,10 @@ This policy allows a user or group to perform the `CreateStream` and `PutMedia` 
 ```
 
 **Example 3: Allow a user full access to all Kinesis Video Streams resources**  
-This policy allows a user or group to perform any Kinesis Video Streams operation on any resource. This policy is appropriate for administrators.    
+This policy allows a user or group to perform any Kinesis Video Streams operation on any resource. This policy is appropriate for administrators.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -295,8 +303,13 @@ This policy allows a user or group to perform any Kinesis Video Streams operatio
 }
 ```
 
+------
+
 **Example 4: Allow a user to write data to a specific Kinesis video stream**  
-This policy allows a user or group to write data to a specific video stream. This policy is appropriate for a device that can send data to a single stream.    
+This policy allows a user or group to write data to a specific video stream. This policy is appropriate for a device that can send data to a single stream.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -311,3 +324,5 @@ This policy allows a user or group to write data to a specific video stream. Thi
     ]
 }
 ```
+
+------
