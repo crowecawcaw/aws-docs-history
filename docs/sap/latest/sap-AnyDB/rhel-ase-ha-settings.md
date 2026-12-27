@@ -206,6 +206,9 @@ Amazon EC2 instances perform source/destination checks by default, requiring tha
 In the pacemaker cluster, source/destination check must be disabled on both instances receiving traffic from the Overlay IP. You can disable check using AWS CLI or AWS Management Console.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 Use the [modify-instance-attribute](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/ec2/modify-instance-attribute.html) command to disable source/destination check.  
 Run the following commands on both instances in the cluster.  
 + Primary example –
@@ -218,7 +221,12 @@ Run the following commands on both instances in the cluster.
   ```
   aws ec2 modify-instance-attribute --instance-id <i-xxxxinstidforhost2> --no-source-dest-check
   ```
+
+------
+#### [  AWS Management Console ]
 Ensure that the **Stop** option is checked in https://console.aws.amazon.com/ec2/.
+
+------
 
 ### Review automatic recovery and stop protection
 <a name="auto-recovery"></a>

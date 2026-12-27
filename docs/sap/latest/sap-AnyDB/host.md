@@ -17,6 +17,9 @@ This section walks you through an example host setup for deploying a database sy
 See the following tabs for details.
 
 **Example**  
+
+------
+#### [ IBM Db2 ]
 Use the following steps to setup the Linux kernel parameters.  
 
 1. Create a file named `91-NetApp-DB2.conf` with the following configurations in the `/etc/sysctl.d` directory.
@@ -44,6 +47,9 @@ Use the following steps to setup the Linux kernel parameters.
 1. Set `sunrpc.tcp_slot_table_entries = 128` in `/etc/sysctl.conf`.
 
 1. Reboot your instance for the kernel parameters and NFS settings to take effect.
+
+------
+#### [ SAP MaxDB ]
 Use the following steps to setup the Linux kernel parameters.  
 
 1. Create a file named `91-NetApp-MaxDB.conf` with the following configurations in the `/etc/sysctl.d` directory.
@@ -70,6 +76,9 @@ Use the following steps to setup the Linux kernel parameters.
    ```
 
 1. Reboot your instance for the kernel parameters and NFS settings to take effect.
+
+------
+#### [ SAP ASE ]
 Use the following steps to setup the Linux kernel parameters.  
 
 1. Create a file named `91-NetApp-ASE.conf` with the following configurations in the `/etc/sysctl.d` directory.
@@ -96,6 +105,9 @@ Use the following steps to setup the Linux kernel parameters.
    ```
 
 1. Reboot your instance for the kernel parameters and NFS settings to take effect.
+
+------
+#### [ Oracle ]
 Use the following steps to setup the Linux kernel parameters.  
 
 1. Take a backup of `/etc/sysctl.conf` file by using the following command.
@@ -135,6 +147,8 @@ Use the following steps to setup the Linux kernel parameters.
 
 1. Reboot your instance for the kernel parameters and NFS settings to take effect.
 
+------
+
 ## Network File System (NFS)
 <a name="nfs-setup"></a>
 
@@ -163,6 +177,9 @@ You must setup the `oranfstab` file before enabling dNFS client control of NFS. 
 See the following for details.
 
 **Example**  
+
+------
+#### [ IBM Db2 ]
 Create the following mount points on your Amazon EC2 instance.  
 
 ```
@@ -179,6 +196,9 @@ mkdir -p /db2/<DBSID>/log_dir
 mkdir -p /db2/<DBSID>/log_arch
 mkdir -p /db2backup
 ```
+
+------
+#### [ SAP MaxDB ]
 Create the following mount points on your Amazon EC2 instance.  
 
 ```
@@ -189,6 +209,9 @@ mkdir -p /sapdb/<DBSID>/saplog
 mkdir -p /backup
 mkdir -p /sapdb
 ```
+
+------
+#### [ SAP ASE ]
 Create the following mount points on your Amazon EC2 instance.  
 
 ```
@@ -201,6 +224,9 @@ mkdir -p /sybase/<SID>/sapdiag
 mkdir -p /sybase/<SID>/saptmp
 mkdir -p /sybasebackup
 ```
+
+------
+#### [ Oracle ]
 Create the following mount points on your Amazon EC2 instance.  
 
 ```
@@ -222,6 +248,8 @@ mkdir -p /oracle/<DBSID>/oraarch
 mkdir -p /oracle/<DBSID>/sapbackup
 ```
 
+------
+
 ## Mount file systems
 <a name="mount-filesystem"></a>
 
@@ -230,6 +258,9 @@ The created file systems must be mounted as NFS file systems on Amazon EC2. See 
 The following table is an example recommendation of NFS options for different IBM Db2 file systems.
 
 **Example**  
+
+------
+#### [ IBM Db2 ]
 
 
 <table>
@@ -262,6 +293,9 @@ Add the following lines to `/etc/fstab` to preserve mounted file systems during 
 ```
 The following table is an example recommendation of NFS options for different SAP MaxDB file systems.
 
+------
+#### [ SAP MaxDB ]
+
 
 <table>
 <tbody>
@@ -286,6 +320,9 @@ Add the following lines to `/etc/fstab` to preserve mounted file systems during 
 <SAPLOGSVM NFSIP>:/<DBSID>_sapdata /sapdb/<DBSID>/sapdata nfs rw,bg,hard,timeo=600,noatime,vers=4,minorversion=1,lock,rsize=262144,wsize=262144,nconnect=8
 ```
 The following table is an example recommendation of NFS options for different SAP ASE file systems.
+
+------
+#### [ SAP ASE ]
 
 
 <table>
@@ -314,6 +351,9 @@ Add the following lines to `/etc/fstab` to preserve mounted file systems during 
 ```
 You must assign a virtual hostname to each SVM NFS IP address in `/etc/hosts` file. These hostnames are used in the `oranfstab` file for values of the NFS server `(server: )` during Oracle dNFS configuration.  
 The following table is an example recommendation of NFS options for different SAP Oracle file systems.
+
+------
+#### [ Oracle ]
 
 
 <table>
@@ -349,3 +389,5 @@ Add the following lines to `/etc/fstab` to preserve mounted file systems during 
 + Changes to the `nconnect` parameter take effect only if the NFS file system is unmounted and mounted again.
 + Client systems must have unique host names when accessing FSx for ONTAP. If there are systems with the same name, the second system may not be able to access FSx for ONTAP.
 + For RHEL operating system, the `nconnect` parameter is supported only on RHEL 8.3 or higher.
+
+------

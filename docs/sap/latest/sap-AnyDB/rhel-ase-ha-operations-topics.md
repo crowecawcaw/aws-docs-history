@@ -87,16 +87,24 @@ There are different options to perform planned maintenance on nodes, resources, 
 Use maintenance mode if you want to make any changes to the configuration or take control of the resources and nodes in the cluster. In most cases, this is the safest option for administrative tasks.
 
 **Example**  
+
+------
+#### [ On ]
 Use the following command to turn on maintenance mode.  
 
 ```
 pcs property set maintenance-mode="true"
 ```
+
+------
+#### [ Off ]
 + Use the following command to turn off maintenance mode.
 
   ```
   pcs property set maintenance-mode="false"
   ```
+
+------
 
 ### Placing a node in standby mode
 <a name="node-standby"></a>
