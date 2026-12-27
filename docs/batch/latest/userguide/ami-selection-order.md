@@ -39,7 +39,7 @@ This AMI selection order does not apply to Fargate compute environments.
          "overrides": [
            {
              "launchTemplateId": "lt-gpu-optimized",
-             "targetInstanceTypes": ["p3.2xlarge", "g4dn.xlarge"]
+             "targetInstanceTypes": ["p5.48xlarge", "g4dn.xlarge"]
            }
          ]
        }

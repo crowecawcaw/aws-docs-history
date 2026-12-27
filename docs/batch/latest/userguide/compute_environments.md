@@ -13,6 +13,7 @@ Job queues are mapped to one or more compute environments. Compute environments 
 + [Use Amazon EC2 launch templates with AWS Batch](launch-templates.md)
 + [Instance Metadata Service (IMDS) configuration](imds-compute-environments.md)
 + [EC2 configurations](ec2-configurations.md)
++ [Instance type selection](instance-type-selection.md)
 + [Instance type allocation strategies for AWS Batch](allocation-strategies.md)
 + [Compute resource memory management](memory-management.md)
 + [Fargate compute environments](fargate.md)

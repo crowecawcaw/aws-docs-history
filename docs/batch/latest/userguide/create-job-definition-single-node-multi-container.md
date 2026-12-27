@@ -141,7 +141,7 @@ In your Firelens container set the **Firelens Configuration - optional** and the
 
       In the **Firelens Configuration - optional** section:
 **Important**  
-AWS Batch enforces `host` network mode on non-MNP, non-FARGATE Amazon ECS jobs. [Root user is required](https://github.com/aws/aws-for-fluent-bit/blob/mainline/troubleshooting/debugging.md#amazon-ecs-firelens-root-is-required) for Amazon ECS Firelens. When running tasks that use the `host` network mode, Amazon ECS advises against running containers using the root user (UID 0) for [better security](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters.html#network_mode). Therefore, all non-MNP, non-FARGATE ECS jobs with Firelens logging will not meet security best practice.
+When you run single-node Amazon ECS jobs on Amazon EC2 resources, the jobs use the `host` network mode. Amazon ECS FireLens [requires the root user](https://github.com/aws/aws-for-fluent-bit/blob/mainline/troubleshooting/debugging.md#amazon-ecs-firelens-root-is-required). When you run tasks that use the `host` network mode, don't run containers as the root user (UID 0). For more information about this recommendation, see [Network mode](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task_definition_parameters_ec2.html#network_mode_ec2) in the *Amazon Elastic Container Service Developer Guide*. As a result, if you use FireLens logging with single-node jobs on Amazon EC2 resources, your jobs don't follow this security best practice.
 
       1. For **Type**, choose either `fluentd` or `fluentbit`. 
 

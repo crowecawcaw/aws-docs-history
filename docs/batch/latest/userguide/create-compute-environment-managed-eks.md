@@ -44,7 +44,7 @@ This role is required if the allocation strategy is set to `BEST_FIT` or not spe
 
 1. (Optional) For **Scale down delay (minutes)**, choose the minimum time (in minutes) that AWS Batch keeps instances running in the compute environment after their jobs complete.
 
-1. For **Allowed instance types**, choose the Amazon EC2 instance types that can be launched. You can specify instance families to launch any instance type within those families (for example, `c5`, `c5n`, or `p3`). Or, you can specify specific sizes within a family (such as `c5.8xlarge`). Metal instance types aren't in the instance families. For example, `c5` doesn't include `c5.metal`. 
+1. For **Allowed instance types**, choose the Amazon EC2 instance types that can be launched. You can specify instance families to launch any instance type within those families (for example, `c5`, `c5n`, or `p5`). Or, you can specify specific sizes within a family (such as `c5.8xlarge`). Metal instance types are not in the instance families. For example, `c5` does not include `c5.metal`. To use bare metal instance types, list each one by name. For more information, see [Use bare metal instance types](instance-type-selection-metal.md).
 
    AWS Batch can select the instance type for you if you choose one of the following:
    + `optimal` to select instance types from modern m, c, and r instance families based on regional availability. AWS Batch periodically updates the pool with newer generations within these families.
@@ -57,7 +57,7 @@ AWS Batch periodically updates your instances in default bundles to newer, more 
 **Note**  
 When you create a compute environment, the instance types that you select for the compute environment must share the same architecture. For example, you can't mix x86 and ARM instances in the same compute environment.
 **Note**  
-AWS Batch will scale GPUs based on the required amount in your job queues. To use GPU scheduling, the compute environment must include instance types from the `p3`, `p4`, `p5`, `p6`, `g3`, `g3s`, `g4`, `g5`, `g6`, `gr6`, `g7`, or `g7e` families.
+AWS Batch will scale GPUs based on the required amount in your job queues. To use GPU scheduling, the compute environment must include instance types from the `p3dn`, `p4d`, `p5`, `p6`, `g4`, `g5`, `g6`, `gr6`, `g7`, or `g7e` families.
 
 1. (Optional) Expand **Additional configuration**.
 

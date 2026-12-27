@@ -23,11 +23,17 @@ Must be specified as `container`.
 Parameters in `ecsProperties`    
 `networkMode`  
 Controls how the task's network is configured. This parameter only applies to Amazon ECS Managed Instances job definitions. This parameter does not apply to Fargate or Amazon EC2 platform job definitions.  
-Valid values: `host`  
-When not specified, the default is `host`. With `host` mode, the container shares the host instance's network stack directly, providing maximum network bandwidth.  
+Valid values: `host` \| `awsvpc`  
+When not specified, the default is `host`. With `host` mode, the container shares the host instance's network stack directly.  
+With `awsvpc` mode, each task gets its own elastic network interface and a primary private IP address. Consider the following when you use `awsvpc` mode:  
++ The task network interface uses the subnets and security groups from the compute environment's `managedInstancesProvider.instanceLaunchTemplate.networkConfiguration`. You don't specify subnets or security groups in the job definition.
++ The task network interface doesn't get a public IPv4 address. Don't specify `assignPublicIp` in `networkConfiguration`. For your tasks to access the internet over IPv4, your subnets need an outbound route through a network address translation (NAT) device, such as a NAT gateway. This also applies when your instances have public IP addresses. Amazon ECS downloads images, retrieves secrets, and uploads logs through the instance's primary network interface, but your application traffic uses the task network interface. For more information about NAT gateways, see [NAT gateways](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html) in the *Amazon VPC User Guide*.
++ The instance type limits how many tasks can run on an instance, because each task uses its own network interface. ENI trunking can increase the number of tasks that an instance can run. For more information about these instance types, see [Supported instances for increased Amazon ECS container network interfaces](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/eni-trunking-supported-instance-types.html) in the *Amazon Elastic Container Service Developer Guide*.
+For more information about `awsvpc` mode on Amazon ECS Managed Instances, see [Allocate a network interface for tasks on Amazon ECS Managed Instances](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/managed-instances-awsvpc-mode.html) in the *Amazon Elastic Container Service Developer Guide*.  
+The following example sets the network mode to `awsvpc`:  
 
 ```json
-"networkMode": "host"
+"networkMode": "awsvpc"
 ```  
 `runtimePlatform`  
 Specifies the operating system family and CPU architecture for the task. This parameter applies to both Fargate and Amazon ECS Managed Instances job definitions. Use this to run jobs on ARM64 (AWS Graviton) instances. The valid value for `operatingSystemFamily` is `LINUX` (default). The valid values for `cpuArchitecture` are `X86_64` and `ARM64`.  

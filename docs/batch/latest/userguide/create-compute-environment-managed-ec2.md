@@ -52,7 +52,7 @@ To tag your Spot Instances on creation, your Amazon EC2 Spot Fleet IAM role must
 
    1. (Optional) For **Scale down delay (minutes)**, choose the minimum time (in minutes) that AWS Batch keeps instances running in the compute environment after their jobs complete.
 
-   1. For **Allowed instance types**, choose the Amazon EC2 instance types that can be launched. You can specify instance families to launch any instance type within those families (for example, `c5`, `c5n`, or `p3`). Or, you can specify specific sizes within a family (such as `c5.8xlarge`). Metal instance types aren't in the instance families. For example, `c5` doesn't include `c5.metal`. 
+   1. For **Allowed instance types**, choose the Amazon EC2 instance types that can be launched. You can specify instance families to launch any instance type within those families (for example, `c5`, `c5n`, or `p5`). Or, you can specify specific sizes within a family (such as `c5.8xlarge`). Metal instance types are not in the instance families. For example, `c5` does not include `c5.metal`. To use bare metal instance types, list each one by name. For more information, see [Use bare metal instance types](instance-type-selection-metal.md).
 
       AWS Batch can select the instance type for you if you choose one of the following:
       + `optimal` to select instance types from modern m, c, and r instance families based on regional availability. AWS Batch periodically updates the pool with newer generations within these families.
@@ -65,7 +65,7 @@ AWS Batch periodically updates your instances in default bundles to newer, more 
 **Note**  
 When you create a compute environment, the instance types that you select for the compute environment must share the same architecture. For example, you can't mix x86 and ARM instances in the same compute environment.
 **Note**  
-AWS Batch will scale GPUs based on the required amount in your job queues. To use GPU scheduling, the compute environment must include instance types from the `p3`, `p4`, `p5`, `p6`, `g3`, `g3s`, `g4`, `g5`, `g6`, `gr6`, `g7`, or `g7e` families.
+AWS Batch will scale GPUs based on the required amount in your job queues. To use GPU scheduling, the compute environment must include instance types from the `p3dn`, `p4d`, `p5`, `p6`, `g4`, `g5`, `g6`, `gr6`, `g7`, or `g7e` families.
 
    1. For **Allocation strategy**, choose the allocation strategy to use when selecting instance types from the list of allowed instance types. **BEST\_FIT\_PROGRESSIVE** is usually the better choice for EC2 On-Demand compute environments, **SPOT\_CAPACITY\_OPTIMIZED**, and **SPOT\_PRICE\_CAPACITY\_OPTIMIZED** for EC2 Spot compute environments. For more information, see [Instance type allocation strategies for AWS Batch](allocation-strategies.md).
 
@@ -84,7 +84,7 @@ To use a custom AMI, choose the image type and then enter the custom AMI ID in t
 Default for all GPU instance families (for example `P4` and `G4`) and can be used for all non AWS Graviton-based instance types.  
 [Amazon Linux 2023](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html)  
 AWS Batch supports Amazon Linux 2023.  
-Amazon Linux 2023 does not support `A1` instances.  
+Amazon Linux 2023 does not support `A1` instances. For more information, see [AL2023 on Amazon EC2](https://docs.aws.amazon.com/linux/al2023/ug/ec2.html#launch-from-ec2-console) in the *Amazon Linux 2023 User Guide*.  
 [Amazon Linux 2023 (GPU)](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/ecs-optimized_AMI.html#gpuami)  
 Default for all GPU instance families (for example `P4` and `G4`) and can be used for all non AWS Graviton-based instance types.
 **Note**  

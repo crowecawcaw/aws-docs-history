@@ -7,6 +7,9 @@ AL2023 is a Linux-based operating system designed to provide a secure, stable, a
 **Important**  
 Effective June 30, 2026, AWS Batch will block creation of new Amazon ECS compute environments using Batch-provided Amazon Linux 2 AMIs. We strongly recommend migrating your existing AWS Batch Amazon ECS compute environments to Amazon Linux 2023 prior to this date. For more information, see [Amazon ECS Amazon Linux 2 AMI deprecation](ecs-al2-ami-deprecation.md).
 
+**Important**  
+AL2023 does not support `A1` instances. AL2023 supports only Arm-based instance types that use AWS Graviton2 or later processors. Remove `A1` instance types from your compute environment before you migrate to AL2023. For more information, see [Specifications for Amazon EC2 previous generation instances](https://docs.aws.amazon.com/ec2/latest/instancetypes/pg.html) in the *Amazon EC2 Instance Types* guide and [AL2023 on Amazon EC2](https://docs.aws.amazon.com/linux/al2023/ug/ec2.html#launch-from-ec2-console) in the *Amazon Linux 2023 User Guide*.
+
 On January 12, 2026, AWS Batch changed the default AMI for new Amazon ECS compute environments from Amazon Linux 2 to Amazon Linux 2023 because AWS is [ending support for Amazon Linux 2](https://aws.amazon.com/amazon-linux-2/faqs/). The default AMI is used when you don't specify a value for the [imageType.Ec2Configuration](https://docs.aws.amazon.com/batch/latest/APIReference/API_Ec2Configuration.html) field when creating a new compute environment. We recommend migrating AWS Batch Amazon ECS compute environments to Amazon Linux 2023 to maintain optimal performance and security.
 
 You can track the migration status of your affected Amazon ECS compute environments using AWS Health planned lifecycle events. For more information, see [AWS Health Planned lifecycle events](batch-planned-lifecycle-events.md).

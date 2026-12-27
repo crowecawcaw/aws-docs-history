@@ -33,7 +33,7 @@ The following example job definition illustrates a multi-node parallel job. For 
           "command": [],
           "jobRoleArn": "arn:aws:iam::{{123456789012}}:role/ecsTaskExecutionRole",
           "ulimits": [],
-          "instanceType": "p3.2xlarge"
+          "instanceType": "g5.2xlarge"
         }
       }
     ]
