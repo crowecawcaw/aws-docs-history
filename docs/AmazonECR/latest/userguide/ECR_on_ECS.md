@@ -20,6 +20,9 @@ The following table shows the IAM role to use, for each launch type, that provid
 **Important**  
 The AWS managed IAM policies contain additional permissions that you may not require for your use. In this case, these are the minimum required permissions to pull from an Amazon ECR private repository.  
 
+------
+#### [ JSON ]
+
 ****  
 
 ```json
@@ -38,6 +41,8 @@ The AWS managed IAM policies contain additional permissions that you may not req
     ]
 }
 ```
+
+------
 
 ## Specifying an Amazon ECR image in an Amazon ECS task definition
 <a name="ECR_on_ECS_taskdef"></a>
