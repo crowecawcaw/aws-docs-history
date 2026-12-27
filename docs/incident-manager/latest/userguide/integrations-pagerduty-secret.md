@@ -33,7 +33,10 @@ The customer managed key must meet the following requirements:
    
 **Key policy**  
 The user that is configuring the response plan must have permission for `kms:GenerateDataKey` and `kms:Decrypt` in the key's resource-based policy. The `ssm-incidents.amazonaws.com` service principal must have permission for `kms:GenerateDataKey` and `kms:Decrypt` in the key's resource based policy.
-The following policy demonstrates these permissions. Replace each {{user input placeholder}} with your own information.    
+The following policy demonstrates these permissions. Replace each {{user input placeholder}} with your own information.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -77,6 +80,8 @@ The following policy demonstrates these permissions. Replace each {{user input p
     ]
 }
 ```
+
+------
 For information about creating a new customer managed key, see [Creating symmetric encryption KMS keys](https://docs.aws.amazon.com/kms/latest/developerguide/create-keys.html#create-symmetric-cmk) in the *AWS Key Management Service Developer Guide*. For more information about AWS KMS keys, see [AWS KMS concepts](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html).  
 If an existing customer managed key meets all the previous requirements, you can edit its policy to add these permissions. For information about updating the policy in a customer managed key, see [Changing a key policy](https://docs.aws.amazon.com/kms/latest/developerguide/key-policy-modifying.html) in the *AWS Key Management Service Developer Guide*.  
 You can specify a condition key to limit access even further. For example, the following policy allows access through Secrets Manager in the US East (Ohio) Region (us-east-2) only:  
