@@ -229,6 +229,40 @@ We highly recommend that you use the latest version of the ODBC 2.x driver. The 
 +  [ODBC 2.0.1.1 license](https://aws-analytics-downloads-us-gov-west-1.s3.us-gov-west-1.amazonaws.com/athena/ODBC/v2.0.1.1/LICENSE.txt) 
 +  [ODBC 2.0.1.0 license](https://aws-analytics-downloads-us-gov-west-1.s3.us-gov-west-1.amazonaws.com/athena/ODBC/v2.0.1.0/LICENSE.txt) 
 
+## ODBC 4.x driver download links
+<a name="govcloud-athena-odbc-v4-driver-download-links"></a>
+
+Use the links in this section to download the latest ODBC 4.x driver for Athena.
+
+### Linux
+<a name="_linux_2"></a>
+
+
+| Driver version | Download link | 
+| --- | --- | 
+| ODBC 4.1.0.0 for Linux x86\_64 |  [Linux x86\_64 ODBC driver 4.1.0.0](https://aws-analytics-downloads-us-gov-west-1.s3.us-gov-west-1.amazonaws.com/athena/ODBC/v4.1.0.0/Linux/AmazonAthenaODBC-4.1.0.0-x86_64.rpm)  | 
+
+### macOS
+<a name="_macos_2"></a>
+
+
+| Driver version | Download link | 
+| --- | --- | 
+| ODBC 4.1.0.0 for macOS |  [macOS ODBC driver 4.1.0.0](https://aws-analytics-downloads-us-gov-west-1.s3.us-gov-west-1.amazonaws.com/athena/ODBC/v4.1.0.0/Mac/AmazonAthenaODBC-4.1.0.0-macos11-universal.pkg)  | 
+
+### Windows
+<a name="_windows_2"></a>
+
+
+| Driver version | Download link | 
+| --- | --- | 
+| ODBC 4.1.0.0 for Windows amd64 |  [Windows amd64 ODBC driver 4.1.0.0](https://aws-analytics-downloads-us-gov-west-1.s3.us-gov-west-1.amazonaws.com/athena/ODBC/v4.1.0.0/Windows/AmazonAthenaODBC-4.1.0.0-windows-amd64.msi)  | 
+| ODBC 4.1.0.0 for Windows 32-bit |  [Windows 32-bit ODBC driver 4.1.0.0](https://aws-analytics-downloads-us-gov-west-1.s3.us-gov-west-1.amazonaws.com/athena/ODBC/v4.1.0.0/Windows/AmazonAthenaODBC-4.1.0.0-windows-x86.msi)  | 
+
+### Licenses
+<a name="_licenses_2"></a>
++  [AWS license](https://aws-analytics-downloads-us-gov-west-1.s3.us-gov-west-1.amazonaws.com/athena/ODBC/v4.1.0.0/LICENSE.txt) 
+
 ## Documentation
 <a name="govcloud-athena-docs"></a>
 +  [Amazon Athena documentation](https://docs.aws.amazon.com/athena/latest/ug/what-is.html) 
