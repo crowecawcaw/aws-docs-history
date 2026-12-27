@@ -8,7 +8,10 @@ To grant permission for users to perform actions on a workflow version, you must
 
 The following IAM policy allows a user to access all HealthOmics API actions, and to pass [service roles](permissions-service.md) to HealthOmics.
 
-**Example User policy**    
+**Example User policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -37,6 +40,8 @@ The following IAM policy allows a user to access all HealthOmics API actions, an
   ]
 }
 ```
+
+------
 
 When you use HealthOmics, you also interact with other AWS services. To access these services, use the managed policies provided by each service. To restrict access to a subset of resources, you can use the managed policies as a starting point to create your own more restrictive policies.
 + [AmazonS3FullAccess](https://console.aws.amazon.com/iam/home#/policies/arn:aws:iam::aws:policy/AmazonS3FullAccess) – Access to Amazon S3 buckets and objects used by jobs.

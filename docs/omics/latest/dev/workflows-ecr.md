@@ -2,14 +2,14 @@
 
 # Container images for private workflows
 
-When you create a workflow, you can specify the container registries and images required by your workflow. HealthOmics runs the container images that your workflow tasks use. You can use images from your own Amazon ECR private repositories and from third-party container registries. HealthOmics supports container images from Amazon ECR Public, Docker Hub, Quay, GitHub Container Registry, Kubernetes container image registry, Microsoft Azure Container Registry, GitLab Container Registry, Seqera Containers, NVIDIA NGC, Google Artifact Registry, and Google Container Registry.
+When you create a workflow, you can specify the container registries and images required by your workflow. HealthOmics runs the container images that your workflow tasks use. You can use images from your own Amazon ECR private repositories and from third-party container registries. HealthOmics supports container images from Amazon ECR Public, Docker Hub, Quay, GitHub Container Registry, Kubernetes container image registry, Microsoft Azure Container Registry, GitLab Container Registry, Seqera Containers, NVIDIA NGC, Google Artifact Registry, Google Container Registry, and JFrog Cloud.
 
 You can select one or more container registries and images for your workflow.
 + **Use your own Amazon ECR images:** You can reference images that you host in Amazon ECR private repositories. To create your own private repository, see [Creating an Amazon ECR private repository](https://docs.aws.amazon.com/AmazonECR/latest/userguide/repository-create.html) in the *Amazon Elastic Container Registry User Guide*.
 
   You can reference these images directly in your workflow definition, pass them as workflow parameters, or map them with image mappings. For more information, see [Image mappings](containers-workflow-creation.md#ecr-pull-through-mapping-format).
 + **Use third-party registries that pull through cache supports:** You can pull images from third-party registries that pull through cache (PTC) supports, such as Docker Hub, Quay, GitHub Container Registry, and Amazon ECR Public. HealthOmics synchronizes them automatically. For more information, see [Using third-party registries supported by pull through cache](containers-ptc-registries.md).
-+ **Use third-party registries that pull through cache doesn't support:** You can also use container images from registries that PTC doesn't support, such as Seqera, NVIDIA NGC, and Google Container Registry or Google Artifact Registry. For more information, see [Using third-party registries not supported by pull through cache](containers-non-ptc-registries.md).
++ **Use third-party registries that pull through cache doesn't support:** You can also use container images from registries that PTC doesn't support, such as Seqera, NVIDIA NGC, Google Container Registry, Google Artifact Registry, and JFrog Cloud. For more information, see [Using third-party registries not supported by pull through cache](containers-non-ptc-registries.md).
 
 ## General considerations for Amazon ECR container images
 <a name="ecr-considerations"></a>

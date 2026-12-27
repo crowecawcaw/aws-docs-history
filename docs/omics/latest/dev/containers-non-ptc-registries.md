@@ -11,6 +11,9 @@ HealthOmics supports the following upstream registries that PTC doesn't support:
 + NVIDIA NGC (`nvcr.io`)
 + Google Container Registry (`gcr.io`)
 + Google Artifact Registry (`{{region}}-docker.pkg.dev`). Use the full regional host, for example `us-central1-docker.pkg.dev`.
++ JFrog Cloud (`{{instance}}.jfrog.io` or `{{instance}}-{{repository-key}}.jfrog.io`)
+
+When using JFrog Cloud with the repository path method, one registry mapping for `{{instance}}.jfrog.io` covers all your repositories. With the subdomain method, each repository host needs its own registry mapping, with its own `ecrRepositoryPrefix`.
 
 **Topics**
 + [Configuring non-PTC container support](#configure-non-ptc)
@@ -62,6 +65,22 @@ aws secretsmanager create-secret \
 When you create a secret for NVIDIA NGC, keep the `--secret-string` value in single quotes so that your shell doesn't expand `$oauthtoken`.
 
 ------
+#### [ JFrog Cloud ]
+
+A JSON object with `username` set to the JFrog user name that you use with `docker login`, and `accessToken` set to a JFrog access token or identity token for that user.
+
+If your workflow pulls images through a JFrog remote repository, the user might also need the Deploy/Cache permission on that repository.
+
+The following AWS CLI command creates a secret for JFrog Cloud:
+
+```
+aws secretsmanager create-secret \
+     --name {{omics-registry/jfrog}} \
+     --secret-string '{"username":"{{jfrog-user-name}}","accessToken":"{{jfrog-access-token}}"}' \
+     --region {{us-east-1}}
+```
+
+------
 #### [ Google Container Registry and Google Artifact Registry ]
 
 Create a JSON key for a Google Cloud service account that can read images from your registry, and save the key file (for example, `key.json`). For instructions, see [Create and delete service account keys](https://cloud.google.com/iam/docs/keys-create-delete) in the Google Cloud documentation.
@@ -108,6 +127,8 @@ When you set `ecrAccountId`, HealthOmics creates the repository and pushes the c
 
 For example, `community.wave.seqera.io/library/samtools:1.22.1--eccb42ff8fb55509` with prefix `wave-seqera` lands at `111122223333.dkr.ecr.us-east-1.amazonaws.com/wave-seqera/library/samtools:1.22.1--eccb42ff8fb55509`.
 
+For JFrog Cloud with the repository path method, the repository key stays in the path. For example, `example.jfrog.io/docker-remote/my-tool:1.0` with prefix `jfrog` lands at `111122223333.dkr.ecr.us-east-1.amazonaws.com/jfrog/docker-remote/my-tool:1.0`.
+
 To confirm that a copy succeeded, check that the image exists at its destination URI, for example with the following AWS CLI command:
 
 ```
@@ -131,3 +152,4 @@ Consider the following when you use non-PTC container support:
 + **Workflow sharing** – Non-PTC container support isn't supported for shared workflows. When another account runs a workflow that you shared, HealthOmics ignores registry mappings that include `credentialArn`.
 + **Image tags** – HealthOmics copies the image that a tag, such as `latest`, points to and doesn't refresh the copy when the upstream content changes. To pick up the new content, delete the copied image from Amazon ECR. After you delete it, HealthOmics copies the image again from the upstream registry on the next run that needs it. If your workflow references a new tag or digest, HealthOmics copies that image the first time a task needs it.
 + **Copy failures** – If the registry credential is invalid, or the service role doesn't have the permissions that HealthOmics needs, the image copy fails, and the task and the run fail. If a copy of the image already exists in Amazon ECR, HealthOmics uses that copy and doesn't check the registry credential.
++ **JFrog Cloud** – HealthOmics copies images from JFrog Cloud only if the host ends in `.jfrog.io`. It doesn't copy images from self-managed JFrog Artifactory or from JFrog Cloud on a custom domain name. HealthOmics can't copy images from JFrog Cloud instances that use an IP allowlist, because it doesn't pull from a fixed set of IP addresses.

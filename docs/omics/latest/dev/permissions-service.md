@@ -54,7 +54,10 @@ If you're using call caching for the run, add the run cache Amazon S3 location a
 **Note**  
 If your workflow tasks name configurations with `omicsConfigurationName`, add `omics:UseConfiguration` on those configurations, for example `arn:aws:omics:{{region}}:{{account-id}}:configuration/*`. For more information, see [Setting the network for each task](vpc-running-workflows.md#vpc-per-task-networking).
 
-**Example Service role policy for starting a run**    
+**Example Service role policy for starting a run**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -125,9 +128,14 @@ If your workflow tasks name configurations with `omicsConfigurationName`, add `o
 }
 ```
 
+------
+
 The following example shows the policy for a service role that you can use for a store import job. The policy grants permissions to access the Amazon S3 input location .
 
-**Example Service role for Reference store job**    
+**Example Service role for Reference store job**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -157,6 +165,8 @@ The following example shows the policy for a service role that you can use for a
     ]
 }
 ```
+
+------
 
 The following example shows the policy for a service role that publishes run metrics to CloudWatch. For more information, see [Run metrics for Private Workflows](monitoring-run-metrics.md).
 
