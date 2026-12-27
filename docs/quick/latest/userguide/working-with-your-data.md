@@ -91,7 +91,7 @@ If **Web search** isn't on the menu, web search is turned off for you. An admini
 ## Reviewing what Quick can use
 <a name="all-data-and-apps"></a>
 
-To see everything that Quick can draw on in a conversation, choose **Manage data sources and connections** in the chat header. The **All data and apps** panel lists the agent workspace (spaces and local folders), your skills, your connections, and your coding agents. From the panel, you can add spaces, local folders, skills, and connections. For more information, see [Teach agents with skills](working-with-skills.md) and [Work with integrations in AWS Quick](working-with-integrations.md).
+To see everything that Quick can draw on in a conversation, choose **All data and apps** in the chat header. The panel lists the agent workspace (spaces and local folders), your skills, your connections, and your coding agents. From the panel, you can add spaces, local folders, skills, and connections. For more information, see [Teach agents with skills](working-with-skills.md) and [Work with integrations in AWS Quick](working-with-integrations.md).
 
 ## Asking about datasets
 <a name="chatting-with-datasets"></a>

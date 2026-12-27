@@ -60,7 +60,7 @@ AWS Quick supports integrations with various third-party applications and servic
 | Microsoft Teams | Yes | No | 
 | Model Context Protocol (MCP) | Yes | No | 
 | Monday.com | Yes | No | 
-| Moodys GenAI Ready Data | Yes | No | 
+| Moodys Credit | Yes | No | 
 | NetDocuments | Yes | No | 
 | New Relic | Yes | No | 
 | Notion | Yes | No | 

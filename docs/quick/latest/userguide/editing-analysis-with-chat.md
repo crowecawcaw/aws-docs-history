@@ -63,7 +63,7 @@ You can also remove visuals, filters, controls, parameters, calculated fields, a
 <a name="editing-analysis-with-chat-tips"></a>
 + Name the visual or sheet you mean when an analysis has several similar ones.
 + Ask for one or two changes at a time, then check the result before the next request.
-+ To reverse a change, ask chat to change it back, or edit it in the analysis.
++ To reverse a change, choose **Undo**, or edit the change directly in the analysis.
 
 ## Considerations and limitations
 <a name="editing-analysis-with-chat-considerations"></a>

@@ -36,7 +36,7 @@ Connect only coding agents that your organization approves. For instructions on 
 
 1. Open the AWS Quick desktop application.
 
-1. In the chat header, choose **Manage data sources and connections**.
+1. In the chat header, choose **All data and apps**.
 
 1. Under **Coding Agents**, choose **Add coding agent**.
 

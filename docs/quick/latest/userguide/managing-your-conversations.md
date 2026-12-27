@@ -115,9 +115,7 @@ To keep a record of a conversation or share it outside Quick, export it as a Mar
 
 1. In the conversation header, choose **Export conversation**.
 
-1. Choose **Markdown**.
-
-1. Choose **No, just conversation**, or choose **Yes, include tools** to add the tools Quick used.
+1. Choose **Markdown**, or choose **Markdown with tool calls** to include the tools that Quick used.
 
 **To print a conversation or save it as a PDF**
 

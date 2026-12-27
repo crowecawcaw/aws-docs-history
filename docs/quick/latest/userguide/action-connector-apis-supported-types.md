@@ -40,7 +40,7 @@ AWS Quick supports multiple connector types, each with specific tools available:
 + **Microsoft SharePoint** - Perform actions on SharePoint lists, items, files, and Excel workbooks.
 + **Microsoft Teams** - Send messages, manage channels, schedule meetings, and manage team collaboration.
 + **Monday.com** - Manage projects, tasks, and team collaboration workflows.
-+ **Moodys GenAI Ready Data** - Access Moody's credit ratings, financial research, and risk analytics data.
++ **Moodys Credit** - Access Moody's credit ratings, financial research, and risk analytics data.
 + **New Relic** - Access observability data, query metrics, and manage monitoring workflows.
 + **Notion** - Create and manage pages, databases, and collaborative workspaces.
 + **PagerDuty** - Create incidents, manage escalations, update on-call schedules.
@@ -123,7 +123,7 @@ The following table shows which AWS Quick features each connector type supports:
   <tr><td>Microsoft SharePoint</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
   <tr><td>Microsoft Teams</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td><td>✓</td></tr>
   <tr><td>Monday.com</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
-  <tr><td>Moodys GenAI Ready Data</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
+  <tr><td>Moodys Credit</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
   <tr><td>New Relic</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
   <tr><td>Notion</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>—</td><td>—</td></tr>
   <tr><td>PagerDuty</td><td>✓</td><td>✓</td><td>—</td><td>—</td><td>✓</td><td>✓</td></tr>

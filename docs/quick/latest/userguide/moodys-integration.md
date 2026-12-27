@@ -1,10 +1,10 @@
 
 
-# Moodys GenAI Ready Data integration
+# Moodys Credit integration
 
-With the Moodys GenAI Ready Data connector, you can access credit ratings, financial research, and risk analytics data directly in AWS Quick through natural language.
+With the Moodys Credit connector, you can access credit ratings, financial research, and risk analytics data directly in AWS Quick through natural language.
 
-AWS Quick supports two authentication methods for Moodys GenAI Ready Data. Choose the method that best fits your organization's security requirements.
+AWS Quick supports two authentication methods for Moodys Credit. Choose the method that best fits your organization's security requirements.
 + **Default OAuth app** – Uses an OAuth application managed by AWS. No additional credentials are needed. Users authenticate directly with their Moody's account.
 + **Custom OAuth app** – Uses a customer-managed OAuth application. This option gives your organization full control over the OAuth configuration.
 
@@ -37,7 +37,7 @@ If you want to use Default OAuth app authentication, you can connect directly fr
 
 1. Choose **Browse all**.
 
-1. Find **Moodys GenAI Ready Data**, and then choose the add icon (**\+**).
+1. Find **Moodys Credit**, and then choose the add icon (**\+**).
 
 1. Complete the Moody's sign-in flow and grant the requested permissions.
 
@@ -50,7 +50,7 @@ To configure a connector with Custom OAuth app instead, create a cloud connector
 
 1. Choose **Create**, and then choose **Cloud connector**.
 
-1. Find and choose **Moodys GenAI Ready Data**.
+1. Find and choose **Moodys Credit**.
 
 1. Enter a **Name** for your connector. Optionally, choose **\+ Add Description** to add a description.
 
@@ -88,7 +88,7 @@ After you choose **Next**, an authorization window opens if your authentication 
 ## Available actions
 <a name="moodys-integration-actions"></a>
 
-After you set up the connector, the actions exposed by Moodys GenAI Ready Data are available. To see the current set of actions for your connector, go to the connector's **Available actions** view in the AWS Quick console.
+After you set up the connector, the actions exposed by Moodys Credit are available. To see the current set of actions for your connector, go to the connector's **Available actions** view in the AWS Quick console.
 
 ## Managing and troubleshooting
 <a name="moodys-integration-troubleshooting"></a>
