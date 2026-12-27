@@ -15,7 +15,10 @@ This process requires the following items:
 + An identity policy attached to the client in Account B that grants permissions for `kafka:CreateVpcConnection`, `ec2:CreateTags`, `ec2:CreateVPCEndpoint` and `ec2:DescribeVpcAttribute` action.
 
 **Example**  
-For reference, the following is an example of the JSON for a basic client identity policy.    
+For reference, the following is an example of the JSON for a basic client identity policy.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -35,6 +38,8 @@ For reference, the following is an example of the JSON for a basic client identi
   ]
 }
 ```
+
+------
 
 **To create a managed VPC connection for a client in Account B**
 
