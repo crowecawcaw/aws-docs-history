@@ -47,7 +47,10 @@ Before you can ingest data into your database, you must have a valid Amazon S3 b
 
 In the following example, replace each {{*user input placeholder*}} with your own values. Replace {{*555555555555*}} with the AWS account where you created your Managed kdb Insights environment.
 
-**Example — Sample Amazon S3 bucket policy**    
+**Example — Sample Amazon S3 bucket policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -86,6 +89,8 @@ In the following example, replace each {{*user input placeholder*}} with your ow
     ]
 }
 ```
+
+------
 
 ### Creating a new changeset
 <a name="kdb-db-changesets"></a>
