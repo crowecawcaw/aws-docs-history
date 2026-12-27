@@ -84,7 +84,10 @@ This example shows how you might create a policy that allows IAM users to view t
 In order to access the public endpoints for the Bitcoin `mainnet` and `testnet` to make JSON-RPC calls, you will need user credentials (`AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`) that have the appropriate IAM permissions for AMB Access Bitcoin. 
 
 **Example IAM Policy to access all Bitcoin Networks**  
-This example grants an IAM user in your AWS account access to all the Bitcoin networks.    
+This example grants an IAM user in your AWS account access to all the Bitcoin networks.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -103,8 +106,13 @@ This example grants an IAM user in your AWS account access to all the Bitcoin ne
 }
 ```
 
+------
+
 **Example IAM Policy to access the Bitcoin Testnet network**  
-This example grants an IAM user in your AWS account access to the Bitcoin `testnet` network.    
+This example grants an IAM user in your AWS account access to the Bitcoin `testnet` network.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -122,3 +130,5 @@ This example grants an IAM user in your AWS account access to the Bitcoin `testn
     ]
 }
 ```
+
+------
