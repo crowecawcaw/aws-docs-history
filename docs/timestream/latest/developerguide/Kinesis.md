@@ -71,7 +71,10 @@ Optimize your pipe's performance with the following configuration settings, whic
 
 Here is an example of how to configure an EventBridge Pipe to stream data from a Kinesis stream to a Timestream table:
 
-**Example IAM policy updates for Timestream**    
+**Example IAM policy updates for Timestream**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -97,6 +100,8 @@ Here is an example of how to configure an EventBridge Pipe to stream data from a
     ]
 }
 ```
+
+------
 
 **Example Kinesis stream configuration**  <a name="kinesis-stream-config.example"></a>
 
