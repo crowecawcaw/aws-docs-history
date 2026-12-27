@@ -18,7 +18,7 @@ For complete documentation of the **info** command, see [http://valkey.io/comman
   - **Unit:** Number
 
 - **`AuthenticationFailures`**
-  - **Description:** The total number of failed attempts to authenticate to Valkey or Redis OSS using the AUTH command. You can find more information about individual authentication failures using the [ACL LOG](https://valkey.io/commands/acl-log) command. We suggest setting an alarm on this to detect unauthorized access attempts. 
+  - **Description:** The total number of failed attempts to authenticate to Valkey or Redis OSS using the AUTH command. You can find more information about individual authentication failures using the [ACL LOG](https://valkey.io/commands/acl-log) command. We suggest setting an alarm on this to detect unauthorized access attempts. Available on Valkey 7.2 and later, and Redis OSS 6.0 and later.
   - **Unit:** Count
 
 - **`DatabaseAuthorizationFailures`**
@@ -47,7 +47,7 @@ For complete documentation of the **info** command, see [http://valkey.io/comman
   - **Unit:** Count
 
 - **`CommandAuthorizationFailures`**
-  - **Description:** The total number of failed attempts by users to run commands they don’t have permission to call. You can find more information about individual authentication failures using the [ACL LOG](https://valkey.io/commands/acl-log) command. We suggest setting an alarm on this to detect unauthorized access attempts. 
+  - **Description:** The total number of failed attempts by users to run commands they don’t have permission to call. You can find more information about individual authentication failures using the [ACL LOG](https://valkey.io/commands/acl-log) command. We suggest setting an alarm on this to detect unauthorized access attempts. Available on Valkey 7.2 and later, and Redis OSS 6.0 and later.
   - **Unit:** Count
 
 - **`CacheHitRate`**
@@ -55,7 +55,7 @@ For complete documentation of the **info** command, see [http://valkey.io/comman
   - **Unit:** Percent
 
 - **`ChannelAuthorizationFailures`**
-  - **Description:** The total number of failed attempts by users to access channels they do not have permission to access. You can find more information about individual authentication failures using the [ACL LOG](https://valkey.io/commands/acl-log) command. We suggest setting an alarm on this metric to detect unauthorized access attempts.
+  - **Description:** The total number of failed attempts by users to access channels they do not have permission to access. You can find more information about individual authentication failures using the [ACL LOG](https://valkey.io/commands/acl-log) command. We suggest setting an alarm on this metric to detect unauthorized access attempts. Available on Valkey 7.2 and later, and Redis OSS 7.0 and later.
   - **Unit:** Count
 
 - **`CurrConnections`**
@@ -128,11 +128,11 @@ For complete documentation of the **info** command, see [http://valkey.io/comman
   - **Unit:** Count
 
 - **`KeyAuthorizationFailures`**
-  - **Description:** The total number of failed attempts by users to access keys they don’t have permission to access. You can find more information about individual authentication failures using the [ACL LOG](https://valkey.io/commands/acl-log) command. We suggest setting an alarm on this to detect unauthorized access attempts. 
+  - **Description:** The total number of failed attempts by users to access keys they don’t have permission to access. You can find more information about individual authentication failures using the [ACL LOG](https://valkey.io/commands/acl-log) command. We suggest setting an alarm on this to detect unauthorized access attempts. Available on Valkey 7.2 and later, and Redis OSS 6.0 and later.
   - **Unit:** Count
 
 - **` KeysTracked`**
-  - **Description:**  The number of keys being tracked by Valkey or Redis OSS key tracking as a percentage of tracking-table-max-keys. Key tracking is used to aid client-side caching and notifies clients when keys are modified. 
+  - **Description:** The increase, over one minute, in the number of keys that Valkey or Redis OSS tracks for client-side caching. The metric reports 0 when the number of tracked keys stays the same or decreases. Key tracking aids client-side caching and notifies clients when keys change. For the total number of tracked keys on a node, use the valkey.keys.tracked OpenTelemetry metric for node-based Valkey replication groups. You can also run the INFO command on each node and read tracking\_total\_keys. For more information, see [Client-side caching](otel-metrics-reference.md#otel-metrics-reference.metrics.client-side-caching) in the OpenTelemetry metrics reference and [INFO](https://valkey.io/commands/info) on the Valkey website. Clients in broadcasting mode subscribe to key prefixes, so they do not add to the number of tracked keys.
   - **Unit:** Count
 
 - **`LargeObjectDiskUsedBytes`**

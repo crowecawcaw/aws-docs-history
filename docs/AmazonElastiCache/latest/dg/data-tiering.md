@@ -42,7 +42,8 @@ Data tiering has the following limitations:
 + Online migration is not supported for data tiering node types.
 + Scaling between clusters with data tiering enabled and data tiering disabled is not supported. To migrate data from an ElastiCache cluster with data tiering disabled to a cluster with data tiering enabled, you can restore a backup to a new cluster with data tiering enabled. For more information, see [Scaling ElastiCache](Scaling.md).
 + Auto scaling is supported on clusters using data tiering for Valkey version 7.2 and later, and Redis OSS version 7.0.7 and later. For more information, see [Auto Scaling Valkey and Redis OSS clusters](AutoScaling.md)
-+ Data tiering only supports `volatile-lru`, `allkeys-lru`, `volatile-lfu`, `allkeys-lfu` and `noeviction` maxmemory policies. 
++ Data tiering supports only the following `maxmemory-policy` values: `volatile-lru`, `allkeys-lru`, `noeviction`, `volatile-lfu`, and `allkeys-lfu`. The `volatile-lfu` and `allkeys-lfu` policies require Valkey 7.2 or later, or Redis OSS 7.0.5 or later.
++ When you modify a parameter group that a data tiering cluster uses, you can change `maxmemory-policy` only within the same policy group. The first group is `volatile-lru`, `allkeys-lru`, and `noeviction`. The second group is `volatile-lfu` and `allkeys-lfu`. If you change the policy from one group to the other, the request fails with an `InvalidParameterCombination` error. To use a policy from the other group, create a new cluster with a parameter group that uses that policy.
 + Forkless save is supported for Valkey version 7.2 and later, and Redis OSS version 7.0.7 and later.
 + Items larger than 128 MiB are not moved to SSD.
 + For Valkey 8.1 and later, items with a combined key and value size of less than 40 bytes are not moved to SSD.

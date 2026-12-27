@@ -13,6 +13,9 @@ In this tutorial you can learn how to create an ElastiCache serverless cache, cr
 ## Step 1: Creating an ElastiCache serverless cache.
 <a name="LambdaRedis.step1"></a>
 
+**Note**  
+The resources that you create in this tutorial might incur charges to your AWS account. To avoid ongoing charges, delete the resources when you finish. For more information, see [Step 4: Clean up (Optional)](#LambdaRedis.step4).
+
 To create a serverless cache, follow these steps.
 
 ### Step 1.1: Create a serverless cache
@@ -141,9 +144,10 @@ To create a Lambda function to access the ElastiCache cache, take these steps.
 ### Step 2.1: Create a Lambda function
 <a name="LambdaRedis.step2.1"></a>
 
-In this tutorial, we provide example code in Python for your Lambda function.
+The following sections provide example code in Python and Node.js for your Lambda function. Follow the steps for the language that you use.
 
-**Python**
+#### Python
+<a name="LambdaRedis.step2.1.python"></a>
 
 The following example Python code reads and writes an item to your ElastiCache cache. Copy the code and save it into a file named `app.py`. Be sure to replace the `elasticache_endpoint` value in the code with the endpoint address you copied in the previous step. 
 
@@ -254,6 +258,92 @@ cd ..
 zip my_deployment_package.zip app.py
 ```
 
+#### Node.js
+<a name="LambdaRedis.step2.1.nodejs"></a>
+
+The following example Node.js code reads and writes an item to your ElastiCache cache. Copy the code and save it into a file named `index.mjs`. Replace the `username`, `cacheName`, and `elasticacheEndpoint` values with your own values.
+
+```javascript
+import { randomUUID } from "node:crypto";
+import Valkey from "iovalkey";
+import { SignatureV4 } from "@smithy/signature-v4";
+import { HttpRequest } from "@smithy/protocol-http";
+import { Sha256 } from "@aws-crypto/sha256-js";
+import { fromNodeProviderChain } from "@aws-sdk/credential-providers";
+
+const username = "iam-user-01"; // Replace with your user ID.
+const cacheName = "cache-01"; // Replace with your cache name.
+const elasticacheEndpoint = "cache-01-xxxxx.serverless.use1.cache.amazonaws.com"; // Replace with your cache endpoint.
+const region = "us-east-1";
+
+// Generate an IAM authentication token. Tokens are valid for 15 minutes.
+async function generateIamAuthToken() {
+  const signer = new SignatureV4({
+    service: "elasticache",
+    region,
+    credentials: fromNodeProviderChain(),
+    sha256: Sha256,
+  });
+  const request = new HttpRequest({
+    method: "GET",
+    protocol: "https:",
+    hostname: cacheName,
+    path: "/",
+    query: { Action: "connect", User: username, ResourceType: "ServerlessCache" },
+    headers: { host: cacheName },
+  });
+  const signed = await signer.presign(request, { expiresIn: 900 });
+  const query = new URLSearchParams(signed.query).toString();
+  // ElastiCache accepts the presigned URL without the protocol.
+  return `${cacheName}/?${query}`;
+}
+
+export const handler = async (event) => {
+  const client = new Valkey({
+    host: elasticacheEndpoint,
+    port: 6379,
+    username,
+    password: await generateIamAuthToken(),
+    tls: {},
+  });
+
+  try {
+    const key = "uuid";
+    // Create a random UUID. This is the sample element to add to the cache.
+    const uuidIn = randomUUID().replaceAll("-", "");
+    await client.set(key, uuidIn);
+    const result = await client.get(key);
+    // Check that the retrieved item matches the item added to the cache.
+    if (result === uuidIn) {
+      console.log(`Success: Inserted ${uuidIn}. Fetched ${result} from Valkey.`);
+    } else {
+      throw new Error(`Bad value retrieved. Expected ${uuidIn}, got ${result}`);
+    }
+    return "Fetched value from Valkey";
+  } catch (err) {
+    console.error("Error accessing the cache:", err);
+    throw err;
+  } finally {
+    await client.quit();
+  }
+};
+```
+
+This code uses the `iovalkey` client library to put items into your cache and retrieve them. It uses the AWS SDK for JavaScript signing and credential libraries to generate an IAM authentication token. To create a deployment package that contains these libraries, complete the following steps.
+
+In the project directory that contains your `index.mjs` file, use npm to install the libraries.
+
+```
+npm init -y
+npm install iovalkey @smithy/signature-v4 @smithy/protocol-http @aws-crypto/sha256-js @aws-sdk/credential-providers
+```
+
+Create a .zip file that contains `index.mjs`, `package.json`, and the `node_modules` folder. In Linux and macOS, run the following `zip` command. In Windows, use your preferred zip utility to add these items to the root of your .zip file.
+
+```
+zip -r my_deployment_package.zip index.mjs package.json node_modules
+```
+
 ### Step 2.2: Create the IAM role (execution role)
 <a name="LambdaRedis.step2.2"></a>
 
@@ -284,6 +374,13 @@ aws lambda create-function \
 --runtime python3.12  \
 --timeout 30 \
 --vpc-config SubnetIds=comma-separated-vpc-subnet-ids,SecurityGroupIds=default-security-group-id
+```
+
+If you use the Node.js example, replace the `--handler` and `--runtime` values with the following values.
+
+```
+--handler index.handler \
+--runtime nodejs24.x \
 ```
 
 ## Step 3: Test the Lambda function with ElastiCache

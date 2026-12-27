@@ -25,6 +25,8 @@ Amazon CloudWatch Logs charges apply when log delivery is enabled, even when log
 ## Contents of a slow log entry
 <a name="Log_contents"></a>
 
+The slow log records only commands whose execution time exceeds the value of the `slowlog-log-slower-than` engine parameter. By default, this value is 10,000 microseconds (10 milliseconds). If your commands run faster than this threshold, ElastiCache doesn't deliver any slow log entries. To capture more or fewer commands, change `slowlog-log-slower-than` in a custom parameter group. To change how many entries the slow log retains, change `slowlog-max-len`. For more information, see [Modifying an ElastiCache parameter group](ParameterGroups.Modifying.md).
+
 The Slow Log contains the following information: 
 + **CacheClusterId** – The ID of the cluster
 + **CacheNodeId** – The ID of the cache node
@@ -39,6 +41,8 @@ The Slow Log contains the following information:
 <a name="Log_contents-engine-log"></a>
 
 ElastiCache delivers a curated subset of engine log events, not the complete set of all internal engine logs. Only significant operational events — such as replication, snapshots, cluster health, and scripting — are included in the delivered logs.
+
+You can't change the verbosity of delivered engine logs. You can't access the engine `loglevel` parameter in parameter groups. Because ElastiCache delivers only significant events, you might see few or no engine log entries from a healthy cluster for long periods.
 
 Engine logs are designed to exclude sensitive data. Private information such as IP addresses, process IDs, file paths, and script bodies is redacted before delivery. No user data, passwords, authentication tokens, key names, or values appear in any emitted log entry.
 

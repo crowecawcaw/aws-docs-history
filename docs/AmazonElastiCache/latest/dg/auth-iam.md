@@ -310,24 +310,55 @@ For source code and additional examples, see the [Developer Toolkit for ElastiCa
 ### Connect with token as password
 <a name="auth-iam-manual-sigv4"></a>
 
-You first need to generate the short-lived IAM authentication token using an [AWS SigV4 pre-signed request](https://docs.aws.amazon.com/general/latest/gr/sigv4-signed-request-examples.html). After that you provide the IAM authentication token as a password when connecting to a Valkey or Redis OSS cache, as shown in the example below. 
+Use this approach when your client library doesn't generate IAM authentication tokens. You generate the token yourself and provide it as the password when you connect. The token is an AWS SigV4 presigned request with the scheme removed. For more information, see [AWS SigV4 presigned request](https://docs.aws.amazon.com/general/latest/gr/sigv4-signed-request-examples.html).
+
+To build the token, presign a request with the following properties:
++ The request is `GET http://{{cache-name}}/`. Here, {{cache-name}} is the replication group ID or serverless cache name in lowercase.
++ The query string contains `Action=connect` and `User={{user-id}}`. Here, {{user-id}} is the ID of the IAM-enabled ElastiCache user. For a serverless cache, the query string also contains `ResourceType=ServerlessCache`. Don't add this parameter for a replication group, because ElastiCache rejects the token.
++ The request is signed with SigV4, with the signature in the query string. The signature uses the service name `elasticache`, the AWS Region of the cache, and an expiration of 900 seconds or less. Only the `host` header is signed.
+
+The token is the signed URL without the `http://` prefix. It has the following format:
+
+```
+{{cache-name}}/?Action=connect&User={{user-id}}&ResourceType=ServerlessCache&X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential={{...}}&X-Amz-Date={{...}}&X-Amz-Expires=900&X-Amz-SignedHeaders=host&X-Amz-Security-Token={{...}}&X-Amz-Signature={{...}}
+```
+
+To connect, send the token as the password in the `AUTH` or `HELLO` command. The username must match the `User` value in the token. The query parameters can appear in a different order, and `X-Amz-Security-Token` appears only when you sign with temporary credentials.
+
+The following sections show how to generate and use the token with Java and with Python.
+
+The Java examples in this topic use the AWS SDK for Java 2.x, Lettuce, and Guava. Add the following Maven dependencies to your project:
++ `software.amazon.awssdk:auth` and `software.amazon.awssdk:http-auth-aws`
++ `io.lettuce:lettuce-core`
++ `com.google.guava:guava` (used only by the credentials provider example)
+
+The following example generates a token and uses it as the password.
 
 ```java
+import io.lettuce.core.RedisClient;
+import io.lettuce.core.RedisURI;
+import io.lettuce.core.api.StatefulRedisConnection;
+import software.amazon.awssdk.auth.credentials.AwsCredentialsProvider;
+import software.amazon.awssdk.auth.credentials.DefaultCredentialsProvider;
+
 String userId = "{{insert user id}}";
 String cacheName = "{{insert cache name}}";
 boolean isServerless = {{true}};
 String region = "{{insert region}}";
+String host = "{{insert cache endpoint}}";
+int port = 6379;
+boolean ssl = true;
 
-// Create a default AWS Credentials provider.
-// This will look for AWS credentials defined in environment variables or system properties.
+// Create a default AWS credentials provider.
+// It looks for AWS credentials in the default credential provider chain.
 AwsCredentialsProvider awsCredentialsProvider = DefaultCredentialsProvider.create();
 
-// Create an IAM authentication token request and signed it using the AWS credentials.
-// The pre-signed request URL is used as an IAM authentication token for ElastiCache with Redis OSS.
+// Create an IAM authentication token request and sign it with the AWS credentials.
+// The pre-signed request URL is the IAM authentication token.
 IAMAuthTokenRequest iamAuthTokenRequest = new IAMAuthTokenRequest(userId, cacheName, region, isServerless);
 String iamAuthToken = iamAuthTokenRequest.toSignedRequestUri(awsCredentialsProvider.resolveCredentials());
 
-// Construct Redis OSS URL with IAM Auth credentials provider
+// Construct the connection URI with the IAM authentication token as the password
 RedisURI redisURI = RedisURI.builder()
     .withHost(host)
     .withPort(port)
@@ -335,14 +366,23 @@ RedisURI redisURI = RedisURI.builder()
     .withAuthentication(userId, iamAuthToken)
     .build();
 
-// Create a new Lettuce Redis OSS client
+// Create a new Lettuce client
 RedisClient client = RedisClient.create(redisURI);
-client.connect();
+StatefulRedisConnection<String, String> connection = client.connect();
 ```
 
 Below is the definition for `IAMAuthTokenRequest`.
 
 ```java
+import java.net.URI;
+import java.time.Duration;
+import software.amazon.awssdk.auth.credentials.AwsCredentials;
+import software.amazon.awssdk.http.SdkHttpMethod;
+import software.amazon.awssdk.http.SdkHttpRequest;
+import software.amazon.awssdk.http.auth.aws.signer.AwsV4FamilyHttpSigner;
+import software.amazon.awssdk.http.auth.aws.signer.AwsV4HttpSigner;
+import software.amazon.awssdk.http.auth.spi.signer.SignedRequest;
+
 public class IAMAuthTokenRequest {
     private static final SdkHttpMethod REQUEST_METHOD = SdkHttpMethod.GET;
     private static final String REQUEST_PROTOCOL = "http://";
@@ -367,13 +407,13 @@ public class IAMAuthTokenRequest {
     }
 
     public String toSignedRequestUri(AwsCredentials credentials) {
-        SdkHttpFullRequest request = getSignableRequest();
-        SdkHttpFullRequest signedRequest = sign(request, credentials);
+        SdkHttpRequest request = getSignableRequest();
+        SdkHttpRequest signedRequest = sign(request, credentials);
         return signedRequest.getUri().toString().replace(REQUEST_PROTOCOL, "");
     }
 
-    private SdkHttpFullRequest getSignableRequest() {
-        SdkHttpFullRequest.Builder builder = SdkHttpFullRequest.builder()
+    private SdkHttpRequest getSignableRequest() {
+        SdkHttpRequest.Builder builder = SdkHttpRequest.builder()
             .method(REQUEST_METHOD)
             .uri(getRequestUri())
             .appendRawQueryParameter(PARAM_ACTION, ACTION_NAME)
@@ -388,17 +428,15 @@ public class IAMAuthTokenRequest {
         return URI.create(String.format("%s%s/", REQUEST_PROTOCOL, cacheName));
     }
 
-    private SdkHttpFullRequest sign(SdkHttpFullRequest request, AwsCredentials credentials) {
+    private SdkHttpRequest sign(SdkHttpRequest request, AwsCredentials credentials) {
         AwsV4HttpSigner signer = AwsV4HttpSigner.create();
         SignedRequest signedRequest = signer.sign(r -> r.identity(credentials)
             .request(request)
             .putProperty(AwsV4HttpSigner.SERVICE_SIGNING_NAME, SERVICE_NAME)
             .putProperty(AwsV4HttpSigner.REGION_NAME, region)
-            .putProperty(AwsV4HttpSigner.AUTH_LOCATION, AwsV4HttpSigner.AuthLocation.QUERY_STRING)
-            .putProperty(AwsV4HttpSigner.EXPIRATION_DURATION, TOKEN_EXPIRY_DURATION)
-            .build()
-        );
-        return (SdkHttpFullRequest) signedRequest.request();
+            .putProperty(AwsV4HttpSigner.AUTH_LOCATION, AwsV4FamilyHttpSigner.AuthLocation.QUERY_STRING)
+            .putProperty(AwsV4HttpSigner.EXPIRATION_DURATION, TOKEN_EXPIRY_DURATION));
+        return signedRequest.request();
     }
 }
 ```
@@ -409,24 +447,34 @@ public class IAMAuthTokenRequest {
 The code below shows how to authenticate with ElastiCache using the IAM authentication credentials provider.
 
 ```java
+import io.lettuce.core.RedisClient;
+import io.lettuce.core.RedisCredentialsProvider;
+import io.lettuce.core.RedisURI;
+import io.lettuce.core.api.StatefulRedisConnection;
+import software.amazon.awssdk.auth.credentials.AwsCredentialsProvider;
+import software.amazon.awssdk.auth.credentials.DefaultCredentialsProvider;
+
 String userId = "{{insert user id}}";
 String cacheName = "{{insert cache name}}";
 boolean isServerless = {{true}};
 String region = "{{insert region}}";
+String host = "{{insert cache endpoint}}";
+int port = 6379;
+boolean ssl = true;
 
-// Create a default AWS Credentials provider.
-// This will look for AWS credentials defined in environment variables or system properties.
+// Create a default AWS credentials provider.
+// It looks for AWS credentials in the default credential provider chain.
 AwsCredentialsProvider awsCredentialsProvider = DefaultCredentialsProvider.create();
 
 // Create an IAM authentication token request. Once this request is signed it can be used as an
-// IAM authentication token for ElastiCache with Redis OSS.
+// IAM authentication token for ElastiCache.
 IAMAuthTokenRequest iamAuthTokenRequest = new IAMAuthTokenRequest(userId, cacheName, region, isServerless);
 
-// Create a Redis OSS credentials provider using IAM credentials.
+// Create a credentials provider that generates IAM authentication tokens.
 RedisCredentialsProvider redisCredentialsProvider = new RedisIAMAuthCredentialsProvider(
     userId, iamAuthTokenRequest, awsCredentialsProvider);
     
-// Construct Redis OSS URL with IAM Auth credentials provider
+// Construct the connection URI with the IAM authentication credentials provider
 RedisURI redisURI = RedisURI.builder()
     .withHost(host)
     .withPort(port)
@@ -434,16 +482,25 @@ RedisURI redisURI = RedisURI.builder()
     .withAuthentication(redisCredentialsProvider)
     .build();
 
-// Create a new Lettuce Redis OSS client
+// Create a new Lettuce client
 RedisClient client = RedisClient.create(redisURI);
-client.connect();
+StatefulRedisConnection<String, String> connection = client.connect();
 ```
 
-Below is an example of a Lettuce Redis OSS client that wraps the IAMAuthTokenRequest in a credentials provider to auto-generate temporary credentials when needed.
+The following example shows a Lettuce credentials provider that wraps the `IAMAuthTokenRequest` class. The provider generates a new token when needed. It reuses each token for 10 minutes, which is less than the 15-minute token expiration.
 
 ```java
+import com.google.common.base.Suppliers;
+import io.lettuce.core.RedisCredentials;
+import io.lettuce.core.RedisCredentialsProvider;
+import java.time.Duration;
+import java.util.function.Supplier;
+import reactor.core.publisher.Mono;
+import software.amazon.awssdk.auth.credentials.AwsCredentialsProvider;
+
 public class RedisIAMAuthCredentialsProvider implements RedisCredentialsProvider {
-    private static final long TOKEN_EXPIRY_SECONDS = 900;
+    // Reuse a token for up to 10 minutes, before its 15-minute expiry.
+    private static final Duration TOKEN_CACHE_DURATION = Duration.ofMinutes(10);
 
     private final AwsCredentialsProvider awsCredentialsProvider;
     private final String userId;
@@ -455,13 +512,13 @@ public class RedisIAMAuthCredentialsProvider implements RedisCredentialsProvider
         AwsCredentialsProvider awsCredentialsProvider) {
         this.userId = userId;
         this.awsCredentialsProvider = awsCredentialsProvider;
-        this.iamAuthTokenRequest = iamAuthTokenRequest;      
-        this.iamAuthTokenSupplier = Suppliers.memoizeWithExpiration(this::getIamAuthToken, TOKEN_EXPIRY_SECONDS, TimeUnit.SECONDS);
+        this.iamAuthTokenRequest = iamAuthTokenRequest;
+        this.iamAuthTokenSupplier = Suppliers.memoizeWithExpiration(this::getIamAuthToken, TOKEN_CACHE_DURATION);
     }
 
     @Override
     public Mono<RedisCredentials> resolveCredentials() {
-        return Mono.just(RedisCredentials.just(userId, iamAuthTokenSupplier.get()));
+        return Mono.fromSupplier(() -> RedisCredentials.just(userId, iamAuthTokenSupplier.get()));
     }
 
     private String getIamAuthToken() {
@@ -469,3 +526,74 @@ public class RedisIAMAuthCredentialsProvider implements RedisCredentialsProvider
     }
 }
 ```
+
+### Connect with Python and botocore
+<a name="auth-iam-python-botocore"></a>
+
+The following Python example generates the token with botocore and connects with valkey-py. The example requires Python 3.9 or later. To install the dependencies, run the following command.
+
+```bash
+pip install botocore valkey
+```
+
+The `ElastiCacheIAMProvider` class is a valkey-py credentials provider. The client calls `get_credentials` for each new connection, so each connection gets a new token.
+
+```python
+from urllib.parse import urlencode
+
+import botocore.session
+import valkey
+from botocore.auth import SigV4QueryAuth
+from botocore.awsrequest import AWSRequest
+from valkey.credentials import CredentialProvider
+
+TOKEN_EXPIRY_SECONDS = 900
+
+
+class ElastiCacheIAMProvider(CredentialProvider):
+    def __init__(self, user_id, cache_name, region, is_serverless=False):
+        self.user_id = user_id
+        self.cache_name = cache_name
+        self.region = region
+        self.is_serverless = is_serverless
+        self.session = botocore.session.get_session()
+
+    def get_token(self):
+        query = {"Action": "connect", "User": self.user_id}
+        if self.is_serverless:
+            query["ResourceType"] = "ServerlessCache"
+        url = f"http://{self.cache_name}/?{urlencode(query)}"
+        request = AWSRequest(method="GET", url=url)
+        credentials = self.session.get_credentials().get_frozen_credentials()
+        SigV4QueryAuth(credentials, "elasticache", self.region, expires=TOKEN_EXPIRY_SECONDS).add_auth(request)
+        return request.url.removeprefix("http://")
+
+    def get_credentials(self):
+        return self.user_id, self.get_token()
+
+
+# Serverless cache: use the cluster client
+provider = ElastiCacheIAMProvider(
+    user_id="{{my-iam-user}}",
+    cache_name="{{my-cache}}",
+    region="{{us-east-1}}",
+    is_serverless=True,
+)
+client = valkey.ValkeyCluster(
+    host="{{my-cache-x2e9hv.serverless.use1.cache.amazonaws.com}}",
+    port=6379,
+    ssl=True,
+    credential_provider=provider,
+)
+
+# Replication group with cluster mode disabled: set is_serverless=False,
+# use the replication group ID as cache_name, and connect with valkey.Valkey
+# to the primary endpoint.
+
+client.set("key", "value")
+print(client.get("key"))  # b"value"
+```
+
+In the example, replace {{my-iam-user}} with your IAM-enabled user ID and {{my-cache}} with your cache name. Replace {{us-east-1}} with the Region of your cache, and the host with your cache endpoint.
+
+To use redis-py instead, install `redis`, subclass `redis.credentials.CredentialProvider`, and create a `redis.RedisCluster` or `redis.Redis` client.

@@ -15,9 +15,9 @@ With self-service updates, you control when and which updates are applied to you
 ElastiCache service updates for node-based clusters are released on a regular basis. If you have one or more qualifying node-based clusters for those service updates, you receive notifications through email, SNS, the Personal Health Dashboard (PHD), and Amazon CloudWatch events when the updates are released. The updates are also displayed on the **Service Updates** page on the ElastiCache console. By using this dashboard, you can view all the service updates and their status for your ElastiCache fleet. Service updates for serverless caches are transparently applied and cannot be managed via **Service Updates**. 
 
 You control when to apply an update before an auto-update starts. There are three types of service updates:
-+ **security-update**: Includes the latest security patches. We strongly recommend that you apply security updates as soon as possible to ensure that your ElastiCache clusters are always up-to-date with the latest security patches.
-+ **engine-update**: Includes patches or minor engine version updates related to performance or stability optimizations for your current engine version.
-+ **engine-major-version-update**: Includes a major version or engine type change, typically due to your current engine version reaching its end of life. We recommend that you carefully review the version compatibility notes from the [Engine versions and upgrading in ElastiCache](engine-versions.md) before applying such updates.
++ **security-update**: Includes the latest security patches. We strongly recommend that you apply security updates as soon as possible to ensure that your ElastiCache clusters are always up-to-date with the latest security patches. Security updates apply to the node platform, not to a specific engine version. ElastiCache releases separate security updates for Intel-based and Arm-based node types.
++ **engine-update**: Includes patches or minor engine version updates related to performance or stability optimizations for your current engine version. Engine updates can also fix security issues in the engine. For more information about the engine CVEs that ElastiCache addresses, see [Common Vulnerabilities and Exposures (CVE): Security vulnerabilities addressed in ElastiCache](cve.md).
++ **engine-major-version-update**: Includes a major version or engine type change, typically due to your current engine version reaching its end of life. We recommend that you carefully review the version compatibility notes from the [Engine versions and upgrading in ElastiCache](engine-versions.md) before applying such updates. These updates are non-cumulative. For more information, see [Applying the service updates](#applying-updates).
 
 **Note**  
 On distributed KV caching clusters (`cache.i8ge.48xlarge`), a service update or engine upgrade removes all stored objects. Apply updates in a maintenance window, and expect the cache to be empty after the update. For more information, see [Requirements and limits for distributed KV caching](distributed-kv-caching-limits.md).
@@ -29,7 +29,15 @@ The following sections explore these options in detail.
 
 You can start applying the service updates to your fleet from the time that the updates have an **available** status. Service updates are cumulative. In other words, any updates that you haven't applied yet are included with your latest update.
 
-If a service update has auto-update enabled, you can choose to note any action when it becomes available. ElastiCache will schedule to apply the update during one of your clusters' upcoming maintenance windows after the **Auto-update start date**. You will receive related notifications for each stage of the update.
+The exception is the **engine-major-version-update** type, which is non-cumulative. Later **security-update** or **engine-update** service updates don't include it. Applying those service updates doesn't change your engine major version or engine type. To change them, apply the **engine-major-version-update** service update or upgrade your engine version.
+
+Check the service update description for other exceptions.
+
+If a service update has auto-update enabled, you can choose to take no action when it becomes available. ElastiCache will schedule to apply the update during one of your clusters' upcoming maintenance windows after the **Auto-update start date**. You will receive related notifications for each stage of the update.
+
+If a service update doesn't have auto-update enabled, you choose whether to apply it. To skip an optional update, don't apply it. You can apply the update until the service update end date. After that date, the update status changes to **expired**.
+
+In the AWS CLI and the ElastiCache API, the `AutoUpdateAfterRecommendedApplyByDate` field shows whether auto-update is enabled. The `ServiceUpdateEndDate` field shows the end date.
 
 **Note**  
 You can apply only those service updates that have an **available** or **scheduled** status.
@@ -108,8 +116,13 @@ After you receive notification that service updates are available, you can inspe
 
   For more information, see [batch-apply-update-action](https://docs.aws.amazon.com/cli/latest/reference/elasticache/batch-apply-update-action.html). 
 
-### Verifying you have the latest Service Update Applied using the AWS console
+### Verifying that service updates are applied
 <a name="verifying-self-service-updates"></a>
+
+You can use the ElastiCache console or the AWS CLI to verify which service updates your node-based clusters have.
+
+#### Verifying service updates using the console
+<a name="verifying-self-service-updates-console"></a>
 
 You can verify your ElastiCache for Valkey or Redis OSS clusters are running the latest service update by following these steps:
 
@@ -126,6 +139,44 @@ If the console displays “No service updates found”, it means the ElastiCache
 
 ![Service updates console screenshot 2.](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/images/service-updates-2.png)
 
+
+#### Verifying service updates using the AWS CLI
+<a name="verifying-self-service-updates-cli"></a>
+
+The `describe-service-updates` command lists service updates, but it doesn't show whether a cluster has an update. To check the status of each update on a cluster, use the `describe-update-actions` command. Each update action pairs one service update with one cluster.
++ To list the update actions for a replication group, run the following AWS CLI command. Replace {{my-replication-group}} with the ID of your replication group.
+
+  ```
+  aws elasticache describe-update-actions \
+    --replication-group-ids {{my-replication-group}} \
+    --query 'UpdateActions[].[ServiceUpdateName,ServiceUpdateType,UpdateActionStatus,NodesUpdated]' \
+    --output table
+  ```
+
+  For a cache cluster, use `--cache-cluster-ids` instead of `--replication-group-ids`. By default, the command returns update actions for service updates with an `available` status. To include other service updates, use the `--service-update-status` option.
+
+  In the output, `UpdateActionStatus` is `complete` when the update is applied to all nodes in the cluster. `NodesUpdated` shows how many nodes have the update, for example, `6/6`.
++ To find the clusters that don't have a specific service update yet, filter by update action status. You must specify `--service-update-name` when you use `--update-action-status`. Replace {{my-service-update}} with the name of the service update.
+
+  ```
+  aws elasticache describe-update-actions \
+    --service-update-name {{my-service-update}} \
+    --update-action-status not-applied scheduled scheduling waiting-to-start in-progress stopping stopped
+  ```
+
+  Valid update action status values are `not-applied`, `waiting-to-start`, `in-progress`, `stopping`, `stopped`, `complete`, `scheduling`, `scheduled`, and `not-applicable`.
+
+  Use either `--service-update-name` or `--service-update-status`, but not both.
++ To view the status of each node, add the `--show-node-level-update-status` option. The output includes the `NodeUpdateStatus` field for each node. For updated nodes, the `NodeUpdateInitiatedBy` field shows whether you or the system started the update. Replace {{my-service-update}} and {{my-replication-group}} with your own values.
+
+  ```
+  aws elasticache describe-update-actions \
+    --service-update-name {{my-service-update}} \
+    --replication-group-ids {{my-replication-group}} \
+    --show-node-level-update-status
+  ```
+
+For more information about this command, see [describe-update-actions](https://docs.aws.amazon.com/cli/latest/reference/elasticache/describe-update-actions.html) in the AWS CLI Command Reference.
 
 ### Stopping the service updates
 <a name="stopping-self-service-updates"></a>

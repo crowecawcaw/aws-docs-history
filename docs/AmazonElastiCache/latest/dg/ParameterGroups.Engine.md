@@ -72,7 +72,7 @@ New parameter group families for Valkey 9.2, Valkey 9.1, and Valkey 9.0:
 
 | Parameter | Description | Values | Default | Modifiable | 
 | --- | --- | --- | --- | --- | 
-| cluster-databases | Number of databases available in cluster mode. Set at cluster creation time. | 1 to 10,000 | 0 | No (set at creation) | 
+| cluster-databases | Number of databases available in cluster mode. With the default value of 1, only database 0 is available. To use more databases, set this parameter in a custom parameter group. | 1 to 10,000 | 1 | Yes | 
 
 **Parameters for distributed KV caching (`cache.i8ge.48xlarge`)**
 
@@ -224,8 +224,8 @@ For more information, see [ElastiCache version 6.2 for Redis OSS (enhanced)](eng
 Parameters added in Redis OSS 6.x are as follows. 
 
 
-|  Details |  Description  | 
-| --- | --- | 
+|  Name  |  Details |  Description  | 
+| --- | --- | --- | 
 | acl-pubsub-default (added in 6.2) | Permitted values: `resetchannels`, `allchannels`<br />Default: `allchannels`<br />Type: string<br />Modifiable: Yes<br />Changes take effect: The existing Redis OSS users associated to the cluster will continue to have existing permissions. Either update the users or reboot the cluster to update the existing Redis OSS users. | Default pubsub channel permissions for ACL users deployed to this cluster.  | 
 | cluster-allow-reads-when-down (added in 6.0) | Default: no<br />Type: string<br />Modifiable: Yes<br />Changes take effect: Immediately across all nodes in the cluster | When set to yes, a Redis OSS (cluster mode enabled) replication group continues to process read commands even when a node is not able to reach a quorum of primaries. <br />When set to the default of no, the replication group rejects all commands. We recommend setting this value to yes if you are using a cluster with fewer than three node groups or your application can safely handle stale reads.  | 
 | tracking-table-max-keys (added in 6.0) | Default: 1,000,000<br />Type: number<br />Modifiable: Yes<br />Changes take effect: Immediately across all nodes in the cluster | To assist client-side caching, Redis OSS supports tracking which clients have accessed which keys. <br />When the tracked key is modified, invalidation messages are sent to all clients to notify them their cached values are no longer valid. This value enables you to specify the upper bound of this table. After this parameter value is exceeded, clients are sent invalidation randomly. This value should be tuned to limit memory usage while still keeping track of enough keys. Keys are also invalidated under low memory conditions.  | 
@@ -884,7 +884,11 @@ If you do not specify a parameter group for your Memcached cluster, then a defau
 ### Memcached 1.6.17 changes
 <a name="ParameterGroups.Memcached.1.6.17"></a>
 
-From Memcached 1.6.17, we no longer support these administrative commands: `lru_crawler`, `lru`, and `slabs`. With these changes, you will not be able to enable/disable `lru_crawler` at runtime via commands. Please enable/disable `lru_crawler` by modifying your custom parameter group.
+Starting with Memcached 1.6.17, ElastiCache doesn't support these administrative commands: `lru_crawler`, `lru`, and `slabs`. This includes all `lru_crawler` subcommands, such as `lru_crawler enable`, `lru_crawler disable`, `lru_crawler crawl`, and `lru_crawler metadump`. When you run one of these commands, the server returns `ERROR unsupported command`.
+
+To turn the background least recently used (LRU) crawler thread on or off, modify the `lru_crawler` parameter in your custom parameter group, and then reboot the nodes. The crawler thread reclaims memory from expired items. To confirm that the thread is running, run the `stats settings` command, and check the output for `STAT lru_crawler yes`.
+
+Setting the `lru_crawler` parameter doesn't enable the `lru_crawler` commands. For example, you can't use `lru_crawler metadump` to list keys in Memcached 1.6.17 and later.
 
 ### Memcached 1.6.6 added parameters
 <a name="ParameterGroups.Memcached.1-6-6"></a>
@@ -938,7 +942,6 @@ For Memcached 1.4.33, the following additional parameters are supported.
 |  watcher\_logbuf\_size  | Default: 256 (KB)<br />Type: integer<br />Modifiable: Yes<br />Changes Take Effect: At Launch | The `watch` command turns on stream logging for Memcached. However `watch` can drop logs if the rate of evictions, mutations or fetches are high enough to cause the logging buffer to become full. In such situations, users can increase the buffer size to reduce the chance of log losses. | 
 |  worker\_logbuf\_size  | Default: 64 (KB)<br />Type: integer<br />Modifiable: Yes<br />Changes Take Effect: At Launch | The `watch` command turns on stream logging for Memcached. However `watch` can drop logs if the rate of evictions, mutations or fetches are high enough to cause logging buffer get full. In such situations, users can increase the buffer size to reduce the chance of log losses. | 
 |  slab\_chunk\_max  | Default: 524288 (bytes) <br />Type: integer<br />Modifiable: Yes<br />Changes Take Effect: At Launch | Specifies the maximum size of a slab. Setting smaller slab size uses memory more efficiently. Items larger than `slab_chunk_max` are split over multiple slabs. | 
-|  lru\_crawler metadump [all\|1\|2\|3] | Default: disabled <br />Type: boolean<br />Modifiable: Yes<br />Changes Take Effect: Immediately | if lru\_crawler is enabled this command dumps all keys.<br />`all\|1\|2\|3` - all slabs, or specify a particular slab number | 
 
 ### Memcached 1.4.24 added parameters
 <a name="ParameterGroups.Memcached.1-4-24"></a>
@@ -952,7 +955,7 @@ For Memcached 1.4.24, the following additional parameters are supported.
 | --- | --- | --- | 
 |  disable\_flush\_all  | Default: 0 (disabled)<br />Type: boolean<br />Modifiable: Yes<br />Changes Take Effect: At launch | Add parameter (`-F`) to disable flush\_all. Useful if you never want to be able to run a full flush on production instances.<br />Values: 0, 1 (user can do a `flush_all` when the value is 0). | 
 |  hash\_algorithm  | Default: jenkins<br />Type: string<br />Modifiable: Yes<br />Changes Take Effect: At launch | The hash algorithm to be used. Permitted values: murmur3 and jenkins. | 
-|  lru\_crawler  | Default: 0 (disabled)<br />Type: boolean<br />Modifiable: Yes<br />Changes Take Effect: After restart You can temporarily enable `lru_crawler` at runtime from the command line. For more information, see the Description column.  | Cleans slab classes of items that have expired. This is a low impact process that runs in the background. Currently requires initiating a crawl using a manual command.<br />To temporarily enable, run `lru_crawler enable` at the command line.<br />`lru_crawler 1,3,5` crawls slab classes 1, 3, and 5 looking for expired items to add to the freelist.<br />Values: 0,1 Enabling `lru_crawler` at the command line enables the crawler until either disabled at the command line or the next reboot. To enable permanently, you must modify the parameter value. For more information, see [Modifying an ElastiCache parameter group](ParameterGroups.Modifying.md).  | 
+|  lru\_crawler  | Default: 0 (disabled)<br />Type: boolean<br />Modifiable: Yes<br />Changes Take Effect: After restart You can temporarily enable `lru_crawler` at runtime from the command line. For more information, see the Description column.  | Cleans slab classes of items that have expired. This is a low impact process that runs in the background. Currently requires initiating a crawl using a manual command.<br />To temporarily enable, run `lru_crawler enable` at the command line.<br />`lru_crawler 1,3,5` crawls slab classes 1, 3, and 5 looking for expired items to add to the freelist.<br />Values: 0,1 Enabling `lru_crawler` at the command line enables the crawler until either disabled at the command line or the next reboot. To enable permanently, you must modify the parameter value. For more information, see [Modifying an ElastiCache parameter group](ParameterGroups.Modifying.md).  Memcached 1.6.17 and later don't support `lru_crawler` commands. To turn the crawler on or off, modify the `lru_crawler` parameter in your custom parameter group. For more information, see [Memcached 1.6.17 changes](#ParameterGroups.Memcached.1.6.17).  | 
 |  lru\_maintainer  | Default: 0 (disabled)<br />Type: boolean<br />Modifiable: Yes<br />Changes Take Effect: At launch | A background thread that shuffles items between the LRUs as capacities are reached. Values: 0, 1.  | 
 |  expirezero\_does\_not\_evict  | Default: 0 (disabled)<br />Type: boolean<br />Modifiable: Yes<br />Changes Take Effect: At launch | When used with `lru_maintainer`, makes items with an expiration time of 0 unevictable.  This can crowd out memory available for other evictable items.  <br />Can be set to disregard `lru_maintainer`. | 
 

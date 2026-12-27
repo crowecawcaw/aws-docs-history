@@ -36,7 +36,7 @@ With Memcached, to start version upgrades to your cluster, you modify it and spe
 ## How to upgrade from Redis OSS to Valkey
 <a name="VersionManagement.HowTo.cross-engine-upgrade"></a>
 
-Valkey is designed as a drop-in replacement for Redis OSS 7. You can upgrade from Redis OSS to Valkey using the Console, API, or CLI, by specifying the new engine and major engine version. All aspects of your application, including the endpoint DNS name, will remain unchanged, except that for node-based clusters, the underlying node IP addresses will change during the upgrade. You will experience minimal downtime when upgrading from Redis OSS 5.0.6 or higher. The cluster is available for reads during the entire upgrade and is available for writes for most of the upgrade duration, except during the failover operation which lasts a few seconds. 
+Valkey is designed as a drop-in replacement for Redis OSS 7. You can upgrade from Redis OSS to Valkey using the Console, API, or CLI, by specifying the new engine and major engine version. All aspects of your application, including the endpoint DNS name, will remain unchanged, except that for node-based clusters, the underlying node IP addresses will change during the upgrade. You will experience minimal downtime when upgrading from Redis OSS 5.0.6 or higher. The cluster is available for reads during the entire upgrade. The cluster is available for writes for most of the upgrade, except during failover, which lasts a few seconds. 
 
 **Note**  
 **AWS CLI version requirements for Redis OSS to Valkey upgrades:**  
@@ -124,7 +124,7 @@ aws elasticache modify-serverless-cache ^
 
 1. Go to **Cache settings**, and then select **Engine version**. The most recent version of Valkey is recommended.
 
-1. If this cache is serverless, then you will need to update the parameter group. Go to the **Parameter groups** area of **Cache settings**, select an appropriate parameter group such as *default.valkey8*.
+1. For a node-based cluster, choose a parameter group in **Cache settings**, under **Parameter groups**. For example, choose `default.valkey8`. Skip this step for serverless caches, which don't use parameter groups.
 
 1. Select **Upgrade**.
 
@@ -136,7 +136,7 @@ Upgrading directly from Redis OSS 4 or lower to Valkey may include a longer fail
 ### How to downgrade from Valkey to Redis OSS
 <a name="cross-engine-downgrades.console"></a>
 
- If for any reason you wish to rollback your upgraded cluster, Amazon ElastiCache supports rolling back a Valkey 7.2 cache to Redis OSS 7.1. You can perform a rollback using the same console, API, or CLI steps as an engine upgrade by specifying Redis OSS 7.1 as the target engine version. All aspects of your application, including the endpoint DNS name, will remain unchanged, except that for node-based clusters, the underlying node IP addresses will change during the rollback. You will experience minimal downtime while rolling back. The cluster is available for reads during the entire rollback and is available for writes for most of the rollback duration, except during the failover operation which lasts a few seconds. 
+ If for any reason you wish to rollback your upgraded cluster, Amazon ElastiCache supports rolling back a Valkey 7.2 cache to Redis OSS 7.1. You can perform a rollback using the same console, API, or CLI steps as an engine upgrade by specifying Redis OSS 7.1 as the target engine version. All aspects of your application, including the endpoint DNS name, will remain unchanged, except that for node-based clusters, the underlying node IP addresses will change during the rollback. You will experience minimal downtime while rolling back. The cluster is available for reads during the entire rollback. The cluster is available for writes for most of the rollback, except during failover, which lasts a few seconds. 
 
  Additionally, you can restore a snapshot created from your Valkey 7.2 cache as a Redis OSS 7.1 cache. When you restore from a snapshot, you can specify Redis OSS 7.1 as the target engine version. When using this option, a new cache will be created from the snapshot. Restoring from a snapshot has no effect on the Valkey cache that the snapshot was created from. 
 

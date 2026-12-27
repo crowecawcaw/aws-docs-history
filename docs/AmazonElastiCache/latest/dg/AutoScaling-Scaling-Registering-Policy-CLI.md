@@ -23,7 +23,7 @@ aws application-autoscaling register-scalable-target \
     --resource-id replication-group/myscalablecluster \
     --scalable-dimension elasticache:replication-group:NodeGroups \
     --min-capacity 1 \
-    --max-capacity 10 \
+    --max-capacity 10
 ```
 For Windows:  
 
@@ -33,12 +33,12 @@ aws application-autoscaling register-scalable-target ^
     --resource-id replication-group/myscalablecluster ^
     --scalable-dimension elasticache:replication-group:NodeGroups ^
     --min-capacity 1 ^
-    --max-capacity 10 ^
+    --max-capacity 10
 ```
 
 **Using the API**
 
-To register your ElastiCache cluster, use the [register-scalable-target](https://docs.aws.amazon.com/cli/latest/reference/application-autoscaling/register-scalable-target.html) command with the following parameters: 
+To register your ElastiCache cluster, use the Application Auto Scaling RegisterScalableTarget API operation with the following parameters. For more information, see [Request parameters](https://docs.aws.amazon.com/autoscaling/application/APIReference/API_RegisterScalableTarget.html#API_RegisterScalableTarget_RequestParameters) in the *Application Auto Scaling API Reference*.
 + ServiceNamespace – Set this value to elasticache. 
 + ResourceID – The resource identifier for the ElastiCache cluster. For this parameter, the resource type is ReplicationGroup and the unique identifier is the name of the cluster, for example `replication-group/myscalablecluster`. 
 + ScalableDimension – Set this value to `elasticache:replication-group:NodeGroups`. 
@@ -46,7 +46,7 @@ To register your ElastiCache cluster, use the [register-scalable-target](https:/
 + MaxCapacity – The maximum number of shards to be managed by ElastiCache auto scaling. For information about the relationship between --min-capacity, --max-capacity, and the number of replicas in your cluster, see [Minimum and maximum capacity](AutoScaling-Policies.md#AutoScaling-MinMax).
 
 **Example**  
-In the following example, you register an ElastiCache cluster named `myscalablecluster` with the Application Auto Scaling API. This registration indicates that the cluster should be dynamically scaled to have from one to 5 replicas.   
+In the following example, you register an ElastiCache cluster named `myscalablecluster` with the Application Auto Scaling API. This registration configures Application Auto Scaling to scale the cluster dynamically from one to five shards.   
 
 ```
 POST / HTTP/1.1

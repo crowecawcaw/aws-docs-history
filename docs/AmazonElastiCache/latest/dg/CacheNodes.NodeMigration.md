@@ -6,7 +6,7 @@ Previous generation nodes are node types that are being phased out. If you have 
 
 Due to the limited amount of previous generation node types, we cannot guarantee a successful replacement when a node becomes unhealthy in your cluster(s). In such a scenario, your cluster availability may be negatively impacted.
 
- We recommend that you migrate your cluster(s) to a new node type for better availability and performance. For a recommended node type to migrate to, see [Upgrade Paths](https://aws.amazon.com/ec2/previous-generation/). For a full list of supported node types and previous generation node types in ElastiCache, see [Supported node types](CacheNodes.SupportedTypes.md).
+ We recommend that you migrate your cluster(s) to a new node type for better availability and performance. To choose a current generation node type to migrate to, see [Choosing your node size](CacheNodes.SelectSize.md). For a full list of supported node types and previous generation node types in ElastiCache, see [Supported node types](CacheNodes.SupportedTypes.md).
 
 ## Migrating nodes on a Valkey or Redis OSS cluster
 <a name="CacheNodes.NodeMigration.Redis"></a>
@@ -85,7 +85,7 @@ To add back nodes to your ElastiCache cluster, see [Adding nodes to an ElastiCac
 ## Migrating nodes on a Memcached cluster
 <a name="CacheNodes.NodeMigration.Memcached"></a>
 
-To migrate ElastiCache for Memcached to a different node type, you must create a new cluster, which always starts out empty that your application can populate.
+If your cluster runs Memcached engine version 1.5 or later, you can change its node type without creating a new cluster. For more information, see [Setting up on-demand vertical scaling for node-based Memcached clusters](Scaling-self-designed.mem-heading.md#Scaling.Memcached.automatically.setup.cli). For earlier engine versions, you must create a new cluster. The new cluster starts out empty, and your application populates it.
 
 **To migrate your ElastiCache for Memcached cluster node type using the ElastiCache Console:** 
 + Create a new cluster with the new node type. For more information, see [Creating a Memcached cluster (console)](Clusters.Create-mc.md#Clusters.Create.CON.Memcached).

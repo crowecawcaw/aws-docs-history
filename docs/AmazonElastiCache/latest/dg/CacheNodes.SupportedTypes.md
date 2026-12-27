@@ -59,7 +59,7 @@ Instance types with burstable network performance use a network I/O credit mecha
 | cache.m4.xlarge | 1.5.16 | 0.75 | 2.8 | 14.28 | 
 | cache.m4.2xlarge | 1.5.16 | 1.0 | 10.0 | 29.70 | 
 | cache.m4.4xlarge | 1.5.16 | 2.0 | 10.0 | 60.78 | 
-| cache.m4.10xlarge | 1.5.16 | 5.0 | 10.0 | 154.64 | 
+| cache.m4.10xlarge | 1.5.16 | 10 | N/A | 154.64 | 
 | cache.t4g.micro | 1.5.16 | 0.064 | 5.0 | 0.50 | 
 | cache.t4g.small | 1.5.16 | 0.128 | 5.0 | 1.37 | 
 | cache.t4g.medium | 1.5.16 | 0.256 | 5.0 | 3.09 | 
@@ -97,7 +97,7 @@ Instance types with burstable network performance use a network I/O credit mecha
 | cache.r5.xlarge | 1.5.16 | 1.25 | 10.0 | 26.32 | 
 | cache.r5.2xlarge | 1.5.16 | 2.5 | 10.0 | 52.82 | 
 | cache.r5.4xlarge | 1.5.16 | 5.0 | 10.0 | 105.81 | 
-| cache.r5.12xlarge | 1.5.16 | 20 | N/A | 317.77 | 
+| cache.r5.12xlarge | 1.5.16 | 12 | N/A | 317.77 | 
 | cache.r5.24xlarge | 1.5.16 | 25 | N/A | 635.61 | 
 | cache.r4.large | 1.5.16 | 0.75 | 10.0 | 12.30 | 
 | cache.r4.xlarge | 1.5.16 | 1.25 | 10.0 | 25.05 | 
@@ -167,7 +167,7 @@ The `cache.i8ge.48xlarge` node type is supported for distributed KV caching only
 | cache.m4.xlarge | 7.2 | Yes | No | No | 0.75 | 2.8 | 14.28 | 
 | cache.m4.2xlarge | 7.2 | Yes | Yes | Yes | 1.0 | 10.0 | 29.70 | 
 | cache.m4.4xlarge | 7.2 | Yes | Yes | Yes | 2.0 | 10.0 | 60.78 | 
-| cache.m4.10xlarge | 7.2 | Yes | Yes | Yes | 5.0 | 10.0 | 154.64 | 
+| cache.m4.10xlarge | 7.2 | Yes | Yes | Yes | 10 | N/A | 154.64 | 
 | cache.t4g.micro | 7.2 | No | No | No | 0.064 | 5.0 | 0.50 | 
 | cache.t4g.small | 7.2 | No | No | No | 0.128 | 5.0 | 1.37 | 
 | cache.t4g.medium | 7.2 | No | No | No | 0.256 | 5.0 | 3.09 | 
@@ -297,7 +297,7 @@ The `cache.i8ge.48xlarge` node type is supported for distributed KV caching only
 | cache.m4.xlarge | 4.0.10 | Y | N | N | 0.75 | 2.8 | 14.28 | 
 | cache.m4.2xlarge | 4.0.10 | Y | Y | Y | 1.0 | 10.0 | 29.70 | 
 | cache.m4.4xlarge | 4.0.10 | Y | Y | Y | 2.0 | 10.0 | 60.78 | 
-| cache.m4.10xlarge | 4.0.10 | Y | Y | Y | 5.0 | 10.0 | 154.64 | 
+| cache.m4.10xlarge | 4.0.10 | Y | Y | Y | 10 | N/A | 154.64 | 
 | cache.t4g.micro | 5.0.6 | No | No | No | 0.064 | 5.0 | 0.50 | 
 | cache.t4g.small | 5.0.6 | No | No | No | 0.128 | 5.0 | 1.37 | 
 | cache.t4g.medium | 5.0.6 | No | No | No | 0.256 | 5.0 | 3.09 | 
@@ -401,6 +401,8 @@ The following CPU credit metrics are available for T3 and T4g burstable performa
 + `CPUCreditBalance`
 
 For more information on these metrics, see [CPU Credit Metrics](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/viewing_metrics_with_cloudwatch.html#cpu-credit-metrics).
+
+T3 and T4g nodes also use network I/O credits to burst above their baseline bandwidth. You can't monitor a network credit balance or change the CPU or network burst mode of a node. To monitor network burst usage, use the `NetworkBaselineUsageInPercentage` and `NetworkBaselineUsageOutPercentage` metrics. Values above 100 percent indicate that the node is using network burst credits. The `NetworkBandwidthInAllowanceExceeded` and `NetworkBandwidthOutAllowanceExceeded` metrics count the packets that are queued or dropped when traffic exceeds the node's bandwidth allowance. For more information, see [Host-Level Metrics](CacheMetrics.HostLevel.md).
 
 In addition, be aware of these details:
 + All current generation node types are created in a virtual private cloud (VPC) based on Amazon VPC by default.

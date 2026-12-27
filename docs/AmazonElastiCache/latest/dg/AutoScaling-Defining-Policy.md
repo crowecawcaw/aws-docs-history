@@ -11,6 +11,7 @@ The following options are available for defining a target-tracking scaling polic
 + [Editing a scaling policy](AutoScaling-Editing-Policy.md)
 + [Deleting a scaling policy](AutoScaling-Deleting-Policy.md)
 + [Use CloudFormation for Auto Scaling policies](AutoScaling-with-Cloudformation.md)
++ [Use the AWS CDK for replica Auto Scaling policies](AutoScaling-with-CDK-Replicas.md)
 + [Scheduled scaling](AutoScaling-with-Scheduled-Scaling-Replicas.md)
 
 ## Using a predefined metric

@@ -87,6 +87,11 @@ Add the following bucket policy to your Amazon S3 bucket. Replace `{{amzn-s3-dem
 
 ------
 
+ElastiCache uses `s3:GetBucketAcl` to confirm who owns the bucket. It uses `s3:ListBucket` and `s3:GetObject` to check for an existing object and to verify the exported object. It uses `s3:PutObject` to write the object. It uses `s3:ListMultipartUploadParts` and `s3:ListBucketMultipartUploads` to copy large backups.
+
+**Important**  
+In the AWS GovCloud (US) Regions, ElastiCache also accesses your bucket as the `elasticache.amazonaws.com` service principal. In these Regions, list both `{{region}}.elasticache-snapshot.amazonaws.com` and `elasticache.amazonaws.com` in the `Service` element of the `Principal`. Also use `arn:aws-us-gov:s3:::` as the prefix of the `Resource` ARNs.
+
 **To add the bucket policy using the Amazon S3 console**
 
 1. Sign in to the AWS Management Console and open the Amazon S3 console at [https://console.aws.amazon.com/s3/](https://console.aws.amazon.com/s3/).
@@ -106,34 +111,34 @@ For more information about migrating from ACLs to bucket policies, see [Grant Am
 ## Required IAM permissions for the caller
 <a name="backups-exporting-caller-iam"></a>
 
-To call the export operation, you must have permissions to call `elasticache:CopySnapshot` and to access the target Amazon S3 bucket. You can call this operation using the ElastiCache console, the AWS CLI, or the ElastiCache API `CopySnapshot` operation. These IAM permissions are separate from the Amazon S3 bucket policy that grants the ElastiCache service access to the bucket. For information about the bucket policy, see [Grant ElastiCache access to your Amazon S3 bucket](#backups-exporting-grant-access).
+To export a backup, you must have permissions to call `elasticache:CopySnapshot` for a node-based cluster backup or `elasticache:ExportServerlessCacheSnapshot` for a serverless cache backup. You also need permissions on the target Amazon S3 bucket. Before the export starts, ElastiCache uses your credentials to confirm that your account owns the bucket. It then writes and deletes a test object in the bucket. These IAM permissions are separate from the Amazon S3 bucket policy that grants the ElastiCache service access to the bucket. For information about the bucket policy, see [Grant ElastiCache access to your Amazon S3 bucket](#backups-exporting-grant-access).
 
 The following IAM policy shows the minimum permissions that you need. Replace `{{amzn-s3-demo-bucket}}` with the name of your target Amazon S3 bucket.
+
+**Note**  
+In the AWS GovCloud (US) Regions, replace `arn:aws:s3:::` with `arn:aws-us-gov:s3:::` in every `Resource` ARN in this policy. If you keep `arn:aws:s3:::`, IAM rejects the policy with a `MalformedPolicyDocument` error.
 
 ```json
 {
     "Version": "2012-10-17",
     "Statement": [
         {
-            "Sid": "ElastiCacheCopySnapshot",
+            "Sid": "ElastiCacheExportSnapshot",
             "Effect": "Allow",
-            "Action": "elasticache:CopySnapshot",
+            "Action": [
+                "elasticache:CopySnapshot",
+                "elasticache:ExportServerlessCacheSnapshot"
+            ],
             "Resource": "*"
         },
         {
-            "Sid": "S3BucketAccess",
+            "Sid": "S3ObjectAccess",
             "Effect": "Allow",
             "Action": [
                 "s3:PutObject",
-                "s3:GetObject",
-                "s3:DeleteObject",
-                "s3:ListBucket",
-                "s3:GetBucketLocation"
+                "s3:DeleteObject"
             ],
-            "Resource": [
-                "arn:aws:s3:::{{amzn-s3-demo-bucket}}",
-                "arn:aws:s3:::{{amzn-s3-demo-bucket}}/*"
-            ]
+            "Resource": "arn:aws:s3:::{{amzn-s3-demo-bucket}}/*"
         },
         {
             "Sid": "S3GlobalAccess",
@@ -146,7 +151,8 @@ The following IAM policy shows the minimum permissions that you need. Replace `{
 ```
 
 **Important**  
-The `s3:ListAllMyBuckets` action is an account-level operation. Its `Resource` element must be `"*"` or `"arn:aws:s3:::*"`. Scoping this action to a specific bucket ARN makes it ineffective and causes the error: "Elasticache was unable to validate the authenticated user has access on the S3 bucket." For more information, see [Amazon S3 actions related to accounts](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-policy-actions.html#using-with-s3-policy-actions-related-to-accounts) in the *Amazon S3 User Guide*.
+The `s3:ListAllMyBuckets` action is an account-level operation. Its `Resource` element must be `"*"` or `"arn:aws:s3:::*"`. In the AWS GovCloud (US) Regions, use `"*"` or `"arn:aws-us-gov:s3:::*"`. Scoping this action to a specific bucket ARN makes it ineffective and causes the error: "Elasticache was unable to validate the authenticated user has access on the S3 bucket." For more information, see [Amazon S3 actions related to accounts](https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-with-s3-policy-actions.html#using-with-s3-policy-actions-related-to-accounts) in the *Amazon S3 User Guide*.  
+In the AWS GovCloud (US) Regions, the same error also occurs when your bucket policy doesn't grant access to `elasticache.amazonaws.com`. For more information, see [Grant ElastiCache access to your Amazon S3 bucket](#backups-exporting-grant-access).
 
 ## Export an ElastiCache backup
 <a name="backups-exporting-procedures"></a>
@@ -178,22 +184,22 @@ The following steps use the ElastiCache console to export a backup to an Amazon 
 
    1. From the **Target S3 Location** list, choose the name of the Amazon S3 bucket that you want to copy your backup to (the bucket that you created in [Create an Amazon S3 bucket](#backups-exporting-create-s3-bucket)).
 
-      The **Target S3 Location** must be an Amazon S3 bucket in the backup's AWS Region with the following permissions for the export process to succeed.
-      + Object access – **Read** and **Write**.
-      + Permissions access – **Read**.
+      The **Target S3 Location** must be an Amazon S3 bucket in the backup's AWS Region. Its bucket policy must grant ElastiCache access to the bucket.
 
       For more information, see [Grant ElastiCache access to your Amazon S3 bucket](#backups-exporting-grant-access). 
 
    1. Choose **Copy**.
 
 **Note**  
-If your S3 bucket does not have the permissions needed for ElastiCache to export a backup to it, you receive one of the following error messages. Return to [Grant ElastiCache access to your Amazon S3 bucket](#backups-exporting-grant-access) to add the permissions specified and retry exporting your backup.  
-ElastiCache has not been granted READ permissions %s on the S3 Bucket.  
-**Solution:** Add Read permissions on the bucket.
-ElastiCache has not been granted WRITE permissions %s on the S3 Bucket.  
-**Solution:** Add Write permissions on the bucket.
-ElastiCache has not been granted READ\_ACP permissions %s on the S3 Bucket.  
-**Solution:** Add **Read** for Permissions access on the bucket.
+If ElastiCache can't validate your Amazon S3 bucket, the export request fails with one of the following error messages. Follow the solution for the message that you receive, and then retry exporting your backup.  
+`Elasticache was unable to validate the authenticated user has access on the S3 bucket {{bucket-name}}.`  
+**Solution:** Verify that your bucket policy grants `s3:GetBucketAcl` to the ElastiCache service principal. Also verify that your IAM policy allows `s3:ListAllMyBuckets` and that your account owns the bucket. For more information, see [Grant ElastiCache access to your Amazon S3 bucket](#backups-exporting-grant-access) and [Required IAM permissions for the caller](#backups-exporting-caller-iam).
+`Elasticache has not been granted ReadACP permissions on the S3 bucket {{bucket-name}}`  
+**Solution:** This message doesn't identify a specific missing permission. Verify that your bucket policy grants all of the actions in the example policy, including `s3:PutObject` and `s3:ListBucket`. For more information, see [Grant ElastiCache access to your Amazon S3 bucket](#backups-exporting-grant-access).
+`The authenticated user does not have sufficient permissions to perform the desired activity.`  
+**Solution:** Verify that your IAM policy allows `s3:PutObject` and `s3:DeleteObject` on objects in the bucket. Without `s3:DeleteObject`, a small test object can remain in the bucket. Delete it before you retry. For more information, see [Required IAM permissions for the caller](#backups-exporting-caller-iam).
+`The S3 bucket {{bucket-name}} already contains an object with key {{key}}.`  
+**Solution:** Choose a different backup name, or delete the existing object from the bucket.
 
 If you want to copy your backup to another AWS Region, use Amazon S3 to copy it. For more information, see [Copying an object](https://docs.aws.amazon.com/AmazonS3/latest/userguide/MakingaCopyofanObject.html) in the *Amazon Simple Storage Service User Guide*.
 
@@ -208,9 +214,7 @@ Export the backup to an Amazon S3 bucket using the `export-serverless-cache-snap
 + `--serverless-cache-snapshot-name` – Name of the backup to be copied.
 + `--s3-bucket-name` – Name of the Amazon S3 bucket where you want to export the backup. A copy of the backup is made in the specified bucket.
 
-  The `--s3-bucket-name` must be an Amazon S3 bucket in the backup's AWS Region with the following permissions for the export process to succeed.
-  + Object access – **Read** and **Write**.
-  + Permissions access – **Read**.
+  The `--s3-bucket-name` must be an Amazon S3 bucket in the backup's AWS Region. Its bucket policy must grant ElastiCache access to the bucket. For more information, see [Grant ElastiCache access to your Amazon S3 bucket](#backups-exporting-grant-access).
 
 The following operation copies a backup to my-s3-bucket.
 
@@ -246,9 +250,7 @@ Export the backup to an Amazon S3 bucket using the `copy-snapshot` CLI operation
   ElastiCache adds an instance identifier and `.rdb` to the value you enter here. For example, if you enter `my-exported-backup`, ElastiCache creates `my-exported-backup-0001.rdb`.
 + `--target-bucket` – Name of the Amazon S3 bucket where you want to export the backup. A copy of the backup is made in the specified bucket.
 
-  The `--target-bucket` must be an Amazon S3 bucket in the backup's AWS Region with the following permissions for the export process to succeed.
-  + Object access – **Read** and **Write**.
-  + Permissions access – **Read**.
+  The `--target-bucket` must be an Amazon S3 bucket in the backup's AWS Region. Its bucket policy must grant ElastiCache access to the bucket.
 
   For more information, see [Grant ElastiCache access to your Amazon S3 bucket](#backups-exporting-grant-access).
 

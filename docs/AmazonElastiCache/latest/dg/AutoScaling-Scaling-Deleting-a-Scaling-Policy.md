@@ -11,11 +11,11 @@ You can delete a scaling policy using the AWS Management Console, the AWS CLI, o
 
 1. Sign in to the AWS Management Console and open the Amazon ElastiCache console at [https://console.aws.amazon.com/elasticache/](https://console.aws.amazon.com/elasticache/).
 
-1. In the navigation pane, choose **Valkey** or **Redis OSS**. 
+1. In the navigation pane, choose **Valkey caches** or **Redis OSS caches**. 
 
 1. Choose the cluster whose Auto Scaling policy you want to edit (choose the cluster name, not the button to its left). 
 
-1. Choose the **Auto Scaling policies** tab. 
+1. Choose the **Autoscaling** tab. 
 
 1. Under **Scaling policies**, choose the Auto Scaling policy, and then choose **Delete**. 
 

@@ -47,7 +47,8 @@ aws elasticache describe-serverless-caches ^
 <a name="w2aac14c25c41c29b3"></a>
 
 **Note**  
-The following example uses the AWS fork of the spymemcached client, [aws-elasticache-cluster-client-memcached-for-java](https://github.com/awslabs/aws-elasticache-cluster-client-memcached-for-java). The `setSSLContext` method is only available in this fork and is not part of the standard open-source spymemcached library.
+The following example uses the AWS fork of the spymemcached client, [aws-elasticache-cluster-client-memcached-for-java](https://github.com/awslabs/aws-elasticache-cluster-client-memcached-for-java) on the GitHub website. The `setSSLContext` method is only available in this fork and is not part of the standard open-source spymemcached library.  
+The client verifies the server hostname by default. Use `setHostnameForTlsVerification` to set the hostname to the endpoint that you connect to, such as your serverless cache endpoint. If you don't set the hostname, the client fails to connect.
 
 ```
 import java.security.KeyStore;
@@ -68,6 +69,8 @@ public class TLSDemo {
         sslContext.init(null, tmf.getTrustManagers(), null);
         // Create the client in TLS mode
         connectionFactoryBuilder.setSSLContext(sslContext);
+        // Set the hostname to verify during the TLS handshake. Replace it with your endpoint.
+        connectionFactoryBuilder.setHostnameForTlsVerification("mycluster-fnjyzo.serverless.use1.cache.amazonaws.com");
         // Set Failure Mode to Retry
         connectionFactoryBuilder.setFailureMode(FailureMode.Retry);
         MemcachedClient client = new MemcachedClient(connectionFactoryBuilder.build(), AddrUtil.getAddresses("mycluster-fnjyzo.serverless.use1.cache.amazonaws.com:11211"));

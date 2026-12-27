@@ -68,6 +68,8 @@ redisClusterClient.setOptions(clusterClientOptions);
 **Note**  
 Node filtering is best used with DynamicRefreshSources set to true. Otherwise, if the topology view is taken from a single problematic seed node, that sees a primary node of some shard as failing, it will filter out this primary node, which will result in slots not being covered. Having multiple seed nodes (when DynamicRefreshSources is true) reduces the likelihood of this issue, since at least some of the seed nodes should have an updated topology view after a failover with the newly promoted primary.
 
+Set `validateClusterNodeMembership` to `false`. When this option is `true`, your client rejects connections to nodes that aren't in its current topology view. During scaling, node replacement, or engine upgrades, the cluster can send MOVED or ASK redirects to new nodes. These redirects can arrive before your client refreshes its topology. With validation turned on, commands that follow these redirects fail until the next topology refresh. Lettuce 6.x turns on validation by default, so turn it off explicitly. Starting with Lettuce 7.0, validation is turned off by default. For more information about this option, see [validateClusterNodeMembership](https://javadoc.io/doc/io.lettuce/lettuce-core/latest/io/lettuce/core/cluster/ClusterClientOptions.Builder.html#validateClusterNodeMembership-boolean-) on the Lettuce Javadoc website.
+
 **ClusterTopologyRefreshOptions: Options to control the cluster topology refreshing of the Cluster Mode Enabled client**
 
 **Note**  
@@ -117,7 +119,9 @@ ClientResources clientResources = DefaultClientResources.builder()
 
 **Timeouts **
 
-Use a lower connect timeout value than your command timeout. Lettuce uses lazy connection establishment. So if the connect timeout is higher than the command timeout, you can have a period of persistent failure after a topology refresh if Lettuce tries to connect to an unhealthy node and the command timeout is always exceeded. 
+Use a connect timeout of at least 5 seconds, especially when you use TLS. Opening a new connection uses far more server resources than running a command. If the connect timeout is too short, your client abandons connection attempts that the server is still processing. Your client then retries them. These retries can create a connection storm that slows connection setup further.
+
+In Lettuce, the `connectTimeout` option of `SocketOptions` applies only to establishing the TCP connection. The TLS handshake has a separate timeout, which you set with `SslOptions.Builder.handshakeTimeout`. The default handshake timeout is 10 seconds.
 
 Use a dynamic command timeout for different commands. We recommend that you set the command timeout based on the command expected duration. For example, use a longer timeout for commands that iterate over several keys, such as FLUSHDB, FLUSHALL, KEYS, SMEMBERS, or Lua scripts. Use shorter timeouts for single key commands, such as SET, GET, and HSET.
 
@@ -127,8 +131,8 @@ Timeouts that are configured in the following example are for tests that ran SET
 ```java
 private static final Duration META_COMMAND_TIMEOUT = Duration.ofMillis(1000);
 private static final Duration DEFAULT_COMMAND_TIMEOUT = Duration.ofMillis(250);
-// Socket connect timeout should be lower than command timeout for Lettuce
-private static final Duration CONNECT_TIMEOUT = Duration.ofMillis(100);
+// Use a connect timeout of at least 5 seconds to avoid connection storms
+private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(5);
     
 SocketOptions socketOptions = SocketOptions.builder()
     .connectTimeout(CONNECT_TIMEOUT)

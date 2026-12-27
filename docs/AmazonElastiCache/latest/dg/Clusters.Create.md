@@ -29,7 +29,7 @@ With Valkey and Redis OSS, you can create a Valkey or Redis OSS (cluster mode en
 
 1. Choose **Get started** from the navigation pane.
 
-1. Choose **Create VPC** and follow the steps outlined at [Creating a Virtual Private Cloud (VPC)](VPCs.CreatingVPC.md).
+1. If you don't have a virtual private cloud (VPC), choose **Create VPC** and follow the steps in [Creating a Virtual Private Cloud (VPC)](VPCs.CreatingVPC.md).
 
 1. On the ElastiCache dashboard page, choose **Create cluster** and then choose **Create Valkey cluster** or **Create Redis OSS cluster**.
 

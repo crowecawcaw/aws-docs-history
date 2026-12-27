@@ -5,6 +5,9 @@
 **Note**  
 Timeouts in the following example are for tests that ran SET/GET commands with keys and values up to 20 bytes long. The processing time can be longer when the commands are complex or the keys and values are larger. You should set the timeouts based on the use case of your application. 
 
+**Note**  
+ElastiCache uses public certificates from AWS Certificate Manager (ACM) for in-transit encryption. These certificates chain to Amazon Root CA 1. Current JDK releases include this root certificate authority (CA) in their default truststore. You don't need to import a certificate into the JDK truststore to run this example. For more information, see [Certificate management](in-transit-encryption.md#in-transit-encryption-certificate-management).
+
 ```java
 // Set DNS cache TTL
 public void setJVMProperties() {
@@ -13,8 +16,8 @@ public void setJVMProperties() {
 
 private static final Duration META_COMMAND_TIMEOUT = Duration.ofMillis(1000);
 private static final Duration DEFAULT_COMMAND_TIMEOUT = Duration.ofMillis(250);
-// Socket connect timeout should be lower than command timeout for Lettuce
-private static final Duration CONNECT_TIMEOUT = Duration.ofMillis(100);
+// Use a connect timeout of at least 5 seconds to avoid connection storms
+private static final Duration CONNECT_TIMEOUT = Duration.ofSeconds(5);
 
 // Create RedisURI from the primary/reader endpoint
 clusterEndpoint = <primary/reader-endpoint> // TODO: add your node endpoint

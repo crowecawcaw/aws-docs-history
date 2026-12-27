@@ -41,7 +41,9 @@ The following diagram illustrates how ElastiCache Serverless works.
 ![A diagram of ElastiCache Serverless cache operation, from availability zones to the Customer VPC and then to the Service VPC.](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/images/ELC-serverless-works1.png)
 
 
-When you create a new serverless cache, you choose a connection type. With a VPC endpoint, ElastiCache creates a Amazon Virtual Private Cloud (Amazon VPC) endpoint in the subnets of your choice, and your application connects to the cache through your VPC. With a public endpoint, your application connects to the cache directly over the internet, without a VPC.
+When you create a new serverless cache, you choose a connection type. With a VPC endpoint, ElastiCache creates three interface Amazon Virtual Private Cloud (Amazon VPC) endpoints in the subnets that you choose. Your application connects to the cache through your VPC. With a public endpoint, your application connects to the cache directly over the internet, without a VPC.
+
+Each of the three VPC endpoints has one network interface in each subnet that you choose. You choose one subnet per Availability Zone, so each Availability Zone has three network interfaces for the cache. For example, a cache with three subnets has three VPC endpoints and nine network interfaces. ElastiCache creates and manages these endpoints and network interfaces for you. For more information about subnet and IP address requirements, see [Configuring subnets for network type](serverless-network-type.md#serverless-network-type-subnets).
 
 With ElastiCache Serverless you receive a single DNS endpoint that your application connects to. When you request a new connection to the endpoint, ElastiCache Serverless handles all cache connections through a proxy layer. The proxy layer helps reduce complex client configuration, because the client does not need to rediscover cluster topology in case of changes to the underlying cluster. The proxy layer is a set of proxy nodes that handle connections using a network load balancer. 
 

@@ -16,4 +16,5 @@ The following provides details on target tracking and scheduled policies and how
 + [Editing a scaling policy](AutoScaling-Scaling-Editing-a-Scaling-Policy.md)
 + [Deleting a scaling policy](AutoScaling-Scaling-Deleting-a-Scaling-Policy.md)
 + [Use CloudFormation for Auto Scaling policies](AutoScaling-with-Cloudformation-Shards.md)
++ [Use the AWS CDK for shard Auto Scaling policies](AutoScaling-with-CDK-Shards.md)
 + [Scheduled scaling](AutoScaling-with-Scheduled-Scaling-Shards.md)

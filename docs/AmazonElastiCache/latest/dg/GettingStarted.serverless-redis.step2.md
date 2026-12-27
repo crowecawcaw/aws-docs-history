@@ -39,7 +39,7 @@ aws elasticache describe-serverless-caches ^
 ```
 
 ## Connect to your Valkey or Redis OSS Cache (Linux)
-<a name="w2aac14c23c37c27b1"></a>
+<a name="w2aac14c23c39c27b1"></a>
 
 Now that you have the endpoint you need, you can log in to your EC2 instance and connect to the cache. In the following example, you use the *valkey-cli* utility to connect to a cluster. The following command connects to a cache (note: replace cache-endpoint with the endpoint you retrieved in the previous step).
 
@@ -52,7 +52,7 @@ get a                  // Get value for key "a"
 ```
 
 ## Connect to your Valkey or Redis OSS Cache (Windows)
-<a name="w2aac14c23c37c27b3"></a>
+<a name="w2aac14c23c39c27b3"></a>
 
 Now that you have the endpoint you need, you can log in to your EC2 instance and connect to the cache. In the following example, you use the *valkey-cli* utility to connect to a cluster. The following command connects to a cache. Open the Command Prompt and change to the Valkey directory and run the command (note: replace Cache\_Endpoint with the endpoint you retrieved in the previous step).
 

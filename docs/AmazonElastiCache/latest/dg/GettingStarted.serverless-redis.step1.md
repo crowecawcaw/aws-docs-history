@@ -4,6 +4,8 @@
 
 In this step, you create a new cache in Amazon ElastiCache.
 
+Before you create the cache, make sure that your IAM identity has the `elasticache:CreateServerlessCache`, `ec2:CreateVpcEndpoint`, and `ec2:CreateTags` permissions. ElastiCache creates the VPC endpoints for the cache with your credentials. For an example policy, see [Create a Valkey serverless cache in a VPC](getting-started-valkey-vpc.md).
+
 **AWS Management Console**
 
 To create a new cache using the ElastiCache console:

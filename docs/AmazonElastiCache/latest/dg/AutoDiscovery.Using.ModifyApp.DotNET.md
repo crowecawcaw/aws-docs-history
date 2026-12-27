@@ -2,8 +2,12 @@
 
 # Using the ElastiCache Cluster Client for .NET
 
-**Note**  
-The ElastiCache .NET cluster client has been deprecated as of May, 2022.
+As of May 2022, the ElastiCache Cluster Client for .NET is deprecated, and we no longer update it. The client supports only .NET Framework 3.5. It doesn't support .NET Core or .NET 5 and later.
+
+To connect to a Memcached cache from a .NET application, choose one of the following options:
++ Use an ElastiCache Serverless cache, which provides a single endpoint and doesn't require Auto Discovery. For more information, see [Choosing between ElastiCache serverless and node-based clusters](WhatIs.deployment.md).
++ Use any Memcached client for .NET and configure it with the endpoint of each cache node. For more information, see [Connecting to Memcached Cache Nodes Manually](AutoDiscovery.Manual.md).
++ Add Auto Discovery to your Memcached client for .NET by querying the configuration endpoint for the node list. For more information, see [Adding Auto Discovery to your Memcached client library](AutoDiscovery.AddingToYourClientLibrary.md).
 
 .NET client for ElastiCache is open source at [https://github.com/awslabs/elasticache-cluster-config-net](https://github.com/awslabs/elasticache-cluster-config-net).
 

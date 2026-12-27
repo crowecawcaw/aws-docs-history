@@ -15,7 +15,15 @@ For Valkey or Redis OSS (cluster mode disabled) clusters, you can set the follow
 + activerehashing
 + databases
 
-Valkey and Redis OSS nodes can only be updated through the ElastiCache console. You can only reboot a single node at a time. To reboot multiple nodes, you must repeat the process for each node.
+You can reboot the nodes of a Valkey or Redis OSS (cluster mode disabled) cluster by using the ElastiCache console, the AWS CLI, or the ElastiCache API.
+
+You can't reboot a Valkey or Redis OSS (cluster mode enabled) cluster or any of its nodes. This restriction applies even when you haven't changed any parameters. If you call `RebootCacheCluster` for a node in a Valkey or Redis OSS (cluster mode enabled) cluster, ElastiCache returns an `InvalidParameterCombination` error.
+
+For clusters without durability enabled, rebooting a Valkey or Redis OSS node restarts its engine and clears the node's data. What happens next depends on the node's role:
++ A rebooted read replica syncs its data again from the primary node.
++ A rebooted primary node comes back online with no data. Its read replicas then sync with the empty primary and also lose their data.
+
+A reboot that you start doesn't trigger automatic failover. For more information about durability, see [Durability in ElastiCache](durability.md).
 
 **Valkey or Redis OSS (Cluster Mode Enabled) parameter changes**  
 If you make changes to the following parameters on a Valkey or Redis OSS (cluster mode enabled) cluster, follow the ensuing steps.  
@@ -45,7 +53,11 @@ You can reboot a node using the ElastiCache console.
 
 1. Under **Node name**, choose the radio button next to the node you want to reboot.
 
-1. Choose **Actions**, and then choose **Reboot node**.
+1. 
+**Rebooting a primary node clears data**  
+On clusters without durability enabled, rebooting a primary node clears its data and the data on its read replicas. To keep a copy of your data, create a manual backup first. For more information, see [Taking manual backups](backups-manual.md).
+
+   Choose **Actions**, and then choose **Reboot node**.
 
 To reboot multiple nodes, repeat steps 2 through 5 for each node that you want to reboot. You do not need to wait for one node to finish rebooting to reboot another.
 

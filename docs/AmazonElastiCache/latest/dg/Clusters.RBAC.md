@@ -120,7 +120,7 @@ To use ElastiCache for Valkey or Redis OSS RBAC, you take the following steps:
 
 1. Create a user group and add users to the group.
 
-1. Assign the user group to a cache that has in-transit encryption enabled.
+1. Assign the user group to a cache that has in-transit encryption enabled. For a replication group, the transit encryption mode must be `required`.
 
 Caches with a public endpoint require every user in the associated user group to use IAM authentication.
 
@@ -143,11 +143,17 @@ For an IAM-enabled user, the user name must match the user ID, so the same lengt
 
 Make sure that the user permissions you provide make sense with the intended purpose of the user group. For example, if you create a user group called `Administrators`, any user you add to that group should have its access string set to full access to keys and commands. For users in an `e-commerce` user group, you might set their access strings to read-only access.
 
-ElastiCache automatically configures a default user with user ID and user name `"default"` and adds it to all user groups. You can't modify or delete this user. This user is intended for compatibility with the default behavior of previous Redis OSS versions and has an access string that permits it to call all commands and access all keys. 
+ElastiCache automatically configures a default user with user ID and user name `"default"`. You can't modify or delete this user. This user is intended for compatibility with the default behavior of previous Redis OSS versions and has an access string that permits it to call all commands and access all keys. 
 
-To add proper access control to a cache, replace this default user with a new one that isn't enabled or uses a strong password. To change the default user, create a new user with the user name set to `default`. You can then swap it with the original default user.
+A `REDIS` user group must include a user named `default`. A `VALKEY` user group doesn't need one. It also can't contain the original `default` user.
 
-The following procedures shows how to swap the original `default` user with another `default` user that has a modified access string.
+To add proper access control to a cache, replace the original default user in your user groups with a new user that isn't enabled or uses a strong password. Create a new user with the user name `default` and a different user ID. Then swap it with the original default user in each user group.
+
+Swapping doesn't change the original default user. That user still exists with the same access string, but it's no longer a member of the user group.
+
+Add the new user and remove the original user in the same `modify-user-group` command. A user group can't contain two users with the same user name, so adding the new user by itself fails with `DuplicateUserName`. A `REDIS` user group must always include a user named `default`, so removing the original user by itself fails with `DefaultUserRequired`.
+
+The following procedures show how to swap the original `default` user with another `default` user that has a modified access string.
 
 **To modify the default user on the console**
 
@@ -167,7 +173,7 @@ The following procedures shows how to swap the original `default` user with anot
 
 **To modify the default user with the AWS CLI**
 
-1. Create a new user with the user name `default` by using the following commands.
+1. Create a new user with the user name `default` by using the following commands. If a Redis OSS cache uses the user group, set `--engine` to `REDIS` instead.
 
    For Linux, macOS, or Unix:
 
@@ -191,7 +197,43 @@ The following procedures shows how to swap the original `default` user with anot
     --access-string "off +get ~keys*"
    ```
 
-1. Create a user group and add the user that you created previously.
+1. Swap the new user with the original `default` user in an existing user group by using one `modify-user-group` command.
+
+   A `REDIS` user group can't contain `VALKEY` users. The following example adds a `VALKEY` user, so it includes `--engine "VALKEY"` to change the user group engine in the same command. Only Valkey caches can use a `VALKEY` user group. If the new user uses the `REDIS` engine, omit `--engine`.
+
+   For Linux, macOS, or Unix:
+
+   ```
+   aws elasticache modify-user-group \
+       --user-group-id {{"new-group-1"}} \
+       --engine "VALKEY" \
+       --user-ids-to-add "new-default-user" \
+       --user-ids-to-remove "default"
+   ```
+
+   For Windows:
+
+   ```
+   aws elasticache modify-user-group ^
+       --user-group-id {{"new-group-1"}} ^
+       --engine "VALKEY" ^
+       --user-ids-to-add "new-default-user" ^
+       --user-ids-to-remove "default"
+   ```
+
+   When this modify operation is called, any existing connections to a cache that the original default user has are terminated.
+
+1. Verify the swap. When the user group status is `active`, the `UserIds` list contains `new-default-user` and no longer contains `default`.
+
+   ```
+   aws elasticache describe-user-groups --user-group-id {{"new-group-1"}}
+   ```
+
+Instead of swapping users in an existing user group, you can use a new user group that contains the new user.
+
+**To use a new user group with the new default user**
+
+1. Create a user group that contains the new user.
 
    For Linux, macOS, or Unix:
 
@@ -210,6 +252,8 @@ The following procedures shows how to swap the original `default` user with anot
      --engine "VALKEY" ^
      --user-ids "new-default-user"
    ```
+
+1. Assign the user group to your cache. For more information, see [Assigning User Groups to Replication Groups](#Users-groups-to-RGs).
 
 When creating a user, you can set up to two passwords. When you modify a password, any existing connections to caches are maintained.
 
@@ -511,6 +555,10 @@ aws elasticache modify-replication-group ^
     --user-group-ids-to-remove "new-group-1" ^
     --user-group-ids-to-add "new-group-2"
 ```
+
+**Note**  
+You can't associate a user group with a replication group whose transit encryption mode is `preferred`. If you try, `modify-replication-group` returns an `InvalidParameterValue` error, and `create-replication-group` returns an `InvalidParameterCombination` error.  
+To associate the user group, first modify the replication group to set `--transit-encryption-mode` to `required`. After the replication group becomes available, add the user group in a separate `modify-replication-group` call. You can't change the mode and add the user group in the same call. For more information, see [Enabling in-transit encryption](in-transit-encryption-enable.md).
 
 Note the `PendingChanges` in the response. Any modifications made to a cache are updated asynchronously. You can monitor this progress by viewing the events. For more information, see [Viewing ElastiCache events](ECEvents.Viewing.md).
 

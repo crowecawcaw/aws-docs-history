@@ -6,6 +6,12 @@ The `AWS/ElastiCache` namespace includes the following Memcached metrics.
 
 The AWS/ElastiCache namespace includes the following metrics that are derived from the Memcached stats command. Each metric is calculated at the cache node level.
 
+ElastiCache samples the Memcached statistics on each cache node once a minute and publishes one data point per node per minute. Metrics in these tables are one of two types:
++ **Point-in-time values** – `BytesUsedForCacheItems`, `BytesUsedForHash`, `CurrConfig`, `CurrConnections`, `CurrItems`, and `UnusedMemory`. Each data point is the value at the time of the sample.
++ **Per-minute values** – All other Count and Bytes metrics. Memcached reports these as running totals since the node started. Each data point is the increase since the previous sample, which was taken about one minute earlier. The value is not cumulative and not a per-second rate.
+
+For per-minute metrics, use the `Sum` statistic to get the total for a period. To get a per-second rate, divide the `Sum` by the period length in seconds. After a node restarts, the first data point for these metrics is 0.
+
 **See also**
 + [Host-Level Metrics](CacheMetrics.HostLevel.md)
 
@@ -40,13 +46,13 @@ For Memcached 1.4.14, the following additional metrics are provided.
 | Metric  | Description  | Unit  | 
 | --- | --- | --- | 
 | BytesUsedForHash | The number of bytes currently used by hash tables. | Bytes | 
-| CmdConfigGet | The cumulative number of config get requests. | Count | 
-| CmdConfigSet | The cumulative number of config set requests. | Count | 
-| CmdTouch | The cumulative number of touch requests. | Count | 
+| CmdConfigGet | The number of config get requests the cache has received. | Count | 
+| CmdConfigSet | The number of config set requests the cache has received. | Count | 
+| CmdTouch | The number of touch requests the cache has received. | Count | 
 | CurrConfig | The current number of configurations stored. | Count | 
 | EvictedUnfetched | The number of valid items evicted from the least recently used cache (LRU) which were never touched after being set. | Count | 
 | ExpiredUnfetched | The number of expired items reclaimed from the LRU which were never touched after being set. | Count | 
-| SlabsMoved | The total number of slab pages that have been moved. | Count | 
+| SlabsMoved | The number of slab pages that have been moved. | Count | 
 | TouchHits | The number of keys that have been touched and were given a new expiration time. | Count | 
 | TouchMisses | The number of items that have been touched, but were not found. | Count | 
 

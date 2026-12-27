@@ -28,8 +28,6 @@ The following list identifies actions you can take when ElastiCache schedules on
 
    
 
-  For non-Cluster configurations with autofailover enabled, clusters on Valkey 7.2 and above and Redis OSS 5.0.6 and above complete replacement while the cluster continues to stay online and serve incoming write requests. For auto failover enabled clusters on Redis OSS 4.0.10 or below, you might notice a brief write interruption of up to a few seconds associated with DNS updates. 
-
   If the node is a member of an auto failover enabled cluster, ElastiCache for Valkey or Redis OSS provides improved availability during patching, updates, and other maintenance-related node replacements.
 
    
@@ -39,6 +37,14 @@ The following list identifies actions you can take when ElastiCache schedules on
    
 
   For non-cluster configurations with autofailover enabled, clusters on Valkey 7.2 and above and Redis OSS 5.0.6 and above complete replacement while the cluster continues to stay online and serve incoming write requests. For auto failover enabled clusters on Redis OSS 4.0.10 or below, you might notice a brief write interruption of up to a few seconds associated with DNS updates. 
+
+   
+
+  For non-cluster configurations with automatic failover disabled, ElastiCache doesn't use automatic failover during node replacement. If the node is a read replica, the replacement node syncs from the primary node, and the primary node continues to serve requests.
+
+  If the node is the primary node, ElastiCache syncs your data to the replacement node. The replacement node then takes over the primary role. ElastiCache might interrupt writes while it replaces the primary node. ElastiCache makes a best effort to retain your data during this operation.
+
+  To reduce write interruptions during node replacement, enable Multi-AZ with automatic failover. For more information, see [Minimizing downtime in ElastiCache by using Multi-AZ with Valkey and Redis OSS](AutoFailover.md).
 
    
 

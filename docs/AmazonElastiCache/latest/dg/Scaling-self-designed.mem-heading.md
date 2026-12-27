@@ -12,7 +12,7 @@ You can apply vertical scaling to existing node-based clusters as well as new on
 
 **Note**  
 Node type modifications are only available for node-based Memcached clusters with engine versions 1.5 or later.
-Auto Discovery must be enabled in order to make use of vertical scaling. 
+ElastiCache replaces the nodes in batches. Each new node keeps the endpoint of the node that it replaces but starts out empty. Your application repopulates the cache.
 
 ## Setting up on-demand vertical scaling for node-based Memcached clusters
 <a name="Scaling.Memcached.automatically.setup.cli"></a>
@@ -31,7 +31,7 @@ To convert an existing Memcached node-based cluster to a cache that can vertical
 aws elasticache modify-cache-cluster \
     --cache-cluster-id <your-cluster-id> \
     --cache-node-type <new-node-type> \
-    --scale-config <scale-config> \ 
+    --scale-config <scale-config> \
     --apply-immediately
 ```
 
@@ -41,7 +41,7 @@ To set up vertical scaling for a node-based Memcached cluster via the CLI, use `
 + **scale-interval-minutes:**This defines the time (in minutes) between scaling batches. This setting can range from 2-30 minutes. If no value is specified, the default value of 5 minutes is applied.
 + **scale-percentage:**This specifies the percentage of nodes to scale concurrently in each batch. This setting can range from 10-100. The setting is rounded up when dividing, so for example if the result would be 49.5 a setting of 50 is applied. If no value is specified, the default value of 20 is applied.
 
-These configuration options will enable you to fine-tune the scaling process according to your specific needs, balancing between minimizing cluster disruption and optimizing scaling speed. The scale-config parameter will only be applicable for Memcached engine types and will be ignored for other cache engines, ensuring backward compatibility with existing API usage for other clusters.
+These configuration options will enable you to fine-tune the scaling process according to your specific needs, balancing between minimizing cluster disruption and optimizing scaling speed. You can specify `scale-config` only for Memcached clusters, and only when you change the node type. Otherwise, the request fails with an `InvalidParameterCombination` error.
 
 **API call**
 
@@ -52,7 +52,7 @@ aws elasticache modify-cache-cluster \
     --scale-config '{
             "ScalePercentage": 30,
             "ScaleIntervalMinutes": 2
-          }'
+          }' \
     --apply-immediately
 ```
 

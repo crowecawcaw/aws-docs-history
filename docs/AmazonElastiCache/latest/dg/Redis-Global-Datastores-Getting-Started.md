@@ -34,6 +34,9 @@ At this time, you can't use global datastores in [Using local zones with ElastiC
 + Parameter updates are applied to all clusters when you modify a local parameter group of a cluster belonging to a global datastore. 
 + You can scale regional clusters both vertically (scaling up and down) and horizontally (scaling in and out). You can scale the clusters by modifying the global datastore. All the regional clusters in the global datastore are then scaled without interruption. For more information, see [Scaling ElastiCache](Scaling.md).
 + Global datastores support [encryption at rest](at-rest-encryption.md), [encryption in transit](in-transit-encryption.md), and [AUTH](auth.md). 
++ Global datastores support role-based access control (RBAC) and AWS Identity and Access Management (IAM) authentication. Users and user groups are Regional resources, and a global datastore doesn't replicate them. To use RBAC or IAM authentication on a secondary cluster, first create the users and user groups in that cluster's Region. Then choose a user group when you create the secondary cluster. For more information about RBAC and IAM authentication, see [Role-Based Access Control (RBAC)](Clusters.RBAC.md) and [Authenticating with IAM in ElastiCache](auth-iam.md).
+
+  You sign each IAM authentication token for one cluster in one Region. Generate tokens for the cluster that your client connects to, including after you promote a secondary cluster to primary.
 + Global datastores doesn't support Internet Protocol version 6 (IPv6).
 +  Global datastores support AWS KMS keys. For more information, see [AWS key management service concepts](https://docs.aws.amazon.com/kms/latest/developerguide/concepts.html#master_keys) in the *AWS Key Management Service Developer Guide.* 
 + Global datastores are not supported with durability-enabled clusters.

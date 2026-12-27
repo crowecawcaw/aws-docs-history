@@ -139,21 +139,21 @@ You can use the AWS Management Console to add one or more shards to your Valkey 
 
 1. Open the ElastiCache console at [https://console.aws.amazon.com/elasticache/](https://console.aws.amazon.com/elasticache/).
 
-1. From the navigation pane, choose **Valkey clusters** or **Redis OSS clusters**.
+1. From the navigation pane, choose **Valkey caches** or **Redis OSS caches**.
 
 1. Locate and choose the name, not the box to the left of the cluster's name, of the Valkey or Redis OSS (cluster mode enabled) cluster that you want to add shards to.
-**Tip**  
-Valkey or Redis OSS (cluster mode enabled) show **Clustered Valkey** or **Clustered Redis OSS** in the **Mode** column
 
-1. Choose **Add shard**.
+1. Choose the **Shards and nodes** tab.
 
-   1. For **Number of shards to be added**, choose the number of shards you want added to this cluster.
+1. Choose **Add shards**.
 
-   1. For **Availability zone(s)**, choose either **No preference** or **Specify availability zones**.
+1. For **Number of shards to be added**, enter the number of shards that you want to add to this cluster.
 
-   1. If you chose **Specify availability zones**, for each node in each shard, select the node's Availability Zone from the list of Availability Zones.
+1. For **Availability Zone placements**, choose either **No preference** or **Specify Availability Zones**.
 
-   1. Choose **Add**.
+1. If you chose **Specify Availability Zones**, choose an Availability Zone for each node in each new shard.
+
+1. Choose **Add shards**.
 
 #### Adding shards (AWS CLI)
 <a name="redis-cluster-resharding-online-add-cli"></a>
@@ -268,15 +268,17 @@ You can use the AWS Management Console to remove one or more shards from your Va
 
 1. Open the ElastiCache console at [https://console.aws.amazon.com/elasticache/](https://console.aws.amazon.com/elasticache/).
 
-1. From the navigation pane, choose **Valkey clusters** or **Redis OSS clusters**.
+1. From the navigation pane, choose **Valkey caches** or **Redis OSS caches**.
 
-1. Locate and choose the name, not the box to the left of the cluster's name, of the Valkey or Redis OSS (cluster mode enabled) cluster you want to remove shards from.
-**Tip**  
-Valkey or Redis OSS (cluster mode enabled) clusters have a value of 1 or greater in the **Shards** column.
+1. Locate and choose the name, not the box to the left of the cluster's name, of the Valkey or Redis OSS (cluster mode enabled) cluster that you want to remove shards from.
+
+1. Choose the **Shards and nodes** tab.
 
 1. From the list of shards, choose the box to the left of the name of each shard that you want to delete.
 
-1. Choose **Delete shard**.
+1. Choose **Actions**, and then choose **Delete shards**.
+
+1. In the confirmation dialog box, choose **Delete shards**.
 
 #### Removing shards (AWS CLI)
 <a name="redis-cluster-resharding-online-remove-cli"></a>
@@ -380,15 +382,15 @@ The following process describes how to reconfigure the shards in your Valkey or 
 
 1. Open the ElastiCache console at [https://console.aws.amazon.com/elasticache/](https://console.aws.amazon.com/elasticache/).
 
-1. From the navigation pane, choose **Valkey clusters** or **Redis OSS clusters**.
+1. From the navigation pane, choose **Valkey caches** or **Redis OSS caches**.
 
 1. Choose the name, not the box to the left of the name, of the Valkey or Redis OSS (cluster mode enabled) cluster that you want to rebalance.
-**Tip**  
-Valkey or Redis OSS (cluster mode enabled) clusters have a value of 1 or greater in the **Shards** column.
 
-1. Choose **Rebalance**.
+1. Choose the **Shards and nodes** tab.
 
-1. When prompted, choose **Rebalance**. You might see a message similar to this one: {{Slots in the replication group are uniformly distributed. Nothing to do. (Service: AmazonElastiCache; Status Code: 400; Error Code: InvalidReplicationGroupState; Request ID: 2246cebd-9721-11e7-8d5b-e1b0f086c8cf)}}. If you do, choose **Cancel**.
+1. Choose **Rebalance slot distribution**.
+
+1. In the confirmation dialog box, choose **Rebalance slot distribution**. You might see a message similar to this one: {{Slots in the replication group are uniformly distributed. Nothing to do. (Service: AmazonElastiCache; Status Code: 400; Error Code: InvalidReplicationGroupState; Request ID: 2246cebd-9721-11e7-8d5b-e1b0f086c8cf)}}. If you do, choose **Cancel**.
 
 #### Online shard rebalancing (AWS CLI)
 <a name="redis-cluster-resharding-online-rebalance-cli"></a>

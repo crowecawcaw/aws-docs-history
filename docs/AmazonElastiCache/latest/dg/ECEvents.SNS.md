@@ -9,7 +9,7 @@ This topic assumes that you've signed up for Amazon SNS and have set up and subs
 By default, the `API modify-replication-group` affects all groups in a Region and not just the current specified group. If you want to configure one specific group in a Region differently than the other groups, you can use the `--notification-topic-arn` option to create a separate topic for that group.
 
 **Encrypted Amazon SNS topics are not supported**  
-ElastiCache cannot publish to an encrypted Amazon SNS topic, whether the topic uses the AWS managed key for Amazon SNS or a customer managed key. You can attach an encrypted topic to a cluster, and its status shows as active. When ElastiCache sends the first notification, it sets the topic status to inactive and does not emit an event. Use an unencrypted topic.
+ElastiCache cannot publish to an encrypted Amazon SNS topic, whether the topic uses the AWS managed key for Amazon SNS or a customer managed key. This applies even when the key policy grants `elasticache.amazonaws.com` the `kms:GenerateDataKey*` and `kms:Decrypt` permissions. You can attach an encrypted topic to a cluster, and its status shows as active. When ElastiCache sends the first notification, it sets the topic status to inactive and does not emit an event. Use an unencrypted topic.
 
 ## Prerequisites
 <a name="ECEvents.SNS.Prerequisites"></a>

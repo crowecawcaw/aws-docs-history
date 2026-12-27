@@ -9,6 +9,8 @@ The following command line examples use the AWS Command Line Interface (AWS CLI)
 
 The following procedures show you how to use CloudWatch to gather CPU utilization statistics for a cluster. 
 
+For information about the `CacheClusterId` and `CacheNodeId` dimensions used in these examples, and the other dimensions that ElastiCache publishes, see [Metric dimensions for ElastiCache](CloudWatchMetrics.Dimensions.md).
+
 **Note**  
 The `StartTime` and `EndTime` values supplied in the examples below are for illustrative purposes. You must substitute appropriate start and end time values for your cache nodes.
 

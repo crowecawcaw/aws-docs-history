@@ -2,7 +2,7 @@
 
 # Overview of managing access permissions to your ElastiCache resources
 
-Every AWS resource is owned by an AWS account, and permissions to create or access a resource are governed by permissions policies. An account administrator can attach permissions policies to IAM identities (that is, users, groups, and roles). In addition, Amazon ElastiCache also supports attaching permissions policies to resources. 
+Every AWS resource is owned by an AWS account, and permissions to create or access a resource are governed by permissions policies. An account administrator can attach permissions policies to IAM identities (that is, users, groups, and roles). Amazon ElastiCache doesn't support resource-based policies. To control access to specific ElastiCache resources, specify their Amazon Resource Names (ARNs) in the `Resource` element of identity-based policies.
 
 **Note**  
 An *account administrator* (or administrator user) is a user with administrator privileges. For more information, see [IAM Best Practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) in the *IAM User Guide*.

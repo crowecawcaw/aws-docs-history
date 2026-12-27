@@ -11,11 +11,11 @@ You can edit a scaling policy using the AWS Management Console, the AWS CLI, or 
 
 1. Sign in to the AWS Management Console and open the Amazon ElastiCache console at [https://console.aws.amazon.com/elasticache/](https://console.aws.amazon.com/elasticache/).
 
-1. In the navigation pane, choose the appropriate engine. 
+1. In the navigation pane, choose **Valkey caches** or **Redis OSS caches**. 
 
 1. Choose the cluster that you want to add a policy to (choose the cluster name and not the button to its left). 
 
-1. Choose the **Auto Scaling policies** tab. 
+1. Choose the **Autoscaling** tab. 
 
 1. Under **Scaling policies**, choose the button to the left of the Auto Scaling policy you wish to change, and then choose **Modify**. 
 

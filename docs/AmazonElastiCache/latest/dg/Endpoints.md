@@ -73,6 +73,12 @@ For an **instance based Memcached cluster**, if you use Automatic Discovery then
 
 If you don't use Automatic Discovery, you must configure your client to use the individual node endpoints for reads and writes. You must also keep track of them as you add and remove nodes.
 
+**Note**  
+On this page, the portion shown as {{xxxxxx}} in a connection endpoint is an identifier that corresponds to your AWS account in an AWS Region. All clusters that you create in the same AWS account and AWS Region use the same value in this position.  
+The primary endpoint and the configuration endpoint include the cluster name, so you can reproduce them. To get the same primary or configuration endpoint, you must first delete the original cluster. Then create a new cluster with the same cluster name, cluster mode, and in-transit encryption setting, in the same AWS account and AWS Region.  
+Node endpoints also include a node ID, so they match only when the new node names are the same.  
+The new cluster's endpoint resolves to different IP addresses than the original. Make sure your clients don't cache the earlier DNS results.
+
 ## Finding a Valkey or Redis OSS (Cluster Mode Disabled) Cluster's Endpoints (Console)
 <a name="Endpoints.Find.Redis"></a>
 

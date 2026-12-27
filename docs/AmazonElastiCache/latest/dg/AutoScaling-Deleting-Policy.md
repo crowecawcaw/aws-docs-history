@@ -10,11 +10,11 @@ You can only edit policies with type Predefined metrics by using the AWS Managem
 
 1. Sign in to the AWS Management Console and open the Amazon ElastiCache console at [https://console.aws.amazon.com/elasticache/](https://console.aws.amazon.com/elasticache/).
 
-1. In the navigation pane, choose **Valkey** or **Redis OSS**
+1. In the navigation pane, choose **Valkey caches** or **Redis OSS caches**.
 
 1. Choose the cluster whose auto scaling policy you want to delete.
 
-1. Choose the **Auto Scaling policies** tab. 
+1. Choose the **Autoscaling** tab. 
 
 1. Under **Scaling policies**, choose the auto scaling policy, and then choose **Delete**. 
 
@@ -40,7 +40,7 @@ aws application-autoscaling delete-scaling-policy \
     --policy-name myscalablepolicy \
     --resource-id replication-group/myscalablecluster \
     --service-namespace elasticache \
-    --scalable-dimension elasticache:replication-group:Replicas \
+    --scalable-dimension elasticache:replication-group:Replicas
 ```
 
 For Windows:
@@ -50,7 +50,7 @@ aws application-autoscaling delete-scaling-policy ^
     --policy-name myscalablepolicy ^
     --resource-id replication-group/myscalablecluster ^
     --service-namespace elasticache ^
-    --scalable-dimension elasticache:replication-group:Replicas ^
+    --scalable-dimension elasticache:replication-group:Replicas
 ```
 
 **API**

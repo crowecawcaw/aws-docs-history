@@ -4,9 +4,7 @@
 
 To help keep your data secure, Amazon ElastiCache and Amazon EC2 provide mechanisms to guard against unauthorized access of your data on the server. By providing in-transit encryption capability, ElastiCache gives you a tool you can use to help protect your data when it is moving from one location to another. 
 
-All Valkey or Redis OSS serverless caches have in-transit encryption enabled. For node-based clusters, you can enable in-transit encryption on a replication group by setting the parameter `TransitEncryptionEnabled` to `true` (CLI: `--transit-encryption-enabled`) when you create the replication group. You can do this whether you are creating the replication group using the AWS Management Console, the AWS CLI, or the ElastiCache API.
-
-All serverless caches have in-transit encryption enabled. For node-based clusters, you can enable in-transit encryption on a cluster by setting the parameter `TransitEncryptionEnabled` to `true` (CLI: `--transit-encryption-enabled`) when you create the cluster using the `CreateCacheCluster` (CLI: `create-cache-cluster`) operation.
+Serverless caches always use in-transit encryption. For node-based clusters, you choose whether to turn on in-transit encryption. For more information, see [Enabling in-transit encryption](in-transit-encryption-enable.md).
 
 **Topics**
 + [In-transit encryption overview](#in-transit-encryption-overview)
@@ -117,6 +115,8 @@ To use Openssl s\_client to connect to a Memcached cluster enabled with in-trans
 ## Creating a TLS Memcached client using Java
 <a name="in-transit-encryption-connect-java"></a>
 
+The client verifies the server hostname by default. Before you connect, use `setHostnameForTlsVerification` to set the hostname to the endpoint that you connect to, such as the configuration endpoint. If you don't set the hostname, the client fails to connect.
+
 To create a client in TLS mode, do the following to initialize the client with the appropriate SSLContext:
 
 ```
@@ -136,6 +136,8 @@ public class TLSDemo {
         sslContext.init(null, tmf.getTrustManagers(), null);
         // Create the client in TLS mode
         connectionFactoryBuilder.setSSLContext(sslContext);
+        // Set the hostname to verify during the TLS handshake. Replace it with your endpoint.
+        connectionFactoryBuilder.setHostnameForTlsVerification("mycluster.fnjyzo.cfg.use1.cache.amazonaws.com");
         MemcachedClient client = new MemcachedClient(connectionFactoryBuilder.build(), AddrUtil.getAddresses("mycluster.fnjyzo.cfg.use1.cache.amazonaws.com:11211"));
 
         // Store a data item for an hour.

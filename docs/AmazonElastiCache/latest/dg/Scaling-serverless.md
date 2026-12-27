@@ -7,9 +7,13 @@ ElastiCache Serverless automatically accommodates your workload traffic as it ra
 ## Setting scaling limits to manage costs
 <a name="Pre-Scaling"></a>
 
-You can choose to configure a maximum usage on both cache data storage and ECPU/second for your cache to control cache costs. Doing so will ensure that your cache usage never exceeds the configured maximum. 
+You can choose to configure a maximum usage on both cache data storage and ECPU/second for your cache to control cache costs. Doing so ensures that you aren't billed for usage above the configured maximum. 
 
 If you set a scaling maximum then your application may experience decreased cache performance when the cache hits the maximum. When you set a cache data storage maximum and your cache data storage hits the maximum, ElastiCache will begin evicting data in your cache that has a Time-To-Live (TTL) set, using the LRU logic. If there is no data that can be evicted, then requests to write additional data will receive an Out Of Memory (OOM) error message. When you set an ECPU/second maximum and the compute utilization of your workload exceeds this value, ElastiCache will begin throttling requests. 
+
+ElastiCache Serverless meters ElastiCache Processing Units (ECPUs) per minute. For each minute, you're billed for no more than your ECPU/second maximum multiplied by 60. Similarly, you're billed for no more than your configured data storage maximum.
+
+The `ElastiCacheProcessingUnits` metric can briefly show usage above your ECPU/second maximum. Throttling starts shortly after usage reaches the maximum, so short bursts can exceed it. These bursts don't increase your charges above the maximum. To compare the metric with your ECPU/second maximum, use the `Sum` statistic with a 1-minute period and divide the value by 60.
 
 If you setup a maximum limit on `BytesUsedForCache` or `ElastiCacheProcessingUnits`, we highly recommend setting up a CloudWatch alarm at a value lower than the maximum limit so that you are notified when your cache is operating close to these limits. We recommend setting an alarm at 75% of the maximum limit you set. See documentation about how to set up CloudWatch alarms.
 

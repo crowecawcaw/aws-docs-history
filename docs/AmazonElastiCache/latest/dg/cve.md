@@ -34,7 +34,7 @@ An asterisk (\*) in the following table indicates you must have the latest servi
 | [CVE-2026-23479](https://www.cve.org/CVERecord?id=CVE-2026-23479)\* | Not applicable | Not applicable | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Not applicable | Not applicable | Not applicable | 
 | [CVE-2025-67733](https://www.cve.org/CVERecord?id=CVE-2025-67733)\* | Not applicable | Not applicable | Yes | Yes | Yes | Yes | Yes | Yes | Not applicable | Not applicable | Not applicable | Not applicable | 
 | [CVE-2025-49844](https://www.cve.org/CVERecord?id=CVE-2025-49844)\* | Not applicable | Not applicable | Not applicable | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | 
-| [CVE-2025-49819](https://www.cve.org/CVERecord?id=CVE-2025-49819)\* | Not applicable | Not applicable | Not applicable | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | 
+| [CVE-2025-46819](https://www.cve.org/CVERecord?id=CVE-2025-46819)\* | Not applicable | Not applicable | Not applicable | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | 
 | [CVE-2025-48367](https://www.cve.org/CVERecord?id=CVE-2025-48367)\* | Not applicable | Not applicable | Not applicable | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | 
 | [CVE-2025-46844](https://www.cve.org/CVERecord?id=CVE-2025-46844)\* | Not applicable | Not applicable | Not applicable | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | 
 | [CVE-2025-46818](https://www.cve.org/CVERecord?id=CVE-2025-46818)\* | Not applicable | Not applicable | Not applicable | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | 

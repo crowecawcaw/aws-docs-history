@@ -2,6 +2,17 @@
 
 # Completing the data migration
 
+Completing the migration is the cutover step. ElastiCache stops replicating from your source. It then promotes your ElastiCache cluster to primary. After that, your application reads from and writes to ElastiCache instead of your source.
+
+Complete the migration when all of the following are true:
++ The data is in sync. The **Primary Link Health Status** metric is 1 for each ElastiCache primary node. For more information about checking sync status, see [Verifying the data migration progress](Migration-Verify.md).
++ The replication lag that the `INFO` command reports on your source is low.
++ Your application is ready to send reads and writes to the ElastiCache cluster endpoint.
+
+ElastiCache doesn't copy writes that reach your source after the migration completes. To avoid losing writes, stop writes to your source, wait for the data to sync, and then complete the migration.
+
+To complete the migration on the ElastiCache console, choose **Stop data migration**. For instructions on the console steps, see [Performing online data migration using the Console](Migration-Console.md).
+
 When you are ready to cut over to your node-based ElastiCache cluster, use the `complete-migration` CLI command with the following parameters:
 + `--replication-group-id` – The identifier for the replication group.
 + `--force` – A value that forces the migration to stop without ensuring that data is in sync.

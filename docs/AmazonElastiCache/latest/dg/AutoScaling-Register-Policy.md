@@ -25,7 +25,7 @@ aws application-autoscaling register-scalable-target \
     --resource-id replication-group/myscalablecluster \
     --scalable-dimension elasticache:replication-group:Replicas \
     --min-capacity 1 \
-    --max-capacity 5 \
+    --max-capacity 5
 ```
 For Windows:  
 
@@ -35,12 +35,12 @@ aws application-autoscaling register-scalable-target ^
     --resource-id replication-group/myscalablecluster ^
     --scalable-dimension elasticache:replication-group:Replicas ^
     --min-capacity 1 ^
-    --max-capacity 5 ^
+    --max-capacity 5
 ```
 
 **Using the API**
 
-To register your ElastiCache cluster, use the [register-scalable-target](https://docs.aws.amazon.com/cli/latest/reference/application-autoscaling/register-scalable-target.html) command with the following parameters: 
+To register your ElastiCache cluster, use the Application Auto Scaling RegisterScalableTarget API operation with the following parameters. For more information, see [Request parameters](https://docs.aws.amazon.com/autoscaling/application/APIReference/API_RegisterScalableTarget.html#API_RegisterScalableTarget_RequestParameters) in the *Application Auto Scaling API Reference*.
 + ServiceNamespace – Set this value to elasticache. 
 + ResourceID – The resource identifier for the ElastiCache cluster. For this parameter, the resource type is ReplicationGroup and the unique identifier is the name of the cluster, for example `replication-group/myscalablecluster`. 
 + ScalableDimension – Set this value to `elasticache:replication-group:Replicas`. 

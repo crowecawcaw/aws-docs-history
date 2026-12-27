@@ -193,6 +193,16 @@ The following diagram illustrates accessing an ElastiCache cache from an applica
 
 1. Establish Direct Connect connectivity. For more information, see, [Getting Started with AWS Direct Connect](http://docs.aws.amazon.com/directconnect/latest/UserGuide/getting_started.html).
 
+1. Create a virtual interface that can reach the private IP addresses of your cache. Use one of the following options:
+   + Attach a private virtual interface to the virtual private gateway of the VPC that contains your cache. You can also attach the private virtual interface to a Direct Connect gateway that you associate with that virtual private gateway.
+   + Attach a transit virtual interface to a Direct Connect gateway that you associate with a transit gateway. Attach the VPC that contains your cache to that transit gateway.
+
+   For more information, see [Direct Connect virtual interfaces](https://docs.aws.amazon.com/directconnect/latest/UserGuide/WorkingWithVirtualInterfaces.html).
+
+1. Update the VPC route table for the subnets that contain your ElastiCache cache. Add routes to your on-premises network that point to the virtual private gateway or the transit gateway. If you use a virtual private gateway, you can turn on route propagation. Route propagation automatically adds the routes that the virtual private gateway learns over BGP.
+
 1. Modify the Security Group of your ElastiCache cache to allow inbound connection from the on-premises application servers.
+
+You can't use a public virtual interface to reach your cache, because a public virtual interface reaches only public IP addresses.
 
 Accessing a cache over DX connection may introduce networking latencies and additional data transfer charges.

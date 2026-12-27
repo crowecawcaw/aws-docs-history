@@ -3,8 +3,70 @@
 # Installation steps for new users
 
 **Topics**
++ [Installing PHP 8.x on Amazon Linux 2023](#Appendix.PHPAutoDiscoverySetup.Installing.PHP8x.AL2023)
 + [Installing PHP 7.x for new users](#Appendix.PHPAutoDiscoverySetup.Installing.PHP7x)
 + [Installing PHP 5.x for new users](#Appendix.PHPAutoDiscoverySetup.Installing.PHP5x)
+
+## Installing PHP 8.x on Amazon Linux 2023
+<a name="Appendix.PHPAutoDiscoverySetup.Installing.PHP8x.AL2023"></a>
+
+Amazon Linux 2023 provides GNU C Library (glibc) version 2.34. The ElastiCache console offers Amazon Linux 2023 builds of the clients for PHP 8.3, 8.4, and 8.5. These clients have `Amazon Linux 2023` in their names, for example `PHP 8.4 OpenSSL 3.0 (x86-64-bit Amazon Linux 2023)`.
+
+The PHP 8.3 and PHP 8.4 clients that have `Linux` in their names require glibc 2.38. If you install one of these clients on Amazon Linux 2023, PHP fails to load the extension and returns the following error.
+
+```
+/lib64/libc.so.6: version `GLIBC_2.38' not found (required by /usr/lib64/php8.4/modules/amazon-elasticache-cluster-client.so)
+```
+
+To resolve this error, replace the extension with the matching Amazon Linux 2023 client. For PHP 8.1 and PHP 8.2, use the OpenSSL 3.0 clients that have `Linux` in their names. For instructions on compiling the client from source instead, see [Compiling the ElastiCache cluster client for PHP 8.x on Amazon Linux 2023](Appendix.PHPAutoDiscoveryCompile.md#Appendix.PHPAutoDiscoveryCompile.AL2023).
+
+**To install the ElastiCache cluster client for PHP 8.x on Amazon Linux 2023**
+
+1. Launch an Amazon EC2 instance from an Amazon Linux 2023 AMI.
+
+1. Install PHP. The following `dnf` command installs PHP 8.4. In this command and the following download commands, replace `8.4` with your PHP version.
+
+   ```
+   sudo dnf install -y php{{8.4}}-cli
+   ```
+
+1. Download the Amazon ElastiCache Cluster Client for your PHP version and processor architecture. For x86-64 instances, use the following command.
+
+   ```
+   curl -O https://elasticache-downloads.s3.amazonaws.com/ClusterClient/PHP-{{8.4}}/latest-64bit-x86-amzlinux-openssl3
+   ```
+
+   For ARM-64 instances, use the following command.
+
+   ```
+   curl -O https://elasticache-downloads.s3.amazonaws.com/ClusterClient/PHP-{{8.4}}/latest-64bit-arm-amzlinux-openssl3
+   ```
+
+1. Extract the downloaded file. The following example uses the x86-64 file name.
+
+   ```
+   tar -zxvf latest-64bit-x86-amzlinux-openssl3
+   ```
+
+1. With root permissions, move the extracted file `amazon-elasticache-cluster-client.so` into the PHP extension directory, for example `/usr/lib64/php8.4/modules/`.
+
+   ```
+   sudo mv amazon-elasticache-cluster-client.so $(php -r 'echo ini_get("extension_dir");')/
+   ```
+
+1. Create the `/etc/php.d/50-memcached.ini` file to load the extension.
+
+   ```
+   echo "extension=amazon-elasticache-cluster-client.so" | sudo tee /etc/php.d/50-memcached.ini
+   ```
+
+1. Verify that PHP loads the extension. The output includes `memcached`.
+
+   ```
+   php -m | grep memcached
+   ```
+
+1. If you use a web server or the PHP FastCGI Process Manager (PHP-FPM) service, restart it.
 
 ## Installing PHP 7.x for new users
 <a name="Appendix.PHPAutoDiscoverySetup.Installing.PHP7x"></a>

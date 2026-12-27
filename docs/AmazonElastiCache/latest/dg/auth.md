@@ -89,8 +89,8 @@ Modifying the auth token supports two strategies: ROTATE and SET. The ROTATE str
 
 To update a Valkey or Redis OSS server with a new **AUTH token**, call the `ModifyReplicationGroup` API with the `--auth-token` parameter as the new **AUTH** token and the `--auth-token-update-strategy` with the value ROTATE. After the ROTATE modification is complete, the cluster will support the previous AUTH token in addition to the one specified in the `auth-token` parameter. If no AUTH token was configured on the replication group before the AUTH token rotation, the cluster supports the AUTH token specified in the `--auth-token` parameter in addition to supporting connecting without authentication. See [Setting the AUTH token](#auth-modifying-set) to update the AUTH token to be required using update strategy SET.
 
-**Note**  
-If you do not configure the AUTH token before, then once the modification is complete, the cluster will support no AUTH token in addition to the one specified in the auth-token parameter. 
+**Unauthenticated connections after ROTATE**  
+If the cluster had no AUTH token before you use the `ROTATE` strategy, you can still connect without authentication. To require the AUTH token, update your clients to use it, and then use the `SET` update strategy.
 
 If this modification is performed on a server that already supports two AUTH tokens, the oldest AUTH token will also be removed during this operation. This allows a server to support up to two most recent AUTH tokens at a given time.
 

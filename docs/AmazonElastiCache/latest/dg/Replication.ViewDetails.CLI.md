@@ -6,7 +6,8 @@ You can view the details for a replication group using the AWS CLI `describe-rep
 
 **Optional Parameters**
 + `--replication-group-id` – Use this parameter to list the details of a specific replication group. If the specified replication group has more than one node group, results are returned grouped by node group.
-+ `--max-items` – Use this parameter to limit the number of replication groups listed. The value of `--max-items` cannot be less than 20 or greater than 100.
++ `--max-items` – Use this parameter to limit the number of replication groups listed. The command paginates the results for you, so `--max-items` accepts any positive integer.
++ `--max-records` – Specifies the number of replication groups returned on each page. The value of `--max-records` must be 20–100. The default is 100.
 
 **Example**  
 The following code lists the details for up to 100 replication groups.  
@@ -19,12 +20,7 @@ The following code lists the details for `sample-repl-group`.
 ```
 aws elasticache describe-replication-groups --replication-group-id {{sample-repl-group}}
 ```
-The following code lists the details for `sample-repl-group`.  
-
-```
-aws elasticache describe-replication-groups --replication-group-id {{sample-repl-group}}
-```
-The following code list the details for up to 25 replication groups.  
+Run the following AWS CLI command to list the details for up to 25 replication groups:  
 
 ```
 aws elasticache describe-replication-groups --max-items {{25}}

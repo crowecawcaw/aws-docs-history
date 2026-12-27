@@ -9,6 +9,8 @@ ElastiCache provides both host-level metrics (for example, CPU usage) and metric
 **Important**  
 You should consider setting CloudWatch alarms on certain key metrics, so that you will be notified if your cluster's performance starts to degrade. For more information, see [Which Metrics Should I Monitor?](CacheMetrics.WhichShouldIMonitor.md) in this guide.
 
+For information about the dimensions that identify the node, shard, or cluster that each metric applies to, see [Metric dimensions for ElastiCache](CloudWatchMetrics.Dimensions.md).
+
 **Topics**
 + [Host-Level Metrics](CacheMetrics.HostLevel.md)
 + [Metrics for Valkey and Redis OSS](CacheMetrics.Redis.md)

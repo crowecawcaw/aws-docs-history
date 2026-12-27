@@ -47,3 +47,6 @@ You are now ready to download the ElastiCache Cluster Client.
 1. From the ElastiCache console, choose **ElastiCache Cluster Client**.
 
 1. From the **Download ElastiCache Memcached Cluster Client** list, choose the ElastiCache Cluster Client that matches your PHP version and AMI architecture, then choose the **Download** button.
+
+**Note**  
+If your instance runs Amazon Linux 2023, choose a client that has `Amazon Linux 2023` in its name. For more information, see [Installing PHP 8.x on Amazon Linux 2023](Appendix.PHPAutoDiscoverySetup.Installing.md#Appendix.PHPAutoDiscoverySetup.Installing.PHP8x.AL2023).

@@ -9,6 +9,8 @@ Following are the one-time actions you must take to create a node-based ElastiCa
 
 Before you create an ElastiCache (Valkey) cluster, you first create a subnet group. A *cache subnet group* is a collection of subnets that you may want to designate for your clusters in a VPC. When launching a cluster in a VPC, you need to select a cache subnet group. Then ElastiCache uses that cache subnet group to assign IP addresses within that subnet to each cache node in the cluster.
 
+A subnet group uses subnets from an existing Amazon VPC. If you don't have a VPC with private subnets, create one first. For more information about creating a VPC, see [Creating a Virtual Private Cloud (VPC)](VPCs.CreatingVPC.md).
+
 When you create a new subnet group, note the number of available IP addresses. If the subnet has very few free IP addresses, you might be constrained as to how many more nodes you can add to the cluster. To resolve this issue, you can assign one or more subnets to a subnet group so that you have a sufficient number of IP addresses in your cluster's Availability Zone. After that, you can add more nodes to your cluster.
 
 For further information on setting up ElastiCache see [Setting up ElastiCache](set-up.md).
@@ -107,8 +109,6 @@ Your cluster is launched in a virtual private cloud (VPC) based on the Amazon VP
 1. From the list in the upper-right corner, choose the AWS Region that you want to launch this cluster in.
 
 1. Choose **Get started** from the navigation pane.
-
-1. Choose **Create VPC** and follow the steps outlined at [Creating a Virtual Private Cloud (VPC)](VPCs.CreatingVPC.md).
 
 1. On the ElastiCache dashboard page, choose **Valkey cache** or **Redis OSS cache** and then choose **Create Valkey cache** or ** Create Redis OSS cache**.
 

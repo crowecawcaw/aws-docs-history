@@ -8,75 +8,73 @@ Scaling based on a schedule enables you to scale your application in response to
 
 For more information on terminology for scheduled action creation, management, and deletion, see [ Commonly used commands for scheduled action creation, management, and deletion ](https://docs.aws.amazon.com/autoscaling/application/userguide/application-auto-scaling-scheduled-scaling.html#scheduled-scaling-commonly-used-commands) 
 
-**To create on a recurring schedule:**
+**To create a recurring scheduled action**
 
 1. Sign in to the AWS Management Console and open the Amazon ElastiCache console at [https://console.aws.amazon.com/elasticache/](https://console.aws.amazon.com/elasticache/).
 
-1. In the navigation pane, choose **Valkey** or **Redis OSS**. 
+1. In the navigation pane, choose **Valkey caches** or **Redis OSS caches**.
 
-1. Choose the cluster that you want to add a policy for. 
+1. Choose the name of the cluster that you want to scale.
 
-1. Choose the **Manage Auto Scaling policie** from the **Actions** dropdown. 
+1. Choose the **Autoscaling** tab.
 
-1. Choose the **Auto Scaling policies** tab.
+1. Under **Scaling policies**, choose **Add scheduled scaling**.
 
-1. In the **Auto scaling policies** section, the **Add Scaling policy** dialog box appears. Choose **Scheduled scaling**.
+1. For **Policy name**, enter a name for the scheduled action.
 
-1. For **Policy Name**, enter the policy name. 
+1. For **Scalable dimension**, choose **Shards**.
 
-1. For **Scalable Dimension**, choose **Shards**. 
+1. For **Target shards**, enter the number of shards that you want the cluster to have.
 
-1. For **Target Shards**, choose the value. 
+1. For **Recurrence**, choose **Recurring**.
 
-1. For **Recurrence**, choose **Recurring**. 
+1. For **Frequency**, choose how often the action runs, and then complete the fields for that frequency.
 
-1. For **Frequency**, choose the respective value. 
+1. If you didn't choose **CRON expression**, enter the **Start date**, **Start time**, and **End date** for the schedule. Times are in UTC.
 
-1. For **Start Date** and **Start time**, choose the time from when the policy will go into effect. 
+1. Choose **Create**.
 
-1. Choose **Add Policy**. 
-
-**To create a one-time scheduled action:**
+**To create a one-time scheduled action**
 
 1. Sign in to the AWS Management Console and open the Amazon ElastiCache console at [https://console.aws.amazon.com/elasticache/](https://console.aws.amazon.com/elasticache/).
 
-1. In the navigation pane, choose **Valkey** or **Redis OSS**. 
+1. In the navigation pane, choose **Valkey caches** or **Redis OSS caches**.
 
-1. Choose the cluster that you want to add a policy for. 
+1. Choose the name of the cluster that you want to scale.
 
-1. Choose the **Manage Auto Scaling policie** from the **Actions** dropdown. 
+1. Choose the **Autoscaling** tab.
 
-1. Choose the **Auto Scaling policies** tab.
+1. Under **Scaling policies**, choose **Add scheduled scaling**.
 
-1. In the **Auto scaling policies** section, the **Add Scaling policy** dialog box appears. Choose **Scheduled scaling**.
+1. For **Policy name**, enter a name for the scheduled action.
 
-1. For **Policy Name**, enter the policy name. 
+1. For **Scalable dimension**, choose **Shards**.
 
-1. For **Scalable Dimension**, choose **Shards**. 
+1. For **Target shards**, enter the number of shards that you want the cluster to have.
 
-1. For **Target Shards**, choose the value. 
+1. For **Recurrence**, choose **One time**.
 
-1. For **Recurrence**, choose **One Time**. 
+1. For **Date** and **Time**, enter when the action runs. Times are in UTC.
 
-1. For **Start Date** and **Start time**, choose the time from when the policy will go into effect. 
-
-1. For **End Date** choose the date until when the policy would be in effect. 
-
-1. Choose **Add Policy**. 
+1. Choose **Create**.
 
 **To delete a scheduled action**
 
 1. Sign in to the AWS Management Console and open the Amazon ElastiCache console at [https://console.aws.amazon.com/elasticache/](https://console.aws.amazon.com/elasticache/).
 
-1. In the navigation pane, choose **Valkey** or **Redis OSS**. 
+1. In the navigation pane, choose **Valkey caches** or **Redis OSS caches**.
 
-1. Choose the cluster that you want to add a policy for. 
+1. Choose the name of the cluster that you want to update.
 
-1. Choose the **Manage Auto Scaling policie** from the **Actions** dropdown. 
+1. Choose the **Autoscaling** tab.
 
-1. Choose the **Auto Scaling policies** tab.
+1. Under **Scaling policies**, choose the scheduled action.
 
-1. In the **Auto scaling policies** section, choose the auto scaling policy, and then choose **Delete** from the **Actions** dialog.
+1. Choose **Delete**.
+
+1. To confirm, enter the name of the scheduled action.
+
+1. Choose **Delete**.
 
 **To manage scheduled scaling using the AWS CLI **
 

@@ -36,5 +36,6 @@ You must ensure that all four of the prerequisites mentioned following are satis
    + Assign or create the ElastiCache deployment in the same virtual private cloud (VPC) as your Valkey or Redis OSS on your instance (recommended).
    + If the VPCs are different, set up VPC peering to allow access between the nodes. For more information on VPC peering, see [Access Patterns for Accessing an ElastiCache Cache in an Amazon VPC](elasticache-vpc-accessing.md).
    + The security group attached to your Valkey or Redis OSS instances should allow inbound traffic from ElastiCache nodes.
+   + The ElastiCache nodes connect to your source instances. The security group attached to your ElastiCache deployment must allow outbound TCP traffic to your source instances on your source port. If you use a new security group, all outbound traffic is already allowed. You need this rule only if your security group restricts outbound traffic.
 
 1. Make sure that your application can direct traffic to ElastiCache nodes after migration of data is complete. For more information, see [Access Patterns for Accessing an ElastiCache Cache in an Amazon VPC](elasticache-vpc-accessing.md). 

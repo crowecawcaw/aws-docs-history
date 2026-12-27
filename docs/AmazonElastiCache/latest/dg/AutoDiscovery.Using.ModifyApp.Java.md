@@ -35,7 +35,8 @@ public class AutoDiscoveryDemo {
 ElastiCache Serverless caches always have in-transit encryption (TLS) enabled. You can also enable TLS on node-based clusters. To connect to a TLS-enabled cache, configure the client with an SSLContext as shown in the following example.
 
 **Note**  
-The `setSSLContext` method is only available in the AWS fork of the spymemcached client. For the source, see [aws-elasticache-cluster-client-memcached-for-java](https://github.com/awslabs/aws-elasticache-cluster-client-memcached-for-java) on the GitHub website. This method is not part of the standard open-source spymemcached library.
+The `setSSLContext` method is only available in the AWS fork of the spymemcached client. For the source, see [aws-elasticache-cluster-client-memcached-for-java](https://github.com/awslabs/aws-elasticache-cluster-client-memcached-for-java) on the GitHub website. This method is not part of the standard open-source spymemcached library.  
+The client verifies the server hostname by default. Use `setHostnameForTlsVerification` to set the hostname to the endpoint that you connect to, such as the configuration endpoint. If you don't set the hostname, the client fails to connect.
 
 ```
 import java.security.KeyStore;
@@ -54,6 +55,8 @@ public class TLSDemo {
         sslContext.init(null, tmf.getTrustManagers(), null);
         // Create the client in TLS mode
         connectionFactoryBuilder.setSSLContext(sslContext);
+        // Set the hostname to verify during the TLS handshake. Replace it with your endpoint.
+        connectionFactoryBuilder.setHostnameForTlsVerification("mycluster.fnjyzo.cfg.use1.cache.amazonaws.com");
         MemcachedClient client = new MemcachedClient(connectionFactoryBuilder.build(), AddrUtil.getAddresses("mycluster.fnjyzo.cfg.use1.cache.amazonaws.com:11211"));
 
         // Store a data item for an hour.

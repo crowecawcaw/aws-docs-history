@@ -26,6 +26,10 @@ When you create a serverless cache, you can provide subnet IDs. ElastiCache uses
 + **IPv6** – Subnets must be IPv6-only. Dual stack subnets are not supported.
 + **Dual stack** – Subnets must have both IPv4 and IPv6 address space.
 
+ElastiCache creates three VPC endpoints for the cache. Each VPC endpoint uses one IP address in each subnet. For the IPv4 and dual stack network types, each subnet must have at least three free IPv4 addresses when you create the cache.
+
+If a subnet has fewer free IPv4 addresses, the `CreateServerlessCache` request returns an `InvalidParameterValue` error. The error lists the required and available addresses for that subnet. You cannot change the subnets of a serverless cache after you create it. Choose subnets with spare IP addresses.
+
 If you do not specify a network type, ElastiCache defaults to IPv4 unless all provided subnets are IPv6-only, in which case it defaults to IPv6. If you do not provide subnet IDs, ElastiCache selects default subnets in your VPC.
 
 ## Using the AWS Management Console

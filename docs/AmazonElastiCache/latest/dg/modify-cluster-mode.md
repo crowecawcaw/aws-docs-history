@@ -33,11 +33,13 @@ In compatible mode, other modification operations such as scaling and engine ver
 
    After changing the Valkey or Redis OSS cluster mode to cluster mode compatible, the [DescribeReplicationGroups](https://docs.aws.amazon.com/AmazonElastiCache/latest/APIReference/API_DescribeReplicationGroups.html) API will return the ElastiCache for Redis OSS cluster configuration endpoint. The cluster configuration endpoint is a single endpoint that can be used by applications to connect to the cluster. For more information, see [Finding connection endpoints in ElastiCache](Endpoints.md).
 
+   When the cluster is in compatible mode, check whether your applications send commands that cluster mode enabled rejects. For more information about how to check, see [Detecting incompatible commands before enabling cluster mode](modify-cluster-mode-detect-incompatible.md).
+
 1. **Modify Cluster Configuration to cluster mode enabled** – Once the cluster mode is set to cluster mode compatible, the second step is to modify the cluster configuration to cluster mode enabled. In this mode, a single shard is running, and customers can now scale their clusters or modify other cluster configurations.
 
    To change the cluster mode to enabled, follow the steps below:
 
-   Before you begin, make sure your Valkey or Redis OSS clients use cluster protocol and connect through the cluster's configuration endpoint.
+   Before you begin, make sure your Valkey or Redis OSS clients use cluster protocol and connect through the cluster's configuration endpoint. Also make sure that the incompatible command counters stop increasing. For more information about these counters, see [Detecting incompatible commands before enabling cluster mode](modify-cluster-mode-detect-incompatible.md).
 
    1. Using the AWS Management Console, see [Modifying a replication group](Replication.Modify.md) and set the cluster mode to **Enabled**.
 
