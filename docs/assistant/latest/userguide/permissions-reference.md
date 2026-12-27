@@ -22,7 +22,7 @@ If one of these actions isn't explicitly allowed by an attached policy, the AWS 
 <tbody>
   <tr><td colspan="2"><b>User permissions</b></td></tr>
   <tr><td><code>q:StartConversation</code></td><td>Start a conversation with the AWS assistant</td></tr>
-  <tr><td><code>q:SendMessage</code></td><td>Send a message to the AWS assistant</td></tr>
+  <tr><td><code>q:SendMessage</code></td><td>Send a message to the AWS assistant. With <code>q:SendMessage</code>, you can also view and update your preferences (AWS Management Console only).</td></tr>
   <tr><td><code>q:GetConversation</code></td><td>Get individual messages associated with a specific conversation with the AWS assistant (AWS Management Console only)</td></tr>
   <tr><td><code>q:ListConversations</code></td><td>List individual conversations associated with a specific AWS assistant user (AWS Management Console only)</td></tr>
   <tr><td><code>q:UpdateConversation</code></td><td>Update a conversation with the AWS assistant</td></tr>
@@ -51,6 +51,9 @@ If one of these actions isn't explicitly allowed by an attached policy, the AWS 
 
 
 For example policies, see [Identity-based policy examples for the AWS assistant](security-iam-examples.md). For all actions that use the `q` service prefix, see [Actions, resources, and condition keys for Amazon Q](https://docs.aws.amazon.com/service-authorization/latest/reference/list_q.html) in the *Service Authorization Reference*.
+
+**Note**  
+Preferences don't have IAM actions of their own. `q:SendMessage` controls access to preferences. For more information, see [Permissions for preferences](memory.md#memory-permissions).
 
 ## Using `q:PassRequest`
 <a name="passrequest"></a>

@@ -4,6 +4,8 @@
 
 The AWS assistant stores your questions, its responses, and additional context, such as console metadata, to generate responses to your questions and requests. For information about how data is encrypted, see [Data protection in the AWS assistant](data-protection.md). For information about how AWS may use some questions that you ask the AWS assistant and its responses to improve our services, see [Service improvement for the AWS assistant](service-improvement.md). In Limited access, the AWS assistant doesn't store your conversations on AWS servers. For more information, see [Data storage in Limited access](#data-storage-limited-access).
 
+The AWS assistant also stores the response preferences that it remembers for you in the AWS Management Console. For information about how preferences are stored, encrypted, and retained, see [How preferences are stored](memory.md#memory-data).
+
 ## AWS Regions where content is processed and stored
 <a name="aws-regions-processing-storage"></a>
 

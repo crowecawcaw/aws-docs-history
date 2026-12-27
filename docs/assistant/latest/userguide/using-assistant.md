@@ -10,6 +10,7 @@ Use the AWS assistant to ask about AWS architecture, services, recommended pract
 + [Chat settings](#chat-settings)
 + [Use visualizations](#visual-responses)
 + [Use the prompt library](#prompt-library)
++ [Personalizing responses with preferences in the AWS assistant](memory.md)
 + [Chatting about your AWS resources](resources.md)
 + [Chatting about your AWS costs](costs.md)
 + [Using service-specific insights](service-insights.md)
@@ -40,6 +41,8 @@ The AWS assistant deletes a conversation when you don't ask a new question in it
 <a name="chat-settings"></a>
 
 To view chat settings, choose the gear icon in the chat panel header. When you open the panel in the AWS Management Console, the AWS assistant uses the AWS Region that is selected on the console for resource questions, unless you specify another Region. To use a different Region, change the console Region or specify a Region in your prompt. The console Region doesn't determine where the AWS assistant processes your requests. For more information, see [Cross-Region processing in the AWS assistant](cross-region-processing.md).
+
+To view and edit the response preferences that the AWS assistant remembers, open **Settings** and choose the **Memory** tab. For more information, see [Personalizing responses with preferences in the AWS assistant](memory.md).
 
 ## Use visualizations
 <a name="visual-responses"></a>
