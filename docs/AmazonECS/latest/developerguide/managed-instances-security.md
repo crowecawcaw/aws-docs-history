@@ -80,6 +80,7 @@ Consider the following when using FIPS-140 compliance on Amazon ECS Managed Inst
 + Amazon ECS Managed Instances supports FIPS-140-3
 + FIPS-140 compliance is enabled by default in the AWS GovCloud (US) Regions. If you need to run workloads without FIPS compliance, turn off FIPS compliance in the Managed Instances Capacity Provider configuration.
 + The `cpuArchitecture` for your tasks must be `X86_64` for FIPS-140 compliance.
++ Service Connect supports FIPS mode on Amazon ECS Managed Instances. You don't need to change your Service Connect configuration. For more information, see [Service Connect considerations](service-connect-concepts-deploy.md#service-connect-considerations).
 
 ## Disable FIPS on Amazon ECS Managed Instances
 <a name="managed-instances-use-fips"></a>

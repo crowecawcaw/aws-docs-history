@@ -97,6 +97,14 @@ Consider the following when using Service Connect:
 + Service Connect with TLS does not support `bridge` networking mode. Only `awsvpc` networking mode is supported.
 + In `awsvpc` mode, the Service Connect proxy forwards traffic to the IPv4 localhost `127.0.0.1` for services in IPv4-only and dualstack configurations. For services in IPv6-only configuration, the proxy forwards traffic to the IPv6 localhost `::1`. We recommend configuring your applications to listen to both localhosts for a seamless experience when a service is updated from IPv4-only or dualstack configuration to IPv6-only. For more information, see [Amazon ECS task networking options for EC2](task-networking.md) and [Amazon ECS task networking options for Fargate](fargate-task-networking.md).
 + After you create a Service Connect service, you can't change the `appProtocol` of its port mapping. To use a different protocol, create a new Service Connect service with the new protocol, or delete the service and create it again. Then redeploy your client services. Clients use the new protocol only after you redeploy them. For more information about `appProtocol`, see `appProtocol` in [Amazon ECS task definition parameters for Fargate](task_definition_parameters.md).
++ Service Connect supports Federal Information Processing Standard (FIPS) mode for service-to-service communication. When a task runs on a host that has FIPS mode turned on, Amazon ECS uses the FIPS build of the Service Connect proxy. You don't need to change your Service Connect configuration. Service Connect supports FIPS mode on the following:
+  + Fargate tasks, when the `fargateFIPSMode` account setting is turned on. For more information, see [AWS Fargate Federal Information Processing Standard (FIPS-140)](ecs-fips-compliance.md).
+  + Amazon ECS Managed Instances, when FIPS is turned on for the capacity provider with `fipsEnabled`. For more information, see [Amazon ECS Managed Instances FIPS-140 Considerations](managed-instances-security.md#managed-instances-fips-considerations).
+  + Amazon EC2 container instances that run an Amazon ECS-optimized AMI version `20261113` or later, when you turn on FIPS mode in the operating system. For more information, see [Enable FIPS Mode on AL2](https://docs.aws.amazon.com/linux/al2/ug/fips-mode.html) in the *Amazon Linux 2 User Guide* and [Enable FIPS Mode on Amazon Linux 2023](https://docs.aws.amazon.com/linux/al2023/ug/fips-mode.html) in the *Amazon Linux 2023 User Guide*.
+
+  Tasks pick up FIPS mode when they start. Tasks that were already running when you turned on FIPS mode don't use FIPS mode until you redeploy the service.
+
+  To encrypt traffic between your services with FIPS-approved ciphers, turn on Service Connect TLS. For more information, see [Encrypt Amazon ECS Service Connect traffic](service-connect-tls.md).
 
 **Service Connect doesn't support the following:**
 + Windows containers
@@ -105,4 +113,3 @@ Consider the following when using Service Connect:
 + Services that use the blue/green powered by CodeDeploy and external deployment types
 + `External` container instance for Amazon ECS Anywhere aren't supported with Service Connect.
 + PPv2
-+ FIPS mode

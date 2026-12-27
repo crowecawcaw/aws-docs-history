@@ -7,11 +7,13 @@ Amazon ECS Service Connect supports automatic traffic encryption with Transport 
 Automatic traffic encryption with Service Connect uses industry-leading encryption capabilities to secure your inter-service communication that helps you meet your security requirements. It supports AWS Private Certificate Authority TLS certificates with `256-bit ECDSA` and `2048-bit RSA` encryption. You also have full control over private certificates and signing keys to help you meet compliance requirements. By default, TLS 1.3 is supported, but TLS 1.0 - 1.2 are not supported. Service Connect supports TLS 1.3 with the following ciphers:
 + `TLS_AES_128_GCM_SHA256`
 + `TLS_AES_256_GCM_SHA384`
-+ `TLS_CHACHA20_POLY1305_SHA256`
++ `TLS_CHACHA20_POLY1305_SHA256` (not supported in FIPS mode)
+
+When your tasks run on compute with FIPS mode turned on, Service Connect uses only FIPS-approved AES-GCM ciphers. It doesn't accept `TLS_CHACHA20_POLY1305_SHA256`. For the compute that supports FIPS mode, see [Service Connect considerations](service-connect-concepts-deploy.md#service-connect-considerations).
 
 **Note**  
 In order to use TLS 1.3, you must enable it on the listener on the target.  
-Only inbound and outbound traffic passing though the Amazon ECS agent is encrypted.
+Only inbound and outbound traffic passing through the Amazon ECS agent is encrypted.
 
 ## Service Connect and Application Load Balancer health checks
 <a name="service-connect-tls-alb-healthchecks"></a>

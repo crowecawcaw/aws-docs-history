@@ -11,11 +11,12 @@ The following resources may be deleted depending on your selection:
 + The Amazon ECS cluster (if no other services are running)
 + The Amazon ECS service, task definition, and any running tasks
 + Service security group
-+ CloudWatch log group
 + Metric alarm
 + ACM Certificate
 + The Application Load Balancer (if no other services are configured), target group, security group, listener, and listener rule
 + Auto Scaling policy, scalable target
+
+Amazon ECS retains the service's CloudWatch log group when the service is deleted. To remove the logs, delete the log group in CloudWatch Logs.
 
 Consider the following::
 + Ensure you have backed up any important data before deletion
@@ -25,7 +26,7 @@ Consider the following::
 ## Difference between deleting an Express Mode service and a service
 <a name="express-service-delete-vs-ecs-delete"></a>
 
-When you delete a service, Amazon ECS will delete the service if there are no running tasks. Amazon ECS does not delete target groups associated with the service or the default cluster (if it was used). When you delete an Express Mode service, Amazon ECS will delete the service as well as any resources that are distinct to the Express Mode service service. For example, if the Express Mode service service created the load balancer and is the only service using the load balancer it will delete the associated load balancer. If the load balancer is being shared, even with resources not managed by Express Mode, it will not be deleted.
+When you delete a service, Amazon ECS will delete the service if there are no running tasks. Amazon ECS does not delete target groups associated with the service or the default cluster (if it was used). When you delete an Express Mode service, Amazon ECS will delete the service as well as most resources that are distinct to the Express Mode service service. For example, if the Express Mode service service created the load balancer and is the only service using the load balancer it will delete the associated load balancer. If the load balancer is being shared, even with resources not managed by Express Mode, it will not be deleted.
 
 ## Procedure
 <a name="express-service-delete-procedure"></a>

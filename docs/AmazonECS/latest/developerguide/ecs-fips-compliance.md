@@ -18,6 +18,7 @@ Consider the following when using FIPS-140 compliance on Fargate:
   + The `operatingSystemFamily` must be `LINUX`.
   + The `cpuArchitecture` must be `X86_64`. 
   + The Fargate platform version must be `1.4.0` or later.
++ Service Connect supports FIPS mode on Fargate. You don't need to change your Service Connect configuration. For more information, see [Service Connect considerations](service-connect-concepts-deploy.md#service-connect-considerations).
 
 ## Use FIPS on Fargate
 <a name="use-fips"></a>

@@ -99,6 +99,21 @@ If you contact AWS Support, include the following information in your request. T
 + Timestamps of when you observed throttling
 + How your application retries throttled requests, for example with exponential backoff. For more information, see [Handling API throttling](#handling-throttling).
 
+## Calls that AWS services make in your account
+<a name="throttling-aws-services"></a>
+
+If you use other AWS services to manage Amazon ECS resources, their calls count toward your account's quotas. For example, if you use CloudFormation to create or update Amazon ECS resources in your stack, those calls use your quotas.
+
+The following AWS services call some Amazon ECS read actions in your account through a service-linked role. These calls have their own limits. They don't use your account's quotas, and raising your quotas doesn't change their limits. The following table lists these services and the API action categories they call.
+
+
+| Service | API action categories | 
+| --- | --- | 
+| AWS Trusted Advisor | Cluster read actions, Task definition read actions, Cluster resource read actions | 
+| AWS Resource Explorer | Cluster read actions, Task definition read actions, Cluster resource read actions | 
+
+These services retry throttled requests, so throttled calls don't affect your own requests. In CloudTrail, these calls show the service in `userIdentity.invokedBy`. For how to find throttled calls in CloudTrail, see [Monitor throttling](operating-at-scale-dealing-with-throttles.md#monitoring-throttling).
+
 ## Handling API throttling
 <a name="handling-throttling"></a>
 

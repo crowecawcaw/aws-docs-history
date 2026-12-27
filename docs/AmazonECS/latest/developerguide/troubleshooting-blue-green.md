@@ -90,7 +90,10 @@ The following issues relate to insufficient permissions for blue/green deploymen
 
 Missing trust policy on infrastructure role  
 *Error message*: `Service deployment rolled back because of invalid networking configuration. ECS was unable to manage the ELB resources due to missing permissions on ECS Infrastructure Role 'arn:aws:iam::123456789012:role/Admin'.`  
-*Solution*: The IAM role specified for managing load balancer resources does not have the correct trust policy. Update the role's trust policy to allow the service to assume the role. The trust policy must include:    
+*Solution*: The IAM role specified for managing load balancer resources does not have the correct trust policy. Update the role's trust policy to allow the service to assume the role. The trust policy must include:  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -107,6 +110,8 @@ Missing trust policy on infrastructure role
   ]
 }
 ```
+
+------
 
 Missing read permissions on load balancer role  
 *Error message*: `service myService failed to describe target health on target-group myTargetGroup with (error User: arn:aws:sts::123456789012:assumed-role/myELBRole/ecs-service-scheduler is not authorized to perform: elasticloadbalancing:DescribeTargetHealth because no identity-based policy allows the elasticloadbalancing:DescribeTargetHealth action)`  
@@ -129,7 +134,10 @@ The following issues relate to lifecycle hooks in blue/green deployments.
 
 Incorrect trust policy on Lambda hook role  
 *Error message*: `Service deployment rolled back because TEST_TRAFFIC_SHIFT lifecycle hook(s) failed. ECS was unable to assume role arn:aws:iam::123456789012:role/Admin`  
-*Solution*: The IAM role specified for the Lambda lifecycle hook does not have the correct trust policy. Update the role's trust policy to allow the service to assume the role. The trust policy must include:    
+*Solution*: The IAM role specified for the Lambda lifecycle hook does not have the correct trust policy. Update the role's trust policy to allow the service to assume the role. The trust policy must include:  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -146,6 +154,8 @@ Incorrect trust policy on Lambda hook role
   ]
 }
 ```
+
+------
 
 Lambda hook returns FAILED status  
 *Error message*: `Service deployment rolled back because TEST_TRAFFIC_SHIFT lifecycle hook(s) failed. Lifecycle hook target arn:aws:lambda:us-west-2:123456789012:function:myHook returned FAILED status.`  
