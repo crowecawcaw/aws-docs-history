@@ -57,6 +57,9 @@ The rule \*.example.com matches test.example.com but doesn't match example.com.
 **Example host header condition**  
 You can specify conditions when you create or modify a rule. For more information, see the [create-rule](https://docs.aws.amazon.com/cli/latest/reference/elbv2/create-rule.html) and [modify-rule](https://docs.aws.amazon.com/cli/latest/reference/elbv2/modify-rule.html) commands.  
 
+------
+#### [ Value matching ]
+
 ```json
 [
   {
@@ -67,6 +70,9 @@ You can specify conditions when you create or modify a rule. For more informatio
   }
 ]
 ```
+
+------
+#### [ Regex matching ]
 
 ```json
 [
@@ -79,6 +85,8 @@ You can specify conditions when you create or modify a rule. For more informatio
 ]
 ```
 
+------
+
 ## HTTP header conditions
 <a name="http-header-conditions"></a>
 
@@ -88,6 +96,9 @@ When the Application Load Balancer attribute `routing.http.drop_invalid_header_f
 
 **Example HTTP header condition**  
 You can specify conditions when you create or modify a rule. For more information, see the [create-rule](https://docs.aws.amazon.com/cli/latest/reference/elbv2/create-rule.html) and [modify-rule](https://docs.aws.amazon.com/cli/latest/reference/elbv2/modify-rule.html) commands. The following condition is satisfied by requests with a User-Agent header that matches one of the specified strings.  
+
+------
+#### [ Value matching ]
 
 ```json
 [
@@ -101,6 +112,9 @@ You can specify conditions when you create or modify a rule. For more informatio
 ]
 ```
 
+------
+#### [ Regex matching ]
+
 ```json
 [
   {
@@ -112,6 +126,8 @@ You can specify conditions when you create or modify a rule. For more informatio
   }
 ]
 ```
+
+------
 
 ## HTTP request method conditions
 <a name="http-request-method-conditions"></a>
@@ -166,6 +182,9 @@ The path pattern is used to route requests but does not alter them. For example,
 **Example path pattern condition**  
 You can specify conditions when you create or modify a rule. For more information, see the [create-rule](https://docs.aws.amazon.com/cli/latest/reference/elbv2/create-rule.html) and [modify-rule](https://docs.aws.amazon.com/cli/latest/reference/elbv2/modify-rule.html) commands. The following condition is satisfied by requests with a URL that contains the specified string.  
 
+------
+#### [ Value matching ]
+
 ```json
 [
   {
@@ -177,6 +196,9 @@ You can specify conditions when you create or modify a rule. For more informatio
 ]
 ```
 
+------
+#### [ Regex matching ]
+
 ```json
 [
   {
@@ -187,6 +209,8 @@ You can specify conditions when you create or modify a rule. For more informatio
   }
 ]
 ```
+
+------
 
 ## Query string conditions
 <a name="query-string-conditions"></a>
