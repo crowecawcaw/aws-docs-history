@@ -13,6 +13,7 @@ Before upgrading your Aurora MySQL cluster to version 8.4, update your AWS DMS e
 **verify-ca**
 **verify-full**
 Alternatively, you can set `require_secure_transport` to `OFF` in your Aurora cluster parameter group to continue allowing unencrypted connections.  
+The same error can occur when the endpoint SSL mode is set to **none** and the server is any other MySQL-compatible server that requires encrypted connections, for example a server where `require_secure_transport` is set to `ON`. This can happen even when the endpoint connection test passes. To avoid the error, set the endpoint SSL mode to **verify-ca** or **verify-full** and specify the CA certificate of the server.  
 Aurora MySQL 8.4 only supports GCM cipher suites for TLS 1.2. All CBC-mode ciphers have been removed. AWS DMS uses TLS 1.2 for MySQL and Aurora MySQL endpoints and will auto-negotiate a supported GCM cipher. If you have custom cipher configurations, verify they include one of the following supported ciphers: ECDHE-RSA-AES128-GCM-SHA256, ECDHE-RSA-AES256-GCM-SHA384, ECDHE-ECDSA-AES128-GCM-SHA256, or ECDHE-ECDSA-AES256-GCM-SHA384.
 AWS DMS does not support TLS 1.3 for MySQL endpoints. This does not affect connectivity to Aurora MySQL 8.4, as Aurora MySQL 8.4 continues to support TLS 1.2.
 For more information about Aurora MySQL 8.4 security changes, see [Security with Amazon Aurora MySQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Security.html) in the *Amazon Aurora User Guide*.

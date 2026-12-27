@@ -74,6 +74,9 @@ Or,
     GRANT TRUNCATE ON schema_name."BasicFeed" TO myuser;
 ```
 
+**Note**  
+Grant the `CREATE` privilege on the schema that holds the AWS DMS control tables only to trusted roles. If you don't set the `ControlSchema` task setting, AWS DMS creates the control tables in the `public` schema. For more information about where AWS DMS creates control tables, see [Control table task settings](CHAP_Tasks.CustomizingTasks.TaskSettings.ControlTable.md).
+
 ## Endpoint settings and Extra Connection Attributes (ECAs) when using PostgreSQL as a target for AWS DMS
 <a name="CHAP_Target.PostgreSQL.ConnectionAttrib"></a>
 

@@ -21,6 +21,8 @@ You can use the following data stores as target endpoints for data migration usi
 **Note**  
 AWS DMS doesn't support SQL Server Web and Express editions.
 + MySQL versions 5.5, 5.6, 5.7, 8.0, and 8.4
+**Note**  
+For AWS DMS versions 3.6.1 and later, the MySQL driver requires TLS 1.2 or later. MySQL servers that support only TLS 1.0 or 1.1 can't connect, and setting the endpoint SSL mode to **none** doesn't avoid this. This affects Oracle builds of MySQL 5.5 and early 5.6, for example 5.5.62 and 5.6.30. Newer 5.6 patches and OpenSSL builds aren't affected.
 + MariaDB (supported as a MySQL-compatible data target) versions 10.0.24 to 10.0.28, 10.2, 10.3, 10.4, 10.5, 10.6, 10.11, and 11.4.
 **Note**  
 Support for MariaDB as a target is available in all AWS DMS versions where MySQL is supported.

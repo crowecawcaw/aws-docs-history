@@ -80,3 +80,7 @@ Additional control table settings include the following:
   + Amazon Redshift, Public
   + DynamoDB, created as individual tables in the database
   + IBM Db2 LUW, awsdms\_control
+
+**Note**  
+For PostgreSQL targets, if you don't set `ControlSchema`, AWS DMS creates its control tables in the `public` schema.  
+Use the `ControlSchema` setting to place the control tables in a dedicated schema. Grant the `CREATE` privilege on that schema only to trusted roles, such as the AWS DMS user.

@@ -58,6 +58,9 @@ DDL scripts requirements
 + Database objects referenced in the script use schema-qualified names.
 + DMS Schema Conversion applies only the `CREATE` statement in each file. It skips any other `ALTER` or `DROP` statements, except for the dependent-object statements described in the following note.
 The export tool might include additional statements in the same file alongside the primary `CREATE` statement for related dependent objects. DMS Schema Conversion processes these additional statements when they are associated with the primary object.
+
+------
+#### [ Microsoft SQL Server ]
 SQL Server DDL scripts also require the following:  
 + Include a separate `.sql` file with a `CREATE DATABASE` statement for each database.
 + Each object file must start with a `USE [{{database_name}}]` statement that identifies which source database the object belongs to.
@@ -69,6 +72,9 @@ When exporting from SQL Server, the tool might include additional statements for
 + `ALTER TABLE ... ADD DEFAULT` – default values for columns
 + `ALTER TABLE ... ADD CONSTRAINT` – named constraints
 For information about how to export SQL Server database objects, see [Export SQL Server database objects](export-sql-server-database-objects.md).
+
+------
+#### [ Oracle ]
 Oracle DDL scripts also require the following:  
 + Include a separate `.sql` file with a `CREATE USER {{schema_name}} NO AUTHENTICATION;` statement for each schema. This statement defines the schema node in the object tree.
 + Schema-qualified names use the format `SCHEMA_NAME.OBJECT_NAME` (for example, `HR.EMPLOYEES`).
@@ -78,6 +84,8 @@ When exporting from Oracle, the tool might include additional statements for dep
 + `ALTER TABLE ... ADD CONSTRAINT` – named constraints
 + `ALTER TABLE ... ADD PRIMARY KEY` – primary key definitions
 For information about how to export Oracle database objects, see [Export Oracle database objects](export-oracle-database-objects.md).
+
+------
 DMS Schema Conversion uses only the scripts that you upload to build the source object tree. It doesn't connect to your source database to check that the scripts are complete or correct. The quality of your scripts affects how well DMS Schema Conversion parses each object, resolves references between objects, and converts them. For the best conversion results, upload valid, well-formatted DDL scripts that include all objects that your source objects require.
 
 S3 folder structure  

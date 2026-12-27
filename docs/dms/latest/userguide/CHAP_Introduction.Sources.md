@@ -23,6 +23,8 @@ You can use the following data stores as source endpoints for data migration usi
   + The Express edition isn't supported.
 + MySQL versions 5.5, 5.6, 5.7, 8.0, and 8.4
 **Note**  
+For AWS DMS versions 3.6.1 and later, the MySQL driver requires TLS 1.2 or later. MySQL servers that support only TLS 1.0 or 1.1 can't connect, and setting the endpoint SSL mode to **none** doesn't avoid this. This affects Oracle builds of MySQL 5.5 and early 5.6, for example 5.5.62 and 5.6.30. Newer 5.6 patches and OpenSSL builds aren't affected.
+**Note**  
 
 
 **MySQL and DMS Compatibility**  
