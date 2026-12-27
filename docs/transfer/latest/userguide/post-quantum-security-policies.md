@@ -36,7 +36,7 @@ The client and server still do an ECDH key exchange. Additionally, the server en
 
 AWS recently announced support for post-quantum key exchange in SFTP file transfers in AWS Transfer Family. Transfer Family securely scales business-to-business file transfers to AWS Storage services using SFTP and other protocols. SFTP is a more secure version of the File Transfer Protocol (FTP) that runs over SSH. The post-quantum key exchange support of Transfer Family raises the security bar for data transfers over SFTP. 
 
-The post-quantum hybrid key exchange SFTP support in Transfer Family includes combining post-quantum algorithms ML-KEM-768, and ML-KEM-1024, with ECDH over P256, P384, or Curve25519 curves. The following corresponding SSH key exchange methods are specified in [the post-quantum hybrid SSH key exchange draft](https://datatracker.ietf.org/doc/draft-kampanakis-curdle-ssh-pq-ke/).
+The post-quantum hybrid key exchange SFTP support in Transfer Family includes combining post-quantum algorithms ML-KEM-768, and ML-KEM-1024, with ECDH over P256, P384, or Curve25519 curves. The following corresponding SSH key exchange methods are specified in [IETF RFC 10042, Post-Quantum/Traditional Hybrid Key Exchange with the Module-Lattice-Based Key-Encapsulation Mechanism for Use in SSH](https://datatracker.ietf.org/doc/rfc10042/).
 + `mlkem768nistp256-sha256`
 + `mlkem1024nistp384-sha384`
 + `mlkem768x25519-sha256`
@@ -46,9 +46,7 @@ The post-quantum hybrid key exchange SFTP support in Transfer Family includes co
 
 AWS is committed to supporting standardized, interoperable algorithms. ML-KEM is the only post-quantum key exchange algorithm standardized and approved by the [NIST Post-Quantum Cryptography project](https://csrc.nist.gov/projects/post-quantum-cryptography). Standards bodies are already integrating ML-KEM into protocols. AWS already supports ML-KEM in TLS in some AWS API endpoints. 
 
-As part of this commitment, AWS has submitted a draft proposal to the IETF for post-quantum cryptography that combines ML-KEM with NIST-approved curves like P256 for SSH. To help enhance security for our customers, the AWS implementation of the post-quantum key exchange in SFTP and SSH follows that draft. We plan to support future updates to it until our proposal is adopted by the IETF and becomes a standard. 
-
-The new key exchange methods (listed in section [How post-quantum hybrid key establishment works in Transfer Family](#pqtls-details)) might change as the draft evolves towards standardization.
+As part of this commitment, AWS co-authored a specification for post-quantum hybrid key exchange in SSH that combines ML-KEM with curves approved by the National Institute of Standards and Technology (NIST), such as P256. This specification is published as IETF RFC 10042, and the AWS implementation of post-quantum hybrid key exchange in SFTP and SSH follows it. Section [How post-quantum hybrid key establishment works in Transfer Family](#pqtls-details) lists the key exchange methods.
 
 **Note**  
 Post-quantum algorithm support is currently available for post-quantum hybrid key exchange in TLS for AWS KMS ( see [Using hybrid post-quantum TLS with AWS KMS](https://docs.aws.amazon.com/kms/latest/developerguide/pqtls.html)),AWS Certificate Manager, and AWS Secrets Manager API endpoints.
@@ -65,7 +63,7 @@ This section describes the steps you take to test post-quantum hybrid key exchan
 
 1. [Enable post-quantum hybrid key exchange on your SFTP endpoint](#pq-enable-policy).
 
-1. Use an SFTP client (such as [Set up an SFTP client that supports post-quantum hybrid key exchange](#pq-client-openssh)) that supports post-quantum hybrid key exchange by following the guidance in the aforementioned draft specification.
+1. Use an SFTP client (such as [Set up an SFTP client that supports post-quantum hybrid key exchange](#pq-client-openssh)) that supports post-quantum hybrid key exchange by following the guidance in IETF RFC 10042.
 
 1. Transfer a file using a Transfer Family server.
 
