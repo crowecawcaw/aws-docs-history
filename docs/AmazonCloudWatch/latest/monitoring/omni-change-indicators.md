@@ -19,9 +19,10 @@ A change indicator shows when a change happened, so you can quickly correlate it
 | Source | What's supported | 
 | --- | --- | 
 | AWS events | Amazon ECS deployments; CloudFormation stack changes and drift results (including stacks that manage AWS Lambda functions); finished Amazon RDS configuration changes | 
+| AWS CloudTrail | Successful API calls that change the configuration or state of the resources that your services run on or depend on, in Amazon ECS, Amazon EKS, AWS Lambda, Amazon DynamoDB, Amazon RDS, Amazon ElastiCache, Elastic Load Balancing, Amazon SQS, Amazon SNS, and Amazon S3. Shown in observations only. | 
 | GitHub | All successful GitHub deployments to a production environment, for any compute type (Amazon ECS, AWS Lambda, Amazon EKS, Amazon EC2 and Auto Scaling, and others) | 
 
-For the AWS event types that appear as change indicators, see [Events shown as change indicators](#omni-change-indicators-events). For GitHub requirements, see [Connect GitHub](#omni-change-indicators-github).
+For the AWS event types that appear as change indicators, see [Events shown as change indicators](#omni-change-indicators-events). For more information about CloudTrail requirements, see [CloudTrail API calls in observations](#omni-change-indicators-cloudtrail). For more information about GitHub requirements, see [Connect GitHub](#omni-change-indicators-github).
 
 ## Before you begin
 <a name="omni-change-indicators-before-you-begin"></a>
@@ -74,6 +75,15 @@ Your log group also collects the following events, but they aren't shown as chan
 + Other events from the services in this table
 + Events from AWS Lambda, AWS CodeDeploy, CloudWatch alarms, Amazon EC2, AWS Health, and Amazon EKS
 
+## CloudTrail API calls in observations
+<a name="omni-change-indicators-cloudtrail"></a>
+
+Many changes that break a service aren't deployments. Someone lowers a desired count, a function's concurrency limit, or a table's capacity. When Observations finds a problem, Amazon CloudWatch Omni can read the CloudTrail management events in your default CloudWatch Dataset and list these API calls as related changes of the observation. CloudTrail API calls appear only in observations.
+
+To use CloudTrail API calls, the CloudTrail management events of the account must reach the default CloudWatch Dataset of the space's account and Region. Amazon CloudWatch Omni finds these events by their data source, so the name of the log group doesn't matter. You don't need to turn on AWS events to use CloudTrail API calls.
+
+For more information about sending CloudTrail events to CloudWatch Logs, see [Sending events to CloudWatch Logs](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/send-cloudtrail-events-to-cloudwatch-logs.html) in the *AWS CloudTrail User Guide*. For more information about the other requirements, see [Before you begin](#omni-change-indicators-before-you-begin).
+
 ## Connect GitHub
 <a name="omni-change-indicators-github"></a>
 
@@ -108,17 +118,23 @@ Amazon CloudWatch Omni matches the service names that each repository defines to
 
 On the observation details page, **What happened** lists related changes above the anomalies, oldest first. Each change shows a summary, its type (**Deploy** or **Config change**), its source, the affected services, and the time. A dashed vertical line marks each change on the observation's charts.
 
-Observations looks for changes up to 7 days before each service's first anomaly. An observation shows up to 50 related changes.
+Observations looks for changes up to one hour before each service's first anomaly. An observation shows up to 50 related changes.
+
+Observations reads CloudTrail API calls from shortly before each service's problem began.
 
 ### In service view
 <a name="omni-change-indicators-in-service-view"></a>
 
 Service charts mark the time of each change that affects the service. Hover over a change marker to see details about the change, such as when it happened, its source, its type, and a summary. For more information, see [Service health](omni-monitor-a-service.md).
 
+Service charts don't mark CloudTrail API calls.
+
 ### With the Omni agent
 <a name="omni-change-indicators-with-the-omni-agent"></a>
 
 You can ask the Omni agent about changes in plain language, for example "What changed in checkout-service before latency went up?" For more information, see [Ask the Omni agent](omni-ask-the-omni-agent.md).
+
+The agent reads the AWS events and GitHub deployments of a service directly. It sees CloudTrail API calls only when an observation lists them as related changes.
 
 ### If you don't see a change
 <a name="omni-change-indicators-if-you-dont-see"></a>

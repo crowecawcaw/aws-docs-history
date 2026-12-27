@@ -7,7 +7,7 @@ Transformation processors modify the structure of log events by adding, copying,
 ## add\_entries processor
 <a name="add-entries-processor"></a>
 
-Adds static key-value pairs to log events. At most 1 `add_entries` processor can be added to a pipeline.
+Adds static key-value pairs to log events. At most 10 `add_entries` processors can be added to a pipeline.
 
 **Configuration**  
 Configure the add\_entries processor with the following parameters:
@@ -45,7 +45,7 @@ Fallback entry that executes only when none of the other `when` conditions in th
 ## copy\_values processor
 <a name="copy-values-processor"></a>
 
-Copies values from one field to another. At most 1 `copy_values` processor can be added to a pipeline.
+Copies values from one field to another. At most 10 `copy_values` processors can be added to a pipeline.
 
 **Configuration**  
 Configure the copy\_values processor with the following parameters:

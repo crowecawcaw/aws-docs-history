@@ -20,7 +20,10 @@ Filters access by the backup region specified for centralization rules.
 + *Availability* – This key is available for the following resource types: organization-centralization-rule
 + *Value type* – String
 
-**Example JSON policy with observabilityadmin:CentralizationBackupRegion**    
+**Example JSON policy with observabilityadmin:CentralizationBackupRegion**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -40,6 +43,8 @@ Filters access by the backup region specified for centralization rules.
   ]
 }
 ```
+
+------
 
 ## CentralizationDestinationRegion
 <a name="condition-keys-centralizationdestinationregion"></a>
@@ -48,7 +53,10 @@ Filters access by the destination region specified for centralization rules.
 + *Availability* – This key is available for the following resource types: organization-centralization-rule
 + *Value type* – String
 
-**Example JSON policy with observabilityadmin:CentralizationDestinationRegion**    
+**Example JSON policy with observabilityadmin:CentralizationDestinationRegion**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -69,6 +77,8 @@ Filters access by the destination region specified for centralization rules.
 }
 ```
 
+------
+
 ## CentralizationBackupRegion
 <a name="condition-keys-centralizationbackupregion"></a>
 
@@ -76,7 +86,10 @@ Filters access by the source regions specified for centralization rules.
 + *Availability* – This key is available for the following resource types: organization-centralization-rule
 + *Value type* – List of strings
 
-**Example JSON policy with observabilityadmin:CentralizationSourceRegions**    
+**Example JSON policy with observabilityadmin:CentralizationSourceRegions**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -96,3 +109,5 @@ Filters access by the source regions specified for centralization rules.
   ]
 }
 ```
+
+------
