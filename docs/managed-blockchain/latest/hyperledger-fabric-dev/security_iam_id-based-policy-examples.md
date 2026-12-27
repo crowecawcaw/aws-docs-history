@@ -184,7 +184,10 @@ This topic includes examples of policy statements with a `Deny` effect. Each pol
 **Example – Require a tag key with either of two values to be added during network creation**  
 The following identity-based policy statements allow the IAM principal to create a network only if the network is created with the tags specified.  
 The statement with the `Sid` set to `RequireTag` specifies that network creation is allowed only if the network is created with a tag that has a tag key of `department` and a value of either `sales` or `marketing`; otherwise, the create network operation fails.  
-The statement with `Sid` set to `AllowTagging` allows the IAM principal to tag networks, which are not associated with an AWS account ID. It also allows tagging of members in the specified AWS account, `111122223333`.    
+The statement with `Sid` set to `AllowTagging` allows the IAM principal to tag networks, which are not associated with an AWS account ID. It also allows tagging of members in the specified AWS account, `111122223333`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -224,8 +227,13 @@ The statement with `Sid` set to `AllowTagging` allows the IAM principal to tag n
 }
 ```
 
+------
+
 **Example – Deny access to networks that have a specific tag key**  
-The following identity-based policy statement denies the IAM principal the ability to retrieve or view information for networks that have a tag with a tag key of `restricted`.    
+The following identity-based policy statement denies the IAM principal the ability to retrieve or view information for networks that have a tag with a tag key of `restricted`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -253,8 +261,13 @@ The following identity-based policy statement denies the IAM principal the abili
 }
 ```
 
+------
+
 **Example – Deny member creation for networks with a specific tag key and value**  
-The following identity-based policy statement denies the IAM principal from creating a member on any network that has a tag with a tag key of `department` with the value of `accounting`.    
+The following identity-based policy statement denies the IAM principal from creating a member on any network that has a tag with a tag key of `department` with the value of `accounting`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -280,8 +293,13 @@ The following identity-based policy statement denies the IAM principal from crea
 }
 ```
 
+------
+
 **Example – Allow member creation only if a specific tag key and value are added**  
-The following identity-based policy statements allow the IAM principal to create members in the account `111122223333` only if the member is created with a tag that has the tag key of `department` and a tag value of `accounting`; otherwise, the create member operation fails.    
+The following identity-based policy statements allow the IAM principal to create members in the account `111122223333` only if the member is created with a tag that has the tag key of `department` and a tag value of `accounting`; otherwise, the create member operation fails.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -317,8 +335,13 @@ The following identity-based policy statements allow the IAM principal to create
 }
 ```
 
+------
+
 **Example – Allow access only to members that have a specified tag key**  
-The following identity-based policy statement allows the IAM principal to retrieve or view information about members only if the member has a tag with a tag key of `unrestricted`.    
+The following identity-based policy statement allows the IAM principal to retrieve or view information about members only if the member has a tag with a tag key of `unrestricted`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -346,8 +369,13 @@ The following identity-based policy statement allows the IAM principal to retrie
 }
 ```
 
+------
+
 **Example – Deny node creation if a specific tag key and value are added during creation**  
-The following identity-based policy statement denies the IAM principal the ability to create a node if a tag with the tag key of `department` and a value of `analytics` is added during creation.    
+The following identity-based policy statement denies the IAM principal the ability to create a node if a tag with the tag key of `department` and a value of `analytics` is added during creation.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -375,8 +403,13 @@ The following identity-based policy statement denies the IAM principal the abili
 }
 ```
 
+------
+
 **Example – Deny node creation for members with a specific tag key and value**  
-The following identity-based policy statement denies the IAM principal the ability to create a node if the member to which the node will belong has a tag with a tag key of `department` and a tag value of `analytics`.    
+The following identity-based policy statement denies the IAM principal the ability to create a node if the member to which the node will belong has a tag with a tag key of `department` and a tag value of `analytics`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -404,8 +437,13 @@ The following identity-based policy statement denies the IAM principal the abili
 }
 ```
 
+------
+
 **Example – Allow access only to nodes with a specific tag key and value**  
-The following identity-based policy statement allows the IAM principal to retrieve or view information about nodes only if the node has a tag with a tag key of `department` and a tag value of `sales`.    
+The following identity-based policy statement allows the IAM principal to retrieve or view information about nodes only if the node has a tag with a tag key of `department` and a tag value of `sales`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -433,8 +471,13 @@ The following identity-based policy statement allows the IAM principal to retrie
 }
 ```
 
+------
+
 **Example – Deny access to nodes with a specific tag key**  
-The following identity-based policy statement denies the IAM principal the ability to retrieve or view information about a node if the node has a tag with a tag key of `restricted`.    
+The following identity-based policy statement denies the IAM principal the ability to retrieve or view information about a node if the node has a tag with a tag key of `restricted`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -462,8 +505,13 @@ The following identity-based policy statement denies the IAM principal the abili
 }
 ```
 
+------
+
 **Example – Allow proposal creation only for networks with a specific tag key and value**  
-The following identity-based policy statement allows the IAM principal to create a proposal only if the network for which the proposal is made has a tag with a tag key of `department` and a value of `accounting`.    
+The following identity-based policy statement allows the IAM principal to create a proposal only if the network for which the proposal is made has a tag with a tag key of `department` and a value of `accounting`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -491,8 +539,13 @@ The following identity-based policy statement allows the IAM principal to create
 }
 ```
 
+------
+
 **Example – Allow proposal creation only if a specific tag key and value are added**  
-The following identity-based policy statements allow the IAM principal to create a proposal for inviting the specified account `123456789012` to the network only if a tag with a tag key of `consortium` and a tag value of `exampleconsortium` is added during proposal creation.    
+The following identity-based policy statements allow the IAM principal to create a proposal for inviting the specified account `123456789012` to the network only if a tag with a tag key of `consortium` and a tag value of `exampleconsortium` is added during proposal creation.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -531,8 +584,13 @@ The following identity-based policy statements allow the IAM principal to create
 }
 ```
 
+------
+
 **Example – Allow access only to proposals with a specific tag key and value**  
-The following identity-based policy statement allows the IAM principal to retrieve and view proposals only if the proposal has a tag with a tag key of `consortium` and a tag value of `exampleconsortium`.    
+The following identity-based policy statement allows the IAM principal to retrieve and view proposals only if the proposal has a tag with a tag key of `consortium` and a tag value of `exampleconsortium`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -560,8 +618,13 @@ The following identity-based policy statement allows the IAM principal to retrie
 }
 ```
 
+------
+
 **Example – Deny the ability to vote on proposals based on a specific tag key and value**  
-The following identity-based policy statement denies the IAM principal the ability to vote on proposals that have a tag with the tag key of `consortium` and a tag value of `exampleconsortium`.    
+The following identity-based policy statement denies the IAM principal the ability to vote on proposals that have a tag with the tag key of `consortium` and a tag value of `exampleconsortium`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -589,8 +652,13 @@ The following identity-based policy statement denies the IAM principal the abili
 }
 ```
 
+------
+
 **Example – Deny the ability to reject an invitation with a specific tag and value**  
-The following identity-based policy statement denies the IAM principal the ability to reject on invitation that has a tag with the tag key of `consortium` and a tag value of `exampleconsortium`.    
+The following identity-based policy statement denies the IAM principal the ability to reject on invitation that has a tag with the tag key of `consortium` and a tag value of `exampleconsortium`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -617,3 +685,5 @@ The following identity-based policy statement denies the IAM principal the abili
     ]
 }
 ```
+
+------
