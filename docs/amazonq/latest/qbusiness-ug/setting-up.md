@@ -219,7 +219,10 @@ As a best practice, we recommend you use an explicit deny on the `DisableAclOnDa
 This feature is only available for use with the following connectors: ServiceNow Online, Confluence, SharePoint, Jira, Google Drive, OneDrive, Salesforce, Zendesk, GitHub, MS Teams, and Slack.
 
 **Example An example policy using `qbusiness:DisableAclOnDataSource`**  
-The following is an example policy showing how to use `qbusiness:DisableAclOnDataSource`    
+The following is an example policy showing how to use `qbusiness:DisableAclOnDataSource`  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -239,5 +242,7 @@ The following is an example policy showing how to use `qbusiness:DisableAclOnDat
     ]
 }
 ```
+
+------
 
 For a complete list of IAM roles for Amazon Q Business, see [IAM roles for Amazon Q Business](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/iam-roles.html).

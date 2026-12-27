@@ -85,6 +85,9 @@ To do this, complete the steps in [Make authenticated Amazon Q Business API call
 **Note**  
 Use the instructions in the previous topic, but modify the `trustpolicyforfederation` policy by adding the additional action, `"qbusiness:SearchRelevantContent"` to the list of allowed actions, as shown in the following sample snippet of the full permission.  
 
+------
+#### [ JSON ]
+
 ****  
 
 ```json
@@ -103,6 +106,8 @@ Use the instructions in the previous topic, but modify the `trustpolicyforfedera
     ]
 }
 ```
+
+------
 
 The following AWS CLI; example shows how to call this `SearchRelevantContent` API operation after you have these credentials.
 
