@@ -220,7 +220,10 @@ As a best practice, update the policy to use a permission with the CloudTrail se
 
 The following example policy gives CloudTrail permission to send notifications for current and new Regions:
 
-**Example topic policy with service principal name**    
+**Example topic policy with service principal name**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -235,6 +238,8 @@ The following example policy gives CloudTrail permission to send notifications f
     }]
 }
 ```
+
+------
 
 Verify that the policy has the correct values:
 + In the `Resource` field, specify the account number of the topic owner. For topics that you create, specify your account number.

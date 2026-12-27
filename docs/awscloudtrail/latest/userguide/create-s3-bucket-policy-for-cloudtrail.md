@@ -197,7 +197,10 @@ If CloudTrail is not delivering logs for a Region, it's possible that your bucke
 
 As a best practice, update the policy to use a permission with the CloudTrail service principal. To do this, replace the account ID ARNs with the service principal name: `"cloudtrail.amazonaws.com"`. This gives CloudTrail permission to deliver logs for current and new Regions. As a security best practice, add an `aws:SourceArn` or `aws:SourceAccount` condition key to the Amazon S3 bucket policy. This helps prevent unauthorized account access to your S3 bucket. If you have existing trails, be sure to add one or more condition keys. The following example shows a recommended policy configuration. Replace {{amzn-s3-demo-bucket}}, {{[optionalPrefix]/}}, {{myAccountID}}, {{region}}, and {{trailName}} with the appropriate values for your configuration.
 
-**Example bucket policy with service principal name**    
+**Example bucket policy with service principal name**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -231,6 +234,8 @@ As a best practice, update the policy to use a permission with the CloudTrail se
     ]
 }
 ```
+
+------
 
 ### Changing a prefix for an existing bucket
 <a name="cloudtrail-add-change-or-remove-a-bucket-prefix"></a>

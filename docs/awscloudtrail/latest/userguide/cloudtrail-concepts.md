@@ -368,8 +368,11 @@ Additional charges apply for logging data events. For CloudTrail pricing, see [A
 CloudTrail network activity events enable VPC endpoint owners to record AWS API calls made using their VPC endpoints from a private VPC to the AWS service. Network activity events provide visibility into the resource operations performed within a VPC.
 
 You can log network activity events for the following services:
++ Access Analyzer
++ AlexaPandaService
 + Amazon Aurora DSQL
 + Amazon Bedrock
++ Amazon Braket
 + Amazon Budgets
 + Amazon Chime
 + Amazon Connect Voice ID
@@ -378,27 +381,35 @@ You can log network activity events for the following services:
 + Amazon HealthLake
 + Amazon Lookout for Equipment
 + Amazon Lookout for Vision
++ Amazon Managed Workflows for Apache Airflow
 + Amazon MQ
 + Amazon Q Subscriptions
 + Amazon QuickSight
 + Amazon Rekognition
 + Amazon SageMaker
 + Amazon Textract
++ Amazon Timestream for Managed Influxdb
 + Amazon Transcribe Streaming Service
 + Amazon Verified Permissions
 + Amazon WorkMail
++ AmazonAppIntegrationService
 + Anthropic Claude Developer Platform on AWS
 + Application Recovery Controller - Zonal Shift
 + AppStream
 + Athena
++ AWS Account Management
 + AWS Agent Registry
++ AWS Amplify Console
++ AWS App Runner
 + AWS AppConfig
 + AWS AppSync
 + aws assurance
++ AWS Audit Manager
 + AWS B2B Data Interchange
 + AWS Batch
 + AWS BCM Pricing Calculator
 + AWS Billing
++ AWS Billing Conductor
 + AWS Cloud Map
 + AWS Context
 + AWS Diode Alerting
@@ -418,6 +429,7 @@ You can log network activity events for the following services:
 + AWS Step Functions
 + AWS Transfer Family
 + AWS Transform
++ AWS Trusted Advisor
 + AWSBillingAndCostManagementDataExports
 + AWSLakeFormation
 + Backup Gateway
@@ -426,6 +438,7 @@ You can log network activity events for the following services:
 + CloudFormation
 + CloudHSM
 + CloudTrail
++ CodeCommit
 + CodeDeploy
 + Comprehend medical
 + Compute Optimizer Automation

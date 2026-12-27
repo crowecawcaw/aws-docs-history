@@ -5,8 +5,11 @@
 CloudTrail network activity events enable VPC endpoint owners to record AWS API calls made using their VPC endpoints from a private VPC to the AWS service. Network activity events provide visibility into the resource operations performed within a VPC. For example, logging network activity events can help VPC endpoint owners detect when credentials from outside their organization attempt to access their VPC endpoints. 
 
 You can log network activity events for the following services:
++ Access Analyzer
++ AlexaPandaService
 + Amazon Aurora DSQL
 + Amazon Bedrock
++ Amazon Braket
 + Amazon Budgets
 + Amazon Chime
 + Amazon Connect Voice ID
@@ -15,27 +18,35 @@ You can log network activity events for the following services:
 + Amazon HealthLake
 + Amazon Lookout for Equipment
 + Amazon Lookout for Vision
++ Amazon Managed Workflows for Apache Airflow
 + Amazon MQ
 + Amazon Q Subscriptions
 + Amazon QuickSight
 + Amazon Rekognition
 + Amazon SageMaker
 + Amazon Textract
++ Amazon Timestream for Managed Influxdb
 + Amazon Transcribe Streaming Service
 + Amazon Verified Permissions
 + Amazon WorkMail
++ AmazonAppIntegrationService
 + Anthropic Claude Developer Platform on AWS
 + Application Recovery Controller - Zonal Shift
 + AppStream
 + Athena
++ AWS Account Management
 + AWS Agent Registry
++ AWS Amplify Console
++ AWS App Runner
 + AWS AppConfig
 + AWS AppSync
 + aws assurance
++ AWS Audit Manager
 + AWS B2B Data Interchange
 + AWS Batch
 + AWS BCM Pricing Calculator
 + AWS Billing
++ AWS Billing Conductor
 + AWS Cloud Map
 + AWS Context
 + AWS Diode Alerting
@@ -55,6 +66,7 @@ You can log network activity events for the following services:
 + AWS Step Functions
 + AWS Transfer Family
 + AWS Transform
++ AWS Trusted Advisor
 + AWSBillingAndCostManagementDataExports
 + AWSLakeFormation
 + Backup Gateway
@@ -63,6 +75,7 @@ You can log network activity events for the following services:
 + CloudFormation
 + CloudHSM
 + CloudTrail
++ CodeCommit
 + CodeDeploy
 + Comprehend medical
 + Compute Optimizer Automation
@@ -122,19 +135,28 @@ The following advanced event selector fields are required to log network activit
 + `eventSource` – The event source for which you want to log network activity events. `eventSource` can only use the `Equals` operator. If you want to log network activity events for multiple event sources, you must create a separate field selector for each event source.
 
   Valid values include:
+  + `access-analyzer.amazonaws.com`
+  + `account.amazonaws.com`
   + `acm.amazonaws.com`
   + `aco-automation.amazonaws.com`
   + `agent-registry.amazonaws.com`
+  + `airflow.amazonaws.com`
   + `amazonmq.amazonaws.com`
+  + `amplify.amazonaws.com`
   + `aoss.amazonaws.com`
+  + `app-integrations.amazonaws.com`
   + `appconfig.amazonaws.com`
+  + `application-insights.amazonaws.com`
   + `application-signals.amazonaws.com`
   + `appmesh.amazonaws.com`
+  + `apprunner.amazonaws.com`
   + `appstream.amazonaws.com`
   + `appsync.amazonaws.com`
+  + `aps.amazonaws.com`
   + `arc-zonal-shift.amazonaws.com`
   + `assurance.amazonaws.com`
   + `athena.amazonaws.com`
+  + `auditmanager.amazonaws.com`
   + `autoscaling.amazonaws.com`
   + `aws-external-anthropic.amazonaws.com`
   + `b2bi.amazonaws.com`
@@ -145,6 +167,8 @@ The following advanced event selector fields are required to log network activit
   + `bedrock-agentcore.amazonaws.com`
   + `bedrock.amazonaws.com`
   + `billing.amazonaws.com`
+  + `billingconductor.amazonaws.com`
+  + `braket.amazonaws.com`
   + `budgets.amazonaws.com`
   + `cassandra.amazonaws.com`
   + `ce.amazonaws.com`
@@ -155,6 +179,7 @@ The following advanced event selector fields are required to log network activit
   + `cloudformation.amazonaws.com`
   + `cloudhsm.amazonaws.com`
   + `cloudtrail.amazonaws.com`
+  + `codecommit.amazonaws.com`
   + `codedeploy.amazonaws.com`
   + `cognito-identity.amazonaws.com`
   + `comprehend.amazonaws.com`
@@ -231,11 +256,13 @@ The following advanced event selector fields are required to log network activit
   + `sts.amazonaws.com`
   + `swf.amazonaws.com`
   + `textract.amazonaws.com`
+  + `timestream-influxdb.amazonaws.com`
   + `transcribe.amazonaws.com`
   + `transcribestreaming.amazonaws.com`
   + `transfer.amazonaws.com`
   + `transform.amazonaws.com`
   + `translate.amazonaws.com`
+  + `trustedadvisor.amazonaws.com`
   + `user-subscriptions.amazonaws.com`
   + `verifiedpermissions.amazonaws.com`
   + `voiceid.amazonaws.com`
