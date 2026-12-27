@@ -73,6 +73,9 @@ To enable CloudWatch Logs, you must also specify the ARN of an IAM role that ena
 For common application scenarios, the IAM role could attach the managed policy of [AmazonAPIGatewayPushToCloudWatchLogs](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonAPIGatewayPushToCloudWatchLogs.html).  
 The IAM role must also contain the following trust relationship statement:  
 
+   ------
+   #### [ JSON ]
+
 ****  
 
    ```json
@@ -90,6 +93,8 @@ The IAM role must also contain the following trust relationship statement:
      ]
    }
    ```
+
+   ------
   
 For more information about CloudWatch, see the *[Amazon CloudWatch User Guide](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)*.
 

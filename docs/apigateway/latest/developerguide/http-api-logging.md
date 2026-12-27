@@ -19,7 +19,10 @@ To turn on logging for an HTTP API, you must do the following.
 
 To turn on logging for an API, your user must have the following permissions.
 
-**Example**    
+**Example**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -53,6 +56,8 @@ To turn on logging for an API, your user must have the following permissions.
     ]
 }
 ```
+
+------
 
 ## Create a log group and activate logging for HTTP APIs
 <a name="http-api-enable-logging"></a>

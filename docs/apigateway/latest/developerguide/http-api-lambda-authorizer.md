@@ -138,7 +138,10 @@ The payload format version also determines the structure of the response that yo
 
 If you choose the `1.0` format version, Lambda authorizers must return an IAM policy that allows or denies access to your API route. You can use standard IAM policy syntax in the policy. For examples of IAM policies, see [Control access for invoking an API](api-gateway-control-access-using-iam-policies-to-invoke-api.md). You can pass context properties to Lambda integrations or access logs by using `$context.authorizer.{{property}}`. The `context` object is optional and `claims` is a reserved placeholder and cannot be used as the context object. To learn more, see [Customize HTTP API access logs](http-api-logging-variables.md).
 
-**Example**    
+**Example**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -159,6 +162,8 @@ If you choose the `1.0` format version, Lambda authorizers must return an IAM po
   }
 }
 ```
+
+------
 
 ### Lambda function response for format 2.0
 <a name="http-api-lambda-authorizer.v2"></a>
