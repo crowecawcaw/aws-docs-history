@@ -11,7 +11,10 @@ The following examples demonstrate how to specify tag conditions in policies for
 
 **Example 1: Allow actions based on tags in the request**  
 The following policy grants users permission to create connections in AWS CodeConnections.  
-To do that, it allows the `CreateConnection` and `TagResource` actions if the request specifies a tag named `Project` with the value `ProjectA`. (The `aws:RequestTag` condition key is used to control which tags can be passed in an IAM request.) The `aws:TagKeys` condition ensures tag key case sensitivity.    
+To do that, it allows the `CreateConnection` and `TagResource` actions if the request specifies a tag named `Project` with the value `ProjectA`. (The `aws:RequestTag` condition key is used to control which tags can be passed in an IAM request.) The `aws:TagKeys` condition ensures tag key case sensitivity.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -38,9 +41,14 @@ To do that, it allows the `CreateConnection` and `TagResource` actions if the re
 }
 ```
 
+------
+
 **Example 2: Allow actions based on resource tags**  
 The following policy grants users permission to perform actions on, and get information about, resources in AWS CodeConnections.  
-To do that, it allows specific actions if the pipeline has a tag named `Project` with the value `ProjectA`. (The `aws:RequestTag` condition key is used to control which tags can be passed in an IAM request.) The `aws:TagKeys` condition ensures tag key case sensitivity.    
+To do that, it allows specific actions if the pipeline has a tag named `Project` with the value `ProjectA`. (The `aws:RequestTag` condition key is used to control which tags can be passed in an IAM request.) The `aws:TagKeys` condition ensures tag key case sensitivity.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -67,3 +75,5 @@ To do that, it allows specific actions if the pipeline has a tag named `Project`
   ]
 }
 ```
+
+------
