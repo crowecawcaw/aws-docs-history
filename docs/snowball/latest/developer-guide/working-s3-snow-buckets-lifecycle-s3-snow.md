@@ -48,11 +48,17 @@ After you save the file, submit the JSON file as part of the `put-bucket-lifecyc
 
 **Example of `put-bucket-lifecycle` command**  
 
+------
+#### [ s3api syntax ]
+
 ```bash,sh,zsh
 aws s3api put-bucket-lifecycle-configuration --bucket {{example-snow-bucket}}  \\
     --lifecycle-configuration file://{{lifecycle-example.json}} --endpoint-url https://{{s3api-endpoint-ip}} --profile {{your-profile}}
 ```
 For more information about this command, see [put-bucket-lifecycle-configuration](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3api/put-bucket-lifecycle-configuration.html) in the AWS CLI Command Reference.
+
+------
+#### [ s3control syntax ]
 
 ```bash,sh,zsh
 aws s3control put-bucket-lifecycle-configuration --bucket {{example-snow-bucket}} \\
@@ -60,3 +66,5 @@ aws s3control put-bucket-lifecycle-configuration --bucket {{example-snow-bucket}
     --endpoint-url https://{{s3ctrlapi-endpoint-ip}} --profile {{your-profile}}
 ```
 For more information about this command, see [put-bucket-lifecycle-configuration](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3control/put-bucket-lifecycle-configuration.html) in the AWS CLI Command Reference.
+
+------

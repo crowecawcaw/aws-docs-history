@@ -8,15 +8,23 @@ Use the `list-regional-buckets` or `list-buckets` to list Amazon S3 compatible s
 
 **Example of retrieving a list of buckets or regional buckets with AWS CLI**  
 
+------
+#### [ s3api syntax ]
+
 ```bash,sh,zsh
  aws s3api list-buckets --endpoint-url https://{{s3api-endpoint-ip}} --profile {{your-profile}}
 ```
 For more information about the `list-buckets` command, see [list-buckets](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3api/list-buckets.html) in the AWS CLI Command Reference
 
+------
+#### [ s3control syntax ]
+
 ```bash,sh,zsh
 aws s3control list-regional-buckets --account-id {{123456789012}} --endpoint-url https://{{s3ctrlapi-endpoint-ip}} --profile {{your-profile}}s
 ```
 For more information about the `list-regional-buckets` command, see [list-regional-buckets](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/s3control/list-regional-buckets.html) in the AWS CLI Command Reference.
+
+------
 
 The following SDK for Java example gets a list of buckets on Snowball Edge devices. For more information, see [ListBuckets](https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBuckets.html) in the Amazon Simple Storage Service API Reference.
 

@@ -173,7 +173,10 @@ Creating an export job requires the following role policy.
 
 In some cases, the Amazon S3 buckets that you use with Snowball Edge have bucket policies in place that require listing the role session name of the assumed role. In these cases, you need to specify a principal in those policies that identifies `AWSImportExport-Validation`. The following Amazon S3 bucket policy example demonstrates how to do so. 
 
-**Example**    
+**Example**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -194,6 +197,8 @@ In some cases, the Amazon S3 buckets that you use with Snowball Edge have bucket
 	}
 }
 ```
+
+------
 In this policy example, we deny access to all principals except the one named in the `NotPrincipal` element. For more information on how to use `NotPrincipal`, see [NotPrincipal](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html#NotPrincipal) in the *IAM User Guide*.
 
 **Note**  
