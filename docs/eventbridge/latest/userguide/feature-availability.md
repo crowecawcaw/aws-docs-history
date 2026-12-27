@@ -49,7 +49,7 @@ The table covers these features:
 | Europe (Milan) | Yes | No | Yes | Yes | Yes | Yes | Yes | No | Public: Yes<br />Private: No | 
 | Europe (Spain) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | No | Public: Yes<br />Private: No | 
 | Europe (Ireland) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Public: Yes<br />Private: Yes | 
-| Europe (London) | Yes | No | Yes | Yes | Yes | Yes | Yes | Yes | Public: Yes<br />Private: Yes | 
+| Europe (London) | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Yes | Public: Yes<br />Private: Yes | 
 | Europe (Paris) | Yes | No | Yes | Yes | Yes | Yes | Yes | Yes | Public: Yes<br />Private: Yes | 
 | Israel (Tel Aviv) | Yes | No | Yes | No | No | Yes | No | No | No | 
 | Middle East (UAE) | Yes | No | Yes | Yes | Yes | Yes | Yes | No | Public: Yes<br />Private: No | 
