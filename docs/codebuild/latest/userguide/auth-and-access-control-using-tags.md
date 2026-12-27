@@ -8,7 +8,10 @@ Conditions in IAM policy statements are part of the syntax that you can use to s
 When using the reserved capacity feature, data cached on fleet instances, including source files, Docker layers, and cached directories specified in the buildspec, can be accessible to other projects within the same account. This is by design and allows projects within the same account to share fleet instances.
 
 **Example 1: Limit CodeBuild project actions based on resource tags**  
- The following example denies all `BatchGetProjects` actions on projects tagged with the key `Environment` with the key value of `Production`. A user's administrator must attach this IAM policy in addition to the managed user policy to unauthorized users. The `aws:ResourceTag` condition key is used to control access to resources based on their tags.     
+ The following example denies all `BatchGetProjects` actions on projects tagged with the key `Environment` with the key value of `Production`. A user's administrator must attach this IAM policy in addition to the managed user policy to unauthorized users. The `aws:ResourceTag` condition key is used to control access to resources based on their tags.   
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -31,8 +34,13 @@ When using the reserved capacity feature, data cached on fleet instances, includ
 }
 ```
 
+------
+
 **Example 2: Limit CodeBuild project actions based on request tags**  
-The following policy denies users permission to the `CreateProject` action if the request contains a tag with the key `Environment` and the key value `Production`. In addition, the policy prevents these unauthorized users from modifying projects by using the `aws:TagKeys` condition key to not allow `UpdateProject` if the request contains a tag with the key `Environment`. An administrator must attach this IAM policy in addition to the managed user policy to users who are not authorized to perform these actions. The `aws:RequestTag` condition key is used to control which tags can be passed in an IAM request    
+The following policy denies users permission to the `CreateProject` action if the request contains a tag with the key `Environment` and the key value `Production`. In addition, the policy prevents these unauthorized users from modifying projects by using the `aws:TagKeys` condition key to not allow `UpdateProject` if the request contains a tag with the key `Environment`. An administrator must attach this IAM policy in addition to the managed user policy to users who are not authorized to perform these actions. The `aws:RequestTag` condition key is used to control which tags can be passed in an IAM request  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -67,9 +75,14 @@ The following policy denies users permission to the `CreateProject` action if th
 }
 ```
 
+------
+
 **Example 3: Deny or allow actions on report groups based on resource tags**  
 You can create a policy that allows or denies actions on CodeBuild resources (projects and report groups) based on the AWS tags associated with those resources, and then apply those policies to the IAM groups you configure for managing users. For example, you can create a policy that denies all CodeBuild actions on any report group with the AWS tag key `Status` and the key value of `Secret`, and then apply that policy to the IAM group you created for general developers ({{Developers}}). You then need to make sure that the developers working on those tagged report groups are not members of that general {{Developers}} group, but belong instead to a different IAM group that does not have the restrictive policy applied (`SecretDevelopers`).  
-The following example denies all CodeBuild actions on report groups tagged with the key `Status` and the key value of `Secret`:    
+The following example denies all CodeBuild actions on report groups tagged with the key `Status` and the key value of `Secret`:  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -97,8 +110,13 @@ The following example denies all CodeBuild actions on report groups tagged with 
 }
 ```
 
+------
+
 **Example 4: Limit CodeBuild actions to AWSCodeBuildDeveloperAccess based on resource tags**  
-You can create policies that allow CodeBuild actions on all report groups and projects that are not tagged with specific tags. For example, the following policy allows the equivalent of [AWSCodeBuildDeveloperAccess](auth-and-access-control-iam-identity-based-access-control.md#developer-access-policy) permissions for all report groups and projects except those tagged with the specified tags:    
+You can create policies that allow CodeBuild actions on all report groups and projects that are not tagged with specific tags. For example, the following policy allows the equivalent of [AWSCodeBuildDeveloperAccess](auth-and-access-control-iam-identity-based-access-control.md#developer-access-policy) permissions for all report groups and projects except those tagged with the specified tags:  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -137,3 +155,5 @@ You can create policies that allow CodeBuild actions on all report groups and pr
    ]
 }
 ```
+
+------

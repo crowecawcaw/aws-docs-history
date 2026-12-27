@@ -57,7 +57,10 @@ Custom images would require most updated SSM agent for this feature to work as e
   You can have the CodeBuild console automatically attach this policy to your service role when you start the build. Alternatively, you can attach this policy to your service role manually.
 + If you have **Auditing and logging session activity** enabled in Systems Manager preferences, the CodeBuild service role must also have additional permissions. The permissions are different, depending on where the logs are stored.  
 CloudWatch Logs  
-If using CloudWatch Logs to store your logs, add the following permission to the CodeBuild service role:    
+If using CloudWatch Logs to store your logs, add the following permission to the CodeBuild service role:  
+
+  ------
+  #### [ JSON ]  
 ****  
 
   ```json
@@ -79,9 +82,14 @@ If using CloudWatch Logs to store your logs, add the following permission to the
           }
       ]
   }
-  ```  
+  ```
+
+  ------  
 Amazon S3  
-If using Amazon S3 to store your logs, add the following permission to the CodeBuild service role:    
+If using Amazon S3 to store your logs, add the following permission to the CodeBuild service role:  
+
+  ------
+  #### [ JSON ]  
 ****  
 
   ```json
@@ -102,6 +110,8 @@ If using Amazon S3 to store your logs, add the following permission to the CodeB
     ]
   }
   ```
+
+  ------
 
   For more information, see [Auditing and logging session activity](https://docs.aws.amazon.com/systems-manager/latest/userguide/session-manager-logging-auditing.html) in the *AWS Systems Manager User Guide*.
 
