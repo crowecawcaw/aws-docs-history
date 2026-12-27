@@ -39,7 +39,10 @@ The `AWSHealthFullAccess` policy grants an entity full access to the following:
 + View information about accounts that are part of your AWS organization
 + View the organizational units (OU) of the management account
 
-**Example : AWSHealthFullAccess**    
+**Example : AWSHealthFullAccess**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -83,6 +86,8 @@ The `AWSHealthFullAccess` policy grants an entity full access to the following:
     ]
 }
 ```
+
+------
 
 **Note**  
 You can also use the `Health_OrganizationsServiceRolePolicy` AWS managed policy, so that AWS Health can view events for other accounts in your organization. For more information, see [Using service-linked roles for AWS Health](using-service-linked-roles.md).
@@ -162,7 +167,10 @@ You can set the `Action` element of an IAM policy to `health:Describe*`. This al
 
 This policy statement grants access to AWS Health Dashboard and any of the `Describe*` AWS Health API operations. For example, an IAM user with this policy can access the AWS Health Dashboard in the AWS Management Console and call the AWS Health `DescribeEvents` API operation.
 
-**Example : Describe access**    
+**Example : Describe access**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -179,12 +187,17 @@ This policy statement grants access to AWS Health Dashboard and any of the `Desc
 }
 ```
 
+------
+
 #### Deny access
 <a name="deny-access-example"></a>
 
 This policy statement denies access to AWS Health Dashboard and the AWS Health API. An IAM user with this policy can't view the AWS Health Dashboard in the AWS Management Console and can't call any of the AWS Health API operations.
 
-**Example : Deny access**    
+**Example : Deny access**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -200,6 +213,8 @@ This policy statement denies access to AWS Health Dashboard and the AWS Health A
   }]
 }
 ```
+
+------
 
 ### Organizational view
 <a name="organizational-view"></a>
@@ -225,7 +240,10 @@ You must use credentials from the management account for an organization to acce
 
 This policy statement grants access to all AWS Health and AWS Organizations actions that you need for the organizational view feature.
 
-**Example : Allow AWS Health organizational view access**    
+**Example : Allow AWS Health organizational view access**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -265,12 +283,17 @@ This policy statement grants access to all AWS Health and AWS Organizations acti
 }
 ```
 
+------
+
 #### Deny access to AWS Health organizational view
 <a name="deny-organizational-api-access"></a>
 
 This policy statement denies access to the AWS Organizations actions but allows access to the AWS Health actions for an individual account. 
 
-**Example : Deny AWS Health organizational view access**    
+**Example : Deny AWS Health organizational view access**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -316,6 +339,8 @@ This policy statement denies access to the AWS Organizations actions but allows 
 }
 ```
 
+------
+
 **Note**  
 If the user or group that you want to give permissions to already has an IAM policy, you can add the AWS Health-specific policy statement to that policy.
 
@@ -336,7 +361,10 @@ The [ DescribeAffectedEntitiesForOrganization](https://docs.aws.amazon.com/healt
 For more information, see [Actions, resources, and condition keys for AWS Health APIs and Notifications](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awshealthapisandnotifications.html) in the *Service Authorization Reference*.
 
 **Example : Action-based condition**  
-This policy statement grants access to AWS Health Dashboard and the AWS Health `Describe*` API operations, but denies access to any AWS Health events that relate to Amazon EC2.    
+This policy statement grants access to AWS Health Dashboard and the AWS Health `Describe*` API operations, but denies access to any AWS Health events that relate to Amazon EC2.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -365,8 +393,13 @@ This policy statement grants access to AWS Health Dashboard and the AWS Health `
 }
 ```
 
+------
+
 **Example : Resource-based condition**  
-The following policy has the same effect, but uses the `Resource` element instead.    
+The following policy has the same effect, but uses the `Resource` element instead.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -391,8 +424,13 @@ The following policy has the same effect, but uses the `Resource` element instea
 }
 ```
 
+------
+
 **Example : eventTypeCode condition**  
-This policy statement grants access to AWS Health Dashboard and the AWS Health `Describe*` API operations, but denies access to any AWS Health events with the `eventTypeCode` that matches `AWS_EC2_*`.    
+This policy statement grants access to AWS Health Dashboard and the AWS Health `Describe*` API operations, but denies access to any AWS Health events with the `eventTypeCode` that matches `AWS_EC2_*`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -420,6 +458,8 @@ This policy statement grants access to AWS Health Dashboard and the AWS Health `
     ]
 }
 ```
+
+------
 
 **Important**  
 If you call the [DescribeAffectedEntities](https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeAffectedEntities.html) and [DescribeEventDetails](https://docs.aws.amazon.com/health/latest/APIReference/API_DescribeEventDetails.html) operations and don't have permission to access the AWS Health event, the `AccessDeniedException` error appears. For more information, see [Troubleshooting AWS Health identity and access](security_iam_troubleshoot.md).
