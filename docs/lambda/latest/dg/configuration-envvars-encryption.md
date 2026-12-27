@@ -73,7 +73,10 @@ You can get these permissions from your AWS account or from a key's resource-bas
 
 Users without `Decrypt` permissions can still manage functions, but they can't view environment variables or manage them in the Lambda console. To prevent a user from viewing environment variables, add a statement to the user's permissions that denies access to the default key, a customer managed key, or all keys.
 
-**Example IAM policy – Deny access by key ARN**    
+**Example IAM policy – Deny access by key ARN**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -91,5 +94,7 @@ Users without `Decrypt` permissions can still manage functions, but they can't v
     ]
 }
 ```
+
+------
 
 For details on managing key permissions, see [Key policies in AWS KMS](https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html) in the *AWS Key Management Service Developer Guide*.

@@ -51,7 +51,10 @@ aws iam create-role \
 
 You can also define the trust policy for the role using a separate JSON file. In the following example, `trust-policy.json` is a file in the current directory.
 
-**Example trust-policy.json**    
+**Example trust-policy.json**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -68,6 +71,8 @@ You can also define the trust policy for the role using a separate JSON file. In
   ]
 }
 ```
+
+------
 
 ```
 aws iam create-role \

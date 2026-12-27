@@ -32,7 +32,10 @@ To use `lambda:SourceFunctionArn` in your policy, include it as a condition with
 
 For example, suppose your Lambda function code makes an `s3:PutObject` call that targets a specific Amazon S3 bucket. You might want to allow only one specific Lambda function to have `s3:PutObject` access that bucket. In this case, your function's execution role should have a policy attached that looks like this:
 
-**Example policy granting a specific Event Function access to an Amazon S3 resource**    
+**Example policy granting a specific Event Function access to an Amazon S3 resource**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -54,6 +57,8 @@ For example, suppose your Lambda function code makes an `s3:PutObject` call that
 }
 ```
 
+------
+
 This policy allows only `s3:PutObject` access if the source is the Lambda function with ARN `arn:aws:lambda:us-east-1:123456789012:function:source_lambda`. This policy doesn't allow `s3:PutObject` access to any other calling identity. This is true even if a different function or entity makes an `s3:PutObject` call with the same execution role.
 
 **Note**  
@@ -61,7 +66,10 @@ The `lambda:SourceFunctionARN` condition key doesn't support Lambda function ver
 
 You can also use `lambda:SourceFunctionArn` in SCPs. For example, suppose you want to restrict access to your bucket to either a single Lambda function's code or to calls from a specific Amazon Virtual Private Cloud (VPC). The following SCP illustrates this.
 
-**Example policy denying access to Amazon S3 under specific conditions**    
+**Example policy denying access to Amazon S3 under specific conditions**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -97,5 +105,7 @@ You can also use `lambda:SourceFunctionArn` in SCPs. For example, suppose you wa
     ]
 }
 ```
+
+------
 
 This policy denies all S3 actions unless they come from a specific Lambda function with ARN `arn:aws:lambda:*:123456789012:function:source_lambda`, or unless they come from the specified VPC. The `StringNotEqualsIfExists` operator tells IAM to process this condition only if the `aws:SourceVpc` key is present in the request. Similarly, IAM considers the `ArnNotEqualsIfExists` operator only if the `lambda:SourceFunctionArn` exists.

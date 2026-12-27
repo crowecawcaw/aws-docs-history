@@ -185,7 +185,10 @@ In the following example, your [Amazon ECR repository permissions policy](https:
 + **CrossAccountPermission** – Allows account 123456789012 to create and update Lambda functions that use images from this ECR repository.
 + **LambdaECRImageCrossAccountRetrievalPolicy** – Lambda eventually sets a function's state to inactive if it is not invoked for an extended period. This statement is required so that Lambda can retrieve the container image for optimization and caching on behalf of the function owned by 123456789012. 
 
-**Example — Add cross-account permission to your repository**    
+**Example — Add cross-account permission to your repository**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -224,6 +227,8 @@ In the following example, your [Amazon ECR repository permissions policy](https:
   ]
 }
 ```
+
+------
 
 To give access to multiple accounts, you add the account IDs to the Principal list in the `CrossAccountPermission` policy and to the Condition evaluation list in the `LambdaECRImageCrossAccountRetrievalPolicy`.
 

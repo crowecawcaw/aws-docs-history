@@ -30,7 +30,10 @@ When you use a customer managed key to encrypt a .zip deployment package, Lambda
 
 The following example key policy allows all Lambda functions in account 111122223333 to call the required AWS KMS operations for the specified customer managed key:
 
-**Example AWS KMS key policy**    
+**Example AWS KMS key policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -56,6 +59,8 @@ The following example key policy allows all Lambda functions in account 11112222
     ]
 }
 ```
+
+------
 
 For more information about [troubleshooting key access](https://docs.aws.amazon.com/kms/latest/developerguide/policy-evaluation.html#example-no-iam), see the *AWS Key Management Service Developer Guide*.
 

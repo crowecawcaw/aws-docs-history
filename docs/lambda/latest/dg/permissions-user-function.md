@@ -9,7 +9,10 @@ For a function defined as a container image, the user permission to access the i
 
 The following shows an example of a permissions policy with limited scope. It allows a user to create and manage Lambda functions named with a designated prefix (`intern-`), and configured with a designated execution role.
 
-**Example Function development policy**    
+**Example Function development policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -81,6 +84,8 @@ The following shows an example of a permissions policy with limited scope. It al
     ]
 }
 ```
+
+------
 
 The permissions in the policy are organized into statements based on the [resources and conditions](lambda-api-permissions-ref.md) that they support.
 + `ReadOnlyPermissions` – The Lambda console uses these permissions when you browse and view functions. They don't support resource patterns or conditions.

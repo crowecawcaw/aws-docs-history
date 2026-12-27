@@ -31,7 +31,10 @@ If the principal making the request is in a different account, then the principa
 
 The following resource-based policy allows the `example` role in AWS account `444455556666` to invoke the function URL associated with function `my-function`. The [lambda:InvokedViaFunctionUrl](https://docs.aws.amazon.com/lambda/latest/api/API_AddPermission.html#lambda-AddPermission-request-InvokedViaFunctionUrl) context key restricts the `lambda:InvokeFunction` action to function URL calls. This means that the principal must use the function URL to invoke the function. If you don't include `lambda:InvokedViaFunctionUrl`, the principal can invoke your function through other invocation methods, in addition to the function URL.
 
-**Example — Cross-account resource-based policy**    
+**Example — Cross-account resource-based policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -67,6 +70,8 @@ The following resource-based policy allows the `example` role in AWS account `44
   ]
 }
 ```
+
+------
 
 You can create this resource-based policy through the console using the following steps:
 
@@ -125,7 +130,10 @@ Note the following about this policy:
 + The `lambda:FunctionUrlAuthType` condition key value is `NONE`. This means that the policy statement allows access only when your function URL's auth type is also `NONE`.
 + The `lambda:InvokedViaFunctionUrl` condition ensures that the function can only be invoked through the function URL and not through other invocation methods.
 
-**Example — Default resource-based policy for NONE auth type**    
+**Example — Default resource-based policy for NONE auth type**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -159,6 +167,8 @@ Note the following about this policy:
   ]
 }
 ```
+
+------
 
 **Create the resource-based policy using the AWS CLI**  
 Unless you use the console or AWS SAM to create a function URL with auth type `NONE`, you must add the resource-based policy yourself. Use the following commands to create statements for the `lambda:InvokeFunctionUrl` and `lambda:InvokeFunction` permissions. Each statement must be added in a separate command.
@@ -199,7 +209,10 @@ In addition to function URL invocation permissions, you can also control access 
 
 To allow or deny function URL access to other AWS entities, include these actions in IAM policies. For example, the following policy grants the `example` role in AWS account `444455556666` permissions to update the function URL for function **my-function** in account `123456789012`.
 
-**Example cross-account function URL policy**    
+**Example cross-account function URL policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -218,6 +231,8 @@ To allow or deny function URL access to other AWS entities, include these action
 }
 ```
 
+------
+
 ### Condition keys
 <a name="urls-condition-keys"></a>
 
@@ -227,7 +242,10 @@ For fine-grained access control over your function URLs, use condition context k
 
 You can use these context keys in policies associated with your Event Function. For example, you might want to restrict who can make configuration changes to your function URLs. To deny all `UpdateFunctionUrlConfig` requests to any function with URL auth type `NONE`, you can define the following policy:
 
-**Example function URL policy with explicit deny**    
+**Example function URL policy with explicit deny**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -251,9 +269,14 @@ You can use these context keys in policies associated with your Event Function. 
 }
 ```
 
+------
+
 To grant the `example` role in AWS account `444455556666` permissions to make `CreateFunctionUrlConfig` and `UpdateFunctionUrlConfig` requests on functions with URL auth type `AWS_IAM`, you can define the following policy:
 
-**Example function URL policy with explicit allow**    
+**Example function URL policy with explicit allow**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -280,9 +303,14 @@ To grant the `example` role in AWS account `444455556666` permissions to make `C
 }
 ```
 
+------
+
 You can also use this condition key in a [service control policy](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html) (SCP). Use SCPs to manage permissions across an entire organization in AWS Organizations. For example, to deny users from creating or updating function URLs that use anything other than the `AWS_IAM` auth type, use the following service control policy:
 
-**Example function URL SCP with explicit deny**    
+**Example function URL SCP with explicit deny**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -305,3 +333,5 @@ You can also use this condition key in a [service control policy](https://docs.a
     ]
 }
 ```
+
+------

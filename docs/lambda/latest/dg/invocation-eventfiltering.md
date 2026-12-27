@@ -317,7 +317,10 @@ You can use AWS CloudTrail to track AWS KMS requests that Lambda makes on your b
 
 We also recommend using the [`kms:ViaService`](https://docs.aws.amazon.com/kms/latest/developerguide/conditions-kms.html#conditions-kms-via-service) condition key to limit the use of the KMS key to requests from Lambda only. The value of this key is the regional Lambda service principal (`lambda.{{AWS_region}}.amazonaws.com`). The following is a sample key policy that grants all the relevant permissions:
 
-**Example AWS KMS key policy**    
+**Example AWS KMS key policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -377,6 +380,8 @@ We also recommend using the [`kms:ViaService`](https://docs.aws.amazon.com/kms/l
     ]
 }
 ```
+
+------
 
 To use your own KMS key to encrypt filter criteria, you can also use the following [CreateEventSourceMapping](https://docs.aws.amazon.com/lambda/latest/api/API_CreateEventSourceMapping.html) AWS CLI command. Specify the KMS key ARN with the `--kms-key-arn` flag.
 

@@ -56,6 +56,9 @@ You can monitor a given function's concurrency usage using the `ConcurrentExecut
 
 **Example Amazon MQ record events**  
 
+------
+#### [ ActiveMQ ]
+
 ```json
 {
    "eventSource": "aws:mq",
@@ -111,6 +114,9 @@ You can monitor a given function's concurrency usage using the `ConcurrentExecut
 }
 ```
 
+------
+#### [ RabbitMQ ]
+
 ```json
 {
   "eventSource": "aws:rmq",
@@ -164,4 +170,6 @@ You can monitor a given function's concurrency usage using the `ConcurrentExecut
   }
 }
 ```
+
+------
 In the RabbitMQ example, `pizzaQueue` is the name of the RabbitMQ queue, and `/` is the name of the virtual host. When receiving messages, the event source lists messages under `pizzaQueue::/`.

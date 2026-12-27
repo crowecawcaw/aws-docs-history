@@ -145,7 +145,10 @@ Amazon API Gateway gets permission to invoke your function from the function's [
 
 When you add an API to your function by using the Lambda console, using the API Gateway console, or in an AWS SAM template, the function's resource-based policy is updated automatically. The following is an example function policy.
 
-**Example function policy**    
+**Example function policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -173,6 +176,8 @@ When you add an API to your function by using the Lambda console, using the API 
   ]
 }
 ```
+
+------
 
 You can manage function policy permissions manually with the following API operations:
 + [AddPermission](https://docs.aws.amazon.com/lambda/latest/api/API_AddPermission.html)

@@ -27,7 +27,10 @@ To restrict permissions by resource, specify the resource by ARN.
 
 For example, the following policy allows a user in AWS account `123456789012` to invoke a function named `my-function` in the US West (Oregon) AWS Region.
 
-**Example invoke function policy**    
+**Example invoke function policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -46,6 +49,8 @@ For example, the following policy allows a user in AWS account `123456789012` to
 }
 ```
 
+------
+
 This is a special case where the action identifier (`lambda:InvokeFunction`) differs from the API operation ([Invoke](https://docs.aws.amazon.com/lambda/latest/api/API_Invoke.html)). For other actions, the action identifier is the operation name prefixed by `lambda:`.
 
 **Topics**
@@ -61,7 +66,10 @@ Conditions are an optional policy element that applies additional logic to deter
 
 For example, the `lambda:Principal` condition lets you restrict the service or account that a user can grant invocation access to on a function's [resource-based policy](access-control-resource-based.md). The following policy lets a user grant permission to Amazon Simple Notification Service (Amazon SNS) topics to invoke a function named `test`.
 
-**Example manage function policy permissions**    
+**Example manage function policy permissions**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -86,6 +94,8 @@ For example, the `lambda:Principal` condition lets you restrict the service or a
 }
 ```
 
+------
+
 The condition requires that the principal is Amazon SNS and not another service or account. The resource pattern requires that the function name is `test` and includes a version number or alias. For example, `test:v1`.
 
 For more information on resources and conditions for Lambda and other AWS services, see [Actions, resources, and condition keys for AWS services](https://docs.aws.amazon.com/service-authorization/latest/reference/reference_policies_actions-resources-contextkeys.html) in the *Service Authorization Reference*.
@@ -102,7 +112,10 @@ Whether you are allowing or denying an action on your function, you must use the
 **Note**  
 You can't use a wildcard character (\*) to match the account ID. For more information on accepted syntax, see [IAM JSON policy reference](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies.html) in the *IAM User Guide*.
 
-**Example allowing invocation of an unqualified ARN**    
+**Example allowing invocation of an unqualified ARN**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -118,9 +131,14 @@ You can't use a wildcard character (\*) to match the account ID. For more inform
 }
 ```
 
+------
+
 If your policy references a specific qualified ARN, Lambda accepts requests that reference that ARN but denies requests that reference the unqualified ARN or a different qualified ARN, for example, `myFunction:2`.
 
-**Example allowing invocation of a specific qualified ARN**    
+**Example allowing invocation of a specific qualified ARN**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -136,9 +154,14 @@ If your policy references a specific qualified ARN, Lambda accepts requests that
 }
 ```
 
+------
+
 If your policy references any qualified ARN using `:*`, Lambda accepts any qualified ARN but denies requests that reference the unqualified ARN.
 
-**Example allowing invocation of any qualified ARN**    
+**Example allowing invocation of any qualified ARN**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -154,9 +177,14 @@ If your policy references any qualified ARN using `:*`, Lambda accepts any quali
 }
 ```
 
+------
+
 If your policy references any ARN using `*`, Lambda accepts any qualified or unqualified ARN.
 
-**Example allowing invocation of any qualified or unqualified ARN**    
+**Example allowing invocation of any qualified or unqualified ARN**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -171,6 +199,8 @@ If your policy references any ARN using `*`, Lambda accepts any qualified or unq
     ]
 }
 ```
+
+------
 
 ## Referencing durable executions in the Resource section of policies
 <a name="durable-execution-resources"></a>

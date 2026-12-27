@@ -27,7 +27,10 @@ When using ABAC with Lambda, it's a best practice to require that all functions 
 
 [Create an IAM policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create-console.html#access_policies_create-json-editor) similar to the following example. This policy uses the [aws:RequestTag/tag-key](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag), [aws:ResourceTag/tag-key](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag), and [aws:TagKeys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys) condition keys to require that new functions and the IAM principal creating the functions both have the `project` tag. The `ForAllValues` modifier ensures that `project` is the only allowed tag. If you don't include the `ForAllValues` modifier, users can add other tags to the function as long as they also pass `project`.
 
-**Example – Require tags on new functions**    
+**Example – Require tags on new functions**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -53,12 +56,17 @@ When using ABAC with Lambda, it's a best practice to require that all functions 
   }
 ```
 
+------
+
 ## Step 2: Allow actions based on tags attached to an Event Function and IAM principal
 <a name="restrict-actions-function-tags"></a>
 
 Create a second IAM policy using the [aws:ResourceTag/tag-key](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag) condition key to require the principal's tag to match the tag that's attached to the function. The following example policy allows principals with the `project` tag to invoke functions with the `project` tag. If a function has any other tags, the action is denied.
 
-**Example – Require matching tags on function and IAM principal**    
+**Example – Require matching tags on function and IAM principal**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -82,12 +90,17 @@ Create a second IAM policy using the [aws:ResourceTag/tag-key](https://docs.aws.
   }
 ```
 
+------
+
 ## Step 3: Grant list permissions
 <a name="abac-list-permissions"></a>
 
 Create a policy that allows the principal to list Lambda functions and IAM roles. This allows the principal to see all Lambda functions and IAM roles on the console and when calling the API actions.
 
-**Example – Grant Lambda and IAM list permissions**    
+**Example – Grant Lambda and IAM list permissions**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -108,6 +121,8 @@ Create a policy that allows the principal to list Lambda functions and IAM roles
   }
 ```
 
+------
+
 ## Step 4: Grant IAM permissions
 <a name="abac-iam-permissions"></a>
 
@@ -116,7 +131,10 @@ Create a policy that allows **iam:PassRole**. This permission is required when y
 **Note**  
 Do not use the `ResourceTag` condition key in a policy with the `iam:PassRole` action. You cannot use the tag on an IAM role to control access to who can pass that role. For more information about permissions required to pass a role to a service, see [Granting a user permissions to pass a role to an AWS service](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html).
 
-**Example – Grant permission to pass the execution role**    
+**Example – Grant permission to pass the execution role**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -134,6 +152,8 @@ Do not use the `ResourceTag` condition key in a policy with the `iam:PassRole` a
     ]
   }
 ```
+
+------
 
 ## Step 5: Create the IAM role
 <a name="abac-create-role"></a>
