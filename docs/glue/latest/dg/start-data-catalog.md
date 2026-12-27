@@ -58,9 +58,15 @@
 ****  
  The following are examples of how you can use the CLI, Boto3, or DDL to define a table based on the same flights\_data.csv file from the S3 bucket that you used in the tutorial.   
 
+  ------
+  #### [ CLI ]
+
   ```
   aws glue create-database --database-input "{\"Name\":\"clidb\"}"                                              
   ```
+
+  ------
+  #### [ Boto3 ]
 
   ```
   glueClient = boto3.client('glue')
@@ -71,6 +77,8 @@
       }
   )
   ```
+
+  ------
 
  For more information about the Database API data types, structure, and operations, see [Database API](https://docs.aws.amazon.com/glue/latest/dg/aws-glue-api-catalog-databases.html). 
 
@@ -141,6 +149,9 @@ You can also explore the settings and permissions for your Data Catalog. See [Wo
  The following are examples of how you can use the CLI, Boto3, or DDL to define a table based on the same flights\_data.csv file from the S3 bucket that you used in the tutorial.   
  See the documentation on how to structure an AWS CLI command. The CLI example contains the JSON syntax for the 'aws glue create-table --table-input' value.   
 
+  ------
+  #### [ CLI ]
+
   ```
   {
           "Name": "flights_data_cli",
@@ -186,6 +197,9 @@ You can also explore the settings and permissions for your Data Catalog. See [Wo
           }
       }
   ```
+
+  ------
+  #### [ Boto3 ]
 
   ```
   import boto3
@@ -235,6 +249,9 @@ You can also explore the settings and permissions for your Data Catalog. See [Wo
   )
   ```
 
+  ------
+  #### [ DDL ]
+
   ```
   CREATE EXTERNAL TABLE `sampledb`.`flights_data` (
     `year` bigint, 
@@ -257,3 +274,5 @@ You can also explore the settings and permissions for your Data Catalog. See [Wo
     'skip.header.line.count'='1', 
     'typeOfData'='file')
   ```
+
+  ------

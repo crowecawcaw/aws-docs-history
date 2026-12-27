@@ -4,7 +4,10 @@
 
 **IAM role**  
 The crawler assumes this role. It must have permissions similar to the AWS managed policy `AWSGlueServiceRole`. For Amazon S3 and DynamoDB sources, it must also have permissions to access the data store. If the crawler reads Amazon S3 data encrypted with AWS Key Management Service (AWS KMS), then the role must have decrypt permissions on the AWS KMS key.   
-For an Amazon S3 data store, additional permissions attached to the role would be similar to the following:     
+For an Amazon S3 data store, additional permissions attached to the role would be similar to the following:   
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -24,7 +27,12 @@ For an Amazon S3 data store, additional permissions attached to the role would b
   ]
 }
 ```
-For an Amazon DynamoDB data store, additional permissions attached to the role would be similar to the following:     
+
+------
+For an Amazon DynamoDB data store, additional permissions attached to the role would be similar to the following:   
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -44,13 +52,18 @@ For an Amazon DynamoDB data store, additional permissions attached to the role w
   ]
 }
 ```
+
+------
  In order to add your own JDBC driver, additional permissions need to be added.   
 +  Grant permissions for the following job actions: `CreateJob`, `DeleteJob`, `GetJob`, `GetJobRun`, `StartJobRun`. 
 +  Grant permissions for Amazon S3 actions: `s3:DeleteObjects`, `s3:GetObject`, `s3:ListBucket`, `s3:PutObject`. 
 **Note**  
 The `s3:ListBucket` is not needed if the Amazon S3 bucket policy is disabled.
 +  Grant service principal access to bucket/folder in the Amazon S3 policy. 
- Example Amazon S3 policy:     
+ Example Amazon S3 policy:   
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -74,6 +87,8 @@ The `s3:ListBucket` is not needed if the Amazon S3 bucket policy is disabled.
     ]
 }
 ```
+
+------
  AWS Glue creates the following folders (`_crawler` and `_glue_job_crawler` at the same level as the JDBC driver in your Amazon S3 bucket. For example, if the driver path is `<s3-path/driver_folder/driver.jar>`, then the following folders will be created if they do not already exist:   
 +  <s3-path/driver\_folder/\_crawler> 
 +  <s3-path/driver\_folder/\_glue\_job\_crawler> 

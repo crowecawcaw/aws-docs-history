@@ -40,6 +40,9 @@ Ensure that one of the policies in this role grants permissions to your Amazon S
 If you plan to access Amazon S3 sources and targets that are encrypted with SSE-KMS, attach a policy that allows AWS Glue crawlers, jobs, and development endpoints to decrypt the data. For more information, see [Protecting Data Using Server-Side Encryption with AWS KMS-Managed Keys (SSE-KMS)](https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingKMSEncryption.html).   
 The following is an example.  
 
+   ------
+   #### [ JSON ]
+
 ****  
 
    ```json
@@ -59,10 +62,15 @@ The following is an example.
    }
    ```
 
+   ------
+
 1.  Name your role and add a description (optional), then review the trust policy and permissions. For **Role name**, enter a name for your role; for example, `AWSGlueServiceRoleDefault`. Create the role with the name prefixed with the string `AWSGlueServiceRole` to allow the role to be passed from console users to the service. AWS Glue provided policies expect IAM service roles to begin with `AWSGlueServiceRole`. Otherwise, you must add a policy to allow your users the `iam:PassRole` permission for IAM roles to match your naming convention. Choose **Create Role**.
 **Note**  
 When you create a notebook with a role, that role is then passed to interactive sessions so that the same role can be used in both places. As such, the `iam:PassRole` permission needs to be part of the role's policy.   
 Create a new policy for your role using the following example. Replace the account number with your own and the role name.   
+
+   ------
+   #### [ JSON ]
 
 ****  
 
@@ -78,5 +86,7 @@ Create a new policy for your role using the following example. Replace the accou
      ]
    }
    ```
+
+   ------
 
 1.  Add tags to your role (optional). Tags are key-value pairs that you can add to AWS resources to help identify, organize, or search for resources. Then, choose **Create role**. 

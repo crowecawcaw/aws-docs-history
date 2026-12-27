@@ -25,12 +25,18 @@
 ****  
   
 
+------
+#### [ Scala ]
+
 ```
 val sampleBatchFunction = (batchDF: DataFrame, batchId: Long) => {//Optional but you can replace your own forEachBatch function here}
 val jsonString: String = s"""{"pollingTimeInMs": "10000", "windowSize": "5 seconds"}"""
 val dynFrame = glueContext.getSampleStreamingDynamicFrame(YOUR_STREAMING_DF, JsonOptions(jsonString), sampleBatchFunction)
 dynFrame.show()
 ```
+
+------
+#### [ Python ]
 
 ```
 def sample_batch_function(batch_df, batch_id):
@@ -41,6 +47,8 @@ options = {
         }
 glue_context.getSampleStreamingDynamicFrame(YOUR_STREAMING_DF, options, sample_batch_function)
 ```
+
+------
 
 **Note**  
  When the sampled `DynFrame` is empty, it could be caused by a few reasons:   

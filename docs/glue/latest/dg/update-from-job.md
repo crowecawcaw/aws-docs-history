@@ -14,6 +14,9 @@ If you want to view the new partitions in the AWS Glue Data Catalog, you can do 
 **Method 1**  
 Pass `enableUpdateCatalog` and `partitionKeys` in an options argument.  
 
+------
+#### [ Python ]
+
 ```
 additionalOptions = {"enableUpdateCatalog": True}
 additionalOptions["partitionKeys"] = ["region", "year", "month", "day"]
@@ -23,6 +26,9 @@ sink = glueContext.write_dynamic_frame_from_catalog(frame=last_transform, databa
                                                     table_name={{<target_table_name>}}, transformation_ctx="write_sink",
                                                     additional_options=additionalOptions)
 ```
+
+------
+#### [ Scala ]
 
 ```
 val options = JsonOptions(Map(
@@ -35,8 +41,13 @@ val sink = glueContext.getCatalogSink(
     additionalOptions = options)sink.writeDynamicFrame(df)
 ```
 
+------
+
 **Method 2**  
 Pass `enableUpdateCatalog` and `partitionKeys` in `getSink()`, and call `setCatalogInfo()` on the `DataSink` object.  
+
+------
+#### [ Python ]
 
 ```
 sink = glueContext.getSink(
@@ -49,6 +60,9 @@ sink.setCatalogInfo(catalogDatabase={{<target_db_name>}}, catalogTableName={{<ta
 sink.writeFrame(last_transform)
 ```
 
+------
+#### [ Scala ]
+
 ```
 val options = JsonOptions(
    Map("path" -> {{<S3_output_path>}}, 
@@ -58,6 +72,8 @@ val sink = glueContext.getSink("s3", options).withFormat("json")
 sink.setCatalogInfo({{<target_db_name>}}, {{<target_table_name>}})
 sink.writeDynamicFrame(df)
 ```
+
+------
 
 Now, you can create new catalog tables, update existing tables with modified schema, and add new table partitions in the Data Catalog using an AWS Glue ETL job itself, without the need to re-run crawlers.
 
