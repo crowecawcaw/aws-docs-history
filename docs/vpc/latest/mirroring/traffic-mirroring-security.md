@@ -11,7 +11,10 @@ The IAM role must be given permission to use specific traffic mirror resources a
 You can also use resource-level permissions to restrict what resources users can use when they invoke APIs.
 
 **Example: CreateTrafficMirrorSession policy**  
-The following IAM policy allows users to use the `CreateTrafficMirrorSession` API, but restricts the action to a specific traffic mirror target (`tmt-12345645678`). To create a traffic mirror session, users must also have permission to use the traffic mirror filter and network interface resources. Therefore, you must include these resources in the IAM policy attached to the role.    
+The following IAM policy allows users to use the `CreateTrafficMirrorSession` API, but restricts the action to a specific traffic mirror target (`tmt-12345645678`). To create a traffic mirror session, users must also have permission to use the traffic mirror filter and network interface resources. Therefore, you must include these resources in the IAM policy attached to the role.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -30,5 +33,7 @@ The following IAM policy allows users to use the `CreateTrafficMirrorSession` AP
      ]
 }
 ```
+
+------
 
 For more information about supported traffic mirror actions, resources, and condition keys, see [Actions, resources, and condition keys for Amazon EC2](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonec2.html) in the *Service Authorization Reference*.
