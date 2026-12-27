@@ -328,7 +328,7 @@ Example responses with new stop\_reason values:
 + **stop\_sequence** – The stop sequence that ended the generation.
 + **stop\_details** (object \| null) – Additional information about why the response stopped. Present when `stop_reason` is `"refusal"`. May be null even on a refusal.
   + **type** (string) – Always `"refusal"` when present.
-  + **category** (string or null) – The content category that triggered the restriction: `"cyber"`, `"bio"`, `"frontier_llm"`, `"reasoning_extraction"`, `"general_harms"`, or `null`. `null` is a valid final value, not a placeholder. The category determines whether the refused request is billed. For details, see [Billing notes](model-cards-anthropic.md#model-cards-anthropic-billing-notes).
+  + **category** (string or null) – The content category that triggered the restriction: `"cyber"`, `"bio"`, `"frontier_llm"`, `"cryptanalysis"`, `"reasoning_extraction"`, `"general_harms"`, or `null`. `null` is a valid final value, not a placeholder. The category determines whether the refused request is billed. For details, see [Billing notes](model-cards-anthropic.md#model-cards-anthropic-billing-notes).
   + **explanation** (string or null) – Human-readable explanation of the restriction. Not guaranteed to be stable across requests — do not parse programmatically.
 **Note**  
 Branch on `stop_reason`, not on `stop_details`. The `stop_details` field is informational and can be null even when `stop_reason` is `"refusal"`. Refusals can also occur mid-stream: the classifier may fire after some content has already been streamed. In streaming mode, the refusal arrives as the final `message_delta` event with `stop_reason: "refusal"`; treat any content streamed before the refusal as incomplete and discard it.

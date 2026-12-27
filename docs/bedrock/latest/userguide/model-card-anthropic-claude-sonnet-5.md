@@ -151,6 +151,11 @@ Amazon Bedrock offers multiple service tiers to match your workload requirements
 | --- | --- | --- | --- | 
 | ![supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-yes.png) Yes | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) No | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) No | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) No | 
 
+## Batch Inference
+<a name="model-card-anthropic-claude-sonnet-5-batch"></a>
+
+Claude Sonnet 5 doesn't support batch inference. Batch inference processes many prompts asynchronously as a single job, reading the prompts from files in Amazon S3 and writing the responses to Amazon S3. For the models that support it, see [Process multiple prompts with batch inference](batch-inference.md).
+
 ## Regional Availability
 <a name="model-card-anthropic-claude-sonnet-5-regional-availability"></a>
 

@@ -19,6 +19,6 @@ The following AWS License Manager APIs are used for Managed Entitlements:
 | CreateGrantVersion | Update grant status (activate/deactivate) | Activate or deactivate a grant | 
 | AcceptGrant | Accept a received grant | Member account accepts license from management account | 
 | RejectGrant | Reject a received grant | Member account declines a license | 
-| DeleteGrant | Permanently delete a grant | Revoke access to a Bedrock model | 
+| DeleteGrant | Permanently delete a grant | Revoke a member account's entitlement to the distributed agreement | 
 | ListReceivedLicenses | List licenses in your account | View all available Bedrock model licenses | 
 | GetLicense | Get details about a license | Check license status and metadata | 

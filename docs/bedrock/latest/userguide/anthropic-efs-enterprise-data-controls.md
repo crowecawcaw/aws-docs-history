@@ -2,6 +2,9 @@
 
 # Enterprise Frontier Safeguards and Enterprise Data Controls for Anthropic models (preview)
 
+**Important**  
+Eligible EFS customers can use Claude Fable 5, Claude Fable 5.1, and Claude Fable 5.2 with ZDR for internal use through at least June 30, 2027. Eligible EFS customers can use Claude Opus 5.6 with ZDR for internal use until its end of life on Amazon Bedrock.
+
 ## Introduction
 <a name="efs-edc-intro"></a>
 
@@ -36,7 +39,7 @@ Before you start:
 ## How it works
 <a name="efs-edc-how-it-works"></a>
 
-EFS and EDC apply to the covered models: Claude Fable, Claude Mythos, and Claude Opus 5.5 and Claude Sonnet 5.5 used through the Cyber Verification Program (CVP). See [Preview availability and limitations](#efs-edc-limitations).
+EFS and EDC apply to the covered models: Claude Fable, Claude Mythos, and Claude Opus 5.6. They also apply to Claude Opus 5.5, Claude Sonnet 5.5, and Claude Sonnet 5.6 when used through the Cyber Verification Program (CVP). See [Preview availability and limitations](#efs-edc-limitations).
 
 Its parts are:
 
@@ -110,9 +113,6 @@ To enroll in the EFS and EDC preview, work with your AWS account representatives
 1. AWS turns on data retention for the accounts or projects you listed, and confirms through your account representatives. For EFS-only accounts, Amazon Bedrock refuses calls to covered models until you save a storage configuration with your own bucket, so finish [Set up EFS and EDC](#efs-edc-setup) before you call a covered model.
 
 1. Go on to [Set up EFS and EDC](#efs-edc-setup).
-
-**Important**  
-Eligible EFS customers can use current Claude Fable models and existing CVP models with ZDR for internal use through at least June 30, 2027.
 
 ### Leave the preview
 <a name="efs-edc-leave-preview"></a>
@@ -736,7 +736,7 @@ CloudTrail shows the service principal for every use of your key, and for bucket
 | Area | In this preview | 
 | --- | --- | 
 | How to join | See [Get access to EFS and EDC](#efs-edc-get-access) | 
-| Covered models |  +  Claude Fable 5, Claude Fable 5.1, and Claude Fable 5.2 <br />+  Claude Mythos 5, Claude Mythos 5.1, and Claude Mythos 5.2 <br />+  Claude Opus 5.5 and Claude Sonnet 5.5 when used through CVP   | 
+| Covered models |  +  Claude Fable 5, Claude Fable 5.1, and Claude Fable 5.2 <br />+  Claude Mythos 5, Claude Mythos 5.1, and Claude Mythos 5.2 <br />+  Claude Opus 5.6 <br />+  Claude Opus 5.5, Claude Sonnet 5.5, and Claude Sonnet 5.6 when used through CVP   | 
 | Regions | See [Supported Regions](#efs-edc-regions) | 
 | APIs | Requests through Amazon Bedrock Runtime (bedrock-runtime). | 
 | Projects | Up to 10,000 projects per account. This limit changes at general availability. | 

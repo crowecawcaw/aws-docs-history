@@ -74,6 +74,8 @@ To see which prompt caching types a model supports, refer to [Models at a glance
 
 | Model name | Model ID | Release Type | Minimum number of tokens per cache checkpoint | Maximum number of cache checkpoints or writes per request | Supported TTL | Fields that accept prompt cache checkpoints | 
 | --- | --- | --- | --- | --- | --- | --- | 
+| Claude Opus 5.6 | anthropic.claude-opus-5-6 | Generally Available | 512 | 4 | 5 minutes, 1 hour | `system`, `messages`, and `tools` | 
+| Claude Sonnet 5.6 | anthropic.claude-sonnet-5-6 | Generally Available | 512 | 4 | 5 minutes, 1 hour | `system`, `messages`, and `tools` | 
 | Claude Fable 5.2 | anthropic.claude-fable-5-2 | Generally Available | 512 | 4 | 5 minutes, 1 hour | `system`, `messages`, and `tools` | 
 | Claude Mythos 5.2 | anthropic.claude-mythos-5-2 | Gated | 512 | 4 | 5 minutes, 1 hour | `system`, `messages`, and `tools` | 
 | Claude Haiku 5.5 | anthropic.claude-haiku-5-5 | Generally Available | 512 | 4 | 5 minutes, 1 hour | `system`, `messages`, and `tools` | 
@@ -157,7 +159,7 @@ response = client.converse(
 )
 ```
 
-Automatic caching is supported on Claude Haiku 4.5, Claude Sonnet 4.6, Claude Opus 4.7, Claude Opus 4.8, Claude Opus 5, Claude Opus 5.5, Claude Sonnet 5, Claude Sonnet 5.5, and Claude Haiku 5.5. For any other model, check the model card before you use automatic caching. Models that don't support it return a `ValidationException` for the top-level `cache_control` field; use cache checkpoints with those models.
+Automatic caching is supported on Claude Haiku 4.5, Claude Sonnet 4.6, Claude Opus 4.7, Claude Opus 4.8, Claude Opus 5, Claude Opus 5.5, Claude Opus 5.6, Claude Sonnet 5, Claude Sonnet 5.5, Claude Sonnet 5.6, and Claude Haiku 5.5. For any other model, check the model card before you use automatic caching. Models that don't support it return a `ValidationException` for the top-level `cache_control` field; use cache checkpoints with those models.
 
 ### Best practices for using cache management in Anthropic Models
 <a name="prompt-caching-effective-use-anthropic"></a>

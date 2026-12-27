@@ -14,7 +14,10 @@ The following examples are some ways in which you can using the `bedrock:Guardra
 
 **Example 1: Enforce the use of a specific guardrail and its numeric version**  
 Use the following policy to enforce the use of a specific guardrail (`{{guardrail-id}}`) and its numeric version 1 during model inference.  
-The explicit deny keeps the user request from calling the listed actions with any other `GuardrailIdentifier` and guardrail version no matter what other permissions the user might have.    
+The explicit deny keeps the user request from calling the listed actions with any other `GuardrailIdentifier` and guardrail version no matter what other permissions the user might have.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -66,9 +69,14 @@ The explicit deny keeps the user request from calling the listed actions with an
     ]
 }
 ```
+
+------
 
 **Example 2: Enforce the use of a specific guardrail and its DRAFT version**  
-Use the following policy to enforce the use of a specific guardrail (`{{guardrail-id}}`) and its DRAFT version during model inference.    
+Use the following policy to enforce the use of a specific guardrail (`{{guardrail-id}}`) and its DRAFT version during model inference.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -121,8 +129,13 @@ Use the following policy to enforce the use of a specific guardrail (`{{guardrai
 }
 ```
 
+------
+
 **Example 3: Enforce the use of a specific guardrail and any of its numeric versions**  
-Use the following policy to enforce the use of a specific guardrail (`{{guardrail-id}}`) and any of its numeric versions during model inference.    
+Use the following policy to enforce the use of a specific guardrail (`{{guardrail-id}}`) and any of its numeric versions during model inference.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -174,9 +187,14 @@ Use the following policy to enforce the use of a specific guardrail (`{{guardrai
     ]
 }
 ```
+
+------
 
 **Example 4: Enforce the use of a specific guardrail and any of its versions**  
-Use the following policy to enforce the use of a specific guardrail (`{{guardrail-id}}`) and any of its numeric versions (including the DRAFT version) during model inference.    
+Use the following policy to enforce the use of a specific guardrail (`{{guardrail-id}}`) and any of its numeric versions (including the DRAFT version) during model inference.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -229,8 +247,13 @@ Use the following policy to enforce the use of a specific guardrail (`{{guardrai
 }
 ```
 
+------
+
 **Example 5: Enforce the use of specific guardrail and version pairs**  
-Use the following policy to allow model inference for only a set of guardrails and their respective versions.    
+Use the following policy to allow model inference for only a set of guardrails and their respective versions.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -292,6 +315,8 @@ Use the following policy to allow model inference for only a set of guardrails a
     ]
 }
 ```
+
+------
 
 **Limitations**  
 If a user assumes an IAM role that has a specific guardrail configured using the `bedrock:GuardrailIdentifier` condition key:  

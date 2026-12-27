@@ -26,6 +26,7 @@ PSP supports the following model during the preview. If your account isn't enrol
 
 | Model | Model ID | Also requires | 
 | --- | --- | --- | 
+| [GPT-6.2 Cyber](model-card-openai-gpt-6-2-cyber.md) | openai.gpt-6.2-cyber | [Approval for OpenAI Daybreak Red](openai-daybreak.md#daybreak-red) and U.S. government approval | 
 | [GPT-6 Cyber](model-card-openai-gpt-6-cyber.md) | openai.gpt-6-cyber | [Approval for OpenAI Daybreak Red](openai-daybreak.md#daybreak-red) | 
 
 ## How data retention works in PSP
@@ -471,7 +472,7 @@ An SCP that denies only `aws_review` and `provider_data_share`, such as [the exa
 
 1. Check your mode. Run `psp GET /data-retention` and check that `mode` is `default`, or `aws_review` if you kept it. For a project, run `aws bedrock get-project --project-identifier {{proj_abcdefghijklmnopqrst}}` and check the mode in `dataRetention`.
 
-1. Call a supported model with an inference profile ID through the `bedrock-runtime` endpoint, such as `us.openai.gpt-6-cyber` or `global.openai.gpt-6-cyber`. For the inference profile IDs and the permissions that the call needs, see [Daybreak Red: GPT-6 Cyber](model-card-openai-gpt-6-cyber.md).
+1. Call a supported model with an inference profile ID through the `bedrock-runtime` endpoint, such as `us.openai.gpt-6-cyber` or `global.openai.gpt-6-cyber` for GPT-6 Cyber, or `us.openai.gpt-6.2-cyber` or `global.openai.gpt-6.2-cyber` for GPT-6.2 Cyber. For the inference profile IDs and the permissions that the call needs, see the model's reference, such as [Daybreak Red: GPT-6 Cyber](model-card-openai-gpt-6-cyber.md) or [Daybreak Red: GPT-6.2 Cyber](model-card-openai-gpt-6-2-cyber.md).
 
 1. If you use your own bucket, check CloudTrail for `GenerateDataKey` and `Decrypt` calls on your key by the service principal. Amazon Bedrock calls the key directly when you save the configuration, and through Amazon S3 when it writes and reads retained content. Then check your bucket for new objects under `OpenAI/`. Objects appear only for requests that automated safety systems flag, so a short test can leave the bucket empty. Objects can take 5 minutes or more to appear, and each object holds up to 100 requests.
 

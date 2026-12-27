@@ -15,6 +15,7 @@ When you invoke a third-party model for the first time in your account, Amazon B
 **AWS Marketplace permissions**: Your IAM role must have `aws-marketplace:Subscribe`, `aws-marketplace:Unsubscribe`, and `aws-marketplace:ViewSubscriptions` permissions. See [Grant IAM permissions to request access to Amazon Bedrock foundation models with a product ID](#model-access-permissions) for details.
 **Anthropic models**: For Anthropic models earlier than Claude Opus 4.7, you must complete the First Time Use (FTU) form before invoking the model. This requirement does not apply to Anthropic models accessed through the `bedrock-mantle` endpoint. For more information, see [Step 2: [Anthropic models only] Put use case for first-time user](#model-access-sdk-step2).
 **Valid payment method**: Your AWS account must have a valid payment method configured for AWS Marketplace purchases.
+**Private offers:** Automatic subscription always uses the model's public offer, even if a private offer is pending. Usage before you accept the private offer is billed at public rates. If you expect a private offer, block the model until you accept it, as described in [Block access to a model](#model-access-prevent-usage). After you accept, remove the block when `GetFoundationModelAvailability` returns an `agreementAvailability` status of `AVAILABLE`.  
 **Where the first invocation has to come from:** The invocation that initiates the subscription is authorized like any other `bedrock:InvokeModel` request, against the policies that apply to the principal making it. If those policies restrict `bedrock:InvokeModel` with condition keys, the invocation has to be made by a principal, and from a request context, that satisfies them. Otherwise it fails with `AccessDeniedException` and the subscription isn't initiated. For example, if the permission is scoped with an `IpAddress` condition on `aws:SourceIp`, make the first invocation from a host whose address the condition permits.  
 The address that a host reports for itself isn't always the address that AWS records as `aws:SourceIp`, and it can differ between requests from the same host. To find the value that your condition has to permit, read the `sourceIPAddress` field of the CloudTrail event for the invocation, as described in [Monitor Amazon Bedrock API calls using CloudTrail](logging-using-cloudtrail.md). Also note that `aws:SourceIp` isn't present in the request context when the request is made through a VPC endpoint, and that network context is redacted when an AWS service calls Amazon Bedrock on your behalf. In both cases an `IpAddress` condition on that key can't be satisfied. For more information, see [AWS global condition context keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html) in the *IAM User Guide*.
 
@@ -24,10 +25,7 @@ The use case form requires a description of your intended use and a website URL.
 
 **Note**  
 For 3P models, by invoking/using the model for the first time you are agreeing to the applicable End User License Agreement. For more information, see [AWS Service Terms](https://aws.amazon.com/service-terms/) and [Serverless Third-Party Model License Agreements](https://aws.amazon.com/legal/bedrock/third-party-models/).  
-Organizations that need to review and agree to EULA before allowing model usage should:  
-Initially block model access using Service Control Policies (SCP) or IAM policies
-Review the EULA terms
-Enable model access through SCP/IAM policies only if you agree to the EULA terms
+If your organization must review the EULA before anyone uses a model, block the model first, as described in [Block access to a model](#model-access-prevent-usage). Remove the block after you agree to the terms.
 
 **Topics**
 + [Request access to models using the console](#model-access-console)
@@ -95,13 +93,14 @@ Some providers sell only part of their model catalog through AWS Marketplace. Th
 OpenAI open-weight models: gpt-oss-120b, gpt-oss-20b, gpt-oss-safeguard-120b, and gpt-oss-safeguard-20b. These models are available to all Amazon Bedrock users and don't require a AWS Marketplace subscription.
 Writer Palmyra Vision 7B.
 This list covers providers whose models have no product key at all. It isn't a complete list of models without a documented product ID. To check a specific model, see the **Marketplace product ID** field on its model card in [models at a glance](model-cards.md). If a model's card doesn't show that field, scope your policy by model ID instead.  
-You can, however, prevent the usage of these models by denying Amazon Bedrock actions and specifying these model IDs in the `Resource` field. For an example, see [Prevent an identity from using a model after access has already been granted](#model-access-prevent-usage).
+You can still block these models by denying the actions that invoke them on both the `bedrock-runtime` and `bedrock-mantle` endpoints. For an example, see [Block access to a model](#model-access-prevent-usage).
 
 Select a section to see IAM policy examples for a specific use case:
 
 **Topics**
 + [Prevent an identity from requesting access to a model with a product ID](#model-access-prevent-subscription)
-+ [Prevent an identity from using a model after access has already been granted](#model-access-prevent-usage)
++ [Block access to a model](#model-access-prevent-usage)
++ [Manage access across your organization](#model-access-organization)
 
 ### Prevent an identity from requesting access to a model with a product ID
 <a name="model-access-prevent-subscription"></a>
@@ -140,43 +139,50 @@ For example, you can attach the following policy to an identity to prevent it fr
 ------
 
 **Note**  
-Denying `aws-marketplace:Subscribe` alone will **not** block the first model invocation, because Amazon Bedrock **auto-initiates** the subscription in the background.  
-To **block model access from the start**, apply **Deny policies on `bedrock:InvokeModel`** at the **Organization (SCP) or Account (IAM) level**.
+This policy doesn't block the model. Amazon Bedrock subscribes the account automatically on first invocation, and a subscription in one Region applies in all Regions. To block a model, see [Block access to a model](#model-access-prevent-usage).
 
-**Note**  
-With this policy, the IAM entity will have access to any newly added models by default.  
-If the identity has already subscribed to the model in at least one Region, this policy doesn't prevent access in other Regions. Instead, you can prevent its usage by seeing the example in [Prevent an identity from using a model after access has already been granted](#model-access-prevent-usage).
-
-### Prevent an identity from using a model after access has already been granted
+### Block access to a model
 <a name="model-access-prevent-usage"></a>
 
-If an IAM identity has already been granted access to a model, you can prevent usage of the model by denying all Amazon Bedrock actions and scoping the `Resource` field to the ARN of the foundation model.
+To block a model, deny the actions that invoke it. A deny applies whether or not the account is subscribed, so you can use it before the model is first used, after you cancel a subscription, or until you accept a private offer. Attach the policy to IAM identities, or apply it as a service control policy (SCP) to accounts in your organization. SCPs don't apply to the management account, so use an IAM policy there.
 
-For example, you can attach the following policy to an identity to prevent it from using the Anthropic Claude 3.5 Sonnet model in all AWS Regions:
+Include a statement for each endpoint:
++ `bedrock-runtime` – Deny `bedrock:*` on the foundation model ARN. This covers `bedrock:InvokeModel` (also used by `Converse`), `bedrock:InvokeModelWithResponseStream` (also used by `ConverseStream`), and `bedrock:CreateModelInvocationJob` (batch inference), including requests made through inference profiles.
++ `bedrock-mantle` – Deny `bedrock-mantle:CreateInference`, `bedrock-mantle:CountTokens`, and `bedrock-mantle:CreateFineTuningJob`. These actions don't take a model ARN, so scope them with the `bedrock-mantle:Model` condition key and the model ID that the `bedrock-mantle` endpoint uses.
 
-------
-#### [ JSON ]
-
-****  
+The following policy blocks Anthropic Claude Haiku 4.5 on both endpoints in all AWS Regions:
 
 ```json
 {
-    "Version":"2012-10-17",		 	 	 
+    "Version": "2012-10-17",		 	 	 
     "Statement": [
         {
             "Effect": "Deny",
+            "Action": "bedrock:*",
+            "Resource": "arn:aws:bedrock:*::foundation-model/anthropic.claude-haiku-4-5-20251001-v1:0"
+        },
+        {
+            "Effect": "Deny",
             "Action": [
-                "bedrock:*"
+                "bedrock-mantle:CreateInference",
+                "bedrock-mantle:CountTokens",
+                "bedrock-mantle:CreateFineTuningJob"
             ],
-            "Resource": [
-                "arn:aws:bedrock:*::foundation-model/anthropic.claude-3-5-sonnet-20240620-v1:0"
-            ]
+            "Resource": "*",
+            "Condition": {
+                "StringEquals": {
+                    "bedrock-mantle:Model": "anthropic.claude-haiku-4-5"
+                }
+            }
         }
     ]
 }
 ```
 
-------
+### Manage access across your organization
+<a name="model-access-organization"></a>
+
+To share a private offer with member accounts, distribute it with License Manager grants, as described in [Manage model subscriptions across your organization](managed-entitlements.md). Grants control pricing, not access. To block member accounts, use an IAM policy or an SCP, as described in [Block access to a model](#model-access-prevent-usage). For what happens to a member account when you delete or deactivate a grant, see [Grant management](managed-entitlements-faq.md#managed-entitlements-faq-management) in the managed entitlements FAQ.
 
 ## Manage model access using SDK and CLI
 <a name="model-access-modify"></a>
@@ -388,7 +394,7 @@ model_availability_response = bedrock_client.get_foundation_model_availability(m
 Used to delete foundation model agreement (access). Use the modelId from above.
 
 **Note**  
-Deleting model access is not enough for blocking access in the future since invoking the model will create the access again. To make sure access is not created again, apply restrictive deny IAM policies for the model.
+Deleting the agreement doesn't block the model, and neither does cancelling the subscription in the AWS Marketplace console. The next invocation from an identity with `aws-marketplace:Subscribe` subscribes the account again to the public offer, even if the cancelled subscription was a private offer. A cancellation takes time to propagate, and calls might succeed in the meantime. To block a model, see [Block access to a model](#model-access-prevent-usage).
 
 Documentation
 + API: [DeleteFoundationModelAgreement](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_DeleteFoundationModelAgreement.html)

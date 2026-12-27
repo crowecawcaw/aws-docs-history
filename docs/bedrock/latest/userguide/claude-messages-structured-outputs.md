@@ -32,6 +32,49 @@ Claude models support two mechanisms for structured outputs:
 
 You can use these mechanisms independently or together.
 
+## Structured outputs on Claude Opus 5.6 and Claude Sonnet 5.6
+<a name="claude-messages-structured-outputs-opus-sonnet-5-6"></a>
+
+Claude Opus 5.6 and Claude Sonnet 5.6 use the same request fields as other Claude models (`output_config.format` and `strict: true`). The following behavior differs from earlier Claude models.
+
+**Failed schema checks**
+
+If the model can't complete a response that matches your schema, the request returns a 400 `ValidationException` error. If a stream has already started, the failure arrives as an error event in the stream. The error message is `output_config.format: the response could not be completed to match the schema` for JSON output, or begins with `tools: the model` for strict tool use. Sending the same request again can succeed.
+
+In a stream that has already sent part of a strict tool call, that tool call's block doesn't close. Don't run a tool call whose block didn't close, and don't send it back to the model.
+
+Separately, sending many new or complex schemas at once can return an overloaded error. You can retry these requests.
+
+**Streaming pace**
+
+Streamed output arrives in fewer, larger pieces than on earlier models, with longer gaps between events, so short idle timeouts can fire. A strict tool call starts late, and its input can arrive in parts or all at once, even with `eager_input_streaming`.
+
+**Schemas**
++ Most keys that aren't part of JSON Schema, such as `nullable`, return a 400 error that names the key. The exceptions are `example` and the constraints that Pydantic generates (`ge`, `gt`, `le`, `lt`, `multiple_of`, `max_digits`, and `decimal_places`), which are accepted but not enforced.
++ As on earlier models, recursive schemas, `additionalProperties` set to anything other than `false`, and numeric constraints such as `minimum` return a 400 error.
++ Optional properties and tool arguments can appear in any order in the output.
+
+**Schema limits**
+
+A request that exceeds one of the following limits returns a 400 error. These limits replace the optional-property and union-type limits described in [Limits](structured-output.md#structured-output-limits).
+
+
+| Limit | Claude Opus 5.6 and Claude Sonnet 5.6 | 
+| --- | --- | 
+| Strict tools per request | 256 | 
+| Optional properties | No limit | 
+| Union-typed properties | No limit | 
+| Object properties per schema, including nested properties | 500 | 
+| Subschemas across all strict tools in a request | 200,000 | 
+
+If you retry a refused request on a fallback model, the fallback model's limits apply. For more information, see [Fallback credit for refused requests (beta)](claude-messages-fallback-credit.md).
+
+**Usage**
+
+Requests with an output format use slightly more input tokens.
+
+On Claude Opus 5.6 and Claude Sonnet 5.6, a response can reach `max_tokens` before the visible output does.
+
 ## Structured outputs on the bedrock-runtime endpoint
 <a name="claude-messages-structured-outputs-runtime"></a>
 

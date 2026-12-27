@@ -130,6 +130,11 @@ Amazon Bedrock offers multiple service tiers to match your workload requirements
 | --- | --- | --- | --- | 
 | ![supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-yes.png) Yes | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) No | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) No | ![supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-yes.png) Yes | 
 
+## Batch Inference
+<a name="model-card-anthropic-claude-opus-4-6-batch"></a>
+
+Claude Opus 4.6 supports batch inference. You upload your prompts to Amazon S3 as files and submit them as a single job. Amazon Bedrock processes the prompts asynchronously and writes the responses to an Amazon S3 bucket that you specify. For more information, see [Process multiple prompts with batch inference](batch-inference.md).
+
 ## Regional Availability
 <a name="model-card-anthropic-claude-opus-4-6-regional-availability"></a>
 

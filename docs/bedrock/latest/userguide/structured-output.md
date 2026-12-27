@@ -50,6 +50,8 @@ The following describes how Amazon Bedrock processes requests with structured ou
 
 1. **Response** – You receive standard inference responses with strict schema compliance.
 
+Some of these steps and limits differ on Claude Opus 5.6 and Claude Sonnet 5.6. For details, see [Structured outputs on Claude Opus 5.6 and Claude Sonnet 5.6](claude-messages-structured-outputs.md#claude-messages-structured-outputs-opus-sonnet-5-6).
+
 ## Supported JSON Schema features
 <a name="structured-output-supported-schema-features"></a>
 
@@ -84,6 +86,8 @@ The following limits apply to the JSON schemas that you use with structured outp
 + **Compilation time.** The first request that uses a new schema compiles a grammar, which can take up to approximately 90 seconds. Subsequent requests that use the same schema reuse the cached grammar and return with standard inference latency. Set your client read timeout to at least 120 seconds so that the first request does not time out during compilation.
 
 To include more than 12 fields that might be absent, list the fields in `required` and make each one nullable by using a type array, such as `"type": ["string", "null"]`. The model returns `null` for any field that it cannot fill. Because nullable fields are union-typed, you can define a maximum of 16 of them.
+
+Claude Opus 5.6 and Claude Sonnet 5.6 have different limits: no limit on optional or union-typed properties, up to 256 strict tools per request, and up to 500 object properties per schema. For details, see [Structured outputs on Claude Opus 5.6 and Claude Sonnet 5.6](claude-messages-structured-outputs.md#claude-messages-structured-outputs-opus-sonnet-5-6).
 
 **Note**  
 Set the maximum number of response tokens high enough to contain the complete JSON object. For example, use `max_tokens` for the [InvokeModel](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_InvokeModel.html) API or `maxTokens` for the [Converse](https://docs.aws.amazon.com/bedrock/latest/APIReference/API_runtime_Converse.html) API. If the response reaches the token limit first, the model stops with a `max_tokens` stop reason and returns incomplete JSON, even when structured outputs is enabled.

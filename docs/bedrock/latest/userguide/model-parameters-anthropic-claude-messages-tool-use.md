@@ -201,7 +201,7 @@ To enable computer use on a request, set `anthropic_beta` to a computer-use vers
 
 The beta value is required for `computer_*` tool types. A request that includes a `computer_*` tool without the matching `anthropic_beta` value, or with a beta value for a different version (for example, `computer_20251124` with `computer-use-2025-01-24`), returns a `400 invalid_request_error`.
 
-Each tool type works only with a specific subset of models. Submitting a tool type that a model does not support returns a `400 invalid_request_error` with a message such as `'claude-sonnet-4-5-20250929' does not support tool types: computer_20251124`. The `computer_20241022` tool type isn't accepted by any current Claude model. For the tool type that each model accepts, see [Supported models and tool types](computer-use.md#computer-use-model-support).
+Each tool type works only with a specific subset of models. Submitting a tool type that a model does not support returns a `400 invalid_request_error` with a message such as `'claude-sonnet-4-5-20250929' does not support tool types: computer_20251124`. The `computer_20241022` tool type isn't accepted by any current Claude model. Claude Opus 5.6 and Claude Sonnet 5.6 accept only `computer_toolset_20260801` and `browser_toolset_20260801` for computer use, and return this error for `computer_20251124`. For the tool type that each model accepts, see [Supported models and tool types](computer-use.md#computer-use-model-support).
 
 For the underlying tool protocol, the full action vocabulary, and prompt-engineering guidance, see [Computer use](https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool) in the Anthropic documentation.
 
@@ -399,6 +399,10 @@ data: {"type": "message_stop"}
 ```
 
 ------
+
+**Differences on Claude Opus 5.6 and Claude Sonnet 5.6**
++ With an `input_tokens` trigger, the API counts the tokens of tool results, including images, instead of estimating them. As a result, these models can clear different tool results than earlier models, and `cleared_input_tokens` can differ. Adding later messages doesn't bring a cleared tool result back. Changing the clearing settings or earlier messages can. The `tool_uses` trigger is unchanged.
++ The model isn't warned shortly before tool results are cleared, as it is on earlier models.
 
 **Note**  
 Bedrock does not currently support `clear_tool_uses_20250919` context management on the CountTokens API.
@@ -905,7 +909,7 @@ Error examples:
 
 **Note**  
 By-reference tool changes (the `tool_reference` and MCP variants described in the following section) require the beta flag `mid-conversation-tool-changes-2026-07-01` in `anthropic_beta`. By-value tool definitions (see [Inline tool definitions (Beta)](#model-parameters-anthropic-claude-mid-conversation-tool-changes-inline-definitions)) additionally require `inline-tools-2026-09-15`. Sending `inline-tools-2026-09-15` also enables the by-reference blocks, so it can be sent alone or alongside `mid-conversation-tool-changes-2026-07-01`.  
-Tool changes are supported on Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5, Claude Mythos 5.1, Claude Fable 5.1, Claude Opus 5, Claude Mythos 5, Claude Fable 5, and Claude Opus 4.8.  
+Tool changes are supported on Claude Opus 5.6, Claude Sonnet 5.6, Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5, Claude Mythos 5.1, Claude Fable 5.1, Claude Opus 5, Claude Mythos 5, Claude Fable 5, and Claude Opus 4.8.  
 Claude Sonnet 5, Claude Opus 4.7, Claude Opus 4.6, Claude Sonnet 4.6, and the Claude 4.5 models return a `400`.
 
 Supported models add and remove tools mid-conversation through `tool_addition` and `tool_removal` content blocks on `role: "system"` messages, instead of re-sending the full top-level `tools` array (which would invalidate the prompt cache).
@@ -1081,7 +1085,7 @@ The `tool` field is a discriminated union on `type`:
 ## Forced tool use
 <a name="model-parameters-anthropic-claude-forced-tool-use"></a>
 
-Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Fable 5.1, and Claude Mythos 5.1 do not support forced tool use. A request that sets `tool_choice` to `{"type": "any"}` or `{"type": "tool", "name": "..."}` returns a `400 invalid_request_error`:
+Claude Opus 5.6, Claude Sonnet 5.6, Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.1, and Claude Mythos 5.1 do not support forced tool use. A request that sets `tool_choice` to `{"type": "any"}` or `{"type": "tool", "name": "..."}` returns a `400 invalid_request_error`:
 
 ```
 tool_choice: type "tool" and "any" are not supported for this model.

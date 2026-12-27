@@ -43,7 +43,7 @@ Search is always served from the Amazon Bedrock web index. The `external_web_acc
 ### Supported models
 <a name="web-search-supported-models"></a>
 
-Amazon Bedrock supports Web Search for OpenAI GPT-5.4 and later frontier models and for Amazon Ergo-1.0 in the commercial US Regions, through the Responses API. The OpenAI GPT models support Web Search on both the `bedrock-mantle` and `bedrock-runtime` endpoints. Amazon Ergo-1.0 supports Web Search on the `bedrock-runtime` endpoint through cross-Region inference. In AWS GovCloud (US), it is supported on `openai.gpt-5.6-terra`, `openai.gpt-5.6-luna`, and `openai.gpt-5.4`. Examples in this guide use `openai.gpt-5.6-terra`. For Web Search pricing, refer to the [Amazon Bedrock pricing page](https://aws.amazon.com/bedrock/pricing/).
+Amazon Bedrock supports Web Search for OpenAI GPT-5.4 and later frontier models, Amazon Ergo-1.0, Moonshot AI Kimi K3.1 Pro - Highspeed, and Z.AI GLM 5.4 in the commercial US Regions, through the Responses API. The OpenAI GPT models support Web Search on both the `bedrock-mantle` and `bedrock-runtime` endpoints. Amazon Ergo-1.0, Kimi K3.1 Pro - Highspeed, and GLM 5.4 support Web Search on the `bedrock-runtime` endpoint through cross-Region inference. In AWS GovCloud (US), it is supported on `openai.gpt-5.6-terra`, `openai.gpt-5.6-luna`, and `openai.gpt-5.4`. Examples in this guide use `openai.gpt-5.6-terra`. For Web Search pricing, refer to the [Amazon Bedrock pricing page](https://aws.amazon.com/bedrock/pricing/).
 
 For the differences between the two endpoints, see [Using the Responses API on the bedrock-runtime endpoint](inference-responses-api.md#bedrock-mantle-responses-runtime).
 
@@ -86,7 +86,7 @@ When you send a request with Web Search through a cross-Region inference profile
 + **Source Region** – The Region you send the request to. Authorization, Web Search tool invocation (Search and Fetch), and CloudTrail logging stay in this Region. Web Search events are recorded in the source Region's trail.
 + **Inference Region** – Model inference runs in a Region that your selected inference profile allows. A US profile routes inference to Regions in the United States. A Global profile can route inference to supported Regions worldwide.
 
-To use Web Search with cross-Region inference, call the Responses API on `bedrock-runtime` and set the model to an inference profile ID, such as `us.openai.gpt-5.6-terra` or `global.openai.gpt-5.6-terra`, or `us.amazon.ergo-1.0` or `global.amazon.ergo-1.0`. For the inference profile ID of an OpenAI GPT model, see its model card.
+To use Web Search with cross-Region inference, call the Responses API on `bedrock-runtime` and set the model to an inference profile ID, such as `us.openai.gpt-5.6-terra` or `global.openai.gpt-5.6-terra`, `us.amazon.ergo-1.0` or `global.amazon.ergo-1.0`, `us.moonshotai.kimi-k3.1` or `global.moonshotai.kimi-k3.1`, or `us.zai.glm-5.4` or `global.zai.glm-5.4`. For the inference profile ID of an OpenAI GPT model, see its model card.
 
 In addition to the [Web Search permissions](security-web-search.md), the caller needs permission to invoke the model through the inference profile. For details, see [Route model inference requests across AWS Regions with cross-Region inference](cross-region-inference.md).
 

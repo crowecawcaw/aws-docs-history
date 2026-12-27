@@ -12,7 +12,7 @@ Choose the mode that matches your policy. If your policy prohibits retention, ch
 You manage your data retention configuration. If your data retention mode for an account or project in a Region is `none` and you invoke a model that requires retention, Amazon Bedrock blocks the request and returns an error.
 
 **Important**  
-Claude models released before Claude Fable 5 don't require data retention. For a list of the models that require data retention, see [Amazon Bedrock abuse detection](abuse-detection.html).
+For more information about the models that require data retention, see [Amazon Bedrock abuse detection](abuse-detection.html).
 
 ## Data retention modes
 <a name="data-retention-modes"></a>
@@ -54,7 +54,7 @@ A model is available to you when your effective mode is at or above the mode tha
 `inherit` isn't part of this ordering. It defers to a broader scope. For more information, see [How your retention mode is determined](#data-retention-resolution).
 
 **Existing `provider_data_share` configurations keep working**  
-If your account or project is already set to `provider_data_share`, you do not need to take any action to continue using models that require `aws_review`, including Claude Fable 5, Claude Fable 5.1, and Claude Fable 5.2. Because `provider_data_share` is the more permissive setting, it continues to satisfy those models' requirement.  
+If your account or project is already set to `provider_data_share`, you do not need to take any action to continue using models that require `aws_review`, including Claude Fable 5, Claude Fable 5.1, Claude Fable 5.2, and Claude Opus 5.6. Because `provider_data_share` is the more permissive setting, it continues to satisfy those models' requirement.  
 Where you can, move from `provider_data_share` to `aws_review`, because `aws_review` describes the behavior that applies.
 
 Your mode sets the most retention that you allow. It doesn't cause Amazon Bedrock to retain inputs and outputs for a model that can process your requests without retention.
@@ -200,13 +200,13 @@ The Amazon Bedrock control plane doesn't expose a per-model retention signal.
 
 Each model declares the retention modes that satisfy its requirement through `allowed_modes`, which lists every mode at or above the minimum that the model needs. If your effective mode is below what the model requires, the model appears as `status: "unavailable"` in the models list on the bedrock-mantle endpoint, and requests to it on the bedrock-runtime endpoint fail with a `ValidationException` error. For the order of the modes, see [How modes are ordered](#data-retention-mode-ordering).
 
-**Example 1:** Claude Fable 5, Claude Fable 5.1, and Claude Fable 5.2 require human review (`allowed_modes: ["aws_review", "provider_data_share"]`).
+**Example 1:** Claude Fable 5, Claude Fable 5.1, Claude Fable 5.2, and Claude Opus 5.6 require human review (`allowed_modes: ["aws_review", "provider_data_share"]`).
 
 You must explicitly set your data retention mode to `aws_review`, or to the legacy `provider_data_share`, before you can invoke these models, including when your account is enrolled in Anthropic Enterprise Frontier Safeguards (EFS) or Anthropic Enterprise Data Controls (EDC). If your effective mode is `none` or `default`, or if you haven't set a mode, these models are unavailable. If your account is approved for ZDR on the model, you can also use `none` or `default`.
 
 When you set `aws_review`, you instruct AWS to retain your inputs and outputs so that AWS can perform the human review that the model provider requires as a condition of access. AWS doesn't share your content with the model provider. If a trusted access program that you're enrolled in changes who reviews your inputs and outputs, the program's page describes it.
 
-**Example 2:** GPT-6 Cyber requires data retention (`allowed_modes: ["default", "aws_review", "provider_data_share"]`). ZDR isn't available for GPT-6 Cyber. If your effective mode is `none`, the model is unavailable, even if your account is enrolled in [OpenAI ZDR](openai-zdr.md) for other OpenAI models. If your account is enrolled in OpenAI Private Safety Processing (PSP), set `default` for the projects or accounts that call the OpenAI models that PSP supports. If you already use `aws_review`, you can keep it. For more information, see [PSP for OpenAI models](openai-private-safety-processing.md).
+**Example 2:** GPT-6 Cyber and GPT-6.2 Cyber require data retention (`allowed_modes: ["default", "aws_review", "provider_data_share"]`). ZDR isn't available for GPT-6 Cyber or GPT-6.2 Cyber. If your effective mode is `none`, the models are unavailable, even if your account is enrolled in [OpenAI ZDR](openai-zdr.md) for other OpenAI models. If your account is enrolled in OpenAI Private Safety Processing (PSP), set `default` for the projects or accounts that call the OpenAI models that PSP supports. If you already use `aws_review`, you can keep it. For more information, see [PSP for OpenAI models](openai-private-safety-processing.md).
 
 **Example 3:** GPT-6 Sol requires data retention (`allowed_modes: ["default", "aws_review", "provider_data_share"]`), and OpenAI ZDR supports it. After you opt in to ZDR, `none` appears in its `allowed_modes`, and Amazon Bedrock doesn't retain its inputs and outputs for abuse detection. For more information, see [Zero data retention (ZDR) for OpenAI models (preview)](openai-zdr.md).
 
@@ -233,7 +233,7 @@ At launch, there is no console UI for configuring data retention. Customers must
 ### How to opt in for the bedrock-mantle endpoint
 <a name="data-retention-opt-in"></a>
 
-To use Claude Fable 5, Claude Fable 5.1, and Claude Fable 5.2 in your account, set your account mode to `aws_review`.
+To use Claude Fable 5, Claude Fable 5.1, Claude Fable 5.2, and Claude Opus 5.6 in your account, set your account mode to `aws_review`.
 
 ```
 curl https://bedrock-mantle.us-east-1.api.aws/v1/data_retention \
@@ -277,7 +277,7 @@ If you're eligible for Anthropic Enterprise Frontier Safeguards (EFS), you can g
 
 **OpenAI models**  
 OpenAI ZDR is a trusted access program in preview. If your account meets the requirements, you opt in with the trusted access program API. If it doesn't, contact your AWS account team to discuss your situation. One opt-in covers every supported model, on both the bedrock-runtime and bedrock-mantle endpoints, in every AWS Region where trusted access programs are available. During the preview, OpenAI ZDR is available only in the commercial AWS Regions where Amazon Bedrock is available. It isn't available in AWS GovCloud (US) Regions. A project opt-in applies only in the project's Region. After you opt in, Amazon Bedrock doesn't retain inputs and outputs from the supported models for abuse detection, whatever your data retention mode, except as the AWS Service Terms describe for content that automated systems flag as potential CSAM. To keep the Responses API from storing responses, also set your mode to `none`. For the supported models and the procedure, see [Zero data retention (ZDR) for OpenAI models (preview)](openai-zdr.md).  
-If your account is enrolled in ZDR, the supported models keep ZDR when you enroll in OpenAI Private Safety Processing (PSP). Some OpenAI models, such as GPT-6 Cyber, require data retention, and ZDR isn't available for them. PSP lets you store their retained inputs and outputs in your own Amazon S3 bucket. If you enroll in PSP without enrolling in ZDR, PSP applies to all of your OpenAI models in the enrolled scope, and Amazon Bedrock stores the inputs and outputs that it retains from those models under your PSP storage configuration. In the preview, PSP applies only to requests on the bedrock-runtime endpoint. The program's page describes where Amazon Bedrock stores them, for how long, and who reviews them. For more information, see [PSP for OpenAI models](openai-private-safety-processing.md).
+If your account is enrolled in ZDR, the supported models keep ZDR when you enroll in OpenAI Private Safety Processing (PSP). Some OpenAI models, such as GPT-6 Cyber and GPT-6.2 Cyber, require data retention, and ZDR isn't available for them. PSP lets you store their retained inputs and outputs in your own Amazon S3 bucket. If you enroll in PSP without enrolling in ZDR, PSP applies to all of your OpenAI models in the enrolled scope, and Amazon Bedrock stores the inputs and outputs that it retains from those models under your PSP storage configuration. In the preview, PSP applies only to requests on the bedrock-runtime endpoint. The program's page describes where Amazon Bedrock stores them, for how long, and who reviews them. For more information, see [PSP for OpenAI models](openai-private-safety-processing.md).
 
 ## Enforcing retention policy with IAM
 <a name="data-retention-iam"></a>
@@ -330,7 +330,7 @@ You can enforce a data retention policy across your organization using IAM polic
 }
 ```
 
-This prevents anyone in the organization from setting data retention to anything other than `none`, so Amazon Bedrock doesn't retain your inputs and outputs, except as the AWS Service Terms describe for content that automated systems flag as potential CSAM. The `Null` condition limits the policy to calls that set a mode, so project renames still work. A request to create a project always sets a mode, and uses `inherit` when you don't specify one, so when you create a project, set its mode to `none`, or the policy denies the request. This policy also blocks models that require data retention, such as GPT-6 Cyber. To use them through a trusted access program such as OpenAI Private Safety Processing (PSP), add an exception for the accounts that you enroll. For an example, see [PSP for OpenAI models](openai-private-safety-processing.md). The OpenAI models that OpenAI ZDR supports work under this policy after you opt in to ZDR, because ZDR makes `none` available for them. For a policy that requires ZDR across your organization on both endpoints, see [Control access to ZDR](openai-zdr.md#zdr-access).
+This prevents anyone in the organization from setting data retention to anything other than `none`, so Amazon Bedrock doesn't retain your inputs and outputs, except as the AWS Service Terms describe for content that automated systems flag as potential CSAM. The `Null` condition limits the policy to calls that set a mode, so project renames still work. A request to create a project always sets a mode, and uses `inherit` when you don't specify one, so when you create a project, set its mode to `none`, or the policy denies the request. This policy also blocks models that require data retention, such as GPT-6 Cyber and GPT-6.2 Cyber. To use them through a trusted access program such as OpenAI Private Safety Processing (PSP), add an exception for the accounts that you enroll. For an example, see [PSP for OpenAI models](openai-private-safety-processing.md). The OpenAI models that OpenAI ZDR supports work under this policy after you opt in to ZDR, because ZDR makes `none` available for them. For a policy that requires ZDR across your organization on both endpoints, see [Control access to ZDR](openai-zdr.md#zdr-access).
 
 **Example SCP to permit AWS retention but not human review:**
 
@@ -385,7 +385,7 @@ The `bedrock-mantle:DataRetentionMode` and `bedrock:DataRetentionMode` condition
 ## What data is retained and for how long
 <a name="data-retention-what-is-retained"></a>
 
-For models that require `aws_review` (Claude Fable 5, Claude Fable 5.1, and Claude Fable 5.2), Amazon Bedrock retains your inputs and outputs within the AWS boundary for up to 30 days, and AWS may review them to meet the human review requirement that the model provider sets as a condition of access. AWS doesn't share your content with the model provider. If your account is enrolled in EFS or EDC, the program's page describes where Amazon Bedrock stores your retained inputs and outputs and who reviews them.
+For models that require `aws_review` (Claude Fable 5, Claude Fable 5.1, Claude Fable 5.2, and Claude Opus 5.6), Amazon Bedrock retains your inputs and outputs within the AWS boundary for up to 30 days, and AWS may review them to meet the human review requirement that the model provider sets as a condition of access. AWS doesn't share your content with the model provider. If your account is enrolled in EFS or EDC, the program's page describes where Amazon Bedrock stores your retained inputs and outputs and who reviews them.
 
 Under the legacy `provider_data_share` mode, Amazon Bedrock doesn't share your content with model providers, so this mode gets the same handling as `aws_review`. Amazon Bedrock retains your inputs and outputs within the AWS boundary for up to 30 days, and AWS reviews them only where the model requires it.
 

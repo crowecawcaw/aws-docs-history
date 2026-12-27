@@ -5,7 +5,7 @@
 ## Overview
 <a name="claude-messages-thinking-block-binding-overview"></a>
 
-On Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5, each thinking block is tied to the model and the conversation that produced it. On Claude Mythos 5.1, thinking blocks are tied to the model only; the conversation prefix isn't checked. The API checks that the system prompt, the tool list, and all messages before the block are unchanged when you replay that block in a later request. This protects the integrity of Claude's reasoning: reasoning produced under one set of instructions cannot be replayed under a different set.
+On Claude Opus 5.6, Claude Sonnet 5.6, Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5, each thinking block is tied to the model and the conversation that produced it. On Claude Mythos 5.1, thinking blocks are tied to the model only; the conversation prefix isn't checked. The API checks that the system prompt, the tool list, and all messages before the block are unchanged when you replay that block in a later request. This protects the integrity of Claude's reasoning: reasoning produced under one set of instructions cannot be replayed under a different set.
 
 If your harness sends conversation history back exactly as it received it, nothing changes for you. If you edit history between requests — injecting per-turn reminders, summarizing older turns, or rebuilding the system prompt — the API can reject the request. The default depends on the model and your AWS account. For details, see [Default behavior for a prefix mismatch](#claude-messages-thinking-block-binding-default-behavior).
 
@@ -15,8 +15,8 @@ If your harness sends conversation history back exactly as it received it, nothi
 | **Check** | **Description** | 
 | --- | --- | 
 | Model | The model reading the block is allowed to read the producer's thinking. A model cannot read another model's thinking unless the two are explicitly compatible. This check applies on any thinking-capable model. A block that fails this check is always dropped as model\_binding\_mismatch, and the request still succeeds. For which models read each other's blocks, see [Model compatibility](#claude-messages-thinking-block-binding-model-compatibility). | 
-| Conversation prefix | The top-level system prompt, tools, and all message content before the block are unchanged from the request that produced it. Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5 run this check. The default outcome of a failed check depends on the model and your AWS account. For details, see [Default behavior for a prefix mismatch](#claude-messages-thinking-block-binding-default-behavior). Claude Mythos 5.1 doesn't run this check: a block replayed after the prefix changed reaches the model, and prefix\_mismatch\_behavior has no effect. | 
-| Organization | The thinking block was produced by the same AWS account, or an account in the same customer group. A block replayed from a different account — or one minted in a Claude app (claude.ai or Claude Code) — is removed before the model runs; the request still succeeds. Applies on Claude Fable 5.2, Claude Mythos 5.2, Claude Sonnet 5.5, and Claude Haiku 5.5. | 
+| Conversation prefix | The top-level system prompt, tools, and all message content before the block are unchanged from the request that produced it. Claude Opus 5.6, Claude Sonnet 5.6, Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, and Claude Haiku 5.5 run this check. The default outcome of a failed check depends on the model and your AWS account. For details, see [Default behavior for a prefix mismatch](#claude-messages-thinking-block-binding-default-behavior). Claude Mythos 5.1 doesn't run this check: a block replayed after the prefix changed reaches the model, and prefix\_mismatch\_behavior has no effect. | 
+| Organization | The thinking block was produced by the same AWS account, or an account in the same customer group. A block replayed from a different account — or one minted in a Claude app (claude.ai or Claude Code) — is removed before the model runs; the request still succeeds. Applies on Claude Opus 5.6, Claude Sonnet 5.6, Claude Fable 5.2, Claude Mythos 5.2, Claude Sonnet 5.5, and Claude Haiku 5.5. | 
 
 **Note**  
 A thinking block whose signature has been altered or cannot be decrypted always returns a 400, regardless of these checks or the beta value.
@@ -29,8 +29,10 @@ If a request doesn't set `prefix_mismatch_behavior` and a thinking block fails t
 
 | **Model** | **Outcome when the conversation prefix changed** | 
 | --- | --- | 
-| Claude Fable 5.2, Claude Mythos 5.2 | The request fails with a 400 error. | 
+| Claude Opus 5.6, Claude Sonnet 5.6, Claude Fable 5.2, Claude Mythos 5.2 | The request fails with a 400 error. | 
 | Claude Fable 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5 | For AWS accounts that first used Claude on Amazon Bedrock on or after August 31, 2026 (00:00 UTC), the request fails with a 400 error. For other accounts, the request succeeds and the block reaches the model unchanged. | 
+
+If your AWS account first used Claude on Amazon Bedrock before August 31, 2026, and your application edits conversation history, requests that succeed on Claude Opus 5.5 or Claude Sonnet 5.5 can return the 400 error after you move them to Claude Opus 5.6 or Claude Sonnet 5.6. To keep those requests working, set `prefix_mismatch_behavior` to `"drop_block"`, or stop editing content before thinking blocks.
 
 The date is based on when the AWS account first used Claude on Amazon Bedrock, not on when the AWS account was created. The default for an account can change.
 
@@ -46,13 +48,17 @@ When you switch models partway through a conversation, the model check decides w
 
 | **Thinking blocks produced by** | **Read by** | **Dropped as `model_binding_mismatch` on** | 
 | --- | --- | --- | 
-| Claude Fable 5.2 | Claude Fable 5.2, Claude Mythos 5.2 | Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Opus 5 | 
-| Claude Mythos 5.2 | Claude Fable 5.2, Claude Mythos 5.2 | Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Opus 5 | 
-| Claude Fable 5.1 | Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5.2, Claude Mythos 5.2 | Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Opus 5 | 
-| Claude Mythos 5.1 | Claude Mythos 5.1, Claude Fable 5.1, Claude Fable 5.2, Claude Mythos 5.2 | Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Opus 5 | 
-| Claude Opus 5.5 | Claude Opus 5.5, Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1 | Claude Sonnet 5.5, Claude Haiku 5.5, Claude Opus 5 | 
-| Claude Sonnet 5.5 | Claude Sonnet 5.5, Claude Opus 5.5, Claude Fable 5.2, Claude Mythos 5.2 | Claude Haiku 5.5, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5 | 
-| Claude Haiku 5.5 | Claude Haiku 5.5, Claude Opus 5.5, Claude Sonnet 5.5, Claude Fable 5.2, Claude Mythos 5.2 | Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5 | 
+| Claude Opus 5.6 | Claude Opus 5.6 | Claude Sonnet 5.6, Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Opus 5 | 
+| Claude Sonnet 5.6 | Claude Sonnet 5.6, Claude Opus 5.6 | Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Opus 5 | 
+| Claude Fable 5.2 | Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.6 | Claude Sonnet 5.6, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Opus 5 | 
+| Claude Mythos 5.2 | Claude Fable 5.2, Claude Mythos 5.2, Claude Opus 5.6 | Claude Sonnet 5.6, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Opus 5 | 
+| Claude Fable 5.1 | Claude Fable 5.1, Claude Mythos 5.1, Claude Fable 5.2, Claude Mythos 5.2 | Claude Opus 5.6, Claude Sonnet 5.6, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Opus 5 | 
+| Claude Mythos 5.1 | Claude Mythos 5.1, Claude Fable 5.1, Claude Fable 5.2, Claude Mythos 5.2 | Claude Opus 5.6, Claude Sonnet 5.6, Claude Opus 5.5, Claude Sonnet 5.5, Claude Haiku 5.5, Claude Opus 5 | 
+| Claude Opus 5.5 | Claude Opus 5.5, Claude Opus 5.6, Claude Sonnet 5.6, Claude Fable 5.2, Claude Mythos 5.2, Claude Fable 5.1, Claude Mythos 5.1 | Claude Sonnet 5.5, Claude Haiku 5.5, Claude Opus 5 | 
+| Claude Sonnet 5.5 | Claude Sonnet 5.5, Claude Opus 5.5, Claude Opus 5.6, Claude Sonnet 5.6, Claude Fable 5.2, Claude Mythos 5.2 | Claude Haiku 5.5, Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5 | 
+| Claude Haiku 5.5 | Claude Haiku 5.5, Claude Opus 5.5, Claude Sonnet 5.5, Claude Opus 5.6, Claude Sonnet 5.6, Claude Fable 5.2, Claude Mythos 5.2 | Claude Fable 5.1, Claude Mythos 5.1, Claude Opus 5 | 
+
+Claude Opus 5.6 and Claude Sonnet 5.6 also read thinking from Claude Opus 5, Claude Sonnet 5, Claude Opus 4.8, and earlier models. Moving an unedited conversation onto or off Claude Opus 5.6 or Claude Sonnet 5.6 doesn't return the prefix-check 400 error.
 
 ## The block\_binding request object (beta)
 <a name="claude-messages-thinking-block-binding-request-object"></a>
@@ -112,7 +118,7 @@ Each entry has one of the following `type` values:
 ## Organization-locked thinking
 <a name="claude-messages-thinking-block-binding-organization-locked"></a>
 
-On Claude Fable 5.2, Claude Mythos 5.2, Claude Sonnet 5.5, and Claude Haiku 5.5, each thinking block is also bound to the AWS account (or customer group) that produced it, in addition to the model and conversation-prefix checks. A block replayed from a different account, or one minted in a Claude app (claude.ai or Claude Code), is dropped before the model runs; the request still succeeds and the model does not see that earlier reasoning.
+On Claude Opus 5.6, Claude Sonnet 5.6, Claude Fable 5.2, Claude Mythos 5.2, Claude Sonnet 5.5, and Claude Haiku 5.5, each thinking block is also bound to the AWS account (or customer group) that produced it, in addition to the model and conversation-prefix checks. A block replayed from a different account, or one minted in a Claude app (claude.ai or Claude Code), is dropped before the model runs; the request still succeeds and the model does not see that earlier reasoning.
 
 By default the drop is silent. With the `thinking-binding-controls-2026-08-01` beta, each dropped block is listed in the top-level `input_transformations` array:
 
@@ -126,7 +132,7 @@ By default the drop is silent. With the `thinking-binding-controls-2026-08-01` b
 
 Replaying thinking blocks within the same AWS account (or customer group) is unaffected. Without the `thinking-binding-controls-2026-08-01` beta, the response does not include an `input_transformations` field. In the same-account case with the beta, the field is present as an empty array (`[]`).
 
-This binding applies on Claude Fable 5.2, Claude Mythos 5.2, Claude Sonnet 5.5, and Claude Haiku 5.5; earlier models are unaffected.
+This binding applies on Claude Opus 5.6, Claude Sonnet 5.6, Claude Fable 5.2, Claude Mythos 5.2, Claude Sonnet 5.5, and Claude Haiku 5.5; earlier models, including Claude Opus 5.5, are unaffected.
 
 ## Error responses
 <a name="claude-messages-thinking-block-binding-error-responses"></a>
@@ -154,6 +160,7 @@ This error is permanent for that request — an automatic retry loop will not cl
 + Changes that invalidate later thinking blocks include editing earlier messages, changing `system` or `tools`, re-rendering an earlier message with different values (such as the current date), and changing earlier tool results or images. For an image or document referenced by URL, the check covers the fetched content, so a URL whose content changes between turns also invalidates later thinking.
 + Changes that are safe include appending messages and changing `output_config.effort`, `max_tokens`, `tool_choice`, `metadata`, or `cache_control`. Server-side compaction doesn't count as an edit.
 + Removing thinking blocks from the start or end of the history, or removing all of them, is valid. Removing a thinking block from the middle invalidates every later thinking block.
++ On Claude Opus 5.6, Claude Sonnet 5.6, and Claude Sonnet 5.5, removing, reordering, or inserting a progress-update block (returned with `display: "updates"`) also counts as an edit. Claude Opus 5.5 allows these changes.
 + Avoid one-off content injected into earlier turns (for example, a transient system message or reminder text appended to the last user turn). These change the conversation prefix and invalidate later thinking blocks. Use mid-conversation system messages instead.
 + If your application rewrites conversation history, drop thinking blocks from the rewritten point onward, or set `prefix_mismatch_behavior` to `"drop_block"`.
 + When using the Converse API with a model that supports it, pass the beta value and `thinking.block_binding` through `additionalModelRequestFields`.

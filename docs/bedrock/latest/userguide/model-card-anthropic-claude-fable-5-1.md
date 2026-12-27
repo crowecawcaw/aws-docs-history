@@ -18,7 +18,7 @@ Claude Fable 5.1 is Anthropic's frontier model for ambitious coding, long-horizo
 + **Model lifecycle:** Active
 + **Context window:** 1M tokens
 + **Max output tokens:** 128K
-+ **Sampling parameters:** temperature must be 1.0 or unset; top\_p must be 0.99 or unset; temperature and top\_p cannot be specified together; top\_k is not supported
++ **Sampling parameters:** Set `temperature` to 1.0 or `top_p` to 0.99, or leave both unset. `top_k` isn't supported.
 + **Reasoning:** Supported (adaptive thinking is always on and cannot be disabled; effort level configurable — low, medium, high, xhigh, max; default: high) See [Adaptive thinking](claude-messages-adaptive-thinking.html).
 + **Preserved thinking:** Thinking blocks are bound to the model and the conversation prefix that produced them. If you change earlier turns, the request can return a 400 error, depending on when your AWS account first used Claude on Amazon Bedrock. For more information, see [Preserved thinking](claude-messages-thinking-block-binding.html).
 + **Knowledge cutoff:** June 2026
@@ -167,6 +167,11 @@ Amazon Bedrock offers multiple service tiers to match your workload requirements
 | **Standard** | **Priority** | **Flex** | **Reserved** | 
 | --- | --- | --- | --- | 
 | ![supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-yes.png) Yes | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) No | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) No | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) No | 
+
+## Batch Inference
+<a name="model-card-anthropic-claude-fable-5-1-batch"></a>
+
+Claude Fable 5.1 doesn't support batch inference. Batch inference processes many prompts asynchronously as a single job, reading the prompts from files in Amazon S3 and writing the responses to Amazon S3. For the models that support it, see [Process multiple prompts with batch inference](batch-inference.md).
 
 ## Regional Availability
 <a name="model-card-anthropic-claude-fable-5-1-regional-availability"></a>

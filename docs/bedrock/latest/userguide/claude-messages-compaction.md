@@ -20,6 +20,8 @@ The `compact-2026-01-12` mechanism is supported on the following models:
 
 | Model | Model ID | 
 | --- | --- | 
+| Claude Opus 5.6 | `anthropic.claude-opus-5-6` | 
+| Claude Sonnet 5.6 | `anthropic.claude-sonnet-5-6` | 
 | Claude Fable 5.2 | `anthropic.claude-fable-5-2` | 
 | Claude Mythos 5.2 | `anthropic.claude-mythos-5-2` | 
 | Claude Haiku 5.5 | `anthropic.claude-haiku-5-5` | 

@@ -34,7 +34,7 @@ Use Amazon-managed storage by setting your data retention mode to `aws_review`.
 | **Input Modalities** | **Output Modalities** | 
 | --- | --- | 
 | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) Audio — No | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) Embedding — No | 
-| ![supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-yes.png) Image — Yes | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) Image — No | 
+| ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) Image — No | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) Image — No | 
 | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) Speech — No | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) Speech — No | 
 | ![supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-yes.png) Text — Yes | ![supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-yes.png) Text — Yes | 
 | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) Video — No | ![not-supported](https://docs.aws.amazon.com/bedrock/latest/userguide/images/icons/icon-no.png) Video — No | 
@@ -122,7 +122,7 @@ For JSON Schema output with the Converse API, you must set `additionalModelReque
 
 **Converse content blocks**
 
-On the `bedrock-runtime` endpoint, Converse accepts `text` and `image` content blocks in user messages. This model doesn't accept `document` content blocks, and it doesn't accept an `image` content block inside a `toolResult`. A request that includes either is rejected with a `ValidationException`. To send a document to this model, use the Responses API with an `input_file` content part instead.
+On the `bedrock-runtime` endpoint, Converse accepts `text` content blocks in user messages. This model doesn't accept `image` or `document` content blocks. A request that includes one is rejected with a `ValidationException`. To send a document to this model, use the Responses API with an `input_file` content part instead.
 
 ## Pricing
 <a name="model-card-openai-gpt-6-cyber-pricing"></a>
@@ -243,7 +243,7 @@ For more information, see [Daybreak for OpenAI models](openai-daybreak.md).
 
 **Step 1 - AWS Account:** If you have an AWS account already, skip this step. If you are new to AWS, sign up for an [AWS account](https://portal.aws.amazon.com/billing/signup).
 
-**Step 2 - API key:** Open the [Amazon Bedrock console](https://console.aws.amazon.com/bedrock/home#/api-keys/long-term/create) and generate a long-term API key.
+**Step 2 - API key:** Generate a short-term API key in the Amazon Bedrock console, in the AWS Region that you call. A short-term key lasts up to 12 hours. For more information, see [Generate a short-term API key](api-keys.md#api-keys-gen-short).
 
 **Step 3 - Get the SDK:** To use this getting started guide, you must have Python already installed. Then install the relevant software depending on the APIs you are using.
 

@@ -28,10 +28,12 @@ The following table lists the models available in Amazon Bedrock that add a wate
 | Anthropic | Claude Opus 4.8 | Text | On | Anthropic watermark detection | 
 | Anthropic | Claude Opus 5 | Text | On | Anthropic watermark detection | 
 | Anthropic | Claude Opus 5.5 | Text | On | Anthropic watermark detection | 
+| Anthropic | Claude Opus 5.6 | Text | On | Anthropic watermark detection | 
 | Anthropic | Claude Sonnet 4.5 † | Text | On | Anthropic watermark detection | 
 | Anthropic | Claude Sonnet 4.6 † | Text | On | Anthropic watermark detection | 
 | Anthropic | Claude Sonnet 5 | Text | On | Anthropic watermark detection | 
 | Anthropic | Claude Sonnet 5.5 | Text | On | Anthropic watermark detection | 
+| Anthropic | Claude Sonnet 5.6 | Text | On | Anthropic watermark detection | 
 | OpenAI | GPT-5.4 | Text | Off | OpenAI text verification | 
 | OpenAI | GPT-5.5 | Text | Off | OpenAI text verification | 
 | OpenAI | GPT-5.6 Luna | Text | Off | OpenAI text verification | 

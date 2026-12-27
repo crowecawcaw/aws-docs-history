@@ -14,6 +14,8 @@ The following models issue a fallback credit token when they refuse a request. T
 
 | **Source model (issues the token)** | **Model ID** | **Valid fallback models (redeem the token)** | 
 | --- | --- | --- | 
+| Claude Opus 5.6 | anthropic.claude-opus-5-6 | Claude Opus 5.5 (anthropic.claude-opus-5-5), Claude Opus 5 (anthropic.claude-opus-5), Claude Opus 4.8 (anthropic.claude-opus-4-8) | 
+| Claude Sonnet 5.6 | anthropic.claude-sonnet-5-6 | Claude Sonnet 5.5 (anthropic.claude-sonnet-5-5), Claude Sonnet 5 (anthropic.claude-sonnet-5) | 
 | Claude Fable 5.2 | anthropic.claude-fable-5-2 | Claude Opus 5 (anthropic.claude-opus-5), Claude Opus 4.8 (anthropic.claude-opus-4-8) | 
 | Claude Fable 5.1 | anthropic.claude-fable-5-1 | Claude Opus 5 (anthropic.claude-opus-5), Claude Opus 4.8 (anthropic.claude-opus-4-8) | 
 | Claude Fable 5 | anthropic.claude-fable-5 | Claude Opus 5 (anthropic.claude-opus-5), Claude Opus 4.8 (anthropic.claude-opus-4-8) | 
@@ -24,6 +26,20 @@ The following models issue a fallback credit token when they refuse a request. T
 | Claude Sonnet 5.5 | anthropic.claude-sonnet-5-5 | Claude Sonnet 5 (anthropic.claude-sonnet-5) | 
 
 Refusals from other models, including Claude Haiku 5.5, don't carry a fallback credit token. A retry after one of those refusals pays the full cost of writing the fallback model's prompt cache.
+
+**Recommended fallback model by refusal category**
+
+Retry on the following model for each `stop_details.category`. *None* means that no fallback model is recommended for that category.
+
+
+| **`stop_details.category`** | **Claude Opus 5.6** | **Claude Opus 5.5** | **Claude Sonnet 5.6** | **Claude Sonnet 5.5** | 
+| --- | --- | --- | --- | --- | 
+| bio | Claude Opus 5 | Claude Opus 5 | Claude Sonnet 5.5 | None | 
+| cyber | Claude Opus 4.8 | Claude Opus 4.8 | Claude Sonnet 5 | Claude Sonnet 5 | 
+| frontier\_llm | Claude Opus 5.5 | Claude Opus 5 | Claude Sonnet 5 | Claude Sonnet 5 | 
+| cryptanalysis | Claude Opus 5.5 | Claude Opus 5 | Claude Sonnet 5.5 | None | 
+
+Claude Code versions earlier than 2.1.342 receive `cyber` instead of `cryptanalysis` for these refusals.
 
 A refusal from a source model doesn't always carry a token. When no credit is available for the refusal, `fallback_credit_token` and `fallback_has_prefill_claim` are both `null`. Check for a token before you build a redeeming retry.
 
@@ -133,7 +149,7 @@ curl -X POST "https://bedrock-mantle.$BEDROCK_REGION.api.aws/anthropic/v1/messag
 | Target model | The retry must use a valid fallback model for the refused model. See [Supported models](#claude-messages-fallback-credit-supported-models). | 
 | Fields that must match | system, messages, tools, tool\_choice, thinking, and cache\_control, plus output\_config, mcp\_servers, context\_management, and container if you use them. Send them as-is. Don't strip thinking or redacted\_thinking blocks from earlier turns. | 
 | Fields that can change | model, max\_tokens, stop\_sequences, stream, metadata, and service\_tier. | 
-| Beta flags | Send the same beta flags on the retry as on the refused request. A flag that is present on only one of the two requests causes a request body ... does not match error, even if the bodies are identical. Don't add or drop flags based on the target model. On models that include the 1M token context window by default, such as Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, and Claude Opus 4.8, the context-1m-2025-08-07 flag has no effect. Omit it on both requests. | 
+| Beta flags | Send the same beta flags on the retry as on the refused request. A flag that is present on only one of the two requests causes a request body ... does not match error, even if the bodies are identical. Don't add or drop flags based on the target model. On models that include the 1M token context window by default, such as Claude Opus 5.6, Claude Sonnet 5.6, Claude Fable 5.2, Claude Fable 5.1, Claude Fable 5, Claude Opus 5.5, Claude Opus 5, and Claude Opus 4.8, the context-1m-2025-08-07 flag has no effect. Omit it on both requests. | 
 | Retry shape | Choose the retry body based on `fallback_has_prefill_claim`:<br />+ `true` – The refused request body, unchanged, plus one appended `assistant` message whose `content` echoes the refused response's `content`. The fallback model continues the response from where the refused model stopped. Strip trailing whitespace from a final `text` block, and omit any client `tool_use` block that has no matching `tool_result`.<br />+ `false` – The refused request body, unchanged. The fallback model regenerates the response. | 
 
 ## Error handling
@@ -188,7 +204,7 @@ A successfully redeemed retry also reports the redemption in `usage.fallback_cre
 
 If a redeemed retry shows no shift, the token was honored but there was nothing to reprice, for example because the fallback model's cache was already warm.
 
-Fallback credit reduces only the cost of the retry. The refused request itself is billed by its `stop_details.category`: before any output, `bio`, `frontier_llm`, and `reasoning_extraction` refusals are billed, and `cyber`, `general_harms`, and `null` refusals aren't. Amazon Bedrock always bills a mid-stream refusal. For details, see [Billing notes](model-cards-anthropic.md#model-cards-anthropic-billing-notes).
+Fallback credit reduces only the cost of the retry. The refused request itself is billed by its `stop_details.category`: before any output, `bio`, `frontier_llm`, and `reasoning_extraction` refusals are billed, and `cyber`, `cryptanalysis`, `general_harms`, and `null` refusals aren't. Amazon Bedrock always bills a mid-stream refusal. For details, see [Billing notes](model-cards-anthropic.md#model-cards-anthropic-billing-notes).
 
 A `reasoning_extraction` refusal has no recommended fallback model. Change the prompt instead of retrying on another model.
 

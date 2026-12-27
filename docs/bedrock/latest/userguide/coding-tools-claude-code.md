@@ -9,6 +9,7 @@ Bedrock mode works with the Claude models that Amazon Bedrock serves. To use Cla
 ## Prerequisites
 <a name="coding-tools-claude-code-prereqs"></a>
 + Claude Code is installed. See [code.claude.com](https://code.claude.com/docs).
++ To use Claude Opus 5.6 or Claude Sonnet 5.6, you have Claude Code version 2.1.323 or later.
 + Your AWS credentials are available to the tool through the standard credential chain — an AWS AWS CLI profile, environment variables, or an instance or container role.
 + The caller is allowed `bedrock:InvokeModel` and `bedrock:InvokeModelWithResponseStream` on the Claude models you intend to use. Claude Code streams every response, so it needs both.
 + You have access to those models in the AWS Region you plan to call. See [Request access to models](model-access.md).

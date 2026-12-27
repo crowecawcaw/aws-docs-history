@@ -7,6 +7,8 @@ The following Anthropic models are available in Amazon Bedrock:
 
 | **Model** | **Description** | 
 | --- | --- | 
+| [Claude Opus 5.6](model-card-anthropic-claude-opus-5-6.md) | Claude Opus 5.6 is Anthropic's most intelligent Opus model for complex coding and professional work. It can work for hours at a time, navigate large codebases, and create higher-quality visual artifacts. | 
+| [Claude Sonnet 5.6](model-card-anthropic-claude-sonnet-5-6.md) | Claude Sonnet 5.6 improves on Claude Sonnet 5.5 across coding, agentic, and professional tasks. | 
 | [Claude Fable 5.2](model-card-anthropic-claude-fable-5-2.md) | Claude Fable 5.2 is Anthropic's frontier model for technical work, setting a new bar in coding, finance, and the sciences. | 
 | [Claude Mythos 5.2](model-card-anthropic-claude-mythos-5-2.md) | Claude Mythos 5.2 is Anthropic's frontier model for cybersecurity and life sciences research, available through Anthropic's verification programs. | 
 | [Claude Haiku 5.5](model-card-anthropic-claude-haiku-5-5.md) | Claude Haiku 5.5 is the fastest and most efficient model in the Claude 5.5 family, built for high-volume, latency-sensitive work. It's the most capable Haiku model yet, with a clear step up over Claude Haiku 4.5 on coding and agent tasks. | 
@@ -46,8 +48,9 @@ The following billing behaviors apply specifically to Anthropic models on Amazon
   <tr><td><code>"cyber"</code></td><td>The request could enable cyber harm, such as malware or exploit development. Benign cybersecurity work can also trigger this category.</td><td>No</td></tr>
   <tr><td><code>"bio"</code></td><td>The request could enable biological harm, such as dangerous lab methods. Beneficial life sciences work can also trigger this category.</td><td>Yes</td></tr>
   <tr><td><code>"frontier_llm"</code></td><td>The request could help with the development of competing AI models, which is restricted under Anthropic's commercial terms. Benign machine learning work can also trigger this category.</td><td>Yes</td></tr>
+  <tr><td><code>"cryptanalysis"</code></td><td>The request could help with research aimed at breaking widely used cryptography.</td><td>No</td></tr>
   <tr><td><code>"reasoning_extraction"</code></td><td>The request asks the model to reproduce its internal reasoning in the response text. To get reasoning in a structured form instead, use adaptive thinking. This category has no recommended fallback model, so change the prompt instead of retrying on another model.</td><td>Yes</td></tr>
-  <tr><td><code>"general_harms"</code></td><td>The request falls under a usage-policy area outside the four named categories. Benign work can also trigger this category.</td><td>No</td></tr>
+  <tr><td><code>"general_harms"</code></td><td>The request falls under a usage-policy area outside the five named categories. Benign work can also trigger this category.</td><td>No</td></tr>
   <tr><td><code>null</code></td><td>The refusal doesn't map to a named category. <code>null</code> is a valid final value, not a placeholder.</td><td>No</td></tr>
 </tbody>
 </table>

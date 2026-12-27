@@ -16,8 +16,9 @@ Access to this model is limited to eligible customers. For more information, con
 + **EOL no sooner than:** Not Applicable, at least 45 day EOL Notice will be provided
 + **Legacy period:** at least 45 days
 + **Model lifecycle policy:** [Bedrock Model Lifecycle](model-lifecycle.md)
-+ **Model EOL date:** N/A
-+ **Model lifecycle:** Active
++ **Legacy date:** December 16, 2026
++ **Model EOL date:** January 30, 2027
++ **Model lifecycle:** Legacy
 + **Context window:** 1M tokens
 + **Max output tokens:** 128K
 + **Reasoning:** Supported (effort configurable: low, medium, high, xhigh, max; default max)
@@ -71,9 +72,9 @@ Set the effort with the parameter for the API that you call:
 
 **Reasoning summaries**
 
-GLM 5.3 returns a summary of its reasoning. On the Responses API, `reasoning.summary` accepts `auto`, `concise`, or `detailed`. If you don't set `reasoning.summary`, a summary is returned by default and the response's reasoning object reports it as `summary: detailed`. Summaries are returned as reasoning output items with `summary_text`, and when you stream the response they arrive as `response.reasoning_summary_text.delta` events. Encrypted reasoning content remains available by passing `include: ["reasoning.encrypted_content"]`.
+GLM 5.3 doesn't return reasoning summaries. On the Responses API, `reasoning.summary` accepts only `auto`. With `auto`, or with the field left out, the `summary` of the reasoning output item is empty, and the model's reasoning is returned as `reasoning_text` in the item's `content`. Streamed responses don't include `response.reasoning_summary_text.delta` events. Requests that set `reasoning.summary` to `concise`, `detailed`, or any other value fail with a 400 error. The Responses API accepts `include: ["reasoning.encrypted_content"]`, but the response doesn't contain encrypted reasoning content.
 
-On the Converse and ConverseStream operations (`bedrock-runtime`), the summary is returned in `reasoningContent.reasoningText`, and you can send it back in later turns. The Chat Completions API does not return reasoning.
+On the Converse and ConverseStream operations (`bedrock-runtime`), `reasoningContent.reasoningText` contains the model's reasoning, not a summary. The Chat Completions API returns the model's reasoning in the `reasoning` field.
 
 ## Pricing
 <a name="model-card-zai-glm-5-3-pricing"></a>
