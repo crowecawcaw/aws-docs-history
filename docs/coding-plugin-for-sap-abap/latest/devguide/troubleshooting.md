@@ -34,6 +34,22 @@ A chat can stop because the agent is still working on a long turn, is waiting fo
 + If Kiro exits, the plug-in attempts to restart it (the tab shows **Reconnecting…​**).
 + A stopped turn shows **Response stopped**, with **Resend** and **Continue**.
 
+  **TLS certificate errors on a network that inspects HTTPS traffic**   
+Some company networks inspect HTTPS traffic and re-sign it with a corporate certificate authority (CA). Kiro CLI rejects those connections unless it trusts that CA. When it rejects them, the chat shows these messages after you send a prompt:  
++ "A TLS certificate error occurred. This may indicate a proxy or certificate configuration issue. Please check your network settings."
++ "The AI model rejected this request, so the response has stopped. Try sending your message again, or start a new chat if the problem continues."
+Sending the message again doesn’t help. Ask your IT team for the CA certificate files, add them under **Preferences**, AWS Coding Plugin for SAP ABAP, **Security**, and then send your prompt again. For more information about the setting, see [Security](preferences-reference.md#preferences-reference-security) in the preferences reference.  
+If **Details** on the **Security** page shows a warning for a file, read it. A certificate that isn’t a CA certificate covers only the host it was issued to, so ask your IT team for the CA certificate instead.  
+If you set `SSL_CERT_FILE` or `NODE_EXTRA_CA_CERTS` yourself before you started Eclipse, Coding Plugin replaces them with its own certificate bundle while at least one file on the list can be used. Add the file the variable pointed to, so that its certificates stay trusted.  
+Some connections might not use the certificates on the **Security** page:  
++ On Windows and macOS, Kiro CLI’s web fetch, MCP server sign-in (OAuth), and telemetry connections use the operating system’s trust store. For these connections, your company’s CA must be in that trust store.
++ MCP servers that Kiro CLI starts receive the certificates through the `SSL_CERT_FILE` and `NODE_EXTRA_CA_CERTS` environment variables. Whether a server uses them depends on its runtime.
++ Commands the agent runs in a shell run with the environment Eclipse was started with, so they don’t receive the certificates.
+When Kiro CLI starts, Coding Plugin checks the files again and can show one of these banners in the chat panel:  
++ "One or more certificate files could not be used." A file on the list is missing or unreadable, holds only expired or not-yet-valid certificates, or holds no certificate. PKCS \#7 (`.p7b`) files aren’t supported, so convert them to PEM. To see why a file isn’t used, select it on the **Security** page and check its status under **Details**. Coding Plugin still uses the certificates in the other files.
++ "The Coding Plugin could not read the system’s trusted certificates, so your configured certificates are not used by every part of the agent." To use them anyway, clear **Bundle other trusted roots** on the **Security** page.
+Each banner clears the next time Kiro CLI starts without the problem.
+
  **A reopened conversation never finishes loading in Windows**   
 In Windows, reopening a conversation can fail part of the way through. The conversation never finishes loading, its chat tab cannot be closed, or Eclipse’s menus disappear.  
 This happens when the chat’s Content Font does not include characters that the conversation uses. Examples are Japanese, Chinese, Korean, Thai, Hindi, and emoji, and with some fonts Arabic or Hebrew. Windows needs extra drawing resources to show that text, and it limits the drawing resources one program can use.  
@@ -83,7 +99,7 @@ When you contact support, attach a diagnostics bundle.
 
 1. Attach the ZIP file to your support request.
 
-The ZIP file contains the plug-in’s logs, your configuration, a snapshot of the plug-in’s state, and the result of its self-diagnosis.
+The ZIP file contains the plug-in’s logs, your configuration, a snapshot of the plug-in’s state, and the result of its self-diagnosis. It also records the certificate files from the **Security** page with their status, and the certificate, proxy, and Node.js environment variables. The plug-in replaces a user name and password in a proxy address with `redacted`.
 
 **Note**  
 The bundle includes your chat transcripts (prompts and replies). At the DEBUG log level with **Capture ACP frames** on, raw messages exchanged with Kiro CLI are also captured. Secrets such as tokens are stripped automatically from ACP frames. Review an archive before you share it.

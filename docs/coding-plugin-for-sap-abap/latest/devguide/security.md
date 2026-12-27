@@ -23,6 +23,8 @@ On your machine, Coding Plugin launches Kiro CLI as a child process and communic
 
 Kiro CLI handles sign-in to the backend service, using any sign-in option that Kiro supports, such as AWS Builder ID or AWS IAM Identity Center. For more information about sign-in options, see [Authentication](https://kiro.dev/docs/getting-started/authentication/) on the Kiro website.
 
+If your network inspects HTTPS traffic, you can list your company’s certificate authority (CA) certificate files on the **Security** preferences page. Coding Plugin passes them to Kiro CLI and, through environment variables, to the MCP servers it starts. Eclipse’s own connections, to SAP systems and to update sites, keep their existing trust settings. For more information, see [Security](preferences-reference.md#preferences-reference-security) in the preferences reference and [Troubleshooting](troubleshooting.md#troubleshooting-https-inspection).
+
 ### What data leaves your machine
 <a name="security-data"></a>
 

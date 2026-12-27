@@ -7,7 +7,7 @@
 ## AWS Coding Plugin for SAP ABAP preferences
 <a name="preferences-reference-settings"></a>
 
-Open the preferences from **Preferences**, AWS Coding Plugin for SAP ABAP. The page you land on holds the connection to Kiro and to SAP. The rest of the settings are grouped by task on four subpages. Eclipse lists them in this order: **Onboarding**, **Behavior**, **MCP Servers**, and **Diagnostics**.
+Open the preferences from **Preferences**, AWS Coding Plugin for SAP ABAP. The page you land on holds the connection to Kiro and to SAP. The rest of the settings are grouped by task on subpages, which Eclipse lists in this order: **Onboarding**, **Behavior**, **MCP Servers**, **Security**, and **Diagnostics**.
 
 ### Main page
 <a name="preferences-reference-main"></a>
@@ -35,6 +35,16 @@ Open the preferences from **Preferences**, AWS Coding Plugin for SAP ABAP. The p
 This page covers your Model Context Protocol (MCP) servers, and which of the plug-in’s own tools the agent can reach.
 +  **User MCP servers** and **Workspace MCP servers** give the path of each `mcp.json` file, with a link that opens it, or creates it from a starter template if it does not exist yet. The workspace row becomes available once a Coding Plugin project is open. Kiro reads these files itself, so an entry you add takes effect on your next session.
 +  **Bridge Tool Categories** selects which categories of the plug-in’s own tools the agent can see and call: **Coding Plugin Introspection**, **Eclipse tools**, and **Additional SAP ADT functions**. Clearing a category hides its tools from the agent. Changes take effect after a session restart.
+
+### Security
+<a name="preferences-reference-security"></a>
+
+Use this page if your company’s network inspects HTTPS traffic and re-signs it with its own certificate authority (CA). Coding Plugin passes the CA certificate files you list here to Kiro CLI each time it launches the CLI. The settings apply to every workspace of the Eclipse installation. They don’t change how Eclipse connects to SAP systems or to update sites.
++  **Certificate files** lists the files you want the agent to trust, in Privacy-Enhanced Mail (PEM) or Distinguished Encoding Rules (DER) format. Choose **Add** and **Remove** to change the list. Coding Plugin reads each file again whenever it starts Kiro CLI, so it picks up a certificate replaced at the same path.
++  **Details** shows each certificate in the selected file, whether the agent uses it, and the reason when it doesn’t or when there’s a warning.
++  **Bundle other trusted roots**, selected by default, adds the certificates your operating system already trusts to the ones you list. When you clear it, MCP servers that read `SSL_CERT_FILE` trust only the files you list.
+
+Applying a change restarts the agent, which stops a running agent turn. For more information about which connections use the certificates and what to do if a connection still fails, see [Troubleshooting](troubleshooting.md#troubleshooting-https-inspection).
 
 ### Diagnostics
 <a name="preferences-reference-diagnostics"></a>
