@@ -15,6 +15,9 @@ You can retrieve an access point's network origin using the AWS CLI, AWS SDKs, o
 ***Example: Create an access point that's restricted to Amazon VPC access***  
 The following example creates an access point named `example-vpc-ap` for bucket `amzn-s3-demo-bucket` in account `123456789012` that allows access only from the `vpc-1a2b3c` Amazon VPC. The example then verifies that the new access point has a network origin of `VPC`.  
 
+------
+#### [ AWS CLI ]
+
 ```
 $ aws fsx create-and-attach-s3-access-point --name {{example-vpc-ap}} --type OPENZFS --openzfs-configuration \
    VolumeId={{fsvol-0123456789abcdef9}},FileSystemIdentity='{Type=POSIX,PosixUser={Uid={{1234567}},Gid={{1234567}}}}' \
@@ -47,6 +50,8 @@ $ {
      }
   }
 ```
+
+------
 
 To use an access point with a Amazon VPC, you must modify the access policy for your Amazon VPC endpoint. Amazon VPC endpoints allow traffic to flow from your Amazon VPC to Amazon S3. They have access control policies that control how resources within the Amazon VPC are allowed to interact with Amazon S3. Requests from your Amazon VPC to Amazon S3 only succeed through an access point if the Amazon VPC endpoint policy grants access to both the access point and the underlying bucket.
 

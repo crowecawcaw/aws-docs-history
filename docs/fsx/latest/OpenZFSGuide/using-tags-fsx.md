@@ -95,7 +95,10 @@ This policy allows the user to create a file system only when they tag it with a
 ```
 
 **Example policy – Create backups only of Amazon FSx file systems with a specific tag**  
-This policy allows users to create backups only of file systems that are tagged with the key value pair `key=Department, value=Finance`, and the backup will be created with the tag `Deparment=Finance`.    
+This policy allows users to create backups only of file systems that are tagged with the key value pair `key=Department, value=Finance`, and the backup will be created with the tag `Deparment=Finance`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -131,8 +134,13 @@ This policy allows users to create backups only of file systems that are tagged 
 }
 ```
 
+------
+
 **Example policy – Create a file system with a specific tag from backups with a specific tag**  
-This policy allows users to create file systems that are tagged with `Department=Finance` only from backups that are tagged with `Department=Finance`.    
+This policy allows users to create file systems that are tagged with `Department=Finance` only from backups that are tagged with `Department=Finance`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -156,8 +164,13 @@ This policy allows users to create file systems that are tagged with `Department
 }
 ```
 
+------
+
 **Example policy – Delete file systems with specific tags**  
-This policy allows a user to delete only file systems that are tagged with `Department=Finance`. If they create a final backup, then it must be tagged with `Department=Finance`.    
+This policy allows a user to delete only file systems that are tagged with `Department=Finance`. If they create a final backup, then it must be tagged with `Department=Finance`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -191,3 +204,5 @@ This policy allows a user to delete only file systems that are tagged with `Depa
     ]
 }
 ```
+
+------
