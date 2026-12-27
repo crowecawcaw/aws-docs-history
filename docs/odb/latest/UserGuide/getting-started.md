@@ -93,7 +93,7 @@ You can use Oracle Database@AWS in the following AWS Regions:
 | Asia Pacific (Osaka) | ap-northeast-3 | apne3-az2, apne3-az3 | 
 | Asia Pacific (Mumbai) | ap-south-1 | aps1-az2, aps1-az3 | 
 | Asia Pacific (Hyderabad) | ap-south-2 | aps2-az1, aps2-az3 | 
-| Asia Pacific (Singapore) | ap-southeast-1 | apse1-az1 | 
+| Asia Pacific (Singapore) | ap-southeast-1 | apse1-az1, apse1-az2 | 
 | Asia Pacific (Sydney) | ap-southeast-2 | apse2-az1, apse2-az2 | 
 | Asia Pacific (Melbourne) | ap-southeast-4 | apse4-az1, apse4-az3 | 
 
