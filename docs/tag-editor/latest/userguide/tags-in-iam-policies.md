@@ -39,7 +39,10 @@ For complete details about a condition key and how to use it, see the page linke
 <a name="tags-iam-policy-examples"></a>
 
 **Example 1: Force users to attach a specific tag when they create a resource**  
-The following example IAM permissions policy shows how to force the user who creates or modifies an IAM policy's tags to include a tag with the key `Owner`. Also, the policy requires that the value of the tag is set to the same value as the `Owner` tag currently attached to the calling principal. For this strategy to work, all principals must have an `Owner` tag attached, and users must be prevented from modifying that tag. If an attempt to create or modify a policy occurs without including the `Owner` tag, the policy doesn't match and the operation isn't allowed.    
+The following example IAM permissions policy shows how to force the user who creates or modifies an IAM policy's tags to include a tag with the key `Owner`. Also, the policy requires that the value of the tag is set to the same value as the `Owner` tag currently attached to the calling principal. For this strategy to work, all principals must have an `Owner` tag attached, and users must be prevented from modifying that tag. If an attempt to create or modify a policy occurs without including the `Owner` tag, the policy doesn't match and the operation isn't allowed.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -62,8 +65,13 @@ The following example IAM permissions policy shows how to force the user who cre
 }
 ```
 
+------
+
 **Example 2: Use tags to limit access to a resource to its "owner"**  
-The following example IAM permissions policy lets the user stop a running Amazon EC2 instance only if the calling principal is tagged with the same `project` tag value as the instance.    
+The following example IAM permissions policy lets the user stop a running Amazon EC2 instance only if the calling principal is tagged with the same `project` tag value as the instance.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -86,6 +94,8 @@ The following example IAM permissions policy lets the user stop a running Amazon
   ]
 }
 ```
+
+------
 This example is an example of [attribute-based access control (ABAC)](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html). For more information and additional examples of using IAM policies to implement a tag-based access control strategy, see the following topics in the *AWS Identity and Access Management User Guide*:  
 + [Controlling access to AWS resources using tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html)
 + [Controlling access to and for IAM users and roles using tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_iam-tags.html)
