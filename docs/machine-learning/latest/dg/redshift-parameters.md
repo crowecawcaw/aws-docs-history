@@ -29,7 +29,10 @@ Amazon ML requires an Amazon Redshift username and password to connect to your A
  Use this parameter to specify the name of the IAM role that Amazon ML should use to configure the security groups for the Amazon Redshift cluster and the bucket policy for the Amazon S3 staging location.  
 If you don't have an IAM role that can access Amazon Redshift, Amazon ML can create a role for you. When Amazon ML creates a role, it creates and attaches a customer managed policy to an IAM role. The policy that Amazon ML creates grants Amazon ML permission to access only the cluster that you specify.  
 If you already have an IAM role to access Amazon Redshift, you can type the ARN of the role, or choose the role from the drop down list. IAM roles with Amazon Redshift access are listed at the top of the drop down.  
-The IAM role must have the following contents:    
+The IAM role must have the following contents:  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -49,6 +52,8 @@ The IAM role must have the following contents:
     }]
 }
 ```
+
+------
 For more information about Customer Managed Policies, see [Customer Managed Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_managed-vs-inline.html#customer-managed-policies) in the *IAM User Guide*.
 
 **Amazon Redshift SQL Query**  
