@@ -110,9 +110,11 @@ Dates with only a month and a year are approximate, and will be updated with the
 
 | Minor engine version | Community release date | RDS release date | RDS end of Extended Support date | 
 | --- | --- | --- | --- | 
+| 13.23-rds.20261112\* | Not applicable | 22 December 2026 | 31 March 2028 | 
 | 13.23-rds.20260819\* | Not applicable | 10 November 2026 | 31 March 2028 | 
 | 13.23-rds.20260514\* | Not applicable | 29 September 2026 | 30 September 2027 | 
 | 13.23-rds.20260224\* | Not applicable | 15 May 2026 | 30 September 2027 | 
+| 12.22-rds.20261113\* | Not applicable | 22 December 2026 | 29 February 2028 | 
 | 12.22-rds.20260820\* | Not applicable | 10 November 2026 | 29 February 2028 | 
 | 12.22-rds.20260514\* | Not applicable | 29 September 2026 | 30 September 2027 | 
 | 12.22-rds.20260224\* | Not applicable | 15 May 2026 | 30 September 2027 | 
@@ -120,6 +122,7 @@ Dates with only a month and a year are approximate, and will be updated with the
 | 12.22-rds.20250814\* | Not applicable | 29 September 2025 | 31 October 2026 | 
 | 12.22-rds.20250508\* | Not applicable | 4 June 2025 | 31 October 2026 | 
 | 12.22-rds.20250220\* | Not applicable | 3 April 2025 | 31 October 2026 | 
+| 11.22-rds.20261202\* | Not applicable | 22 December 2026 | 31 March 2027 | 
 | 11.22-rds.20260822\* | Not applicable | 10 November 2026 | 31 March 2027 | 
 | 11.22-rds.20260514\* | Not applicable | 29 September 2026 | 31 March 2027 | 
 | 11.22-rds.20260224\* | Not applicable | 15 May 2026 | 31 March 2027 | 
