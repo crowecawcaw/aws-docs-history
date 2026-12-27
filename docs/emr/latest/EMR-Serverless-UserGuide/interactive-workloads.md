@@ -35,7 +35,10 @@ Set up a job runtime role. For more information, refer to [Create a job runtime 
 **To run the interactive notebooks from EMR Studio**  
 Add the following additional permissions to the IAM policy for the Studio users:  
 + **`emr-serverless:AccessInteractiveEndpoints`** - Grants permission to access and connect to the interactive application that you specify as `Resource`. This permission is required to attach to an EMR Serverless application from an EMR Studio Workspace.
-+ **`iam:PassRole`** - Grants permission to access the IAM execution role that you plan to use when you attach to an application. The appropriate `PassRole`permission is required to attach to an EMR Serverless application from an EMR Studio Workspace.  
++ **`iam:PassRole`** - Grants permission to access the IAM execution role that you plan to use when you attach to an application. The appropriate `PassRole`permission is required to attach to an EMR Serverless application from an EMR Studio Workspace.
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -70,6 +73,8 @@ Add the following additional permissions to the IAM policy for the Studio users:
   ]
 }
 ```
+
+------
 
 ## Configuring interactive applications
 <a name="interactive-configure"></a>
