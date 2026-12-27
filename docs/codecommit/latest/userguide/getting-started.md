@@ -455,6 +455,9 @@ This step is written with the assumption you have permissions to create IAM user
 **Tip**  
 If you want the IAM user to be able to push commits to any repository associated with the IAM user, enter this instead:  
 
+   ------
+   #### [ JSON ]
+
 ****  
 
    ```json
@@ -472,6 +475,8 @@ If you want the IAM user to be able to push commits to any repository associated
      ]
    }
    ```
+
+   ------
 For information about other CodeCommit action and resource permissions you can give to users, see [Authentication and access control for AWS CodeCommit](auth-and-access-control.md).
 
 1. In the navigation pane, choose **Users**.
