@@ -13,20 +13,33 @@ You have a quota of certificates that you can create over a 365-day period. For 
 <a name="deleting-distribution-certificate"></a>
 
 **Important**  
-The **Delete** option is unavailable if the certificate you want to delete is in use. To delete certificates that are in use, you must first change the custom domains of the distribution that are using the certificate, or disable custom domains on the distribution that are using the certificate.
+The **Delete certificate** option is unavailable if the certificate that you want to delete is in use. To delete a certificate that's in use, first change or disable the custom domains of the distribution that uses it. For more information, see [Change custom domains for your distribution](amazon-lightsail-changing-distribution-custom-domains.md) and [Disable custom domains for your distribution](amazon-lightsail-disabling-distribution-custom-domains.md).
 
-Complete the following procedure to delete an SSL/TLS certificate for your distribution.
+You can delete an SSL/TLS certificate for your distribution by using the Lightsail console or the AWS CLI.
+
+------
+#### [ Console ]
 
 1. Sign in to the [Lightsail console](https://lightsail.aws.amazon.com/).
 
-1. In the left navigation pane, choose **Networking**.
+1. In the left navigation pane, choose **Certificates**.
+**Note**  
+The **Certificates** page doesn't list load balancer SSL/TLS certificates. You manage a load balancer certificate from the load balancer that it's attached to. For more information, see [Remove SSL/TLS certificates from a Lightsail load balancer](delete-tls-ssl-certificate-lightsail-load-balancer-https.md).
 
-1. Choose the name of the distribution from which you want to delete the SSL/TLS certificate. If the certificate is not currently in use, then you can choose any distribution because all of your certificates are listed in every distribution.
+1. In the list of certificates, locate the certificate that you want to delete. You can use the **Certificate name**, **AWS Region**, and **Status** columns to identify the certificate. The **Attached resource** column shows whether a certificate is in use.
 
-1. Choose the **Domains** tab on your distribution's management page, and then choose **Custom domain**.
+1. In the **Actions** column for that certificate, choose the ellipsis icon (⋮), and then choose **Delete certificate**.
 
-1. In the **Certificates** section of the page, choose the ellipsis icon (⋮) for the certificate that you want to delete, and choose **Delete**.
+1. In the confirmation dialog box, review the information and any warnings, provide any requested confirmation, and then confirm that you want to delete the certificate.
 
-   The **Delete** option is unavailable if the certificate you want to delete is in use. To delete certificates that are in use, you need to first change the custom domains of the distribution that is using the certificate, or disable custom domains on the distribution that is using the certificate. For more information, see [Change custom domains for your distribution](amazon-lightsail-changing-distribution-custom-domains.md) and [Enable custom domains for your distribution](amazon-lightsail-disabling-distribution-custom-domains.md#amazon-lightsail-disabling-distribution-custom-domains.title).
+------
+#### [ AWS CLI ]
++ To delete a certificate, use the `delete-certificate` AWS CLI command. Replace {{CertificateName}} with the name of the certificate that you want to delete.
 
-1. Choose **Yes, delete** to confirm the deletion.
+  ```
+  aws lightsail delete-certificate --region us-east-1 --certificate-name {{CertificateName}}
+  ```
+**Note**  
+Distribution certificates are located in the US East (N. Virginia) Region, so you include `--region us-east-1`.
+
+------
