@@ -2,7 +2,7 @@
 
 # emr-7.14.0 (Amazon EMR on EC2) Common Vulnerabilities and Exposures (CVE)
 
-This page lists every entry in the OpenVEX document for emr-7.14.0 on Amazon EMR on EC2. Each entry is one CVE in one component. It shows document version 31, published December 19, 2026. Security scanners should read the document itself: [Download the OpenVEX document (JSON)](https://downloads.aws.com/emr/openvex/emr-7-14-0-ec2-format-v1/Nightly/latest/emr-7-14-0-ec2-format-v1.openvex.json). To get an earlier day's file, use [Daily archive](emr-7-14-0-ec2-daily-archive.md).
+This page lists every entry in the OpenVEX document for emr-7.14.0 on Amazon EMR on EC2. Each entry is one CVE in one component. It shows document version 35, published December 24, 2026. Security scanners should read the document itself: [Download the OpenVEX document (JSON)](https://downloads.aws.com/emr/openvex/emr-7-14-0-ec2-format-v1/Nightly/latest/emr-7-14-0-ec2-format-v1.openvex.json). To get an earlier day's file, use [Daily archive](emr-7-14-0-ec2-daily-archive.md).
 
 ## Summary
 <a name="emr-7-14-0-ec2-common-vulnerabilities-exposures-summary"></a>
@@ -10,7 +10,7 @@ This page lists every entry in the OpenVEX document for emr-7.14.0 on Amazon EMR
 
 | Status | CVEs | Entries | 
 | --- | --- | --- | 
-| Not affected | 399 | 1,744 | 
+| Not affected | 402 | 1,747 | 
 
 **Find a CVE or file**  
 Use your browser's find (Ctrl\+F, or Command\+F on a Mac). The table lists CVEs by ID, newest first. Component is the JAR's file path, or the package name for an Amazon Linux or Python package. Type is JAR, Amazon Linux package or Python package. Version or purl and the raw justification value help you match a scanner finding to the JSON document.
@@ -987,6 +987,7 @@ Our analysis and testing indicate these CVEs don't impact this release in its de
 | [CVE-2026-49844](https://nvd.nist.gov/vuln/detail/CVE-2026-49844) | `/mnt/notebook-env/bin/aws-emr-notebook-agent-http-server-1.26.0.jar` | JAR | 1.26.0 | `vulnerable_code_not_in_execute_path`<br />The affected code is present but Amazon EMR never runs it | 
 | [CVE-2026-49844](https://nvd.nist.gov/vuln/detail/CVE-2026-49844) | `/usr/lib/hbase-operator-tools/hbase-hbck2-1.2.0.jar` | JAR | 1.2.0 | `vulnerable_code_not_in_execute_path`<br />The affected code is present but Amazon EMR never runs it | 
 | [CVE-2026-49844](https://nvd.nist.gov/vuln/detail/CVE-2026-49844) | `/usr/lib/phoenix/lib/log4j-api-2.18.0.jar` | JAR | 2.18.0 | `vulnerable_code_not_in_execute_path`<br />The affected code is present but Amazon EMR never runs it | 
+| [CVE-2026-48586](https://nvd.nist.gov/vuln/detail/CVE-2026-48586) | `/usr/lib/spark/jars/libthrift-0.12.0.jar` | JAR | 0.12.0 | `vulnerable_code_not_in_execute_path`<br />The affected code is present but Amazon EMR never runs it | 
 | [CVE-2026-48526](https://nvd.nist.gov/vuln/detail/CVE-2026-48526) | **pyjwt** | Python package | pkg:pypi/pyjwt@2.10.1 | `vulnerable_code_not_in_execute_path`<br />The affected code is present but Amazon EMR never runs it | 
 | [CVE-2026-48525](https://nvd.nist.gov/vuln/detail/CVE-2026-48525) | **pyjwt** | Python package | pkg:pypi/pyjwt@2.10.1 | `vulnerable_code_not_in_execute_path`<br />The affected code is present but Amazon EMR never runs it | 
 | [CVE-2026-48524](https://nvd.nist.gov/vuln/detail/CVE-2026-48524) | **pyjwt** | Python package | pkg:pypi/pyjwt@2.10.1 | `vulnerable_code_not_in_execute_path`<br />The affected code is present but Amazon EMR never runs it | 
@@ -1232,6 +1233,7 @@ Our analysis and testing indicate these CVEs don't impact this release in its de
 | [CVE-2026-18401](https://nvd.nist.gov/vuln/detail/CVE-2026-18401) | `/usr/lib/spark/jars/jackson-core-2.15.2.jar` | JAR | 2.15.2 | `vulnerable_code_not_in_execute_path`<br />The affected code is present but Amazon EMR never runs it | 
 | [CVE-2026-18401](https://nvd.nist.gov/vuln/detail/CVE-2026-18401) | `/usr/lib/spark/yarn/spark-3.5.8-amzn-0-yarn-shuffle.jar` | JAR | 2.15.2 | `vulnerable_code_not_in_execute_path`<br />The affected code is present but Amazon EMR never runs it | 
 | [CVE-2026-18401](https://nvd.nist.gov/vuln/detail/CVE-2026-18401) | `/usr/lib/zookeeper/lib/jackson-core-2.15.2.jar` | JAR | 2.15.2 | `vulnerable_code_not_in_execute_path`<br />The affected code is present but Amazon EMR never runs it | 
+| [CVE-2026-13346](https://nvd.nist.gov/vuln/detail/CVE-2026-13346) | **pip** | Python package | pkg:pypi/pip@24.2 | `vulnerable_code_not_in_execute_path`<br />The affected code is present but Amazon EMR never runs it | 
 | [CVE-2026-10532](https://nvd.nist.gov/vuln/detail/CVE-2026-10532) | `/usr/share/aws/emr/cassandra/lib/logback-core-1.2.12.jar` | JAR | 1.2.12 | `vulnerable_code_not_in_execute_path`<br />The affected code is present but Amazon EMR never runs it | 
 | [CVE-2026-10532](https://nvd.nist.gov/vuln/detail/CVE-2026-10532) | `/usr/lib/bigtop-utils/bigtop-configure/lib/logback-core-1.4.14.jar` | JAR | 1.4.14 | `vulnerable_code_not_in_execute_path`<br />The affected code is present but Amazon EMR never runs it | 
 | [CVE-2026-10532](https://nvd.nist.gov/vuln/detail/CVE-2026-10532) | `/usr/lib/zookeeper/contrib/zookeeper-contrib-rest/lib/logback-core-1.2.13.jar` | JAR | 1.2.13 | `vulnerable_code_not_in_execute_path`<br />The affected code is present but Amazon EMR never runs it | 
@@ -1346,6 +1348,7 @@ Our analysis and testing indicate these CVEs don't impact this release in its de
 | [CVE-2025-11143](https://nvd.nist.gov/vuln/detail/CVE-2025-11143) | `/usr/lib/phoenix-connectors/phoenix-spark/phoenix5-spark-shaded-6.0.0-SNAPSHOT.jar` | JAR | 6.0.0-SNAPSHOT | `vulnerable_code_not_in_execute_path`<br />The affected code is present but Amazon EMR never runs it | 
 | [CVE-2025-11143](https://nvd.nist.gov/vuln/detail/CVE-2025-11143) | `/usr/lib/zookeeper/lib/jetty-http-9.4.56.v20240826.jar` | JAR | 9.4.56.v20240826 | `vulnerable_code_cannot_be_controlled_by_adversary`<br />Attackers can't supply the input needed to trigger the vulnerable code | 
 | [CVE-2025-9624](https://nvd.nist.gov/vuln/detail/CVE-2025-9624) | `/usr/lib/trino/plugin/opensearch/org.opensearch_opensearch-common-2.19.3.jar` | JAR | 2.19.3 | `vulnerable_code_cannot_be_controlled_by_adversary`<br />Attackers can't supply the input needed to trigger the vulnerable code | 
+| [CVE-2025-8869](https://nvd.nist.gov/vuln/detail/CVE-2025-8869) | **pip** | Python package | pkg:pypi/pip@24.2 | `vulnerable_code_not_in_execute_path`<br />The affected code is present but Amazon EMR never runs it | 
 | [CVE-2025-7962](https://nvd.nist.gov/vuln/detail/CVE-2025-7962) | `/usr/lib/hbase/lib/jakarta.mail-1.6.7.jar` | JAR | 1.6.7 | `vulnerable_code_not_in_execute_path`<br />The affected code is present but Amazon EMR never runs it | 
 | [CVE-2024-57699](https://nvd.nist.gov/vuln/detail/CVE-2024-57699) | `/usr/lib/phoenix-connectors/phoenix-spark/phoenix5-spark-shaded-6.0.0-SNAPSHOT.jar` | JAR | 6.0.0-SNAPSHOT | `vulnerable_code_not_in_execute_path`<br />The affected code is present but Amazon EMR never runs it | 
 | [CVE-2024-52046](https://nvd.nist.gov/vuln/detail/CVE-2024-52046) | `/usr/lib/hive/jdbc/hive-jdbc-3.1.3-amzn-24-standalone.jar` | JAR | 3.1.3-amzn-24 | `vulnerable_code_not_in_execute_path`<br />The affected code is present but Amazon EMR never runs it | 
