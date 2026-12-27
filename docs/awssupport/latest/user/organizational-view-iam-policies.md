@@ -7,7 +7,10 @@ You can use the following AWS Identity and Access Management (IAM) policies to a
 **Example : **Full access to organizational view****  
 The following policy allows full access to the organizational view feature. A user with these permissions can do the following:  
 + Enable and disable organizational view
-+ Create, view, and download reports  
++ Create, view, and download reports
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -66,8 +69,13 @@ The following policy allows full access to the organizational view feature. A us
 }
 ```
 
+------
+
 **Example : Read access to organizational view**  
-The following policy allows read-only access to organizational view for Trusted Advisor. A user with these permissions can only view and download existing reports.    
+The following policy allows read-only access to organizational view for Trusted Advisor. A user with these permissions can only view and download existing reports.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -99,6 +107,8 @@ The following policy allows read-only access to organizational view for Trusted 
     ]
 }
 ```
+
+------
 You can also create your own IAM policy. For more information, see [Creating IAM Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create.htmlorgs_integrate_services.html) in the *IAM User Guide*.
 
 **Note**  

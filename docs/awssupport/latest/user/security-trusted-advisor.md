@@ -223,7 +223,10 @@ In the AWS Management Console, a separate `trustedadvisor` IAM namespace control
 
 **Example : Allow Trusted Advisor API operations only**  
 The following policy allows users access to the Support API operations for Trusted Advisor, but not the rest of the Support API operations. For example, users can use the API to view and refresh checks. They can't create, view, update, or resolve AWS Support cases.   
-You can use this policy to call the Trusted Advisor API operations programmatically, but you can't use this policy to view or refresh checks in the Trusted Advisor console.    
+You can use this policy to call the Trusted Advisor API operations programmatically, but you can't use this policy to view or refresh checks in the Trusted Advisor console.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -260,6 +263,8 @@ You can use this policy to call the Trusted Advisor API operations programmatica
     ]
 }
 ```
+
+------
 
 For more information about how IAM works with Support and Trusted Advisor, see [Actions](security_iam_service-with-iam.md#security_iam_service-with-iam-id-based-policies-actions).
 
