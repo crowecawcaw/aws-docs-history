@@ -3,7 +3,7 @@
 # Open the Contact Control Panel (CCP) or agent workspace
 
 Use the following URLs to open the Contact Control Panel (CCP) or agent workspace:
-+ CCP: `https://{{instance name}}.my.connect.aws/ccp-v2/`
++ CCP: `https://{{instance-name}}.my.connect.aws/ccp-v2/`
 + Agent workspace: `https://{{instance-name}}.my.connect.aws/agent/`
 
 Your IT department or the person who set up Connect Customer provides the instance name.

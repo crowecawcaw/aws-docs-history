@@ -25,7 +25,7 @@ Before using the Connect assistant in the UI builder, verify the following:
 ## Access the Connect assistant
 <a name="connect-assistant-ui-builder-access"></a>
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. Use an Admin account, or an account that has **Channels and flows - Views** and **AI agent designer - AI agents** permissions in its security profile.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. Use an Admin account, or an account that has **Channels and flows - Views** and **AI agent designer - AI agents** permissions in its security profile.
 
 1. In the navigation pane, choose **UI Management**, **Views**.
 

@@ -47,7 +47,7 @@ Flow quick connects are only supported for chat contacts.
 
 **To add quick connects**
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. To find the name of your instance, see [Find your Connect Customer instance ID or ARN](find-instance-arn.md).
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. To find the name of your instance, see [Find your Connect Customer instance ID or ARN](find-instance-arn.md).
 
 1. On the navigation menu, choose **Routing**, **Quick connects**.
 

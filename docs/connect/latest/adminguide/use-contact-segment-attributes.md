@@ -17,7 +17,7 @@ To implement contact segment attributes, you first create predefined attributes,
 ## Step 1: Create a predefined attribute
 <a name="create-predefined-attribute"></a>
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. Use an **Admin** account, or an account assigned to a security profile that has **Routing** - **Predefined attributes** - **Create** permission. 
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. Use an **Admin** account, or an account assigned to a security profile that has **Routing** - **Predefined attributes** - **Create** permission. 
 
 1. In Connect Customer, on the left navigation menu, choose **Routing**, **Predefined attributes**. 
 

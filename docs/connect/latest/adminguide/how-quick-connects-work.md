@@ -14,7 +14,7 @@ Let's say an agent named John is talking to a customer. During the conversation 
 
 Here's what John and Maria do, and what flow blocks are triggered: 
 
-1. John chooses the **Quick Connect** button on his CCP. (On the earlier CCP, the button is named **Transfer**). He selects **Maria** from the list of quick connects. 
+1. John chooses the **Quick Connect** button on his CCP. He selects **Maria** from the list of quick connects. 
 
    When John does this, his CCP banner changes to **Connected**. However, the call isn't actually connected to Maria yet. 
 
@@ -54,7 +54,7 @@ Another agent, Maria, is assigned to handle contacts in the PasswordReset queue.
 
 Here's what John and Maria do, and what flow blocks are triggered:
 
-1. John chooses the **Quick Connect** button on his CCP. (On the earlier CCP, the button is named **Transfer**). He chooses to transfer the contact to the PasswordReset queue. As soon as John chooses the PasswordReset quick connect, his CCP banner shows **Connecting**. 
+1. John chooses the **Quick Connect** button on his CCP. He chooses to transfer the contact to the PasswordReset queue. As soon as John chooses the PasswordReset quick connect, his CCP banner shows **Connecting**. 
 **Important**  
 Even though the status of the transferred call (internal-transfer) shows on John's CCP banner as **Connecting**, the contact is not yet transferred to the PasswordReset queue.  
 ![The CCP, the status banner says Internal transfer Connecting.](https://docs.aws.amazon.com/connect/latest/adminguide/images/contact-flow-transfer-transfer-connecting.png)

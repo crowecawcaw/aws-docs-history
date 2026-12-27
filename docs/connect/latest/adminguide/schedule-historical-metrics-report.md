@@ -52,7 +52,7 @@ Before you schedule a historical metrics report, here are a few things you need 
 ## How to schedule a historical metrics report
 <a name="howto-schedule-historical-metrics-report"></a>
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/.
 
 1. Create a new report and save it, or open a saved report.
 
@@ -69,7 +69,7 @@ Before you schedule a historical metrics report, here are a few things you need 
 
 To get to the page where you can delete a scheduled report, you need to create another temporary scheduled report.
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/.
 
 1. On the navigation menu, choose **Analytics and optimization**, **Dashboards and reports**. 
 

@@ -9,7 +9,7 @@ This topic explains how to add users using the Connect Customer admin website. T
 ## Add a user individually
 <a name="add-a-user"></a>
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. Use an **Admin** account, or an account assigned to a security profile that has **Users - Create** permission.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. Use an **Admin** account, or an account assigned to a security profile that has **Users - Create** permission.
 
 1. In Connect Customer, on the left navigation menu, choose **Users**.
 

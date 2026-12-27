@@ -9,7 +9,7 @@ To do this, you need the **Analytics and Optimization** - **Saved reports (admin
 ## View and delete reports
 <a name="saved-reports-delete-view"></a>
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. Use an account that has **Save reports (admin) - All** in it's the security profile.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. Use an account that has **Save reports (admin) - All** in it's the security profile.
 
 1. On the navigation menu, choose **Analytics and Optimization**, **Dashboards and reports**. 
 

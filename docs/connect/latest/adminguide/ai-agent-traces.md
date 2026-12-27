@@ -49,7 +49,7 @@ You can drill down into AI agent trace details in two ways:
 On the **Contact details** page, under the **Automated Interaction** tab, toggle **Show flow & trace details** to show or hide automated interaction details for Flows, Lex bots, and AI agents.
 
 **Note**  
-Please allow up to 30 minutes after a contact terminates for the Automated Interaction Log to become available, and the toggle to be activated.
+Please allow up to 1 hour after a contact disconnects for the Automated Interaction Log to become available, and the toggle to be activated.
 
 ![Toggle to show flow and trace details on the Contact details page.](https://docs.aws.amazon.com/connect/latest/adminguide/images/ai-agent-traces-toggle-details.png)
 

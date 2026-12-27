@@ -17,7 +17,7 @@ Before you begin, make sure that your security profile has the **Users and permi
 
 **To create a workspace**
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/.
 
 1. On the navigation menu, choose **UI Management**, **Workspaces**.
 

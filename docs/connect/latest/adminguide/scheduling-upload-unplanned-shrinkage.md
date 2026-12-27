@@ -19,7 +19,7 @@ To upload unplanned shrinkage data, you must have the following security profile
 ## Upload unplanned shrinkage data
 <a name="scheduling-unplanned-shrinkage-upload"></a>
 
-1. Log in to the Connect Customer admin website at `https://{{instance name}}.my.connect.aws/`.
+1. Log in to the Connect Customer admin website at `https://{{instance-name}}.my.connect.aws/`.
 
 1. In the navigation pane, choose **Analytics and Optimization**, **Scheduling**.
 

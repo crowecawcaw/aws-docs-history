@@ -19,7 +19,7 @@ For example, if there's something in the audit report you want to recreate, or i
 
 For a list of required permissions to perform this procedure, see [Assign permissions](dashboard-required-permissions.md). 
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/.
 
 1. Choose **Analytics and optimization**, **Historical metrics**, **Agents**, **Agent activity audit**.
 

@@ -8,7 +8,7 @@ This topic explains how to create a queue using the Connect Customer admin websi
 
 **To create a queue**
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. Use an **Admin** account, or an account that has **Routing** - **Queues** - **Create** permission in its security profile.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. Use an **Admin** account, or an account that has **Routing** - **Queues** - **Create** permission in its security profile.
 
 1. On the Connect Customer admin website, on the navigation menu, choose **Routing**, **Queues**, **Add new queue**.
 

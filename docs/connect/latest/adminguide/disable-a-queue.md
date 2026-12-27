@@ -11,7 +11,7 @@ Only users who have a security profile with **Routing** - **Queues** - ** Enable
 
 **To temporarily disable an active queue**
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. Use an **Admin** account, or an account that has **Routing** - **Queues** - ** Enable/Disable** permission in its security profile.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. Use an **Admin** account, or an account that has **Routing** - **Queues** - ** Enable/Disable** permission in its security profile.
 
 1. On the Connect Customer admin website, on the navigation menu, choose **Routing**, **Queues**.
 

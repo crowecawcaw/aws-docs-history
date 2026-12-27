@@ -40,16 +40,15 @@ With this first option, you can significantly reduce your blast radius.
 
 We recommend trying Option 1 and testing it with more than 200 calls. Test for softphone errors, dropped calls, and conference/transfer functionality. If your error rate is greater than 2 percent, there might be an issue with proxy resolution. If that's the case, consider using Option 2. 
 
-To allow traffic for Amazon EC2 endpoints, allow access for the URL and port, as shown in the first row of the following table. Do this instead of allowing all of the IP address ranges listed in the ip-ranges.json file. You get the same benefit using a domain for CloudFront, as shown in the second row of the following table.
+To allow traffic for Amazon EC2 endpoints, allow access for the URLs and ports in the following table. Do this instead of allowing all of the IP address ranges listed in the ip-ranges.json file. You get the same benefit using a domain for CloudFront, as shown in the first row of the following table.
 
 
 | Domain/URL allowlist | AWS Region | Ports | Direction | Traffic | 
 | --- | --- | --- | --- | --- | 
-| rtc\*.connect-telecom.{{region}}.amazonaws.com<br />This is used by ccp\# (v1).<br />Please see the note following this table. | Replace {{region}} with the Region where your Connect Customer instance is located | 443 (TCP) | OUTBOUND | SEND/RECEIVE | 
 | Following is the minimum allowlist for **\*.my.connect.aws**:<br />+  {{myInstanceName}}.my.connect.aws/ccp-v2 <br />+  {{myInstanceName}}.my.connect.aws/api <br />+  {{myInstanceName}}.my.connect.aws/auth/authorize <br />+  {{myInstanceName}}.my.connect.aws/awas/api <br />+  \*.cloudfront.net <br />Following is the minimum allowlist for **\*.awsapps.com**: **.awsapps.com** is an old domain that is going away. For instructions about updating your domain to **my.connect.aws**, see [Update your Connect Customer domain](update-your-connect-domain.md). <br />+  {{myInstanceName}}.awsapps.com/connect/ccp-v2 <br />+  {{myInstanceName}}.awsapps.com/connect/api <br />+  {{myInstanceName}}.awsapps.com/connect/auth/authorize <br />+  {{myInstanceName}}.awsapps.com/connect/awas/api <br />+  \*.cloudfront.net  | Replace {{myInstanceName}} with the alias of your Connect Customer instance | 443 (TCP) | OUTBOUND | SEND/RECEIVE | 
 | \*.telemetry.connect.{{region}}.amazonaws.com | Replace {{region}} with the location of your Connect Customer instance | 443 (TCP) | OUTBOUND | SEND/RECEIVE | 
 | participant.connect.{{region}}.amazonaws.com | Replace {{region}} with the location of your Connect Customer instance | 443 (TCP) | OUTBOUND | SEND/RECEIVE | 
-| \*.transport.connect.{{region}}.amazonaws.com<br />This is used by ccp-v2. | Replace {{region}} with the location of your Connect Customer instance | 443 (TCP) | OUTBOUND | SEND/RECEIVE | 
+| \*.transport.connect.{{region}}.amazonaws.com | Replace {{region}} with the location of your Connect Customer instance | 443 (TCP) | OUTBOUND | SEND/RECEIVE | 
 | {{Amazon S3 bucket name}}.s3.{{region}}.amazonaws.com | Replace {{Amazon S3 bucket name}} with the name of the location where you store attachments. Replace {{region}} with the location of your Connect Customer instance | 443 (TCP) | OUTBOUND | SEND/RECEIVE | 
 | `*.signin.aws`<br />`*.apps.signin.aws`<br />`*.threat-mitigation.aws.amazon.com`<br />The new sign-in page for non-SAML instances uses these endpoints. | No replacement needed. If your Connect Customer instance is in an AWS GovCloud (US) Region, use the endpoints listed in [Testing the new Connect Customer sign-in experience](new-signin-experience.md) instead. | 443 (TCP) | OUTBOUND | SEND/RECEIVE | 
 | `amcs-captcha-prod-{{Region}}.s3.dualstack.{{Region}}.amazonaws.com`<br />`amcs-captcha-prod-us-east-1.s3.dualstack.us-east-1.amazonaws.com`<br />The new sign-in page for non-SAML instances uses these endpoints. | Replace {{Region}} with the location of your Connect Customer instance, for example ap-northeast-1. | 443 (TCP) | OUTBOUND | SEND/RECEIVE | 
@@ -60,7 +59,7 @@ To allow traffic for Amazon EC2 endpoints, allow access for the URL and port, as
 Fully qualified domain names (FQDNs) cannot be changed or customized on a per-customer basis. Instead, use [Option 2 - allow IP address ranges](#option2).
 
 **Tip**  
-When using `rtc*.connect-telecom.{{region}}.amazonaws.com`, ` *.transport.connect.{{region}}.amazonaws.com`, and `https://myInstanceName.awsapps.com`, in certain proxy applications, web socket handling might impact functionality. Be sure to test and validate before deploying to a production environment.
+When using `*.transport.connect.{{region}}.amazonaws.com` and `https://myInstanceName.awsapps.com`, in certain proxy applications, web socket handling might impact functionality. Be sure to test and validate before deploying to a production environment.
 
 The following table lists the CloudFront domains used for static assets if you want to add domains to your allowlist instead of IP ranges:
 

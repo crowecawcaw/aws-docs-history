@@ -6,7 +6,7 @@ You can list the phone numbers claimed to your Connect Customer instance by usin
 
 **To list phone numbers by using the Connect Customer admin website**
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/.
 
 1. On the navigation menu, choose **Channels**, **Phone numbers**.
 
@@ -14,7 +14,7 @@ You can list the phone numbers claimed to your Connect Customer instance by usin
 
 **To download phone numbers to a CSV file**
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/.
 
 1. On the navigation menu, choose **Channels**, **Phone numbers**, **Download CSV**.
    + ALL of the phone numbers listed on that page are downloaded to the CSV file, regardless of which ones are selected.

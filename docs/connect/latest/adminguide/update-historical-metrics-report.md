@@ -6,7 +6,7 @@ After you save a report, you can update it at any time.
 
 **To update a historical metrics report**
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/.
 
 1. Choose **Analytics and optimization**, **Saved reports**.
 

@@ -198,6 +198,9 @@ The following example shows a typical policy.
 **Note**  
 To use agent assist with chats, tasks, and emails, modify the key policy to allow the `kms:Decrypt`, ` kms:GenerateDataKey*`, and `kms:DescribeKey` permissions to the ` connect.amazonaws.com` service principal. The following code shows a sample policy.   
 
+      ------
+      #### [ JSON ]
+
 ****  
 
       ```json
@@ -228,6 +231,8 @@ To use agent assist with chats, tasks, and emails, modify the key policy to allo
           ]
       }
       ```
+
+      ------
 
    1. Choose **Finish**.
 

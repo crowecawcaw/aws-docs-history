@@ -11,7 +11,7 @@ The Bot Analytics page shows data for conversations triggered only from flows. Y
 
 **To view analytics for your bot**
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. Use an Admin account or an account that has the following permissions in its security profile:
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. Use an Admin account or an account that has the following permissions in its security profile:
    + **Channels and Flows** - **Bots** - **View**
    + **Channels and Flows** - **Bots** - **Edit**
    + **Analytics and Optimization** - **Historical metrics** - **Access**

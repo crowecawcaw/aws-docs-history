@@ -431,7 +431,7 @@ The following image is an example of the flow you are going to build using the s
 ![A flow that calls the Invoke AWS Lambda function block.](https://docs.aws.amazon.com/connect/latest/adminguide/images/lambda-exampleFlow.png)
 
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/.
 
 1. On the navigation menu, go to **Routing**, **Flows**, **Create a contact flow**.
 

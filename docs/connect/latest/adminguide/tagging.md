@@ -49,7 +49,7 @@ The following table describes the Connect Customer resources that can be tagged 
 | Routing Profile | Yes | Yes | Yes | 
 | Rules | Yes | Yes | Yes | 
 | Security profile | Yes | Yes | Yes | 
-| Task template | No | No | Yes | 
+| Task template | Yes | Yes | Yes | 
 | Traffic distribution group | No | Yes | Yes | 
 | Transfer destination | No | Yes | Yes | 
 | Use case | No | Yes | Yes | 

@@ -31,7 +31,7 @@ The following image shows these options on the **Telephony and chat options** pa
 **Note**  
 If multi-party calling is already enabled, to also enable enhanced monitoring you need to use the *UpdateInstanceAttribute* API with the `ENHANCED_CONTACT_MONITORING` attribute for the first time. Or, you can turn the feature OFF and then back ON to update your settings. For more information, see [ UpdateInstanceAttribute](https://docs.aws.amazon.com/connect/latest/APIReference/API_UpdateInstanceAttribute.html) in the *Connect Customer API Reference Guide*.
 Any new instances will automatically have this feature enabled.
-Before enabling **Enhanced contact monitoring capabilities**, make sure that you are using the latest version of the [Contact Control Panel](https://docs.aws.amazon.com/connect/latest/adminguide/upgrade-to-latest-ccp.html) (CCP) or [Agent workspace](https://docs.aws.amazon.com/connect/latest/adminguide/agent-user-guide.html). If you are using [StreamsJS](https://github.com/amazon-connect/amazon-connect-streams) to customize or embed the CCP, upgrade to version 2.4.2 or later.
+Before enabling **Enhanced contact monitoring capabilities**, if you are using [StreamsJS](https://github.com/amazon-connect/amazon-connect-streams) to customize or embed the CCP, upgrade to version 2.4.2 or later.
 For instances that do not have a service-linked role, you must create one to enable the feature. For more information on how to enable service-linked roles, see [Use service-linked roles for Connect Customer](https://docs.aws.amazon.com/connect/latest/adminguide/connect-slr.html).
 
 ## Assign security profile permissions
@@ -51,7 +51,7 @@ To allow specific supervisors to barge live conversations, we recommend that you
 **Tip**  
 For the number of supervisors who can monitor a call at the same time, see [Connect Customer feature specifications](feature-limits.md). 
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. Use an account that is assigned the **CallCenterManager** security profile or that has the required security profile permissions.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. Use an account that is assigned the **CallCenterManager** security profile or that has the required security profile permissions.
 
 1. Open your CCP. It must be open before you can barge a call. 
 
@@ -66,7 +66,7 @@ For the number of supervisors who can monitor a call at the same time, see [Conn
 ## Barge live chats with contacts
 <a name="barge-chats-how-to-use"></a>
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. Use an account that is assigned the **CallCenterManager** security profile or that has the required security profile permissions.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. Use an account that is assigned the **CallCenterManager** security profile or that has the required security profile permissions.
 
 1. Open your CCP. It must be open before you can barge a chat. 
 

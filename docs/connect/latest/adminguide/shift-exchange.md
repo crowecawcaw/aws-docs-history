@@ -19,7 +19,7 @@ Want to watch a video that shows how to set up shift exchange? See [How Schedule
 
 1. On the Connect Customer navigation menu, select **Analytics and optimization**, **Scheduling**.
 
-1. On the **Scheduling** page, choose the **Shift activities** tab, choose the shift activity you want to edit, and choose **Edit**.
+1. On the **Scheduling** page, choose the **Activities** tab, and then choose the name of the shift activity you want to edit.
 
 1. On the **Edit shift activities** page, in the **Trade behavior** box, choose one of the following values:
    + **Do not trade shift**: This is the default. Choose this option to block the trade if this shift activity exists. 
@@ -31,9 +31,9 @@ For for the system-created activity **Work**, the default configuration is **Kee
    The following image shows the **Trade behavior** dropdown list.  
 ![The Edit shift activities page, the Trade behavior dropdown list.](https://docs.aws.amazon.com/connect/latest/adminguide/images/shiftexchange-tradebehavior.png)
 
-1. Choose **Save**.
+1. On the **Edit shift activities** page, choose **Save**.
 
-1. On the **Scheduling** page, choose **Staff rules**. In the **Eligible to trade shifts** box, choose **Yes** to allow agents to trade shift with each other. Default = Yes.
+1. On the **Scheduling** page, choose the **Staff rules** tab, and then select the agents. In the **Eligible to trade shifts** box, choose **Yes** to allow agents to trade shift with each other. The default is **Yes**. Then choose **Save**.
 
    The **Eligible to trade shifts** dropdown box is shown in the following image.   
 ![The Scheduling page, the Staff rules tab, the Eligible to trade shift dropdown list.](https://docs.aws.amazon.com/connect/latest/adminguide/images/shiftexchange-shiftrules.png)

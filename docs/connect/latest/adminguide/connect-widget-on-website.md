@@ -15,7 +15,7 @@ The topics in this section explain how to create and customize a communications 
 
 In this step, you create and customize a View that determines the behavior for contacts created through your widget.
 
-1. Log in to the Connect Customer admin website at [https://instance name.my.connect.aws/](https://instance name.my.connect.aws/). Under the **Routing** tab, select **Flows**.
+1. Log in to the Connect Customer admin website at [https://instance-name.my.connect.aws/](https://instance-name.my.connect.aws/). Under the **Routing** tab, select **Flows**.
 
 1. At the top left, choose **Views**.
 
@@ -50,7 +50,7 @@ In this step, you create and customize a View that determines the behavior for c
 
 In this step, you customize the experience of the communications widget for your customers.
 
-1. Log in to the Amazon Connect admin website at [https://instance name.my.connect.aws/](https://instance name.my.connect.aws/). Choose **Customize communications widget**.
+1. Log in to the Amazon Connect admin website at [https://instance-name.my.connect.aws/](https://instance-name.my.connect.aws/). Choose **Customize communications widget**.
 
 1. On the Communications widgets page, choose **Add communications widget** to begin customizing a new communications widget experience. To edit, delete, or duplicate an existing communications widget, choose from the options under the **Actions** column.
 

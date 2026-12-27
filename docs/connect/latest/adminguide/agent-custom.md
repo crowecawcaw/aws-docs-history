@@ -16,7 +16,7 @@ You can't delete a status value but you can disable it so it doesn't appear on t
 
 **To add a new agent status**
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. Use an **Admin** account, or an account that has **Users and permissions** - **Agent status** - **Create** permissions in its security profile.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. Use an **Admin** account, or an account that has **Users and permissions** - **Agent status** - **Create** permissions in its security profile.
 
 1. On the Connect Customer admin website, on the navigation menu, choose **Users**, **Agent status**, **Add new agent status**. The following image shows a sample **Manage agent statuses** page.  
 ![The Manage agent statuses page.](https://docs.aws.amazon.com/connect/latest/adminguide/images/manage-agent-status.png)
@@ -38,7 +38,7 @@ To change the order that the status values appear in the CCP, choose **Reorder a
 
 **To edit an agent status**
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. Use an **Admin** account, or an account that has **Users and permissions** - **Agent status** - **Edit** permissions in its security profile.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. Use an **Admin** account, or an account that has **Users and permissions** - **Agent status** - **Edit** permissions in its security profile.
 
 1. On the Connect Customer admin website, on the navigation menu, choose **Users**, **Agent status**.
 

@@ -6,7 +6,7 @@ You can create a real-time metrics report to view real-time or near-real time me
 
 **To create a real-time metrics report**
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/.
 
 1. Choose **Analytics and optimization**, **Real-time metrics**.
 

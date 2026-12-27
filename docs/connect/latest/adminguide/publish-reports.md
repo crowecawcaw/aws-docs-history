@@ -39,7 +39,7 @@ These permissions are shown in the following image of the **Analytics and Optimi
 
 **To view published reports**
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. Use an account that has the appropriate permissions.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. Use an account that has the appropriate permissions.
 
 1. On the navigation menu, choose **Analytics and optimization**, **Dashboards and reports**. 
 

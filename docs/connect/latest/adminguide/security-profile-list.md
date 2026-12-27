@@ -391,5 +391,5 @@ The following table lists legacy permissions. You can not access these permissio
 | Campaigns - Create | Campaigns.Create | [Create outbound campaigns](how-to-create-campaigns.md). | 
 | Campaigns - Delete | Campaigns.Delete | Delete outbound campaigns. | 
 | Campaigns - Edit | Campaigns.Edit | Edit outbound campaigns. | 
-| Campaigns - Manage | Campaigns.Delete | Manage outbound campaigns. | 
-| Campaigns - View |   | View outbound campaigns. | 
+| Campaigns - Manage | Campaigns.Manage | Manage outbound campaigns. | 
+| Campaigns - View | Campaigns.View | View outbound campaigns. | 

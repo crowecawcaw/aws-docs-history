@@ -3,7 +3,7 @@
 # Emergency login to the Connect Customer admin website
 
 As a best practice, users assigned to the Connect Customer **Admin** security profile should always use their Connect Customer instance URL to login:
-+ Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/.
++ Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/.
 
 This method ensures the appropriate levels security.
 

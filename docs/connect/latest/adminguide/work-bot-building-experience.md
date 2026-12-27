@@ -6,7 +6,7 @@ You can build complete Lex bots in the Connect Customer admin website without ev
 
 **To create a bot**
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. Use an Admin account or an account that has **Channels and Flows** - **Bots** - **Create** permission in its security profile.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. Use an Admin account or an account that has **Channels and Flows** - **Bots** - **Create** permission in its security profile.
 
 1. In the navigation pane, choose **Conversational AI**, and then choose **Bots**.
 

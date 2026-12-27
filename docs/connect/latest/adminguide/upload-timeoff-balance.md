@@ -19,14 +19,21 @@ For the maximum file size that you can upload, see *File size per upload of agen
 
 1. On the **Scheduling** page, choose the **Staff Rules** tab.
 
-1. Choose **Download template** and store the .csv file on your desktop. It looks similar to the following image.  
-![The timeoff balance file for individuals.](https://docs.aws.amazon.com/connect/latest/adminguide/images/schedule-timeoff-balance-ic.png)
+1. Choose **Download**, and then under **Download template**, choose **Time off balance**. Store the .csv file on your desktop. The template contains three columns: `LOGIN`, `TIME_OFF_ACTIVITY_NAME`, and `TIME_OFF_BALANCE_IN_HOURS`. Add one row for each combination of agent and time off activity. The following example shows the file with data added for two agents:
+
+   ```
+   LOGIN,TIME_OFF_ACTIVITY_NAME,TIME_OFF_BALANCE_IN_HOURS
+   mmajor,Vacation,80
+   mmajor,Sick day,40
+   csalazar,Vacation,120.5
+   csalazar,Sick day,36
+   ```
 
 1. Add data or make changes to the .csv file as needed and then save to your desktop with a new file name. 
 **Tip**  
 To delete an agent's time-off balance, upload a blank value in the time-off balance hours column for that agent. 
 
-1. Choose **Upload data** to upload the .csv file. Connect Customer does the following: 
+1. Choose **Upload data**, **Time off balance**, and then upload the .csv file. Connect Customer does the following: 
    + Validates the data and provides details if there are errors.
    + Prompts you for confirmation that you want to upload the data.
    + Uploads the file and displays a confirmation message when complete.
@@ -37,7 +44,7 @@ After the .csv file is successfully uploaded, Connect Customer checks the availa
 ## Download snapshot
 <a name="download-timeoff-snapshot"></a>
 
-Choose **Download snapshot** to download the full set of the last uploaded time off balance and the net time off balance as of the time of download.
+On the **Staff rules** tab, choose **Download**, and then under **Download snapshot**, choose **Time off balance** to download the full set of the last uploaded time off balance and the net time off balance as of the time of download.
 
 ## How the system calculates time off deductions
 <a name="how-system-calculates-time-off-deductions"></a>

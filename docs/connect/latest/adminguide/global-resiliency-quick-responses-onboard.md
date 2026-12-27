@@ -10,7 +10,7 @@ Before you begin, make sure that your instance meets the [Connect Customer Globa
 
 **To set up Global Resiliency for quick responses**
 
-1. In the source Region, create your quick responses knowledge base. To create it in the Connect Customer admin website (https://{{instance name}}.my.connect.aws/), choose **Get started** on the **Quick responses** page. To use a customer managed key, call the [CreateKnowledgeBase](https://docs.aws.amazon.com/connect/latest/APIReference/API_amazon-q-connect_CreateKnowledgeBase.html) API instead, with a `knowledgeBaseType` of `QUICK_RESPONSES`. For instructions on creating the knowledge base, see [Set up a Connect Customer knowledge base to store quick responses](setup-knowledgebase.md).
+1. In the source Region, create your quick responses knowledge base. To create it in the Connect Customer admin website (https://{{instance-name}}.my.connect.aws/), choose **Get started** on the **Quick responses** page. To use a customer managed key, call the [CreateKnowledgeBase](https://docs.aws.amazon.com/connect/latest/APIReference/API_amazon-q-connect_CreateKnowledgeBase.html) API instead, with a `knowledgeBaseType` of `QUICK_RESPONSES`. For instructions on creating the knowledge base, see [Set up a Connect Customer knowledge base to store quick responses](setup-knowledgebase.md).
 
 1. In the source Region, make sure that the knowledge base has a replica key for the replica Region if you encrypt it with a customer managed key. For instructions on setting up the replica key, see [Using customer managed keys with your knowledge base](global-resiliency-quick-responses-cmk.md).
 

@@ -42,7 +42,7 @@ Create a rule for SLA assignment when you want SLAs applied automatically to cas
 
 **To create a rule for SLA assignment**
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. Use a user account that has permissions to create rules.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. Use a user account that has permissions to create rules.
 
 1. On the navigation menu, choose **Analytics and optimization**, **Rules**, and then choose **Create a rule**, **Cases**.
 
@@ -83,7 +83,7 @@ With the API, `CreateRule` accepts up to 50 values in `TargetFieldValues` for an
 
 **To add SLA information to the case list view:**
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/.
 
 1. Open the **Agent Workspace**.  
 ![Open the agent workspace.](https://docs.aws.amazon.com/connect/latest/adminguide/images/cases-sla-viewing-1.png)
@@ -132,7 +132,7 @@ Make sure that Cases sends updates to rules. If it doesn't, breach rules don't r
 
 **To create a rule for SLA breaches**
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. Use a user account that has permissions to create rules.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. Use a user account that has permissions to create rules.
 
 1. On the navigation menu, choose **Analytics and optimization**, **Rules**, and then choose **Create a rule**, **Cases**.
 

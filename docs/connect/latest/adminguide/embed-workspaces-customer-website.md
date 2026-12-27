@@ -35,7 +35,7 @@ For more information, see [Use an allowlist for integrated applications in Conne
 
 **To create a workspace for customers**
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/.
 
 1. On the navigation menu, choose **UI Management**, **Workspaces**.
 

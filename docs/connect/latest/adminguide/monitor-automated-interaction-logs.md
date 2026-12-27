@@ -53,7 +53,7 @@ The following image shows an example of an automated interaction log on the **Co
 
 1. Choose **Show flow & trace details** to show or hide system details about the flows and flow blocks.
 **Note**  
-Please allow up to 30 minutes after a contact terminates for the Automated Interaction Log to become available, and the toggle to be activated.
+Please allow up to 1 hour after a contact disconnects for the Automated Interaction Log to become available, and the toggle to be activated.
 
 1. Choose the flow and block hyperlinks to open the flow designer in a new tab, enabling you to quickly follow along with your flow.
 

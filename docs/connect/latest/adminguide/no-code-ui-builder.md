@@ -22,7 +22,7 @@ The following image shows an example of the UI builder page.
 ## Access the UI builder
 <a name="no-code-ui-builder-how-to-access"></a>
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. Use an Admin account, or an account that has the **Channels and flows - Views** permission in its security profile.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. Use an Admin account, or an account that has the **Channels and flows - Views** permission in its security profile.
 
 1. In the Connect Customer admin website, choose **UI Management**.
 

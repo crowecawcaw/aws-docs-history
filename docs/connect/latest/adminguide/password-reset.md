@@ -4,7 +4,7 @@
 
 **To reset a user's Connect Customer password**
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. Use an Admin account, or a user account that has [security profile permissions](security-profile-list.md) to reset passwords.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. Use an Admin account, or a user account that has [security profile permissions](security-profile-list.md) to reset passwords.
 
 1. In Connect Customer, on the left navigation menu, choose **Users**.
 

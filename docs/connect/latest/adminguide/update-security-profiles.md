@@ -17,7 +17,7 @@ By default, the Connect Customer **Admin** security profile has these permission
 ## How to update security profiles
 <a name="how-to-update-security-profiles"></a>
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. You must be logged in with a Connect Customer account that has permissions to update security profiles.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. You must be logged in with a Connect Customer account that has permissions to update security profiles.
 
 1. Choose **Users**, **Security profiles**.
 

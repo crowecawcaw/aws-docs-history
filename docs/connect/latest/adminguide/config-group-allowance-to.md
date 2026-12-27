@@ -20,7 +20,7 @@ You use a .csv file to quickly specify time off allowances at a hourly level, fo
 
 1. On the **Scheduling** page, choose the **Time off** tab.
 
-1. On the **Download** dropdown menu, choose **Download template**.
+1. Choose **Upload group allowance**. In the **Upload group allowance data** dialog box, choose **download the forecast group CSV template**. If your forecast group uses demand groups, choose **download the demand group CSV template** instead. The demand group template includes an additional `DEMAND_GROUP` column.
 
    The following image shows an example .csv template that contains valid data.  
 ![A sample csv file with time off allowances.](https://docs.aws.amazon.com/connect/latest/adminguide/images/group-allowance-csv.png)
@@ -40,8 +40,8 @@ You use a .csv file to quickly specify time off allowances at a hourly level, fo
 
 1. Choose one or more forecast groups that you want in the download csv file.
 
-1. On the **Download** dropdown menu, choose **Current group allowance balance**, as shown in the following image.  
-![The scheduling page, the time off tab, the download menu.](https://docs.aws.amazon.com/connect/latest/adminguide/images/schedule-timeoff-download.png)
+1. Choose **Download**, as shown in the following image.  
+![The Time off tab, with the Billing forecast group selected.](https://docs.aws.amazon.com/connect/latest/adminguide/images/schedule-timeoff-download.png)
 
    The .csv file includes the data that was last uploaded to Connect Customer. For example, the following image shows the download time off allowance .csv file. 
    + **LAST\_UPLOADED\_GROUP\_ALLOWANCE\_IN\_HOURS**: The last upload for Group 1 was 4.4 hours of vacation.
@@ -57,7 +57,7 @@ For the maximum file size that you can upload, see *File size per upload of time
 
 1. On the **Scheduling** page, choose the **Time off** tab.
 
-1. Choose the Forecast group the group allowance applies to, and then choose **Upload group allowance**. Connect Customer does the following:
+1. Choose **Upload group allowance**. In the **Upload group allowance data** dialog box, choose **Select file**, select your .csv file, and then choose **Upload file**. Connect Customer does the following:
    + Validates the data and provides details if there are errors.
    + Prompts you for confirmation that you want to upload the data.
    + Uploads the file and displays a confirmation message when complete.

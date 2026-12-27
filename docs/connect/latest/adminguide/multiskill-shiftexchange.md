@@ -9,6 +9,6 @@ For information on multi-skill, see [Multi skill scheduling](multiskill-scheduli
 ## To enable shift exchange regardless of demand groups
 <a name="multiskill-shiftexchange-enable"></a>
 
-Check the option to enable cross demand group trade.
+On the **Add shift trade group** or **Edit shift trade group** page, under **Enable cross demand group trade**, select the check box. For more information, see [Create shift trade groups](scheduling-create-shift-trade-groups.md).
 
 ![Restrict shift exchange by demand group.](https://docs.aws.amazon.com/connect/latest/adminguide/images/wfm-shiftexchange-multiskill.png)

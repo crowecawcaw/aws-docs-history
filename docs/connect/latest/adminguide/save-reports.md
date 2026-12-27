@@ -42,7 +42,7 @@ We recommend establishing a naming convention for reports in your organization, 
 ## How to delete saved reports
 <a name="how-to-delete-saved-reports"></a>
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. Use an Admin account or an account that has **Saved reports - Delete** permissions in its security profile.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. Use an Admin account or an account that has **Saved reports - Delete** permissions in its security profile.
 
 1. On the navigation menu, choose **Analytics and optimization**, **Dashboards and reports**.
 

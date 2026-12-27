@@ -45,12 +45,12 @@ For examples that show how Adherent and Non-adherent time are calculated, see [E
 
 You can configure adherence thresholds for individual activities like Break, Training, and Lunch using the following activity threshold settings:
 + **Allowed to:** Choose whether the threshold applies to activity Start or End time.
-+ **Minutes:** Select the threshold duration (1-10 minutes).
++ **Minutes:** Select the threshold duration (1–10 minutes).
 + **When:** Specify if agents can be Early, Late, or Early or late while remaining adherent.
 
-Each activity can have its own threshold configuration to accommodate different operational needs. For example, you might configure a 5-minute early/late threshold for breaks to accommodate agents who are finishing customer interactions. The following two images show these options.
+Each activity can have its own threshold configuration to accommodate different operational needs. For example, you might configure a 5-minute early/late threshold for breaks to accommodate agents who are finishing customer interactions. The following image shows these options for a staffing group.
 
-![Options to configure a 5-minute early/late threshold for breaks.](https://docs.aws.amazon.com/connect/latest/adminguide/images/configure-thresholds.png)
+![The For activities tab of a staffing group, with thresholds for Break, Lunch, and Training.](https://docs.aws.amazon.com/connect/latest/adminguide/images/configure-thresholds.png)
 
 
 ## Configure adherence thresholds
@@ -58,35 +58,42 @@ Each activity can have its own threshold configuration to accommodate different 
 
 Complete the following steps to configure activity-based thresholds.
 
-1. In Connect Customer admin website, navigate to **Schedule Management**, **Shift Activities.**
+1. In Connect Customer admin website, navigate to **Analytics and optimization**, **Scheduling**, and then choose the **Activities** tab.
 
-1. Select an activity, and then choose **Edit**.
+1. Choose the name of an activity.
 
-1. On the **Add shift activity** page, under **Adherence**, set **Track adherence** to **Yes**.  
-![The Adherence and Thresholds sections of the Add shift activity page.](https://docs.aws.amazon.com/connect/latest/adminguide/images/configure-thresholds-2.png)
+1. On the **Edit shift activities** page, under **Adherence**, set **Adherence** to **Yes**.  
+![The Adherence and Thresholds sections of the Edit shift activities page, with a threshold of 5 minutes.](https://docs.aws.amazon.com/connect/latest/adminguide/images/configure-thresholds-2.png)
 
-1. In the **Thresholds** section, choose **Define thresholds**.
+1. In the **Thresholds** section, choose **Add threshold**.
 
 1. Configure the following options:
-   + **Start Early/Late**: How many minutes before/after scheduled time an agent can start.
-   + **Allowable variance**: Minutes allowed to extend or reduce the activity.
+   + **Allowed to**: Choose whether the threshold applies to the activity **Start** or **End** time.
+   + **Minutes**: Select the threshold duration (1–10 minutes).
+   + **When**: Specify if agents can be **Early**, **Late**, or **Early or late** while remaining adherent.
+
+1. On the **Edit shift activities** page, choose **Save**.
 
 ### Staffing group threshold configuration
 <a name="staffing-group-threshold-configuration"></a>
 
  You can configure specific thresholds for activities within a staffing group. Complete the following steps.
 
-1. In Connect Customer admin website, navigate to **Scheduling**, **Staffing Groups**.
+1. In Connect Customer admin website, navigate to **Analytics and optimization**, **Scheduling**, and then choose the **Staffing groups** tab.
 
-1. Select a staffing group.
+1. Choose the name of a staffing group.
 
-1. Under **Adherence Settings**, you can:
-   + Select which activities to override (Break, Training, Lunch)
+1. Under **Adherence thresholds**, choose the **For activities** tab. You can:
+   + For **Choose activities**, select which activities to override (for example, Break, Training, Lunch)
    + Configure specific thresholds for the selected activities:
      + **Allowed to**: Start or End time
-     + **Minutes**: 1-10 minutes
+     + **Minutes**: 1–10 minutes
      + **When**: Early, Late, or Early or late
    + Apply the changes only to selected activities within the staffing group.
+
+   To define thresholds for shifts instead of activities, choose the **For shifts** tab, and then choose **Define threshold**.
+
+1. On the **Edit staffing group** page, choose **Save**.
 
 You can see which thresholds are active in the **Queue and agent performance** dashboard's **Using thresholds** status.
 

@@ -4,7 +4,7 @@
 
 **Note**  
 This is the URL to the CCP website:   
-**https://{{instance name}}.my.connect.aws/ccp-v2/**
+**https://{{instance-name}}.my.connect.aws/ccp-v2/**
 This is the URL to the [agent workspace](#use-agent-workspace):  
 `https://{{instance-name}}.my.connect.aws/agent/`
 

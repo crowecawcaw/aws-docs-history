@@ -17,7 +17,7 @@ By default, the Connect Customer **Admin** security profile has these permission
 
 1. Review [Best practices for Connect Customer and Contact Control Panel (CCP) security profiles](security-profile-best-practices.md).
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/.
 
 1. Choose **Users**, **User management**.
 

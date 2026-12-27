@@ -44,6 +44,13 @@ Citrix has announced end of support for Unified Communications SDK (UC SDK) 3.1,
 
 For more information, see [Optimize Connect Customer audio for Citrix cloud desktops](using-ccp-vdi-citrix-step-by-step.md).
 
+### Connect Customer Customer Global Resiliency now moves queued customer first callbacks during a Region switch
+<a name="dec26-global-resiliency-callbacks"></a>
+
+Connect Customer Customer Global Resiliency now moves queued customer first callbacks to your linked AWS Region during a Region switch. End users who chose a callback instead of waiting on hold get their callback, regardless of which Region serves your traffic. For example, an end user requests a callback in US East (N. Virginia). If you switch traffic to the linked US West (Oregon) Region before the callback is dialed, the callback moves to US West (Oregon). Connect Customer then dials it from there. To adopt this capability, onboard to global routing.
+
+This feature is available in all AWS Regions where [Connect Customer Customer Global Resiliency](https://docs.aws.amazon.com/connect/latest/adminguide/setup-connect-global-resiliency.html) is supported. For more information, see the [Connect Customer Customer Admin Guide](https://docs.aws.amazon.com/connect/latest/adminguide/global-resiliency-for-queued-callbacks.html).
+
 ## November 2026 Updates
 <a name="nov26-release-notes"></a>
 
@@ -4701,7 +4708,7 @@ Occupancy no longer appears on the **Dashboard** page.
   + Resolved an issue where the DTMF tone degraded when agents interacted with Quick connect or Number pad during a session. 
   + Resolved an issue where quick connects sometimes did not appear on a page, even after an agent refreshed it.
   + Improved the experience when a manager "listens in" to multiple chat conversations. Updated the unread message count on the CCP to include messages sent by the customer and those sent by the agent. Previously, the unread message count only included messages sent by the customer.
-+ Published instructions for upgrading to the latest CCP. For more information, see [Upgrade to the latest Connect Customer Contact Control Panel (CCP).](upgrade-to-latest-ccp.md).
++ Published instructions for upgrading to the latest CCP.
 + Published a training video that explains how to use the CCP.
 
 #### Flows

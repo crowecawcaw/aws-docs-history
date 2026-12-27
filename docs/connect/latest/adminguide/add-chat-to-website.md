@@ -48,7 +48,7 @@ The communications widget supports browser notifications for desktop devices. Fo
 
 In this step, you customize the experience of the communications widget for your customers.
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. Choose **Customize communications widget**.  
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. Choose **Customize communications widget**.  
 ![The configuration guide page, the customize communications widget link.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chatwidget-customize-chat-window-button.png)
 
 1. On the **Communications widgets** page, choose **Add communications widget** to begin customizing a new communications widget experience. To edit, delete, or duplicate an existing communications widget, choose from the options under the **Actions** column, as shown in the following image.   

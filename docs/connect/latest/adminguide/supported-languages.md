@@ -132,8 +132,7 @@ Guardrails for AI agents support the same languages as Amazon Bedrock guardrails
 
 | CCP | Supported languages | 
 | --- | --- | 
-| Contact Control Panel - latest version |  +  Chinese (Simplified) <br />+  Chinese (Traditional) <br />+  English <br />+  French <br />+  German <br />+  Italian <br />+  Japanese <br />+  Korean <br />+  Portuguese (Brazilian) <br />+  Spanish   | 
-| Contact Control Panel - earlier version |  +  English <br />+  French <br />+  German <br />+  Italian <br />+  Japanese <br />+  Korean <br />+  Portuguese (Brazilian) <br />+  Spanish   | 
+| Contact Control Panel (CCP) and agent workspace |  +  Chinese (Simplified) <br />+  Chinese (Traditional) <br />+  English <br />+  French <br />+  German <br />+  Italian <br />+  Japanese <br />+  Korean <br />+  Portuguese (Brazilian) <br />+  Spanish   | 
 
 ## Chat message content
 <a name="supported-languages-chat"></a>

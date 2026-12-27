@@ -38,14 +38,18 @@ For example, you might create one staffing group named General Enquiry, and anot
 
 1. On the Connect Customer navigation menu, select **Analytics and optimization**, **Scheduling**.
 
-1. Choose the **Staffing Groups** tab, and then choose **Create staffing group**.
+1. Choose the **Staffing groups** tab, and then choose **Create staffing group**.
 
-1. On the **Create Staffing Group** page, under **Associate to forecast group**, use the dropdown to choose the forecast group to associate with this staffing group. 
+1. On the **Create staffing group** page, enter a **Staffing group name** and an optional description. 
 
-   In the following example, contacts from the queues in the Forecast\_Group\_20220124 will be routed to the agents in this staffing group.
+1. For **Forecast group**, choose the forecast group to associate with this staffing group. Contacts from the queues in the forecast group will be routed to the agents in this staffing group.
 
-1. Choose **Add staff** to add agents and supervisors to this staffing group. Only names for Connect Customer users appear in the list of staff. The following image shows the name Jane Doe, which can be added to the agent list.   
-![The add staff section, the add to agent list option, the name Doe, Jane.](https://docs.aws.amazon.com/connect/latest/adminguide/images/wfm-scheduling-add-staff.png)
+1. For **Primary shift profile**, choose the shift profile that is used for the automated schedule assignment. Optionally, for **Additional shift profiles**, choose the shift profiles that are presented as options to agents during shift bidding.
+
+1. Choose **Add agent** to add agents to this staffing group, and choose **Add supervisor** to add supervisors. Only names for Connect Customer users appear in the list of staff. You can filter the list by agent name, routing profile, or hierarchy group, or turn on **Show only selected** to review your selections. The following image shows the **Add agents** dialog box with six agents selected, listed by first name, last name, and user name.   
+![The Add agents dialog box with six agents selected.](https://docs.aws.amazon.com/connect/latest/adminguide/images/wfm-scheduling-add-staff.png)
+
+1. Choose **Add**. The agents and supervisors appear in the **Staff members** and **Supervisors** lists on the page.
 
 ## Add rules
 <a name="staffing-groups-add-rules"></a>
@@ -55,13 +59,16 @@ To generate a schedule, Connect Customer uses information from the forecast grou
 For example, your contact center opens at 9AM but the forecast says no contacts arrive between 9AM-9:30AM. You can add a rule that, despite what the forecast predicts based on historical demand, there should be a minimum of one agent during this time. This forces Connect Customer to keep one agent in the schedule from 9-9:30AM. In addition, you can add a rule to set the **Working Hours** to start at 9AM, even though the forecast would start it at 9:30AM.
 
 **To add rules**
-+ In the **Rules** section, choose **\+** and then use the dropdown to choose the type of rule to create for the staffing group. For example, you can specify:
-  + **Minimum staff required**: Specify the minimum number of agents that should be available, despite what the forecast indicates. For example, if the forecast says that you do not need any agents in the first half hour that your contact center opens, you can make sure that there is a minimum of one agent during this time. 
-  + **Shift start time: **
-    + **Same Start Time**: This creates schedules with the same shift start time for all staff.
-    + **Previous day's start time**: This creates schedules such that for each agent in the staffing group, a shift does not start earlier than previous day's shift.
-  + **Working time**: Specify the group's minimum and maximum working hours per day or week. This setting applies to all staff in the staffing group. You can override this setting for individual staff. For instructions, see [Create staff rules for scheduling in Connect Customer](scheduling-create-staff-rules.md). 
-  + **Minimum rest between shifts**: Specify the minimum number of hours of rest period a staff should receive between the end of one shift and start of next shift. This setting applies to all staff in the staffing group. You can override this setting for individual staff.
-  + **Consecutive working days**: Specify the minimum and maximum consecutive days each staff in the staffing group should be scheduled for. This setting applies to all staff in the staffing group. You can override this setting for individual staff.
-  + **Maximum consecutive day of the week worked**: For each day of the week, specify if staff should not be scheduled for more than the defined number of times consecutively. For example, do not schedule staff for more than 2 Sundays in a row. This setting applies to all staff in the staffing group.
-  + **Minimum consecutive rest period per week**: Specify the rest period (in hours or days) a staff should receive each week. This setting applies to all staff in the staffing group. 
+
+1. In the **Rules** section, choose **Add rule**, and then for **Rule**, choose the type of rule to create for the staffing group. For example, you can specify:
+   + **Minimum staff required**: Specify the minimum number of agents that should be available, despite what the forecast indicates. For example, if the forecast says that you do not need any agents in the first half hour that your contact center opens, you can make sure that there is a minimum of one agent during this time. 
+   + **Shift start time: **
+     + **Same start time**: This creates schedules with the same shift start time for all staff.
+     + **Previous day's start time**: This creates schedules such that for each agent in the staffing group, a shift does not start earlier than previous day's shift.
+   + **Working time**: Specify the group's minimum and maximum working hours per day or week. This setting applies to all staff in the staffing group. You can override this setting for individual staff. For instructions, see [Create staff rules for scheduling in Connect Customer](scheduling-create-staff-rules.md). 
+   + **Minimum rest between shifts**: Specify the minimum number of hours of rest period a staff should receive between the end of one shift and start of next shift. This setting applies to all staff in the staffing group. You can override this setting for individual staff.
+   + **Consecutive working days**: Specify the minimum and maximum consecutive days each staff in the staffing group should be scheduled for. This setting applies to all staff in the staffing group. You can override this setting for individual staff.
+   + **Maximum consecutive day of the week worked**: For each day of the week, specify if staff should not be scheduled for more than the defined number of times consecutively. For example, do not schedule staff for more than 2 Sundays in a row. This setting applies to all staff in the staffing group.
+   + **Minimum consecutive rest period per week**: Specify the rest period (in hours or days) a staff should receive each week. This setting applies to all staff in the staffing group. 
+
+1. Choose **Create**. If you're editing an existing staffing group, choose **Save**.

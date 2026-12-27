@@ -4,6 +4,9 @@
 
 To prevent others from saving changes to your report, you can make the report read-only before sharing it.
 
+**Note**  
+On analytics dashboards, the read-only toggle has been temporarily disabled and the state of the dashboard's read-only status has been preserved. As a workaround to edit a read only dashboard, you can use the **Save as** option in the **Actions** menu to create a copy, and then edit that one. 
+
 Making your report read-only means the report can be read but changes cannot be saved. If a user tries to make changes to a read-only report, they can only save their changes by using the **Save as** option, which makes a new copy of the report.
 
 When a user who is not the report owner views the **Share report** dialog box, the **Read-Only** toggle is disabled.

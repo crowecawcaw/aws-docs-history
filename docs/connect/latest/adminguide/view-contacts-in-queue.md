@@ -4,7 +4,7 @@
 
 **To view the number of contacts waiting in a queue for an agent**
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. Use an **Admin** account, or an account assigned to a security profile that has **Real-time metrics** - **Access metrics** permissions.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. Use an **Admin** account, or an account assigned to a security profile that has **Real-time metrics** - **Access metrics** permissions.
 
 1. In Connect Customer, on the left navigation menu, choose **Analytics and Optimization**, **Real-time metrics**, and then choose **Queues**.
 

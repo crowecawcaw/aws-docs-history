@@ -35,7 +35,7 @@ Assign users the following permissions in their security profile so they can acc
    + `https://{{instance-name}}.my.connect.aws/agent/`
    + If you access your instance using the awsapps.com domain, use the following URL: `https://{{instance-name}}.awsapps.com/connect/agent/` 
 
-   Where {{instance name}} is provided by your IT department or the individuals that set up Connect Customer for your business.
+   Where {{instance-name}} is provided by your IT department or the individuals that set up Connect Customer for your business.
 
 1. In the agent workspace, choose the **Apps** dropdown menu, and then choose **Performance metrics** to display the **Agent workspace performance dashboard**.
 

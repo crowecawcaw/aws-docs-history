@@ -11,7 +11,7 @@ By default message receipts are already enabled in the [Test chat](chat-testing.
 
 **To enable message receipts in your chat user interface**
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. Choose **Customize communications widget**.  
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. Choose **Customize communications widget**.  
 ![The configuration guide page, the customize communications widget option.](https://docs.aws.amazon.com/connect/latest/adminguide/images/chatwidget-customize-chat-window-button.png)
 
 1. Choose **Edit**.  

@@ -28,15 +28,28 @@ For information about how queue priority and delay work, see [Queues: priority a
 ## How routing transfers works
 <a name="routing-transfers-works"></a>
 
-As the previous section explains, the order in which contacts in queue are handled in Connect Customer depends on multiple factors, including the enqueue time, routing age adjustment, and contact priority. In the case of contacts that experience a transfer, however, Connect Customer handles the routing age adjustment slightly differently: it depends on whether the contact was transferred by an agent, or if it was transferred by a queue-to-queue transfer in a flow or an API. 
+As the previous section explains, the order in which contacts in queue are handled depends on the contact's priority, its enqueue time, and any routing age adjustment. When a contact is transferred, Connect Customer creates a new contact. Whether the new contact keeps the original contact's priority, routing age adjustment, and enqueue time depends on the channel and on how the contact was transferred.
++ **Agent transfer**: an agent transfers the contact to a queue or another agent by using a quick connect.
++ **Queue-to-queue transfer**: while the contact is waiting in a queue, a **Transfer to queue** block in the customer queue flow moves it to a different queue.
 
-The following two scenarios demonstrate how Connect Customer handles the routing age adjustment.
-+ **Agent transfers the contact using a quick connect**: A contact is originally enqueued at time **X** and is then handled by an agent. The agent then transfers it back to a queue using a quick connect at time **Y**. In this scenario: 
-  + The original enqueue time **X** is used to calculate the order in which this contact is ranked in the subsequent queue. 
-  + Any routing age adjustments are applied relative to that contact enqueue time.
-+ **Queue-to-queue transfer**: A contact was in a queue from time **S** and is eventually transferred to a different queue at time **T**. In this scenario:
-  + The new enqueue time **T** is used to calculate the order in which the contact is ranked. 
-  +  Any routing age adjustments are applied relative to that contact enqueue time.
+Consider a contact that is first enqueued at time X and transferred at time Y.
+
+
+|  | Voice | Chat | Tasks | Email | 
+| --- | --- | --- | --- | --- | 
+| **Agent transfer** |  |  |  |  | 
+| Priority | Reset to default (5) | Kept | Kept | Kept | 
+| Routing age adjustment | Removed | Kept | Kept | Kept | 
+| Contact age is measured from | X | X | Y | Y | 
+| **Queue-to-queue transfer** |  |  |  |  | 
+| Priority | Kept | Kept | Kept | Kept | 
+| Routing age adjustment | Kept | Kept | Kept | Kept | 
+| Contact age is measured from | Y | Y | Y | Y | 
+
+**Note**  
+The routing age adjustment is applied relative to the time the contact's age is measured from, as shown in the table.
+A task or email contact transferred by using the [TransferContact](https://docs.aws.amazon.com/connect/latest/APIReference/API_TransferContact.html) API, from a queue or an agent to a queue or an agent, keeps its priority and routing age adjustment. Its age is measured from the transfer time.
+To set a different priority or routing age adjustment on the transferred contact, use a [Change routing priority / age](change-routing-priority.md) block in the transfer flow or the customer queue flow. For voice agent transfers, which reset both values, set them again in the transfer flow if you want to keep them.
 
 ## How routing works with multiple channels
 <a name="routing-profile-channels-works"></a>

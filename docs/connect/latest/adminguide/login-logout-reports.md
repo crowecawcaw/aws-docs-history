@@ -62,7 +62,7 @@ A Login/Logout report includes only login or logout actions by your users that o
 
 **To generate a Login/Logout report**
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/.
 
 1. Choose **Analytics and optimization**, **Login/Logout report**.
 
@@ -84,7 +84,7 @@ After you save your report, you can edit it at any time. When you open a saved r
 
 **To edit a saved Login/Logout report**
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/.
 
 1. Choose **Analytics and optimization**, **Saved reports**.
 

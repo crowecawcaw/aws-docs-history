@@ -18,7 +18,7 @@ You can enable auto-accept using the Edit or Bulk Edit features in Amazon Connec
 
 To Edit or Bulk Edit:
 
-1. Log in to the Connect Customer admin website at https://{{instance name}}.my.connect.aws/. Use an Admin account, or an account with **Users and Permissions** - **Users** - **Create** or **Edit** permission in it's security profile.
+1. Log in to the Connect Customer admin website at https://{{instance-name}}.my.connect.aws/. Use an Admin account, or an account with **Users and Permissions** - **Users** - **Create** or **Edit** permission in it's security profile.
 
 1. On the left navigation menu, choose **Users**, **User management**.
 
