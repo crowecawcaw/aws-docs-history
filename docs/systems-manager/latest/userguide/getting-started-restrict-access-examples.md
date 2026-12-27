@@ -232,7 +232,10 @@ Because the `${aws:userid}` variable resolves to this value for both IAM users a
 Session Manager doesn't support custom tags for this IAM access control policy. You must use the resource tags supplied by AWS, described in the following list.
 
  ** `aws:ssmmessages:target-id` **   
-With this tag key, you include the managed node ID as the value in the policy. In the following policy, the condition allows a user to resume and end only sessions to the node i-02573cafcfEXAMPLE.    
+With this tag key, you include the managed node ID as the value in the policy. In the following policy, the condition allows a user to resume and end only sessions to the node i-02573cafcfEXAMPLE.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -258,10 +261,15 @@ With this tag key, you include the managed node ID as the value in the policy. I
     ]
 }
 ```
+
+------
 If a user tries to resume or end a session for which they haven't been granted permission, they receive an `AccessDeniedException` error.
 
  ** `aws:ssmmessages:session-id` **   
-With this tag key, you allow a user to resume and end only the sessions that they started. The value of this tag is the user ID of the caller, which matches the `${aws:userid}` policy variable. Because `${aws:userid}` resolves to the correct value for both IAM users and role sessions, the following policy applies to both caller types, and you don't need to hardcode a user ID.    
+With this tag key, you allow a user to resume and end only the sessions that they started. The value of this tag is the user ID of the caller, which matches the `${aws:userid}` policy variable. Because `${aws:userid}` resolves to the correct value for both IAM users and role sessions, the following policy applies to both caller types, and you don't need to hardcode a user ID.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -285,7 +293,12 @@ With this tag key, you allow a user to resume and end only the sessions that the
     ]
 }
 ```
-To grant permissions for a specific user instead, you can supply that user's ID as the value. In the following example, `AIDAJQABLZS4A3QDU576Q` represents the unique ID of a user in your AWS account. To retrieve the ID for a user, use the `aws sts get-caller-identity` command and refer to the `UserId` field, or use the IAM `get-user` command. For more information, see [get-user](https://docs.aws.amazon.com/IAM/latest/UserGuide/get-user.html) in the AWS Identity and Access Management section of the *IAM User Guide*.    
+
+------
+To grant permissions for a specific user instead, you can supply that user's ID as the value. In the following example, `AIDAJQABLZS4A3QDU576Q` represents the unique ID of a user in your AWS account. To retrieve the ID for a user, use the `aws sts get-caller-identity` command and refer to the `UserId` field, or use the IAM `get-user` command. For more information, see [get-user](https://docs.aws.amazon.com/IAM/latest/UserGuide/get-user.html) in the AWS Identity and Access Management section of the *IAM User Guide*.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -309,11 +322,16 @@ To grant permissions for a specific user instead, you can supply that user's ID 
     ]
 }
 ```
+
+------
 For the system tags to be applied, the ID you supply can contain the following characters only: Unicode letters, 0-9, space, `_`, `.`, `:`, `/`, `=`, `+`, `-`, `@`, and `\`.
 If a user tries to resume or end a session for which they haven't been granted permission, they receive an `AccessDeniedException` error.
 
 **`aws:ssmmessages:target-id`** and **`aws:ssmmessages:session-id`**  
-You can also create IAM policies that allow a user to resume and end sessions that are tagged with both system tags, as shown in the following example.    
+You can also create IAM policies that allow a user to resume and end sessions that are tagged with both system tags, as shown in the following example.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -342,6 +360,8 @@ You can also create IAM policies that allow a user to resume and end sessions th
     ]
 }
 ```
+
+------
 
 ### Method 2: Grant permissions by using the session ARN
 <a name="restrict-access-example-user-sessions-username"></a>

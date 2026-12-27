@@ -32,6 +32,9 @@ The URLs in this step let you download SSM Agent from *any* AWS Region. If you w
 **PowerShell**  
 Run the following three PowerShell commands in order. These commands allow you to download SSM Agent without adjusting Internet Explorer (IE) Enhanced Security settings, and then install the agent and remove the installation file.  
 
+   ------
+   #### [ 64-bit ]
+
    ```powershell
    [System.Net.ServicePointManager]::SecurityProtocol = 'TLS12'
    $progressPreference = 'silentlyContinue'
@@ -40,6 +43,9 @@ Run the following three PowerShell commands in order. These commands allow you t
        -OutFile $env:USERPROFILE\Desktop\SSMAgent_latest.exe
    ```
 
+   ------
+   #### [ 32-bit ]
+
    ```powershell
    [System.Net.ServicePointManager]::SecurityProtocol = 'TLS12'
    $progressPreference = 'silentlyContinue'
@@ -47,6 +53,8 @@ Run the following three PowerShell commands in order. These commands allow you t
        https://s3.amazonaws.com/ec2-downloads-windows/SSMAgent/latest/windows_386/AmazonSSMAgentSetup.exe `
        -OutFile $env:USERPROFILE\Desktop\SSMAgent_latest.exe
    ```
+
+   ------
 
    ```powershell
    Start-Process `

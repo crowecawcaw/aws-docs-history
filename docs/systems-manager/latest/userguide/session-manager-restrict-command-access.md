@@ -338,7 +338,10 @@ For information about using quotation marks with command parameters in the AWS C
 
 You can create IAM policies that allow users to access only the `Session` documents you define. This restricts the commands a user can run in a Session Manager session to only the commands defined in your custom `Session` type SSM documents.
 
- **Allow a user to run an interactive command on a single managed node**     
+ **Allow a user to run an interactive command on a single managed node**   
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -367,7 +370,12 @@ You can create IAM policies that allow users to access only the `Session` docume
 }
 ```
 
- **Allow a user to run an interactive command on all managed nodes**     
+------
+
+ **Allow a user to run an interactive command on all managed nodes**   
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -396,7 +404,12 @@ You can create IAM policies that allow users to access only the `Session` docume
 }
 ```
 
- **Allow a user to run multiple interactive commands on all managed nodes**     
+------
+
+ **Allow a user to run multiple interactive commands on all managed nodes**   
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -425,3 +438,5 @@ You can create IAM policies that allow users to access only the `Session` docume
    ]
 }
 ```
+
+------

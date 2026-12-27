@@ -357,17 +357,25 @@ When you register a task with a maintenance window, you specify a service role t
 **Note**  
 To grant access for a user to register tasks for maintenance windows using the Systems Manager console, you must also assign the `AmazonSSMFullAccess` policy to your user (or an IAM policy that provides a smaller set of access permissions for Systems Manager that covers maintenance window tasks). Run the following command to assign the `AmazonSSMFullAccess` policy to your user.  
 
+     ------
+     #### [ Linux & macOS ]
+
      ```sh
      aws iam attach-user-policy \
          --policy-arn "arn:aws:iam::aws:policy/AmazonSSMFullAccess" \
          --user-name "{{user-name}}"
      ```
 
+     ------
+     #### [ Windows ]
+
      ```sh
      aws iam attach-user-policy ^
          --policy-arn "arn:aws:iam::aws:policy/AmazonSSMFullAccess" ^
          --user-name "{{user-name}}"
      ```
+
+     ------
    + **For an IAM group:**
 
 ------
@@ -396,17 +404,25 @@ To grant access for a user to register tasks for maintenance windows using the S
 **Note**  
 To grant access for members of a group to register tasks for maintenance windows using the Systems Manager console, you must also assign the `AmazonSSMFullAccess` policy to your group. Run the following command to assign this policy to your group.  
 
+     ------
+     #### [ Linux & macOS ]
+
      ```sh
      aws iam attach-group-policy \
          --policy-arn "arn:aws:iam::aws:policy/AmazonSSMFullAccess" \
          --group-name "{{group-name}}"
      ```
 
+     ------
+     #### [ Windows ]
+
      ```sh
      aws iam attach-group-policy ^
          --policy-arn "arn:aws:iam::aws:policy/AmazonSSMFullAccess" ^
          --group-name "{{group-name}}"
      ```
+
+     ------
 
 1. Run the following command to verify that the policy has been assigned to the group.
 

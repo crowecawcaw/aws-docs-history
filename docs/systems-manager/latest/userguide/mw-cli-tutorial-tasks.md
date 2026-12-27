@@ -139,17 +139,25 @@ When you're ready to register other task types, or use more of the available Sys
 **Tip**  
 After the task runs successfully, you can decrease the rate at which the maintenance window runs. For example, run the following command to decrease the frequency to once a week. Replace {{mw-0c50858d01EXAMPLE}} with your own information.  
 
+------
+#### [ Linux & macOS ]
+
 ```
 aws ssm update-maintenance-window \
     --window-id {{mw-0c50858d01EXAMPLE}} \
     --schedule "rate(7 days)"
 ```
 
+------
+#### [ Windows ]
+
 ```sh
 aws ssm update-maintenance-window ^
     --window-id {{mw-0c50858d01EXAMPLE}} ^
     --schedule "rate(7 days)"
 ```
+
+------
 For information about managing maintenance window schedules, see [Reference: Cron and rate expressions for Systems Manager](reference-cron-and-rate-expressions.md) and [Maintenance window scheduling and active period options](maintenance-windows-schedule-options.md).  
 For information about using the AWS Command Line Interface (AWS CLI) to modify a maintenance window, see [Tutorial: Update a maintenance window using the AWS CLI](maintenance-windows-cli-tutorials-update.md).
 

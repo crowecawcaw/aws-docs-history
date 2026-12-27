@@ -12,13 +12,21 @@ Session logging records information about current and completed sessions in the 
 Note the following requirements and limitations for Session Manager:  
 Session Manager logs the commands you enter and their output during a session depending on your session preferences. To prevent sensitive data, such as passwords, from being viewed in your session logs we recommend using the following commands when entering sensitive data during a session.  
 
+  ------
+  #### [ Linux & macOS ]
+
   ```sh
   stty -echo; read passwd; stty echo;
   ```
 
+  ------
+  #### [  Windows  ]
+
   ```ps
   $Passwd = Read-Host -AsSecureString
   ```
+
+  ------
 If you're using Windows Server 2012 or earlier, the data in your logs might not be formatted optimally. We recommend using Windows Server 2012 R2 and later for optimal log formats.
 If you're using Linux or macOS managed nodes, make sure that the screen utility is installed. If it isn't, your log data might be truncated. On Amazon Linux 2, AL2023 and Ubuntu Server, the screen utility is installed by default. To install screen manually, depending on your version of Linux, run either `sudo yum install screen` or `sudo apt-get install screen`.
 Logging isn't available for Session Manager sessions that connect through port forwarding or SSH. This is because SSH encrypts all session data within the secure TLS connection established between the AWS CLI and Session Manager endpoints, and Session Manager only serves as a tunnel for SSH connections.

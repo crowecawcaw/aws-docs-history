@@ -192,6 +192,9 @@ Use the following procedure to add policies to an existing parameter by using th
 Parameter Store retains policies for a parameter until you either overwrite the policies with new policies or remove the policies. 
 To remove all policies from an existing parameter, edit the parameter and apply an empty policy of brackets and curly braces. Replace each {{example resource placeholder}} with your own information. For example:  
 
+  ------
+  #### [ Linux & macOS ]
+
   ```bash
   aws ssm put-parameter \
       --name {{parameter name}} \
@@ -200,6 +203,9 @@ To remove all policies from an existing parameter, edit the parameter and apply 
       --policies "[{}]"
   ```
 
+  ------
+  #### [ Windows ]
+
   ```bash
   aws ssm put-parameter ^
       --name {{parameter name}} ^
@@ -207,6 +213,8 @@ To remove all policies from an existing parameter, edit the parameter and apply 
       --value '{{parameter value}}' ^
       --policies "[{}]"
   ```
+
+  ------
 If you add a new policy to a parameter that already has policies, then Systems Manager overwrites the policies attached to the parameter. The existing policies are deleted. If you want to add a new policy to a parameter that already has one or more policies, copy and paste the original policies, type the new policy, and then save your changes.
 
 ### Adding policies to an existing parameter (Tools for Windows PowerShell)

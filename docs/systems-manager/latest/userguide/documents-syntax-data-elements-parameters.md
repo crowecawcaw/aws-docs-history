@@ -60,6 +60,9 @@ For parameters that you use often, we recommend that you store those parameters 
 ```
 You can use a parameter that references a Parameter Store parameter the same way as any other document parameters. In the following example, the default value for the `commands` parameter is the Parameter Store parameter `myShellCommands`. By specifying the `commands` parameter as a `runCommand` string, the document runs the commands stored in the `myShellCommands` parameter.  
 
+------
+#### [ YAML ]
+
 ```yaml
 ---
 schemaVersion: '2.2'
@@ -78,6 +81,9 @@ mainSteps:
   inputs:
     runCommand:"{{ commands }}"
 ```
+
+------
+#### [ JSON ]
 
 ```json
 {
@@ -104,6 +110,8 @@ mainSteps:
     ]
   }
 ```
+
+------
 You can reference `String` and `StringList` Parameter Store parameters in the `parameters` section of your document. You can't reference `SecureString` Parameter Store parameters.
 For more information about Parameter Store, see [AWS Systems Manager Parameter Store](systems-manager-parameter-store.md).  
 Type: Structure  
@@ -191,12 +199,18 @@ Required: No
 Type: Boolean \| Integer \| MapList \| String \| StringList \| StringMap  
 Required: No  
 
+------
+#### [ YAML ]
+
 ```yaml
 variables:
     payload:
         type: StringMap
         default: "{}"
 ```
+
+------
+#### [ JSON ]
 
 ```json
 {
@@ -208,6 +222,8 @@ variables:
     ]
 }
 ```
+
+------
 
 **runtimeConfig**  
 (Schema version 1.2 only) The configuration for the instance as applied by one or more Systems Manager plugins. Plugins aren't guaranteed to run in sequence.   
@@ -229,6 +245,9 @@ Required: No
 To learn about the runtimes supported by Automation runbooks, see [`aws:executeScript` – Run a script](automation-action-executeScript.md). For more information about including scripts in Automation runbooks, see [Using scripts in runbooks](automation-document-script-considerations.md) and [Visual design experience for Automation runbooks](automation-visual-designer.md).  
 When creating an Automation runbook with attachments, you must also specify attachment files using the `--attachments` option (for AWS CLI) or `Attachments` (for API and SDK). You can specify the file location for SSM documents and files stored in Amazon Simple Storage Service (Amazon S3) buckets. For more information, see [Attachments](https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_CreateDocument.html#systemsmanager-CreateDocument-request-Attachments) in the AWS Systems Manager API Reference.  
 
+------
+#### [ YAML ]
+
 ```yaml
 ---
 files:
@@ -236,6 +255,9 @@ files:
     checksums:
       sha256: 18871b1311b295c43d0f...[truncated]...772da97b67e99d84d342ef4aEXAMPLE
 ```
+
+------
+#### [ JSON ]
 
 ```json
 "files": {
@@ -246,6 +268,8 @@ files:
     }
 }
 ```
+
+------
 Type: Dictionary<string,FilesConfiguration>  
 Required: No
 
@@ -262,6 +286,9 @@ String
 A sequence of zero or more Unicode characters wrapped in quotation marks. For example, "i-1234567890abcdef0". Use backslashes to escape.  
 String parameters can include an optional `interpolationType` field with the value `ENV_VAR` to enable environment variable interpolation for improved security.  
 
+------
+#### [ YAML ]
+
 ```yaml
 ---
 InstanceId:
@@ -269,6 +296,9 @@ InstanceId:
   description: "(Optional) The target EC2 instance ID."
   interpolationType: ENV_VAR
 ```
+
+------
+#### [ JSON ]
 
 ```json
 "InstanceId":{
@@ -278,8 +308,13 @@ InstanceId:
 }
 ```
 
+------
+
 StringList  
 A list of String items separated by commas. For example, ["cd \~", "pwd"].  
+
+------
+#### [ YAML ]
 
 ```yaml
 ---
@@ -291,6 +326,9 @@ commands:
   displayType: textarea
 ```
 
+------
+#### [ JSON ]
+
 ```json
 "commands":{
   "type":"StringList",
@@ -300,8 +338,13 @@ commands:
 }
 ```
 
+------
+
 Boolean  
 Accepts only `true` or `false`. Doesn't accept "true" or 0.  
+
+------
+#### [ YAML ]
 
 ```yaml
 ---
@@ -311,6 +354,9 @@ canRun:
   default: true
 ```
 
+------
+#### [ JSON ]
+
 ```json
 "canRun": {
   "type": "Boolean",
@@ -319,8 +365,13 @@ canRun:
 }
 ```
 
+------
+
 Integer  
 Integral numbers. Doesn't accept decimal numbers, for example 3.14159, or numbers wrapped in quotation marks, for example "3".  
+
+------
+#### [ YAML ]
 
 ```yaml
 ---
@@ -330,6 +381,9 @@ timeout:
   default: 100
 ```
 
+------
+#### [ JSON ]
+
 ```json
 "timeout": {
   "type": "Integer",
@@ -338,8 +392,13 @@ timeout:
 }
 ```
 
+------
+
 StringMap  
 A mapping of keys to values. Keys and values must be strings. For example, {"Env": "Prod"}.  
+
+------
+#### [ YAML ]
 
 ```yaml
 ---
@@ -354,6 +413,9 @@ notificationConfig:
   maxChars: 150
 ```
 
+------
+#### [ JSON ]
+
 ```json
 "notificationConfig" : {
   "type" : "StringMap",
@@ -367,8 +429,13 @@ notificationConfig:
 }
 ```
 
+------
+
 MapList  
 A list of StringMap objects.  
+
+------
+#### [ YAML ]
 
 ```yaml
 blockDeviceMappings:
@@ -383,6 +450,9 @@ blockDeviceMappings:
       VolumeSize: "100"
   maxItems: 2
 ```
+
+------
+#### [ JSON ]
 
 ```json
 "blockDeviceMappings":{
@@ -405,6 +475,8 @@ blockDeviceMappings:
   "maxItems":2
 }
 ```
+
+------
 
 ## Viewing SSM Command document content
 <a name="viewing-ssm-document-content"></a>

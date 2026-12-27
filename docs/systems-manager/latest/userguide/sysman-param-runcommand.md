@@ -222,6 +222,9 @@ Don't confuse the similar syntax for *local parameters* used in the `runtimeConf
 **Note**  
 SSM documents don't support references to `SecureString` parameters. This means that to use `SecureString` parameters with, for example, Run Command, you have to retrieve the parameter value before passing it to Run Command, as shown in the following examples.  
 
+------
+#### [ Linux & macOS ]
+
 ```bash
 merchant_id=$(aws ssm get-parameters --names {{parameter-name}} --with-decryption --query Parameters[0].Value --output text)
 ```
@@ -233,12 +236,18 @@ aws ssm send-command \
     --instance-ids {{instance-id}}
 ```
 
+------
+#### [ Windows ]
+
 ```bash
 aws ssm send-command ^
     --document-name AWS-RunPowerShellScript ^
     --parameters commands="$merchantId = (Get-SSMParameterValue -Names {{parameter-name}} -WithDecryption $True).Parameters[0].Value; if ($merchantId -like 'merchant-*') { Write-Host 'Merchant ID value retrieved' } else { Write-Host 'Unexpected merchant ID value'; exit 1 }" ^
     --instance-ids {{instance-id}}
 ```
+
+------
+#### [ Powershell ]
 
 ```powershell
 ${{merchantId}} = (Get-SSMParameterValue -Names {{parameter-name}} -WithDecryption $True).Parameters[0].Value
@@ -247,3 +256,5 @@ ${{merchantId}} = (Get-SSMParameterValue -Names {{parameter-name}} -WithDecrypti
 ```powershell
 if (${{merchantId}} -like "merchant-*") { Write-Host "Merchant ID value retrieved" } else { Write-Host "Unexpected merchant ID value"; exit 1 }
 ```
+
+------

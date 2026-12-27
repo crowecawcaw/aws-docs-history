@@ -66,6 +66,9 @@ Type: MapList (The schema of the map in the list must match the object.) For inf
 Required: No (If you don't specify `Targets`, then you must specify InstanceIds or use the `{{RESOURCE_ID}}` pseudo parameter.)  
 Following is an example.  
 
+------
+#### [ YAML ]
+
 ```yaml
 - name: checkMembership
   action: aws:runCommand
@@ -83,6 +86,9 @@ Following is an example.
       commands:
         - (Get-WmiObject -Class Win32_ComputerSystem).PartOfDomain
 ```
+
+------
+#### [ JSON ]
 
 ```json
 {
@@ -113,6 +119,8 @@ Following is an example.
 }
 ```
 
+------
+
 Parameters  
 The required and optional parameters specified in the document.  
 Type: Map  
@@ -123,6 +131,9 @@ Configuration options for sending command output to Amazon CloudWatch Logs. For 
 Type: StringMap (The schema of the map must match the object. For more information, see [CloudWatchOutputConfig](https://docs.aws.amazon.com/systems-manager/latest/APIReference/API_CloudWatchOutputConfig.html) in the *AWS Systems Manager API Reference*).  
 Required: No  
 Following is an example.  
+
+------
+#### [ YAML ]
 
 ```yaml
 - name: checkMembership
@@ -138,6 +149,9 @@ Following is an example.
       CloudWatchLogGroupName: CloudWatchGroupForSSMAutomationService
       CloudWatchOutputEnabled: true
 ```
+
+------
+#### [ JSON ]
 
 ```json
 {
@@ -160,6 +174,8 @@ Following is an example.
     }
 }
 ```
+
+------
 
 Comment  
 User-defined information about the command.  

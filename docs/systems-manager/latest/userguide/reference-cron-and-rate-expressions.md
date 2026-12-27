@@ -14,6 +14,9 @@ When you create an association or a maintenance window, you can specify a timest
 
 **Schedule offsets**  
 Associations and maintenance windows support *schedule offsets* for cron expressions only. A schedule offset is the number of days to wait after the date and time specified by a cron expression before running the association or maintenance window.   
+
+------
+#### [ Maintenance window example ]
 In the following command, the cron expression schedules a maintenance window to run the third Tuesday of every month at 11:30 PM. However, because the schedule offset is `2`, the maintenance window won't run until 11:30 PM two days later.  
 
 ```
@@ -25,6 +28,9 @@ aws ssm create-maintenance-window \
     --cutoff 1 \
     --schedule-offset 2
 ```
+
+------
+#### [ Association example ]
 In the following command, the cron expression schedules an association to run the second Thursday of each month. However, because the schedule offset is `3`, the assocation won't run until the next Sunday, three days later.  
 
 ```sh
@@ -36,6 +42,8 @@ aws ssm create-association \
     --apply-only-at-cron-interval
 ```
 To use an offset with an assocation, you must specify the `--apply-only-at-cron-interval` option. This option tells the system not to run an association immediately after you create it.
+
+------
 If you create an association or a maintenance window with a cron expression that targets a day that has already passed in the current period, but add a schedule offset date that falls in the future, the association or maintenance window won't run in the period. It will go into effect in the following period. For example, if you specify a cron expression that would have run a maintenance window yesterday and add a schedule offset of two days, the maintenance window won't run tomorrow. 
 
 **Required fields**  

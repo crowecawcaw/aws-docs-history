@@ -108,7 +108,10 @@ This example shows how you might create a policy that allows IAM users to view t
 <a name="security_iam_id-based-policy-examples-view-one-parameter"></a>
 
 **Example Read and describe one parameter**  
-You can grant access to a parameter by attaching the following policy to an identity.    
+You can grant access to a parameter by attaching the following policy to an identity.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -126,6 +129,8 @@ You can grant access to a parameter by attaching the following policy to an iden
 ]
 }
 ```
+
+------
 
 ## Customer managed policy examples
 <a name="customer-managed-policies"></a>

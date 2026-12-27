@@ -61,6 +61,9 @@ Required: Yes
 API operation inputs  
 One or more API operation inputs. You can view the available inputs (also called parameters) by choosing a service in the left navigation on the following [Services Reference](https://docs.aws.amazon.com/boto3/latest/reference/services/index.html) page. Choose a method in the **Client** section for the service that you want to invoke. For example, all methods for Amazon RDS are listed on the following page: [Amazon RDS methods](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/rds.html). Choose the [describe\_db\_instances](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/rds.html#RDS.Client.describe_db_instances) method and scroll down to see the available parameters, such as **DBInstanceIdentifier**, **Name**, and **Values**.  
 
+------
+#### [ YAML ]
+
 ```yaml
 inputs:
   Service: {{The official namespace of the service}}
@@ -69,6 +72,9 @@ inputs:
   {{API Input 2}}: {{A value}}
  {{ API Input 3}}: {{A value}}
 ```
+
+------
+#### [ JSON ]
 
 ```json
 "inputs":{
@@ -79,6 +85,8 @@ inputs:
       "{{API Input 3}}":"{{A value}}"
 }
 ```
+
+------
 Type: Determined by chosen API operation  
 Required: Yes
 

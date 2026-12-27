@@ -135,6 +135,9 @@ A JSON or YAML object that will be passed to the first parameter of the handler.
 Type: String  
 Required: No  
 
+------
+#### [ Python ]
+
 ```yaml
 description: Tag an instance
 schemaVersion: '0.3'
@@ -179,6 +182,9 @@ outputs:
   - tagInstance.TagKey
 ```
 
+------
+#### [ PowerShell ]
+
 ```yaml
 description: Tag an instance
 schemaVersion: '0.3'
@@ -219,6 +225,8 @@ mainSteps:
 outputs:
   - tagInstance.TagKey
 ```
+
+------
 
 Script  
 An embedded script that you want to run during the automation.  

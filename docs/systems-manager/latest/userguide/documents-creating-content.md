@@ -25,6 +25,9 @@ AWS pre-defined SSM documents might perform some of the actions you require. You
 When creating SSM document content, you might change the content and update your SSM document several times while testing. The following commands update the SSM document with your latest content, and update the document's default version to the latest version of the document.  
 The Linux and Windows commands use the `jq` command line tool to filter the JSON response data.
 
+------
+#### [ Linux & macOS ]
+
 ```sh
 latestDocVersion=$(aws ssm update-document \
     --content file://{{path}}/{{to}}/{{file}}/{{documentContent}}.json \
@@ -37,6 +40,9 @@ aws ssm update-document-default-version \
     --name "{{ExampleDocument}}" \
     --document-version $latestDocVersion
 ```
+
+------
+#### [ Windows ]
 
 ```sh
 latestDocVersion=$(aws ssm update-document ^
@@ -51,6 +57,9 @@ aws ssm update-document-default-version ^
     --document-version $latestDocVersion
 ```
 
+------
+#### [ PowerShell ]
+
 ```ps
 $content = Get-Content -Path "C:\{{path}}\{{to}}\{{file}}\{{documentContent}}.json" | Out-String
 $latestDocVersion = Update-SSMDocument `
@@ -64,6 +73,8 @@ Update-SSMDocumentDefaultVersion `
     -Name "{{ExampleDocument}}" `
     -DocumentVersion $latestDocVersion
 ```
+
+------
 
 ### Security best practices for SSM documents
 <a name="ssm-document-security-practices"></a>
