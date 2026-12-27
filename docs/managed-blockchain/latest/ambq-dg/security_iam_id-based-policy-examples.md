@@ -74,7 +74,10 @@ This example shows how you might create a policy that allows IAM users to view t
 In order to access the AMB Query to make API calls, you will need user credentials (`AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`) that have the appropriate IAM permissions for AMB Query.
 
 **Example IAM Policy to access all Amazon Managed Blockchain (AMB) Query APIs**  
-This example grants an IAM user in your AWS account access to all AMB Query APIs.    
+This example grants an IAM user in your AWS account access to all AMB Query APIs.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -93,9 +96,14 @@ This example grants an IAM user in your AWS account access to all AMB Query APIs
 }
 ```
 
+------
+
 **Example IAM Policy to access Amazon Managed Blockchain (AMB) Query `ListTransactions` and `GetTransaction` APIs**  
 This example grants an IAM user in your AWS account access to the AMB Query `ListTransaction` and `GetTransaction` APIs  
-You can replace or add on the APIs in the example with other APIs to give access to other or more APIs. For a list of AMB Query APIs, see the *Amazon Managed Blockchain (AMB) Query API Reference Guide*.  
+You can replace or add on the APIs in the example with other APIs to give access to other or more APIs. For a list of AMB Query APIs, see the *Amazon Managed Blockchain (AMB) Query API Reference Guide*.
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -114,3 +122,5 @@ You can replace or add on the APIs in the example with other APIs to give access
     ]
 }
 ```
+
+------
