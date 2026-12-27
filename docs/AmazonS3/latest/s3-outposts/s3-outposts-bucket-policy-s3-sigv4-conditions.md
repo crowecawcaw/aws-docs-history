@@ -17,7 +17,10 @@ The following table shows the condition keys related to AWS Signature Version 4 
 To use the following examples, replace the {{`user input placeholders`}} with your own information.
 
 **Example : `s3-outposts:signatureAge`**  
-The following bucket policy denies any S3 on Outposts presigned URL request on objects in `example-outpost-bucket` if the signature is more than 10 minutes old.     
+The following bucket policy denies any S3 on Outposts presigned URL request on objects in `example-outpost-bucket` if the signature is more than 10 minutes old.   
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -39,8 +42,13 @@ The following bucket policy denies any S3 on Outposts presigned URL request on o
 }
 ```
 
+------
+
 **Example : `s3-outposts:authType`**  
-The following bucket policy allows only requests that use the `Authorization` header for request authentication. Any presigned URL requests will be denied since presigned URLs use query parameters to provide request and authentication information. For more information, see [Authentication methods](https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-authenticating-requests.html) in the *Amazon Simple Storage Service API Reference*.    
+The following bucket policy allows only requests that use the `Authorization` header for request authentication. Any presigned URL requests will be denied since presigned URLs use query parameters to provide request and authentication information. For more information, see [Authentication methods](https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-authenticating-requests.html) in the *Amazon Simple Storage Service API Reference*.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -63,8 +71,13 @@ The following bucket policy allows only requests that use the `Authorization` he
 }
 ```
 
+------
+
 **Example : `s3-outposts:x-amz-content-sha256`**  
-The following bucket policy denies any uploads with unsigned payloads, such as uploads that are using presigned URLs. For more information, see [Authenticating requests ](https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html#query-string-auth-v4-signing) and [Authentication methods](https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-authenticating-requests.html) in the *Amazon Simple Storage Service API Reference*.    
+The following bucket policy denies any uploads with unsigned payloads, such as uploads that are using presigned URLs. For more information, see [Authenticating requests ](https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-query-string-auth.html#query-string-auth-v4-signing) and [Authentication methods](https://docs.aws.amazon.com/AmazonS3/latest/API/sig-v4-authenticating-requests.html) in the *Amazon Simple Storage Service API Reference*.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -86,3 +99,5 @@ The following bucket policy denies any uploads with unsigned payloads, such as u
    ]
 }
 ```
+
+------
