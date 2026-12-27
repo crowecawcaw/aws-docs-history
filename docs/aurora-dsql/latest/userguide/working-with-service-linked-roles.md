@@ -20,6 +20,9 @@ With this service-linked role, Aurora DSQL publishes metrics to CloudWatch. It c
 **Note**  
 You must configure permissions to allow an IAM entity (such as a user, group, or role) to create, edit, or delete a service-linked role. You might encounter the following error message: `You don't have the permissions to create an Amazon Aurora DSQL service-linked role`. If you see this message, make sure that you have the following permissions enabled:  
 
+------
+#### [ JSON ]
+
 ****  
 
 ```json
@@ -40,6 +43,8 @@ You must configure permissions to allow an IAM entity (such as a user, group, or
     ]
 }
 ```
+
+------
 For more information, see [Service-linked role permissions](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create-service-linked-role.html#service-linked-role-permissions.html).
 
 ## Create a service-linked role

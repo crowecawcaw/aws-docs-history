@@ -9,7 +9,7 @@ The AWS CLI provides a command-line interface for managing your multi-Region Aur
 
 A multi-Region cluster provides a regional endpoint in each peer AWS Region. Each endpoint presents a single logical database that supports concurrent read and write operations with strong data consistency. A cluster with two peer Regions also has a witness Region that stores a limited window of encrypted transaction logs to improve multi-Region durability and availability. Multi-Region witness Regions don't have endpoints. A three-Region cluster has three peer Regions and no witness Region.
 
-## Create a two peer Region cluster
+## Create a two-peer-Region cluster
 <a name="creating-multi-region-clusters"></a>
 
 To create multi-Region clusters, you first create a cluster with a witness Region. Then you peer this cluster with a second cluster that shares the same witness Region as your first cluster. The following example shows how to create clusters in US East (N. Virginia) and US East (Ohio) with US West (Oregon) as the witness Region. You can select the two peer Regions and the witness Region from the Regions that support Aurora DSQL multi-Region clusters. The three Regions must be distinct. For the list of supported Regions, see [Multi-Region cluster availability](what-is-aurora-dsql.html#aurora-dsql-multi-region-availability).

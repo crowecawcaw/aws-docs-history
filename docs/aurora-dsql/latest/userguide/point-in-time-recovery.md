@@ -295,20 +295,25 @@ aws dsql wait cluster-active --identifier {{new-cluster-id}}
 Each peer in a multi-Region cluster has its own recovery period and recovery window. You can restore a multi-Region cluster in the following ways:
 
 Restore to a single-Region cluster  
-Restore one peer as a new single-Region cluster in that peer's Region. You can use that peer's full recovery window. Use this option to restore from further back than the other peer allows.
+Restore one peer as a new single-Region cluster in that peer's Region. You can use that peer's full recovery window. Use this option to restore from further back than the other peers allow. To restore, follow the steps in [Restoring a cluster to a point in time](#pitr-restore).
 
-Restore to a multi-Region cluster  
-Restore both peers to the same point in time, and then peer the new clusters. The new clusters must use the same Regions as the source peers and the same witness Region. The point in time must be within the recovery windows of both peers. The effective earliest recoverable time is the later of the two peers' earliest recoverable times.
+Restore to a two-peer-Region cluster  
+Restore two peers to the same point in time, and then peer the new clusters. Specify the same witness Region for both new clusters. The witness Region can be any other Region that supports multi-Region clusters. If the source is a three-Region cluster, you can restore any two of its peers.
+
+Restore to a three-Region cluster  
+Restore all three peers of a three-Region cluster to the same point in time, and then peer the new clusters.
+
+For a multi-Region restore, the point in time must be within the recovery window of every peer that you restore. The effective earliest recoverable time is the latest of those peers' earliest recoverable times.
 
 The following rules apply to multi-Region restores:
-+ Point-in-time recovery must be on in both Regions.
-+ Both restore requests must specify the same point in time. If they don't, the restore fails with `REMOTE_SOURCE_TIME_MISMATCH`.
-+ A restored cluster can peer only with the other cluster restored from the same multi-Region source. You can't add a restored cluster to an existing multi-Region cluster.
++ Point-in-time recovery must be on in every Region that you restore.
++ All restore requests must specify the same point in time. If they don't, the restore fails with `REMOTE_SOURCE_TIME_MISMATCH`.
++ A restored cluster can peer only with other clusters restored from the same multi-Region source. You can't add a restored cluster to an existing multi-Region cluster.
 + A restore restores data only. It doesn't bring back past changes to the multi-Region configuration, such as a peer that you removed.
 
-When you delete one peer of a multi-Region cluster, it stays in the `PENDING_DELETE` status until you delete the other peer. You can restore from a cluster in the `PENDING_DELETE` status to any point in time within its recovery window, up to the current time. The restore includes writes made through every peer cluster. For more information about the `PENDING_DELETE` status, see [Aurora DSQL cluster lifecycle](cluster-lifecycle.md).
+When you delete one peer of a multi-Region cluster, it stays in the `PENDING_DELETE` status until you delete every other peer. You can restore from a cluster in the `PENDING_DELETE` status to any point in time within its recovery window, up to the current time. The restore includes writes made through every peer cluster. For more information about the `PENDING_DELETE` status, see [Aurora DSQL cluster lifecycle](cluster-lifecycle.md).
 
-**To restore a multi-Region cluster to a multi-Region cluster with the AWS CLI**
+**To restore a multi-Region cluster to a two-peer-Region cluster with the AWS CLI**
 
 1. Find the point in time to restore to. Run `get-cluster` on each peer and choose a time after the later of the two `earliestRecoverableTime` values.
 
@@ -355,6 +360,69 @@ When you delete one peer of a multi-Region cluster, it stays in the `PENDING_DEL
 
    The restore runs in both Regions after peering. This can take several minutes or longer, depending on the size of the data. Both clusters become `ACTIVE` when it finishes.
 
+**To restore a three-Region cluster to a three-Region cluster with the AWS CLI**
+
+1. Find the point in time to restore to. Run `get-cluster` on each peer and choose a time after the latest of the three `earliestRecoverableTime` values.
+
+1. In each Region, create a cluster from the source peer in that Region. Specify the same point in time in every command, and set `multiRegionEnabled` to `true`. Don't specify a witness Region or any peers. In the following AWS CLI commands, replace {{source-peer-1-id}}, {{source-peer-2-id}}, and {{source-peer-3-id}} with the IDs of the source peers.
+
+   ```bash,sh,zsh
+   aws dsql create-cluster \
+       --region aa-example-1 \
+       --multi-region-properties '{"multiRegionEnabled":true}' \
+       --source '{
+           "pointInTime": {
+               "sourceClusterIdentifier": "{{source-peer-1-id}}",
+               "target": { "timestamp": "2026-11-05T10:30:00.000Z" }
+           }
+       }'
+   
+   aws dsql create-cluster \
+       --region aa-example-2 \
+       --multi-region-properties '{"multiRegionEnabled":true}' \
+       --source '{
+           "pointInTime": {
+               "sourceClusterIdentifier": "{{source-peer-2-id}}",
+               "target": { "timestamp": "2026-11-05T10:30:00.000Z" }
+           }
+       }'
+   
+   aws dsql create-cluster \
+       --region aa-example-3 \
+       --multi-region-properties '{"multiRegionEnabled":true}' \
+       --source '{
+           "pointInTime": {
+               "sourceClusterIdentifier": "{{source-peer-3-id}}",
+               "target": { "timestamp": "2026-11-05T10:30:00.000Z" }
+           }
+       }'
+   ```
+
+   Note the IDs of the new clusters, which you use as {{new-cluster-1-id}}, {{new-cluster-2-id}}, and {{new-cluster-3-id}} in the next step. The status of each cluster is `PENDING_SETUP` until you peer all three.
+**Important**  
+If you omit `--multi-region-properties`, Aurora DSQL restores to a single-Region cluster, which you can't peer.
+
+1. Peer the new clusters. Run `update-cluster` in each Region. In every command, specify the same list of all three new cluster ARNs. In the following AWS CLI commands, replace the new cluster IDs with the IDs that you noted in the previous step.
+
+   ```bash,sh,zsh
+   aws dsql update-cluster \
+       --region aa-example-1 \
+       --identifier {{new-cluster-1-id}} \
+       --multi-region-properties '{"clusters":["arn:aws:dsql:aa-example-1:111122223333:cluster/{{new-cluster-1-id}}","arn:aws:dsql:aa-example-2:111122223333:cluster/{{new-cluster-2-id}}","arn:aws:dsql:aa-example-3:111122223333:cluster/{{new-cluster-3-id}}"]}'
+   
+   aws dsql update-cluster \
+       --region aa-example-2 \
+       --identifier {{new-cluster-2-id}} \
+       --multi-region-properties '{"clusters":["arn:aws:dsql:aa-example-1:111122223333:cluster/{{new-cluster-1-id}}","arn:aws:dsql:aa-example-2:111122223333:cluster/{{new-cluster-2-id}}","arn:aws:dsql:aa-example-3:111122223333:cluster/{{new-cluster-3-id}}"]}'
+   
+   aws dsql update-cluster \
+       --region aa-example-3 \
+       --identifier {{new-cluster-3-id}} \
+       --multi-region-properties '{"clusters":["arn:aws:dsql:aa-example-1:111122223333:cluster/{{new-cluster-1-id}}","arn:aws:dsql:aa-example-2:111122223333:cluster/{{new-cluster-2-id}}","arn:aws:dsql:aa-example-3:111122223333:cluster/{{new-cluster-3-id}}"]}'
+   ```
+
+   The restore runs in all three Regions after you update all three clusters. This can take several minutes or longer, depending on the size of the data. All three clusters become `ACTIVE` when it finishes.
+
 For more information about creating multi-Region clusters, see [Configuring multi-Region clusters](configuring-multi-region-clusters.md).
 
 ## Troubleshooting point-in-time restore failures
@@ -370,12 +438,12 @@ The following table describes the reason codes. For more information about the `
 | SOURCE\_CMK\_INACCESSIBLE | Aurora DSQL can't use the source cluster's customer managed AWS KMS key. | 
 | CLUSTER\_CMK\_INACCESSIBLE | Aurora DSQL can't use the customer managed key that you specified for the new cluster. | 
 | SOURCE\_TIME\_OUT\_OF\_RANGE | The point in time isn't within the source cluster's recovery window. | 
-| REMOTE\_CLUSTER\_SOURCE\_CMK\_INACCESSIBLE | Multi-Region restore only. Aurora DSQL can't use the source cluster's customer managed key in the peer Region. | 
-| REMOTE\_CLUSTER\_CMK\_INACCESSIBLE | Multi-Region restore only. Aurora DSQL can't use the new cluster's customer managed key in the peer Region. | 
-| REMOTE\_CLUSTER\_SOURCE\_TIME\_OUT\_OF\_RANGE | Multi-Region restore only. The point in time isn't within the recovery window of the source cluster in the peer Region. | 
-| REMOTE\_SOURCE\_CLUSTER\_ID\_MISMATCH | Multi-Region restore only. The source clusters in the two Regions aren't peers of the same multi-Region cluster. | 
-| REMOTE\_SOURCE\_TIME\_MISMATCH | Multi-Region restore only. The two restore requests specify different points in time. | 
-| REMOTE\_SOURCE\_PRESENCE\_MISMATCH | Multi-Region restore only. You created one cluster as a restore and its peer as a new, empty cluster. | 
+| REMOTE\_CLUSTER\_SOURCE\_CMK\_INACCESSIBLE | Multi-Region restore only. Aurora DSQL can't use the source cluster's customer managed key in a peer Region. | 
+| REMOTE\_CLUSTER\_CMK\_INACCESSIBLE | Multi-Region restore only. Aurora DSQL can't use the new cluster's customer managed key in a peer Region. | 
+| REMOTE\_CLUSTER\_SOURCE\_TIME\_OUT\_OF\_RANGE | Multi-Region restore only. The point in time isn't within the recovery window of the source cluster in a peer Region. | 
+| REMOTE\_SOURCE\_CLUSTER\_ID\_MISMATCH | Multi-Region restore only. The source clusters aren't all peers of the same multi-Region cluster. | 
+| REMOTE\_SOURCE\_TIME\_MISMATCH | Multi-Region restore only. The restore requests specify different points in time. | 
+| REMOTE\_SOURCE\_PRESENCE\_MISMATCH | Multi-Region restore only. You created at least one cluster as a restore and at least one of its peers as a new, empty cluster. | 
 | INTERNAL\_ERROR | Aurora DSQL couldn't complete the restore because of an internal error. Contact AWS Support. | 
 
 ## Restoring a deleted cluster to a point in time
@@ -439,7 +507,7 @@ To restore a deleted cluster, follow the steps in [Restoring a cluster to a poin
 ### Deleted multi-Region clusters
 <a name="pitr-deleted-multi-region"></a>
 
-Each peer of a deleted multi-Region cluster records its own deletion time. It also keeps its own recovery period. If the peers have different recovery periods, the peer with the shorter period reaches its recoverable-until time first. After that time, that peer is no longer available: its ARN returns a not-found error and you can't restore it. You can only restore the remaining peer, as a single-Region cluster. Aurora DSQL permanently deletes the peers after the last peer's recoverable-until time. The remaining peer still shows its `multiRegionProperties` as they were when you deleted it.
+Each peer of a deleted multi-Region cluster records its own deletion time. It also keeps its own recovery period. If the peers have different recovery periods, the peer with the shortest period reaches its recoverable-until time first. After that time, that peer is no longer available: its ARN returns a not-found error and you can't restore it. You can only restore the remaining peers. If only one peer remains, you can only restore it as a single-Region cluster. Aurora DSQL permanently deletes the peers after the last peer's recoverable-until time. The remaining peers still show their `multiRegionProperties` as they were when you deleted them.
 
 ## IAM permissions for point-in-time recovery
 <a name="pitr-permissions"></a>

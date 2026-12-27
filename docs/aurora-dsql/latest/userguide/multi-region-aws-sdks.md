@@ -6,7 +6,7 @@ The AWS SDKs provide programmatic access to Aurora DSQL in your preferred progra
 
 In the following examples, the peer Region and witness Region arguments can identify any Regions that support Aurora DSQL multi-Region clusters. The peer Regions and the witness Region must be three distinct Regions. For the list of supported Regions, see [Multi-Region cluster availability](what-is-aurora-dsql.html#aurora-dsql-multi-region-availability).
 
-## Create a two peer Region cluster
+## Create a two-peer-Region cluster
 <a name="multi-region-create-cluster-sdk"></a>
 
 The following examples show how to create a multi-Region cluster that has two active peer Regions and one witness Region, using different programming languages.
@@ -2858,7 +2858,7 @@ func main() {
 
 ------
 
-## Delete a two peer Region cluster
+## Delete a two-peer-Region cluster
 <a name="multi-region-delete-cluster-sdk"></a>
 
 The following examples show how to delete a multi-Region cluster that has two active peer Regions and one witness Region, using different programming languages.
