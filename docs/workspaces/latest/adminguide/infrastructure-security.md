@@ -12,6 +12,7 @@ You use AWS published API calls to access WorkSpaces through the network. Client
 + [Network isolation](network-isolation.md)
 + [Isolation on physical hosts](physical-isolation.md)
 + [Credential Guard / Virtualization-Based Security (VBS)](credential-guard-vbs.md)
++ [Windows 11 Administrator protection](administrator-protection.md)
 + [Authorization of corporate users](authorization.md)
 + [Create and Stream from Interface VPC Endpoints](creating-streaming-vpc-endpoints.md)
 + [Make Amazon WorkSpaces API requests through a VPC interface endpoint](interface-vpc-endpoint.md)

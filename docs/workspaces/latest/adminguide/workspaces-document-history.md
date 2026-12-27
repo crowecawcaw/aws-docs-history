@@ -8,6 +8,7 @@ For notification about these updates, you can subscribe to the WorkSpaces RSS fe
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [Windows 11 Administrator protection](https://docs.aws.amazon.com/workspaces/latest/adminguide/administrator-protection.html) | Added information about using Windows 11 Administrator protection on WorkSpaces Personal. | December 22, 2026 | 
 | [Linux smart card authentication](https://docs.aws.amazon.com/workspaces/latest/adminguide/smart-cards.html#smart-cards-linux-workspaces) | Updated Linux smart card setup, accelerator installation, authentication behavior, and troubleshooting guidance. | December 9, 2026 | 
 | [Linux WorkSpace migration snapshots](https://docs.aws.amazon.com/workspaces/latest/adminguide/migrate-linux-workspaces.html) | Clarified that Linux migration restores the `/home` volume from the most recent snapshot. Files created or changed after that snapshot are not included in the migrated WorkSpace. | December 9, 2026 | 
 | [Graphics G7 GPU bundle in four more Regions](https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces-bundles.html) | The Graphics G7 bundle is now available for WorkSpaces Personal and WorkSpaces Core in Europe (London), Asia Pacific (Mumbai), Asia Pacific (Sydney), and South America (São Paulo). Graphics G7 on Ubuntu Linux (22.04 and 26.04) is available in these Regions for WorkSpaces Personal. | December 9, 2026 | 

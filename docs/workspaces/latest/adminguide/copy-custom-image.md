@@ -48,6 +48,9 @@ The following example policy allows the user to copy the specified image to the 
 **Important**  
 If you are creating an IAM policy for copying shared images for accounts that don't own the images, you cannot specify an account ID in the ARN. Instead, you must use `*` for the account ID, as shown in the following example policy.  
 
+------
+#### [ JSON ]
+
 ****  
 
 ```json
@@ -67,6 +70,8 @@ If you are creating an IAM policy for copying shared images for accounts that do
   ]
 }
 ```
+
+------
 You can specify an account ID in the ARN only when that account owns the images to be copied.
 
 For more information about working with IAM, see [Identity and access management for WorkSpaces](workspaces-access-control.md).
