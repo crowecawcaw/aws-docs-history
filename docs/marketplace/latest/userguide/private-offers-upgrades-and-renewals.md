@@ -45,7 +45,7 @@ You can create offer upgrades, renewals, and amendments from AWS Partner Central
 
 **Note**  
 Amended offers cannot have a future agreement start date. Amended offers only target active agreements, and once accepted, the amended agreements immediately become active making future dating impossible.
-If you amend an accepted public offer, it becomes a private offer and no longer auto-renews. To maintain automatic renewal, a buyer must subscribe to a public offer. For more information, see [How private offers work](private-offers-overview.md#how-private-offers-work). 
+Amended offers can't include auto-renewal terms. When the buyer accepts an amended offer, the new agreement doesn't auto-renew, even if the original agreement was set to auto-renew. This applies to amendments of both public offer and private offer agreements. If you amend an accepted public offer, it becomes a private offer. For more information, see [How private offers work](private-offers-overview.md#how-private-offers-work).
 
 **To create offer upgrades, renewals, and amendments**
 

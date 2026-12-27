@@ -28,7 +28,6 @@ On February 28, 2028, AWS will end support for AWS Data Exchange. AWS Data Excha
 + [Controlling access to AWS Partner Central](marketplace-management-portal-user-access.md)
 + [Policies and permissions for AWS Marketplace sellers](detailed-management-portal-permissions.md)
 + [AWS managed policies for AWS Marketplace sellers](security-iam-awsmanpol.md)
-+ [AWS Marketplace Commerce Analytics Service account permissions](set-aws-iam-cas-permissions.md)
 + [Amazon SQS permissions](set-aws-iam-sqs-permissions.md)
 + [AWS Marketplace metering and entitlement API permissions](iam-user-policy-for-aws-marketplace-actions.md)
 + [Using service-linked roles for Selling Authorization with AWS Marketplace](using-roles-for-resale-authorization.md)

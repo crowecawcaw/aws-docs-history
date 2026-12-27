@@ -52,7 +52,37 @@ Allows access to view the bank account verification status in AWS Partner Centra
 Allows access to add authorized users (previously called secondary users) in AWS Partner Central.
 
 **`aws-marketplace-management:GetSecondaryUserVerificationDetails`**  
-Allows access to view the authorized user status in AWS Partner Central.
+Allows access to view the authorized user status in AWS Partner Central. To view the authorized user status, you also need the `aws-marketplace:GetVerification` permission.
+
+**`aws-marketplace:StartVerification`**  
+Allows access to submit a business, bank account, or authorized user verification in AWS Partner Central. If you use the `aws-marketplace:VerificationType` condition key for a seller based in South Korea, also allow `BankAccountVerification`, because the South Korea business and bank account verification form also submits the bank account verification.
+
+**`aws-marketplace:GetVerification`**  
+Allows access to view the status of a business, bank account, or authorized user verification in AWS Partner Central. If you use the `aws-marketplace:VerificationType` condition key, also allow `BusinessVerification`, because the **Bank account verification** and **Authorized user verification** tabs check the business verification first, and for a seller based in South Korea also allow `BankAccountVerification`, because the South Korea business and bank account verification form checks the bank account verification.
+
+**`aws-marketplace:ListVerifications`**  
+Allows access to view the list of verification statuses in AWS Partner Central. If you use the `aws-marketplace:VerificationType` condition key, allow `BusinessVerification`, `BankAccountVerification`, and `AuthorizedUserVerification`, because AWS Partner Central lists all three verification types in one request.
+
+**`aws-marketplace:CreateVerificationEvidence`**  
+Allows access to save new verification information in AWS Partner Central.
+
+**`aws-marketplace:UpdateVerificationEvidence`**  
+Allows access to update saved verification information in AWS Partner Central.
+
+**`aws-marketplace:GetVerificationEvidence`**  
+Allows access to view saved verification information in AWS Partner Central.
+
+**`aws-marketplace:ListVerificationEvidence`**  
+Allows access to view the list of saved verification information in AWS Partner Central.
+
+**`aws-marketplace:TagResource`**  
+Allows access to add tags to AWS Marketplace resources, such as saved verification information.
+
+**`aws-marketplace:UntagResource`**  
+Allows access to remove tags from AWS Marketplace resources, such as saved verification information.
+
+**`aws-marketplace:ListTagsForResource`**  
+Allows access to view the tags on AWS Marketplace resources, such as saved verification information.
 
 **`aws-marketplace-management:GetAdditionalSellerNotificationRecipients`**  
 Allows access to view email contacts for AWS Marketplace notifications.
@@ -74,6 +104,15 @@ Allows access to add a bank account to AWS Partner Central.
 
 **`payments:GetPaymentInstrument`**  
 Allows access to view existing bank accounts in AWS Partner Central.
+
+**`payments:ListPaymentInstruments`**  
+Allows access to view the list of existing bank accounts in AWS Partner Central.
+
+**`tax:GetTaxRegistration`**  
+Allows access to view your tax registration in AWS Partner Central.
+
+**`tax:ListTaxRegistrations`**  
+Allows access to view the list of your tax registrations in AWS Partner Central.
 
 **`support:SearchForCases`**  
 Allows access to list and search support cases on the AWS Partner Central and Marketplace Support page and in the support chat.
@@ -100,10 +139,10 @@ Allows access to resolve a support case.
 Allows access to view, reply to, and resolve support cases in AWS Support Center.
 
 **`aws-marketplace-management:viewSupport`**  
-Allows access to the [Customer Support Eligibility](https://aws.amazon.com/marketplace/management/support/) page in AWS Partner Central.
+You no longer need this legacy action. It gave access to the Customer Support Eligibility page, which AWS Marketplace has removed.
 
 **`aws-marketplace-management:viewReports`**  
-Allows access to the [Reports](https://aws.amazon.com/marketplace/management/reports/) page in AWS Partner Central.
+Allows access to the [Reports](https://aws.amazon.com/marketplace/management/reports/) page in AWS Partner Central. You can use the Reports page until January 20, 2027. After that, you still need this permission to use the **Set up customer data storage** page for data feeds.
 
 **`aws-marketplace:ListEntities`**  
 Allows access to list objects in AWS Partner Central. Required to access the [File Upload](https://aws.amazon.com/marketplace/management/product-load/), [Offers](https://aws.amazon.com/marketplace/management/offers) and [Partners](https://aws.amazon.com/marketplace/management/partners) pages in AWS Partner Central.   

@@ -2,6 +2,9 @@
 
 # Machine learning reports in AWS Marketplace
 
+**The legacy Reports page will be removed on January 20, 2027**  
+On January 20, 2027, we're removing the legacy **Reports** page from AWS Partner Central (formerly AWS Marketplace Management Portal), along with the **Legacy reports** link in the **Insights** menu. The page holds only past report files, such as the daily business report and the monthly billed revenue report, which AWS Marketplace no longer generates. To keep any of these files, download them before January 20, 2027. Starting that day, links to the Reports page redirect to the [finance dashboards](finance-operations.md). The **Set up customer data storage** page for data feeds stays available.
+
 AWS Marketplace produces reports for your Amazon SageMaker AI products that include data about buyers, financials, usage, and taxes. All reports are available in the AWS Marketplace Management Portal on the [Reports page](https://aws.amazon.com/marketplace/management/reports). For more information, see [Seller Reports](https://docs.aws.amazon.com/marketplace/latest/userguide/Reporting.html). The following sections provide summary information about reports for machine learning products.
 
 **Topics**

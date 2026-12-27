@@ -96,7 +96,7 @@ The following topics list and describe the architecture guidelines for SaaS prod
 **Note**  
 The following guidelines are effective as of May 1, 2025. 
 + You can publish all SaaS architectures.
-+ Products that are deployed on AWS receive a special designation in the AWS Marketplace search results and their product details pages. For AWS Marketplace to consider your product as "deployed on AWS," your product must run entirely on AWS. This includes the application and control planes.
++ Products that are deployed on AWS receive a special designation in the AWS Marketplace search results and their product details pages. For AWS Marketplace to consider your product as "deployed on AWS," your product must run entirely on AWS. This includes the application plane, the control plane, and any large language models (LLMs) or third-party independent software vendor (ISV) products that your product uses. For more information, refer to the [AWS best practices to achieve the "Deployed on AWS" Badge: SaaS Architecture Patterns](https://partnercentral.awspartner.com/partnercentral2/s/resources?Id=069aq00000PBC99AAH) whitepaper.
 
   The *application plane* can run in the seller's AWS account, the buyer's AWS account, or both. For more information, refer to the [Control plane vs. application plane](https://docs.aws.amazon.com/whitepapers/latest/saas-architecture-fundamentals/control-plane-vs.-application-plane.html) whitepaper.
 

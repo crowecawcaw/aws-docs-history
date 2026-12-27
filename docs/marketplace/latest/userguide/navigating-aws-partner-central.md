@@ -33,7 +33,7 @@ Every page shows the same left navigation pane. It has 10 groups.
 | **Partner analytics** | At a glance, Opportunity pipeline analysis, Lead pipeline analysis, Funding and investments, Resell revenue and discounts, Marketing campaign analysis, Training and certifications, Attributed revenue, Performance indicators | 
 | **Marketplace insights** | Agreements and renewals, Usage, Billed revenue, Collections and disbursements, Tax, Understanding buy with AWS | 
 | **Settings** | Profiles, Account, Seller verification, AWS Marketplace notifications, Tax and invoices, Payment details, Data subscriptions | 
-| **Partner admin** | User onboarding, Partner Central support, AWS Marketplace support, AWS Marketplace refund support | 
+| **Partner admin** | User onboarding, Partner Central support, AWS Marketplace support | 
 
 ### Where your old tasks live now
 <a name="where-your-old-tasks-live-now"></a>

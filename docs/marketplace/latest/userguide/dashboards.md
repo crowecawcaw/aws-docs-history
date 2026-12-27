@@ -2,6 +2,9 @@
 
 # Seller dashboards
 
+**The legacy Reports page will be removed on January 20, 2027**  
+On January 20, 2027, we're removing the legacy **Reports** page from AWS Partner Central (formerly AWS Marketplace Management Portal), along with the **Legacy reports** link in the **Insights** menu. The page holds only past report files, such as the daily business report and the monthly billed revenue report, which AWS Marketplace no longer generates. To keep any of these files, download them before January 20, 2027. Starting that day, links to the Reports page redirect to the [finance dashboards](finance-operations.md). The **Set up customer data storage** page for data feeds stays available.
+
 AWS Marketplace provides dashboards powered by [AWS Quick](https://docs.aws.amazon.com/quicksight/latest/user/welcome.html) with charts, graphs, and insights that help you access and analyze financial, sales, and marketing data. The seller dashboards include:
 
 **[Dashboards for finance operations](finance-operations.md)**

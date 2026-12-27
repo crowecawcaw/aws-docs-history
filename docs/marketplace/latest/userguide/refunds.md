@@ -2,6 +2,9 @@
 
 # Refunds and cancellations in AWS Marketplace
 
+**Note**  
+The refund request form on the legacy AWS Marketplace refund support page is no longer available. To request a refund (billing adjustment) or an agreement cancellation, use the **Agreements** page. The following sections describe how.
+
 All paid products in AWS Marketplace must have a stated refund policy for software charges. The refund policy must include the terms of the refund and a method of contacting the seller to request a refund.
 
 As a seller, you are responsible for defining the terms of your refund policy. However, we encourage you to offer buyers a refund option for usage of the product. You must comply with your posted refund policies.

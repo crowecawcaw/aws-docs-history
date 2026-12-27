@@ -2,9 +2,15 @@
 
 # Seller reports, data feeds, and dashboards in AWS Marketplace
 
+**The legacy Reports page will be removed on January 20, 2027**  
+On January 20, 2027, we're removing the legacy **Reports** page from AWS Partner Central (formerly AWS Marketplace Management Portal), along with the **Legacy reports** link in the **Insights** menu. The page holds only past report files, such as the daily business report and the monthly billed revenue report, which AWS Marketplace no longer generates. To keep any of these files, download them before January 20, 2027. Starting that day, links to the Reports page redirect to the [finance dashboards](finance-operations.md). The **Set up customer data storage** page for data feeds stays available.
+
 As an AWS Marketplace seller, you can use the following tools for collecting and analyzing information about your product sales:
 + [Data feeds](data-feeds.md) that provide additional customer information that you can use to identify customer information for transactions listed in the reports.
 + [Dashboards](dashboards.md) powered by [AWS Quick](https://docs.aws.amazon.com/quicksight/latest/user/welcome.html) with charts, graphs, and insights that help you to access and analyze financial data.
+
+**Note**  
+AWS Marketplace no longer supports the AWS Marketplace Commerce Analytics Service. To get your AWS Marketplace data programmatically, use [data subscriptions](data-subscriptions.md) or [data feeds](data-feed-service.md).
 
 AWS Marketplace provides as much data as possible in reports, data feeds, and dashboards while adhering to the following:
 + Amazon standards and tenets for protecting customer data.

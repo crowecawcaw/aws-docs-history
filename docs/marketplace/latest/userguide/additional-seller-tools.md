@@ -8,7 +8,6 @@ The [AWS Partner Central](https://us-east-1.console.aws.amazon.com/partnercentra
 
 AWS Marketplace provides the following additional seller tools:
 + **More Resources in AWS Partner Central** – If you open [AWS Partner Central](https://us-east-1.console.aws.amazon.com/partnercentral/home) and sign in, you can see links to additional resources on the home page, in the **Marketplace Resources** section. For example, to get support for marketing your product in the 90 days leading up to launch and the 90 days after launch, you can see the [180-day GTM Academy](product-marketing.md#gtm-academy) that is linked from the AWS Partner Central home page under **Marketplace Resources**.
-+ **AWS Marketplace Commerce Analytics Service **– The AWS Marketplace Commerce Analytics Service lets you programmatically access product and customer data through AWS Marketplace. After you enroll in the service, you can access your usage, subscription, and billing reports through the AWS SDK. For more information, see [Accessing product and customer data with the AWS Marketplace Commerce Analytics Service](commerce-analytics-service.md).
 + **AWS Marketplace Field Demonstration Program (FDP) **– The FDP allows the AWS field team (internally approved AWS employees) to use some products and solutions through AWS Marketplace at no charge. For more information, see [AWS Marketplace Field Demonstration Program](field-demonstration-program.md).
 + **Seller reports, data feeds, and dashboards** – AWS Marketplace provides tools for collecting and analyzing information about your product sales. For more information, see [Seller reports, data feeds, and dashboards in AWS Marketplace](reports-and-data-feed.md).
 + **AI-assisted product listing** – You can use AI-assisted product listing in AWS Partner Central Agents to generate high-quality AWS Marketplace product listings from your existing digital assets. For more information, see [AI-assisted product listing](ai-assisted-product-listing.md).
@@ -16,7 +15,6 @@ AWS Marketplace provides the following additional seller tools:
 For more information, see the following topics.
 
 **Topics**
-+ [Accessing product and customer data with the AWS Marketplace Commerce Analytics Service](commerce-analytics-service.md)
 + [AWS Marketplace Field Demonstration Program](field-demonstration-program.md)
 + [AWS Partner Central Agents](partner-assistant.md)
 + [What is the Designated Seller of Record (DSOR) program?](designated-seller-of-record.md)

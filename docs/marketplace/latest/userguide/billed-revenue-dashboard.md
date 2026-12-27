@@ -111,7 +111,7 @@ Customer charges display in this granular data section 24 hours after the custom
 | --- | --- | 
 | Invoice date | The date the customer was billed for the product subscription. | 
 | Payment due date | The payment due date in the format of YYYY-MM-DD. | 
-| Payment terms | The customer's AWSinvoice payment terms. | 
+| Payment terms | The customer's AWS invoice payment terms. | 
 | Invoice ID | The AWS ID assigned to the AWS invoice where charges were billed. | 
 | Listing fee invoice ID | When an AWS Marketplace subscription is transacted through AWS EMEA SARL, Japan or Australia legal entities (seller of record), the operator for the sale is required to charge the seller a value-added tax (VAT) on the seller listing fee and given a tax compliant invoice. For applicable transactions, the invoice ID for the VAT assessed on the listing fee is different than the software or product subscription invoice ID. Transactions from AWS, Inc. have a value of "Missing\_listing\_fee\_invoice\_id" because the listing fee invoice ID is not applicable.  | 
 | Wholesale invoice ID | The AWS ID assigned to the non-payable invoice that represents sale between ISV and Channel Partner in a Channel Partner Private offer (CPPO). For public offers and Marketplace Private offers (MPOs) this field will be 'Not applicable'. | 
