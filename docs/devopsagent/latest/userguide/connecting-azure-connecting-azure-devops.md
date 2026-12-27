@@ -169,4 +169,5 @@ Granting these permissions widens the prompt-injection blast radius that the Sec
 <a name="managing-azure-devops-connections"></a>
 + **Viewing connected projects** – In the **Capabilities** tab, the **Pipelines** section lists all connected Azure DevOps projects.
 + **Removing a project** – To disconnect a project from an Agent Space, select it in the **Pipelines** section and choose **Remove**.
++ **Renaming a project or organization** – When you rename a project or organization in Azure DevOps, remove the project from the Agent Space and associate it again so that the association uses the new names.
 + **Removing the registration** – Azure Cloud and Azure DevOps share an app registration, so removing it removes access for both. To remove the Azure DevOps registration, first remove all of its Agent Space associations. Then, on the **Capability Providers** page, under **Currently registered**, choose **View all** on the **Azure DevOps** card. In **Registrations**, select the **Admin consent** or **App registration (OIDC)** registration. Choose **Deregister** from the **Actions** menu.

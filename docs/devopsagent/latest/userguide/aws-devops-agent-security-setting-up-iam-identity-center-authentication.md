@@ -2,7 +2,7 @@
 
 # Setting Up IAM Identity Center Authentication
 
-IAM Identity Center authentication provides a centralized way to manage user access to the AWS Ops Agent Space web application. This guide explains how to configure IAM Identity Center authentication and manage users.
+AWS IAM Identity Center (IAM Identity Center) authentication is one of the methods you can use to sign in to the Agent Space web app. With it, you manage user access to the web app in one place. In this topic, you connect your Agent Space to IAM Identity Center and give users and groups access to the web app. To do these steps, you need administrator permissions in AWS Ops Agent and the IAM permissions that this topic lists.
 
 ## Prerequisites
 <a name="prerequisites"></a>
@@ -15,32 +15,28 @@ Before setting up IAM Identity Center authentication, ensure you have:
 ## Authentication options
 <a name="authentication-options"></a>
 
-AWS Ops Agent offers two authentication methods for accessing the Agent Space web app:
-
-**IAM Identity Center authentication** – Recommended for production environments. Provides centralized user management, integration with external identity providers, and sessions up to 12 hours.
-
-**Admin access (IAM authentication)** – Provides quick access for administrators during initial setup and configuration. Sessions are limited to 8 hours.
+Use IAM Identity Center for production. You manage users centrally, you can federate with an external identity provider, and you choose how long sessions last. For more information, see [Session management](#session-management). If you're an administrator, you can also use the IAM authentication link (the **Admin access** button on the **Access** tab) for quick access during initial setup. Its sessions last up to 8 hours. To compare all three methods, including external identity provider (IdP) authentication, see [Authentication methods](aws-devops-agent-security.md#authentication-methods).
 
 ## Configuring IAM Identity Center during Agent Space creation
 <a name="configuring-iam-identity-center-during-agent-space-creation"></a>
 
 When you create an Agent Space, you can configure IAM Identity Center authentication on the **Access** tab:
 
-### Step 1: Navigate to the Web app configuration
+### Step 1: Navigate to the web app configuration
 <a name="step-1-navigate-to-the-web-app-configuration"></a>
 
-1. After configuring your Agent Space details and AWS account access, proceed to the **Access** tab
+1. After you configure your Agent Space details and AWS account access, choose the **Access** tab.
 
-1. You'll see two sections: "Connect IAM Identity Center" and "Admin access"
+1. On the **Access** tab, find the **Connect IAM Identity Center** and **Admin access** sections.
 
 ### Step 2: Configure IAM Identity Center integration
 <a name="step-2-configure-iam-identity-center-integration"></a>
 
 In the **Connect [Agent Space] to IAM Identity Center** section:
 
-1. **Verify the IAM Identity Center instance** – The console displays which Identity Center instance will manage Web App user access (for example, `ssoins-7223a9580931edbe`). Your closest IAM Identity Center instance will automatically be pre-populated.
+1. **Verify the IAM Identity Center instance** – Check the IAM Identity Center instance that will manage web app user access (for example, `ssoins-7223a9580931edbe`). The console fills in your closest IAM Identity Center instance.
 
-1. **Select the IAM Identity Center Application Role Name option** – Choose one of three options:
+1. **Select the IAM Identity Center Application Role Name option** – Choose one of three options.
 
 **Auto-create a new Ops Agent role** (recommended):
 + The system automatically creates a new service role with appropriate permissions
@@ -162,7 +158,7 @@ If you want to access the Agent Space web app immediately without setting up IAM
 ## Adding users and groups
 <a name="adding-users-and-groups"></a>
 
-To connect your IAM Identity Center instance with Ops Agent, you need the following IAM permissions:
+To connect your IAM Identity Center instance with AWS Ops Agent, you need the following IAM permissions:
 + aidevops:EnableOperatorApp
 + sso:CreateApplicationAssignment
 + sso:DeleteApplicationAssignment

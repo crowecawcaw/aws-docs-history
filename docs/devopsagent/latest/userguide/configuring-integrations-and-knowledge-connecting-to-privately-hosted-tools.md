@@ -18,7 +18,7 @@ You can extend AWS Ops Agent with custom Model Context Protocol (MCP) tools and 
 A private connection creates a secure network path between AWS Ops Agent and a target resource in your VPC. Under the hood, AWS Ops Agent uses Amazon [VPC Lattice](https://docs.aws.amazon.com/vpc-lattice/latest/ug/) to establish this secure private connectivity path. VPC Lattice is an application networking service that lets you connect, secure, and monitor communication between applications across VPCs, accounts, and compute types, without managing the underlying network infrastructure.
 
 When you create a private connection, the following occurs:
-+ You provide the VPC, subnets, and (optionally) security groups that have network connectivity to your target service.
++ You select the VPC and subnets that can reach your target service. For subnets shared with your account, you also provide at least one security group that your account owns.
 + AWS Ops Agent creates a service-managed [resource gateway](https://docs.aws.amazon.com/vpc/latest/privatelink/resource-gateway.html) and provisions its elastic network interfaces (ENIs) in the subnets you specified.
 + The agent uses the resource gateway to route traffic to your target service's IP address or DNS name over the private network path.
 
@@ -30,7 +30,7 @@ The resource gateway is fully managed by AWS Ops Agent and appears as a read-onl
 Private connections are designed with multiple layers of security:
 + **No public internet exposure** – All traffic between AWS Ops Agent and your target service stays on the AWS network. Your service never needs a public IP address or internet gateway.
 + **Service-controlled resource gateway** – The service-managed resource gateway is read-only in your account. It can only be used by AWS Ops Agent, and no other service or principal can route traffic through it. You can verify this in [AWS CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/) logs, which record all VPC Lattice API calls.
-+ **Your security groups, your rules** – You control inbound and outbound traffic to the ENIs through security groups that you own and manage. If you don't specify security groups, AWS Ops Agent creates a default security group scoped to the ports you define.
++ **Your security groups, your rules** – You control outbound traffic from the resource gateway to your target service. You can omit security groups in a VPC you own.
 + **Service-linked roles with least privilege** – AWS Ops Agent uses a [service-linked role](https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html) to create only the necessary VPC Lattice and Amazon EC2 resources. This role is scoped to resources tagged with `AWSAIDevOpsManaged` and cannot access any other resources in your account.
 
 **Note**  
@@ -65,7 +65,7 @@ To allow AWS Ops Agent traffic to reach your privately-hosted tool:
 
 1. In your target tool's security group (for example, the security group on your Grafana ALB), add an inbound rule using one of the following approaches:
    + **Security group referencing (recommended)** – Allow inbound traffic from the security group attached to the private connection ENIs. If you specified a security group during private connection creation, use that security group ID as the source. For example: allow TCP 443 from `sg-0123456789abcdef0`.
-   + **Subnet CIDR allowlisting** – Allow inbound traffic from the CIDR blocks of the subnets you specified during private connection creation. For example, if your subnet CIDR is `10.0.1.0/24`: allow TCP 443 from `10.0.1.0/24`.
+   + **Subnet address ranges** – Allow inbound traffic on the target port from the Classless Inter-Domain Routing (CIDR) block of each selected subnet.
 
 To find your subnet CIDR blocks, run the following command with the subnet IDs you specified during private connection creation:
 
@@ -93,17 +93,14 @@ You can create a private connection using the AWS Management Console or the AWS 
 Before creating a private connection, verify that you have the following:
 + **An active Agent Space** – You need an existing Agent Space in your account. If you don't have one, see [Getting started with AWS Ops Agent](getting-started-with-aws-devops-agent.md).
 + **A privately reachable target service** – Your MCP server, remote A2A agent, observability platform, or other service must be reachable at a known private IP address or DNS name from the VPC where the resource gateway is deployed. The service can run in the same VPC, a peered VPC, or on-premises, as long as it's routable from the resource gateway subnets. The service must serve HTTPS traffic with a minimum TLS version of 1.2 on a port that you specify when creating the connection.
-+ **Subnets in your VPC** – Identify 1–20 subnets where the ENIs will be created. We recommend selecting subnets in multiple Availability Zones for high availability. These subnets must have network connectivity to your target service. One subnet per Availability Zone can be used by VPC Lattice.
-+ **(Optional) Security groups** – If you want to control traffic with specific rules, prepare up to five security group IDs to attach to the ENIs. If you omit security groups, AWS Ops Agent creates a default security group.
++ **Subnets for the resource gateway** – You can select up to 20 subnets that can reach your target service. Each subnet must be in a different Availability Zone. Subnets in multiple Availability Zones provide high availability.
++ **Security groups** – For subnets shared with you, you need a security group that your account owns in the VPC. You can specify up to five groups. Security groups are optional in a VPC you own.
 
 Private connections are account-level resources. After you create a private connection, you can reuse it across multiple integrations and Agent Spaces that need to reach the same host.
 
-**Note**  
-** In service-managed mode, AWS Ops Agent creates the resource gateway in the VPC and subnets you specify, and that VPC belongs to the same account as the private connection. AWS Ops Agent can't create a resource gateway in a different account. If your target service runs in another AWS account or on premises, choose one of the following:
-+ Give the gateway's VPC a route to the target through VPC peering, AWS Transit Gateway, or a virtual private network (VPN) connection. The gateway stays in this account, and traffic reaches the target over that connection. The route has to exist in the gateway's VPC, not only in the account where the target runs.
-+ Use self-managed mode. Create the resource gateway and resource configuration in the account where the target runs, share the resource configuration with this account through AWS Resource Access Manager (AWS RAM), accept the share, then create the private connection with that resource configuration's ARN. See [Advanced setup using existing VPC Lattice resources](#advanced-setup-using-existing-vpc-lattice-resources).
+In service-managed mode, your account owns the resource gateway. You can use subnets in your VPC or subnets another account shares through AWS Resource Access Manager (AWS RAM). For more information about shared subnets, see [Creating a private connection for a shared VPC](#creating-a-private-connection-for-a-shared-vpc).
 
-In service-managed mode, the console lists only the virtual private clouds (VPCs) that your account owns. Service-managed mode can't use a VPC that another account shares through AWS Resource Access Manager (AWS RAM). For more information about shared VPCs, see [Creating a private connection for a shared VPC](#creating-a-private-connection-for-a-shared-vpc).
+To reach a target in another VPC or on premises, your resource gateway needs a route to the target. Examples include VPC peering, AWS Transit Gateway, and a virtual private network (VPN) connection. You can also use a self-managed connection when the account that hosts the target shares its resource configuration with you.
 
 ### Create a private connection using the console
 <a name="create-a-private-connection-using-the-console"></a>
@@ -118,13 +115,13 @@ In service-managed mode, the console lists only the virtual private clouds (VPCs
 
 1. For **VPC**, select the VPC where the resource gateway ENIs will be deployed.
 
-1. For **Subnets**, select one or more subnets (up to 20). We recommend choosing subnets in at least two Availability Zones.
+1. For **Subnets**, select up to 20 subnets, with at most one subnet in each Availability Zone. A single subnet is sufficient. For high availability, use at least two Availability Zones.
 
 1. For **IP address type**, select the type of IP address of your target service (`IPv4`, `IPv6`, or `DualStack`).
 
 1. (Optional) For **Number of IPv4 addresses**, if you selected IPv4 or Dualstack for the IP address type, you can enter the number of IPv4 addresses per ENI for your resource gateway. The default is 16 IPv4 addresses per ENI.
 
-1. (Optional) For **Security groups**, select existing security groups (up to 5) to restrict what traffic is allowed to reach your target service. If you don't select any, a default security group is created.
+1. (Optional in a VPC you own) Select the **Security groups** to attach to the resource gateway. For subnets shared with you, at least one group is required, and your account must own each group.
 
 1. (Optional) For **Port ranges**, specify the TCP ports your target application listens on (for example, `443` or `8080-8090`). You can specify up to 11 port ranges. **If you don't specify any port ranges, the connection allows port `443` only.** The connection drops traffic to any port outside the configured ranges without an error. If your endpoint URL includes a non-standard port (for example, `https://tools.example.com:8089/mcp`), include that port here. You can't change the port ranges after you create the connection. To add a port, delete the connection and recreate it.
 
@@ -378,9 +375,13 @@ For more details on setting up VPC Lattice resource gateways and resource config
 ### Creating a private connection for a shared VPC
 <a name="creating-a-private-connection-for-a-shared-vpc"></a>
 
-In a hub-and-spoke network, a network account shares its virtual private cloud (VPC) subnets through AWS Resource Access Manager (AWS RAM). Only the account that owns a VPC can create a resource gateway in its shared subnets. For this reason, the network account creates the Amazon VPC Lattice (VPC Lattice) resources for the connection. After that, the workload account creates a self-managed private connection that uses these resources. For more information about resource gateways in shared subnets, see [Considerations](https://docs.aws.amazon.com/vpc-lattice/latest/ug/resource-gateway.html#resource-gateway-considerations) in the *Amazon VPC Lattice User Guide*.
+You can create a service-managed private connection in your workload account when the network account shares subnets with you. In the console, you can select the shared VPC and security groups that your account owns. You must specify at least one group and own every group you specify. The default security group for the shared VPC belongs to the network account.
 
-Before you create the connection, confirm that you meet the following prerequisites:
+If you specify the IP address of your target service, the address must be in a subnet shared with you. For Amazon VPC Lattice resource configurations, each CIDR block must fit within a single shared subnet. You can use a domain name for a target outside those subnets. The name must resolve, and the resource gateway must have a route to the target. For more information about these restrictions, see [Resource gateways in VPC Lattice](https://docs.aws.amazon.com/vpc-lattice/latest/ug/resource-gateway.html#resource-gateway-considerations).
+
+For instructions on creating a service-managed connection, see [Create a private connection](#create-a-private-connection).
+
+If your network account manages the resource gateway, you can use its resource configuration for a self-managed connection. The following prerequisites apply to this option.
 + You can create VPC Lattice resources and AWS RAM resource shares in the network account.
 + You can create private connections in the workload account that contains your Agent Space.
 + You use the same AWS Region for the shared VPC and your Agent Space.

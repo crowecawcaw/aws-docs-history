@@ -143,5 +143,5 @@ Once configured, the **Operator access** button will appear on the Agent Space d
 After setting up your Agent Space, consider these next steps:
 + Add secondary accounts if your applications span multiple AWS accounts
 + Configure third-party integrations like observability tools or ticketing systems
-+ Set up AWS Identity Center authentication for production environments
++ Set up AWS IAM Identity Center authentication for production environments
 + Explore your application resource mapping to help AWS Ops Agent understand your infrastructure

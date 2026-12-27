@@ -21,13 +21,13 @@ By default, a private connection resolves the host address using **public DNS** 
 
 **How to confirm DNS is the cause**
 + Check whether your host address resolves only inside your VPC. From an Amazon EC2 instance or AWS CloudShell session in the same VPC, run `nslookup <your-host-address>`. If it resolves there but not from public DNS, and your private connection uses `dnsResolution: PUBLIC`, DNS resolution is the cause.
-+ Test with the IP address instead of the name. Temporarily create a private connection that uses the target's private IP address (or a load balancer IP) for the host address instead of the DNS name. If the connection then reaches your service, the earlier failure was DNS resolution, not the network path or the service itself.
++ Test with the target's private IP address or a load balancer IP address. If the resource gateway uses subnets shared with you, choose a test address from a subnet shared with you. If a temporary connection to that address reaches the service, check DNS resolution for the original hostname.
 
 **Resolution**
 + If your hostname resolves only inside your VPC, set the DNS resolution mode to **In VPC** (`IN_VPC`) when you create the connection. In this mode, the host address is resolved from within your VPC context, so private-only hostnames resolve correctly. See [Create a private connection](configuring-integrations-and-knowledge-connecting-to-privately-hosted-tools.md#create-a-private-connection).
 + The DNS resolution mode is chosen at creation time and applies to the host address you provide. You can't change how the service-managed resource gateway resolves DNS after creation, so choose the correct mode up front. If you selected the wrong mode, delete the connection and recreate it with the correct mode.
 + If you specify an **IP address** (rather than a DNS name) for the host address, the DNS resolution mode has no effect, and traffic goes directly to that IP.
-+ If you can't use `IN_VPC` for your setup, you can instead point the host address at the target's private IP address, or at the DNS name of a load balancer that is publicly resolvable but forwards to a private IP.
++ If you can't use `IN_VPC`, you can use a publicly resolvable load balancer name that routes to your private target. You can also use the target's private IP address if it meets the subnet requirements for your connection.
 
 ## The connection is stuck in Create failed
 <a name="the-connection-is-stuck-in-create-failed"></a>
@@ -62,7 +62,7 @@ Verify the following, in order:
 
 1. **No IAM policy or SCP is blocking the service-linked role.** The service-managed resource gateway is created through a [service-linked role](https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html). If your organization has [service control policies (SCPs)](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html) that restrict Amazon VPC Lattice or Amazon EC2 API actions, ensure they permit the service-linked role to create these resources.
 
-1. **Your account owns the virtual private cloud (VPC).** In service-managed mode, the resource gateway must be in a VPC that your account owns. Creation fails if another account shares the VPC with you through AWS Resource Access Manager (AWS RAM). In this case, the `failureMessage` field shows the message `The subnet with ID subnet-1234567890abcdef0 cannot be found` with your subnet ID. For more information about how to use a shared VPC, see [Creating a private connection for a shared VPC](configuring-integrations-and-knowledge-connecting-to-privately-hosted-tools.md#creating-a-private-connection-for-a-shared-vpc).
+1. For a service-managed connection in subnets shared with you, check which account owns each security group. The default security group for the shared VPC and groups shared with you cause a lookup error. If a group cannot be found, retry with groups that your account owns in that VPC. For more information about security group and target requirements, see [Creating a private connection for a shared VPC](configuring-integrations-and-knowledge-connecting-to-privately-hosted-tools.md#creating-a-private-connection-for-a-shared-vpc).
 
 If the connection continues to fail after you verify all of these items, contact AWS Support.
 

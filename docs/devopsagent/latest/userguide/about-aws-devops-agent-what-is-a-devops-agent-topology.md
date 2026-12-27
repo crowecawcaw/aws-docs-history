@@ -34,6 +34,7 @@ The topology visualization in the Topology page in the Operator Web App offers m
 Learned views are built from the Agent Space Understanding and pipeline topology memory, and display structured summaries of your infrastructure. The following learned views are available:
 + **Topology** – The default view, built from the Agent Space Understanding memory. Displays a structured summary of your infrastructure organized by logical services and request paths.
 + **Pipeline** – Displays your CI/CD pipeline topology, showing deployment stages, actions, and their relationships to infrastructure resources. This view is only available when pipeline topology has been generated for your agent space.
++ **Critical Paths** – Displays the critical request paths through your application, built from the Agent Space Understanding memory, with the components each path passes through. This view is only available when a code repository is connected to your Agent Space.
 
 ### Others
 <a name="others"></a>

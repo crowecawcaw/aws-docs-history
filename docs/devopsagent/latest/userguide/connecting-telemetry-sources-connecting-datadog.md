@@ -243,12 +243,16 @@ Learn more: [Datadog Remote MCP Server](https://www.datadoghq.com/blog/datadog-r
 ## Credential updates
 <a name="credential-updates"></a>
 
-Use this procedure to replace the credentials of a Datadog registration without deregistering it. Your Agent Space associations stay in place. You update a registration after you rotate a Datadog key or token, or before a token expires. An OAuth refresh token lasts 90 days, and you can't extend it. After it expires, AWS Ops Agent can't use the Datadog tools until you re-authorize.
+Update your Datadog credentials after you rotate a key or token, or before a token expires. Updating the existing registration keeps your Agent Space associations in place.
+
+Before you begin, make sure that you have the credentials for your authentication method.
 
 What the update does depends on the authentication method of the registration:
-+ **OAuth** – Restarts the Datadog consent flow. After you approve access, Datadog issues a new refresh token that lasts 90 days.
++ **Open Authorization (OAuth)** – When you approve access again in Datadog, you receive a new refresh token. If your token expires, you lose access to Datadog tools in your Agent Space until you re-authorize.
 + **API key and application key** – Replaces the API key and the application key. You enter both keys, even if only one of them has changed.
 + **Access token** – Replaces the personal access token or service access token with the token that you enter.
+
+If you registered Datadog after the change in October 2026, your OAuth refresh tokens last 90 days. If you registered before the change, your tokens last 14 days. When you re-authorize an older registration, you get another 14-day token. To get 90-day tokens, create a new Datadog registration.
 
 To update the credentials of a Datadog registration:
 

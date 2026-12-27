@@ -456,10 +456,45 @@ The token must allow writes. For a classic token, use the `repo` scope, which gr
 + Metadata: Read-only
 + Members: Read-only (grant only when you scope the registration to an organization; the classic-token equivalent is the `read:org` scope)
 
+## Troubleshooting
+<a name="troubleshooting"></a>
+
+### Code reviews stop after a repository is renamed or transferred
+<a name="code-reviews-stop-after-a-repository-is-renamed-or-transferred"></a>
+
+**Symptom**
+
+After you rename a GitHub repository, transfer it to another owner, or rename the organization or user account that owns it, AWS Ops Agent might stop reading the repository's code or posting code review comments to its pull requests. If you deliver [vended logs](configuring-integrations-and-knowledge-vended-logs-and-metrics.md) and the GitHub registration can still access the repository, you also see `WARN` events with the `optional_error_type` `REPOSITORY_NAME_MISMATCH`. They repeat periodically while the association's owner and name don't match and AWS Ops Agent receives events from the repository. If the registration can no longer access the repository, AWS Ops Agent receives no events from it, so none are logged.
+
+**Cause**
+
+GitHub keeps a repository's ID when you rename or transfer the repository or rename its owner. The repository's association with your Agent Space keeps the owner and repository name that it was created with, and AWS Ops Agent doesn't change them for you. Code reviews use the stored owner and name, so they reach the repository only while GitHub redirects the old name.
+
+**Resolution**
+
+As soon as you rename or transfer a repository, or rename its owner, update the association with the repository's current owner and name and the same repository ID. The association keeps its ID and its webhook. The `update-association` command replaces the whole configuration, so start from the association's current configuration.
+
+1. If you transferred the repository to another owner, make sure that the GitHub registration can still access it. AWS Ops Agent checks access by the repository ID when you update the association. If the new owner uses a different GitHub registration, remove the repository from the Agent Space and connect it again from that registration instead.
+
+1. Get the association's current configuration. Replace `<AGENT_SPACE_ID>`, `<ASSOCIATION_ID>`, and `<REGION>` with your values. The vended log event's `optional_association_id` field contains the association ID, and its `optional_details.currentRepository` field contains the repository's current owner and name as `owner/name`. Use the part before the slash as `owner` and the part after it as `repoName`.
+
+```bash aws devops-agent get-association \ --agent-space-id <AGENT_SPACE_ID> \ --association-id <ASSOCIATION_ID> \ --region <REGION> ```
+
+1. Update the association. Change only `owner`, `repoName`, and, if the owner type changed, `ownerType`. Keep every other field from the current configuration; if it has other fields, such as `releaseManagementAssociationId`, add them to the command. Replace `<GITHUB_REPO_ID>` with the value from the current configuration, `<CURRENT_OWNER>` and `<CURRENT_REPO_NAME>` with the repository's current owner and name, and `<OWNER_TYPE>` with `organization` or `user` for the current owner.
+
+```bash aws devops-agent update-association \ --agent-space-id <AGENT_SPACE_ID> \ --association-id <ASSOCIATION_ID> \ --configuration '{ "github": { "repoName": "<CURRENT_REPO_NAME>", "repoId": "<GITHUB_REPO_ID>", "owner": "<CURRENT_OWNER>", "ownerType": "<OWNER_TYPE>" } }' \ --region <REGION> ```
+
+If the command returns `GitHub repository '<name>' (ID: <id>) is not accessible to this GitHub App installation`, the GitHub registration can't access the repository. Add the repository to the GitHub App's repository access for its current owner or, for a personal access token registration, make sure that the token can access the repository, as described in step 1. Then run the command again.
+
+If you manage the association with CloudFormation, update the `Owner` and `RepoName` properties of the `AWS::DevOpsAgent::Association` resource instead.
+
+You can also remove the repository from the Agent Space and connect it again. This creates a new association, so configure Code Review and Automated Testing for the repository again afterward.
+
 ## Managing GitHub connections
 <a name="managing-github-connections"></a>
 + **Updating repository access** – To change which repositories the GitHub App can access, go to your GitHub account or organization settings. For GitHub Enterprise Server or GitHub Enterprise Cloud with data residency, go to your instance settings. Then navigate to installed GitHub Apps and modify the AWS Ops Agent app configuration.
 + **Viewing connected repositories** – In the AWS Ops Agent console, select your Agent Space and go to the Capabilities tab to view connected repositories in the Pipeline section.
++ **Renaming or transferring a repository** – AWS Ops Agent doesn't update a connected repository's owner or name when you rename or transfer the repository, or rename its owner, in GitHub. Update the association's `owner` and `repoName` with the new owner and name. For instructions on updating the association, see [Code reviews stop after a repository is renamed or transferred](#code-reviews-stop-after-a-repository-is-renamed-or-transferred).
 + **Replacing a personal access token** – You cannot update the token of an existing GitHub registration. To replace a token, deregister the registration from the **Capability Providers** page. Then register GitHub again with the new token, and reconnect the repositories to your Agent Spaces. Revoke the old token in your GitHub settings.
 + **Removing GitHub connection** – To disconnect GitHub from an Agent Space, choose the connection in the Pipeline section, then choose **Remove**. To remove the GitHub registration from your account, navigate to the **Capability Providers** page. Under **Currently registered**, choose **View all** on the **GitHub** card. In **Registrations**, select your registration, and then choose **Deregister** from the **Actions** menu.
 

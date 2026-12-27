@@ -203,8 +203,8 @@ The learning agent appears in the **Managed agents** section of your Agent Space
 #### Influencing what the learning agent produces
 <a name="influencing-what-the-learning-agent-produces"></a>
 
-You influence the learning agent's output through directives and by refreshing a managed skill:
+You influence the learning agent's output through directives and by updating or refreshing its managed memories:
 + **Directives** - Standing preferences and instructions you create through chat. The learning agent reads your directives and uses them to steer how it regenerates knowledge. For more information, see [directives](devops-agent-memories-managed-memories.html#directives).
-+ **Refreshing a skill** - You can ask the learning agent to regenerate a managed skill from the skill's page. For more information, see [Learned Skills](devops-agent-skills-learned-skills.md).
++ **Managed memories** - On the **Memories** tab of the **Knowledge** page, you can enable, disable, or refresh a managed memory store, and you can update its memories through Chat. For more information, see [Managed memories](devops-agent-memories-managed-memories.md).
 
 For more information about the knowledge the learning agent produces, see [Managed memories](devops-agent-memories-managed-memories.md).

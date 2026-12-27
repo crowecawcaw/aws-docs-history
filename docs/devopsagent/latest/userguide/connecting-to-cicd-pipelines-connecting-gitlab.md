@@ -220,8 +220,38 @@ The token cannot read the selected project, or GitLab is temporarily throttling 
 + Confirm that the token includes the required scopes from [Step 2: Configure GitLab connection](#step-2-configure-gitlab-connection).
 + If GitLab returns HTTP 429, wait and retry the association.
 
+### Code reviews stop after a project is moved or renamed
+<a name="code-reviews-stop-after-a-project-is-moved-or-renamed"></a>
+
+**Symptom**
+
+After you move or rename a GitLab project, or move or rename a group or namespace that contains it, AWS Ops Agent no longer reads the project's code or posts code review comments to its merge requests. If you deliver [vended logs](configuring-integrations-and-knowledge-vended-logs-and-metrics.md), you also see `ERROR` events with the `optional_error_type` `REPOSITORY_NAME_MISMATCH`. They repeat periodically while the association's path doesn't match and AWS Ops Agent receives events from the project.
+
+**Cause**
+
+GitLab keeps a project's ID when you move or rename the project or one of its groups. The project's association with your Agent Space keeps the project path that it was created with, and AWS Ops Agent doesn't change it for you. Webhooks still reach the association by the project ID, but code reviews look up the association by the stored path. After a move or rename, that lookup fails, so code reviews can't read the project or post comments.
+
+**Resolution**
+
+As soon as you move or rename a project, or a group that contains it, update the association with the project's current path and the same project ID. The association keeps its ID and its webhook. The `update-association` command replaces the whole configuration, so start from the association's current configuration.
+
+1. Get the association's current configuration. Replace `<AGENT_SPACE_ID>`, `<ASSOCIATION_ID>`, and `<REGION>` with your values. The vended log event's `optional_association_id` field contains the association ID, and its `optional_details.currentProjectPath` field contains the project's current path.
+
+```bash aws devops-agent get-association \ --agent-space-id <AGENT_SPACE_ID> \ --association-id <ASSOCIATION_ID> \ --region <REGION> ```
+
+1. Update the association. Change only `projectPath`, and keep every other field from the current configuration. Replace `<PROJECT_ID>` with the value from the current configuration and `<CURRENT_PROJECT_PATH>` with the project's current path. If the current configuration has an `instanceIdentifier`, replace `<GITLAB_INSTANCE>` with its value; otherwise, leave out the `instanceIdentifier` line.
+
+```bash aws devops-agent update-association \ --agent-space-id <AGENT_SPACE_ID> \ --association-id <ASSOCIATION_ID> \ --configuration '{ "gitlab": { "projectId": "<PROJECT_ID>", "instanceIdentifier": "<GITLAB_INSTANCE>", "projectPath": "<CURRENT_PROJECT_PATH>" } }' \ --region <REGION> ```
+
+If the command returns `GitLab project '<path>' (ID: <id>) is not accessible to this GitLab token.`, make sure that `projectPath` matches the project's current path exactly and that the registration's token can still access the project.
+
+If you manage the association with CloudFormation, update the `ProjectPath` property of the `AWS::DevOpsAgent::Association` resource instead.
+
+You can also remove the project from the Agent Space and connect it again. This creates a new association and webhook, so configure Code Review and Automated Testing for the project again afterward.
+
 ## Managing GitLab connections
 <a name="managing-gitlab-connections"></a>
 + **Updating access token** – If your access token expires or needs to be updated, you can rotate it without deregistering. On the **Capability Providers** page, under **Currently registered**, choose **View all** on the **GitLab** card. In **Registrations**, select your GitLab registration, choose **Update** from the **Actions** menu, and enter the new token. Your Agent Space associations and project connections are preserved.
 + **Viewing connected projects** – In the AWS Ops Agent console, select your Agent Space and go to the Capabilities tab to view connected projects in the Pipeline section.
++ **Moving or renaming a project** – AWS Ops Agent doesn't update a connected project's path when you move or rename the project, or a group that contains it, in GitLab. Update the association's `projectPath` with the new path. For instructions on updating the association, see [Code reviews stop after a project is moved or renamed](#code-reviews-stop-after-a-project-is-moved-or-renamed).
 + **Removing GitLab connection** – To disconnect GitLab projects from an Agent Space, select the connection in the Pipeline section and choose **Remove**. To remove the GitLab registration completely, remove it from all Agent Spaces first, then delete the registration at the account level.

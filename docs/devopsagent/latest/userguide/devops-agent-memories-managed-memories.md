@@ -4,8 +4,6 @@
 
 AWS Ops Agent creates and maintains managed memories as it learns from activity in your Agent Space. A background learning agent runs a set of scheduled tasks that analyze your Agent Space and your recent investigations. You don't maintain managed memories yourself. You can read, search, and deactivate them, and you can update them through Chat, but you can't delete a managed store. For more information about how agents read memories, see [Ops Agent Memories](about-aws-devops-agent-devops-agent-memories-index.md).
 
-AWS Ops Agent previously presented some of this knowledge as *learned skills*. It now keeps the same knowledge as memories, in the stores on this page.
-
 ## Learning tasks
 <a name="learning-tasks"></a>
 

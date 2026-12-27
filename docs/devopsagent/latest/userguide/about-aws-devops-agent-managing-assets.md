@@ -4,7 +4,7 @@
 
 AWS Ops Agent stores the configuration and reference material for an Agent Space as **assets**, the customer-managed resources that shape what the agent knows and how it behaves. Skills, AGENTS.md files, and attachments are all assets, and you can create, read, update, and delete them programmatically through the Asset API.
 
-To configure what AWS Ops Agent knows and how it behaves, manage assets in your Agent Space. This topic covers the asset model, IAM permissions, and the metadata each asset type expects. Use the AWS CLI, the AWS SDK for Python (Boto3), or AWS CloudFormation to manage assets end-to-end. For the conceptual overview of skills themselves, see [Ops Agent Skills](about-aws-devops-agent-devops-agent-skills-index.md). For agent-generated knowledge that you do not create yourself, see [Learned Skills](devops-agent-skills-learned-skills.md).
+To configure what AWS Ops Agent knows and how it behaves, manage assets in your Agent Space. This topic covers the asset model, IAM permissions, and the metadata each asset type expects. Use the AWS CLI, the AWS SDK for Python (Boto3), or AWS CloudFormation to manage assets end-to-end. For the conceptual overview of skills themselves, see [Ops Agent Skills](about-aws-devops-agent-devops-agent-skills-index.md). For agent-generated knowledge that you do not create yourself, see [Managed memories](devops-agent-memories-managed-memories.md).
 
 ## When to use the Asset API
 <a name="when-to-use-the-asset-api"></a>
@@ -118,10 +118,10 @@ A `skill` asset packages instructions and reference material that the agent load
 **Required `metadata` properties:**
 + **name** (string) – An identifier for the skill. Lowercase letters, numbers, and hyphens only, 1–64 characters. Must not start or end with a hyphen. Required for simple skills only. For zip uploads the service reads `name` from the `SKILL.md` frontmatter and any value supplied here is ignored.
 + **description** (string) – A 1–1024 character explanation of when the agent should use the skill. Required for simple skills only. For zip uploads the service reads `description` from the `SKILL.md` frontmatter and any value supplied here is ignored.
-+ **agent\_types** (array of strings) – One or more agent types this skill applies to. Use `["GENERIC"]` to make the skill available to all agent types. Other values include `CHAT`, `INCIDENT_TRIAGE`, `INCIDENT_RCA`, `INCIDENT_MITIGATION`, `INCIDENT_UI`, `PREVENTION`, `RELEASE_READINESS_REVIEW`, and `CODE_CHANGE_RISK_ANALYSIS`. The `GENERIC` value cannot be combined with other values.
++ **agent\_types** (array of strings) – One or more agent types this skill applies to. Use `["GENERIC"]` to make the skill available to all agent types. Other values include `CHAT`, `INCIDENT_TRIAGE`, `INCIDENT_RCA`, `INCIDENT_MITIGATION`, `INCIDENT_UI`, `PREVENTION`, and `CODE_CHANGE_RISK_ANALYSIS`. The `GENERIC` value cannot be combined with other values.
 
 **Optional `metadata` properties:**
-+ **skill\_type** (string) – Defaults to `USER`. `LEARNED` marks skills that the agent generates, and the service sets `MANAGED` on skills that you add from the [Skills Catalog](devops-agent-skills-skills-catalog.md). The service rejects `LEARNED` when you create a skill, and rejects `MANAGED` in any create or update request. You can change only the `status` of a `MANAGED` skill, and you can delete it. On the **Skills** tab of the **Knowledge** page, `MANAGED` skills appear under **Custom skills**, not **Managed skills**. The **Managed skills** section lists skills that the agent generates.
++ **skill\_type** (string) – Defaults to `USER`. The service sets `MANAGED` on skills that you add from the [Skills Catalog](devops-agent-skills-skills-catalog.md). The service rejects `LEARNED` when you create a skill, and rejects `MANAGED` in any create or update request. You can change only the `status` of a `MANAGED` skill, and you can delete it. On the **Skills** tab of the **Knowledge** page, `MANAGED` skills appear under **Custom skills**, not **Managed skills**. What the agent learns about your Agent Space is kept as [managed memories](devops-agent-memories-managed-memories.md).
 + **status** (string) – Activation state of the skill. Accepted values are `ACTIVE` and `INACTIVE` (uppercase only). Defaults to `ACTIVE`. Inactive skills remain in the Agent Space but are not loaded by the agent during investigations or chat. Use `UpdateAsset` with `metadata.status` to deactivate or reactivate a skill without deleting it. Skills are the only asset type that supports activation; the `status` field is ignored on every other asset type. See [Activating and deactivating skills](#activating-and-deactivating-skills) for a worked example.
 + **enable\_tools** (array of strings) – A list of tool identifiers that the agent can call when it loads this skill.
 
@@ -143,7 +143,7 @@ A `skill` asset packages instructions and reference material that the agent load
 An `agents_md` asset is a markdown file containing standing agent instructions for a specific agent type. The agent loads the matching AGENTS.md at the start of every task. For more information about agent instructions, see [Agent instructions](about-aws-devops-agent-agent-instructions.md).
 
 **Required `metadata` properties:**
-+ **agent\_type** (string) – The agent type the AGENTS.md file applies to. Valid values are `GENERIC`, `CHAT`, `INCIDENT_TRIAGE`, `INCIDENT_RCA`, `INCIDENT_MITIGATION`, `INCIDENT_UI`, `PREVENTION`, `RELEASE_READINESS_REVIEW`, and `CODE_CHANGE_RISK_ANALYSIS`.
++ **agent\_type** (string) – The agent type you want the AGENTS.md file to apply to. Valid values are `GENERIC`, `CHAT`, `INCIDENT_TRIAGE`, `INCIDENT_RCA`, `INCIDENT_MITIGATION`, `INCIDENT_UI`, `PREVENTION`, and `CODE_CHANGE_RISK_ANALYSIS`.
 
 **Example `metadata`:**
 
