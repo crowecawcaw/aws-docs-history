@@ -181,7 +181,10 @@ After creating the Lambda function, you need to update the execution role to inc
 You can modify a Lambda function's execution role by searching for it in the IAM console or by choosing **Configuration** in the Lambda console. To learn more about managing your Lambda functions execution role, see [Lambda execution role](#smart-on-fhir-lambda-service-role-execution-role).
 
 **Example Lambda function execution role that grants access to `GetSecretValue`**  
-Adding the IAM action `GetSecretValue` to execution role grants the necessary permission for the sample Lambda function to work.    
+Adding the IAM action `GetSecretValue` to execution role grants the necessary permission for the sample Lambda function to work.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -196,6 +199,8 @@ Adding the IAM action `GetSecretValue` to execution role grants the necessary pe
     ]
 }
 ```
+
+------
 
 At this point you've created a Lambda function that can be used to validate the access token provided as part of the FHIR REST request sent to your SMART on FHIR enabled data store.
 
