@@ -50,6 +50,8 @@ The following is a list of workflow statuses.
   - **Workflow status:** Update failed activation / **Description:** Updates to the team failed because at least one newly invited approver declined the team invitation.<br />The Multi-party approval admin can edit the list of approvers, and try again.
   - **Workflow status:** Delete pending approval / **Description:** Request to delete the team is pending approval.<br />The delete request expires after 24 hours.<br />The team remains active until the delete request is approved.
   - **Workflow status:** Delete failed approval / **Description:** Request to delete the team failed because it did not meet the approval threshold.
+  - **Workflow status:** Delete pending locking / **Description:** Multi-party approval is checking with integrated services that support deletion protection before it starts the approval session for the delete request.<br />The team remains active.
+  - **Workflow status:** Delete failed validation / **Description:** An integrated service denied the request to delete the team. The team still protects at least one of the service's resources.<br />The team remains active.<br />To see which services denied the request, view the team details in the Multi-party approval console, or see `DeletionFailureDetails` in the `GetApprovalTeam` response. For more information, see [Delete team](delete-team.md).
 
 - **Pending**
   - **Workflow status:** Validating / **Description:** Team is pending because AWS is validating the configuration of the team.

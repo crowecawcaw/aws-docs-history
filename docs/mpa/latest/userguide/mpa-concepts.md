@@ -41,6 +41,11 @@ An *approval team*, or team, consists of [approvers](#mpa-approver-term). To gra
 A team becomes [active](team-health.md) if every invited approver accepts the team invitation. When active, teams become *self-protecting*. This means changes to the team require team approval to take effect.  
 Teams can be shared across accounts using AWS Resource Access Manager (AWS RAM). For more information, see [Share team](share-team.md).
 
+**Deletion protection**  <a name="mpa-deletion-protection"></a>
+With *deletion protection*, some integrated services prevent you from deleting an [approval team](#mpa-team-term) while the team protects one of their resources. For example, Multi-party approval for AWS Organizations prevents you from deleting a team that protects the primary email address of your organization's management account.  
+When you request to delete an active team, Multi-party approval checks with the integrated services that support deletion protection. If a service denies the request, use that service's console to remove the team from the resource or to assign a different team. Then request to delete the team again.  
+For more information, see [Delete team](delete-team.md).
+
 **Approval session**  <a name="mpa-session"></a>
 An *approval session*, or session, is a 24-hour workflow initiated when a [requester](#mpa-requester-term) attempts to execute a [protected operation](#mpa-protected-operation). Session details include the following non-exhaustive items:  
 + Approval team

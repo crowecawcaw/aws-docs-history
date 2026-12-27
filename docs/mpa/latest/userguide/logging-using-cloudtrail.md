@@ -51,7 +51,7 @@ The following example shows a CloudTrail event for an asynchronous deletion appr
         "invokedBy": "mpa.amazonaws.com"
     },
     "eventTime": "2021-01-14T01:41:59Z",
-    "eventSource": "mpa.amazonaws.com",
+    "eventSource": "multi-party-approval.amazonaws.com",
     "eventName": "TeamDeletionApprovalFailure",
     "awsRegion": "[team region]",
     "sourceIPAddress": "AWS Internal",
@@ -261,7 +261,7 @@ The following example shows a CloudTrail event for an asynchronous session expir
         "invokedBy": "mpa.amazonaws.com"
     },
     "eventTime": "2021-01-14T01:41:59Z",
-    "eventSource": "mpa.amazonaws.com",
+    "eventSource": "multi-party-approval.amazonaws.com",
     "eventName": "SessionExpiration",
     "awsRegion": "[team region]",
     "sourceIPAddress": "AWS Internal",
@@ -365,7 +365,7 @@ The following example shows a CloudTrail event for an approved session:
 
 ```JSON
 {
-    "eventName": "SessionApproved",
+    "eventName": "SessionApproval",
     "serviceEventDetails": {
         "sessionStatus": "APPROVED",
         "approvedBy": "[identityStoreArn/userId1],[identityStoreArn/userId2],...",
@@ -382,7 +382,7 @@ The following example shows a CloudTrail event for a rejected session:
 
 ```JSON
 {
-    "eventName": "SessionApproved",
+    "eventName": "SessionRejection",
     "serviceEventDetails": {
         "sessionStatus": "FAILED",
         "sessionStatusCode": "REJECTED",
@@ -459,7 +459,7 @@ The following example shows a CloudTrail event that demonstrates the `CancelSess
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -551,7 +551,7 @@ The following example shows a CloudTrail event that demonstrates the `CreateAppr
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -614,7 +614,7 @@ The following example shows a CloudTrail event that demonstrates the `CreateIden
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -674,7 +674,7 @@ The following example shows a CloudTrail event that demonstrates the `DeleteIden
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -735,7 +735,7 @@ The following example shows a CloudTrail event that demonstrates the `DeleteInac
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -797,7 +797,7 @@ The following example shows a CloudTrail event that demonstrates the `DeleteReso
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -857,7 +857,7 @@ The following example shows a CloudTrail event that demonstrates the `GetApprova
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -917,7 +917,7 @@ The following example shows a CloudTrail event that demonstrates the `GetIdentit
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -970,7 +970,7 @@ The following example shows a CloudTrail event that demonstrates the `GetPolicyV
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -1032,7 +1032,7 @@ The following example shows a CloudTrail event that demonstrates the `GetResourc
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -1097,7 +1097,7 @@ The following example shows a CloudTrail event that demonstrates the `GetSession
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -1150,7 +1150,7 @@ The following example shows a CloudTrail event that demonstrates the `ListApprov
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -1201,7 +1201,7 @@ The following example shows a CloudTrail event that demonstrates the `ListIdenti
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -1252,7 +1252,7 @@ The following example shows a CloudTrail event that demonstrates the `ListPolici
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -1305,7 +1305,7 @@ The following example shows a CloudTrail event that demonstrates the `ListPolicy
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -1369,7 +1369,7 @@ The following example shows a CloudTrail event that demonstrates the `ListResour
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -1437,7 +1437,7 @@ The following example shows a CloudTrail event that demonstrates the `ListSessio
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -1490,7 +1490,7 @@ The following example shows a CloudTrail event that demonstrates the `ListTagsFo
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -1555,7 +1555,7 @@ The following example shows a CloudTrail event that demonstrates the `PutResourc
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -1617,7 +1617,7 @@ The following example shows a CloudTrail event that demonstrates the `StartActiv
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -1689,7 +1689,7 @@ The following example shows a CloudTrail event that demonstrates the `StartSessi
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -1743,7 +1743,7 @@ The following example shows a CloudTrail event that demonstrates the `TagResourc
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -1797,7 +1797,7 @@ The following example shows a CloudTrail event that demonstrates the `UntagResou
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -1859,7 +1859,7 @@ The following example shows a CloudTrail event that demonstrates the `UpdateAppr
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -1916,7 +1916,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -1969,7 +1969,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -2022,7 +2022,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -2075,7 +2075,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -2128,7 +2128,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -2181,7 +2181,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -2234,7 +2234,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -2287,7 +2287,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -2340,7 +2340,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -2393,7 +2393,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -2446,7 +2446,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -2499,7 +2499,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -2552,7 +2552,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -2605,7 +2605,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -2658,7 +2658,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -2711,7 +2711,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -2764,7 +2764,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -2817,7 +2817,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -2870,7 +2870,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -2923,7 +2923,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -2976,7 +2976,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -3029,7 +3029,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -3082,7 +3082,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
@@ -3135,7 +3135,7 @@ The following example shows a CloudTrail event that demonstrates an unsuccessful
   "tlsDetails": {
     "tlsVersion": "TLSv1.3",
     "cipherSuite": "TLS_AES_128_GCM_SHA256",
-    "clientProvidedHostHeader": "multi-party-approval.us-east-1.amazonaws.com"
+    "clientProvidedHostHeader": "mpa.us-east-1.api.aws"
   }
 }
 ```
