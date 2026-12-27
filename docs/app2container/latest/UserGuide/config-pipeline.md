@@ -17,6 +17,9 @@ When you run the **[generate app-deployment](cmd-generate-appdeploy.md)** comman
 **Important**  
 The `pipeline.json` file includes sections for all of the types of pipelines that you can configure. This includes CodePipeline, Jenkins, and Microsoft Azure DevOps.  
 Configure exactly one source repository, and one type of pipeline. In each section, set one Boolean value `enabled` flag to `true`, and all others to `false`. For Jenkins pipelines, you can choose to use either a CodeCommit repository, or an existing Git repository.  
+
+------
+#### [ CodePipeline ]
 sourceInfo  
 CodeCommit – enabled: **true**
 ExistingGitRepo – enabled: **false**
@@ -25,6 +28,9 @@ pipelineInfo
 CodePipeline – enabled: **true**
 Jenkins – enabled: **false**
 AzureDevOps – enabled: **false**
+
+------
+#### [ Jenkins ]
 sourceInfo  
 CodeCommit – enabled: **false**
 ExistingGitRepo – enabled: **true**
@@ -33,6 +39,9 @@ pipelineInfo
 CodePipeline – enabled: **false**
 Jenkins – enabled: **true**
 AzureDevOps – enabled: **false**
+
+------
+#### [ Microsoft Azure DevOps ]
 sourceInfo  
 CodeCommit – enabled: **false**
 ExistingGitRepo – enabled: **false**
@@ -41,6 +50,8 @@ pipelineInfo
 CodePipeline – enabled: **false**
 Jenkins – enabled: **false**
 AzureDevOps – enabled: **true**
+
+------
 App2Container enables CodeCommit as the source repository, and CodePipeline as the pipeline by default.
 
 The application `pipeline.json` file includes the following content. While all fields are configurable, the `a2CTemplateVersion` field should not be changed. For key/value pairs that do not apply to your pipeline, set string values to an empty string, numeric values to zero, and Boolean values to false.
