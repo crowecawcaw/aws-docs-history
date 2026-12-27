@@ -22,7 +22,10 @@ The following permissions grant access to fetch encrypted secrets from the AWS S
 
 The permission to decrypt an AWS KMS key is only required if your secret uses a customer managed key instead of the default key. The addition of your custom key ARN adds the permission to decrypt the customer managed key. 
 
-**Example policy with Secrets Manager and KMS key permissions**    
+**Example policy with Secrets Manager and KMS key permissions**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -44,6 +47,8 @@ The permission to decrypt an AWS KMS key is only required if your secret uses a 
 }
 ```
 
+------
+
 ## Required IAM permissions Systems Manager Parameter Store
 <a name="AWSHowTo.secrets.IAM-permissions.ssm-paramter-store"></a>
 
@@ -53,7 +58,10 @@ The following permissions grant access to fetch encrypted parameters from the AW
 
 The permission to decrypt an AWS KMS key is only required for `SecureString` parameter types that uses a customer managed key instead of a default key. The addition of your custom key ARN adds the permission to decrypt the customer managed key. The regular parameter types that aren't encrypted, `String` and `StringList`, don’t need an AWS KMS key. 
 
-**Example policy with Systems Manager and AWS KMS key permissions**    
+**Example policy with Systems Manager and AWS KMS key permissions**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -74,3 +82,5 @@ The permission to decrypt an AWS KMS key is only required for `SecureString` par
     ]
 }
 ```
+
+------

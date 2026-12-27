@@ -86,7 +86,10 @@ Any usage of the ECS IAM task execution role requires the `iam:PassRole` permiss
 
 
 
-**Example policy with `iam:PassRole` permission**    
+**Example policy with `iam:PassRole` permission**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -109,6 +112,8 @@ Any usage of the ECS IAM task execution role requires the `iam:PassRole` permiss
 }
 ```
 
+------
+
 
 
 
@@ -121,7 +126,10 @@ To support secrets configured as environment variables, you'll also need to add 
 
 The following examples combine the previous `iam:PassRole` example with the examples provided in the referenced [Required IAM permissions for Secrets Manager](AWSHowTo.secrets.IAM-permissions.md#AWSHowTo.secrets.IAM-permissions.secrets-manager). They add the permissions that the EC2 instances require to access the AWS Secrets Manager and AWS Systems Manager stores to retrieve the secrets and parameter data to initialize the Elastic Beanstalk environment variables that have been configured for secrets.
 
-**Example Secrets Manager policy combined with `iam:PassRole` permission**    
+**Example Secrets Manager policy combined with `iam:PassRole` permission**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -155,7 +163,12 @@ The following examples combine the previous `iam:PassRole` example with the exam
 }
 ```
 
-**Example Systems Manager policy combined with `iam:PassRole` permission**    
+------
+
+**Example Systems Manager policy combined with `iam:PassRole` permission**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -188,6 +201,8 @@ The following examples combine the previous `iam:PassRole` example with the exam
     ]
 }
 ```
+
+------
 
 ## Container definition format
 <a name="create_deploy_docker_v2config_dockerrun_format"></a>
