@@ -75,7 +75,10 @@ To enable sending traces to AWS X-Ray, you must be signed in with the following 
 The destination account where the traces are being sent must have a resource policy that includes certain permissions. When the user setting up the tracing has `xray:PutResourcePolicy` and `xray:ListResourcePolicies` permissions in the account, AWS automatically creates the resource policy when you begin sending traces to X-Ray. The policy that is created depends on the source service :
 
 **Amazon Bedrock AgentCore resources**  
-AWS creates one resource policy per resource type. The policy uses wildcard patterns scoped to the account boundary, covering all resources of the same Amazon Bedrock AgentCore resource type in the account. For example, if a *Amazon Bedrock AgentCore Memory* resource is enabled for trace delivery, the policy covers all memory resources in that account — including any memory resources created in the future.    
+AWS creates one resource policy per resource type. The policy uses wildcard patterns scoped to the account boundary, covering all resources of the same Amazon Bedrock AgentCore resource type in the account. For example, if a *Amazon Bedrock AgentCore Memory* resource is enabled for trace delivery, the policy covers all memory resources in that account — including any memory resources created in the future.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -106,8 +109,13 @@ AWS creates one resource policy per resource type. The policy uses wildcard patt
 }
 ```
 
+------
+
 **Other AWS services**  
-For other services that support trace delivery, AWS creates a resource policy scoped to the specific source resource.    
+For other services that support trace delivery, AWS creates a resource policy scoped to the specific source resource.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -137,6 +145,8 @@ For other services that support trace delivery, AWS creates a resource policy sc
   ]
 }
 ```
+
+------
 
 ## Enable transaction search
 <a name="AWS-logs-infrastructure-V2-XRayTraces-transaction-search"></a>

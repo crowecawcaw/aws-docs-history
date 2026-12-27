@@ -274,7 +274,10 @@ Not as long as the state file is available and no file rotation has happened sin
 Configuring multiple log sources to send data to a single log stream is not supported.
 
 **What API calls does the agent make (or what actions should I add to my IAM policy)?**  
-The CloudWatch Logs agent requires permission to perform `CreateLogGroup`, `CreateLogStream`, `DescribeLogStreams`, `DescribeLogGroups`, `PutLogEvents` and `PutRetentionPolicy` actions. If you're using the latest agent, `DescribeLogStreams` is not needed. See the sample IAM policy below.    
+The CloudWatch Logs agent requires permission to perform `CreateLogGroup`, `CreateLogStream`, `DescribeLogStreams`, `DescribeLogGroups`, `PutLogEvents` and `PutRetentionPolicy` actions. If you're using the latest agent, `DescribeLogStreams` is not needed. See the sample IAM policy below.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -298,6 +301,8 @@ The CloudWatch Logs agent requires permission to perform `CreateLogGroup`, `Crea
  ]
 }
 ```
+
+------
 
 **I don't want the CloudWatch Logs agent to create either log groups or log streams automatically. How can I prevent the agent from recreating both log groups and log streams?**  
 In your IAM policy, you can restrict the agent to only the following operations: `DescribeLogStreams`, `PutLogEvents`.  

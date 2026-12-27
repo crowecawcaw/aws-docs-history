@@ -46,7 +46,7 @@ An OTLP destination has the following fields.
 
 CloudWatch Logs applies the following restrictions to OTLP destinations:
 + Endpoints must use HTTPS with TLS 1.2 or later. Certificates are always validated.
-+ Endpoints must use an allowed port. The allowed ports are 443 and 4318.
++ Endpoints must use port 443.
 + Endpoint URLs are 9 to 2,048 characters and can't contain user information, a query string, or a fragment.
 + Endpoint hosts can't be IP addresses, and can't resolve to private, loopback, link-local, or other non-public addresses.
 + Endpoints can't be CloudWatch Logs or X-Ray ingestion endpoints. For more information, see [Log recursion prevention](Subscriptions-recursion-prevention.md).
