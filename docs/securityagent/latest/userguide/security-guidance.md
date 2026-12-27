@@ -132,6 +132,13 @@ For a **Gen AI application** test scope, AWS Security Agent discovers the applic
 
 Yes. During a penetration test, AWS Security Agent scans each target host for open network ports. When a host has open TCP ports beyond the standard web ports your application uses, it adds a single informational Exposed Network Ports finding. The finding lists each open port with its detected service and version. AWS Security Agent identifies these ports for your awareness. It does not attempt to exploit the services on them.
 
+#### Does AWS Security Agent check for post-quantum cryptography?
+<a name="post-quantum-cryptography"></a>
+
+Yes. In a penetration test with a **Web application** test scope, AWS Security Agent checks whether each HTTPS target domain accepts post-quantum key exchange over Transport Layer Security (TLS) 1.3. An example is the hybrid key exchange group `X25519MLKEM768`. When one or more target domains don’t, it adds a single informational finding that lists those target domains. The finding explains how to enable post-quantum key exchange. It names the security policy to use for an Application Load Balancer or Network Load Balancer listener, or for a Regional custom domain in Amazon API Gateway. The check covers key exchange only. It doesn’t check certificates.
+
+By default, the findings list hides informational findings. To see these findings, turn on **Show lower-confidence and Informational findings**.
+
 #### Can AWS Security Agent test endpoints on non-standard ports?
 <a name="_can_aws_security_agent_test_endpoints_on_non_standard_ports"></a>
 
