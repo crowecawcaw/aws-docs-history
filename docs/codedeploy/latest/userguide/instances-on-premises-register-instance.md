@@ -37,6 +37,9 @@ CodeDeploy commands for working with on-premises instances are available in AWS 
 **Important**  
 As you configure the AWS CLI (for example, by calling the **aws configure** command), be sure to specify the secret key ID and secret access key of an IAM user who has, at minimum, the following AWS access permissions in addition to the permissions specified in [Prerequisites for configuring an on-premises instance](instances-on-premises-prerequisites.md). This makes it possible to download and install the CodeDeploy agent on the on-premises instance. The access permissions might look similar to this:  
 
+   ------
+   #### [ JSON ]
+
 ****  
 
    ```json
@@ -76,7 +79,12 @@ As you configure the AWS CLI (for example, by calling the **aws configure** comm
      ]
    }
    ```
+
+   ------
 If you see access denied errors when trying to access one of the Amazon S3 buckets shown previously, try omitting the `/*` portion of the bucket's resource ARN, for example, `arn:aws:s3:::aws-codedeploy-sa-east-1`.
+
+   ------
+   #### [ JSON ]
 
 ****  
 
@@ -115,6 +123,8 @@ If you see access denied errors when trying to access one of the Amazon S3 bucke
      ]
    }
    ```
+
+   ------
 
 ## Step 2: Call the register command
 <a name="instances-on-premises-register-instance-2-register-command"></a>

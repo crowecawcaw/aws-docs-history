@@ -270,6 +270,9 @@ CodeDeploy commands for working with on-premises instances became available in v
 As you configure the AWS CLI (for example, by calling the **aws configure** command), be sure to specify the secret key ID and secret access key of an IAM user that has, at minimum, the following AWS access permissions in addition to the access permissions specified in the [Prerequisites for configuring an on-premises instance](instances-on-premises-prerequisites.md). This makes it possible for you to download and install the CodeDeploy agent on the on-premises instance:  
    
 
+   ------
+   #### [ JSON ]
+
 ****  
 
    ```json
@@ -298,6 +301,11 @@ As you configure the AWS CLI (for example, by calling the **aws configure** comm
    }
    ```
 
+   ------
+
+   ------
+   #### [ JSON ]
+
 ****  
 
    ```json
@@ -324,6 +332,8 @@ As you configure the AWS CLI (for example, by calling the **aws configure** comm
      ]
    }
    ```
+
+   ------
 These access permissions can be assigned to either the IAM user you created in [Step 1: Create an IAM user for the on-premises instance](#register-on-premises-instance-iam-user-arn-1) or to a different IAM user. To assign these permissions to an IAM user, follow the instructions in [Step 1: Create an IAM user for the on-premises instance](#register-on-premises-instance-iam-user-arn-1), using these access permissions instead of the ones in that step.
 
 ## Step 6: Set the AWS\_REGION environment variable (Ubuntu Server and RHEL only)
