@@ -95,7 +95,10 @@ This policy allows the user to create a file system only when they tag it with a
 ```
 
 **Example policy – Create backups only of Amazon FSx for NetApp ONTAP volumes with a specific tag**  
-This policy allows users to create backups only of FSx for ONTAP volumes that are tagged with the key-value pair `key=Department`, `value=Finance`. The backup is created with the tag `Department=Finance`.    
+This policy allows users to create backups only of FSx for ONTAP volumes that are tagged with the key-value pair `key=Department`, `value=Finance`. The backup is created with the tag `Department=Finance`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -131,8 +134,13 @@ This policy allows users to create backups only of FSx for ONTAP volumes that ar
 }
 ```
 
+------
+
 **Example policy – Create a volume with a specific tag from backups with a specific tag**  
-This policy allows users to create volumes that are tagged with `Department=Finance` only from backups that are tagged with `Department=Finance`.    
+This policy allows users to create volumes that are tagged with `Department=Finance` only from backups that are tagged with `Department=Finance`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -168,8 +176,13 @@ This policy allows users to create volumes that are tagged with `Department=Fina
 }
 ```
 
+------
+
 **Example policy – Delete file systems with specific tags**  
-This policy allows a user to delete only file systems that are tagged with `Department=Finance`. If they create a final backup, then it must be tagged with `Department=Finance`.    
+This policy allows a user to delete only file systems that are tagged with `Department=Finance`. If they create a final backup, then it must be tagged with `Department=Finance`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -204,8 +217,13 @@ This policy allows a user to delete only file systems that are tagged with `Depa
 }
 ```
 
+------
+
 **Example policy – Delete a volume with specific tags**  
-This policy allows a user to delete only volumes that are tagged with `Department=Finance`. If they create a final backup, then it must be tagged with `Department=Finance`.    
+This policy allows a user to delete only volumes that are tagged with `Department=Finance`. If they create a final backup, then it must be tagged with `Department=Finance`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -239,3 +257,5 @@ This policy allows a user to delete only volumes that are tagged with `Departmen
     ]
 }
 ```
+
+------
