@@ -29,7 +29,7 @@ Keep these points in mind when you read RTB Fabric metrics:
 + If upstream callers abandon requests before RTB Fabric responds, the timeout count is lower than the actual impact. Compare it against partner-side callout volume.
 + Original callers cancel many requests before the deadline. Expect cancellations to outnumber timeouts on your bidders.
 
-## Information to collect during an incident
+## Information to collect during an event
 <a name="best-practices-timeouts-errors-incident"></a>
 
 When you contact AWS Support about bid traffic, include the following information:

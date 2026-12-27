@@ -4,7 +4,7 @@
 
 RTB Fabric distributes traffic across its gateway fleet by using DNS. As a gateway scales, deploys, and rebalances, RTB Fabric adds and removes IP addresses in the gateway's DNS records. Clients that resolve DNS correctly spread load evenly and benefit from that scaling automatically.
 
-Some clients cache addresses, use only part of the answer, or reject large answers. These clients concentrate traffic on a few hosts. Those hosts saturate, and you see elevated latency, HTTP 408 timeouts, and refused connections, even when the gateway as a whole has spare capacity.
+Some clients cache addresses, use only part of the answer, or reject large answers. These clients concentrate traffic on a few hosts. Those hosts reach their limits, and you see elevated latency, HTTP 408 timeouts, and connection resets, even while other hosts in the gateway are lightly loaded.
 
 Most of the practices in this section apply to requesters, which are the clients that send traffic to an RTB Fabric gateway or link endpoint, including load generators. Responders don't resolve RTB Fabric endpoints, so these settings don't apply to their bidders. If you're a responder, see [DNS requirements for responders](#best-practices-dns-responder-dns). If partners send traffic to your custom domain, share these practices with them, because their resolvers look up your domain.
 
@@ -66,7 +66,7 @@ A gateway's DNS answer can contain many IP addresses. Plain UDP, without extensi
 + **Use every address in the answer, in random order** – Some HTTP clients try addresses in order and stop at the first one that works, including Go's default dialer and many Rust and C\+\+ clients. Those clients open every pooled connection to one address. Shuffle the address list before you dial, or use a client that balances connections across addresses. On CoreDNS, also enable the `loadbalance` plugin, which randomizes record order.
 + **Remove limits on distinct endpoints** – Find out whether your client or proxy caps the number of distinct upstream addresses that it keeps connections to. A cap of a few addresses defeats the gateway's distribution.
 
-**Why it matters** – When most connections land on a few gateway hosts, those hosts reach their per-host limits for concurrent new connection setups. They start refusing connections while other hosts sit idle.
+**Why it matters** – When most connections land on a few gateway hosts, those hosts reach their per-host limits for concurrent new connection setups. They start resetting new connections while other hosts sit idle.
 
 ## DNS requirements for responders
 <a name="best-practices-dns-responder-dns"></a>

@@ -2,7 +2,7 @@
 
 # Best practices for AWS RTB Fabric
 
-Most production issues with RTB Fabric integrations come from a small set of client behaviors. These include caching DNS, not reusing connections, ramping traffic faster than gateways can scale, and uneven bidder capacity. Review this section before you onboard traffic, and again before each major traffic increase.
+Many production issues with RTB Fabric integrations can be avoided with a small set of client practices. These include honoring DNS TTLs, reusing connections, ramping traffic gradually, and balancing bidder capacity. Review this section before you onboard traffic, and again before each major traffic increase.
 
 In these best practices, a *requester* sends bid requests through RTB Fabric, and a *responder* receives them. A responder's *bidders*, which RTB Fabric calls *targets*, are the instances or pods that serve bid requests.
 
@@ -19,7 +19,7 @@ The following table summarizes the best practices for both requesters and respon
 | --- | --- | 
 | IP address family | Use IPv4. The data plane doesn't support IPv6. [Details](best-practices-dns.md#best-practices-dns-ip-family) | 
 | Protocol | Use HTTP/1.1. RTB Fabric doesn't support HTTP/2. [Details](best-practices-connections.md#best-practices-connections-protocol) | 
-| Gateway composition | Links on a gateway share its capacity, and one link can starve another. Put high-volume and critical links on separate gateways. [Details](best-practices-gateway-network.md#best-practices-gateway-network-composition) | 
+| Gateway composition | Links on a gateway share its resources, and a surge on one link can affect the others. Put high-volume and critical links on separate gateways. [Details](best-practices-gateway-network.md#best-practices-gateway-network-composition) | 
 | Compression | Compress payloads with gzip in your application. [Details](best-practices-gateway-network.md#best-practices-gateway-network-payload) | 
 | Monitoring | Monitor the latency and errors of your RTB Fabric traffic in Amazon CloudWatch, and set alarms that are appropriate for your traffic. [Details](best-practices-monitoring.md) | 
 
@@ -62,9 +62,9 @@ The following table summarizes the best practices for responders.
 | --- | --- | 
 | Deadline | Design bidders and partner integrations to respond within the 1.5-second request timeout. [Details](best-practices-timeouts-errors.md#best-practices-timeouts-errors-timeout) | 
 | Autoscaling | Make sure that autoscaling is configured to work with RTB Fabric, and scale ahead of planned ramps. [Details](best-practices-responder-capacity.md#best-practices-responder-capacity-autoscale) | 
-| Traffic balancing | Configure the responder gateway's client routing policy deliberately. By default, RTB Fabric prefers the fastest path, which can send more traffic to some Availability Zones, depending on where your partners run. To spread traffic across all of the gateway's Availability Zones, set the client routing policy to ANY\_AVAILABILITY\_ZONE. [Details](best-practices-responder-capacity.md#best-practices-responder-capacity-balance) | 
+| Traffic balancing | Configure the responder gateway's client routing policy deliberately. By default, RTB Fabric keeps each requester's traffic in its own Availability Zone when possible, which can send more traffic to some Availability Zones, depending on where your partners run. To spread traffic across all of the gateway's Availability Zones, set the client routing policy to ANY\_AVAILABILITY\_ZONE. [Details](best-practices-responder-capacity.md#best-practices-responder-capacity-balance) | 
 | Availability Zones | Run in at least two Availability Zones, with balanced capacity in each. [Details](best-practices-resilience.md#best-practices-resilience-multi-az) | 
-| Server timeouts | Use a keep-alive idle timeout of at least 60 seconds, and a write timeout close to the deadline. [Details](best-practices-connections.md#best-practices-connections-responders) | 
+| Server timeouts | Use a keep-alive idle timeout of more than 60 seconds, and a write timeout close to the deadline. [Details](best-practices-connections.md#best-practices-connections-responders) | 
 | Proxy limits | Size Envoy, HAProxy, or NGINX connection limits for gateway fan-out. [Details](best-practices-connections.md#best-practices-connections-proxies) | 
 | Partner hostnames | Give each partner its own hostname, such as dsp-1.provider.com, as a CNAME to the gateway endpoint, and route each hostname to its own link. [Details](best-practices-gateway-network.md#best-practices-gateway-network-partner-hostnames) | 
 | Endpoint DNS | Make sure that responder domains resolve from RTB Fabric and have A records. [Details](best-practices-dns.md#best-practices-dns-responder-dns) | 

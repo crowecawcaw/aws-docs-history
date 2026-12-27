@@ -2,7 +2,7 @@
 
 # Onboarding and traffic ramp best practices
 
-A new RTB Fabric gateway starts at a default capacity and scales as traffic arrives. Scaling takes time. If traffic arrives faster than the gateway can scale, requests time out, or the gateway refuses connections until capacity catches up. Plan every significant traffic increase, and warm the gateway gradually. If you need to ramp faster than the gateway can warm up on its own, coordinate the ramp with AWS in advance.
+A new RTB Fabric gateway starts at a default capacity and scales as traffic arrives. Scaling takes time. If traffic arrives faster than the gateway can scale, requests time out, or the gateway resets new connections until scaling completes. Plan every significant traffic increase, and warm the gateway gradually. If you need to ramp faster than the gateway can warm up on its own, coordinate the ramp with AWS in advance.
 
 ## Before you send traffic
 <a name="best-practices-traffic-ramp-before"></a>

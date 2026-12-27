@@ -55,4 +55,4 @@ RTB Fabric metrics begin at the HTTP layer. Failures that happen before an HTTP 
 | Partners | Partner callout volume and throttling signals. A drop in partner callouts can be the first sign of trouble. | 
 | Fallback path | Traffic share and health of each path, if you use a fallback path | 
 
-During an incident, you can ask AWS Support for gateway-side TLS failure and connection reset counts.
+During an event, you can ask AWS Support for gateway-side TLS failure and connection reset counts.

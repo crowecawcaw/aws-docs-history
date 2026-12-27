@@ -15,7 +15,7 @@ By default, a gateway runs in a single Availability Zone. In a single-AZ deploym
 <a name="best-practices-resilience-az-routing"></a>
 
 The client routing policy of a responder gateway controls which Availability Zones RTB Fabric uses to reach it. Responder gateways support two client routing policies:
-+ **`AVAILABILITY_ZONE_AFFINITY` (default)** – RTB Fabric prefers the fastest path, and keeps each requester's traffic in the requester's own Availability Zone when the gateway has capacity there. Depending on where your partners run, this can send more traffic to some Availability Zones than others. Each Availability Zone needs enough healthy targets for its share of traffic.
++ **`AVAILABILITY_ZONE_AFFINITY` (default)** – RTB Fabric keeps each requester's traffic in its own Availability Zone when possible. Depending on where your partners run, this can send more traffic to some Availability Zones than others. Each Availability Zone needs enough healthy targets for its share of traffic.
 + **`ANY_AVAILABILITY_ZONE`** – RTB Fabric spreads each requester's traffic across every Availability Zone that the gateway spans. Use this policy to spread traffic across Availability Zones when your partners' traffic is concentrated, or when you can't keep your fleet balanced to match it.
 
 For information about configuring the routing policy, see [Responder gateways](working-with-responder-gateways.md).
@@ -35,7 +35,7 @@ Some customers are more comfortable onboarding with a fallback path that bypasse
 ## Expect host replacement
 <a name="best-practices-resilience-host-replacement"></a>
 
-RTB Fabric replaces gateway hosts during scaling, deployments, and certificate renewal. When RTB Fabric replaces a host, the connections on that host close. Requesters that follow these practices handle replacement transparently:
+RTB Fabric replaces gateway hosts during scaling, deployments, and certificate renewal. When RTB Fabric replaces a host, the connections on that host close. Requesters that follow these practices handle replacement with minimal disruption:
 + Re-resolve DNS, as described in [DNS best practices for requesters](best-practices-dns.md).
 + Reconnect without bursts, and honor `Connection: close`, as described in [Connection management best practices](best-practices-connections.md).
 

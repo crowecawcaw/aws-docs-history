@@ -2,9 +2,9 @@
 
 # Connection management best practices
 
-Every new TCP and TLS connection to RTB Fabric costs handshake time and uses part of the gateway's capacity for concurrent connection setups. Clients that reuse connections efficiently get lower latency and more consistent throughput.
+Every new Transmission Control Protocol (TCP) and Transport Layer Security (TLS) connection to RTB Fabric costs handshake time. It also counts toward the gateway's protective limits on new connections. Clients that reuse connections efficiently get lower latency and more consistent throughput.
 
-Some clients open a new connection for each request, hold connections indefinitely, or reconnect in bursts. These clients cause refused connections and timeouts, and the failures compound.
+Some clients open a new connection for each request, hold connections indefinitely, or reconnect in bursts. These clients cause connection resets and timeouts, and the failures compound.
 
 This section covers practices for requester clients that send to RTB Fabric, and for responder servers that RTB Fabric forwards to.
 
@@ -24,7 +24,7 @@ RTB Fabric supports HTTP/1.1 only. Follow these guidelines:
 + Send requests over persistent HTTP/1.1 connections from a pool shared across the process. Never open one connection per request.
 + Measure requests per connection. Healthy server-to-server traffic carries hundreds to thousands of requests per connection. A ratio near 1 means that your client isn't reusing connections.
 
-**Why it matters** – Without reuse, every request pays for a TCP and TLS handshake, which can add tens to hundreds of milliseconds at scale. Every request also uses up the gateway's capacity for concurrent new connections. When that capacity runs out, the gateway refuses new connections. Each refused connection becomes a failed request, and the retries add more load. Disabling keep-alive also multiplies DNS lookups, which can exceed per-network-interface resolver limits in your VPC.
+**Why it matters** – Without reuse, every request pays for a TCP and TLS handshake. At scale, this can add tens to hundreds of milliseconds. Each new connection also counts toward the gateway's protective limits on new connections. When new connections arrive faster than the gateway completes TLS handshakes, the gateway resets the excess connections. This happens before the handshake completes. Each reset connection becomes a failed request, and the retries add more load. Disabling keep-alive also multiplies DNS lookups, which can exceed per-network-interface resolver limits in your VPC.
 
 ### Cap connection lifetime at 15 minutes, with jitter
 <a name="best-practices-connections-max-age"></a>
@@ -50,7 +50,7 @@ Migrating to RTB Fabric can change the pool settings that you need. Many HTTP cl
 
 ### Keep idle connections open long enough to be reused
 <a name="best-practices-connections-keep-idle-connections-open-long-enough-to-be-reused"></a>
-+ Set your bidder's or load balancer's keep-alive idle timeout to at least 60 seconds, so that it's longer than the RTB Fabric connection idle timeout. This also applies to external DSP endpoints that you reach through outbound external links. Idle timeouts of a few seconds close connections that RTB Fabric is about to reuse. Each request then opens a new connection, and failures follow when the accept path saturates.
++ Set your bidder's or load balancer's keep-alive idle timeout to more than 60 seconds, for example 75 seconds. This keeps it longer than the RTB Fabric connection idle timeout. The same applies to external demand-side platform (DSP) endpoints that you reach through outbound external links. Idle timeouts of a few seconds close connections that RTB Fabric is about to reuse. Each request then opens a new connection, and failures follow when the accept path saturates.
 + Don't set a low cap on requests per connection. For example, raise NGINX `keepalive_requests` to 10,000 or more.
 + Size the server's listen backlog (`somaxconn`, `tcp_max_syn_backlog`, and the application's accept backlog) for reconnection bursts. Bursts occur when the gateway scales or replaces hosts.
 
@@ -68,7 +68,7 @@ RTB Fabric abandons a forwarded request when it reaches the 1.5-second deadline,
 <a name="best-practices-connections-proxies"></a>
 
 If you put Envoy, HAProxy, NGINX, or a service mesh in front of your bidders, size its limits for the number of connections that a scaled RTB Fabric gateway opens to you:
-+ Downstream connections are approximately the number of gateway hosts × worker threads per host × idle connections per thread. This number grows as RTB Fabric scales to meet your traffic.
++ Expect this number to grow as RTB Fabric scales to meet your traffic. For an estimate for your gateways, contact AWS Support or your account team.
 + Raise maximum connections and circuit-breaker thresholds above their defaults. In Envoy, `max_connections` defaults to 1,024, which is too low for most production bid traffic.
 + When you ask AWS to pre-warm a gateway, include your proxy's connection limits. AWS can then size the gateway fleet to fit your downstream capacity.
 

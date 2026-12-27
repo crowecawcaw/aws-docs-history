@@ -7,10 +7,10 @@ This section covers configuration choices that are difficult to change later. Th
 ## Plan gateway composition
 <a name="best-practices-gateway-network-composition"></a>
 
-A gateway carries the traffic for all of its links. RTB Fabric provides some isolation between the links on a gateway, such as a separate TPS quota for each link. However, links on the same gateway share the gateway's capacity. A traffic surge, a retry storm, or a slow destination on one link can consume capacity that the other links on the gateway need, and starve them.
+A gateway carries the traffic for all of its links. RTB Fabric provides some isolation between the links on a gateway, such as a separate transactions per second (TPS) quota for each link. However, links on the same gateway share the gateway's resources. A traffic surge, a retry storm, or a slow destination on one link can affect the other links on the gateway.
 
 Use the following guidelines to decide which links share a gateway:
-+ **Isolate high-volume and critical links** – Put links that carry very high transactions per second (TPS), or partners whose traffic you can't afford to disrupt, on separate gateways.
++ **Isolate high-volume and critical links** – Put links that carry very high TPS, or partners whose traffic you can't afford to disrupt, on separate gateways.
 + **Group links with similar traffic** – Links with similar volume, payload size, and latency profiles share a gateway more predictably than a mix of very large and very small links.
 + **Spread partners across gateways** – Spreading partners across more than one gateway limits the effect of a problem on any single gateway. For quotas that apply to the number of gateways, see [Scale out across gateways](best-practices-quotas.md#best-practices-quotas-scale-out).
 
@@ -42,7 +42,7 @@ RTB Fabric is designed for persistent server-to-server connections between biddi
 <a name="best-practices-gateway-network-subnets"></a>
 
 Gateways create network interfaces in your subnets, and the number of interfaces grows as the gateway scales. Use the following guidelines:
-+ Provide at least 200 free IPv4 addresses in each subnet for each gateway. Leave room to grow beyond your initial traffic. Each gateway starts with about 10 network interfaces and adds more as it scales.
++ Provide at least 200 free IPv4 addresses in each subnet for each gateway. Leave room to grow beyond your initial traffic, because each gateway adds network interfaces as it scales.
 + Use a subnet CIDR block that is larger than the 200-address minimum. The following table shows common sizes. AWS reserves 5 addresses in every subnet.
 
 
