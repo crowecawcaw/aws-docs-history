@@ -340,6 +340,39 @@ On this page, you choose the following settings:
 + **Threat model** (under **Automation**) – Whether AWS Continuum generates threat models from the test's source code: **Off**, **Once**, or **On every run**. You can view each run on the test's **Threat models** tab. For more information, see [Choosing when threat models run](pt-threat-modeling.md#pt-threat-modeling-strategy).
 + **Test behavior** – The cleanup strategy, the maximum task hours, and the risk types to exclude
 
+## Estimating task hours (optional)
+<a name="pt-creating-test-estimate"></a>
+
+After you create a penetration test, you can request an estimate of the billable task hours that it's likely to need. Use the estimate to help you choose a maximum task-hours limit. Requesting an estimate is free. The analysis doesn't accrue billable task hours. For more information about task hours, see [Pricing and billing for penetration testing](pt-pricing.md).
+
+Estimates are available only for penetration tests with an **Application category** of **Web application**. For more information, see [Penetration test details](#pt-creating-test-details). The number of estimates that your account can request each month is limited.
+
+When you request an estimate, AWS Continuum runs a short preliminary analysis of your application's scope, without starting a penetration test. It then draws on past penetration tests to estimate the task hours that your test is likely to need. The estimate is based on signals from your application, such as the number of endpoints, credentials, and supporting documents. When a few similar applications take noticeably longer, the estimate also shows the higher range that those applications need. More complex applications return a higher range.
+
+If you haven't changed the penetration test's configuration since its recent runs, AWS Continuum can base the estimate on the task hours that those runs used, instead of running an analysis.
+
+During the analysis, AWS Continuum sends live requests to the application that you configured. These requests can be signed in with your credentials, and they can change data in your application. For this reason, you must acknowledge this behavior before you can request an estimate.
+
+**Important**  
+The estimate isn't exact. The task hours that a run uses can be higher or lower than the estimate. Applications with an unusual size, behavior, or findings can take longer than comparable applications. The estimate isn't a quote, a price commitment, or a guarantee.  
+The estimate doesn't limit the task hours that a run uses. Only the maximum task-hours limit does. When a run reaches that limit, AWS Continuum stops the run and keeps the findings that it discovered. You can raise the limit and resume the run. For more information, see [Pausing and resuming a penetration test run](pt-pause-resume.md).
+
+**To request an estimate**
+
+1. On the environment's **Overview** tab, in the **Penetration tests** table, choose the test name.
+
+1. Choose the **Pentest cost estimate** tab.
+
+1. In the **Estimate and task-hour limit** section, select **I acknowledge that the estimate sends live requests to my application**.
+
+1. Choose **Estimate cost**. An estimate usually takes about 20 minutes. For a large application, it can take more than an hour. To cancel an estimate that's in progress, choose **Stop estimate**.
+
+1. When the estimate is ready, review the task hours that similar applications needed.
+
+1. (Optional) Use the estimate as a guide to choose a value for **Maximum task hours**, and then choose **Save**. Future runs of the penetration test use the new limit.
+
+If you change the penetration test's configuration, choose **Estimate again** to request a new estimate. You can set a maximum task-hours limit and start a run with or without an estimate.
+
 ## Starting a run
 <a name="pt-creating-test-start"></a>
 

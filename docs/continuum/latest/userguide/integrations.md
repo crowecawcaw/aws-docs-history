@@ -12,17 +12,18 @@ The following table shows which capabilities use each integration.
 | GitHub | Yes | Yes | 
 | GitLab | Yes | Yes | 
 | Azure DevOps | No | Yes | 
+| Bitbucket | No | Yes | 
 | Amazon S3 | Yes | No\* | 
 
 \*You can still provide source code from Amazon S3 in a penetration test. For more information, see [Amazon S3 buckets](pt-getting-started.md#pt-getting-started-source-s3).
 
 **Important**  
-Amazon S3 integrations apply only to code vulnerabilities, and Azure DevOps integrations apply only to penetration testing.
+Amazon S3 integrations apply only to code vulnerabilities. Azure DevOps and Bitbucket integrations apply only to penetration testing.
 
 ## AWS Continuum IP addresses
 <a name="integrations-ip-addresses"></a>
 
-AWS Continuum connects to your source code repositories from a fixed set of IP addresses, one set per AWS Region. The same IP addresses are used for every supported source code provider: GitHub and GitLab. This includes GitLab self-managed instances that are reachable over the public internet.
+AWS Continuum connects to your source code repositories from a fixed set of IP addresses, one set per AWS Region. The same IP addresses are used for every supported source code provider: GitHub, GitLab, and Bitbucket. This includes self-managed GitLab and Bitbucket Data Center instances that are reachable over the public internet.
 
 **Important**  
 If your repository provider or the network in front of it restricts access with an IP allow list, add the AWS Continuum IP addresses for your environment's AWS Region to that allow list. Wait a few minutes for the change to take effect, then create the integration. Examples include a GitHub organization IP allow list, a GitLab allowed IP range, or a firewall in front of a self-managed GitLab instance.
@@ -282,6 +283,147 @@ After you delete the integration in the console, you can also remove **AWS Conti
 **Important**  
 The enterprise application is shared by every Azure DevOps organization in your tenant that is connected to AWS Continuum or to AWS Security Agent. Delete it only if no other organization in the tenant uses it.
 
+## Bitbucket
+<a name="integrations-bitbucket"></a>
+
+To use code hosted in Bitbucket, create a Bitbucket integration. AWS Continuum supports Bitbucket Cloud workspaces and Bitbucket Data Center instances that you operate. Bitbucket integrations are available only for penetration testing. You choose the type when you create the integration, because the two types authenticate differently.
++ Use a Bitbucket Cloud integration to connect one workspace through the AWS Continuum Forge app, which you install in the workspace.
++ Use a Bitbucket Data Center integration to connect one instance through an OAuth application link that you create on the instance.
+
+If your workspace, instance, or the network in front of it restricts access with an IP allow list, first add the AWS Continuum IP addresses. For more information, see [AWS Continuum IP addresses](#integrations-ip-addresses).
+
+### Connecting Bitbucket Cloud
+<a name="integrations-bitbucket-cloud"></a>
+
+Before you begin, make sure that you have a Bitbucket Cloud workspace and permission to install apps in it, such as workspace administrator access.
+
+**Important**  
+Atlassian Forge app pricing applies to this integration. For more information, see [Forge platform pricing on the Atlassian website](https://developer.atlassian.com/platform/forge/forge-platform-pricing/).
+
+**To configure a Bitbucket Cloud integration**
+
+1. Open the AWS Continuum console at [https://console.aws.amazon.com/continuum/](https://console.aws.amazon.com/continuum/).
+
+1. In the navigation pane, under **Shared resources**, choose **Integrations**.
+
+1. Choose **Add integration**.
+
+1. For **Source provider**, select **Bitbucket**.
+
+1. For **Bitbucket type**, select **Bitbucket Cloud**.
+
+1. For **Name**, enter an integration name. Valid characters are letters, numbers, periods, underscores, and hyphens.
+
+1. Choose **Install in Bitbucket**, and install the AWS Continuum Forge app in your workspace. If the app is already installed in the workspace, skip this step.
+
+1. In Bitbucket, open **Workspace settings** and choose **Connect to AWS**.
+
+1. Choose the AWS Region of your environment.
+
+1. Choose **Connect**, and copy the connection ID that the app shows.
+
+1. Back in the AWS Continuum console, for **Connection ID**, enter the connection ID.
+
+1. For **Bitbucket workspace**, enter the workspace slug as it appears in the workspace URL, such as `anycompany` in `https://bitbucket.org/anycompany/`.
+
+1. (Optional) Choose a customer managed key. For more information, see [Customer managed keys](#integrations-encryption).
+
+1. Choose **Authorize with Bitbucket and create**.
+
+1. Sign in to Atlassian and grant access.
+
+After the authorization finishes, you can choose the integration when you create an environment. For more information, see [Next steps](#integrations-next-steps).
+
+### Connecting Bitbucket Data Center
+<a name="integrations-bitbucket-data-center"></a>
+
+Before you begin, make sure that you have the following:
++ A Bitbucket Data Center instance that serves HTTPS with TLS 1.2 or later. The instance must be reachable from the internet.
++ Administrator access to the instance, to create an application link.
++ A Bitbucket Data Center user for AWS Continuum that can read the repositories that you want to test.
+
+**Important**  
+AWS Continuum acts as the Bitbucket Data Center user who approves the authorization. It has no separate identity on your instance. That user's permissions limit what AWS Continuum can access, and your audit logs show its activity under that user. We strongly recommend that you create a dedicated user, such as `aws-continuum`, give it access to only the projects and repositories that you want to test, and sign in as that user before you authorize.
+
+**Note**  
+Complete the setup in one browser session. Don't close the browser or leave the pages on your instance until you return to the AWS Continuum console.
+
+**To configure a Bitbucket Data Center integration**
+
+1. Open the AWS Continuum console at [https://console.aws.amazon.com/continuum/](https://console.aws.amazon.com/continuum/).
+
+1. In the navigation pane, under **Shared resources**, choose **Integrations**.
+
+1. Choose **Add integration**.
+
+1. For **Source provider**, select **Bitbucket**.
+
+1. For **Bitbucket type**, select **Bitbucket Data Center**.
+
+1. For **Name**, enter an integration name. Valid characters are letters, numbers, periods, underscores, and hyphens.
+
+1. For **Bitbucket Data Center URL**, enter the HTTPS base URL of your instance, such as `https://bitbucket.example.com`.
+
+1. Copy the **Redirect URI** that the console shows.
+
+1. In Bitbucket Data Center, create an application link.
+
+   1. Choose **Administration**, **Applications**, **Application links**, and then **Create link**.
+
+   1. Choose **External application** and **Incoming**.
+
+   1. Set the redirect URL to the redirect URI that you copied.
+
+   1. Under **Application permissions**, grant **Repository Write**.
+
+   1. Save the link.
+
+1. Back in the AWS Continuum console, for **OAuth client ID** and **OAuth client secret**, enter the client ID and client secret that Bitbucket Data Center generated for the link. AWS Continuum uses the secret only to complete setup.
+
+1. (Optional) Choose a customer managed key. For more information, see [Customer managed keys](#integrations-encryption).
+
+1. Choose **Authorize with Bitbucket Data Center and create**.
+
+1. On your instance, sign in as the dedicated user and allow access.
+
+After the authorization finishes, you can choose the integration when you create an environment. If setup fails, the console opens **Add integration** again with your details filled in and shows the reason. For more information, see [Next steps](#integrations-next-steps).
+
+In Bitbucket Data Center, **Repository Write** includes **Repository Read**, so granting it gives AWS Continuum both.
+
+### Troubleshooting Bitbucket integrations
+<a name="integrations-bitbucket-troubleshooting"></a>
+
+If you can't create a Bitbucket integration, check for the following issues.
+
+Your browser blocked the Bitbucket window  
+The Bitbucket Cloud authorization opens in a new window. Allow pop-ups for the AWS Continuum console, and then choose **Authorize with Bitbucket and create** again.
+
+The authorization timed out or couldn't be matched  
+AWS Continuum didn't connect anything. Get a new connection ID from **Connect to AWS** if needed, and then authorize again from the same console page.
+
+Setup stopped after you installed the Forge app  
+If you close the browser or the session times out, the Forge app stays installed in your workspace, but AWS Continuum doesn't create the integration. Create the integration again, and skip the step that installs the app.
+
+A new Bitbucket Cloud workspace isn't available yet  
+Atlassian can take a few minutes to finish setting up the app after you create the integration. If you can't choose the workspace's repositories when you create an environment, wait a few minutes and try again.
+
+You entered a Bitbucket Cloud URL for Bitbucket Data Center  
+`bitbucket.org` isn't a Bitbucket Data Center instance. For **Bitbucket type**, select **Bitbucket Cloud** instead.
+
+The console can't reach your Bitbucket Data Center instance  
+Check your network, and confirm that the instance is reachable from the internet and serves HTTPS with TLS 1.2 or later.
+
+Authorization fails on your instance  
+A response from your instance means that AWS Continuum reached it and Bitbucket Data Center rejected the request. Confirm that the application link's redirect URL matches the redirect URI in the console exactly, that the client ID and client secret are correct, and that the link grants **Repository Write**.
+
+The registration link expired or your session wasn't found  
+Complete setup in the same browser without leaving the page open for a long time, and allow cookies for the AWS Continuum console. Then create the integration again.
+
+### Removing a Bitbucket integration
+<a name="integrations-bitbucket-remove"></a>
+
+Before you delete the integration, update or delete every environment that uses it. Deleting the integration in the console doesn't change anything in Bitbucket. For Bitbucket Cloud, you can then uninstall the AWS Continuum Forge app in **Workspace settings**, **Forge Apps**, if no other integration uses the workspace. For Bitbucket Data Center, delete the application link that you created, in **Administration**, **Applications**, **Application links**.
+
 ## Amazon S3
 <a name="integrations-s3"></a>
 
@@ -477,7 +619,7 @@ If access validation fails, check the required role path. Verify the integration
 ## Customer managed keys
 <a name="integrations-encryption"></a>
 
-When you create a GitHub or GitLab integration, you can specify a customer managed key from AWS Key Management Service (AWS KMS) to encrypt the data that belongs to that integration. This includes the integration's credentials and the content that AWS Continuum handles for the integration, such as pull request submissions. If you don't specify a key, AWS Continuum uses AWS owned keys.
+When you create a GitHub, GitLab, or Bitbucket integration, you can specify a customer managed key from AWS Key Management Service (AWS KMS) to encrypt the data that belongs to that integration. This includes the integration's credentials and the content that AWS Continuum handles for the integration, such as pull request submissions. If you don't specify a key, AWS Continuum uses AWS owned keys.
 
 To use a customer managed key, choose the key in the encryption settings when you create the integration. In the API, include the `kmsKeyId` parameter when you call `CreateIntegration`.
 
@@ -491,4 +633,4 @@ Amazon S3 integrations don't support customer managed keys.
 
 After you create an integration, select it when you create an environment:
 + For code vulnerabilities, see [Creating an environment](cv-getting-started.md#cv-getting-started-s3-environment).
-+ For penetration testing, see [Creating an environment](pt-getting-started.md#pt-getting-started-environment). Use a GitHub, GitLab, or Azure DevOps integration.
++ For penetration testing, see [Creating an environment](pt-getting-started.md#pt-getting-started-environment). Use a GitHub, GitLab, Azure DevOps, or Bitbucket integration.

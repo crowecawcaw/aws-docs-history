@@ -8,7 +8,7 @@ By default, AWS Continuum encrypts all of your data at rest using AWS owned encr
 
 AWS Continuum encrypts the data of your environments with AWS owned keys. Environments don't support customer managed keys.
 
-For GitHub and GitLab integrations, you can optionally use a customer managed key from AWS Key Management Service (AWS KMS), giving you full control over the encryption key that protects the integration. When you create an integration, you can specify a KMS key to encrypt the integration's credentials and the content AWS Continuum handles for the integration, such as pull request submissions. AWS Continuum encrypts that content on the server side with the key before it stores it.
+For GitHub, GitLab, and Bitbucket integrations, you can optionally use a customer managed key from AWS Key Management Service (AWS KMS), giving you full control over the encryption key that protects the integration. When you create an integration, you can specify a KMS key to encrypt the integration's credentials and the content AWS Continuum handles for the integration, such as pull request submissions. AWS Continuum encrypts that content on the server side with the key before it stores it.
 
 For the required AWS KMS permissions, see [Required AWS KMS permissions](#encryption-at-rest-permissions).
 
@@ -31,7 +31,7 @@ AWS Continuum uses an encryption context in every cryptographic operation with y
 
 | Resource | Encryption context key | Value | 
 | --- | --- | --- | 
-| GitHub or GitLab integration | aws-crypto-ec:aws:continuum:integration | The integration's ARN, for example arn:aws:continuum:us-east-1:111122223333:integrations/{{integration-id}} | 
+| GitHub, GitLab, or Bitbucket integration | aws-crypto-ec:aws:continuum:integration | The integration's ARN, for example arn:aws:continuum:us-east-1:111122223333:integrations/{{integration-id}} | 
 
 AWS Continuum sets this encryption context key on its requests to AWS KMS. Use it as shown in key policy conditions and when you search CloudTrail logs.
 
@@ -64,7 +64,7 @@ AWS Continuum accesses your KMS key with two identities:
 
 When you create a resource with a customer managed key, AWS Continuum checks that both identities can use the key before it creates anything. It makes a `Decrypt` dry run with your role and another with its service principal, which encrypt no data. If either check fails, the request fails with an `AccessDeniedException` that includes the AWS KMS request ID, and AWS Continuum creates no resource.
 
-### Key policy for GitHub and GitLab integrations
+### Key policy for GitHub, GitLab, and Bitbucket integrations
 <a name="encryption-at-rest-policy-integrations"></a>
 
 The following key policy grants AWS Continuum the permissions required to encrypt and decrypt integration credentials and content. Amazon Simple Storage Service integrations don't support customer managed keys.

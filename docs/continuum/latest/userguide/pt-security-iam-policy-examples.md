@@ -31,7 +31,7 @@ The following policy grants full access to penetration testing actions and envir
          "Action": [
             "continuum:ListPentests",
             "continuum:BatchGetPentests",
-            "continuum:ListPentestJobsForPentest",
+            "continuum:ListPentestJobs",
             "continuum:BatchGetPentestJobs",
             "continuum:BatchGetPentestJobContentMetadata",
             "continuum:ListPentestJobTasks",
@@ -43,7 +43,7 @@ The following policy grants full access to penetration testing actions and envir
             "continuum:ListPentestDiscoveredDomains",
             "continuum:ListPentestThreats",
             "continuum:BatchGetPentestThreats",
-            "continuum:ListPentestThreatModelRunsForPentest",
+            "continuum:ListPentestThreatModelRuns",
             "continuum:BatchGetPentestThreatModelRuns",
             "continuum:BatchGetPentestLoginValidationRuns",
             "continuum:ListTargetDomains",
@@ -54,6 +54,10 @@ The following policy grants full access to penetration testing actions and envir
             "continuum:ListPentestIntegratedResources",
             "continuum:StartPentestJob",
             "continuum:StopPentestJob",
+            "continuum:ResumePentestJob",
+            "continuum:StartPentestEstimationRun",
+            "continuum:GetPentestEstimate",
+            "continuum:StopPentestEstimationRun",
             "continuum:CreatePentest",
             "continuum:UpdatePentest",
             "continuum:BatchDeletePentests",
@@ -107,7 +111,8 @@ The following policy grants read-only access to penetration tests, runs, and fin
          "Action": [
             "continuum:ListPentests",
             "continuum:BatchGetPentests",
-            "continuum:ListPentestJobsForPentest",
+            "continuum:GetPentestEstimate",
+            "continuum:ListPentestJobs",
             "continuum:BatchGetPentestJobs",
             "continuum:BatchGetPentestJobContentMetadata",
             "continuum:ListPentestJobTasks",
@@ -119,7 +124,7 @@ The following policy grants read-only access to penetration tests, runs, and fin
             "continuum:ListPentestDiscoveredDomains",
             "continuum:ListPentestThreats",
             "continuum:BatchGetPentestThreats",
-            "continuum:ListPentestThreatModelRunsForPentest",
+            "continuum:ListPentestThreatModelRuns",
             "continuum:BatchGetPentestThreatModelRuns",
             "continuum:BatchGetPentestLoginValidationRuns",
             "continuum:ListTargetDomains",
@@ -147,7 +152,7 @@ The following policy grants read-only access to penetration tests, runs, and fin
 ## Example: Start and stop runs
 <a name="pt-security-iam-policy-examples-run"></a>
 
-Use this policy for users who run existing penetration tests but don't create, change, or delete them. In addition to the view permissions, you can start and stop runs, including threat model runs. Starting a revalidation run uses the same `continuum:StartPentestJob` action as starting a full run, so you can also revalidate findings. For more information about revalidating findings, see [Revalidating penetration test findings](pt-revalidating-findings.md).
+Use this policy for users who run existing penetration tests but don't create, change, or delete them. In addition to the view permissions, you can start, stop, pause, and resume runs, start and stop threat model runs, and request task-hour estimates. Starting a revalidation run uses the same `continuum:StartPentestJob` action as starting a full run, so you can also revalidate findings. For more information about revalidating findings, see [Revalidating penetration test findings](pt-revalidating-findings.md).
 
 You can't use this policy to change a finding's status or to start code remediation, because those actions change your findings and can open pull requests.
 
@@ -165,6 +170,9 @@ The following policy grants the permissions to start and stop runs:
          "Action": [
             "continuum:StartPentestJob",
             "continuum:StopPentestJob",
+            "continuum:ResumePentestJob",
+            "continuum:StartPentestEstimationRun",
+            "continuum:StopPentestEstimationRun",
             "continuum:StartPentestThreatModelRun",
             "continuum:StopPentestThreatModelRun"
          ],

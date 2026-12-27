@@ -52,10 +52,11 @@ Task hours depend on how much work you ask AWS Continuum to do. To reduce the ta
 + Narrow the test scope. Target specific URLs rather than an entire domain, and block the URLs that you don't want tested. For more information, see [Creating a penetration test](pt-creating-test.md).
 + Exclude the risk types that you don't need. Each additional risk type adds tasks to the run.
 + Set the maximum task hours in the test behavior settings of the test. For more information about these settings, see [Additional configuration](pt-creating-test.md#pt-creating-test-additional).
-+ Stop a run that's exploring areas that you don't care about. For more information, see [Viewing penetration test findings](pt-viewing-findings.md).
++ Request an estimate before you start a run, and use it to choose the maximum task hours. For more information, see [Estimating task hours (optional)](pt-creating-test.md#pt-creating-test-estimate).
++ Stop a run that's exploring areas that you don't care about. For more information, see [Viewing penetration test findings](pt-viewing-findings.md). To continue the run later instead, pause it. For more information, see [Pausing and resuming a penetration test run](pt-pause-resume.md).
 + Compare the task hours across runs of the same test to learn what a target typically costs.
 
-You can't estimate the exact cost of a run before you start it. Task hours depend on the size of the application and the risk types that you select, and AWS Continuum adapts its plan as it explores your application.
+An estimate is a guide, not the exact cost of a run. Task hours depend on the size of the application and the risk types that you select, and AWS Continuum adapts its plan as it explores your application.
 
 ## Pricing FAQ
 <a name="pt-pricing-faq"></a>
@@ -73,7 +74,7 @@ No. Quotas limit how many resources you can create and how many runs you can sta
 ### Can I estimate what a penetration test will cost before I start it?
 <a name="pt-pricing-faq-estimate"></a>
 
-There is no precise estimation. Task hours depend on the breadth of the target application and the risk types that you select. AWS Continuum also adapts its plan as it explores your application. If you have run the same test before, use the task hours from those runs as a baseline.
+Yes. After you create a penetration test, you can request an estimate of the task hours that it's likely to need from the **Pentest cost estimate** tab. Requesting an estimate is free. The estimate is a guide and not a quote, and the task hours that a run uses can be higher or lower. For more information, see [Estimating task hours (optional)](pt-creating-test.md#pt-creating-test-estimate).
 
 ### If I stop a run before it finishes, am I charged?
 <a name="pt-pricing-faq-stop"></a>

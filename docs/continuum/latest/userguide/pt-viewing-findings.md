@@ -25,7 +25,7 @@ The run page opens. Depending on the run, it has some of the following tabs:
 + **Activity** or **Task logs** – Shows the actions that AWS Continuum took.
 + **Findings** – Shows the vulnerabilities that the run found.
 
-To stop a run that's in progress, choose **Stop run**.
+To stop a run that's in progress, choose **Stop run**. You can't resume a stopped run. To stop a run and continue it later, choose **Pause run** instead. For more information, see [Pausing and resuming a penetration test run](pt-pause-resume.md).
 
 ## Monitoring test progress
 <a name="pt-viewing-findings-progress"></a>
@@ -73,6 +73,13 @@ If a finding shows that it isn't validated yet, AWS Continuum is still confirmin
 Fix findings with high risk and high confidence first. For Medium and Low severity findings, prioritize based on your risk tolerance and business context, and include remediation tasks in your regular sprint planning. Consider whether several low-severity findings together create a higher risk. Document any accepted risks with appropriate justification.
 
 You can have AWS Continuum propose a code fix for a finding. To do so, see [Remediating a penetration test finding](pt-remediating-findings.md). After you deploy a fix, revalidate the finding. To revalidate, see [Revalidating penetration test findings](pt-revalidating-findings.md).
+
+### Post-quantum cryptography findings
+<a name="pt-viewing-findings-pqc"></a>
+
+In a penetration test with an **Application category** of **Web application**, AWS Continuum checks whether each HTTPS target domain accepts post-quantum key exchange over Transport Layer Security (TLS) 1.3. An example is the hybrid key exchange group `X25519MLKEM768`. When one or more target domains don't, AWS Continuum adds a single informational finding that lists those target domains. The finding explains how to enable post-quantum key exchange. It names the security policy to use for an Application Load Balancer or Network Load Balancer listener, or for a Regional custom domain in Amazon API Gateway. The check covers key exchange only. It doesn't check certificates.
+
+By default, the findings list hides informational findings. To see these findings, turn on **Show lower-confidence and Informational findings**.
 
 ### Editing a finding
 <a name="pt-viewing-findings-edit"></a>

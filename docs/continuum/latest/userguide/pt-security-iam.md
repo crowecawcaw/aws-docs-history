@@ -26,8 +26,9 @@ Penetration testing actions use the `continuum` service prefix, the same as othe
 | Task | Actions | 
 | --- | --- | 
 | Manage penetration tests | continuum:CreatePentest, continuum:UpdatePentest, continuum:BatchDeletePentests, continuum:BatchGetPentests, continuum:ListPentests | 
-| Start and stop runs | continuum:StartPentestJob, continuum:StopPentestJob, continuum:BatchGetPentestJobs, continuum:ListPentestJobsForPentest | 
-| Run threat models and review threats | continuum:StartPentestThreatModelRun, continuum:StopPentestThreatModelRun, continuum:ListPentestThreatModelRunsForPentest, continuum:BatchGetPentestThreatModelRuns, continuum:ListPentestThreats, continuum:BatchGetPentestThreats | 
+| Start and stop runs | continuum:StartPentestJob, continuum:StopPentestJob, continuum:ResumePentestJob, continuum:BatchGetPentestJobs, continuum:ListPentestJobs. Pausing a run uses continuum:StopPentestJob. | 
+| Estimate task hours | continuum:StartPentestEstimationRun, continuum:GetPentestEstimate, continuum:StopPentestEstimationRun | 
+| Run threat models and review threats | continuum:StartPentestThreatModelRun, continuum:StopPentestThreatModelRun, continuum:ListPentestThreatModelRuns, continuum:BatchGetPentestThreatModelRuns, continuum:ListPentestThreats, continuum:BatchGetPentestThreats | 
 | Review and update findings | continuum:ListPentestFindings, continuum:BatchGetPentestFindings, continuum:UpdatePentestFinding, continuum:StartPentestCodeRemediation | 
 | Manage target domains | continuum:CreateTargetDomain, continuum:UpdateTargetDomain, continuum:DeleteTargetDomain, continuum:VerifyTargetDomain, continuum:BatchGetTargetDomains, continuum:ListTargetDomains | 
 

@@ -28,7 +28,7 @@ The following table compares integrations in Continuum for penetration testing a
 
 | Feature | Continuum for penetration testing | AWS Security Agent | 
 | --- | --- | --- | 
-| Integrations | GitHub, GitLab (GitLab.com and self-managed), and Azure DevOps | GitHub, GitHub Enterprise, GitLab, GitLab Self-Managed, Bitbucket Cloud, Bitbucket Data Center, Azure DevOps, Confluence, and Jira | 
+| Integrations | GitHub, GitLab (GitLab.com and self-managed), Azure DevOps, and Bitbucket (Bitbucket Cloud and Bitbucket Data Center) | GitHub, GitHub Enterprise, GitLab, GitLab Self-Managed, Bitbucket Cloud, Bitbucket Data Center, Azure DevOps, Confluence, and Jira | 
 | GitLab integration scope | One group or project for each integration. You can use a personal, group, or project access token. | All projects that a personal account can access, or one group | 
 | Private connections to self-hosted source providers | Not available | Available | 
 
@@ -71,6 +71,6 @@ The following table compares other capabilities in Continuum for penetration tes
 | Code review | Not available. To find vulnerabilities in your code, use code vulnerabilities. For more information, see [Code vulnerabilities](code-vulnerabilities.md). | Available in preview | 
 | Pull request code review | Not available | Available in preview | 
 | Design review | Not available | Available in preview | 
-| Pause and resume a penetration test run | Not available | Available | 
-| Cost estimation before a run | Not available | Available | 
+| Pause and resume a penetration test run | Available. For more information, see [Pausing and resuming a penetration test run](pt-pause-resume.md). | Available | 
+| Cost estimation before a run | Available. For more information, see [Estimating task hours (optional)](pt-creating-test.md#pt-creating-test-estimate). | Available | 
 | Customer managed keys | Available for integrations | Available | 
