@@ -46306,6 +46306,77 @@ Change type schemas specify the execution input parameters for a change type.
 }
 ```
 
+## Schema for Change Type ct-3qi98mjax7yt2
+<a name="ct-3qi98mjax7yt2-schema-section"></a>
+
+**Classifications:**
++ [Management \| Log management \| CloudWatch \| Delete log group](management-log-management-cloudwatch-delete-log-group.md)
+
+```json
+{
+  "$schema": "http://json-schema.org/draft-04/schema#",
+  "name": "Delete CloudWatch Log Group",
+  "description": "Delete Amazon CloudWatch log groups with 90-day retention compliance. AMS protected namespaces are automatically excluded.",
+  "type": "object",
+  "properties": {
+    "LogGroupNames": {
+      "type": "array",
+      "description": "The names of the CloudWatch log groups to delete. Log groups that match AMS protected namespaces are automatically excluded from deletion.",
+      "items": {
+        "type": "string",
+        "pattern": "^[\\.\\-_/#A-Za-z0-9:]+$",
+        "minLength": 1,
+        "maxLength": 512
+      },
+      "minItems": 1,
+      "maxItems": 50,
+      "uniqueItems": true
+    },
+    "Region": {
+      "description": "The AWS Region in which the stack is located, in the form us-east-1.",
+      "type": "string",
+      "pattern": "^([a-z]{2}((-gov))?-[a-z]+-\\d{1})$"
+    },
+    "ResourceDeletionDate": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date when the associated resource was deleted (YYYY-MM-DDTHH:MM:SSZ)"
+    },
+    "RetentionPeriodMet": {
+      "type": "string",
+      "description": "Confirmation that 90-day retention period has been met",
+      "enum": [
+        "true"
+      ]
+    },
+    "Priority": {
+      "description": "The priority of the request. See AMS \"RFC scheduling\" documentation for a definition of the priorities.",
+      "type": "string",
+      "enum": [
+        "Low",
+        "Medium",
+        "High"
+      ]
+    }
+  },
+  "metadata": {
+    "ui:order": [
+      "LogGroupNames",
+      "Region",
+      "ResourceDeletionDate",
+      "RetentionPeriodMet",
+      "Priority"
+    ]
+  },
+  "required": [
+    "LogGroupNames",
+    "RetentionPeriodMet",
+    "Region"
+  ],
+  "additionalProperties": false
+}
+```
+
 ## Schema for Change Type ct-3r2ckznmt0a59
 <a name="ct-3r2ckznmt0a59-schema-section"></a>
 

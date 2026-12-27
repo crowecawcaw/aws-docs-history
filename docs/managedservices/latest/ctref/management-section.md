@@ -14,6 +14,7 @@ End of support notice: On June 30, 2027, AWS will end support for AMS Advanced. 
 + [Custom Stack](management-custom-stack-section.md)
 + [Directory Service](management-directory-service-section.md)
 + [Host Security](management-host-security-section.md)
++ [Log Management](management-log-management-section.md)
 + [Managed Account](management-managed-account-section.md)
 + [Managed Firewall](management-managed-firewall-section.md)
 + [Managed Landing Zone](management-managed-landing-zone-section.md)
