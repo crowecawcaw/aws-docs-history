@@ -2,7 +2,7 @@
 
 # Babelfish temporary tables on read replicas
 
-Starting with **Babelfish 6.2.0** and **Babelfish 5.8.0**, Babelfish supports local temporary tables and table variables on Aurora PostgreSQL read replicas. With this support, SQL Server Management Studio (SSMS) and T-SQL applications that use temporary tables and table variables as intermediate scratch space can connect and operate normally against read replicas without any application changes.
+Starting with **Babelfish 6.2.0** and **Babelfish 5.7.0**, Babelfish supports local temporary tables and table variables on Aurora PostgreSQL read replicas. With this support, SQL Server Management Studio (SSMS) and T-SQL applications that use temporary tables and table variables as intermediate scratch space can connect and operate normally against read replicas without any application changes.
 
 **Topics**
 + [Why temporary tables on read replicas matter](#babelfish-temp-tables-ro-why)
@@ -15,7 +15,7 @@ Starting with **Babelfish 6.2.0** and **Babelfish 5.8.0**, Babelfish supports lo
 
 Amazon Aurora PostgreSQL read replicas let you scale the read operations of your application. By connecting to the reader endpoint of the cluster, Aurora can spread the load for read-only connections across as many Aurora Replicas as you have in the cluster. Aurora Replicas also help to increase availability. If the writer instance in a cluster becomes unavailable, Aurora automatically promotes one of the reader instances to take its place as the new writer.
 
-SQL Server applications and tooling rely heavily on session-local temporary tables (`#temp`) and table variables (`DECLARE @t TABLE`) – not just in application code, but at the driver and tooling level. SQL Server Management Studio (SSMS), the standard SQL Server management tool, creates temporary tables internally for IntelliSense, query result caching, and object scripting. Prior to Babelfish 6.2.0 and Babelfish 5.8.0, any attempt to create a temporary table or table variable on an Aurora replica failed with:
+SQL Server applications and tooling rely heavily on session-local temporary tables (`#temp`) and table variables (`DECLARE @t TABLE`) – not just in application code, but at the driver and tooling level. SQL Server Management Studio (SSMS), the standard SQL Server management tool, creates temporary tables internally for IntelliSense, query result caching, and object scripting. Prior to Babelfish 6.2.0 and Babelfish 5.7.0, any attempt to create a temporary table or table variable on an Aurora replica failed with:
 
 ```
 ERROR: cannot execute CREATE TABLE in a read-only transaction
@@ -25,7 +25,7 @@ This error blocked two critical customer use cases:
 + **SSMS connected to an Aurora replica** – SSMS could not function because its internal IntelliSense mechanism creates temporary tables automatically on connection.
 + **Read-heavy application workloads** – T-SQL applications commonly stage intermediate query results in local temporary tables and table variables before aggregation or joining. These patterns failed entirely on read replicas, forcing customers to route workloads to the primary writer or restructure application logic.
 
-Starting with Babelfish 6.2.0 and Babelfish 5.8.0, both limitations are resolved. Local temporary tables and table variables are fully supported on read replicas. Only session-local temporary objects – temporary tables and table variables – are exempt, because they are never written to shared storage.
+Starting with Babelfish 6.2.0 and Babelfish 5.7.0, both limitations are resolved. Local temporary tables and table variables are fully supported on read replicas. Only session-local temporary objects – temporary tables and table variables – are exempt, because they are never written to shared storage.
 
 ## Enabling temporary tables on Aurora read replicas
 <a name="babelfish-temp-tables-ro-enabling"></a>

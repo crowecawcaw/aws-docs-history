@@ -55,31 +55,71 @@ MEMBERS (
 The statement takes the following parameters.
 
 {{table\_name}}  
+
+------
+#### [ Aurora MySQL ]
 A name unique across the group, not only in its database. Scaleout tables and router table names share one namespace, so the name must differ from every router table name (the `router_table_name` of a data mapping) and from every other scaleout table.  
 On Aurora MySQL, you can qualify the name with a database; in queries, the routing layer accepts and ignores the qualifier. You query the table through a database that holds its member tables.
+
+------
+#### [ Aurora PostgreSQL ]
 A name unique across the group, not only in its database or schema. Scaleout tables and data mappings share one namespace. The name must differ from every `router_table_name` of a data mapping and from every other scaleout table. With `IF NOT EXISTS`, the statement returns no error when a scaleout table with the name exists.  
 The routing layer stores only the last part of the name. It checks a schema or database qualifier and then ignores it, so `orders`, `app.orders`, and `db.app.orders` name the same scaleout table. To query the table, connect to the `router_db_name` of its members, and set `search_path` to their `router_schema_name` or qualify the table name with it.
 
+------
+
 ROUTE BY KEY({{column}} POSITION({{n}}) [, ...]) (Aurora MySQL)ROUTE BY KEY({{column}} [POSITION({{n}})] [, ...]) (Aurora PostgreSQL)  
+
+------
+#### [ Aurora MySQL ]
 The routing key columns and their positions in the member tables: `POSITION(2)` is the second column. Give `POSITION` on every key column or on none. Without `POSITION`, the routing layer refuses every `INSERT ... VALUES` that has no column list (Aurora MySQL error 1235, `Routing key column '<column>' has an invalid position in metadata`). An `INSERT` with a column list doesn't need it. The key has as many columns as the routing function has parameters, in parameter order. Give every scaleout table a `ROUTE BY KEY` clause; you can't query a scaleout table that has none.
+
+------
+#### [ Aurora PostgreSQL ]
 The routing key columns and their positions in the member tables: `POSITION(2)` is the second column. `POSITION` is optional. Give it for all key columns or for none. Each position is non-zero and unique. Otherwise, the statement fails with SQLSTATE `42601`. Without `POSITION` on each key column, the routing layer refuses an `INSERT ... VALUES` that has no column list, with SQLSTATE `0A000`, `Routing key column '<column>' has an invalid position in metadata`. An `INSERT` with a column list works either way. The key has as many columns as the routing function has parameters, in parameter order. On a character key column, you can add `COLLATE` after `POSITION`, for example `ROUTE BY KEY (k POSITION(1) COLLATE "C")`. Write the collation name in double quotes, because an unquoted name folds to lower case. The routing layer checks and stores the collation, but it compares and hashes a character key by its bytes under every collation.
+
+------
 
 USING ROUTING FUNCTION {{function\_name}}  
 The routing function that places the rows. A scaleout table uses one routing function. See [CREATE SCALEOUT ROUTING FUNCTION](databaseclustergroups-sql-create-scaleout-routing-function.md).  
 The clause is optional. To bind a function later, run `ALTER SCALEOUT TABLE … ADD ROUTING FUNCTION`. See [ALTER SCALEOUT TABLE](databaseclustergroups-sql-alter-scaleout-table.md).
 
 USING ROUTING FUNCTION OF {{parent\_table}}  
+
+------
+#### [ Aurora MySQL ]
 Follows the routing function of a parent scaleout table, and switches when the parent switches. The parent has its own function, not one taken with `OF`. The child table carries the routing key column itself.
+
+------
+#### [ Aurora PostgreSQL ]
 Follows the routing function of a parent scaleout table. The parent must have its own routing function. Each routing key column must have the same collation as the parent key column in the same position.
 
+------
+
 [DEFAULT] CHARACTER SET {{charset}}, [DEFAULT] COLLATE {{collation}} (Aurora MySQL)CHARACTER SET {{charset}}, COLLATE {{collation}} (Aurora PostgreSQL)  
+
+------
+#### [ Aurora MySQL ]
 The table default character set and collation. The routing layer stores them, and `SHOW CREATE SCALEOUT TABLE` shows them. A character routing key that doesn't name its own `COLLATE` takes these settings, and the routing layer compares its values under that collation. A character routing key needs the same collation on every member cluster.
+
+------
+#### [ Aurora PostgreSQL ]
 The table character set and collation. The routing layer checks them against Aurora PostgreSQL encoding and collation names and stores them. An unknown name fails with SQLSTATE `42704`. The routing layer supports only the `UTF8` encoding. Another encoding, or a collation that the routing layer can't route on, fails with SQLSTATE `0A000`, for example `Character set 'LATIN1' is not supported for scaleout tables`. Give each option once. A repeated option fails with SQLSTATE `42601`.
 
+------
+
 MEMBER {{member\_table}} (Aurora MySQL)MEMBER {{db}}.{{schema}}.{{member\_table}} (Aurora PostgreSQL)  
+
+------
+#### [ Aurora MySQL ]
 The router table name of one member table, from its table-level data mapping, fully qualified. List one for each collocation that the function targets.  
 On Aurora MySQL, write {{db}}.{{member\_table}}, such as `db.orders_s1`.
+
+------
+#### [ Aurora PostgreSQL ]
 One member table, named by the `router_db_name`, `router_schema_name`, and `router_table_name` of its table-level data mapping, such as `db.app.orders_s1`. Another form fails with SQLSTATE `42602`. List one member for each collocation that the function targets. The `MEMBERS` clause is required and lists at least one member. For data mappings, see [Data mapping statements](databaseclustergroups-sql-mappings.md).
+
+------
 
 ## Where it runs and required privileges
 <a name="databaseclustergroups-sql-create-scaleout-table-privileges"></a>

@@ -30,7 +30,6 @@ Babelfish is available with Aurora PostgreSQL-Compatible Edition. For more infor
 | CREATE SCHEMA... supporting clauses | You can use the CREATE SCHEMA command to create an empty schema. Use additional commands to create schema objects. | 
 | Database ID values are different on Babelfish | The master and tempdb databases won't be database IDs 1 and 2. | 
 | FORMAT date type function is supported with the following limitations | Single character meridian isn't supported.<br />"yyy" format in SQL server returns 4 digits for year above 1000, but only 3 digits for others.<br />"g" and "R" formats aren't supported<br />"vi-VN" locale translation is slightly different. | 
-| Identifiers exceeding 63 characters | PostgreSQL supports a maximum of 63 characters for identifiers. Babelfish converts identifiers longer than 63 characters to a name that includes a hash of the original name. For example, a table created as "AB(ABC1234567890123456789012345678901234567890123456789012345678901234567890" might be converted to "ABC123456789012345678901234567890123456789012345678901234567890".  | 
 | IDENTITY columns support | IDENTITY columns are supported for data types tinyint, smallint, int, bigint. numeric, and decimal. SQL Server supports precision to 38 places for data types `numeric` and `decimal` in IDENTITY columns.<br />PostgreSQL supports precision to 19 places for data types `numeric` and `decimal` in IDENTITY columns. | 
 | Indexes with IGNORE\_DUP\_KEY | Syntax that creates an index that includes IGNORE\_DUP\_KEY creates an index as if this property is omitted. | 
 | Indexes with more than 32 columns | An index can't include more than 32 columns. Included index columns count toward the maximum in PostgreSQL but not in SQL Server. | 
@@ -39,7 +38,7 @@ Babelfish is available with Aurora PostgreSQL-Compatible Edition. For more infor
 | JSON support | Order of the name-value pairs isn't guaranteed. But the array type remains unaffected. | 
 | LOGIN objects | All options for LOGIN objects are not supported except for PASSWORD, DEFAULT\_DATABASE, DEFAULT\_LANGUAGE, ENABLE, DISABLE. | 
 | NEWSEQUENTIALID function | Implemented as NEWID; sequential behavior isn't guaranteed. When calling `NEWSEQUENTIALID`, PostgreSQL generates a new GUID value. | 
-| OUTPUT clause is supported with the following limitations | OUTPUT and OUTPUT INTO aren't supported in the same DML query. References to non-target table of UPDATE or DELETE operations in an OUTPUT clause aren't supported. OUTPUT... DELETED \*, INSERTED \* aren't supported in the same query. | 
+| OUTPUT clause is supported with the following limitations | OUTPUT and OUTPUT INTO aren't supported in the same DML query. References to a non-target table in the OUTPUT clause of an UPDATE operation aren't supported. | 
 | Procedure or function parameter limit | Babelfish supports a maximum of 100 parameters for a procedure or function. | 
 | ROWGUIDCOL | This clause is currently ignored. Queries referencing `$GUIDGOL` cause a syntax error. | 
 | SEQUENCE object support | SEQUENCE objects are supported for the data types tinyint, smallint, int, bigint, numeric, and decimal.<br />Aurora PostgreSQL supports precision to 19 places for data types numeric and decimal in a SEQUENCE. | 

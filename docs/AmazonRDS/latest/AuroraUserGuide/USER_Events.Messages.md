@@ -142,6 +142,11 @@ The following table shows the event category and a list of events when a DB clus
   - **Message:** Automated cluster snapshot created.
   - **Notes:** None
 
+- **backup**
+  - **RDS event ID:** RDS-EVENT-0659
+  - **Message:** RDS created automated snapshot {{name}} while deleting DB cluster {{name}}. You can restore from it or copy it until {{date}}. After that, RDS deletes it automatically.
+  - **Notes:** The snapshot identifier begins with the prefix `rds-delete:`.
+
 - ** failure **
   - **RDS event ID:** RDS-EVENT-0489
   - **Message:** Export task {{name}}: Table extraction failed for table {{name}} due to {{message}}.

@@ -56,21 +56,53 @@ The statement takes the following parameters.
 The scaleout table to change.
 
 ROUTE BY KEY({{column}} POSITION({{n}}) [, ...]) [USING ROUTING FUNCTION {{function\_name}}] (Aurora MySQL)ROUTE BY KEY({{column}} [POSITION({{n}})] [, ...]) [USING ROUTING FUNCTION { {{function\_name}} \| OF {{parent\_table}} }] (Aurora PostgreSQL)  
+
+------
+#### [ Aurora MySQL ]
 The routing key, and optionally a new routing function. Without `USING`, the table keeps its current function. The new function also applies to tables created `OF` this one, so each of those tables also needs a member table in every collocation of the new function. Tables that name the old function directly keep it.
+
+------
+#### [ Aurora PostgreSQL ]
 The routing key, and optionally a new routing function. Without `USING`, the statement replaces the key columns, and the table keeps its current function. The new function also applies to tables created `OF` this one. Each of those tables must still route with the new function.
 
+------
+
 ADD MEMBER {{member\_table}} (Aurora MySQL)ADD MEMBER {{db}}.{{schema}}.{{member\_table}} (Aurora PostgreSQL)  
+
+------
+#### [ Aurora MySQL ]
 Adds one member table, mapped in a collocation that the table doesn't use, without changing routing. The routing layer accepts a member table whose collocation isn't in the current routing function. It receives rows after a switch to a function that targets its collocation.  
 On Aurora MySQL, write {{db}}.{{member\_table}}.
+
+------
+#### [ Aurora PostgreSQL ]
 Adds one member table, mapped at table level in a collocation that the table doesn't use, without changing routing. Name it by the `router_db_name`, `router_schema_name`, and `router_table_name` of its data mapping.
 
+------
+
 DROP MEMBER {{member\_table}} (Aurora MySQL)DROP MEMBER {{db}}.{{schema}}.{{member\_table}} (Aurora PostgreSQL)  
+
+------
+#### [ Aurora MySQL ]
 Removes one member table whose collocation the function no longer targets. Then delete its data mapping; the routing layer refuses to delete the mapping of a member table that a scaleout table still names. The member table name takes the same form as in `ADD MEMBER`.
+
+------
+#### [ Aurora PostgreSQL ]
 Removes one member table from the scaleout table, after a switch to a function that no longer targets its collocation. Then delete its data mapping. The routing layer refuses to delete the mapping of a member table that a scaleout table still names, with SQLSTATE `0A000`, `cannot remove data mapping '<member>': referenced by a scaleout table`.
 
+------
+
 DROP ROUTING, ADD ROUTING FUNCTION {{function\_name}} (Aurora MySQL)DROP ROUTING, DROP ROUTING FUNCTION, ADD ROUTING FUNCTION {{function\_name}} (Aurora PostgreSQL)  
+
+------
+#### [ Aurora MySQL ]
 `DROP ROUTING` removes the routing key and the routing function, so you can't query the table. `ADD ROUTING FUNCTION` binds a function to a table that already has routing key columns. You can't clear the routing of a parent that other tables use with `OF`.
+
+------
+#### [ Aurora PostgreSQL ]
 `DROP ROUTING` removes the routing key and the routing function. `DROP ROUTING FUNCTION` removes the routing function and keeps the routing key. `ADD ROUTING FUNCTION` binds a function to a table that already has routing key columns. Both change only metadata. The routing layer doesn't read the rows in the member tables, so rows that the new function places elsewhere stay where they are. You can't clear the routing, or drop the routing function, of a parent that other tables use with `OF`. The statement fails with SQLSTATE `0A000`.
+
+------
 
 ## Where it runs and required privileges
 <a name="databaseclustergroups-sql-alter-scaleout-table-privileges"></a>

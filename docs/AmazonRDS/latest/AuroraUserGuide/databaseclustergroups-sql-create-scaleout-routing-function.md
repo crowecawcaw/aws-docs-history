@@ -49,6 +49,9 @@ The routing function name, unique in the group.
 A key parameter with the name and type of the routing key column of each table that uses the function, for example `tenant_rf(tenant_id BIGINT)`. `HASH` takes one or more parameters. `MOD`, `PREFIX`, and `COLUMN` take one. Use every parameter in the method arguments exactly once.  
 The arguments, key data types, and collocation values depend on the function:  
 
+------
+#### [ Aurora MySQL ]
+
 
 <table>
 <thead>
@@ -63,6 +66,9 @@ The arguments, key data types, and collocation values depend on the function:
 </table>
 
 
+------
+#### [ Aurora PostgreSQL ]
+
 
 <table>
 <thead>
@@ -76,6 +82,8 @@ The arguments, key data types, and collocation values depend on the function:
 </tbody>
 </table>
 
+
+------
 
 MOD({{param}}, {{divisor}})  
 The remainder of the key divided by the divisor, `key % n`, from `-(n-1)` to `n-1`, which keeps the sign of the key, as the `MOD()` function on Aurora MySQL or the `mod()` function on Aurora PostgreSQL does. A negative key gives a negative remainder. For example, on Aurora MySQL under `MOD(k, 6)`, -7 and -1 are both in bucket -1; on Aurora PostgreSQL, `MOD(-7, 4)` is `-3`. Give the divisor as an integer literal of 1 or more. If your keys can be negative, list the negative remainders in a collocation; for a divisor of 4, these are `-3`, `-2`, and `-1`. Map the buckets with `VALUES IN` lists.

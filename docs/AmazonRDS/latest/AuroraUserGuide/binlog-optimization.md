@@ -64,9 +64,9 @@ The status variables `aurora_binlog_io_cache_reads` and `aurora_binlog_io_cache_
 
 ```
 mysql> SELECT
-  (SELECT VARIABLE_VALUE FROM INFORMATION_SCHEMA.GLOBAL_STATUS
+  (SELECT VARIABLE_VALUE FROM performance_schema.global_status
     WHERE VARIABLE_NAME='aurora_binlog_io_cache_reads')
-  / (SELECT VARIABLE_VALUE FROM INFORMATION_SCHEMA.GLOBAL_STATUS
+  / (SELECT VARIABLE_VALUE FROM performance_schema.global_status
     WHERE VARIABLE_NAME='aurora_binlog_io_cache_read_requests')
   * 100
   as binlog_io_cache_hit_ratio;

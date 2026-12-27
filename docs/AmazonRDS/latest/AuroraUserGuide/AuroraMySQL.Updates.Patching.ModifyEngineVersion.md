@@ -14,7 +14,7 @@ If you're performing a minor upgrade on an Aurora Global Database, upgrade all o
 To perform a minor version upgrade to Aurora MySQL version 8.4, version 3.04.\* or higher, or version 2.12.\*, use the following process:  
 Remove all secondary Regions from the global cluster. Follow the steps in [Removing a cluster from an Amazon Aurora global database](aurora-global-database-detaching.md).
 Upgrade the engine version of the primary Region to version 8.4, version 3.04.\* or higher, or version 2.12.\*, as applicable. Follow the steps in [To modify the engine version of a DB cluster](#modify-db-cluster-engine-version).
-Add secondary Regions to the global cluster. Follow the steps in [Adding an AWS Region to an Amazon Aurora global database](aurora-global-database-attaching.md).
+Add secondary Regions to the global cluster. Follow the steps in [Adding an AWS Region to an Amazon Aurora global database](aurora-global-database-attaching.md). You can't reattach the detached secondary clusters from step 1 to the global cluster. You must create new secondary clusters.
 
  **To modify the engine version of a DB cluster** 
 + **By using the console** – Modify the properties of your cluster. In the **Modify DB cluster** window, change the Aurora MySQL engine version in the **DB engine version** box. If you aren't familiar with the general procedure for modifying a cluster, follow the instructions at [Modifying the DB cluster by using the console, CLI, and API](Aurora.Modifying.md#Aurora.Modifying.Cluster).

@@ -9,12 +9,12 @@ Starting with version 4.0.0, Babelfish provides limited support for Full Text Se
 
 Babelfish supports the following Full Text Search features:
 + CONTAINS Clause:
-  + Basic support for the CONTAINS clause. 
+  + Support for the CONTAINS clause for `column_name` and `column_list` (from Babelfish version 5.2.0).
 
     ```
     CONTAINS (   
          {   
-            column_name
+            column_name | (column_list)
          }   
          , '<contains_search_condition>'
     )
@@ -22,11 +22,13 @@ Babelfish supports the following Full Text Search features:
 **Note**  
 Currently, only English language is supported.
   + Comprehensive handling and translation of `simple_term` search strings.
+  + Comprehensive handling and translation of `prefix_term` search strings (from Babelfish version 5.3.0).
+  + Boolean operators `AND`, `AND NOT`, and `OR` in `'<contains_search_condition>'` (from Babelfish version 5.3.0).
 + `FULLTEXT INDEX` Clause:
   + Supports only `CREATE FULLTEXT INDEX ON table_name(column_name [...n]) KEY INDEX index_name` statement.
   + Supports full `DROP FULLTEXT INDEX` statement.
 **Note**  
-In order to re-index the Full Text Index, you need to drop the Full Text Index and create a new one on the same column.
+In order to re-index the Full Text Index, you need to drop the Full Text Index and create a new one on the same columns.
 + Special characters in search condition:
   + Babelfish ensures that single occurrences of special characters in search strings are handled effectively.
 **Note**  
@@ -37,19 +39,18 @@ While Babelfish now identifies special characters in search string, it's essenti
 ## Limitations in Babelfish Full Text Search
 <a name="babelfish-postgres-fulltextsearch-unsupport"></a>
 + Currently, the following options aren't supported in Babelfish for `CONTAINS` Clause.
-  + Special characters and Languages other than English aren't supported. You will receive the generic error message for unsupported characters and language
+  + Special characters, emojis, and languages other than English aren't supported. You will receive the generic error message for unsupported characters and language:
 
     ```
     Full-text search conditions with special characters or languages other than English are not currently supported in Babelfish
     ```
-  + Multiple columns like `column_list`
-  + PROPERTY attribute
-  + `prefix_term`, `generation_term`, `generic_proximity_term`, `custom_proximity_term`, and `weighted_term`
-  + Boolean operators aren't supported and you will receive the following error message when used:
+  + Special characters in `prefix_term` search strings aren't supported. You will receive the following error message for unsupported characters:
 
     ```
-    boolean operators not supported
+    Special characters in the prefix term search condition are not currently supported in Babelfish
     ```
+  + PROPERTY attribute
+  + `generation_term`, `generic_proximity_term`, `custom_proximity_term`, and `weighted_term`
   + Identifier names with dots aren't supported.
 + Currently, the following options aren't supported in Babelfish for `CREATE FULLTEXT INDEX` Clause.
   + [ TYPE COLUMN type\_column\_name ]

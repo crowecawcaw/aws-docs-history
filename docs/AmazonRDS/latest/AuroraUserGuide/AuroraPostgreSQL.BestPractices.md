@@ -12,7 +12,7 @@ For initial troubleshooting steps for Aurora PostgreSQL performance, see [Initia
 + [Avoiding slow performance, automatic restart, and failover for Aurora PostgreSQL DB instances](#AuroraPostgreSQL.BestPractices.Avoiding)
 + [Diagnosing table and index bloat](AuroraPostgreSQL.diag-table-ind-bloat.md)
 + [Managing high object counts in Amazon Aurora PostgreSQL](PostgreSQL.HighObjectCount.md)
-+ [Improved memory management in Aurora PostgreSQL](AuroraPostgreSQL.BestPractices.memory.management.md)
++ [Improved resource management in Aurora PostgreSQL](AuroraPostgreSQL.BestPractices.resource.management.md)
 + [Fast failover with Amazon Aurora PostgreSQL](AuroraPostgreSQL.BestPractices.FastFailover.md)
 + [Fast recovery after failover with cluster cache management for Aurora PostgreSQL](AuroraPostgreSQL.cluster-cache-mgmt.md)
 + [Managing Aurora PostgreSQL connection churn with pooling](AuroraPostgreSQL.BestPractices.connection_pooling.md)

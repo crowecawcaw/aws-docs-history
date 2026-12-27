@@ -67,6 +67,17 @@ The following stored procedures and catalog views are supported in order to use 
 + **sys.servers**
 + **sys.linked\_logins**
 
+## Permissions
+<a name="babelfish-postgres-linkedservers-permissions"></a>
+
+Starting with Babelfish 3.8, `sp_serveroption` requires membership in the `sysadmin` or `securityadmin` role (the `securityadmin` role is available starting with Babelfish 4.5).
+
+Starting with Babelfish 4.5, `sp_addlinkedsrvlogin` and `sp_droplinkedsrvlogin` require membership in the `sysadmin` or `securityadmin` role.
+
+Starting with Babelfish 5.8 and 6.3, only members of the `sysadmin` role can run `sp_addlinkedserver` and `sp_dropserver`.
+
+Starting with Babelfish 4.12, 5.8, and 6.3, `sys.linked_logins` shows all rows to members of the `sysadmin` or `securityadmin` role. If you are not a member of one of these roles, you see only the rows for linked servers on which you have USAGE permission.
+
 ## Using encryption in transit for the connection
 <a name="babelfish-postgres-linkedservers-encrytion"></a>
 

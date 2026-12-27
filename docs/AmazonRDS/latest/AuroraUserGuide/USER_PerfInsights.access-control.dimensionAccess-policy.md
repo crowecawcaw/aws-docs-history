@@ -12,7 +12,10 @@ To find out the dimensions that your credentials are authorized to access, use t
 For example, if you specify `GetResourceMetrics` to the `AuthorizedActions` parameter, `ListAvailableResourceDimensions` returns the list of dimensions that the `GetResourceMetrics` action is authorized to access. If you specify multiple actions in the `AuthorizedActions` parameter, then `ListAvailableResourceDimensions` returns an intersection of dimensions that those actions are authorized to access.
 
 **Example**  
-The following example provides access to the specified dimensions for `GetResourceMetrics` and `DescribeDimensionKeys` actions.    
+The following example provides access to the specified dimensions for `GetResourceMetrics` and `DescribeDimensionKeys` actions.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -53,6 +56,8 @@ The following example provides access to the specified dimensions for `GetResour
     ]
 }
 ```
+
+------
 The following is the response for the requested dimension:  
 
 ```
@@ -83,7 +88,10 @@ The following is the response for the requested dimension:
     ]
 }
 ```
-The following example specifies one allow and two deny access for the dimensions.    
+The following example specifies one allow and two deny access for the dimensions.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -152,6 +160,8 @@ The following example specifies one allow and two deny access for the dimensions
     ]
 }
 ```
+
+------
 The following are the responses for the requested dimensions:  
 
 ```

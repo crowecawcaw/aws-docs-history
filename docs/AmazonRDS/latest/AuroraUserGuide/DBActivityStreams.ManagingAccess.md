@@ -7,7 +7,10 @@ Any user with appropriate AWS Identity and Access Management (IAM) role privileg
 You set access to database activity streams using IAM policies. For more information about Aurora authentication, see [Identity and access management for Amazon Aurora](UsingWithRDS.IAM.md). For more information about creating IAM policies, see [Creating and using an IAM policy for IAM database access](UsingWithRDS.IAMDBAuth.IAMPolicy.md). 
 
 **Example Policy to allow configuring database activity streams**  
-To give users fine-grained access to modify activity streams, use the service-specific operation context keys `rds:StartActivityStream` and `rds:StopActivityStream` in an IAM policy. The following IAM policy example allows a user or role to configure activity streams.    
+To give users fine-grained access to modify activity streams, use the service-specific operation context keys `rds:StartActivityStream` and `rds:StopActivityStream` in an IAM policy. The following IAM policy example allows a user or role to configure activity streams.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -27,8 +30,13 @@ To give users fine-grained access to modify activity streams, use the service-sp
 }
 ```
 
+------
+
 **Example Policy to allow starting database activity streams**  
-The following IAM policy example allows a user or role to start activity streams.    
+The following IAM policy example allows a user or role to start activity streams.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -45,8 +53,13 @@ The following IAM policy example allows a user or role to start activity streams
 }
 ```
 
+------
+
 **Example Policy to allow stopping database activity streams**  
-The following IAM policy example allows a user or role to stop activity streams.    
+The following IAM policy example allows a user or role to stop activity streams.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -63,8 +76,13 @@ The following IAM policy example allows a user or role to stop activity streams.
 }
 ```
 
+------
+
 **Example Policy to deny starting database activity streams**  
-The following IAM policy example prevents a user or role from starting activity streams.    
+The following IAM policy example prevents a user or role from starting activity streams.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -81,8 +99,13 @@ The following IAM policy example prevents a user or role from starting activity 
 }
 ```
 
+------
+
 **Example Policy to deny stopping database activity streams**  
-The following IAM policy example prevents a user or role from stopping activity streams.    
+The following IAM policy example prevents a user or role from stopping activity streams.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -98,3 +121,5 @@ The following IAM policy example prevents a user or role from stopping activity 
     ]
 }
 ```
+
+------
