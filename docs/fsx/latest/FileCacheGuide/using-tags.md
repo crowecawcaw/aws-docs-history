@@ -70,7 +70,10 @@ This policy allows the user to create a cache only when they tag it with a speci
 ```
 
 **Example policy – Delete caches with specific tags**  
-This policy allows a user to delete only caches that are tagged with `Department=Finance`. If they create a final backup, then it must be tagged with `Department=Finance`.    
+This policy allows a user to delete only caches that are tagged with `Department=Finance`. If they create a final backup, then it must be tagged with `Department=Finance`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -104,3 +107,5 @@ This policy allows a user to delete only caches that are tagged with `Department
     ]
 }
 ```
+
+------
