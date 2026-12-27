@@ -8,6 +8,7 @@ For example, you could invoke other AWS services or custom components when the f
 + A delegation request is created, accepted, or rejected.
 + A delegation is revoked, or reaches its end date soon.
 + A capability grant fails to activate.
++ A linked account is created or deleted.
 
 You do this by using Amazon EventBridge to route events from IAM CODA to other software components. Amazon EventBridge is a serverless service that uses events to connect application components together, making it easier for you to integrate AWS services like IAM CODA into event-driven architectures without additional code and operations.
 
@@ -47,14 +48,14 @@ IAM CODA sends the following events to the default EventBridge event bus automat
 | `Grant Activated` | A capability grant is usable. For a capability grant with a role, the role is deployed. | 
 | `Grant Activation Failed` | Provisioning failed for a capability grant. Capability grants in other accounts in the same delegation aren't affected. | 
 | `Grant Deactivated` | A capability grant is no longer usable. | 
-| `Linked Account Added` | The service provider received its first capability grant in this account. | 
-| `Linked Account Removed` | The customer account was permanently closed. | 
+| `Linked Account Added` | IAM CODA created a linked account, when the service provider got its first capability grant for a customer account. | 
+| `Linked Account Removed` | IAM CODA deleted a linked account, after an account was permanently closed. | 
 
-The service provider account that owns the delegation receives all of the events. The customer receives all of them except `Linked Account Added` and `Linked Account Removed`.
+The service provider account that owns the delegation receives all of the events. The delegation's target account receives all of them except `Linked Account Added` and `Linked Account Removed`.
 
-The customer receives events in the delegation's target account. For a delegation that targets an organization in AWS Organizations or its organizational units, the target account is the organization's management account, which also receives the capability grant events for member accounts. Member accounts don't receive events.
+For a delegation that targets an organization in AWS Organizations or its organizational units, the target account is the organization's management account, which also receives the capability grant events for member accounts. Member accounts don't receive events.
 
-For the status that each event reports, see [Delegation status reference](concepts-lifecycle.md#concepts-lifecycle-statuses) and [Capability grant status reference](concepts-lifecycle.md#concepts-lifecycle-grant-statuses).
+For the status that each event reports, see [Delegation status reference](concepts-lifecycle.md#concepts-lifecycle-statuses) and [Capability grant status reference](concepts-lifecycle.md#concepts-lifecycle-grant-statuses). For when IAM CODA creates and deletes a linked account, see [Linked account reference](concepts-lifecycle.md#concepts-lifecycle-linked-accounts).
 
 IAM CODA doesn't send a delegation event when a delegation becomes `SUSPENDED` or returns to `ACCEPTED`. Instead, it sends a `Grant Deactivated` event for each capability grant that becomes `SUSPENDED` and a `Grant Activated` event for each capability grant that becomes `ACTIVE` again. It doesn't send reminders while a delegation is `SUSPENDED`.
 
@@ -67,7 +68,7 @@ All events from AWS services contain two types of data:
 + Common fields that contain metadata about the event. For example, these fields tell you which AWS service sent the event, when the event was generated, and the account and Region where the event took place. For definitions of these fields, see [Event structure](https://docs.aws.amazon.com/eventbridge/latest/ref/overiew-event-structure.html) in the *Amazon EventBridge Events Reference*.
 + A `detail` field that contains data that's specific to the service event.
 
-The following example shows the `Delegation Accepted` event that a customer receives for a delegation that targets a single account.
+The following example shows the `Delegation Accepted` event that the target account receives for a delegation that targets a single account.
 
 ```json
 {

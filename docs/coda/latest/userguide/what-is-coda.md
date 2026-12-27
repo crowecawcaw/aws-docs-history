@@ -2,11 +2,10 @@
 
 # What is AWS IAM Cross Organization Delegation and Access?
 
-AWS Identity and Access Management (IAM) Cross Organization Delegation and Access (IAM CODA) is designed to help service providers securely access their customers' AWS accounts with the customers' approval, at scale. Service providers include partner organizations, enterprise IT teams, and AWS services. IAM CODA provides customer-approved delegation, automated IAM role provisioning, temporary access through AWS Security Token Service (AWS STS), and dual-account AWS CloudTrail logging, without requiring custom integrations or credential sharing.
+AWS Identity and Access Management (IAM) Cross Organization Delegation and Access (IAM CODA) is designed to help managed service providers (MSPs) securely access their customers' AWS accounts with the customers' approval, at scale. IAM CODA provides customer-approved delegation, automated IAM role provisioning, temporary access through AWS Security Token Service (AWS STS), and dual-account AWS CloudTrail logging, without requiring custom integrations or credential sharing. Although the service name includes "Cross Organization," a managed service provider can use IAM CODA for customer-approved access to both standalone AWS accounts and accounts in AWS Organizations.
 
 **Topics**
 + [How IAM CODA works](#what-is-coda-how-it-works)
-+ [Use cases](#what-is-coda-use-cases)
 + [Features of IAM CODA](#what-is-coda-features)
 + [Accessing IAM CODA](#what-is-coda-accessing)
 + [Related services](#what-is-coda-related-services)
@@ -14,7 +13,12 @@ AWS Identity and Access Management (IAM) Cross Organization Delegation and Acces
 ## How IAM CODA works
 <a name="what-is-coda-how-it-works"></a>
 
-The service provider defines capabilities and bundles them into packages. When the service provider creates a delegation request, it chooses a package to include in the request.
+Service providers use IAM CODA to deliver managed services, such as technical support or operations, in their customers' accounts. The service provider defines capabilities and bundles them into packages. To offer a package to a customer, the service provider creates a delegation request that includes the package and a target. The target can be one of the following:
++ A single account, either a standalone account or a member account of an organization in AWS Organizations
++ One or more organizational units (OUs), up to 100 in one organization, and the OUs nested under them
++ The customer's entire organization in AWS Organizations
+
+For a single account, that account receives the request. For an organization or OUs, the organization's management account receives it. The customer reviews the request, and then accepts or rejects it.
 
 When the customer accepts the request, IAM CODA creates a capability grant for each capability in each account that the delegation covers. If a capability has an IAM role, IAM CODA also provisions that role in each of those accounts. Authorized operators and services of the service provider can then assume the role to access the customer account. After a delegation is revoked or expires, operators can no longer get access through its capability grants. For definitions of these terms, see [Key terms](concepts-key-terms.md).
 
@@ -23,13 +27,6 @@ IAM CODA has two APIs that work together:
 + The *IAM CODA Access API* provides operator access. It returns a *grant context* to authorized service provider operators or services. The grant context identifies the IAM role to assume and contains the context to provide to AWS STS when assuming that role to get temporary credentials.
 
 To get started, see [Getting started with IAM CODA](getting-started.md).
-
-## Use cases
-<a name="what-is-coda-use-cases"></a>
-
-Service providers use IAM CODA in the following ways:
-+ **Managed services for customers** – A partner organization, such as a managed service provider, gets customer-approved access to its customers' accounts to deliver services such as technical support or operations.
-+ **Enterprise IT teams** – An enterprise IT team, such as a central cloud or security team, delivers services to subsidiaries or business units that run their own organizations in AWS Organizations. Each subsidiary or business unit reviews and accepts its own delegation request.
 
 ## Features of IAM CODA
 <a name="what-is-coda-features"></a>
@@ -88,7 +85,7 @@ AWS Security Token Service
 IAM CODA returns a grant context that service provider operators and services present to AWS STS to assume a provisioned role and get temporary credentials for a customer account. For more information, see [AssumeRole](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html) in the *AWS Security Token Service API Reference*.
 
 AWS Organizations  
-IAM CODA delegations target an organization or one or more organizational units in an organization. A delegation can also target a single account, which doesn't require Organizations. For more information, see the [AWS Organizations User Guide](https://docs.aws.amazon.com/organizations/latest/userguide/).
+When a delegation targets the customer's organization or its OUs, IAM CODA uses the organization's structure and CloudFormation StackSets to deploy IAM roles to the accounts that the delegation covers. A delegation that targets a single account doesn't require Organizations. For more information, see the [AWS Organizations User Guide](https://docs.aws.amazon.com/organizations/latest/userguide/).
 
 AWS CloudFormation  
 IAM CODA uses CloudFormation stacks and StackSets to deploy IAM roles in customer accounts when a customer accepts a delegation request. For more information, see [How IAM CODA deploys roles in your accounts](customer-role-deployment.md).

@@ -10,13 +10,13 @@ The following terms describe the parties and accounts in AWS IAM Cross Organizat
 IAM CODA involves two parties, a service provider and a customer, and the AWS accounts that each one uses.
 
 Service provider  
-An organization that delivers capabilities, such as technical support, operations, billing, or security services, in a customer's accounts. The service provider defines the capabilities, bundles them into packages, and offers a package to a customer through a delegation request. In this guide, a service provider administrator is a person who sets up the service offering and manages delegations for the service provider.
+A managed service provider (MSP), which is a company that delivers capabilities, such as technical support, operations, billing, or security services, in its customers' accounts. This guide refers to MSPs as service providers. The service provider defines the capabilities, bundles them into packages, and offers a package to a customer through a delegation request. In this guide, a service provider administrator is a person who sets up the service offering and manages delegations for the service provider.
 
 Operator  
 A principal in the service provider account, such as a support engineer, an operations engineer, or a service, that uses IAM CODA to access customer accounts. Operators authenticate in the service provider account, not in the customer's account.
 
 Customer  
-An organization or an AWS account that receives capabilities from a service provider. The customer reviews each delegation request and decides whether to accept it, and can revoke a delegation that it has accepted.
+A company that receives capabilities from a service provider in its standalone AWS account or in accounts in its organization in AWS Organizations. The customer reviews each delegation request and decides whether to accept it, and can revoke a delegation that it has accepted.
 
 Service provider account  
 The AWS account that the service provider uses to work with IAM CODA. It owns the service provider's capabilities, packages, delegations, capability grants, access groups, and linked accounts.
@@ -65,7 +65,7 @@ Capability grant
 The authorization for one capability in one customer account. IAM CODA creates a capability grant for each capability in each account that an accepted delegation covers. Capability grants are what access groups control. Operators use the capability grants for service provider managed *Delegation and access* capabilities to get access.
 
 Linked account  
-A resource in the service provider account that represents a customer account for which the service provider has, or has had, a capability grant. The service provider uses linked accounts to find, name, and tag the customer accounts that it works in. IAM CODA creates a linked account with the service provider's first capability grant for the customer account, and deletes it only if the customer account is permanently closed. For instructions, see [Managing linked accounts](provider-linked-accounts.md).
+A resource in the service provider account that represents a customer account for which the service provider has, or has had, a capability grant. The service provider uses linked accounts to find, name, and tag the customer accounts that it works in. IAM CODA creates a linked account with the service provider's first capability grant for the customer account. The linked account remains after those capability grants end. IAM CODA deletes it only after the customer account, or the target account of a delegation that has capability grants for the customer account, is permanently closed. For instructions, see [Managing linked accounts](provider-linked-accounts.md).
 
 ## Access
 <a name="concepts-key-terms-access"></a>

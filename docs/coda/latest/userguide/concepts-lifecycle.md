@@ -52,9 +52,9 @@ A delegation request that the customer hasn't accepted isn't affected when the t
 A suspended delegation changes in one of the following ways:
 + The target account is reinstated – The delegation returns to `ACCEPTED`.
 + The end date passes first – The status becomes `EXPIRED`.
-+ The target account is permanently closed – IAM CODA deletes every delegation that targets the account, with its capability grants. It sends no delegation or capability grant events. If the closed account is one of the service provider's linked accounts, the service provider receives a `Linked Account Removed` event for it.
++ The target account is permanently closed – IAM CODA deletes every delegation that targets the account, with its capability grants. It sends no delegation or capability grant events.
 
-If another account that the delegation covers is suspended or closed, only the capability grants for that account become `SUSPENDED`, and the delegation's status doesn't change. If that account is permanently closed, IAM CODA deletes its capability grants, and the service provider receives a `Linked Account Removed` event for the account.
+If another account that the delegation covers is suspended or closed, only the capability grants for that account become `SUSPENDED`, and the delegation's status doesn't change. If that account is permanently closed, IAM CODA deletes its capability grants. A permanent closure can also delete linked accounts. For more information, see [Linked account reference](#concepts-lifecycle-linked-accounts).
 
 IAM CODA sends no delegation event when a delegation becomes `SUSPENDED` or returns to `ACCEPTED`. Instead, it sends a `Grant Deactivated` event for each capability grant that becomes `SUSPENDED` and a `Grant Activated` event for each capability grant that becomes `ACTIVE` again.
 
@@ -72,9 +72,9 @@ When a delegation ends for any reason, IAM CODA doesn't remove the AWS Identity 
 ## Events and notifications
 <a name="concepts-lifecycle-events"></a>
 
-IAM CODA publishes events for changes to delegations and capability grants. It sends the events to the service provider account and to the delegation's target account. Member accounts don't receive events.
+IAM CODA publishes events for changes to delegations and capability grants. It sends the events to the service provider account and to the delegation's target account. Member accounts don't receive events. IAM CODA also publishes an event when it creates or deletes a linked account, which only the service provider account receives.
 
-A delegation that covers more than one account has capability grants in each account, so one change to the delegation can send one event for each capability grant. For the event that each status sends, see [Delegation status reference](#concepts-lifecycle-statuses) and [Capability grant status reference](#concepts-lifecycle-grant-statuses).
+A delegation that covers more than one account has capability grants in each account, so one change to the delegation can send one event for each capability grant. For the event that each status sends, see [Delegation status reference](#concepts-lifecycle-statuses) and [Capability grant status reference](#concepts-lifecycle-grant-statuses). For the linked account events, see [Linked account reference](#concepts-lifecycle-linked-accounts).
 
 While a delegation is `ACCEPTED`, IAM CODA sends `Delegation Expiring` events 30, 7, and 3 days before the end date. A reminder isn't sent if its day has already passed when the delegation is accepted. After the customer accepts a renewal, IAM CODA sends the reminders again for the new end date.
 
@@ -110,3 +110,16 @@ A capability grant follows its delegation and its account. The following table s
 | `SUSPENDED` | The capability grant can't be used for now. | Its account, or the delegation's target account, is suspended or closed. | `ACTIVE`, `FAILED`, `INACTIVE`, `REVOKED` | `Grant Deactivated` | 
 | `INACTIVE` | The capability grant ended. | The delegation expired, the account is no longer covered by the delegation, or the delegation's stack was deleted. | None | `Grant Deactivated` | 
 | `REVOKED` | The capability grant ended. | The delegation was revoked. | None | `Grant Deactivated` | 
+
+## Linked account reference
+<a name="concepts-lifecycle-linked-accounts"></a>
+
+A linked account follows the service provider's capability grants for a customer account, not a single delegation, and it has no status. It stays, with its name and tags, after those capability grants end.
+
+The following table summarizes when IAM CODA creates and deletes a linked account and the event that it sends. Only the service provider receives these events. For more information about the events, see [Monitoring IAM CODA events in Amazon EventBridge](monitoring-events.md).
+
+
+| Change | When | Event sent | 
+| --- | --- | --- | 
+| Created | IAM CODA creates the service provider's first capability grant for the account, after a delegation is accepted or the account joins a targeted organization or organizational unit. | `Linked Account Added` | 
+| Deleted | The account, or the target account of a delegation that has capability grants for the account, is permanently closed. When a target account is closed, IAM CODA keeps the linked account if the service provider has capability grants for it, active or ended, from a delegation with a different target account. | `Linked Account Removed` | 
