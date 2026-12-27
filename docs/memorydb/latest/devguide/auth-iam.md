@@ -295,4 +295,64 @@ public class RedisIAMAuthCredentialsProvider implements RedisCredentialsProvider
     private String getIamAuthToken() {
         return iamAuthTokenRequest.toSignedRequestUri(awsCredentialsProvider.getCredentials());
     }
+}
 ```
+
+To connect with Python, use the following example. It generates the token with botocore, connects with valkey-py, and requires Python 3.9 or later. To install the dependencies, run the following command:
+
+```bash
+pip install botocore valkey
+```
+
+The `MemoryDBIAMProvider` class is a valkey-py credentials provider. The client calls `get_credentials` for each new connection, so each connection gets a new token. The token is a SigV4 presigned `GET` request to `http://{{cluster-name}}/` with the `Action=connect` and `User={{user-name}}` query parameters. The provider signs the request for the `memorydb` service in the Region of the cluster, and then removes the `http://` prefix.
+
+In the example, replace {{my-iam-user}} with your IAM-enabled user name and {{my-cluster}} with your cluster name. Replace {{us-east-1}} with the Region of your cluster, and the `host` value with your cluster endpoint.
+
+```python
+from urllib.parse import urlencode
+
+import botocore.session
+import valkey
+from botocore.auth import SigV4QueryAuth
+from botocore.awsrequest import AWSRequest
+from valkey.credentials import CredentialProvider
+
+TOKEN_EXPIRY_SECONDS = 900
+
+
+class MemoryDBIAMProvider(CredentialProvider):
+    def __init__(self, user_name, cluster_name, region):
+        self.user_name = user_name
+        self.cluster_name = cluster_name
+        self.region = region
+        self.session = botocore.session.get_session()
+
+    def get_token(self):
+        query = {"Action": "connect", "User": self.user_name}
+        url = f"http://{self.cluster_name}/?{urlencode(query)}"
+        request = AWSRequest(method="GET", url=url)
+        credentials = self.session.get_credentials().get_frozen_credentials()
+        SigV4QueryAuth(credentials, "memorydb", self.region, expires=TOKEN_EXPIRY_SECONDS).add_auth(request)
+        return request.url.removeprefix("http://")
+
+    def get_credentials(self):
+        return self.user_name, self.get_token()
+
+
+provider = MemoryDBIAMProvider(
+    user_name="{{my-iam-user}}",
+    cluster_name="{{my-cluster}}",
+    region="{{us-east-1}}",
+)
+client = valkey.ValkeyCluster(
+    host="{{clustercfg.my-cluster.xxxxxx.memorydb.us-east-1.amazonaws.com}}",
+    port=6379,
+    ssl=True,
+    credential_provider=provider,
+)
+
+client.set("key", "value")
+print(client.get("key"))  # b"value"
+```
+
+To use redis-py instead, install `redis`, subclass `redis.credentials.CredentialProvider`, and create a `redis.RedisCluster` client.

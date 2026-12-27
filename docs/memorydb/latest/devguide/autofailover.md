@@ -131,6 +131,8 @@ When testing, note the following:
 ### Testing automatic failover using the AWS Management Console
 <a name="auto-failover-test-con"></a>
 
+The `FailoverShard` operation requires only the `memorydb:FailoverShard` permission on the cluster. It doesn't require any Amazon EC2 permissions. The console also calls `memorydb:DescribeClusters`, `memorydb:DescribeEvents`, and `memorydb:DescribeParameters`. It uses these calls to open the cluster and its **Shards and nodes** tab. If the cluster belongs to a Multi-Region cluster, the console calls `memorydb:DescribeMultiRegionClusters`. Other console pages, such as the dashboard, call additional describe operations, including Amazon EC2 `DescribeSecurityGroups`. For more information about permissions, see [Identity and access management in MemoryDB](iam.md).
+
 Use the following procedure to test automatic failover with the console.
 
 1. Sign in to the AWS Management Console and open the MemoryDB console at [https://console.aws.amazon.com/memorydb/](https://console.aws.amazon.com/memorydb/).
@@ -141,11 +143,11 @@ Use the following procedure to test automatic failover with the console.
 
 1. Choose the cluster's name.
 
-1. On the **Shards and nodes** page, for the shard on which you want to test failover, choose the shard's name. 
+1. On the **Shards and nodes** tab, select the shard on which you want to test failover.
 
-1. For the node, choose **Failover Primary**.
+1. On the **Shards and nodes** tab, choose **Failover primary**.
 
-1. Choose **Continue** to fail over the primary, or **Cancel** to cancel the operation and not fail over the primary node.
+1. Choose **Confirm** to fail over the primary, or **Cancel** to cancel the operation and not fail over the primary node.
 
    During the failover process, the console continues to show the node's status as *available*. To track the progress of your failover test, choose **Events** from the console navigation pane. On the **Events** tab, watch for events that indicate your failover has started (`FailoverShard API called`) and completed (`Recovery completed`).
 

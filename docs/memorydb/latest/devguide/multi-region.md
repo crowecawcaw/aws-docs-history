@@ -18,7 +18,7 @@ You can easily get started with MemoryDB Multi-Region with just a few clicks fro
 + [Using MemoryDB Multi-Region with the CLI](multi-Region.cli.md)
 + [Monitoring MemoryDB Multi-Region](multi-Region.monitoring.md)
 + [Scaling with MemoryDB Multi-Region](multi-Region.Scaling.md)
-+ [Supported and unsupported commands](multi-Region.SupportedCommands.md)
++ [Supported and unsupported commands for Multi-Region clusters](multi-Region.SupportedCommands.md)
 
 ## Consistency and conflict resolution
 <a name="multi-region.conflict"></a>

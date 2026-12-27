@@ -1,6 +1,8 @@
 
 
-# Supported and unsupported commands
+# Supported and unsupported commands for Multi-Region clusters
+
+The following lists of supported and unsupported commands apply specifically to MemoryDB Multi-Region clusters. Single-Region (regional) MemoryDB clusters support the standard Valkey or Redis OSS command set, including TTL-related commands such as `EXPIRE`, `PEXPIRE`, `TTL`, and `PTTL`.
 
 **Supported commands**
 
