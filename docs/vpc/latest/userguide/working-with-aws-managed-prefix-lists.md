@@ -79,7 +79,7 @@ aws ec2 describe-managed-prefix-lists --filters Name=owner-id,Values=AWS
 The weight of an AWS-managed prefix list refers to the number of entries that it takes up in a resource.
 
 For example, the weight of a Amazon CloudFront managed prefix list is 55. Here's how the this affects your Amazon VPC quotas:
-+ **Security groups** – The [default quota](amazon-vpc-limits.md#vpc-limits-security-groups) is 60 rules, leaving room for only 5 additional rules in a security group. You can [request a quota increase](https://console.aws.amazon.com/servicequotas/home/services/vpc/quotas/L-0EA8095F) for this quota.
++ **Security groups** – The [default quota](amazon-vpc-limits.md#vpc-limits-security-groups) is 60 rules, leaving room for only 5 additional rules in a security group. You can [request a quota increase](https://console.aws.amazon.com/servicequotas/home/services/vpc/quotas/L-0EA8095F) for this quota. Alternatively, you can set a higher MaxRules value on the security group. For more information, see [Maximum rules (MaxRules)](security-group-rules.md#security-group-max-rules).
 + **Route tables** – The [default quota](amazon-vpc-limits.md#vpc-limits-route-tables) is 50 routes, so you must [request a quota increase](https://console.aws.amazon.com/servicequotas/home/services/vpc/quotas/L-93826ACB) before you can add the prefix list to a route table.
 
 ## Use an AWS-managed prefix list

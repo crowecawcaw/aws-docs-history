@@ -4,6 +4,9 @@
 
 After you create a security group, you can add, update, and delete its security group rules. When you add, update, or delete a rule, the change is automatically applied to the resources that are associated with the security group.
 
+**Rule limits**  
+The number of rules in a security group can't exceed its MaxRules value. If MaxRules isn't set, the number of rules can't exceed the Inbound or outbound rules per security group quota. The limit applies separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6 outbound rules. If you add a rule that exceeds the limit, the request fails. To change the limit, see [Set the maximum number of rules for a security group](set-security-group-max-rules.md).
+
 **Required permissions**  
 Before you begin, ensure that you have the required permissions. For more information, see [Manage security group rules](vpc-policy-examples.md#vpc-security-group-rules-iam).
 
@@ -56,3 +59,5 @@ If you choose **Anywhere-IPv4**, you allow traffic from all IPv4 addresses. If y
 + **Add** – Use the [authorize-security-group-ingress](https://docs.aws.amazon.com/cli/latest/reference/ec2/authorize-security-group-ingress.html) and [authorize-security-group-egress](https://docs.aws.amazon.com/cli/latest/reference/ec2/authorize-security-group-egress.html) commands.
 + **Remove** – Use the [revoke-security-group-ingress](https://docs.aws.amazon.com/cli/latest/reference/ec2/revoke-security-group-ingress.html) and [revoke-security-group-egress](https://docs.aws.amazon.com/cli/latest/reference/ec2/revoke-security-group-egress.html) commands.
 + **Modify** – Use the [modify-security-group-rules](https://docs.aws.amazon.com/cli/latest/reference/ec2/modify-security-group-rules.html), [update-security-group-rule-descriptions-ingress](https://docs.aws.amazon.com/cli/latest/reference/ec2/update-security-group-rule-descriptions-ingress.html), and [update-security-group-rule-descriptions-egress](https://docs.aws.amazon.com/cli/latest/reference/ec2/update-security-group-rule-descriptions-egress.html)commands.
++ **Change the maximum number of rules** – Use the [modify-security-group-attribute](https://docs.aws.amazon.com/cli/latest/reference/ec2/modify-security-group-attribute.html) command.
++ **Remove the maximum number of rules** – Use the [reset-security-group-attribute](https://docs.aws.amazon.com/cli/latest/reference/ec2/reset-security-group-attribute.html) command.

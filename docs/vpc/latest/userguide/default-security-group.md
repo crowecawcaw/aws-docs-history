@@ -9,6 +9,7 @@ We recommend that you create security groups for specific resources or groups of
 ## Default security group basics
 <a name="default-security-group-basics"></a>
 + You can change the rules for a default security group.
++ You can set the maximum number of rules (MaxRules) for a default security group. For more information, see [Maximum rules (MaxRules)](security-group-rules.md#security-group-max-rules).
 + You can't delete a default security group. If you try to delete a default security group, we return the following error code: `Client.CannotDelete`.
 
 ## Default rules

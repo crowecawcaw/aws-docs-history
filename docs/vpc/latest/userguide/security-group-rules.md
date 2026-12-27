@@ -11,6 +11,7 @@ You can add or remove rules for a security group (also referred to as *authorizi
 + [Components of a security group rule](#security-group-rule-components)
 + [Security group referencing](#security-group-referencing)
 + [Security group size](#security-group-size)
++ [Maximum rules (MaxRules)](#security-group-max-rules)
 + [Stale security group rules](#vpc-stale-security-group-rules)
 
 ## Security group rule basics
@@ -90,11 +91,61 @@ The following diagram shows a VPC with subnets in two Availability Zones, an int
 ## Security group size
 <a name="security-group-size"></a>
 
-The type of source or destination determines how each rule counts toward the maximum number of rules that you can have per security group.
+The type of source or destination determines how each rule counts toward the maximum number of rules that you can have per security group. The maximum is the security group's MaxRules value, or the Inbound or outbound rules per security group quota if MaxRules isn't set.
 + A rule that references a CIDR block counts as one rule.
 + A rule that references another security group counts as one rule, no matter the size of the referenced security group.
 + A rule that references a customer-managed prefix list counts as the maximum size of the prefix list. For example, if the maximum size of your prefix list is 20, a rule that references this prefix list counts as 20 rules.
 + A rule that references an AWS-managed prefix list counts as the weight of the prefix list. For example, if the weight of the prefix list is 10, a rule that references this prefix list counts as 10 rules. For more information, see [Available AWS-managed prefix lists](working-with-aws-managed-prefix-lists.md#available-aws-managed-prefix-lists).
+
+Prefix list counts apply to MaxRules the same way they apply to the quota. MaxRules applies separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6 outbound rules.
+
+## Maximum rules (MaxRules)
+<a name="security-group-max-rules"></a>
+
+By default, every security group in your account can have the same maximum number of rules. The Inbound or outbound rules per security group quota (60 by default) sets this maximum. With MaxRules, you can set a different maximum for individual security groups, and you can associate security groups with different rule limits with the same network interface.
+
+Use MaxRules to give a security group a larger number of rules when a workload needs them. You can keep other security groups smaller. Without MaxRules, you must raise the account-level quota, which applies to every security group in your account and can leave rules unused in some of your security groups. With MaxRules, you set the rule limit for each security group separately.
+
+For example, you can associate the following security groups with one network interface:
++ Security group A has a MaxRules value of 150, for the database tier.
++ Security group B has a MaxRules value of 80, for the application tier.
++ Security group C has a MaxRules value of 70, for management access.
+
+The MaxRules values add up to 300, which is the default value of the Security group rules per network interface quota.
+
+MaxRules is optional. If you don't set MaxRules on a security group, the security group continues to use the Inbound or outbound rules per security group quota. You don't need to make any changes.
+
+### How MaxRules works
+<a name="security-group-max-rules-how"></a>
+
+MaxRules works in the following ways:
++ MaxRules applies separately to IPv4 inbound rules, IPv4 outbound rules, IPv6 inbound rules, and IPv6 outbound rules. For example, if you set MaxRules to 100, the security group can have up to 100 rules in each of those four categories.
++ The MaxRules value must be at least 1 and can't be more than your Security group rules per network interface quota. For an existing security group, the value must be greater than or equal to the highest rule count among the four categories.
++ The sum of the MaxRules values of all security groups that are associated with a network interface can't exceed your Security group rules per network interface quota. The default is 300, and you can request an increase to a maximum of 1,000. Amazon VPC checks the sum when you associate a security group with a network interface and when you change a MaxRules value.
++ The Security groups per network interface quota doesn't apply to a network interface that has at least one security group with MaxRules. Such a network interface can have up to 16 security groups, as long as it stays within your Security group rules per network interface quota.
++ Rules count toward MaxRules in the same way that they count toward the quota. For example, a rule that references a customer-managed prefix list counts as the maximum size of the prefix list.
+
+### Security groups with and without MaxRules on a network interface
+<a name="security-group-max-rules-mixed"></a>
+
+You can associate security groups that have MaxRules and security groups that don't have MaxRules with the same network interface. This way, you can move to MaxRules one security group at a time. Security groups without MaxRules continue to use the Inbound or outbound rules per security group quota.
+
+While a network interface has this mix, every security group on it counts as the full Inbound or outbound rules per security group quota (60 by default) toward your Security group rules per network interface quota. In addition, no MaxRules value can be higher than the Inbound or outbound rules per security group quota. With the default quotas, that allows 5 security groups (5 × 60 = 300). To use higher values or more security groups, set MaxRules on every security group on the network interface. For instructions, see [Move existing network interfaces to MaxRules](set-security-group-max-rules.md#move-network-interfaces-max-rules).
+
+### Shared security groups
+<a name="security-group-max-rules-shared"></a>
+
+Only the owner of a shared security group can set or remove its MaxRules value. The value applies to every network interface that uses the security group, including network interfaces in participant accounts. When a participant associates a shared security group with a network interface, Amazon VPC checks the sum of the MaxRules values. Amazon VPC compares the sum to the Security group rules per network interface quota of the network interface owner. For more information, see [Share security groups with AWS Organizations](security-group-sharing.md).
+
+### Supported resources
+<a name="security-group-max-rules-supported"></a>
+
+MaxRules is supported for network interfaces that are used by Amazon EC2 instances (including Amazon EC2 Auto Scaling groups), Amazon EKS, Elastic Load Balancing (Application Load Balancers, Network Load Balancers, and Classic Load Balancers), Amazon RDS, Amazon API Gateway, and AWS Client VPN.
+
+### Set and manage MaxRules
+<a name="security-group-max-rules-manage"></a>
+
+To create a security group with MaxRules, see [Create a security group for your VPC](creating-security-groups.md). To change, view, or remove MaxRules, see [Set the maximum number of rules for a security group](set-security-group-max-rules.md).
 
 ## Stale security group rules
 <a name="vpc-stale-security-group-rules"></a>

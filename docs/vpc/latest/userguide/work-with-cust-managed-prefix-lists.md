@@ -21,7 +21,7 @@ This section describes how to work with customer-managed prefix lists.
 When you create a prefix list, you must specify the maximum number of entries that the prefix list can support.
 
 **Limitation**  
-You can't add a prefix list to a security group rule if the number of rules plus the max entries for the prefix list exceeds the quota for rules per security group for your account.
+You can't add a prefix list to a security group rule if the number of rules plus the max entries for the prefix list exceeds the rule limit for the security group. The rule limit is the security group's MaxRules value, or the Inbound or outbound rules per security group quota for your account if MaxRules isn't set.
 
 **To create a prefix list using the console**
 

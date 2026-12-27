@@ -18,6 +18,7 @@ The following diagram shows a VPC with a subnet, an internet gateway, and a secu
 + [Default security groups](default-security-group.md)
 + [Create a security group](creating-security-groups.md)
 + [Configure security group rules](working-with-security-group-rules.md)
++ [Set maximum rules](set-security-group-max-rules.md)
 + [Delete a security group](deleting-security-groups.md)
 + [Associate security groups with multiple VPCs](security-group-assoc.md)
 + [Share security groups with AWS Organizations](security-group-sharing.md)
@@ -47,6 +48,8 @@ There is no additional charge for using security groups.
 + There are quotas on the number of security groups that you can create per VPC, the number of rules that you can add to each security group, and the number of security groups that you can associate with a network interface.
 
   For more information, see [Amazon VPC quotas](amazon-vpc-limits.md).
+
+  You can also set a maximum number of rules (MaxRules) on individual security groups. With MaxRules, security groups that are associated with the same network interface can have different limits. For more information, see [Set the maximum number of rules for a security group](set-security-group-max-rules.md).
 
 **Best practices**
 + Authorize only specific IAM principals to create and modify security groups.

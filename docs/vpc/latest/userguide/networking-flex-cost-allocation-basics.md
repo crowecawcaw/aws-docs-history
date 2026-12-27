@@ -22,7 +22,7 @@ Applies a policy to a resource. You can associate a policy with specific resourc
 ### Dimension
 <a name="networking-flex-cost-allocation-concept-dimension"></a>
 
-The charge to allocate. The `data-transfer` dimension allocates data transfer charges. The `data-processing` dimension allocates data processing charges and is available only for NAT gateways.
+The charge to allocate. The `data-transfer` dimension allocates data transfer charges. The `data-processing` dimension allocates data processing charges and is available only for NAT gateways. FCA allocates data processing for traffic that the NAT gateway sends to the internet through an internet gateway, or through a gateway VPC endpoint to Amazon S3 or Amazon DynamoDB. FCA doesn't allocate data processing for other traffic.
 
 ### Reporting granularity
 <a name="networking-flex-cost-allocation-concept-granularity"></a>
@@ -42,7 +42,7 @@ Some resource types support additional granularities. For example, VPC peering c
 ### Resource that generates the usage
 <a name="networking-flex-cost-allocation-concept-resource"></a>
 
-The resource on the other side of the traffic that the shared resource handles. For a NAT gateway, this is the resource that sends traffic through the NAT gateway and receives the responses. For an Amazon EC2 instance or a VPC peering connection, this is the peer that exchanges data with it. The policy attributes usage in both directions to this resource and identifies it at the policy's reporting granularity.
+The resource on the other side of the traffic that the shared resource handles. For an Amazon EC2 instance or a VPC peering connection, this is the peer that exchanges data with it, and the policy attributes usage in both directions to this resource. For a NAT gateway, this is the resource whose traffic the NAT gateway sends to the internet through an internet gateway, or through a gateway VPC endpoint to Amazon S3 or Amazon DynamoDB. FCA attributes the data transfer and data processing for that traffic to this resource. FCA doesn't attribute usage for traffic the NAT gateway sends elsewhere. FCA identifies the resource at the policy's reporting granularity.
 
 ### Showback
 <a name="networking-flex-cost-allocation-concept-showback"></a>

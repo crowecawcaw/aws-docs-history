@@ -49,6 +49,8 @@ Example to demonstrate how the quota is affected by this feature:
   + SG-O1, SG-P1, SG-P2, SG-P3
   + SG-O1, SG-O2, SG-O3, SG-O4
 
+The security group owner sets MaxRules on a shared security group, and the value applies to every supported network interface that uses it, including network interfaces in participant accounts. A participant might associate a shared security group that has MaxRules with a network interface. In this case, Amazon VPC checks the sum of the MaxRules values on the network interface against the network interface owner's Security group rules per network interface quota. For example, suppose that a participant has a quota of 300. The participant can't associate a shared security group with a MaxRules value of 500 until they raise their Security group rules per network interface quota to at least 500.
+
 ## Share a security group
 <a name="share-sg-org"></a>
 

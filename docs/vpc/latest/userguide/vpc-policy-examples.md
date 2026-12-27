@@ -270,6 +270,8 @@ To allow roles to change the security group that's associated with an instance, 
 
 To allow roles to change security groups for a network interface, add the `ec2:ModifyNetworkInterfaceAttribute` action to your policy.
 
+To allow roles to set or change the maximum number of rules (MaxRules) for a security group, add the `ec2:ModifySecurityGroupAttribute` action to your policy. To allow roles to remove MaxRules from a security group, add the `ec2:ResetSecurityGroupAttribute` action to your policy.
+
 ## Manage security group rules
 <a name="vpc-security-group-rules-iam"></a>
 
