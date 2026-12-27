@@ -12,7 +12,10 @@ To use your AWS IoT TwinMaker dashboards in Grafana, you create an IAM role and 
 Create an IAM policy called `{{YourWorkspaceId}}DashboardPolicy` in the IAM Console. This policy gives your workspaces access to Amazon S3 bucket and AWS IoT TwinMaker resources. You can also decide to use [AWS IoT Greengrass Edge Connector for Amazon Kinesis Video Streams](https://docs.aws.amazon.com/iot-twinmaker/latest/guide/video-integration.html), which requires permissions for the Kinesis Video Streams and AWS IoT SiteWise assets configured for the component. To fit your use case, choose one of the following policy templates.
 
 **1. No video permissions policy**  
-If you don't want to use the Grafana [Video Player panel](https://github.com/grafana/grafana-iot-twinmaker-app/blob/main/src/panels/video-player/README.md), create the policy using the following template.    
+If you don't want to use the Grafana [Video Player panel](https://github.com/grafana/grafana-iot-twinmaker-app/blob/main/src/panels/video-player/README.md), create the policy using the following template.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -48,6 +51,8 @@ If you don't want to use the Grafana [Video Player panel](https://github.com/gra
     ]
 }
 ```
+
+------
 An Amazon S3 bucket is created for each workspace. It contains the 3D models and scenes to view on a dashboard. The [SceneViewer](https://github.com/grafana/grafana-iot-twinmaker-app/blob/main/src/panels/scene-viewer/README.md) panel loads items from this bucket.
 
 **2. Scoped down video permissions policy**  
@@ -55,7 +60,10 @@ To limit access on the Video Player panel in Grafana, group your AWS IoT Greengr
 
 **3. All video permissions**  
 If you don’t want to group your videos, you can make them all accessible from the Grafana Video Player. Anyone with access to a Grafana workspace is able to play video for any stream in your account, and have read only access to any AWS IoT SiteWise asset. This includes any resources that are created in the future.  
-Create the policy with the following template:    
+Create the policy with the following template:  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -119,6 +127,8 @@ Create the policy with the following template:
     ]
 }
 ```
+
+------
 This policy template provides the following permissions:  
 + Read only access to an S3 bucket to load a scene.
 + Read only access to AWS IoT TwinMaker for all entities and components in a workspace.
