@@ -19,7 +19,10 @@ When you use [Set up IAM authentication mode for Amazon EMR Studio](emr-studio-a
 To restrict a user to a Studio (or set of Studios), you can use attribute-based access control (ABAC) or specify the Amazon Resource Name (ARN) of a Studio in the `Resource` element of the permissions policy. 
 
 **Example Assign a user to a Studio using a Studio ARN**  
-The following example policy gives a user access to a particular EMR Studio by allowing the `CreateStudioPresignedUrl` action and specifying the Studio's Amazon Resource Name (ARN) in the `Resource` element.    
+The following example policy gives a user access to a particular EMR Studio by allowing the `CreateStudioPresignedUrl` action and specifying the Studio's Amazon Resource Name (ARN) in the `Resource` element.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -40,6 +43,8 @@ The following example policy gives a user access to a particular EMR Studio by a
 }
 ```
 
+------
+
 **Example Assign a user to a Studio with ABAC for IAM authentication**  
 There are multiple ways to configure attribute-based access control (ABAC) for a Studio. For example, you might attach one or more tags to an EMR Studio, and then create an IAM policy that restricts the `CreateStudioPresignedUrl` action to a particular Studio or set of Studios with those tags.   
 You can add tags during or after Studio creation. To add tags to an existing Studio, you can use the [AWS CLI`emr add-tags`](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/emr/add-tags.html) command. The following example adds a tag with the key-value pair `Team = Data Analytics` to an EMR Studio.   
@@ -47,7 +52,10 @@ You can add tags during or after Studio creation. To add tags to an existing Stu
 ```bash,sh,zsh
 aws emr add-tags --resource-id {{<example-studio-id>}} --tags Team="Data Analytics"
 ```
-The following example permissions policy allows the `CreateStudioPresignedUrl` action for EMR Studios with the tag key-value pair `Team = DataAnalytics`. For more information about using tags to control access, see [Controlling access to and for a users and roles using tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_iam-tags.html) or [Controlling access to AWS resources using tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html).    
+The following example permissions policy allows the `CreateStudioPresignedUrl` action for EMR Studios with the tag key-value pair `Team = DataAnalytics`. For more information about using tags to control access, see [Controlling access to and for a users and roles using tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_iam-tags.html) or [Controlling access to AWS resources using tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_tags.html).  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -73,11 +81,16 @@ The following example permissions policy allows the `CreateStudioPresignedUrl` a
 }
 ```
 
+------
+
 **Example Assign a user to a Studio using the aws:SourceIdentity global condition key**  
 When you use IAM federation, you can use the global condition key `aws:SourceIdentity` in a permissions policy to give users Studio access when they assume your IAM role for federation.   
 You must first configure your identity provider (IdP) to return an identifying string, such as an email address or username, when a user authenticates and assumes your IAM role for federation. IAM sets the global condition key `aws:SourceIdentity` to the identifying string returned by your IdP.  
 For more information, see the [How to relate IAM role activity to corporate identity](https://aws.amazon.com/blogs/security/how-to-relate-iam-role-activity-to-corporate-identity/) blog post in the AWS Security Blog and the [aws:SourceIdentity](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourceidentity) entry in the global condition keys reference.   
-The following example policy allows the `CreateStudioPresignedUrl` action and gives users with an `aws:SourceIdentity` that matches the {{<example-source-identity>}} access to the EMR Studio specified by {{<example-studio-arn>}}.    
+The following example policy allows the `CreateStudioPresignedUrl` action and gives users with an `aws:SourceIdentity` that matches the {{<example-source-identity>}} access to the EMR Studio specified by {{<example-studio-arn>}}.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -102,6 +115,8 @@ The following example policy allows the `CreateStudioPresignedUrl` action and gi
   ]
 }
 ```
+
+------
 
 ------
 #### [ IAM Identity Center ]

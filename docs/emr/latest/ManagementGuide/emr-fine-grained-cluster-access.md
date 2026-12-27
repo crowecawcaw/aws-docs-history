@@ -263,7 +263,10 @@ The example IAM policy statements in this section demonstrate common scenarios f
 
 **Example – Allow access only to EMR Notebooks that a user creates based on tagging**  
 The following example policy statement, when attached to a role or user, allows the a user to work only with notebooks that they have created. This policy statement uses the default tag applied when a notebook is created.  
-In the example, the `StringEquals` condition operator tries to match a variable representing the current users a user ID (`{aws:userId}`) with the value of the tag `creatorUserID`. If the tag `creatorUserID` hasn't been added to the notebook, or doesn't contain the value of the current user's ID, the policy doesn't apply, and the actions aren't allowed by this policy. If no other policy statements allow the actions, the user can only work with notebooks that have this tag with this value.    
+In the example, the `StringEquals` condition operator tries to match a variable representing the current users a user ID (`{aws:userId}`) with the value of the tag `creatorUserID`. If the tag `creatorUserID` hasn't been added to the notebook, or doesn't contain the value of the current user's ID, the policy doesn't apply, and the actions aren't allowed by this policy. If no other policy statements allow the actions, the user can only work with notebooks that have this tag with this value.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -293,9 +296,14 @@ In the example, the `StringEquals` condition operator tries to match a variable 
 }
 ```
 
+------
+
 **Example –Require notebook tagging when a notebook is created**  
 In this example, the `RequestTag` context key is used. The `CreateEditor` action is allowed only if the user does not change or delete the `creatorUserID` tag is added by default. The variable ${aws:userId}, specifies the currently active user's User ID, which is the default value of the tag.  
-The policy statement can be used to help ensure that users do not remove the `createUserId` tag or change its value.    
+The policy statement can be used to help ensure that users do not remove the `createUserId` tag or change its value.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -320,7 +328,12 @@ The policy statement can be used to help ensure that users do not remove the `cr
   ]
 }
 ```
-This example requires that the user create the cluster with a tag having the key string `dept` and a value set to one of the following: `datascience`, `analytics`, `operations`.    
+
+------
+This example requires that the user create the cluster with a tag having the key string `dept` and a value set to one of the following: `datascience`, `analytics`, `operations`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -350,8 +363,13 @@ This example requires that the user create the cluster with a tag having the key
 }
 ```
 
+------
+
 **Example –Limit notebook creation to tagged clusters, and require notebook tags**  
-This example allows notebook creation only if the notebook is created with a tag that has the key string `owner` set to one of the specified values. In addition, the notebook can be created only if the cluster has a tag with the key string `department` set to one of the specified values.    
+This example allows notebook creation only if the notebook is created with a tag that has the key string `owner` set to one of the specified values. In addition, the notebook can be created only if the cluster has a tag with the key string `department` set to one of the specified values.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -385,8 +403,13 @@ This example allows notebook creation only if the notebook is created with a tag
 }
 ```
 
+------
+
 **Example –Limit the ability to start a notebook based on tags**  
-This example limits the ability to start notebooks only to those notebooks that have a tag with the key string `owner` set to one of the specified values. Because the `Resource` element is used to specify only the `editor`, the condition does not apply to the cluster, and it does not need to be tagged.    
+This example limits the ability to start notebooks only to those notebooks that have a tag with the key string `owner` set to one of the specified values. Because the `Resource` element is used to specify only the `editor`, the condition does not apply to the cluster, and it does not need to be tagged.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -414,7 +437,12 @@ This example limits the ability to start notebooks only to those notebooks that 
   ]
 }
 ```
-This example is similar to one above. However, the limit only applies to tagged clusters, not notebooks.    
+
+------
+This example is similar to one above. However, the limit only applies to tagged clusters, not notebooks.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -442,11 +470,16 @@ This example is similar to one above. However, the limit only applies to tagged 
   ]
 }
 ```
+
+------
 This example uses a different set of notebook and cluster tags. It allows a notebook to be started only if:  
 + The notebook has a tag with the key string `owner` set to any of the specified values
 
   —and—
-+ The cluster has a tag with the key string `department` set to any of the specified values  
++ The cluster has a tag with the key string `department` set to any of the specified values
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -493,12 +526,17 @@ This example uses a different set of notebook and cluster tags. It allows a note
 }
 ```
 
+------
+
 **Example –Limit the ability to open the notebook editor based on tags**  
 This example allows the notebook editor to be opened only if:  
 + The notebook has a tag with the key string `owner` set to any of the specified values.
 
   —and—
-+ The cluster has a tag with the key string `department` set to any of the specified values.  
++ The cluster has a tag with the key string `department` set to any of the specified values.
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -544,3 +582,5 @@ This example allows the notebook editor to be opened only if:
   ]
 }
 ```
+
+------

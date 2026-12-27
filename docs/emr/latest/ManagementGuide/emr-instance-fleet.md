@@ -181,7 +181,10 @@ If you use a custom service role or managed policy for your cluster, you must ad
 The following service role permissions are required to create a cluster that uses open or targeted capacity reservations. You must include these permissions in addition to the permissions required for using the allocation strategy option.
 
 **Example Policy document for service role capacity reservations**  
-To use open capacity reservations, you must include the following additional permissions.    
+To use open capacity reservations, you must include the following additional permissions.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -204,8 +207,13 @@ To use open capacity reservations, you must include the following additional per
 }
 ```
 
+------
+
 **Example**  
-To use targeted capacity reservations, you must include the following additional permissions.    
+To use targeted capacity reservations, you must include the following additional permissions.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -228,6 +236,8 @@ To use targeted capacity reservations, you must include the following additional
   ]
 }
 ```
+
+------
 
 ## Configure instance fleets for your cluster
 <a name="emr-instance-fleet-console"></a>
