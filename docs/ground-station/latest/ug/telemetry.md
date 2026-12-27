@@ -7,14 +7,25 @@
 **Topics**
 + [How telemetry works](#telemetry.how-it-works)
 + [Available telemetry types](#telemetry.telemetry-types)
-+ [Regional availability](#telemetry.regional-availability)
++ [Telemetry type availability](#telemetry.regional-availability)
 + [Set up telemetry](telemetry.setup.md)
 + [Understand telemetry data](telemetry.understanding-data.md)
++ [POINTING](telemetry.pointing.md)
++ [TRACKING](telemetry.tracking.md)
++ [ANTENNA\_DOWNLINK\_ADC](telemetry.antenna-downlink-adc.md)
++ [ANTENNA\_DOWNLINK\_ADC\_SPECTRUM](telemetry.antenna-downlink-adc-spectrum.md)
++ [ANTENNA\_UPLINK\_DAC](telemetry.antenna-uplink-dac.md)
++ [ANTENNA\_UPLINK\_AMPLIFICATION](telemetry.antenna-uplink-amplification.md)
++ [UPLINK\_ECHO\_ADC](telemetry.uplink-echo-adc.md)
++ [UPLINK\_ECHO\_ADC\_SPECTRUM](telemetry.uplink-echo-adc-spectrum.md)
 
 ## How telemetry works
 <a name="telemetry.how-it-works"></a>
 
- To use telemetry, you configure a *TelemetrySinkConfig* that specifies where AWS Ground Station should deliver telemetry data. You then add this config to your mission profile using the `telemetrySinkConfigArn` field. During contacts that use a telemetry-enabled mission profile, AWS Ground Station streams telemetry data to your account. 
+ To use telemetry, you configure a *TelemetrySinkConfig* that specifies where AWS Ground Station delivers telemetry data. You then add this config to your mission profile using the `telemetrySinkConfigArn` field. During contacts that use a telemetry-enabled mission profile, AWS Ground Station streams telemetry data to your account. 
+
+**Note**  
+ When you set up telemetry, you receive every telemetry type and version that AWS Ground Station delivers for your contacts. You can't select individual types or versions. Telemetry is on for all types, or off. 
 
  The telemetry delivery process works as follows: 
 
@@ -38,17 +49,39 @@
  AWS Ground Station provides the following telemetry types during contacts: 
 
 **Note**  
-AWS Ground Station is working on expanding the number of supported telemetry types
+AWS Ground Station is working on expanding the number of supported telemetry types.
 
-Pointing telemetry  
- Provides information about antenna pointing direction during satellite contacts. This telemetry type is always sent during a contact and includes actual and commanded azimuth and elevation angles. For more information, see [Pointing telemetry](telemetry.understanding-data.md#telemetry.understanding-data.pointing). 
+`POINTING`  
+ Reports the actual and commanded azimuth and elevation of the antenna during each contact. For more information, see [POINTING](telemetry.pointing.md). 
 
-Tracking telemetry  
- Provides information about antenna tracking status and tracking errors. This telemetry type is sent when autotracking is enabled in your tracking config. For more information, see [Tracking telemetry](telemetry.understanding-data.md#telemetry.understanding-data.tracking). 
+`TRACKING`  
+ Reports the autotrack status and tracking errors of the antenna. Version 1.0.0 is sent when autotracking is enabled in your tracking config. Version 1.1.0 is sent during each contact where the autotrack capability is available at the antenna, and includes track receiver data. For more information, see [TRACKING](telemetry.tracking.md). 
 
-## Regional availability
+`ANTENNA_DOWNLINK_ADC`  
+ Reports received power and converter configuration for each `antenna-downlink` dataflow. For more information, see [ANTENNA\_DOWNLINK\_ADC](telemetry.antenna-downlink-adc.md). 
+
+`ANTENNA_DOWNLINK_ADC_SPECTRUM`  
+ Reports the spectrum of the received signal for each `antenna-downlink` dataflow. For more information, see [ANTENNA\_DOWNLINK\_ADC\_SPECTRUM](telemetry.antenna-downlink-adc-spectrum.md). 
+
+`ANTENNA_UPLINK_DAC`  
+ Reports converter output power and configuration for each `antenna-uplink` dataflow. For more information, see [ANTENNA\_UPLINK\_DAC](telemetry.antenna-uplink-dac.md). 
+
+`ANTENNA_UPLINK_AMPLIFICATION`  
+ Reports amplifier power levels and transmit state for each `antenna-uplink` dataflow. For more information, see [ANTENNA\_UPLINK\_AMPLIFICATION](telemetry.antenna-uplink-amplification.md). 
+
+`UPLINK_ECHO_ADC`  
+ Reports received power and converter configuration for each `antenna-uplink-echo` dataflow. For more information, see [UPLINK\_ECHO\_ADC](telemetry.uplink-echo-adc.md). 
+
+`UPLINK_ECHO_ADC_SPECTRUM`  
+ Reports the spectrum of the echo signal for each `antenna-uplink-echo` dataflow. For more information, see [UPLINK\_ECHO\_ADC\_SPECTRUM](telemetry.uplink-echo-adc-spectrum.md). 
+
+ For an example of the telemetry that one contact delivers, see [Example: telemetry for a mission profile](telemetry.understanding-data.md#telemetry.understanding-data.example). 
+
+## Telemetry type availability
 <a name="telemetry.regional-availability"></a>
 
- Telemetry is available in all AWS Regions where AWS Ground Station operates. During contact execution, telemetry will be delivered from the AWS Ground Station antenna to the region you scheduled your contact from, providing cross-region support. 
+ Telemetry is available in all AWS Regions where AWS Ground Station operates. During contact execution, AWS Ground Station delivers telemetry from the antenna to the Region that you scheduled your contact from, providing cross-region support. 
+
+ The telemetry types and fields that you receive can be different at [AWS Ground Station Dedicated Antennas](dedicated-antennas.md). For more information, see [Telemetry types and versions](telemetry.understanding-data.md#telemetry.understanding-data.types). 
 
  For a complete list of AWS Ground Station Regions and ground station locations, see [AWS Ground Station Locations](aws-ground-station-antenna-locations.md). 

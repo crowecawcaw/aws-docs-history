@@ -26,7 +26,7 @@ kinesis:PutRecord permissions for the given stream
 
  **Solutions** 
 
-1.  Verify the IAM role exists and has the correct permissions. Review [Step 2: Create a TelemetrySinkConfig](telemetry.setup.md#telemetry.setup.step2) and ensure all steps were followed. 
+1.  Verify the IAM role exists and has the correct permissions. Review [Step 1: Create prerequisite AWS resources](telemetry.setup.md#telemetry.setup.step1) and confirm that you completed all steps. 
 
 1.  Check that AWS Ground Station can assume your IAM role: 
 
@@ -36,13 +36,15 @@ kinesis:PutRecord permissions for the given stream
 
     Verify the trust policy includes `groundstation.amazonaws.com` as a trusted service principal. 
 
-1.  Verify the IAM role has the required Kinesis permissions: 
+1.  Verify the IAM role has the required Kinesis Data Streams permissions: 
 
    ```
-   aws iam list-attached-role-policies --role-name GroundStationTelemetryRole
+   aws iam get-role-policy \
+       --role-name GroundStationTelemetryRole \
+       --policy-name KinesisWritePolicy
    ```
 
-    Ensure the policy includes `kinesis:DescribeStream`, `kinesis:PutRecord`, and `kinesis:PutRecords` permissions for your stream. 
+    Make sure that the policy includes `kinesis:DescribeStream`, `kinesis:PutRecord`, and `kinesis:PutRecords` permissions for your stream. 
 
 1.  Verify the Kinesis Data Streams stream exists and the ARN is correct: 
 
@@ -63,7 +65,7 @@ kinesis:PutRecord permissions for the given stream
 
  **Solution** 
 
- Ensure your IAM user or role has `iam:PassRole` permission for the telemetry IAM role. Add the following policy to your user or role: 
+ Make sure that your IAM user or role has `iam:PassRole` permission for the telemetry IAM role. Add the following policy to your user or role: 
 
 ```
 {
@@ -75,7 +77,7 @@ kinesis:PutRecord permissions for the given stream
         "iam:GetRole",
         "iam:PassRole"
       ],
-      "Resource": "arn:aws:iam::{{123456789012}}:role/{{your-stream-name}}"
+      "Resource": "arn:aws:iam::{{123456789012}}:role/{{your-telemetry-delivery-role-name}}"
     }
   ]
 }
@@ -165,7 +167,7 @@ aws groundstation describe-contact \
 ```
 
 Contact scheduled on a digital twin ground station  
- Digital twin ground stations do not support telemetry delivery. Contacts scheduled on digital twin antennas do not produce telemetry data. Verify that the ground station used for your contact is not a digital twin by checking the ground station name. Digital twin ground stations have a "Digital Twin " prefix in their name. For more information, see [Use the AWS Ground Station digital twin feature](digital-twin.md). 
+ Digital twin ground stations don't support telemetry delivery. Contacts scheduled on digital twin antennas don't produce telemetry data. Verify that the ground station used for your contact is not a digital twin by checking the ground station name. Digital twin ground stations have a "Digital Twin " prefix in their name. For more information, see [Use the AWS Ground Station digital twin feature](digital-twin.md). 
 
 ### Intermittent telemetry data
 <a name="troubleshooting-telemetry.intermittent"></a>
@@ -180,7 +182,7 @@ Contact scheduled on a digital twin ground station
 
  **Solutions** 
 +  Monitor Kinesis Data Streams stream metrics in CloudWatch for throttling or errors. 
-+  Ensure your stream is using on-demand capacity mode or has sufficient provisioned capacity. 
++  Make sure that your stream uses on-demand capacity mode or has sufficient provisioned capacity. 
 +  Use a dedicated stream for AWS Ground Station telemetry to avoid contention with other applications. 
 
 ## Data format issues
@@ -194,8 +196,8 @@ Contact scheduled on a digital twin ground station
  Your application encounters errors when parsing telemetry records as JSON. 
 
  **Solutions** 
-+  **Verify Base64 decoding** - Data in Kinesis Data Streams stream is Base64-encoded. Ensure you decode the data before parsing it as JSON. For more information, see [Reading data from Kinesis Data Streams stream](telemetry.understanding-data.md#telemetry.understanding-data.reading). 
-+  **Check for empty records** - AWS Ground Station may send empty validation records when creating a *TelemetrySinkConfig*. Your application should handle empty or malformed records gracefully. 
++  **Verify Base64 decoding** - Data in Kinesis Data Streams stream is Base64-encoded. Make sure that you decode the data before parsing it as JSON. For more information, see [Reading data from Kinesis Data Streams stream](telemetry.understanding-data.md#telemetry.understanding-data.reading). 
++  **Check for empty records** - AWS Ground Station can send empty validation records when creating a *TelemetrySinkConfig*. Make sure that your application handles empty or malformed records. 
 +  **Implement version-aware parsing** - Parse the `telemetryTypeAndVersion`, `telemetryType`, and `telemetryVersion` fields first to determine the appropriate schema for each record. 
 
 ### Unknown telemetry types or versions
@@ -207,7 +209,7 @@ Contact scheduled on a digital twin ground station
 
  **Solution** 
 
- This is expected behavior as new telemetry types and schema versions may be introduced over time. Your application should: 
+ This is expected behavior, because AWS Ground Station can add new telemetry types and schema versions over time. Make sure that your application does the following: 
 +  Log unknown types and versions for monitoring. 
 +  Continue processing known types and versions. 
 +  Implement graceful handling for unknown schemas. 

@@ -2,7 +2,7 @@
 
 # Set up telemetry
 
- Follow these steps to configure telemetry for your AWS Ground Station contacts. After completing this setup, telemetry data will be delivered to your Kinesis Data Streams stream during contacts that use a telemetry-enabled mission profile. For an in-depth understanding of Kinesis Data Streams please refer to the [Kinesis Data Streams User Guide](https://docs.aws.amazon.com/streams/latest/dev/introduction.html). 
+ Follow these steps to configure telemetry for your AWS Ground Station contacts. After you complete this setup, AWS Ground Station delivers telemetry data to your Kinesis Data Streams stream during contacts that use a telemetry-enabled mission profile. For more information about Kinesis Data Streams, see the [Kinesis Data Streams User Guide](https://docs.aws.amazon.com/streams/latest/dev/introduction.html). 
 
 ## Step 1: Create prerequisite AWS resources
 <a name="telemetry.setup.step1"></a>
@@ -40,15 +40,21 @@
                 - kinesis:PutRecord
                 - kinesis:PutRecords
               Resource: !GetAtt {{TelemetryStream}}.Arn
+
+Outputs:
+  TelemetryStreamArn:
+    Value: !GetAtt {{TelemetryStream}}.Arn
+  TelemetryRoleArn:
+    Value: !GetAtt {{TelemetryRole}}.Arn
 ```
 
- The below list calls out unique setup considerations when configuring telemetry delivery for AWS Ground Station. 
+ The following list calls out unique setup considerations when configuring telemetry delivery for AWS Ground Station. 
 
  **Kinesis Data Streams stream** - The stream uses on-demand capacity mode, which automatically scales based on throughput. This is recommended for most use cases. The stream is configured to retain data for 24 hours. By default, the stream uses AWS managed encryption. To use customer-managed encryption with AWS Key Management Service, add the `StreamEncryption` property and update the IAM role policy to include `kms:GenerateDataKey` permission. For more information, see [ Data Protection in Amazon Kinesis Data Streams](https://docs.aws.amazon.com/streams/latest/dev/server-side-encryption.html). 
 
  **IAM Role** - The IAM role allows the `groundstation.amazonaws.com` service principal to assume the role and write telemetry data to your Kinesis Data Streams stream. The role policy grants permissions for `kinesis:DescribeStream`, `kinesis:PutRecord`, and `kinesis:PutRecords` actions on the stream. See [Telemetry Sink Config](how-it-works.config.md#how-it-works.config-telemetry-sink) for guidance on setting up the trust policy and role policy. 
 
- **Additional configuration** - Add `iam:PassRole` permissions to the IAM user or role you use for AWS Ground Station API calls. This allows you to pass the telemetry role to AWS Ground Station when creating a TelemetrySinkConfig. 
+ **Additional configuration** - Add `iam:PassRole` permissions to the IAM user or role you use for AWS Ground Station API calls. With this permission, you can pass the telemetry role to AWS Ground Station when you create a TelemetrySinkConfig. 
 
 ### Example PassRole Policy
 <a name="telemetry-passrole-policy-example"></a>
@@ -74,10 +80,10 @@
 ## Step 2: Create a TelemetrySinkConfig
 <a name="telemetry.setup.step2"></a>
 
- Create a *TelemetrySinkConfig* that defines how AWS Ground Station will deliver telemetry data to your Kinesis Data Streams stream. Use the stream ARN and role ARN from the CloudFormation stack outputs in Step 1. 
+ Create a *TelemetrySinkConfig* that defines how AWS Ground Station delivers telemetry data to your Kinesis Data Streams stream. Use the stream ARN and role ARN from the CloudFormation stack outputs in Step 1. 
 
 **Note**  
- When you create a *TelemetrySinkConfig*, AWS Ground Station will verify access to your Kinesis Data Streams stream by delivering an empty test record with a partition key of `test`. 
+ When you create a *TelemetrySinkConfig*, AWS Ground Station verifies access to your Kinesis Data Streams stream by delivering an empty test record with a partition key of `test`. 
 
  For more information about creating a *TelemetrySinkConfig*, see [Telemetry Sink Config](how-it-works.config.md#how-it-works.config-telemetry-sink). 
 
@@ -89,7 +95,7 @@
 ## Step 4: Schedule a contact
 <a name="telemetry.setup.step4"></a>
 
- Schedule a contact using your telemetry-enabled mission profile. During the contact, AWS Ground Station will stream telemetry data to your Kinesis Data Streams stream. 
+ Schedule a contact using your telemetry-enabled mission profile. During the contact, AWS Ground Station streams telemetry data to your Kinesis Data Streams stream. 
 
  **What to expect during contacts** 
 +  **Telemetry start** - Data begins streaming as the contact starts. 
@@ -102,7 +108,7 @@
  You can monitor telemetry delivery using: 
 +  **Kinesis Data Streams stream metrics** - Check incoming records in CloudWatch. For more information, see [ Monitoring Amazon Kinesis Data Streams](https://docs.aws.amazon.com/streams/latest/dev/monitoring-with-cloudwatch.html). 
 +  **Application logs** - Verify data processing in your applications that consume from the stream. 
-+  **Kinesis Data Viewer** - Use the Kinesis Data Streams stream console to view sample records from your stream. 
++  **Kinesis Data Streams Data Viewer** - Use the Kinesis Data Streams stream console to view sample records from your stream. 
 
 ## Next steps
 <a name="telemetry.setup.next-steps"></a>

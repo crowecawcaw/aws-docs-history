@@ -6,6 +6,7 @@
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [New Feature](doc-history.md) | Added documentation for six new telemetry types for antenna downlink, antenna uplink, and uplink echo dataflows, and for version 1.1.0 of the `POINTING` and `TRACKING` telemetry types. Each telemetry type now has its own page. Also added information about timestamps, coherency, units, schema versioning, and how to correlate telemetry with contact dataflows. For more information, see [Work with telemetry](https://docs.aws.amazon.com/ground-station/latest/ug/telemetry.html). | December 23, 2026 | 
 | [New Feature](doc-history.md) | Added documentation for Alpha-5 TLE satellite number support. AWS Ground Station now accepts TLE ephemerides with Alpha-5 encoded satellite numbers for satellite catalog numbers in the range 100,000–339,999. For more information, see [Provide TLE ephemeris data](https://docs.aws.amazon.com/ground-station/latest/ug/providing-tle-ephemeris-data.html). | May 28, 2026 | 
 | [New Feature](doc-history.md) | Added documentation for AWS Ground Station Dedicated Antennas. For more information, see [AWS Ground Station Dedicated Antennas](https://docs.aws.amazon.com/ground-station/latest/ug/dedicated-antennas.html). | April 14, 2026 | 
 | [New Feature](doc-history.md) | Added documentation for the UpdateContact API and contact versioning. For more information, see [Update contacts and contact versioning](https://docs.aws.amazon.com/ground-station/latest/ug/contacts.versioning.html). | April 14, 2026 | 
