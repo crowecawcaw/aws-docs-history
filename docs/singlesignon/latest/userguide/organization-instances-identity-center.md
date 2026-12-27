@@ -62,3 +62,12 @@ Additional Regions
 Add Regions for resilient AWS account and application access. The customer managed AWS KMS key must also be available in the selected Region.
 
 For instructions on enabling an organization instance, see [Enable IAM Identity Center](enable-identity-center.md). For more information about multi-Region support, see [Using IAM Identity Center across multiple AWS Regions](multi-region-iam-identity-center.md).
+
+## Organization instance considerations
+<a name="about-organization-instance"></a>
+
+An organization instance is enabled in the management account of an organization. Consider the following before creating an organization instance:
++ If you enable IAM Identity Center from a standalone AWS account and choose an organization instance, IAM Identity Center creates a new organization with your account as the management account.
++ A management account can't join a different organization until you delete its organization. For more information, see [Deleting an organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_org_delete.html) in the *AWS Organizations User Guide*.
++ Deleting the organization deletes its organization instance. All data in the instance is deleted and can't be recovered, and users lose access to the AWS accounts and applications that they accessed through the instance. For the data that is deleted, see [Delete your IAM Identity Center instance](delete-config.md).
++ If a standalone account might later join a different organization, such as one that your company manages, consider an [account instance](account-instances-identity-center.md) instead. An account instance is kept when the account joins an organization.

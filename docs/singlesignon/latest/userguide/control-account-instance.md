@@ -26,7 +26,10 @@ Use the following procedure to generate an SCP that prevents member accounts fro
 
 Instead of preventing all account instance creation, this policy denies any attempt to create an account instance of IAM Identity Center for all AWS accounts except those explicitly listed in the {{"<ALLOWED-ACCOUNT-ID>"}} placeholder.
 
-**Example : Deny policy to limit account instance creation**    
+**Example : Deny policy to limit account instance creation**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -48,6 +51,8 @@ Instead of preventing all account instance creation, this policy denies any atte
     ]
 }
 ```
+
+------
 + Replace [{{"<ALLOWED-ACCOUNT-ID>"}}] with the actual AWS account ID(s) that you want to allow to create an account instance of IAM Identity Center.
 + You can list multiple allowed account IDs in the array format: [{{"111122223333", "444455556666"}}].
 + Attach this policy to your organization SCP to enforce centralized control over IAM Identity Center account instance creation. 

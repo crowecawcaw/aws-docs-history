@@ -2,7 +2,7 @@
 
 # Setting up user passwords
 
-For users created in the Identity Center directory, administrators can manage password policies, handle users without initial passwords, and reset passwords when needed. These password management features apply only to users in the built-in Identity Center directory. If you're using Active Directory or an external identity provider, you must manage passwords in those systems. 
+For users created in the Identity Center directory, administrators can review the password requirements that apply to users, handle users without initial passwords, and reset passwords when needed. These password management features apply only to users in the built-in Identity Center directory. If you're using Active Directory or an external identity provider, you must manage passwords in those systems. 
 
 **Password management options**
 +  **Password requirements** – Security requirements that users must meet when setting or changing passwords. This includes complexity rules and reuse restrictions. 

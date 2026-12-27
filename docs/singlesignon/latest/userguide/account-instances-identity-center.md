@@ -16,6 +16,7 @@ In most cases, an [organization instance](organization-instances-identity-center
 + You don’t have plans to adopt IAM Identity Center across your organization, but you want to support one or more AWS managed applications.
 + You have an organization instance of IAM Identity Center, but you want to deploy a supported AWS managed application to an isolated set of users that are distinct from users in your organization instance.
 + You do not control the AWS organization in which you operate. For example, a third-party controls the AWS organization that manages your AWS accounts.
++ You have a standalone AWS account that might later join an organization, such as one that your company or a partner manages, and you want to keep your application users and assignments when it joins.
 
 **Important**  
 If you plan to use IAM Identity Center to support applications in multiple accounts, use an organization instance. Account instances do not support this use case.
@@ -48,3 +49,4 @@ An account instance is designed for specialized use cases, and offers a subset o
 + Use account instances for isolated users that will use applications in a single account only and for the lifetime of the applications used.
 + Applications that are attached to an account instance must remain attached to the account instance until you delete the application and its resources.
 + An account instance must remain in the AWS account where it is created.
++ When an AWS account with an account instance joins an organization, the account instance is kept as a separate instance and continues to operate in the account. The account instance is then subject to the policies of the organization, such as [service control policies (SCPs)](control-account-instance.md). When you set up an application in the account, you can choose the organization instance, if the organization has one, or the account instance, depending on which instance types the application supports. For the instance types that each application supports, see [AWS managed applications that you can use with IAM Identity Center](awsapps-that-work-with-identity-center.md).

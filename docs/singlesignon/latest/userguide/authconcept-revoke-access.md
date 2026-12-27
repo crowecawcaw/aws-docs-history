@@ -11,7 +11,10 @@ To immediately deny access to make authorized API calls when an IAM Identity Cen
 Alternatively, you can use a [Service Control Policy](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html) to deny the user's access across all member accounts in your organization.
 
 **Example SCP to deny access**  
-This denial policy blocks all AWS actions for a specific user, regardless of other permissions they might have been granted elsewhere. This policy overrides any `Allow` policies.    
+This denial policy blocks all AWS actions for a specific user, regardless of other permissions they might have been granted elsewhere. This policy overrides any `Allow` policies.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -30,7 +33,12 @@ This denial policy blocks all AWS actions for a specific user, regardless of oth
         }
     ]
 }
-```  
+```
+
+------
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -50,3 +58,5 @@ This denial policy blocks all AWS actions for a specific user, regardless of oth
     ]
 }
 ```
+
+------

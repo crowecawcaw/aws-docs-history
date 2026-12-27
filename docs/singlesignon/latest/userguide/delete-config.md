@@ -14,6 +14,8 @@ When an IAM Identity Center instance is deleted, all the data in that instance i
 
 If you replicated your IAM Identity Center instance to additional Regions, you must remove those Regions before deleting the instance.
 
+Deleting your organization in AWS Organizations also deletes an organization instance of IAM Identity Center, and the same data is deleted. For more information, see [Organization instance considerations](organization-instances-identity-center.md#about-organization-instance).
+
 Use the following procedure to delete your IAM Identity Center instance.
 
 **To delete your IAM Identity Center instance**
