@@ -34,7 +34,10 @@ EventBridge Scheduler does not support cross-Region delivery when using EventBri
 ## Amazon SQS `SendMessage`
 <a name="managing-targets-templated-sqs"></a>
 
-**Example Permission policy for execution role**    
+**Example Permission policy for execution role**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -51,6 +54,8 @@ EventBridge Scheduler does not support cross-Region delivery when using EventBri
     ]
 }
 ```
+
+------
 
 **Example AWS CLI**  
 
@@ -123,7 +128,10 @@ public class MySchedulerApp {
 ## Lambda `Invoke`
 <a name="managing-targets-templated-lambda"></a>
 
-**Example Permission policy for execution role**    
+**Example Permission policy for execution role**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -140,6 +148,8 @@ public class MySchedulerApp {
     ]
 }
 ```
+
+------
 
 **Example AWS CLI**  
 
@@ -213,7 +223,10 @@ public class MySchedulerApp {
 ## Step Functions `StartExecution`
 <a name="managing-targets-templated-sfn"></a>
 
-**Example Permission policy for execution role**    
+**Example Permission policy for execution role**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -230,6 +243,8 @@ public class MySchedulerApp {
     ]
 }
 ```
+
+------
 
 **Example AWS CLI**  
 
