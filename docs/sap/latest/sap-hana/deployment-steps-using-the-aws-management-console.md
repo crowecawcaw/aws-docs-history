@@ -6,6 +6,9 @@ This topic explains how to assign EBS Volumes when launching an Amazon EC2 Insta
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Log in to the console with appropriate permissions and ensure that you have the right Region selected.
 
 1. Choose **Services**, and then choose **EC2** (under **Compute**).
@@ -38,6 +41,9 @@ This topic explains how to assign EBS Volumes when launching an Amazon EC2 Insta
 1. Select **Launch Instance** 
 
 1. Your instance should be launching now with the selected configuration. After the instance is launched, you can proceed with the operating system and storage configuration steps.
+
+------
+#### [  AWS CLI ]
 
 1.  **Prepare Storage Configuration for SAP HANA** 
 
@@ -87,3 +93,5 @@ This topic explains how to assign EBS Volumes when launching an Amazon EC2 Insta
     **Notes** 
    + This is a sample command only, with a focus on block-device-mappings. Review instance requirements seperately. It can be helpful to explore the options in the Console and then generate and adjust the code to replicate the setup for future deployments.
    +  `iam-instance-profile` and `user-data` flags can be used to ensure connectivity via Systems Manager.
+
+------

@@ -19,6 +19,9 @@ The X1, X1e, X2idn, and X2iedn instance types include instance storage but shoul
 
 **Example**  
 
+------
+#### [ gp2 for HANA data ]
+
 
 **Certified for production use**  
 
@@ -103,6 +106,9 @@ The X1, X1e, X2idn, and X2iedn instance types include instance storage but shoul
   + This value represents the maximum throughput that could be achieved when striping multiple EBS volumes. Actual throughput depends on the instance type. Every instance type has its own Amazon EBS throughput maximum. For details, see [Amazon EBS-Optimized Instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSOptimized.html) in the AWS documentation.
 
     \*\*\*gp3 based configurations are only supported in production for Nitro based instances, not for Xen based instances as SAP HANA HCMT storage tests may not meet the minimum required KPI for log writes.
+
+------
+#### [ gp2 for HANA logs ]
 
 
 **Certified for production use**  
@@ -189,6 +195,9 @@ The X1, X1e, X2idn, and X2iedn instance types include instance storage but shoul
 
     \*\*\*gp3 based configurations are only supported in production for Nitro based instances, not for Xen based instances as SAP HANA HCMT storage tests may not meet the minimum required KPI for log writes.
 
+------
+#### [ gp3 for HANA data ]
+
 
 **Certified for production use**  
 
@@ -273,6 +282,9 @@ The X1, X1e, X2idn, and X2iedn instance types include instance storage but shoul
   + This value represents the maximum throughput that could be achieved when striping multiple EBS volumes. Actual throughput depends on the instance type. Every instance type has its own Amazon EBS throughput maximum. For details, see [Amazon EBS-Optimized Instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSOptimized.html) in the AWS documentation.
 
     \*\*\*gp3 based configurations are only supported in production for Nitro based instances, not for Xen based instances as SAP HANA HCMT storage tests may not meet the minimum required KPI for log writes.
+
+------
+#### [ gp3 for HANA logs ]
 
 
 **Certified for production use**  
@@ -359,6 +371,8 @@ The X1, X1e, X2idn, and X2iedn instance types include instance storage but shoul
 
     \*\*\*gp3 based configurations are only supported in production for Nitro based instances, not for Xen based instances as SAP HANA HCMT storage tests may not meet the minimum required KPI for log writes.
 
+------
+
 General Purpose SSD (`gp2`) volumes created or modified after 12/03/2018 have a throughput maximum between 128 MiB/s and 250 MiB/s depending on volume size. Volumes greater than 170 GiB and below 334 GiB deliver a maximum throughput of 250 MiB/s if burst credits are available. Volumes with 334 GiB and above deliver 250 MiB/s, irrespective of burst credits. For details, see [Amazon EBS Volume Types](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSVolumeTypes.html) in the AWS documentation.
 
 General Purpose SSD `gp3` volumes deliver a consistent baseline of 3,000 IOPS and 125 MiB/s. You can also purchase additional IOPS (up to 16,000) and throughput (up to 1,000 MiB/s). While we recommend you to use the configurations shown in this guide, gp3 volumes provide flexibility to customize SAP HANA’s storage configuration (IOPS and throughput) according to your needs and usage.
@@ -375,6 +389,9 @@ The ** minimum ** gp3 configuration required to meet SAP HANA KPIs are the follo
 <a name="io1-io2-hana-legacy"></a>
 
 **Example**  
+
+------
+#### [ io1 for HANA data ]
 
 
 **Certified for production use**  
@@ -459,6 +476,9 @@ The ** minimum ** gp3 configuration required to meet SAP HANA KPIs are the follo
 + Each logical processor offered by Amazon EC2 High Memory Instances is a hyperthread on a physical CPU core.
   + This value represents the maximum throughput that could be achieved when striping multiple EBS volumes. Actual throughput depends on the instance type. Every instance type has its own Amazon EBS throughput maximum. For details, see [Amazon EBS-Optimized Instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSOptimized.html) in the AWS documentation.
 
+------
+#### [ io1 for HANA logs ]
+
 
 **Certified for production use**  
 
@@ -542,6 +562,9 @@ The ** minimum ** gp3 configuration required to meet SAP HANA KPIs are the follo
 + Each logical processor offered by Amazon EC2 High Memory Instances is a hyperthread on a physical CPU core.
   + This value represents the maximum achievable throughput when striping multiple EBS volumes. Actual throughput depends on the instance type. Every instance type has its own Amazon EBS throughput maximum. For more information, see [Amazon EBS-Optimized Instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSOptimized.html).
 
+------
+#### [ io2 for HANA data ]
+
 
 **Certified for production use**  
 
@@ -570,6 +593,9 @@ The ** minimum ** gp3 configuration required to meet SAP HANA KPIs are the follo
 + Each logical processor offered by Amazon EC2 High Memory Instances is a hyperthread on a physical CPU core.
   + This value represents the maximum throughput that could be achieved when striping multiple EBS volumes. Actual throughput depends on the instance type. Every instance type has its own Amazon EBS throughput maximum. For details, see [Amazon EBS-Optimized Instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSOptimized.html) in the AWS documentation.
 
+------
+#### [ io2 for HANA logs ]
+
 
 **Certified for production use**  
 
@@ -597,6 +623,9 @@ The ** minimum ** gp3 configuration required to meet SAP HANA KPIs are the follo
 |  **r3.2xlarge**  | 61 | 8 | 1 x 260 GiB | 250\*\* | 1,000 | 1,000 | 
 + Each logical processor offered by Amazon EC2 High Memory Instances is a hyperthread on a physical CPU core.
   + This value represents the maximum achievable throughput when striping multiple EBS volumes. Actual throughput depends on the instance type. Every instance type has its own Amazon EBS throughput maximum. For more information, see [Amazon EBS-Optimized Instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSOptimized.html).
+
+------
+#### [ io2 Block Express for HANA data ]
 
 
 **Certified for production use**  
@@ -668,6 +697,9 @@ The ** minimum ** gp3 configuration required to meet SAP HANA KPIs are the follo
 + Each logical processor offered by Amazon EC2 High Memory Instances is a hyperthread on a physical CPU core.
   + This value represents the maximum throughput that could be achieved when striping multiple EBS volumes. Actual throughput depends on the instance type. Every instance type has its own Amazon EBS throughput maximum. For details, see [Amazon EBS-Optimized Instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSOptimized.html) in the AWS documentation.
 
+------
+#### [ io2 Block Express for HANA logs ]
+
 
 **Certified for production use**  
 
@@ -737,6 +769,8 @@ The ** minimum ** gp3 configuration required to meet SAP HANA KPIs are the follo
 |  **r5b.2xlarge**  | 64 | 8 | 1 x 260 GiB | 250 | 1,000 | 1,000 | 
 + Each logical processor offered by Amazon EC2 High Memory Instances is a hyperthread on a physical CPU core.
   + This value represents the maximum throughput that could be achieved when striping multiple EBS volumes. Actual throughput depends on the instance type. Every instance type has its own Amazon EBS throughput maximum. For details, see [Amazon EBS-Optimized Instances](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/EBSOptimized.html) in the AWS documentation.
+
+------
 
 **Note**  
 io2 Block Express volume supports up to 4000 MiB/s throughput per volume with 16,000 IOPS at 256 KiB I/O size or with 64,000 IOPS at 16 KiB I/O size. The maximum throughput value represented in the *Total maximum throughput* column = Total provisioned IOPS \* 256 KiB I/O. To increase the throughput, increase the provisioned IOPS.
