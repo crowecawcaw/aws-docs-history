@@ -44,6 +44,9 @@ The default `AmazonSageMakerQueryExecution` role has the following trust policy 
 **Important**  
 If you are using your own query execution role (instead of this default AmazonSageMakerQueryExecution role), then you must modify the permissions of your provisioning role (whether you're using this default [AmazonSageMakerProvisioning-<domainAccountId> role](AmazonSageMakerProvisioning.md) role or your own custom provisioning role) to include `iam:PassRole` and `iam:GetRole` permissions. These permissions enable your provisioning role to pass the query execution role to AWS LakeFormation during creation of federated connections. You can include these permissions by attaching the following inline policy to your provisioning role:  
 
+------
+#### [ JSON ]
+
 ****  
 
 ```json
@@ -62,3 +65,5 @@ If you are using your own query execution role (instead of this default AmazonSa
   ]
 }
 ```
+
+------
