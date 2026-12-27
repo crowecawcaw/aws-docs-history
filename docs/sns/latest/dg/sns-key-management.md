@@ -132,7 +132,6 @@ Several AWS services publish events to Amazon SNS topics. To allow these event s
   <tr><td><a href="https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Events.html">AWS Database Migration Service</a></td><td><code>dms.amazonaws.com</code></td></tr>
   <tr><td><a href="https://docs.aws.amazon.com/directoryservice/latest/admin-guide/ms_ad_enable_notifications.html">AWS Directory Service</a></td><td><code>ds.amazonaws.com</code></td></tr>
   <tr><td><a href="https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/DAX.cluster-management.html#DAX.cluster-management.custom-settings">Amazon DynamoDB</a></td><td><code>dynamodb.amazonaws.com</code></td></tr>
-  <tr><td><a href="https://docs.aws.amazon.com/inspector/latest/userguide/inspector_introduction.html">Amazon Inspector</a></td><td><code>inspector.amazonaws.com </code></td></tr>
   <tr><td><a href="https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-event-notifications.html">Amazon Redshift</a></td><td><code>redshift.amazonaws.com</code></td></tr>
   <tr><td><a href="https://docs.aws.amazon.com/AmazonRDS/latest/DeveloperGuide/USER_Events.html">Amazon RDS</a></td><td><code>events.rds.amazonaws.com</code></td></tr>
   <tr><td><a href="https://docs.aws.amazon.com/amazonglacier/latest/dev/configuring-notifications.html">Amazon Glacier</a></td><td><code>glacier.amazonaws.com</code></td></tr>

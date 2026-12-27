@@ -2,7 +2,7 @@
 
 # Amazon SNS message attributes
 
-Amazon SNS supports delivery of message attributes, which let you provide structured metadata items (such as timestamps, geospatial data, signatures, and identifiers) about the message. For SQS subscriptions, a maximum of 10 message attributes can be sent when [Raw Message Delivery](sns-large-payload-raw-message-delivery.md) is enabled. To send more than 10 message attributes, Raw Message Delivery must be disabled. Messages with more than 10 message attributes directed towards Raw Message Delivery enabled Amazon SQS subscriptions will be discarded as client side errors.
+Amazon SNS supports delivery of message attributes, which let you provide structured metadata items (such as timestamps, geospatial data, signatures, and identifiers) about the message. For SQS subscriptions, a maximum of 100 message attributes can be sent when [Raw Message Delivery](sns-large-payload-raw-message-delivery.md) is enabled. To send more than 100 message attributes, Raw Message Delivery must be disabled. Messages with more than 100 message attributes directed towards Raw Message Delivery enabled Amazon SQS subscriptions will be discarded as client side errors.
 
 Message attributes are optional and separate from—but are sent together with—the message body. The receiver can use this information to decide how to handle the message without having to process the message body first.
 

@@ -11,6 +11,7 @@ Amazon SNS defines a *delivery policy* for each delivery protocol. The delivery 
 Except for HTTP/S, you can't change Amazon SNS-defined delivery policies. Only HTTP/S supports custom policies. See [Creating an HTTP/S delivery policy](#creating-delivery-policy).
 Amazon SNS applies jittering to delivery retries. For more information, see the [Exponential Backoff and Jitter](https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/) post on the *AWS Architecture Blog*.
 ** The total policy retry time for an HTTP/S endpoint cannot be greater than 3,600 seconds. This is a hard limit and cannot be increased**.
+This limit applies to the retry schedule defined in the delivery policy. Retry delays are minimum delays, and the time until a message is delivered can be longer than the policy's total retry time.
 
 
 
