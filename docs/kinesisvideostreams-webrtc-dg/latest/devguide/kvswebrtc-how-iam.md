@@ -100,7 +100,10 @@ You might need to grant permission to other IAM accounts to perform operations o
 The following example policies demonstrate how you can control user access to your Kinesis Video Streams with WebRTC channels.
 
 **Example 1: Allow users to get data from any signaling channel**  
-This policy allows a user or group to perform the `DescribeSignalingChannel`, `GetSignalingChannelEndpoint`, `ListSignalingChannels`, and `ListTagsForResource` operations on any signaling channel.     
+This policy allows a user or group to perform the `DescribeSignalingChannel`, `GetSignalingChannelEndpoint`, `ListSignalingChannels`, and `ListTagsForResource` operations on any signaling channel.   
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -120,6 +123,8 @@ This policy allows a user or group to perform the `DescribeSignalingChannel`, `G
 }
 ```
 
+------
+
 **Example 2: Allow a user to create a signaling channel**  
 This policy allows a user or group to perform the `CreateSignalingChannel` operation.  
 
@@ -138,7 +143,10 @@ This policy allows a user or group to perform the `CreateSignalingChannel` opera
 ```
 
 **Example 3: Allow a user full access to all Kinesis Video Streams and Kinesis Video Streams with WebRTC resources**  
-This policy allows a user or group to perform any Kinesis Video Streams operation on any resource. This policy is appropriate for administrators.    
+This policy allows a user or group to perform any Kinesis Video Streams operation on any resource. This policy is appropriate for administrators.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -154,8 +162,13 @@ This policy allows a user or group to perform any Kinesis Video Streams operatio
 }
 ```
 
+------
+
 **Example 4: Allow a user to get data from a specific signaling channel**  
-This policy allows a user or group to get data from a specific signaling channel.    
+This policy allows a user or group to get data from a specific signaling channel.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -170,3 +183,5 @@ This policy allows a user or group to get data from a specific signaling channel
     ]
 }
 ```
+
+------
