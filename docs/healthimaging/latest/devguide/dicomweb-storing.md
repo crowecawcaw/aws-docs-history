@@ -35,6 +35,9 @@ The API response will be in the JSON format, conformant to the DICOMweb STOW-RS 
 
 **Example 1: To store a DICOM P10 file using the `StoreDICOM` action**  
 
+------
+#### [ Shell ]
+
 ```sh
 curl -X POST -v \
   'https://dicom-medical-imaging.us-east-1.amazonaws.com/datastore/d9a2a515ab294163a2d2f4069eed584c/studies' \
@@ -48,8 +51,13 @@ curl -X POST -v \
   --upload-file $FILENAME
 ```
 
+------
+
 **Example 2: To store a DICOM P10 file using the `StoreDICOMStudy` action**  
 The only difference between StoreDICOM and StoreDICOMStudy is that a Study Instance UID is passed as a parameter to StoreDICOMStudy, and the uploaded instances must be members of the specified study.  
+
+------
+#### [ Shell ]
 
 ```sh
 curl -X POST -v \
@@ -64,8 +72,13 @@ curl -X POST -v \
   --upload-file $FILENAME
 ```
 
+------
+
 **Example 3: To store DICOM P10 files with a multi-part HTTP payload**  
 Multiple P10 files can be uploaded with a single multi-part upload action. The following shell commands demonstrate how to assemble a multi-part payload containing two P10 files, and upload it with the `StoreDICOM` action.  
+
+------
+#### [ Shell ]
 
 ```sh
 #!/bin/sh
@@ -102,3 +115,5 @@ curl -X POST -v \
 # Delete the payload file
 rm $FILENAME
 ```
+
+------
