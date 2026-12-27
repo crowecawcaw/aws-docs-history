@@ -35,6 +35,9 @@ You must have at least one data transfer endpoint to create new transfer tasks.
 Encrypt the secret using the KMS key defined with the data transfer endpoint. The secret should contain the mainframe credentials needed to access data sets on the mainframe using the `userId` and `password` keys. For more information, see the [AWS Secrets Manager secret](https://docs.aws.amazon.com/secretsmanager/latest/userguide/create_secret.html).
 You must configure the secret key with the following resource-based policy so that AWS Mainframe Modernization service can access it to perform data transfer task.  
 
+       ------
+       #### [ JSON ]
+
 ****  
 
        ```json
@@ -51,6 +54,8 @@ You must configure the secret key with the following resource-based policy so th
          } ]
        }
        ```
+
+       ------
 **Note**  
 The current maximum supported dataset size for transfer is 90 GB.
    + Next, select the target Amazon S3 bucket location where the target data sets from the mainframe will be transferred.
