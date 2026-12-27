@@ -51,6 +51,7 @@ The following sections describe API calls for working with the Agent API.
 + [getRoutingProfileQueues()](3P-apps-agent-requests-getroutingprofilequeues.md)
 + [getAvailabilityState()](3P-apps-agent-requests-getavailabilitystate.md)
 + [listSecurityProfilePermissions()](3P-apps-agent-requests-listsecurityprofilepermissions.md)
++ [getACWConfigurations()](3P-apps-agent-requests-getacwconfigurations.md)
 + [onAvailabilityStateChanged()](3P-apps-agent-events-availabilitystatechanged-sub.md)
 + [offAvailabilityStateChanged()](3P-apps-agent-events-availabilitystatechanged-unsub.md)
 + [onNextAvailabilityStateChanged()](3P-apps-agent-events-nextavailabilitystatechanged-sub.md)
