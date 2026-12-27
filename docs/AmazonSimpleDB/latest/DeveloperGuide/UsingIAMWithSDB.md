@@ -69,7 +69,10 @@ This section shows several simple policies for controlling User access to Amazon
 In the future, Amazon SimpleDB might add new actions that should logically be included in one of the following policies, based on the policy’s stated goals. 
 
 **Example 1: Allow a group to use any Amazon SimpleDB actions on specific domains**  
-In this example, we create a policy that lets the group use any of the AWS Account's domains that start with the literal string `test`.    
+In this example, we create a policy that lets the group use any of the AWS Account's domains that start with the literal string `test`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -84,8 +87,13 @@ In this example, we create a policy that lets the group use any of the AWS Accou
 }
 ```
 
+------
+
 **Example 2: Allow a group to read data from the AWS Account's domains**  
-In this example, we create a policy that lets the group use the `GetAttributes` and `Select` actions with any of the AWS Account's domains.    
+In this example, we create a policy that lets the group use the `GetAttributes` and `Select` actions with any of the AWS Account's domains.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -100,6 +108,8 @@ In this example, we create a policy that lets the group use the `GetAttributes` 
 }
 ```
 
+------
+
 **Example 3: Allow a group to list domains and get their metadata**  
 In this example, we create a policy that lets the group use the `ListDomains` and `DomainMetadata` actions with any of the AWS Account's domains.
 
@@ -107,7 +117,10 @@ In this example, we create a policy that lets the group use the `ListDomains` an
 There's no way to share a domain with a different AWS Account, so the partner must work with your domain as a User within your own AWS Account.  
 In this example, we create a user for the partner, and create a policy for the user that gives access to the `GetAttributes` and `Select` actions only on the domain named *mySDBDomain*.   
 (Instead of attaching the policy to the User, you could create a group for the partner, put the User in the group, and assign the policy to the group.)  
-You might also want to prevent the partner from doing anything else with mySDBDomain, so we add a statement that denies permission to any Amazon SimpleDB actions besides `GetAttributes` and `Select`. This is only necessary if there's also a broad policy that gives the AWS Account's Users wide access to Amazon SimpleDB and all the AWS Account's domains.    
+You might also want to prevent the partner from doing anything else with mySDBDomain, so we add a statement that denies permission to any Amazon SimpleDB actions besides `GetAttributes` and `Select`. This is only necessary if there's also a broad policy that gives the AWS Account's Users wide access to Amazon SimpleDB and all the AWS Account's domains.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -126,3 +139,5 @@ You might also want to prevent the partner from doing anything else with mySDBDo
    ]
 }
 ```
+
+------
