@@ -63,7 +63,6 @@ The following is a list of AWS services supported by the AI services opt-out pol
 + [AWS Ops Agent for FinOps](https://docs.aws.amazon.com/finops-agent/latest/userguide/what-is.html)
 + [Amazon Fraud Detector](https://docs.aws.amazon.com/frauddetector)
 + [AWS Glue](https://docs.aws.amazon.com/glue)
-+ [AWS Greenlight for Agents](https://docs.aws.amazon.com/greenlight/latest/userguide/)
 + [Amazon GuardDuty](https://docs.aws.amazon.com/guardduty)
 + [Amazon Lex V2](https://docs.aws.amazon.com/lex)
 + [Amazon Polly](https://docs.aws.amazon.com/polly)

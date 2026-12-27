@@ -35,7 +35,7 @@ If your organization is using [Consolidated billing](orgs_getting-started_concep
 1. Enter the member account ID, and then choose **Close account**. 
 
 **Note**  
-Any member account that you close will display a `CLOSED` label next to its account name in the AWS Organizations console for up to 90 days after the original closure date. After 90 days, the member account will be permanently closed and will no longer be displayed in the AWS Organizations console. Please note that it may take a few days for the account to be removed from the organization after permanent closure.
+Any member account that you close will display a `CLOSED` label next to its account name in the AWS Organizations console for up to 90 days after the original closure date. After 90 days, the member account will be permanently closed and will no longer be displayed in the AWS Organizations console. Please note that it may take a few days for the account to be removed from the organization after permanent closure. To reopen a closed member account, see [Reopen a member account in an organization with AWS Organizations](orgs_manage_accounts_reopen.md).
 
 **To close a member account from the Accounts page**
 

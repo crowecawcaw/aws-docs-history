@@ -1,8 +1,8 @@
 
 
-# Protecting member accounts from closure with AWS Organizations
+# Protecting member accounts from closure and reopening with AWS Organizations
 
-To protect member accounts from accidental closure, create an IAM policy that specifies which accounts are exempt. This policy prevents closure of protected member accounts.
+To protect member accounts from accidental closure or reopening, use policies that control these actions. For closure, you create an IAM policy that exempts protected accounts; for reopening, you attach an SCP to the accounts you want to block.
 
 Create an IAM policy to deny account closure using one of these methods:
 + Explicitly list protected accounts in the policy's `Resource` element using their ARNs.
@@ -82,3 +82,29 @@ You can attach the following policy to an identity in your management account. T
 ```
 
 ------
+
+## Preventing the root user from reopening a member account
+<a name="orgs_prevent_member_reopen"></a>
+
+The root user of a closed member account can reopen the account during the post-closure period. To prevent this, attach a service control policy (SCP) to the member accounts, an organizational unit (OU), or the organization root. The SCP denies the `account:ReopenAccount` action.
+
+### Example SCP that prevents the root user from reopening a member account
+<a name="orgs_prevent_member_reopen_example"></a>
+
+The following SCP prevents the root user of a closed member account from reopening the account.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "DenyMemberSelfReopen",
+      "Effect": "Deny",
+      "Action": "account:ReopenAccount",
+      "Resource": "*"
+    }
+  ]
+}
+```
+
+In this policy, `DenyMemberSelfReopen` identifies the statement, and `account:ReopenAccount` is the action that the policy denies.
