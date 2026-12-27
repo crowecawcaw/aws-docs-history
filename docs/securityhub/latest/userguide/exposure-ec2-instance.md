@@ -21,9 +21,9 @@ A single exposure finding contains issues identified in multiple remediation top
 + [Reachability traits for EC2 instances](#reachability)
   + [The EC2 instance is reachable over the internet](#internet-reachable)
 + [Vulnerability traits for EC2 instances](#vulnerability)
-  + [The Amazon EC2 instance has software vulnerabilities which are notable](#notable-vulnerability)
+  + [The EC2 instance has software vulnerabilities which are notable](#notable-vulnerability)
   + [EC2 instance has network-exploitable software vulnerabilities with a high likelihood of exploitation](#high-priority-vulnerability)
-  + [The Amazon EC2 instance has software vulnerabilities](#low-priority-vulnerability)
+  + [The EC2 instance has software vulnerabilities](#low-priority-vulnerability)
   + [The EC2 instance is running software with a known vulnerability](#vulnerable-software-currently-running)
   + [The EC2 instance has an End-Of-Life operating system](#end-of-life-operating-system-detected)
   + [The EC2 instance has malicious software packages](#malicious-package)
@@ -123,8 +123,19 @@ Take one or more of the following actions to address this exposure:
 
 Here are vulnerability traits for EC2 instances and suggested remediation steps.
 
-### The Amazon EC2 instance has software vulnerabilities which are notable
+**Note**  
+ Amazon Inspector can report package vulnerability findings for both an EC2 instance and the *Amazon Machine Image (AMI)* used to launch it. If both have findings, Security Hub uses only the findings for the instance. Security Hub uses the findings for the AMI only when the instance has no package vulnerability findings. This applies to the following traits:   
+[The EC2 instance has software vulnerabilities which are notable](#ec2-notable-vulnerability)
+[EC2 instance has network-exploitable software vulnerabilities with a high likelihood of exploitation](#ec2-high-priority-vulnerability)
+[The EC2 instance has software vulnerabilities](#ec2-low-priority-vulnerability)
+[The EC2 instance has an End-Of-Life operating system](#ec2-end-of-life-operating-system-detected)
+[The EC2 instance has malicious software packages](#ec2-malicious-package)
+ For more information about AMI scanning, see [Scanning machine images with Amazon Inspector](https://docs.aws.amazon.com/inspector/latest/user/scanning-machine-images.html) in the *Amazon Inspector User Guide*. 
+
+### The EC2 instance has software vulnerabilities which are notable
 <a name="notable-vulnerability"></a>
+
+<a name="ec2-notable-vulnerability"></a>
 
 A *notable vulnerability* is a Common Vulnerabilities and Exposures (CVE) entry that Security Hub tracks on a curated list because of active exploitation in the wild or significant potential impact. Security Hub prioritizes these CVEs regardless of their CVSS score, so a notable vulnerability on this resource represents an immediate security threat. Patch these vulnerabilities first.
 
@@ -142,6 +153,8 @@ Distribution packages can include the fix under an older version number, so chec
 ### EC2 instance has network-exploitable software vulnerabilities with a high likelihood of exploitation
 <a name="high-priority-vulnerability"></a>
 
+<a name="ec2-high-priority-vulnerability"></a>
+
  Software packages that are installed on EC2 instances can be exposed to Common Vulnerabilities and Exposures (CVEs). Critical CVEs pose significant security risks to your AWS environment. Unauthorized principals can exploit these unpatched vulnerabilities to compromise the confidentiality, integrity, or availability of data, or to access other systems. Critical vulnerabilities with high exploitation likelihood represent immediate security threats, as exploit code may already be publicly available and actively used by attackers or automated scanning tools. Patch these vulnerabilities to protect your instance. 
 
 **Remediation: Update affected instances**  
@@ -158,8 +171,10 @@ Distribution packages can include the fix under an older version number, so chec
 **Future considerations**  
  To prevent future occurrences, consider implementing a vulnerability management program. Amazon Inspector can be configured to automatically scan for CVEs on your instances. Amazon Inspector can also be integrated with Security Hub for automatic remediations. Consider implementing a regular patching schedule using Systems Manager Maintenance Windows to minimize disruption to your instances. 
 
-### The Amazon EC2 instance has software vulnerabilities
+### The EC2 instance has software vulnerabilities
 <a name="low-priority-vulnerability"></a>
+
+<a name="ec2-low-priority-vulnerability"></a>
 
  Software packages that are installed on Amazon EC2 instances can be exposed to Common Vulnerabilities and Exposures (CVEs). Noncritical CVEs represent security weaknesses with lower severity or exploitability compared to critical CVEs. While these vulnerabilities pose less immediate risk, attackers can still exploit these unpatched vulnerabilities to compromise the confidentiality, integrity, or availability of data, or to access other systems. Following security best practices, patch these vulnerabilities to protect your instance from attack. 
 
@@ -192,6 +207,8 @@ Distribution packages can include the fix under an older version number, so chec
 ### The EC2 instance has an End-Of-Life operating system
 <a name="end-of-life-operating-system-detected"></a>
 
+<a name="ec2-end-of-life-operating-system-detected"></a>
+
  The EC2 instance runs an end-of-life operating system that is no longer supported or maintained by the original developer. This exposes the instance to security vulnerabilities and potential attacks. When operating systems reach end-of-life, vendors typically stop releasing new security advisories. Existing security advisories may also be removed from vendor feeds. As a result, Amazon Inspector could potentially stop generating findings for known CVEs, creating further gaps in security coverage. 
 
  See [Discontinued operating systems](https://docs.aws.amazon.com/inspector/latest/user/supported.html#formerly-supported-os) in the *Amazon Inspector User Guide* for information about operating systems that have reached end of life that can be detected by Amazon Inspector. 
@@ -201,6 +218,8 @@ Distribution packages can include the fix under an older version number, so chec
 
 ### The EC2 instance has malicious software packages
 <a name="malicious-package"></a>
+
+<a name="ec2-malicious-package"></a>
 
  Malicious packages are software components that contain harmful code designed to compromise the confidentiality, integrity, and availability of your systems and data. Malicious packages pose an active and critical threat to your instance, as attackers can execute malicious code automatically without exploiting a vulnerability. Following security best practices, remove malicious packages to protect your instance from potential attacks. 
 
