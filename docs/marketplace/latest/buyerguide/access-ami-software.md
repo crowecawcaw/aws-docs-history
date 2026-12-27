@@ -25,6 +25,9 @@ Once you purchase an Amazon Machine Image (AMI)-based software product with cont
 When you purchase a product with contract pricing, a license is created by AWS Marketplace on the AWS account that your software can check using the License Manager API. You will need an IAM role to launch an instance of the AMI-based product.  
 The following IAM permissions are required in the IAM policy.  
 
+   ------
+   #### [ JSON ]
+
 ****  
 
    ```json
@@ -46,6 +49,8 @@ The following IAM permissions are required in the IAM policy.
       ]
    }
    ```
+
+   ------
 
 1. After the instance details are configured, choose **Review and Launch**.
 

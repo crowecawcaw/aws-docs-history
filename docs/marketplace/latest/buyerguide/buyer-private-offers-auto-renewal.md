@@ -7,7 +7,7 @@ When you accept a private offer that includes auto-renewal terms, your agreement
 If a seller does not set renewal terms on a private offer, the offer has no auto-renewal, and the agreement ends at its expiration date or moves to public pricing, depending on the product type.
 
 **Note**  
-Auto-renewal is available only for private offers that use contract pricing. The renewal decision deadline is the last day you can opt in or out before the upcoming cycle renews automatically. If the seller sets no renewal decision deadline, you can change your preference until the agreement expiration date.
+Auto-renewal is available only for private offers that you receive directly from the seller (not through a channel partner) and that use contract pricing. The renewal decision deadline is the last day you can opt in or out before the upcoming cycle renews automatically. If the seller sets no renewal decision deadline, you can change your preference until the agreement expiration date.
 
 **Topics**
 + [How auto-renewal for private offers works](how-auto-renewal-private-offers-works.md)
