@@ -32,6 +32,7 @@ The following occurs when you create an AWS resource that needs a public IP addr
 You can create IPAM policies to define how public IPv4 addresses from IPAM pools are allocated to the following AWS services and resources:
 + Elastic IP addresses
 + Application Load Balancers
++ Network Load Balancers
 + Amazon Relational Database Service (Amazon RDS)
 + NAT gateways in regional availability mode
 + Lambda Network Connector
