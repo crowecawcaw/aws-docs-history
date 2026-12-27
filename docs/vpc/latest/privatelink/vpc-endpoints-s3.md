@@ -102,7 +102,10 @@ Use the following procedure to create a gateway endpoint that connects to Amazon
 You can use bucket policies to control access to buckets from specific endpoints, VPCs, IP address ranges, and AWS accounts. These examples assume that there are also policy statements that allow the access required for your use cases.
 
 **Example: Restrict access to a specific endpoint**  
-You can create a bucket policy that restricts access to a specific endpoint by using the [aws:sourceVpce](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourcevpce) condition key. The following policy denies access to the specified bucket using the specified actions unless the specified gateway endpoint is used. Note that this policy blocks access to the specified bucket using the specified actions through the AWS Management Console.    
+You can create a bucket policy that restricts access to a specific endpoint by using the [aws:sourceVpce](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourcevpce) condition key. The following policy denies access to the specified bucket using the specified actions unless the specified gateway endpoint is used. Note that this policy blocks access to the specified bucket using the specified actions through the AWS Management Console.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -126,8 +129,13 @@ You can create a bucket policy that restricts access to a specific endpoint by u
 }
 ```
 
+------
+
 **Example: Restrict access to a specific VPC**  
-You can create a bucket policy that restricts access to specific VPCs by using the [aws:sourceVpc](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourcevpc) condition key. This is useful if you have multiple endpoints configured in the same VPC. The following policy denies access to the specified bucket using the specified actions unless the request comes from the specified VPC. Note that this policy blocks access to the specified bucket using the specified actions through the AWS Management Console.    
+You can create a bucket policy that restricts access to specific VPCs by using the [aws:sourceVpc](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourcevpc) condition key. This is useful if you have multiple endpoints configured in the same VPC. The following policy denies access to the specified bucket using the specified actions unless the request comes from the specified VPC. Note that this policy blocks access to the specified bucket using the specified actions through the AWS Management Console.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -151,8 +159,13 @@ You can create a bucket policy that restricts access to specific VPCs by using t
 }
 ```
 
+------
+
 **Example: Restrict access to a specific IP address range**  
-You can create a policy that restricts access to specific IP address ranges by using the [aws:VpcSourceIp](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-vpcsourceip) condition key. The following policy denies access to the specified bucket using the specified actions unless the request comes from the specified IP address. Note that this policy blocks access to the specified bucket using the specified actions through the AWS Management Console.    
+You can create a policy that restricts access to specific IP address ranges by using the [aws:VpcSourceIp](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-vpcsourceip) condition key. The following policy denies access to the specified bucket using the specified actions unless the request comes from the specified IP address. Note that this policy blocks access to the specified bucket using the specified actions through the AWS Management Console.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -176,8 +189,13 @@ You can create a policy that restricts access to specific IP address ranges by u
 }
 ```
 
+------
+
 **Example: Restrict access to buckets in a specific AWS account**  
-You can create a policy that restricts access to the S3 buckets in a specific AWS account by using the `s3:ResourceAccount` condition key. The following policy denies access to S3 buckets using the specified actions unless they are owned by the specified AWS account.    
+You can create a policy that restricts access to the S3 buckets in a specific AWS account by using the `s3:ResourceAccount` condition key. The following policy denies access to S3 buckets using the specified actions unless they are owned by the specified AWS account.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -199,6 +217,8 @@ You can create a policy that restricts access to the S3 buckets in a specific AW
   ]
 }
 ```
+
+------
 
 ## Associate route tables
 <a name="associate-route-tables-s3"></a>
@@ -245,7 +265,10 @@ You can edit the endpoint policy for a gateway endpoint, which controls access t
 The following are example endpoint policies for accessing Amazon S3.
 
 **Example: Restrict access to a specific bucket**  
-You can create a policy that restricts access to specific S3 buckets only. This is useful if you have other AWS services in your VPC that use S3 buckets.    
+You can create a policy that restricts access to specific S3 buckets only. This is useful if you have other AWS services in your VPC that use S3 buckets.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -270,8 +293,13 @@ You can create a policy that restricts access to specific S3 buckets only. This 
 }
 ```
 
+------
+
 **Example: Restrict access to a specific IAM role**  
-You can create a policy that restricts access to a specific IAM role. You must use `aws:PrincipalArn` to grant access to a principal.    
+You can create a policy that restricts access to a specific IAM role. You must use `aws:PrincipalArn` to grant access to a principal.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -294,8 +322,13 @@ You can create a policy that restricts access to a specific IAM role. You must u
 }
 ```
 
+------
+
 **Example: Restrict access to users in a specific account**  
-You can create a policy that restricts access to a specific account.    
+You can create a policy that restricts access to a specific account.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -317,6 +350,8 @@ You can create a policy that restricts access to a specific account.
   ]
 }
 ```
+
+------
 
 ## Delete a gateway endpoint
 <a name="delete-gateway-endpoint-s3"></a>

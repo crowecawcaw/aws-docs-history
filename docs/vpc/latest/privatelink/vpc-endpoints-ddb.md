@@ -65,7 +65,10 @@ Use the following procedure to create a gateway endpoint that connects to Dynamo
 You can create IAM policies to control which IAM principals can access DynamoDB tables using a specific VPC endpoint.
 
 **Example: Restrict access to a specific endpoint**  
-You can create a policy that restricts access to a specific VPC endpoint by using the [aws:sourceVpce](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourcevpce) condition key. The following policy denies access to DynamoDB tables in the account unless the specified VPC endpoint is used. This example assumes that there is also a policy statement that allows the access required for your use cases.    
+You can create a policy that restricts access to a specific VPC endpoint by using the [aws:sourceVpce](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourcevpce) condition key. The following policy denies access to DynamoDB tables in the account unless the specified VPC endpoint is used. This example assumes that there is also a policy statement that allows the access required for your use cases.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -88,8 +91,13 @@ You can create a policy that restricts access to a specific VPC endpoint by usin
 }
 ```
 
+------
+
 **Example: Allow access from a specific IAM role**  
-You can create a policy that allows access using a specific IAM role. The following policy grants access to the specified IAM role.    
+You can create a policy that allows access using a specific IAM role. The following policy grants access to the specified IAM role.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -112,8 +120,13 @@ You can create a policy that allows access using a specific IAM role. The follow
 }
 ```
 
+------
+
 **Example: Allows access from a specific account**  
-You can create a policy that allows access from a specific account only. The following policy grants access to users in the specified account.    
+You can create a policy that allows access from a specific account only. The following policy grants access to users in the specified account.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -135,6 +148,8 @@ You can create a policy that allows access from a specific account only. The fol
    ]        
 }
 ```
+
+------
 
 ## Associate route tables
 <a name="associate-route-tables-ddb"></a>
