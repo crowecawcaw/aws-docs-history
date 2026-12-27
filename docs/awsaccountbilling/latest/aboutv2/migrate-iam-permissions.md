@@ -502,23 +502,13 @@ Policies are considered similar if they have identical:
 The following examples show policies which IAM might or might not consider similar based on the differences between them. 
 
 **Example 1: Policies are considered similar**  
-Each policy type is different, but both policies contain one `Sid` block with the same affected `Action`.     
-****  
+Each policy type is different, but both policies contain one `Sid` block with the same affected `Action`.   
 
-```json
-{
-    "Version":"2012-10-17",		 	 	 
-    "Statement": [{
-        "Sid": "VisualEditor0",
-        "Effect": "Allow",
-        "Action": [
-            "aws-portal:ViewAccount",
-            "aws-portal:*Billing"
-        ],
-        "Resource": "*"
-    }]
-}
-```  
+------
+#### [ Policy 1: Group inline IAM policy ]
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -536,8 +526,13 @@ Each policy type is different, but both policies contain one `Sid` block with th
 }
 ```
 
-**Example 2: Policies are considered similar**  
-Both policies contain one `Sid` block with the same affected `Action`. Policy 2 contains additional actions, but these actions aren't affected.    
+------
+
+------
+#### [ Policy 2: Customer managed IAM policy ]
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -553,7 +548,44 @@ Both policies contain one `Sid` block with the same affected `Action`. Policy 2 
         "Resource": "*"
     }]
 }
-```  
+```
+
+------
+
+------
+
+**Example 2: Policies are considered similar**  
+Both policies contain one `Sid` block with the same affected `Action`. Policy 2 contains additional actions, but these actions aren't affected.  
+
+------
+#### [ Policy 1 ]
+
+------
+#### [ JSON ]  
+****  
+
+```json
+{
+    "Version":"2012-10-17",		 	 	 
+    "Statement": [{
+        "Sid": "VisualEditor0",
+        "Effect": "Allow",
+        "Action": [
+            "aws-portal:ViewAccount",
+            "aws-portal:*Billing"
+        ],
+        "Resource": "*"
+    }]
+}
+```
+
+------
+
+------
+#### [ Policy 2 ]
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -572,8 +604,18 @@ Both policies contain one `Sid` block with the same affected `Action`. Policy 2 
 }
 ```
 
+------
+
+------
+
 **Example 3: Policies aren't considered similar**  
-Both policies contain one `Sid` block with the same affected `Action`. However, policy 2 contains a `Condition` element that isn't present in policy 1.    
+Both policies contain one `Sid` block with the same affected `Action`. However, policy 2 contains a `Condition` element that isn't present in policy 1.  
+
+------
+#### [ Policy 1 ]
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -589,7 +631,15 @@ Both policies contain one `Sid` block with the same affected `Action`. However, 
         "Resource": "*"
     }]
 }
-```  
+```
+
+------
+
+------
+#### [ Policy 2 ]
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -613,8 +663,18 @@ Both policies contain one `Sid` block with the same affected `Action`. However, 
 }
 ```
 
+------
+
+------
+
 **Example 4: Policies are considered similar**  
-Policy 1 has a single `Sid` block with an affected `Action`. Policy 2 has multiple `Sid` blocks, but the affected `Action` appears in only one block.    
+Policy 1 has a single `Sid` block with an affected `Action`. Policy 2 has multiple `Sid` blocks, but the affected `Action` appears in only one block.  
+
+------
+#### [ Policy 1 ]
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -629,7 +689,15 @@ Policy 1 has a single `Sid` block with an affected `Action`. Policy 2 has multip
         "Resource": "*"
     }]
 }
-```  
+```
+
+------
+
+------
+#### [ Policy 2 ]
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -655,8 +723,18 @@ Policy 1 has a single `Sid` block with an affected `Action`. Policy 2 has multip
 }
 ```
 
+------
+
+------
+
 **Example 5: Policies aren't considered similar**  
-Policy 1 has a single `Sid` block with an affected `Action`. Policy 2 has multiple `Sid` blocks, and the affected `Action` appears in multiple blocks.    
+Policy 1 has a single `Sid` block with an affected `Action`. Policy 2 has multiple `Sid` blocks, and the affected `Action` appears in multiple blocks.  
+
+------
+#### [ Policy 1 ]
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -671,7 +749,15 @@ Policy 1 has a single `Sid` block with an affected `Action`. Policy 2 has multip
         "Resource": "*"
     }]
 }
-```  
+```
+
+------
+
+------
+#### [ Policy 2 ]
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -697,8 +783,18 @@ Policy 1 has a single `Sid` block with an affected `Action`. Policy 2 has multip
 }
 ```
 
+------
+
+------
+
 **Example 6: Policies are considered similar**  
-Both policies have multiple `Sid` blocks, with the same affected `Action` in each `Sid` block.    
+Both policies have multiple `Sid` blocks, with the same affected `Action` in each `Sid` block.  
+
+------
+#### [ Policy 1 ]
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -724,7 +820,15 @@ Both policies have multiple `Sid` blocks, with the same affected `Action` in eac
         }
     ]
 }
-```  
+```
+
+------
+
+------
+#### [ Policy 2 ]
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -752,9 +856,19 @@ Both policies have multiple `Sid` blocks, with the same affected `Action` in eac
 }
 ```
 
+------
+
+------
+
 **Example 7**  
 The following two policies aren't considered similar.  
-Policy 1 has a single `Sid` block with an affected `Action`. Policy 2 has a `Sid` block with the same affected `Action`. However, policy 2 also contains another `Sid` block with different actions.     
+Policy 1 has a single `Sid` block with an affected `Action`. Policy 2 has a `Sid` block with the same affected `Action`. However, policy 2 also contains another `Sid` block with different actions.   
+
+------
+#### [ Policy 1 ]
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -780,7 +894,15 @@ Policy 1 has a single `Sid` block with an affected `Action`. Policy 2 has a `Sid
         }
     ]
 }
-```  
+```
+
+------
+
+------
+#### [ Policy 2 ]
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -807,3 +929,7 @@ Policy 1 has a single `Sid` block with an affected `Action`. Policy 2 has a `Sid
     ]
 }
 ```
+
+------
+
+------

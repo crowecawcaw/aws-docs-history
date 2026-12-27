@@ -136,7 +136,10 @@ The following Tax Settings API operations require access to your Amazon S3 bucke
 To allow the Tax Settings API to access the object in your Amazon S3 bucket, add the following resource policies in your Amazon S3 bucket.
 
 **Example For `BatchPutTaxRegistration` and `PutTaxRegistration`**  
-Replace {{DOC-EXAMPLE-BUCKET1}} with the name of your bucket.    
+Replace {{DOC-EXAMPLE-BUCKET1}} with the name of your bucket.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -164,8 +167,13 @@ Replace {{DOC-EXAMPLE-BUCKET1}} with the name of your bucket.
 }
 ```
 
+------
+
 **Example For `GetTaxRegistrationDocument`**  
-Replace {{amzn-s3-demo-bucket1}} with the name of your bucket.    
+Replace {{amzn-s3-demo-bucket1}} with the name of your bucket.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -192,6 +200,8 @@ Replace {{amzn-s3-demo-bucket1}} with the name of your bucket.
     ]
 }
 ```
+
+------
 
 **Note**  
 For the classic AWS Regions (`aws` partition), the `aws:SourceArn` will be: `arn:aws:tax:us-east-1:{{{YOUR_ACCOUNT_ID}}}:*`  

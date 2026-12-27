@@ -7,7 +7,10 @@ You can use attribute-based access control (ABAC) to manage access to your purch
 To add tags to new payment instruments or update existing ones, see [Managing credit cards](manage-cc.md).
 
 **Example Use tags to allow access**  
-The following policy allows the IAM entity to access payment instruments that have the `creditcard` key and a value of visa.    
+The following policy allows the IAM entity to access payment instruments that have the `creditcard` key and a value of visa.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -30,8 +33,13 @@ The following policy allows the IAM entity to access payment instruments that ha
 }
 ```
 
+------
+
 **Example Use tags to deny access**  
-The following policy denies the IAM entity from completing any payment action on payment methods that have the `creditcard` key and a value of `visa`.    
+The following policy denies the IAM entity from completing any payment action on payment methods that have the `creditcard` key and a value of `visa`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -54,6 +62,8 @@ The following policy denies the IAM entity from completing any payment action on
     }]
 }
 ```
+
+------
 
 For more information, see the following topics in the *IAM User Guide*:
 + [What is ABAC for AWS?](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html)

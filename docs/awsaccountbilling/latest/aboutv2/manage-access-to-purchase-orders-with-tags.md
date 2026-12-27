@@ -7,7 +7,10 @@ You can use attribute-based access control (ABAC) to manage access to your purch
 To add tags to new purchase orders or update existing ones, see [Adding a purchase order](adding-po.md) and [Editing your purchase orders](edit-po.md).
 
 **Example: Use tags to allow access**  
-The following policy allows the IAM entity to add, modify, or tag purchase orders that have the `project` key and a value of `test`.    
+The following policy allows the IAM entity to add, modify, or tag purchase orders that have the `project` key and a value of `test`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -33,8 +36,13 @@ The following policy allows the IAM entity to add, modify, or tag purchase order
 }
 ```
 
+------
+
 **Example: Use tags to deny access**  
-The following policy denies the IAM entity from completing any purchase order action on purchase orders that have the `project` key and a value of `test`.    
+The following policy denies the IAM entity from completing any purchase order action on purchase orders that have the `project` key and a value of `test`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -47,6 +55,8 @@ The following policy denies the IAM entity from completing any purchase order ac
         }]
     }
 ```
+
+------
 
 For more information, see the following topics in the *IAM User Guide*:
 + [What is ABAC for AWS?](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction_attribute-based-access-control.html)
