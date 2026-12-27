@@ -22,9 +22,41 @@ For a list of supported and unsupported functionality across different Babelfish
 <a name="aurorababelfish-versions-version6x"></a>
 
 **Topics**
++ [Babelfish for Aurora PostgreSQL 6.3](#AuroraBabelfish.Updates.63X)
 + [Babelfish for Aurora PostgreSQL 6.2](#AuroraBabelfish.Updates.62X)
 + [Babelfish for Aurora PostgreSQL 6.1](#AuroraBabelfish.Updates.61X)
 + [Babelfish for Aurora PostgreSQL 6.0](#AuroraBabelfish.Updates.60X)
+
+### Babelfish for Aurora PostgreSQL 6.3
+<a name="AuroraBabelfish.Updates.63X"></a>
+
+This release of Aurora Babelfish is provided with Aurora PostgreSQL 18.7. For more information about the improvements in Aurora PostgreSQL 18.7, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 6.3 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
+
+#### Aurora Babelfish release 6.3.0, December 23, 2026
+<a name="AuroraBabelfish.Updates.630"></a>
+
+**New Features**
++ Babelfish now preserves and returns the original names of identifiers longer than 63 characters.
++ Added support for the `.nodes()` method on the XML data type.
+
+**Critical enhancements**
++ Fixed an issue that could cause a database reboot when `GRANT role TO CURRENT_USER` was run from the PostgreSQL endpoint on a Babelfish-enabled cluster.
++ Fixed an issue where `COMMIT` failed after `INSERT INTO ... EXEC` when `SET IMPLICIT_TRANSACTIONS ON` was in effect.
++ Fixed an issue that could cause a database reboot when `pg_get_function_arguments` was called on Babelfish functions.
++ Fixed an issue that could cause a database reboot when producing XML output.
++ Fixed an issue that could cause a database reboot during value casting in the PL/tsql executor.
+
+**High Priority stability enhancements**
++ Fixed a "column reference is ambiguous" error when an `UPDATE ... OUTPUT` clause referenced both `DELETED.col` and `INSERTED.col` for the same column.
++ Fixed `INSERT INTO ... EXEC` with dynamic SQL so that `TRY/CATCH` rollback and explicit transactions behave the same as in TSQL.
++ Fixed an issue that could cause a database reboot when a table-valued function was invoked with `EXEC` using named arguments.
++ Improved the performance of queries on the `sys.all_objects` view by correcting row count estimates for default constraints.
++ Fixed an issue where `DROP DATABASE` failed on a database renamed with `ALTER DATABASE ... MODIFY NAME` when a user other than dbo was a member of the `db_owner` role.
+
+**Additional improvements and enhancements**
++ Fixed an issue where `DB_NAME()` and `SUSER_NAME()` returned lowercase values instead of preserving the case of database and login names.
++ Fixed an issue where a `SELECT` on a `postgres_fdw` foreign table with a `timestamp(6) with time zone` column failed with "Internal error at ReadAndHandleColumnData" when run through the TDS port (1433).
++ Blocked `ALTER SCHEMA ... RENAME TO` on the `sys` and `information_schema_tsql` schemas, and `ALTER PROCEDURE ... RENAME TO` and `ALTER FUNCTION ... RENAME TO` on Babelfish objects, from the PostgreSQL endpoint to prevent metadata inconsistency.
 
 ### Babelfish for Aurora PostgreSQL 6.2
 <a name="AuroraBabelfish.Updates.62X"></a>
@@ -194,6 +226,7 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 18.3. For mo
 <a name="aurorababelfish-versions-version5x"></a>
 
 **Topics**
++ [Babelfish for Aurora PostgreSQL 5.8](#AuroraBabelfish.Updates.58X)
 + [Babelfish for Aurora PostgreSQL 5.7](#AuroraBabelfish.Updates.57X)
 + [Babelfish for Aurora PostgreSQL 5.6](#AuroraBabelfish.Updates.56X)
 + [Babelfish for Aurora PostgreSQL 5.5](#AuroraBabelfish.Updates.55X)
@@ -201,6 +234,32 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 18.3. For mo
 + [Babelfish for Aurora PostgreSQL 5.3](#AuroraBabelfish.Updates.53X)
 + [Babelfish for Aurora PostgreSQL 5.2](#AuroraBabelfish.Updates.52X)
 + [Babelfish for Aurora PostgreSQL 5.1](#AuroraBabelfish.Updates.51X)
+
+### Babelfish for Aurora PostgreSQL 5.8
+<a name="AuroraBabelfish.Updates.58X"></a>
+
+This release of Aurora Babelfish is provided with Aurora PostgreSQL 17.12. For more information about the improvements in Aurora PostgreSQL 17.12, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 5.8 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
+
+#### Aurora Babelfish release 5.8.0, December 23, 2026
+<a name="AuroraBabelfish.Updates.580"></a>
+
+**Critical enhancements**
++ Fixed an issue that could cause a database reboot when `GRANT role TO CURRENT_USER` was run from the PostgreSQL endpoint on a Babelfish-enabled cluster.
++ Fixed an issue where `COMMIT` failed after `INSERT INTO ... EXEC` when `SET IMPLICIT_TRANSACTIONS ON` was in effect.
++ Fixed an issue that could cause a database reboot when `pg_get_function_arguments` was called on Babelfish functions.
++ Fixed an issue that could cause a database reboot when producing XML output.
++ Fixed an issue that could cause a database reboot during value casting in the PL/tsql executor.
+
+**High Priority stability enhancements**
++ Fixed a "column reference is ambiguous" error when an `UPDATE ... OUTPUT` clause referenced both `DELETED.col` and `INSERTED.col` for the same column.
++ Fixed `INSERT INTO ... EXEC` with dynamic SQL so that `TRY/CATCH` rollback and explicit transactions behave the same as in TSQL.
++ Fixed an issue that could cause a database reboot when a table-valued function was invoked with `EXEC` using named arguments.
++ Improved the performance of queries on the `sys.all_objects` view by correcting row count estimates for default constraints.
++ Fixed an issue where `DROP DATABASE` failed on a database renamed with `ALTER DATABASE ... MODIFY NAME` when a user other than dbo was a member of the `db_owner` role.
+
+**Additional improvements and enhancements**
++ Fixed an issue where a `SELECT` on a `postgres_fdw` foreign table with a `timestamp(6) with time zone` column failed with "Internal error at ReadAndHandleColumnData" when run through the TDS port (1433).
++ Blocked `ALTER SCHEMA ... RENAME TO` on the `sys` and `information_schema_tsql` schemas, and `ALTER PROCEDURE ... RENAME TO` and `ALTER FUNCTION ... RENAME TO` on Babelfish objects, from the PostgreSQL endpoint to prevent metadata inconsistency.
 
 ### Babelfish for Aurora PostgreSQL 5.7
 <a name="AuroraBabelfish.Updates.57X"></a>
@@ -771,6 +830,7 @@ For more information about relevant permission management and access control set
 <a name="aurorababelfish-versions-version4x"></a>
 
 **Topics**
++ [Babelfish for Aurora PostgreSQL 4.12](#AuroraBabelfish.Updates.412X)
 + [Babelfish for Aurora PostgreSQL 4.11](#AuroraBabelfish.Updates.411X)
 + [Babelfish for Aurora PostgreSQL 4.10](#AuroraBabelfish.Updates.410X)
 + [Babelfish for Aurora PostgreSQL 4.9](#AuroraBabelfish.Updates.49X)
@@ -783,6 +843,26 @@ For more information about relevant permission management and access control set
 + [Babelfish for Aurora PostgreSQL 4.2 (Deprecated)](#AuroraBabelfish.Updates.42X)
 + [Babelfish for Aurora PostgreSQL 4.1 (Deprecated)](#AuroraBabelfish.Updates.41X)
 + [Babelfish for Aurora PostgreSQL 4.0 (Deprecated)](#AuroraBabelfish.Updates.40X)
+
+### Babelfish for Aurora PostgreSQL 4.12
+<a name="AuroraBabelfish.Updates.412X"></a>
+
+This release of Aurora Babelfish is provided with Aurora PostgreSQL 16.16. For more information about the improvements in Aurora PostgreSQL 16.16, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 4.12 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
+
+#### Aurora Babelfish release 4.12.0, December 23, 2026
+<a name="AuroraBabelfish.Updates.4120"></a>
+
+**Critical enhancements**
++ Fixed an issue that could cause a database reboot when `GRANT role TO CURRENT_USER` was run from the PostgreSQL endpoint on a Babelfish-enabled cluster.
++ Fixed an issue that could cause a database reboot during value casting in the PL/tsql executor.
+
+**High Priority stability enhancements**
++ Fixed an issue that could cause a database reboot when a table-valued function was invoked with `EXEC` using named arguments.
++ Fixed an issue where `DROP DATABASE` failed on a database renamed with `ALTER DATABASE ... MODIFY NAME` when a user other than dbo was a member of the `db_owner` role.
+
+**Additional improvements and enhancements**
++ Fixed an issue where a `SELECT` on a `postgres_fdw` foreign table with a `timestamp(6) with time zone` column failed with "Internal error at ReadAndHandleColumnData" when run through the TDS port (1433).
++ Blocked `ALTER SCHEMA ... RENAME TO` on the `sys` and `information_schema_tsql` schemas, and `ALTER PROCEDURE ... RENAME TO` and `ALTER FUNCTION ... RENAME TO` on Babelfish objects, from the PostgreSQL endpoint to prevent metadata inconsistency.
 
 ### Babelfish for Aurora PostgreSQL 4.11
 <a name="AuroraBabelfish.Updates.411X"></a>
@@ -1729,6 +1809,7 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 16.1. For mo
 <a name="aurorababelfish-versions-version3x"></a>
 
 **Topics**
++ [Babelfish for Aurora PostgreSQL 3.16](#AuroraBabelfish.Updates.316X)
 + [Babelfish for Aurora PostgreSQL 3.15](#AuroraBabelfish.Updates.315X)
 + [Babelfish for Aurora PostgreSQL 3.14](#AuroraBabelfish.Updates.314X)
 + [Babelfish for Aurora PostgreSQL 3.13](#AuroraBabelfish.Updates.313X)
@@ -1744,6 +1825,22 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 16.1. For mo
 + [Babelfish for Aurora PostgreSQL 3.3 (Deprecated)](#AuroraBabelfish.Updates.33X)
 + [Babelfish for Aurora PostgreSQL 3.2 (Deprecated)](#AuroraBabelfish.Updates.32X)
 + [Babelfish for Aurora PostgreSQL 3.1 (Deprecated)](#AuroraBabelfish.Updates.31X)
+
+### Babelfish for Aurora PostgreSQL 3.16
+<a name="AuroraBabelfish.Updates.316X"></a>
+
+This release of Aurora Babelfish is provided with Aurora PostgreSQL 15.20. For more information about the improvements in Aurora PostgreSQL 15.20, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 3.16 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
+
+#### Aurora Babelfish release 3.16.0, December 23, 2026
+<a name="AuroraBabelfish.Updates.3160"></a>
+
+**Critical enhancements**
++ Fixed an issue that could cause a database reboot when `GRANT role TO CURRENT_USER` was run from the PostgreSQL endpoint on a Babelfish-enabled cluster.
++ Fixed an issue that could cause a database reboot during value casting in the PL/tsql executor.
+
+**Additional improvements and enhancements**
++ Fixed an issue where a `SELECT` on a `postgres_fdw` foreign table with a `timestamp(6) with time zone` column failed with "Internal error at ReadAndHandleColumnData" when run through the TDS port (1433).
++ Blocked `ALTER SCHEMA ... RENAME TO` on the `sys` and `information_schema_tsql` schemas, and `ALTER PROCEDURE ... RENAME TO` and `ALTER FUNCTION ... RENAME TO` on Babelfish objects, from the PostgreSQL endpoint to prevent metadata inconsistency.
 
 ### Babelfish for Aurora PostgreSQL 3.15
 <a name="AuroraBabelfish.Updates.315X"></a>
@@ -2779,6 +2876,7 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 15.2. For mo
 <a name="aurorababelfish-versions-version2x"></a>
 
 **Topics**
++ [Babelfish for Aurora PostgreSQL 2.19](#AuroraBabelfish.Updates.219X)
 + [Babelfish for Aurora PostgreSQL 2.18](#AuroraBabelfish.Updates.218X)
 + [Babelfish for Aurora PostgreSQL 2.17](#AuroraBabelfish.Updates.217X)
 + [Babelfish for Aurora PostgreSQL 2.16](#AuroraBabelfish.Updates.216X)
@@ -2797,6 +2895,22 @@ This release of Aurora Babelfish is provided with Aurora PostgreSQL 15.2. For mo
 + [Babelfish for Aurora PostgreSQL 2.3](#AuroraBabelfish.Updates.23X)
 + [Babelfish for Aurora PostgreSQL 2.2 (Deprecated)](#AuroraBabelfish.Updates.22X)
 + [Babelfish for Aurora PostgreSQL 2.1 (Deprecated)](#AuroraBabelfish.Updates.21X)
+
+### Babelfish for Aurora PostgreSQL 2.19
+<a name="AuroraBabelfish.Updates.219X"></a>
+
+This release of Aurora Babelfish is provided with Aurora PostgreSQL 14.25. For more information about the improvements in Aurora PostgreSQL 14.25, see [Amazon Aurora PostgreSQL updates](AuroraPostgreSQL.Updates.md). Babelfish for Aurora PostgreSQL 2.19 adds several new features, enhancements, and fixes. For more information about Babelfish for Aurora PostgreSQL, see [Working with Babelfish for Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/babelfish.html). 
+
+#### Aurora Babelfish release 2.19.0, December 23, 2026
+<a name="AuroraBabelfish.Updates.2190"></a>
+
+**Critical enhancements**
++ Fixed an issue that could cause a database reboot when `GRANT role TO CURRENT_USER` was run from the PostgreSQL endpoint on a Babelfish-enabled cluster.
++ Fixed an issue that could cause a database reboot during value casting in the PL/tsql executor.
+
+**Additional improvements and enhancements**
++ Fixed an issue where a `SELECT` on a `postgres_fdw` foreign table with a `timestamp(6) with time zone` column failed with "Internal error at ReadAndHandleColumnData" when run through the TDS port (1433).
++ Blocked `ALTER SCHEMA ... RENAME TO` on the `sys` and `information_schema_tsql` schemas, and `ALTER PROCEDURE ... RENAME TO` and `ALTER FUNCTION ... RENAME TO` on Babelfish objects, from the PostgreSQL endpoint to prevent metadata inconsistency.
 
 ### Babelfish for Aurora PostgreSQL 2.18
 <a name="AuroraBabelfish.Updates.218X"></a>

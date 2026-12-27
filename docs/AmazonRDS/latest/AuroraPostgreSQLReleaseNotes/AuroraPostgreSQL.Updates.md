@@ -10,6 +10,8 @@ To determine the version number of your Aurora PostgreSQL database, see [Identif
 
 For information about extensions and modules, see [Extensions supported for Amazon Aurora PostgreSQL](AuroraPostgreSQL.Extensions.md).
 
+Aurora PostgreSQL doesn't support logical decoding on Aurora read replicas.
+
 For information about Amazon Aurora available releases, policies, and time lines, see [ How long Amazon Aurora major versions remain available](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.VersionPolicy.html#Aurora.VersionPolicy.MajorVersionLifetime) in the *Amazon Aurora User Guide*. For more information about support and other policies for Amazon Aurora see [Amazon RDS FAQs](https://aws.amazon.com/rds/faqs/).
 
 To determine which Aurora PostgreSQL DB engine versions are available in an AWS Region, use the [describe-db-engine-versions](https://docs.aws.amazon.com/cli/latest/reference/rds/describe-db-engine-versions.html) AWS CLI command as shown following.
@@ -173,9 +175,121 @@ To learn more on how to work with Database preview environment, see [Working wit
 <a name="aurorapostgresql-versions-version18"></a>
 
 **Topics**
++ [PostgreSQL 18.7](#aurorapostgresql-versions-version187x)
 + [PostgreSQL 18.6](#aurorapostgresql-versions-version186x)
 + [PostgreSQL 18.4](#aurorapostgresql-versions-version184x)
 + [PostgreSQL 18.3](#aurorapostgresql-versions-version183x)
+
+### PostgreSQL 18.7
+<a name="aurorapostgresql-versions-version187x"></a>
+
+This release of Aurora PostgreSQL is compatible with PostgreSQL 18.7. For more information about the improvements in PostgreSQL 18.7, see [PostgreSQL release 18.7](https://www.postgresql.org/docs/18/release-18-7.html).
+
+**Topics**
++ [Aurora PostgreSQL 18.7, December 23, 2026](#aurorapostgresql-versions-version187x-187)
+
+#### Aurora PostgreSQL 18.7, December 23, 2026
+<a name="aurorapostgresql-versions-version187x-187"></a>
+
+**New features**
++ Reduced minor version and patch upgrade downtime with new backend transfer mechanism that skips temporary objects serialization.
++ Introduced a new parameter `rds.aurora_connection_max_memory_limit`. When it is set, the transaction of a connection that exceeds this memory limit is cancelled.
++ Introduced a new parameter `rds.aurora_connection_max_cpu_limit`. When it is set to a percentage of one CPU core, the transaction of a connection that exceeds this CPU limit is cancelled.
++ Introduced a new parameter `rds.enable_availability_protection`. When it is set to true (default: true), Aurora PostgreSQL reduces load on a DB instance that cannot complete writes to storage, so that it can recover without a failover.
++ Availability protection is supported on Aurora Serverless v2 instances that have scaled to their maximum Aurora capacity unit (ACU) setting.
++ For more information, see [Improved resource management in Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.BestPractices.resource.management.html) in the *Amazon Aurora User Guide*.
+
+**High priority enhancements**
++ Fixed a race condition in the Aurora Storage Daemon that could cause longer downtime during a database restart.
++ Fixed an issue in the pg\_columnmask extension where a pg\_cron job could return unmasked values from columns protected by a masking policy. Masking policies now apply to queries run by pg\_cron jobs in the same way they apply to queries in a client session.
++ Fixed an issue in the pg\_columnmask extension where a role subject to a masking policy could read unmasked sample values of masked columns through the pg\_stats view. pg\_stats no longer returns statistics for a table with a masking policy unless the role is the table owner or a member of the owner role, a superuser, or a member of rds\_superuser. This is the same way pg\_stats already treats tables with row-level security enabled.
++ Back-ported fixes for the following PostgreSQL community security issues:
+  + [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460)
+  + [CVE-2026-6467](https://www.postgresql.org/support/security/CVE-2026-6467)
+  + [CVE-2026-14661](https://www.postgresql.org/support/security/CVE-2026-14661)
+  + [CVE-2026-16237](https://www.postgresql.org/support/security/CVE-2026-16237)
+  + [CVE-2026-16240](https://www.postgresql.org/support/security/CVE-2026-16240)
+  + [CVE-2026-18447](https://www.postgresql.org/support/security/CVE-2026-18447)
+  + [CVE-2026-116303](https://www.postgresql.org/support/security/CVE-2026-116303)
+  + [CVE-2026-116304](https://www.postgresql.org/support/security/CVE-2026-116304)
+  + [CVE-2026-116306](https://www.postgresql.org/support/security/CVE-2026-116306)
+  + [CVE-2026-116307](https://www.postgresql.org/support/security/CVE-2026-116307)
+  + [CVE-2026-116308](https://www.postgresql.org/support/security/CVE-2026-116308)
+  + [CVE-2026-116309](https://www.postgresql.org/support/security/CVE-2026-116309)
+  + [CVE-2026-116310](https://www.postgresql.org/support/security/CVE-2026-116310)
+  + [CVE-2026-116311](https://www.postgresql.org/support/security/CVE-2026-116311)
+  + [CVE-2026-116312](https://www.postgresql.org/support/security/CVE-2026-116312)
+  + [CVE-2026-116313](https://www.postgresql.org/support/security/CVE-2026-116313)
+  + [CVE-2026-116314](https://www.postgresql.org/support/security/CVE-2026-116314)
+  + [CVE-2026-116315](https://www.postgresql.org/support/security/CVE-2026-116315)
+  + [CVE-2026-116316](https://www.postgresql.org/support/security/CVE-2026-116316)
+  + [CVE-2026-116317](https://www.postgresql.org/support/security/CVE-2026-116317)
+  + [CVE-2026-116318](https://www.postgresql.org/support/security/CVE-2026-116318)
+  + [CVE-2026-116319](https://www.postgresql.org/support/security/CVE-2026-116319)
+  + [CVE-2026-116320](https://www.postgresql.org/support/security/CVE-2026-116320)
+  + [CVE-2026-116321](https://www.postgresql.org/support/security/CVE-2026-116321)
+  + [CVE-2026-116322](https://www.postgresql.org/support/security/CVE-2026-116322)
+  + [CVE-2026-116323](https://www.postgresql.org/support/security/CVE-2026-116323)
+  + [CVE-2026-116325](https://www.postgresql.org/support/security/CVE-2026-116325)
+  + [CVE-2026-116326](https://www.postgresql.org/support/security/CVE-2026-116326)
+  + [CVE-2026-116327](https://www.postgresql.org/support/security/CVE-2026-116327)
+  + [CVE-2026-116328](https://www.postgresql.org/support/security/CVE-2026-116328)
+  + [CVE-2026-116329](https://www.postgresql.org/support/security/CVE-2026-116329)
+  + [CVE-2026-116330](https://www.postgresql.org/support/security/CVE-2026-116330)
+  + [CVE-2026-116331](https://www.postgresql.org/support/security/CVE-2026-116331)
+  + [CVE-2026-116332](https://www.postgresql.org/support/security/CVE-2026-116332)
+  + [CVE-2026-116333](https://www.postgresql.org/support/security/CVE-2026-116333)
+  + [CVE-2026-116335](https://www.postgresql.org/support/security/CVE-2026-116335)
+  + [CVE-2026-116336](https://www.postgresql.org/support/security/CVE-2026-116336)
+  + [CVE-2026-120139](https://www.postgresql.org/support/security/CVE-2026-120139)
+  + [CVE-2026-120141](https://www.postgresql.org/support/security/CVE-2026-120141)
+  + [CVE-2026-120142](https://www.postgresql.org/support/security/CVE-2026-120142)
+  + [CVE-2026-120143](https://www.postgresql.org/support/security/CVE-2026-120143)
+  + [CVE-2026-120144](https://www.postgresql.org/support/security/CVE-2026-120144)
+  + [CVE-2026-120145](https://www.postgresql.org/support/security/CVE-2026-120145)
+  + [CVE-2026-120146](https://www.postgresql.org/support/security/CVE-2026-120146)
+  + [CVE-2026-120147](https://www.postgresql.org/support/security/CVE-2026-120147)
+  + [CVE-2026-120148](https://www.postgresql.org/support/security/CVE-2026-120148)
+  + [CVE-2026-120149](https://www.postgresql.org/support/security/CVE-2026-120149)
+  + [CVE-2026-120150](https://www.postgresql.org/support/security/CVE-2026-120150)
+  + [CVE-2026-120151](https://www.postgresql.org/support/security/CVE-2026-120151)
+  + [CVE-2026-120152](https://www.postgresql.org/support/security/CVE-2026-120152)
+  + [CVE-2026-120153](https://www.postgresql.org/support/security/CVE-2026-120153)
+  + [CVE-2026-120154](https://www.postgresql.org/support/security/CVE-2026-120154)
+
+**General enhancements**
++ Fixed an issue that could cause increased latency during Aurora storage maintenance activities.
++ Fixed an issue with a write optimization that could cause increased replication latency.
++ Reduced time taken for statistics migration during upgrade to Aurora PostgreSQL 18.
++ Fixed an issue where the `numbackends` column returned by `aurora_stat_database()` reported fewer connections than were open on the database. After the upgrade, `numbackends` matches `pg_stat_database`. If you monitor or alarm on this value, it may increase after the upgrade because it now reports the actual number of connections.
++ Fixed an issue with internal read replica status monitoring that can cause writer to restart.
++ Fixed an issue where change data capture (CDC) volume storage was not reclaimed after enhanced logical replication was disabled.
++ Fixed an issue where a read request on an Aurora read replica could conflict with log replay and cause the replica to stop applying log records.
++ Fixed an issue where operations applied by logical replication subscriptions were not reflected in recovery point objective (RPO) lag.
++ Fixed an issue that can cause an automatic failover in a cluster containing an Aurora replica.
++ Fixed an issue that can cause the restart of an Aurora Replica after replicating a vacuum operation.
++ Fixed an issue causing Aurora Optimized Reads replicas to restart during recovery.
++ Fixed a rare race condition that could cause Aurora Serverless v2 to crash during a shrink operation.
++ Fixed a rare race condition that could cause the database to restart when a query referencing a function was run at the same time that the function was being dropped.
++ Fixed an issue in the Aurora Storage Daemon that in rare cases could impact availability.
++ Fixed an issue that could cause a database instance to restart due to a race condition in read queries.
++ Fixed an issue that could cause a major version upgrade to fail during the database restore step.
++ Fixed a rare race condition that could prevent an Aurora Serverless reader in an Aurora Global Database secondary cluster from completing scaling operations.
++ Fixed a memory management issue in WAL replay process that occurs when Shared Plan Cache is enabled in the reader.
++ Fixed an issue that can cause minor or patch upgrade failure in shared memory allocation.
++ Fixed an issue that prepared statement restoration in minor or patch upgrade can leave orphaned open transaction.
++ Fixed an issue in the pglogical extension that could, in rare circumstances, cause a brief period of unavailability.
++ Fixed an issue in Aurora Serverless v2 where a query that repeatedly scans the same table, such as a correlated subquery, could fail with the error "unrecognized BufferAccessStrategyType" shortly after the instance scaled up.
++ Fixed an issue in reporting AuroraGlobalDBProgressLag metric.
++ Updated time zone data files to tzdata release 2026f.
++ Updated the following extensions:
+  + pgvector to version 0.8.6.
+  + pg\_roaringbitmap to version 1.2.0.
+  + pg\_partman to version 5.5.0.
+  + hll to version 2.21.
+  + ip4r to version 2.4.3.
+  + orafce to version 4.17.1.
+  + pg\_hint\_plan to version 1.8.1.
 
 ### PostgreSQL 18.6
 <a name="aurorapostgresql-versions-version186x"></a>
@@ -332,10 +446,81 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 18.6. For more i
 This release of Aurora PostgreSQL is compatible with PostgreSQL 18.4. For more information about the improvements in PostgreSQL 18.4, see [PostgreSQL release 18.4](https://www.postgresql.org/docs/18/release-18-4.html).
 
 **Topics**
++ [Aurora PostgreSQL 18.4.4, December 21, 2026](#aurorapostgresql-versions-version184x-1844)
 + [Aurora PostgreSQL 18.4.3, October 9, 2026](#aurorapostgresql-versions-version184x-1843)
 + [Aurora PostgreSQL 18.4.2, September 14, 2026](#aurorapostgresql-versions-version184x-1842)
 + [Aurora PostgreSQL 18.4.1, August 21, 2026](#aurorapostgresql-versions-version1841x-1841)
 + [Aurora PostgreSQL 18.4, August 21, 2026](#aurorapostgresql-versions-version184x-184)
+
+#### Aurora PostgreSQL 18.4.4, December 21, 2026
+<a name="aurorapostgresql-versions-version184x-1844"></a>
+
+**Critical stability enhancements**
++ Fixed an issue where statement-level AFTER triggers with transition tables fired once per row instead of once per statement during foreign key ON DELETE/UPDATE CASCADE operations, causing duplicate rows to be written to downstream tables.
+
+**High priority enhancements**
++ Backported fixes for the following PostgreSQL community security issues:
+  + [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460)
+  + [CVE-2026-6467](https://www.postgresql.org/support/security/CVE-2026-6467)
+  + [CVE-2026-14661](https://www.postgresql.org/support/security/CVE-2026-14661)
+  + [CVE-2026-16237](https://www.postgresql.org/support/security/CVE-2026-16237)
+  + [CVE-2026-16240](https://www.postgresql.org/support/security/CVE-2026-16240)
+  + [CVE-2026-18447](https://www.postgresql.org/support/security/CVE-2026-18447)
+  + [CVE-2026-19385](https://www.postgresql.org/support/security/CVE-2026-19385)
+  + [CVE-2026-116303](https://www.postgresql.org/support/security/CVE-2026-116303)
+  + [CVE-2026-116304](https://www.postgresql.org/support/security/CVE-2026-116304)
+  + [CVE-2026-116306](https://www.postgresql.org/support/security/CVE-2026-116306)
+  + [CVE-2026-116307](https://www.postgresql.org/support/security/CVE-2026-116307)
+  + [CVE-2026-116308](https://www.postgresql.org/support/security/CVE-2026-116308)
+  + [CVE-2026-116309](https://www.postgresql.org/support/security/CVE-2026-116309)
+  + [CVE-2026-116310](https://www.postgresql.org/support/security/CVE-2026-116310)
+  + [CVE-2026-116311](https://www.postgresql.org/support/security/CVE-2026-116311)
+  + [CVE-2026-116312](https://www.postgresql.org/support/security/CVE-2026-116312)
+  + [CVE-2026-116313](https://www.postgresql.org/support/security/CVE-2026-116313)
+  + [CVE-2026-116314](https://www.postgresql.org/support/security/CVE-2026-116314)
+  + [CVE-2026-116315](https://www.postgresql.org/support/security/CVE-2026-116315)
+  + [CVE-2026-116316](https://www.postgresql.org/support/security/CVE-2026-116316)
+  + [CVE-2026-116317](https://www.postgresql.org/support/security/CVE-2026-116317)
+  + [CVE-2026-116318](https://www.postgresql.org/support/security/CVE-2026-116318)
+  + [CVE-2026-116319](https://www.postgresql.org/support/security/CVE-2026-116319)
+  + [CVE-2026-116320](https://www.postgresql.org/support/security/CVE-2026-116320)
+  + [CVE-2026-116321](https://www.postgresql.org/support/security/CVE-2026-116321)
+  + [CVE-2026-116322](https://www.postgresql.org/support/security/CVE-2026-116322)
+  + [CVE-2026-116323](https://www.postgresql.org/support/security/CVE-2026-116323)
+  + [CVE-2026-116325](https://www.postgresql.org/support/security/CVE-2026-116325)
+  + [CVE-2026-116326](https://www.postgresql.org/support/security/CVE-2026-116326)
+  + [CVE-2026-116327](https://www.postgresql.org/support/security/CVE-2026-116327)
+  + [CVE-2026-116328](https://www.postgresql.org/support/security/CVE-2026-116328)
+  + [CVE-2026-116329](https://www.postgresql.org/support/security/CVE-2026-116329)
+  + [CVE-2026-116330](https://www.postgresql.org/support/security/CVE-2026-116330)
+  + [CVE-2026-116331](https://www.postgresql.org/support/security/CVE-2026-116331)
+  + [CVE-2026-116332](https://www.postgresql.org/support/security/CVE-2026-116332)
+  + [CVE-2026-116333](https://www.postgresql.org/support/security/CVE-2026-116333)
+  + [CVE-2026-116335](https://www.postgresql.org/support/security/CVE-2026-116335)
+  + [CVE-2026-116336](https://www.postgresql.org/support/security/CVE-2026-116336)
+  + [CVE-2026-120139](https://www.postgresql.org/support/security/CVE-2026-120139)
+  + [CVE-2026-120141](https://www.postgresql.org/support/security/CVE-2026-120141)
+  + [CVE-2026-120142](https://www.postgresql.org/support/security/CVE-2026-120142)
+  + [CVE-2026-120143](https://www.postgresql.org/support/security/CVE-2026-120143)
+  + [CVE-2026-120144](https://www.postgresql.org/support/security/CVE-2026-120144)
+  + [CVE-2026-120145](https://www.postgresql.org/support/security/CVE-2026-120145)
+  + [CVE-2026-120146](https://www.postgresql.org/support/security/CVE-2026-120146)
+  + [CVE-2026-120147](https://www.postgresql.org/support/security/CVE-2026-120147)
+  + [CVE-2026-120148](https://www.postgresql.org/support/security/CVE-2026-120148)
+  + [CVE-2026-120149](https://www.postgresql.org/support/security/CVE-2026-120149)
+  + [CVE-2026-120150](https://www.postgresql.org/support/security/CVE-2026-120150)
+  + [CVE-2026-120151](https://www.postgresql.org/support/security/CVE-2026-120151)
+  + [CVE-2026-120152](https://www.postgresql.org/support/security/CVE-2026-120152)
+  + [CVE-2026-120153](https://www.postgresql.org/support/security/CVE-2026-120153)
+  + [CVE-2026-120154](https://www.postgresql.org/support/security/CVE-2026-120154)
+
+**General enhancements**
++ Fixed an issue where a read request on an Aurora read replica could conflict with log replay and cause the replica to stop applying log records.
++ Fixed an issue that could leave stale commit log files, which could later cause unavailability.
++ Updated the following extensions:
+  + orafce to version 4.17.1.
+  + pg\_hint\_plan to version 1.8.1.
++ Updated time zone data files to tzdata release 2026f.
 
 #### Aurora PostgreSQL 18.4.3, October 9, 2026
 <a name="aurorapostgresql-versions-version184x-1843"></a>
@@ -456,9 +641,79 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 18.4. For more i
 This release of Aurora PostgreSQL is compatible with PostgreSQL 18.3. For more information about the improvements in PostgreSQL 18.3, see [PostgreSQL release 18.3](https://www.postgresql.org/docs/18/release-18-3.html).
 
 **Topics**
++ [Aurora PostgreSQL 18.3.6, December 23, 2026](#aurorapostgresql-versions-version183x-1836)
 + [Aurora PostgreSQL 18.3.5, October 27, 2026](#aurorapostgresql-versions-version183x-1835)
 + [Aurora PostgreSQL 18.3.3, July 20, 2026](#aurorapostgresql-versions-version183x-1833)
 + [Aurora PostgreSQL 18.3, June 11, 2026](#aurorapostgresql-versions-version183x-183)
+
+#### Aurora PostgreSQL 18.3.6, December 23, 2026
+<a name="aurorapostgresql-versions-version183x-1836"></a>
+
+**Critical stability enhancements**
++ Fixed an issue where statement-level AFTER triggers with transition tables fired once per row instead of once per statement during foreign key ON DELETE/UPDATE CASCADE operations, causing duplicate rows to be written to downstream tables.
+
+**High priority enhancements**
++ Backported fixes for the following PostgreSQL community security issues:
+  + [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460)
+  + [CVE-2026-6467](https://www.postgresql.org/support/security/CVE-2026-6467)
+  + [CVE-2026-14661](https://www.postgresql.org/support/security/CVE-2026-14661)
+  + [CVE-2026-16237](https://www.postgresql.org/support/security/CVE-2026-16237)
+  + [CVE-2026-16240](https://www.postgresql.org/support/security/CVE-2026-16240)
+  + [CVE-2026-18447](https://www.postgresql.org/support/security/CVE-2026-18447)
+  + [CVE-2026-19385](https://www.postgresql.org/support/security/CVE-2026-19385)
+  + [CVE-2026-116303](https://www.postgresql.org/support/security/CVE-2026-116303)
+  + [CVE-2026-116304](https://www.postgresql.org/support/security/CVE-2026-116304)
+  + [CVE-2026-116306](https://www.postgresql.org/support/security/CVE-2026-116306)
+  + [CVE-2026-116307](https://www.postgresql.org/support/security/CVE-2026-116307)
+  + [CVE-2026-116308](https://www.postgresql.org/support/security/CVE-2026-116308)
+  + [CVE-2026-116309](https://www.postgresql.org/support/security/CVE-2026-116309)
+  + [CVE-2026-116310](https://www.postgresql.org/support/security/CVE-2026-116310)
+  + [CVE-2026-116311](https://www.postgresql.org/support/security/CVE-2026-116311)
+  + [CVE-2026-116312](https://www.postgresql.org/support/security/CVE-2026-116312)
+  + [CVE-2026-116313](https://www.postgresql.org/support/security/CVE-2026-116313)
+  + [CVE-2026-116314](https://www.postgresql.org/support/security/CVE-2026-116314)
+  + [CVE-2026-116315](https://www.postgresql.org/support/security/CVE-2026-116315)
+  + [CVE-2026-116316](https://www.postgresql.org/support/security/CVE-2026-116316)
+  + [CVE-2026-116317](https://www.postgresql.org/support/security/CVE-2026-116317)
+  + [CVE-2026-116318](https://www.postgresql.org/support/security/CVE-2026-116318)
+  + [CVE-2026-116319](https://www.postgresql.org/support/security/CVE-2026-116319)
+  + [CVE-2026-116320](https://www.postgresql.org/support/security/CVE-2026-116320)
+  + [CVE-2026-116321](https://www.postgresql.org/support/security/CVE-2026-116321)
+  + [CVE-2026-116322](https://www.postgresql.org/support/security/CVE-2026-116322)
+  + [CVE-2026-116323](https://www.postgresql.org/support/security/CVE-2026-116323)
+  + [CVE-2026-116325](https://www.postgresql.org/support/security/CVE-2026-116325)
+  + [CVE-2026-116326](https://www.postgresql.org/support/security/CVE-2026-116326)
+  + [CVE-2026-116327](https://www.postgresql.org/support/security/CVE-2026-116327)
+  + [CVE-2026-116328](https://www.postgresql.org/support/security/CVE-2026-116328)
+  + [CVE-2026-116329](https://www.postgresql.org/support/security/CVE-2026-116329)
+  + [CVE-2026-116330](https://www.postgresql.org/support/security/CVE-2026-116330)
+  + [CVE-2026-116331](https://www.postgresql.org/support/security/CVE-2026-116331)
+  + [CVE-2026-116332](https://www.postgresql.org/support/security/CVE-2026-116332)
+  + [CVE-2026-116333](https://www.postgresql.org/support/security/CVE-2026-116333)
+  + [CVE-2026-116335](https://www.postgresql.org/support/security/CVE-2026-116335)
+  + [CVE-2026-116336](https://www.postgresql.org/support/security/CVE-2026-116336)
+  + [CVE-2026-120139](https://www.postgresql.org/support/security/CVE-2026-120139)
+  + [CVE-2026-120141](https://www.postgresql.org/support/security/CVE-2026-120141)
+  + [CVE-2026-120142](https://www.postgresql.org/support/security/CVE-2026-120142)
+  + [CVE-2026-120143](https://www.postgresql.org/support/security/CVE-2026-120143)
+  + [CVE-2026-120144](https://www.postgresql.org/support/security/CVE-2026-120144)
+  + [CVE-2026-120145](https://www.postgresql.org/support/security/CVE-2026-120145)
+  + [CVE-2026-120146](https://www.postgresql.org/support/security/CVE-2026-120146)
+  + [CVE-2026-120147](https://www.postgresql.org/support/security/CVE-2026-120147)
+  + [CVE-2026-120148](https://www.postgresql.org/support/security/CVE-2026-120148)
+  + [CVE-2026-120149](https://www.postgresql.org/support/security/CVE-2026-120149)
+  + [CVE-2026-120150](https://www.postgresql.org/support/security/CVE-2026-120150)
+  + [CVE-2026-120151](https://www.postgresql.org/support/security/CVE-2026-120151)
+  + [CVE-2026-120152](https://www.postgresql.org/support/security/CVE-2026-120152)
+  + [CVE-2026-120153](https://www.postgresql.org/support/security/CVE-2026-120153)
+  + [CVE-2026-120154](https://www.postgresql.org/support/security/CVE-2026-120154)
+
+**General enhancements**
++ Fixed an issue that could leave stale commit log files, which could later cause unavailability.
++ Updated the following extensions:
+  + orafce to version 4.17.1.
+  + pg\_hint\_plan to version 1.8.1.
++ Updated time zone data files to tzdata release 2026f.
 
 #### Aurora PostgreSQL 18.3.5, October 27, 2026
 <a name="aurorapostgresql-versions-version183x-1835"></a>
@@ -596,6 +851,7 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 18.3. For more i
 <a name="aurorapostgresql-versions-version17"></a>
 
 **Topics**
++ [PostgreSQL 17.12](#aurorapostgresql-versions-version1712x)
 + [PostgreSQL 17.11](#aurorapostgresql-versions-version1711x)
 + [PostgreSQL 17.10](#aurorapostgresql-versions-version1710x)
 + [PostgreSQL 17.9](#aurorapostgresql-versions-version179x)
@@ -604,6 +860,111 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 18.3. For more i
 + [PostgreSQL 17.5](#aurorapostgresql-versions-version175x)
 + [PostgreSQL 17.4](#aurorapostgresql-versions-version174x)
 + [PostgreSQL 17.0](#AuroraPostgreSQL.Updates.170X)
+
+### PostgreSQL 17.12
+<a name="aurorapostgresql-versions-version1712x"></a>
+
+This release of Aurora PostgreSQL is compatible with PostgreSQL 17.12. For more information about the improvements in PostgreSQL 17.12, see [PostgreSQL release 17.12](https://www.postgresql.org/docs/17/release-17-12.html).
+
+**Topics**
++ [Aurora PostgreSQL 17.12, December 23, 2026](#aurorapostgresql-versions-version1712x-1712)
+
+#### Aurora PostgreSQL 17.12, December 23, 2026
+<a name="aurorapostgresql-versions-version1712x-1712"></a>
+
+**New features**
++ Reduced minor version and patch upgrade downtime with new backend transfer mechanism that skips temporary objects serialization.
++ Introduced a new parameter `rds.aurora_connection_max_memory_limit`. When it is set, the transaction of a connection that exceeds this memory limit is cancelled.
++ Introduced a new parameter `rds.aurora_connection_max_cpu_limit`. When it is set to a percentage of one CPU core, the transaction of a connection that exceeds this CPU limit is cancelled.
++ Introduced a new parameter `rds.enable_availability_protection`. When it is set to true (default: true), Aurora PostgreSQL reduces load on a DB instance that cannot complete writes to storage, so that it can recover without a failover.
++ Availability protection is supported on Aurora Serverless v2 instances that have scaled to their maximum Aurora capacity unit (ACU) setting.
++ For more information, see [Improved resource management in Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.BestPractices.resource.management.html) in the *Amazon Aurora User Guide*.
+
+**High priority enhancements**
++ Fixed a race condition in the Aurora Storage Daemon that could cause longer downtime during a database restart.
++ Fixed an issue in the pg\_columnmask extension where a pg\_cron job could return unmasked values from columns protected by a masking policy. Masking policies now apply to queries run by pg\_cron jobs in the same way they apply to queries in a client session.
++ Fixed an issue in the pg\_columnmask extension where a role subject to a masking policy could read unmasked sample values of masked columns through the pg\_stats view. pg\_stats no longer returns statistics for a table with a masking policy unless the role is the table owner or a member of the owner role, a superuser, or a member of rds\_superuser. This is the same way pg\_stats already treats tables with row-level security enabled.
++ Back-ported fixes for the following PostgreSQL community security issues:
+  + [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460)
+  + [CVE-2026-6467](https://www.postgresql.org/support/security/CVE-2026-6467)
+  + [CVE-2026-14661](https://www.postgresql.org/support/security/CVE-2026-14661)
+  + [CVE-2026-16237](https://www.postgresql.org/support/security/CVE-2026-16237)
+  + [CVE-2026-16240](https://www.postgresql.org/support/security/CVE-2026-16240)
+  + [CVE-2026-18447](https://www.postgresql.org/support/security/CVE-2026-18447)
+  + [CVE-2026-116303](https://www.postgresql.org/support/security/CVE-2026-116303)
+  + [CVE-2026-116304](https://www.postgresql.org/support/security/CVE-2026-116304)
+  + [CVE-2026-116306](https://www.postgresql.org/support/security/CVE-2026-116306)
+  + [CVE-2026-116307](https://www.postgresql.org/support/security/CVE-2026-116307)
+  + [CVE-2026-116308](https://www.postgresql.org/support/security/CVE-2026-116308)
+  + [CVE-2026-116309](https://www.postgresql.org/support/security/CVE-2026-116309)
+  + [CVE-2026-116310](https://www.postgresql.org/support/security/CVE-2026-116310)
+  + [CVE-2026-116311](https://www.postgresql.org/support/security/CVE-2026-116311)
+  + [CVE-2026-116312](https://www.postgresql.org/support/security/CVE-2026-116312)
+  + [CVE-2026-116314](https://www.postgresql.org/support/security/CVE-2026-116314)
+  + [CVE-2026-116315](https://www.postgresql.org/support/security/CVE-2026-116315)
+  + [CVE-2026-116316](https://www.postgresql.org/support/security/CVE-2026-116316)
+  + [CVE-2026-116317](https://www.postgresql.org/support/security/CVE-2026-116317)
+  + [CVE-2026-116319](https://www.postgresql.org/support/security/CVE-2026-116319)
+  + [CVE-2026-116320](https://www.postgresql.org/support/security/CVE-2026-116320)
+  + [CVE-2026-116321](https://www.postgresql.org/support/security/CVE-2026-116321)
+  + [CVE-2026-116323](https://www.postgresql.org/support/security/CVE-2026-116323)
+  + [CVE-2026-116325](https://www.postgresql.org/support/security/CVE-2026-116325)
+  + [CVE-2026-116326](https://www.postgresql.org/support/security/CVE-2026-116326)
+  + [CVE-2026-116327](https://www.postgresql.org/support/security/CVE-2026-116327)
+  + [CVE-2026-116328](https://www.postgresql.org/support/security/CVE-2026-116328)
+  + [CVE-2026-116330](https://www.postgresql.org/support/security/CVE-2026-116330)
+  + [CVE-2026-116331](https://www.postgresql.org/support/security/CVE-2026-116331)
+  + [CVE-2026-116332](https://www.postgresql.org/support/security/CVE-2026-116332)
+  + [CVE-2026-116333](https://www.postgresql.org/support/security/CVE-2026-116333)
+  + [CVE-2026-116335](https://www.postgresql.org/support/security/CVE-2026-116335)
+  + [CVE-2026-116336](https://www.postgresql.org/support/security/CVE-2026-116336)
+  + [CVE-2026-120139](https://www.postgresql.org/support/security/CVE-2026-120139)
+  + [CVE-2026-120141](https://www.postgresql.org/support/security/CVE-2026-120141)
+  + [CVE-2026-120142](https://www.postgresql.org/support/security/CVE-2026-120142)
+  + [CVE-2026-120143](https://www.postgresql.org/support/security/CVE-2026-120143)
+  + [CVE-2026-120145](https://www.postgresql.org/support/security/CVE-2026-120145)
+  + [CVE-2026-120146](https://www.postgresql.org/support/security/CVE-2026-120146)
+  + [CVE-2026-120147](https://www.postgresql.org/support/security/CVE-2026-120147)
+  + [CVE-2026-120148](https://www.postgresql.org/support/security/CVE-2026-120148)
+  + [CVE-2026-120149](https://www.postgresql.org/support/security/CVE-2026-120149)
+  + [CVE-2026-120150](https://www.postgresql.org/support/security/CVE-2026-120150)
+  + [CVE-2026-120151](https://www.postgresql.org/support/security/CVE-2026-120151)
+  + [CVE-2026-120152](https://www.postgresql.org/support/security/CVE-2026-120152)
+  + [CVE-2026-120153](https://www.postgresql.org/support/security/CVE-2026-120153)
+  + [CVE-2026-120154](https://www.postgresql.org/support/security/CVE-2026-120154)
+
+**General enhancements**
++ Fixed an issue that could cause increased latency during Aurora storage maintenance activities.
++ Fixed an issue with a write optimization that could cause increased replication latency.
++ Reduced time taken for statistics migration during upgrade to Aurora PostgreSQL 18.
++ Fixed an issue where the `numbackends` column returned by `aurora_stat_database()` reported fewer connections than were open on the database. After the upgrade, `numbackends` matches `pg_stat_database`. If you monitor or alarm on this value, it may increase after the upgrade because it now reports the actual number of connections.
++ Fixed an issue with internal read replica status monitoring that can cause writer to restart.
++ Fixed an issue where change data capture (CDC) volume storage was not reclaimed after enhanced logical replication was disabled.
++ Fixed an issue where a read request on an Aurora read replica could conflict with log replay and cause the replica to stop applying log records.
++ Fixed an issue where operations applied by logical replication subscriptions were not reflected in recovery point objective (RPO) lag.
++ Fixed an issue that can cause an automatic failover in a cluster containing an Aurora replica.
++ Fixed an issue that can cause the restart of an Aurora Replica after replicating a vacuum operation.
++ Fixed an issue causing Aurora Optimized Reads replicas to restart during recovery.
++ Fixed a rare race condition that could cause Aurora Serverless v2 to crash during a shrink operation.
++ Fixed a rare race condition that could cause the database to restart when a query referencing a function was run at the same time that the function was being dropped.
++ Fixed an issue in the Aurora Storage Daemon that in rare cases could impact availability.
++ Fixed an issue that could cause a database instance to restart due to a race condition in read queries.
++ Fixed an issue that could cause a major version upgrade to fail during the database restore step.
++ Fixed a rare race condition that could prevent an Aurora Serverless reader in an Aurora Global Database secondary cluster from completing scaling operations.
++ Fixed a memory management issue in WAL replay process that occurs when Shared Plan Cache is enabled in the reader.
++ Fixed an issue that can cause minor or patch upgrade failure in shared memory allocation.
++ Fixed an issue that prepared statement restoration in minor or patch upgrade can leave orphaned open transaction.
++ Fixed an issue in the pglogical extension that could, in rare circumstances, cause a brief period of unavailability.
++ Fixed an issue in Aurora Serverless v2 where a query that repeatedly scans the same table, such as a correlated subquery, could fail with the error "unrecognized BufferAccessStrategyType" shortly after the instance scaled up.
++ Fixed an issue in reporting AuroraGlobalDBProgressLag metric.
++ Updated time zone data files to tzdata release 2026f.
++ Updated the following extensions:
+  + pgvector to version 0.8.6.
+  + pg\_partman to version 5.5.0.
+  + hll to version 2.21.
+  + ip4r to version 2.4.3.
+  + orafce to version 4.17.1.
+  + pg\_hint\_plan to version 1.7.2.
 
 ### PostgreSQL 17.11
 <a name="aurorapostgresql-versions-version1711x"></a>
@@ -750,10 +1111,76 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 17.11. For more 
 This release of Aurora PostgreSQL is compatible with PostgreSQL 17.10. For more information about the improvements in PostgreSQL 17.10, see [PostgreSQL release 17.10](https://www.postgresql.org/docs/17/release-17-10.html).
 
 **Topics**
++ [Aurora PostgreSQL 17.10.4, December 21, 2026](#aurorapostgresql-versions-version1710x-17104)
 + [Aurora PostgreSQL 17.10.3, October 9, 2026](#aurorapostgresql-versions-version1710x-17103)
 + [Aurora PostgreSQL 17.10.2, September 14, 2026](#aurorapostgresql-versions-version1710x-17102)
 + [Aurora PostgreSQL 17.10.1, August 21, 2026](#aurorapostgresql-versions-version17101x-17101)
 + [Aurora PostgreSQL 17.10, August 21, 2026](#aurorapostgresql-versions-version1710x-1710)
+
+#### Aurora PostgreSQL 17.10.4, December 21, 2026
+<a name="aurorapostgresql-versions-version1710x-17104"></a>
+
+**Critical stability enhancements**
++ Fixed an issue where statement-level AFTER triggers with transition tables fired once per row instead of once per statement during foreign key ON DELETE/UPDATE CASCADE operations, causing duplicate rows to be written to downstream tables.
+
+**High priority enhancements**
++ Backported fixes for the following PostgreSQL community security issues:
+  + [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460)
+  + [CVE-2026-6467](https://www.postgresql.org/support/security/CVE-2026-6467)
+  + [CVE-2026-14661](https://www.postgresql.org/support/security/CVE-2026-14661)
+  + [CVE-2026-16237](https://www.postgresql.org/support/security/CVE-2026-16237)
+  + [CVE-2026-16240](https://www.postgresql.org/support/security/CVE-2026-16240)
+  + [CVE-2026-18447](https://www.postgresql.org/support/security/CVE-2026-18447)
+  + [CVE-2026-19385](https://www.postgresql.org/support/security/CVE-2026-19385)
+  + [CVE-2026-116303](https://www.postgresql.org/support/security/CVE-2026-116303)
+  + [CVE-2026-116304](https://www.postgresql.org/support/security/CVE-2026-116304)
+  + [CVE-2026-116306](https://www.postgresql.org/support/security/CVE-2026-116306)
+  + [CVE-2026-116307](https://www.postgresql.org/support/security/CVE-2026-116307)
+  + [CVE-2026-116308](https://www.postgresql.org/support/security/CVE-2026-116308)
+  + [CVE-2026-116309](https://www.postgresql.org/support/security/CVE-2026-116309)
+  + [CVE-2026-116310](https://www.postgresql.org/support/security/CVE-2026-116310)
+  + [CVE-2026-116311](https://www.postgresql.org/support/security/CVE-2026-116311)
+  + [CVE-2026-116312](https://www.postgresql.org/support/security/CVE-2026-116312)
+  + [CVE-2026-116314](https://www.postgresql.org/support/security/CVE-2026-116314)
+  + [CVE-2026-116315](https://www.postgresql.org/support/security/CVE-2026-116315)
+  + [CVE-2026-116316](https://www.postgresql.org/support/security/CVE-2026-116316)
+  + [CVE-2026-116317](https://www.postgresql.org/support/security/CVE-2026-116317)
+  + [CVE-2026-116319](https://www.postgresql.org/support/security/CVE-2026-116319)
+  + [CVE-2026-116320](https://www.postgresql.org/support/security/CVE-2026-116320)
+  + [CVE-2026-116321](https://www.postgresql.org/support/security/CVE-2026-116321)
+  + [CVE-2026-116323](https://www.postgresql.org/support/security/CVE-2026-116323)
+  + [CVE-2026-116325](https://www.postgresql.org/support/security/CVE-2026-116325)
+  + [CVE-2026-116326](https://www.postgresql.org/support/security/CVE-2026-116326)
+  + [CVE-2026-116327](https://www.postgresql.org/support/security/CVE-2026-116327)
+  + [CVE-2026-116328](https://www.postgresql.org/support/security/CVE-2026-116328)
+  + [CVE-2026-116330](https://www.postgresql.org/support/security/CVE-2026-116330)
+  + [CVE-2026-116331](https://www.postgresql.org/support/security/CVE-2026-116331)
+  + [CVE-2026-116332](https://www.postgresql.org/support/security/CVE-2026-116332)
+  + [CVE-2026-116333](https://www.postgresql.org/support/security/CVE-2026-116333)
+  + [CVE-2026-116335](https://www.postgresql.org/support/security/CVE-2026-116335)
+  + [CVE-2026-116336](https://www.postgresql.org/support/security/CVE-2026-116336)
+  + [CVE-2026-120139](https://www.postgresql.org/support/security/CVE-2026-120139)
+  + [CVE-2026-120141](https://www.postgresql.org/support/security/CVE-2026-120141)
+  + [CVE-2026-120142](https://www.postgresql.org/support/security/CVE-2026-120142)
+  + [CVE-2026-120143](https://www.postgresql.org/support/security/CVE-2026-120143)
+  + [CVE-2026-120145](https://www.postgresql.org/support/security/CVE-2026-120145)
+  + [CVE-2026-120146](https://www.postgresql.org/support/security/CVE-2026-120146)
+  + [CVE-2026-120147](https://www.postgresql.org/support/security/CVE-2026-120147)
+  + [CVE-2026-120148](https://www.postgresql.org/support/security/CVE-2026-120148)
+  + [CVE-2026-120149](https://www.postgresql.org/support/security/CVE-2026-120149)
+  + [CVE-2026-120150](https://www.postgresql.org/support/security/CVE-2026-120150)
+  + [CVE-2026-120151](https://www.postgresql.org/support/security/CVE-2026-120151)
+  + [CVE-2026-120152](https://www.postgresql.org/support/security/CVE-2026-120152)
+  + [CVE-2026-120153](https://www.postgresql.org/support/security/CVE-2026-120153)
+  + [CVE-2026-120154](https://www.postgresql.org/support/security/CVE-2026-120154)
+
+**General enhancements**
++ Fixed an issue where a read request on an Aurora read replica could conflict with log replay and cause the replica to stop applying log records.
++ Fixed an issue that could leave stale commit log files, which could later cause unavailability.
++ Updated the following extensions:
+  + orafce to version 4.17.1.
+  + pg\_hint\_plan to version 1.7.2.
++ Updated time zone data files to tzdata release 2026f.
 
 #### Aurora PostgreSQL 17.10.3, October 9, 2026
 <a name="aurorapostgresql-versions-version1710x-17103"></a>
@@ -865,10 +1292,75 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 17.10. For more 
 This release of Aurora PostgreSQL is compatible with PostgreSQL 17.9. For more information about the improvements in PostgreSQL 17.9, see [PostgreSQL release 17.9](https://www.postgresql.org/docs/17/release-17-9.html).
 
 **Topics**
++ [Aurora PostgreSQL 17.9.6, December 23, 2026](#aurorapostgresql-versions-version179x-1796)
 + [Aurora PostgreSQL 17.9.5, October 27, 2026](#aurorapostgresql-versions-version179x-1795)
 + [Aurora PostgreSQL 17.9.3, July 20, 2026](#aurorapostgresql-versions-version179x-1793)
 + [Aurora PostgreSQL 17.9.2, June 1, 2026](#aurorapostgresql-versions-version179x-1792)
 + [Aurora PostgreSQL 17.9, April 6, 2026](#aurorapostgresql-versions-version179x-179)
+
+#### Aurora PostgreSQL 17.9.6, December 23, 2026
+<a name="aurorapostgresql-versions-version179x-1796"></a>
+
+**Critical stability enhancements**
++ Fixed an issue where statement-level AFTER triggers with transition tables fired once per row instead of once per statement during foreign key ON DELETE/UPDATE CASCADE operations, causing duplicate rows to be written to downstream tables.
+
+**High priority enhancements**
++ Backported fixes for the following PostgreSQL community security issues:
+  + [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460)
+  + [CVE-2026-6467](https://www.postgresql.org/support/security/CVE-2026-6467)
+  + [CVE-2026-14661](https://www.postgresql.org/support/security/CVE-2026-14661)
+  + [CVE-2026-16237](https://www.postgresql.org/support/security/CVE-2026-16237)
+  + [CVE-2026-16240](https://www.postgresql.org/support/security/CVE-2026-16240)
+  + [CVE-2026-18447](https://www.postgresql.org/support/security/CVE-2026-18447)
+  + [CVE-2026-19385](https://www.postgresql.org/support/security/CVE-2026-19385)
+  + [CVE-2026-116303](https://www.postgresql.org/support/security/CVE-2026-116303)
+  + [CVE-2026-116304](https://www.postgresql.org/support/security/CVE-2026-116304)
+  + [CVE-2026-116306](https://www.postgresql.org/support/security/CVE-2026-116306)
+  + [CVE-2026-116307](https://www.postgresql.org/support/security/CVE-2026-116307)
+  + [CVE-2026-116308](https://www.postgresql.org/support/security/CVE-2026-116308)
+  + [CVE-2026-116309](https://www.postgresql.org/support/security/CVE-2026-116309)
+  + [CVE-2026-116310](https://www.postgresql.org/support/security/CVE-2026-116310)
+  + [CVE-2026-116311](https://www.postgresql.org/support/security/CVE-2026-116311)
+  + [CVE-2026-116312](https://www.postgresql.org/support/security/CVE-2026-116312)
+  + [CVE-2026-116314](https://www.postgresql.org/support/security/CVE-2026-116314)
+  + [CVE-2026-116315](https://www.postgresql.org/support/security/CVE-2026-116315)
+  + [CVE-2026-116316](https://www.postgresql.org/support/security/CVE-2026-116316)
+  + [CVE-2026-116317](https://www.postgresql.org/support/security/CVE-2026-116317)
+  + [CVE-2026-116319](https://www.postgresql.org/support/security/CVE-2026-116319)
+  + [CVE-2026-116320](https://www.postgresql.org/support/security/CVE-2026-116320)
+  + [CVE-2026-116321](https://www.postgresql.org/support/security/CVE-2026-116321)
+  + [CVE-2026-116323](https://www.postgresql.org/support/security/CVE-2026-116323)
+  + [CVE-2026-116325](https://www.postgresql.org/support/security/CVE-2026-116325)
+  + [CVE-2026-116326](https://www.postgresql.org/support/security/CVE-2026-116326)
+  + [CVE-2026-116327](https://www.postgresql.org/support/security/CVE-2026-116327)
+  + [CVE-2026-116328](https://www.postgresql.org/support/security/CVE-2026-116328)
+  + [CVE-2026-116330](https://www.postgresql.org/support/security/CVE-2026-116330)
+  + [CVE-2026-116331](https://www.postgresql.org/support/security/CVE-2026-116331)
+  + [CVE-2026-116332](https://www.postgresql.org/support/security/CVE-2026-116332)
+  + [CVE-2026-116333](https://www.postgresql.org/support/security/CVE-2026-116333)
+  + [CVE-2026-116335](https://www.postgresql.org/support/security/CVE-2026-116335)
+  + [CVE-2026-116336](https://www.postgresql.org/support/security/CVE-2026-116336)
+  + [CVE-2026-120139](https://www.postgresql.org/support/security/CVE-2026-120139)
+  + [CVE-2026-120141](https://www.postgresql.org/support/security/CVE-2026-120141)
+  + [CVE-2026-120142](https://www.postgresql.org/support/security/CVE-2026-120142)
+  + [CVE-2026-120143](https://www.postgresql.org/support/security/CVE-2026-120143)
+  + [CVE-2026-120145](https://www.postgresql.org/support/security/CVE-2026-120145)
+  + [CVE-2026-120146](https://www.postgresql.org/support/security/CVE-2026-120146)
+  + [CVE-2026-120147](https://www.postgresql.org/support/security/CVE-2026-120147)
+  + [CVE-2026-120148](https://www.postgresql.org/support/security/CVE-2026-120148)
+  + [CVE-2026-120149](https://www.postgresql.org/support/security/CVE-2026-120149)
+  + [CVE-2026-120150](https://www.postgresql.org/support/security/CVE-2026-120150)
+  + [CVE-2026-120151](https://www.postgresql.org/support/security/CVE-2026-120151)
+  + [CVE-2026-120152](https://www.postgresql.org/support/security/CVE-2026-120152)
+  + [CVE-2026-120153](https://www.postgresql.org/support/security/CVE-2026-120153)
+  + [CVE-2026-120154](https://www.postgresql.org/support/security/CVE-2026-120154)
+
+**General enhancements**
++ Fixed an issue that could leave stale commit log files, which could later cause unavailability.
++ Updated the following extensions:
+  + orafce to version 4.17.1.
+  + pg\_hint\_plan to version 1.7.2.
++ Updated time zone data files to tzdata release 2026f.
 
 #### Aurora PostgreSQL 17.9.5, October 27, 2026
 <a name="aurorapostgresql-versions-version179x-1795"></a>
@@ -1000,6 +1492,7 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 17.9. For more i
 This release of Aurora PostgreSQL is compatible with PostgreSQL 17.7. For more information about the improvements in PostgreSQL 17.7, see [PostgreSQL release 17.7](https://www.postgresql.org/docs/17/release-17-7.html).
 
 **Topics**
++ [Aurora PostgreSQL 17.7.7, December 23, 2026](#aurorapostgresql-versions-version177x-1777)
 + [Aurora PostgreSQL 17.7.6, October 30, 2026](#aurorapostgresql-versions-version177x-1776)
 + [Aurora PostgreSQL 17.7.5, July 20, 2026](#aurorapostgresql-versions-version177x-1775)
 + [Aurora PostgreSQL 17.7.4, June 9, 2026](#aurorapostgresql-versions-version177x-1774)
@@ -1007,6 +1500,70 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 17.7. For more i
 + [Aurora PostgreSQL 17.7.2, March 20, 2026](#aurorapostgresql-versions-version177x-1772)
 + [Aurora PostgreSQL 17.7.1, January 16, 2026](#aurorapostgresql-versions-version1771x-1771)
 + [Aurora PostgreSQL 17.7, December, 18, 2025](#aurorapostgresql-versions-version177x-177)
+
+#### Aurora PostgreSQL 17.7.7, December 23, 2026
+<a name="aurorapostgresql-versions-version177x-1777"></a>
+
+**Critical stability enhancements**
++ Fixed an issue where statement-level AFTER triggers with transition tables fired once per row instead of once per statement during foreign key ON DELETE/UPDATE CASCADE operations, causing duplicate rows to be written to downstream tables.
+
+**High priority enhancements**
++ Backported fixes for the following PostgreSQL community security issues:
+  + [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460)
+  + [CVE-2026-6467](https://www.postgresql.org/support/security/CVE-2026-6467)
+  + [CVE-2026-14661](https://www.postgresql.org/support/security/CVE-2026-14661)
+  + [CVE-2026-16237](https://www.postgresql.org/support/security/CVE-2026-16237)
+  + [CVE-2026-16240](https://www.postgresql.org/support/security/CVE-2026-16240)
+  + [CVE-2026-18447](https://www.postgresql.org/support/security/CVE-2026-18447)
+  + [CVE-2026-19385](https://www.postgresql.org/support/security/CVE-2026-19385)
+  + [CVE-2026-116303](https://www.postgresql.org/support/security/CVE-2026-116303)
+  + [CVE-2026-116304](https://www.postgresql.org/support/security/CVE-2026-116304)
+  + [CVE-2026-116306](https://www.postgresql.org/support/security/CVE-2026-116306)
+  + [CVE-2026-116307](https://www.postgresql.org/support/security/CVE-2026-116307)
+  + [CVE-2026-116308](https://www.postgresql.org/support/security/CVE-2026-116308)
+  + [CVE-2026-116309](https://www.postgresql.org/support/security/CVE-2026-116309)
+  + [CVE-2026-116310](https://www.postgresql.org/support/security/CVE-2026-116310)
+  + [CVE-2026-116311](https://www.postgresql.org/support/security/CVE-2026-116311)
+  + [CVE-2026-116312](https://www.postgresql.org/support/security/CVE-2026-116312)
+  + [CVE-2026-116314](https://www.postgresql.org/support/security/CVE-2026-116314)
+  + [CVE-2026-116315](https://www.postgresql.org/support/security/CVE-2026-116315)
+  + [CVE-2026-116316](https://www.postgresql.org/support/security/CVE-2026-116316)
+  + [CVE-2026-116317](https://www.postgresql.org/support/security/CVE-2026-116317)
+  + [CVE-2026-116319](https://www.postgresql.org/support/security/CVE-2026-116319)
+  + [CVE-2026-116320](https://www.postgresql.org/support/security/CVE-2026-116320)
+  + [CVE-2026-116321](https://www.postgresql.org/support/security/CVE-2026-116321)
+  + [CVE-2026-116323](https://www.postgresql.org/support/security/CVE-2026-116323)
+  + [CVE-2026-116325](https://www.postgresql.org/support/security/CVE-2026-116325)
+  + [CVE-2026-116326](https://www.postgresql.org/support/security/CVE-2026-116326)
+  + [CVE-2026-116327](https://www.postgresql.org/support/security/CVE-2026-116327)
+  + [CVE-2026-116328](https://www.postgresql.org/support/security/CVE-2026-116328)
+  + [CVE-2026-116330](https://www.postgresql.org/support/security/CVE-2026-116330)
+  + [CVE-2026-116331](https://www.postgresql.org/support/security/CVE-2026-116331)
+  + [CVE-2026-116332](https://www.postgresql.org/support/security/CVE-2026-116332)
+  + [CVE-2026-116333](https://www.postgresql.org/support/security/CVE-2026-116333)
+  + [CVE-2026-116335](https://www.postgresql.org/support/security/CVE-2026-116335)
+  + [CVE-2026-116336](https://www.postgresql.org/support/security/CVE-2026-116336)
+  + [CVE-2026-120139](https://www.postgresql.org/support/security/CVE-2026-120139)
+  + [CVE-2026-120141](https://www.postgresql.org/support/security/CVE-2026-120141)
+  + [CVE-2026-120142](https://www.postgresql.org/support/security/CVE-2026-120142)
+  + [CVE-2026-120143](https://www.postgresql.org/support/security/CVE-2026-120143)
+  + [CVE-2026-120145](https://www.postgresql.org/support/security/CVE-2026-120145)
+  + [CVE-2026-120146](https://www.postgresql.org/support/security/CVE-2026-120146)
+  + [CVE-2026-120147](https://www.postgresql.org/support/security/CVE-2026-120147)
+  + [CVE-2026-120148](https://www.postgresql.org/support/security/CVE-2026-120148)
+  + [CVE-2026-120149](https://www.postgresql.org/support/security/CVE-2026-120149)
+  + [CVE-2026-120150](https://www.postgresql.org/support/security/CVE-2026-120150)
+  + [CVE-2026-120151](https://www.postgresql.org/support/security/CVE-2026-120151)
+  + [CVE-2026-120152](https://www.postgresql.org/support/security/CVE-2026-120152)
+  + [CVE-2026-120153](https://www.postgresql.org/support/security/CVE-2026-120153)
+  + [CVE-2026-120154](https://www.postgresql.org/support/security/CVE-2026-120154)
+
+**General enhancements**
++ Fixed an issue that could leave stale commit log files, which could later cause unavailability.
++ Updated the following extensions:
+  + orafce to version 4.17.1.
+  + pg\_hint\_plan to version 1.7.2.
++ Updated time zone data files to tzdata release 2026f.
 
 #### Aurora PostgreSQL 17.7.6, October 30, 2026
 <a name="aurorapostgresql-versions-version177x-1776"></a>
@@ -1850,9 +2407,6 @@ For information about supported extensions versions for each Aurora PostgreSQL v
 
 To upgrade your Aurora PostgreSQL DB cluster including upgrading your extensions, see [Upgrading PostgreSQL extensions](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_UpgradeDBInstance.PostgreSQL.html#USER_UpgradeDBInstance.Upgrading.ExtensionUpgrades).
 
-**Unsupported Features**
-+ Aurora PostgreSQL 16 versions doesn't currently support logical decoding on Aurora Read Replicas.
-
 **Differences between PostgreSQL 16 and Aurora PostgreSQL 16**
 
 In Aurora PostgreSQL 16 versions, the newly introduced `pg_stat_io` view has two additional I/O contexts:
@@ -1869,6 +2423,7 @@ The following backend types and I/O contexts are not applicable to Aurora read r
 In addition, Aurora PostgreSQL doesn't support writebacks and sync operations since data is persisted to Aurora storage.
 
 **Topics**
++ [PostgreSQL 16.16](#aurorapostgresql-versions-version1616x)
 + [PostgreSQL 16.15](#aurorapostgresql-versions-version1615x)
 + [PostgreSQL 16.14](#aurorapostgresql-versions-version1614x)
 + [PostgreSQL 16.13](#aurorapostgresql-versions-version1613x)
@@ -1881,6 +2436,105 @@ In addition, Aurora PostgreSQL doesn't support writebacks and sync operations si
 + [PostgreSQL 16.3 (Deprecated)](#aurorapostgresql-versions-version163x)
 + [PostgreSQL 16.2 (Deprecated)](#AuroraPostgreSQL.Updates.20180305.162X)
 + [PostgreSQL 16.1 (Deprecated)](#AuroraPostgreSQL.Updates.20180305.161X)
+
+### PostgreSQL 16.16
+<a name="aurorapostgresql-versions-version1616x"></a>
+
+This release of Aurora PostgreSQL is compatible with PostgreSQL 16.16. For more information about the improvements in PostgreSQL 16.16, see [PostgreSQL release 16.16](https://www.postgresql.org/docs/16/release-16-16.html).
+
+**Topics**
++ [Aurora PostgreSQL 16.16, December 23, 2026](#aurorapostgresql-versions-version1616x-16160)
+
+#### Aurora PostgreSQL 16.16, December 23, 2026
+<a name="aurorapostgresql-versions-version1616x-16160"></a>
+
+**New features**
++ Reduced minor version and patch upgrade downtime with new backend transfer mechanism that skips temporary objects serialization.
++ Introduced a new parameter `rds.aurora_connection_max_memory_limit`. When it is set, the transaction of a connection that exceeds this memory limit is cancelled.
++ Introduced a new parameter `rds.aurora_connection_max_cpu_limit`. When it is set to a percentage of one CPU core, the transaction of a connection that exceeds this CPU limit is cancelled.
++ Introduced a new parameter `rds.enable_availability_protection`. When it is set to true (default: true), Aurora PostgreSQL reduces load on a DB instance that cannot complete writes to storage, so that it can recover without a failover.
++ Availability protection is supported on Aurora Serverless v2 instances that have scaled to their maximum Aurora capacity unit (ACU) setting.
++ For more information, see [Improved resource management in Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.BestPractices.resource.management.html) in the *Amazon Aurora User Guide*.
+
+**High priority enhancements**
++ Fixed a race condition in the Aurora Storage Daemon that could cause longer downtime during a database restart.
++ Fixed an issue in the pg\_columnmask extension where a pg\_cron job could return unmasked values from columns protected by a masking policy. Masking policies now apply to queries run by pg\_cron jobs in the same way they apply to queries in a client session.
++ Fixed an issue in the pg\_columnmask extension where a role subject to a masking policy could read unmasked sample values of masked columns through the pg\_stats view. pg\_stats no longer returns statistics for a table with a masking policy unless the role is the table owner or a member of the owner role, a superuser, or a member of rds\_superuser. This is the same way pg\_stats already treats tables with row-level security enabled.
++ Back-ported fixes for the following PostgreSQL community security issues:
+  + [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460)
+  + [CVE-2026-6467](https://www.postgresql.org/support/security/CVE-2026-6467)
+  + [CVE-2026-14661](https://www.postgresql.org/support/security/CVE-2026-14661)
+  + [CVE-2026-16237](https://www.postgresql.org/support/security/CVE-2026-16237)
+  + [CVE-2026-16240](https://www.postgresql.org/support/security/CVE-2026-16240)
+  + [CVE-2026-18447](https://www.postgresql.org/support/security/CVE-2026-18447)
+  + [CVE-2026-116303](https://www.postgresql.org/support/security/CVE-2026-116303)
+  + [CVE-2026-116304](https://www.postgresql.org/support/security/CVE-2026-116304)
+  + [CVE-2026-116306](https://www.postgresql.org/support/security/CVE-2026-116306)
+  + [CVE-2026-116307](https://www.postgresql.org/support/security/CVE-2026-116307)
+  + [CVE-2026-116308](https://www.postgresql.org/support/security/CVE-2026-116308)
+  + [CVE-2026-116309](https://www.postgresql.org/support/security/CVE-2026-116309)
+  + [CVE-2026-116311](https://www.postgresql.org/support/security/CVE-2026-116311)
+  + [CVE-2026-116312](https://www.postgresql.org/support/security/CVE-2026-116312)
+  + [CVE-2026-116314](https://www.postgresql.org/support/security/CVE-2026-116314)
+  + [CVE-2026-116315](https://www.postgresql.org/support/security/CVE-2026-116315)
+  + [CVE-2026-116316](https://www.postgresql.org/support/security/CVE-2026-116316)
+  + [CVE-2026-116317](https://www.postgresql.org/support/security/CVE-2026-116317)
+  + [CVE-2026-116319](https://www.postgresql.org/support/security/CVE-2026-116319)
+  + [CVE-2026-116320](https://www.postgresql.org/support/security/CVE-2026-116320)
+  + [CVE-2026-116321](https://www.postgresql.org/support/security/CVE-2026-116321)
+  + [CVE-2026-116323](https://www.postgresql.org/support/security/CVE-2026-116323)
+  + [CVE-2026-116326](https://www.postgresql.org/support/security/CVE-2026-116326)
+  + [CVE-2026-116327](https://www.postgresql.org/support/security/CVE-2026-116327)
+  + [CVE-2026-116328](https://www.postgresql.org/support/security/CVE-2026-116328)
+  + [CVE-2026-116330](https://www.postgresql.org/support/security/CVE-2026-116330)
+  + [CVE-2026-116331](https://www.postgresql.org/support/security/CVE-2026-116331)
+  + [CVE-2026-116332](https://www.postgresql.org/support/security/CVE-2026-116332)
+  + [CVE-2026-116335](https://www.postgresql.org/support/security/CVE-2026-116335)
+  + [CVE-2026-116336](https://www.postgresql.org/support/security/CVE-2026-116336)
+  + [CVE-2026-120139](https://www.postgresql.org/support/security/CVE-2026-120139)
+  + [CVE-2026-120141](https://www.postgresql.org/support/security/CVE-2026-120141)
+  + [CVE-2026-120143](https://www.postgresql.org/support/security/CVE-2026-120143)
+  + [CVE-2026-120145](https://www.postgresql.org/support/security/CVE-2026-120145)
+  + [CVE-2026-120146](https://www.postgresql.org/support/security/CVE-2026-120146)
+  + [CVE-2026-120147](https://www.postgresql.org/support/security/CVE-2026-120147)
+  + [CVE-2026-120148](https://www.postgresql.org/support/security/CVE-2026-120148)
+  + [CVE-2026-120149](https://www.postgresql.org/support/security/CVE-2026-120149)
+  + [CVE-2026-120150](https://www.postgresql.org/support/security/CVE-2026-120150)
+  + [CVE-2026-120151](https://www.postgresql.org/support/security/CVE-2026-120151)
+  + [CVE-2026-120152](https://www.postgresql.org/support/security/CVE-2026-120152)
+  + [CVE-2026-120153](https://www.postgresql.org/support/security/CVE-2026-120153)
+  + [CVE-2026-120154](https://www.postgresql.org/support/security/CVE-2026-120154)
+
+**General enhancements**
++ Fixed an issue that could cause increased latency during Aurora storage maintenance activities.
++ Fixed an issue with a write optimization that could cause increased replication latency.
++ Fixed an issue where the `numbackends` column returned by `aurora_stat_database()` reported fewer connections than were open on the database. After the upgrade, `numbackends` matches `pg_stat_database`. If you monitor or alarm on this value, it may increase after the upgrade because it now reports the actual number of connections.
++ Fixed an issue with internal read replica status monitoring that can cause writer to restart.
++ Fixed an issue where change data capture (CDC) volume storage was not reclaimed after enhanced logical replication was disabled.
++ Fixed an issue where a read request on an Aurora read replica could conflict with log replay and cause the replica to stop applying log records.
++ Fixed an issue where operations applied by logical replication subscriptions were not reflected in recovery point objective (RPO) lag.
++ Fixed an issue that can cause an automatic failover in a cluster containing an Aurora replica.
++ Fixed an issue that can cause the restart of an Aurora Replica after replicating a vacuum operation.
++ Fixed an issue causing Aurora Optimized Reads replicas to restart during recovery.
++ Fixed a rare race condition that could cause Aurora Serverless v2 to crash during a shrink operation.
++ Fixed a rare race condition that could cause the database to restart when a query referencing a function was run at the same time that the function was being dropped.
++ Fixed an issue in the Aurora Storage Daemon that in rare cases could impact availability.
++ Fixed an issue that could cause a database instance to restart due to a race condition in read queries.
++ Fixed an issue that could cause a major version upgrade to fail during the database restore step.
++ Fixed a rare race condition that could prevent an Aurora Serverless reader in an Aurora Global Database secondary cluster from completing scaling operations.
++ Fixed a memory management issue in WAL replay process that occurs when Shared Plan Cache is enabled in the reader.
++ Fixed an issue that can cause minor or patch upgrade failure in shared memory allocation.
++ Fixed an issue that prepared statement restoration in minor or patch upgrade can leave orphaned open transaction.
++ Fixed an issue in the pglogical extension that could, in rare circumstances, cause a brief period of unavailability.
++ Fixed an issue in reporting AuroraGlobalDBProgressLag metric.
++ Updated time zone data files to tzdata release 2026f.
++ Updated the following extensions:
+  + pgvector to version 0.8.6.
+  + pg\_partman to version 5.5.0.
+  + hll to version 2.21.
+  + ip4r to version 2.4.3.
+  + orafce to version 4.17.1.
+  + pg\_hint\_plan to version 1.6.3.
 
 ### PostgreSQL 16.15
 <a name="aurorapostgresql-versions-version1615x"></a>
@@ -2013,10 +2667,72 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 16.15. For more 
 This release of Aurora PostgreSQL is compatible with PostgreSQL 16.14. For more information about the improvements in PostgreSQL 16.14, see [PostgreSQL release 16.14](https://www.postgresql.org/docs/16/release-16-14.html).
 
 **Topics**
++ [Aurora PostgreSQL 16.14.4, December 21, 2026](#aurorapostgresql-versions-version1614x-16144)
 + [Aurora PostgreSQL 16.14.3, October 9, 2026](#aurorapostgresql-versions-version1614x-16143)
 + [Aurora PostgreSQL 16.14.2, September 14, 2026](#aurorapostgresql-versions-version1614x-16142)
 + [Aurora PostgreSQL 16.14.1, August 21, 2026](#aurorapostgresql-versions-version16141x-16141)
 + [Aurora PostgreSQL 16.14, August 21, 2026](#aurorapostgresql-versions-version1614x-1614)
+
+#### Aurora PostgreSQL 16.14.4, December 21, 2026
+<a name="aurorapostgresql-versions-version1614x-16144"></a>
+
+**Critical stability enhancements**
++ Fixed an issue where statement-level AFTER triggers with transition tables fired once per row instead of once per statement during foreign key ON DELETE/UPDATE CASCADE operations, causing duplicate rows to be written to downstream tables.
+
+**High priority enhancements**
++ Backported fixes for the following PostgreSQL community security issues:
+  + [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460)
+  + [CVE-2026-6467](https://www.postgresql.org/support/security/CVE-2026-6467)
+  + [CVE-2026-14661](https://www.postgresql.org/support/security/CVE-2026-14661)
+  + [CVE-2026-16237](https://www.postgresql.org/support/security/CVE-2026-16237)
+  + [CVE-2026-16240](https://www.postgresql.org/support/security/CVE-2026-16240)
+  + [CVE-2026-18447](https://www.postgresql.org/support/security/CVE-2026-18447)
+  + [CVE-2026-19385](https://www.postgresql.org/support/security/CVE-2026-19385)
+  + [CVE-2026-116303](https://www.postgresql.org/support/security/CVE-2026-116303)
+  + [CVE-2026-116304](https://www.postgresql.org/support/security/CVE-2026-116304)
+  + [CVE-2026-116306](https://www.postgresql.org/support/security/CVE-2026-116306)
+  + [CVE-2026-116307](https://www.postgresql.org/support/security/CVE-2026-116307)
+  + [CVE-2026-116308](https://www.postgresql.org/support/security/CVE-2026-116308)
+  + [CVE-2026-116309](https://www.postgresql.org/support/security/CVE-2026-116309)
+  + [CVE-2026-116311](https://www.postgresql.org/support/security/CVE-2026-116311)
+  + [CVE-2026-116312](https://www.postgresql.org/support/security/CVE-2026-116312)
+  + [CVE-2026-116314](https://www.postgresql.org/support/security/CVE-2026-116314)
+  + [CVE-2026-116315](https://www.postgresql.org/support/security/CVE-2026-116315)
+  + [CVE-2026-116316](https://www.postgresql.org/support/security/CVE-2026-116316)
+  + [CVE-2026-116317](https://www.postgresql.org/support/security/CVE-2026-116317)
+  + [CVE-2026-116319](https://www.postgresql.org/support/security/CVE-2026-116319)
+  + [CVE-2026-116320](https://www.postgresql.org/support/security/CVE-2026-116320)
+  + [CVE-2026-116321](https://www.postgresql.org/support/security/CVE-2026-116321)
+  + [CVE-2026-116323](https://www.postgresql.org/support/security/CVE-2026-116323)
+  + [CVE-2026-116326](https://www.postgresql.org/support/security/CVE-2026-116326)
+  + [CVE-2026-116327](https://www.postgresql.org/support/security/CVE-2026-116327)
+  + [CVE-2026-116328](https://www.postgresql.org/support/security/CVE-2026-116328)
+  + [CVE-2026-116330](https://www.postgresql.org/support/security/CVE-2026-116330)
+  + [CVE-2026-116331](https://www.postgresql.org/support/security/CVE-2026-116331)
+  + [CVE-2026-116332](https://www.postgresql.org/support/security/CVE-2026-116332)
+  + [CVE-2026-116335](https://www.postgresql.org/support/security/CVE-2026-116335)
+  + [CVE-2026-116336](https://www.postgresql.org/support/security/CVE-2026-116336)
+  + [CVE-2026-120139](https://www.postgresql.org/support/security/CVE-2026-120139)
+  + [CVE-2026-120141](https://www.postgresql.org/support/security/CVE-2026-120141)
+  + [CVE-2026-120143](https://www.postgresql.org/support/security/CVE-2026-120143)
+  + [CVE-2026-120145](https://www.postgresql.org/support/security/CVE-2026-120145)
+  + [CVE-2026-120146](https://www.postgresql.org/support/security/CVE-2026-120146)
+  + [CVE-2026-120147](https://www.postgresql.org/support/security/CVE-2026-120147)
+  + [CVE-2026-120148](https://www.postgresql.org/support/security/CVE-2026-120148)
+  + [CVE-2026-120149](https://www.postgresql.org/support/security/CVE-2026-120149)
+  + [CVE-2026-120150](https://www.postgresql.org/support/security/CVE-2026-120150)
+  + [CVE-2026-120151](https://www.postgresql.org/support/security/CVE-2026-120151)
+  + [CVE-2026-120152](https://www.postgresql.org/support/security/CVE-2026-120152)
+  + [CVE-2026-120153](https://www.postgresql.org/support/security/CVE-2026-120153)
+  + [CVE-2026-120154](https://www.postgresql.org/support/security/CVE-2026-120154)
+
+**General enhancements**
++ Fixed an issue where a read request on an Aurora read replica could conflict with log replay and cause the replica to stop applying log records.
++ Fixed an issue that could leave stale commit log files, which could later cause unavailability.
++ Updated the following extensions:
+  + orafce to version 4.17.1.
+  + pg\_hint\_plan to version 1.6.3.
++ Updated time zone data files to tzdata release 2026f.
 
 #### Aurora PostgreSQL 16.14.3, October 9, 2026
 <a name="aurorapostgresql-versions-version1614x-16143"></a>
@@ -2124,10 +2840,71 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 16.14. For more 
 This release of Aurora PostgreSQL is compatible with PostgreSQL 16.13. For more information about the improvements in PostgreSQL 16.13, see [PostgreSQL release 16.13](https://www.postgresql.org/docs/16/release-16-13.html).
 
 **Topics**
++ [Aurora PostgreSQL 16.13.6, December 23, 2026](#aurorapostgresql-versions-version1613x-16136)
 + [Aurora PostgreSQL 16.13.5, October 27, 2026](#aurorapostgresql-versions-version1613x-16135)
 + [Aurora PostgreSQL 16.13.3, July 20, 2026](#aurorapostgresql-versions-version1613x-16133)
 + [Aurora PostgreSQL 16.13.2, June 1, 2026](#aurorapostgresql-versions-version1613x-16132)
 + [Aurora PostgreSQL 16.13, April 6, 2026](#aurorapostgresql-versions-version1613x-1613)
+
+#### Aurora PostgreSQL 16.13.6, December 23, 2026
+<a name="aurorapostgresql-versions-version1613x-16136"></a>
+
+**Critical stability enhancements**
++ Fixed an issue where statement-level AFTER triggers with transition tables fired once per row instead of once per statement during foreign key ON DELETE/UPDATE CASCADE operations, causing duplicate rows to be written to downstream tables.
+
+**High priority enhancements**
++ Backported fixes for the following PostgreSQL community security issues:
+  + [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460)
+  + [CVE-2026-6467](https://www.postgresql.org/support/security/CVE-2026-6467)
+  + [CVE-2026-14661](https://www.postgresql.org/support/security/CVE-2026-14661)
+  + [CVE-2026-16237](https://www.postgresql.org/support/security/CVE-2026-16237)
+  + [CVE-2026-16240](https://www.postgresql.org/support/security/CVE-2026-16240)
+  + [CVE-2026-18447](https://www.postgresql.org/support/security/CVE-2026-18447)
+  + [CVE-2026-19385](https://www.postgresql.org/support/security/CVE-2026-19385)
+  + [CVE-2026-116303](https://www.postgresql.org/support/security/CVE-2026-116303)
+  + [CVE-2026-116304](https://www.postgresql.org/support/security/CVE-2026-116304)
+  + [CVE-2026-116306](https://www.postgresql.org/support/security/CVE-2026-116306)
+  + [CVE-2026-116307](https://www.postgresql.org/support/security/CVE-2026-116307)
+  + [CVE-2026-116308](https://www.postgresql.org/support/security/CVE-2026-116308)
+  + [CVE-2026-116309](https://www.postgresql.org/support/security/CVE-2026-116309)
+  + [CVE-2026-116311](https://www.postgresql.org/support/security/CVE-2026-116311)
+  + [CVE-2026-116312](https://www.postgresql.org/support/security/CVE-2026-116312)
+  + [CVE-2026-116314](https://www.postgresql.org/support/security/CVE-2026-116314)
+  + [CVE-2026-116315](https://www.postgresql.org/support/security/CVE-2026-116315)
+  + [CVE-2026-116316](https://www.postgresql.org/support/security/CVE-2026-116316)
+  + [CVE-2026-116317](https://www.postgresql.org/support/security/CVE-2026-116317)
+  + [CVE-2026-116319](https://www.postgresql.org/support/security/CVE-2026-116319)
+  + [CVE-2026-116320](https://www.postgresql.org/support/security/CVE-2026-116320)
+  + [CVE-2026-116321](https://www.postgresql.org/support/security/CVE-2026-116321)
+  + [CVE-2026-116323](https://www.postgresql.org/support/security/CVE-2026-116323)
+  + [CVE-2026-116326](https://www.postgresql.org/support/security/CVE-2026-116326)
+  + [CVE-2026-116327](https://www.postgresql.org/support/security/CVE-2026-116327)
+  + [CVE-2026-116328](https://www.postgresql.org/support/security/CVE-2026-116328)
+  + [CVE-2026-116330](https://www.postgresql.org/support/security/CVE-2026-116330)
+  + [CVE-2026-116331](https://www.postgresql.org/support/security/CVE-2026-116331)
+  + [CVE-2026-116332](https://www.postgresql.org/support/security/CVE-2026-116332)
+  + [CVE-2026-116335](https://www.postgresql.org/support/security/CVE-2026-116335)
+  + [CVE-2026-116336](https://www.postgresql.org/support/security/CVE-2026-116336)
+  + [CVE-2026-120139](https://www.postgresql.org/support/security/CVE-2026-120139)
+  + [CVE-2026-120141](https://www.postgresql.org/support/security/CVE-2026-120141)
+  + [CVE-2026-120143](https://www.postgresql.org/support/security/CVE-2026-120143)
+  + [CVE-2026-120145](https://www.postgresql.org/support/security/CVE-2026-120145)
+  + [CVE-2026-120146](https://www.postgresql.org/support/security/CVE-2026-120146)
+  + [CVE-2026-120147](https://www.postgresql.org/support/security/CVE-2026-120147)
+  + [CVE-2026-120148](https://www.postgresql.org/support/security/CVE-2026-120148)
+  + [CVE-2026-120149](https://www.postgresql.org/support/security/CVE-2026-120149)
+  + [CVE-2026-120150](https://www.postgresql.org/support/security/CVE-2026-120150)
+  + [CVE-2026-120151](https://www.postgresql.org/support/security/CVE-2026-120151)
+  + [CVE-2026-120152](https://www.postgresql.org/support/security/CVE-2026-120152)
+  + [CVE-2026-120153](https://www.postgresql.org/support/security/CVE-2026-120153)
+  + [CVE-2026-120154](https://www.postgresql.org/support/security/CVE-2026-120154)
+
+**General enhancements**
++ Fixed an issue that could leave stale commit log files, which could later cause unavailability.
++ Updated the following extensions:
+  + orafce to version 4.17.1.
+  + pg\_hint\_plan to version 1.6.3.
++ Updated time zone data files to tzdata release 2026f.
 
 #### Aurora PostgreSQL 16.13.5, October 27, 2026
 <a name="aurorapostgresql-versions-version1613x-16135"></a>
@@ -2258,6 +3035,7 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 16.13. For more 
 This release of Aurora PostgreSQL is compatible with PostgreSQL 16.11. For more information about the improvements in PostgreSQL 16.11, see [PostgreSQL release 16.11](https://www.postgresql.org/docs/16/release-16-11.html).
 
 **Topics**
++ [Aurora PostgreSQL 16.11.7, December 23, 2026](#aurorapostgresql-versions-version1611x-16117)
 + [Aurora PostgreSQL 16.11.6, October 30, 2026](#aurorapostgresql-versions-version1611x-16116)
 + [Aurora PostgreSQL 16.11.5, July 20, 2026](#aurorapostgresql-versions-version1611x-16115)
 + [Aurora PostgreSQL 16.11.4, June 9, 2026](#aurorapostgresql-versions-version1611x-16114)
@@ -2265,6 +3043,66 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 16.11. For more 
 + [Aurora PostgreSQL 16.11.2, March 20, 2026](#aurorapostgresql-versions-version1611x-16112)
 + [Aurora PostgreSQL 16.11.1, January 16, 2026](#aurorapostgresql-versions-version16111x-16111)
 + [Aurora PostgreSQL 16.11, December, 18, 2025](#aurorapostgresql-versions-version1611x-1611)
+
+#### Aurora PostgreSQL 16.11.7, December 23, 2026
+<a name="aurorapostgresql-versions-version1611x-16117"></a>
+
+**Critical stability enhancements**
++ Fixed an issue where statement-level AFTER triggers with transition tables fired once per row instead of once per statement during foreign key ON DELETE/UPDATE CASCADE operations, causing duplicate rows to be written to downstream tables.
+
+**High priority enhancements**
++ Backported fixes for the following PostgreSQL community security issues:
+  + [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460)
+  + [CVE-2026-6467](https://www.postgresql.org/support/security/CVE-2026-6467)
+  + [CVE-2026-14661](https://www.postgresql.org/support/security/CVE-2026-14661)
+  + [CVE-2026-16237](https://www.postgresql.org/support/security/CVE-2026-16237)
+  + [CVE-2026-16240](https://www.postgresql.org/support/security/CVE-2026-16240)
+  + [CVE-2026-18447](https://www.postgresql.org/support/security/CVE-2026-18447)
+  + [CVE-2026-19385](https://www.postgresql.org/support/security/CVE-2026-19385)
+  + [CVE-2026-116303](https://www.postgresql.org/support/security/CVE-2026-116303)
+  + [CVE-2026-116304](https://www.postgresql.org/support/security/CVE-2026-116304)
+  + [CVE-2026-116306](https://www.postgresql.org/support/security/CVE-2026-116306)
+  + [CVE-2026-116307](https://www.postgresql.org/support/security/CVE-2026-116307)
+  + [CVE-2026-116308](https://www.postgresql.org/support/security/CVE-2026-116308)
+  + [CVE-2026-116309](https://www.postgresql.org/support/security/CVE-2026-116309)
+  + [CVE-2026-116311](https://www.postgresql.org/support/security/CVE-2026-116311)
+  + [CVE-2026-116312](https://www.postgresql.org/support/security/CVE-2026-116312)
+  + [CVE-2026-116314](https://www.postgresql.org/support/security/CVE-2026-116314)
+  + [CVE-2026-116315](https://www.postgresql.org/support/security/CVE-2026-116315)
+  + [CVE-2026-116316](https://www.postgresql.org/support/security/CVE-2026-116316)
+  + [CVE-2026-116317](https://www.postgresql.org/support/security/CVE-2026-116317)
+  + [CVE-2026-116319](https://www.postgresql.org/support/security/CVE-2026-116319)
+  + [CVE-2026-116320](https://www.postgresql.org/support/security/CVE-2026-116320)
+  + [CVE-2026-116321](https://www.postgresql.org/support/security/CVE-2026-116321)
+  + [CVE-2026-116323](https://www.postgresql.org/support/security/CVE-2026-116323)
+  + [CVE-2026-116326](https://www.postgresql.org/support/security/CVE-2026-116326)
+  + [CVE-2026-116327](https://www.postgresql.org/support/security/CVE-2026-116327)
+  + [CVE-2026-116328](https://www.postgresql.org/support/security/CVE-2026-116328)
+  + [CVE-2026-116330](https://www.postgresql.org/support/security/CVE-2026-116330)
+  + [CVE-2026-116331](https://www.postgresql.org/support/security/CVE-2026-116331)
+  + [CVE-2026-116332](https://www.postgresql.org/support/security/CVE-2026-116332)
+  + [CVE-2026-116335](https://www.postgresql.org/support/security/CVE-2026-116335)
+  + [CVE-2026-116336](https://www.postgresql.org/support/security/CVE-2026-116336)
+  + [CVE-2026-120139](https://www.postgresql.org/support/security/CVE-2026-120139)
+  + [CVE-2026-120141](https://www.postgresql.org/support/security/CVE-2026-120141)
+  + [CVE-2026-120143](https://www.postgresql.org/support/security/CVE-2026-120143)
+  + [CVE-2026-120145](https://www.postgresql.org/support/security/CVE-2026-120145)
+  + [CVE-2026-120146](https://www.postgresql.org/support/security/CVE-2026-120146)
+  + [CVE-2026-120147](https://www.postgresql.org/support/security/CVE-2026-120147)
+  + [CVE-2026-120148](https://www.postgresql.org/support/security/CVE-2026-120148)
+  + [CVE-2026-120149](https://www.postgresql.org/support/security/CVE-2026-120149)
+  + [CVE-2026-120150](https://www.postgresql.org/support/security/CVE-2026-120150)
+  + [CVE-2026-120151](https://www.postgresql.org/support/security/CVE-2026-120151)
+  + [CVE-2026-120152](https://www.postgresql.org/support/security/CVE-2026-120152)
+  + [CVE-2026-120153](https://www.postgresql.org/support/security/CVE-2026-120153)
+  + [CVE-2026-120154](https://www.postgresql.org/support/security/CVE-2026-120154)
+
+**General enhancements**
++ Fixed an issue that could leave stale commit log files, which could later cause unavailability.
++ Updated the following extensions:
+  + orafce to version 4.17.1.
+  + pg\_hint\_plan to version 1.6.3.
++ Updated time zone data files to tzdata release 2026f.
 
 #### Aurora PostgreSQL 16.11.6, October 30, 2026
 <a name="aurorapostgresql-versions-version1611x-16116"></a>
@@ -3753,6 +4591,7 @@ For information about extensions and modules, see [Extensions supported for Auro
 <a name="aurorapostgresql-versions-version15"></a>
 
 **Topics**
++ [PostgreSQL 15.20](#aurorapostgresql-versions-version1520x)
 + [PostgreSQL 15.19](#aurorapostgresql-versions-version1519x)
 + [PostgreSQL 15.18](#aurorapostgresql-versions-version1518x)
 + [PostgreSQL 15.17](#aurorapostgresql-versions-version1517x)
@@ -3768,6 +4607,102 @@ For information about extensions and modules, see [Extensions supported for Auro
 + [PostgreSQL 15.4 (Deprecated)](#AuroraPostgreSQL.Updates.20180305.154X)
 + [PostgreSQL 15.3 (Deprecated)](#AuroraPostgreSQL.Updates.20180305.153X)
 + [PostgreSQL 15.2 (Deprecated)](#AuroraPostgreSQL.Updates.20180305.152X)
+
+### PostgreSQL 15.20
+<a name="aurorapostgresql-versions-version1520x"></a>
+
+This release of Aurora PostgreSQL is compatible with PostgreSQL 15.20. For more information about the improvements in PostgreSQL 15.20, see [PostgreSQL release 15.20](https://www.postgresql.org/docs/15/release-15-20.html).
+
+**Topics**
++ [Aurora PostgreSQL 15.20, December 23, 2026](#aurorapostgresql-versions-version1520x-1520)
+
+#### Aurora PostgreSQL 15.20, December 23, 2026
+<a name="aurorapostgresql-versions-version1520x-1520"></a>
+
+**New features**
++ Reduced minor version and patch upgrade downtime with new backend transfer mechanism that skips temporary objects serialization.
++ Introduced a new parameter `rds.aurora_connection_max_memory_limit`. When it is set, the transaction of a connection that exceeds this memory limit is cancelled.
++ Introduced a new parameter `rds.aurora_connection_max_cpu_limit`. When it is set to a percentage of one CPU core, the transaction of a connection that exceeds this CPU limit is cancelled.
++ Introduced a new parameter `rds.enable_availability_protection`. When it is set to true (default: true), Aurora PostgreSQL reduces load on a DB instance that cannot complete writes to storage, so that it can recover without a failover.
++ Availability protection is supported on Aurora Serverless v2 instances that have scaled to their maximum Aurora capacity unit (ACU) setting.
++ For more information, see [Improved resource management in Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.BestPractices.resource.management.html) in the *Amazon Aurora User Guide*.
+
+**High priority enhancements**
++ Fixed a race condition in the Aurora Storage Daemon that could cause longer downtime during a database restart.
++ Fixed an issue in the pg\_columnmask extension where a pg\_cron job could return unmasked values from columns protected by a masking policy. Masking policies now apply to queries run by pg\_cron jobs in the same way they apply to queries in a client session.
++ Fixed an issue in the pg\_columnmask extension where a role subject to a masking policy could read unmasked sample values of masked columns through the pg\_stats view. pg\_stats no longer returns statistics for a table with a masking policy unless the role is the table owner or a member of the owner role, a superuser, or a member of rds\_superuser. This is the same way pg\_stats already treats tables with row-level security enabled.
++ Back-ported fixes for the following PostgreSQL community security issues:
+  + [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460)
+  + [CVE-2026-6467](https://www.postgresql.org/support/security/CVE-2026-6467)
+  + [CVE-2026-14661](https://www.postgresql.org/support/security/CVE-2026-14661)
+  + [CVE-2026-16237](https://www.postgresql.org/support/security/CVE-2026-16237)
+  + [CVE-2026-16240](https://www.postgresql.org/support/security/CVE-2026-16240)
+  + [CVE-2026-18447](https://www.postgresql.org/support/security/CVE-2026-18447)
+  + [CVE-2026-116303](https://www.postgresql.org/support/security/CVE-2026-116303)
+  + [CVE-2026-116304](https://www.postgresql.org/support/security/CVE-2026-116304)
+  + [CVE-2026-116306](https://www.postgresql.org/support/security/CVE-2026-116306)
+  + [CVE-2026-116307](https://www.postgresql.org/support/security/CVE-2026-116307)
+  + [CVE-2026-116308](https://www.postgresql.org/support/security/CVE-2026-116308)
+  + [CVE-2026-116309](https://www.postgresql.org/support/security/CVE-2026-116309)
+  + [CVE-2026-116311](https://www.postgresql.org/support/security/CVE-2026-116311)
+  + [CVE-2026-116312](https://www.postgresql.org/support/security/CVE-2026-116312)
+  + [CVE-2026-116314](https://www.postgresql.org/support/security/CVE-2026-116314)
+  + [CVE-2026-116315](https://www.postgresql.org/support/security/CVE-2026-116315)
+  + [CVE-2026-116316](https://www.postgresql.org/support/security/CVE-2026-116316)
+  + [CVE-2026-116317](https://www.postgresql.org/support/security/CVE-2026-116317)
+  + [CVE-2026-116319](https://www.postgresql.org/support/security/CVE-2026-116319)
+  + [CVE-2026-116320](https://www.postgresql.org/support/security/CVE-2026-116320)
+  + [CVE-2026-116321](https://www.postgresql.org/support/security/CVE-2026-116321)
+  + [CVE-2026-116323](https://www.postgresql.org/support/security/CVE-2026-116323)
+  + [CVE-2026-116326](https://www.postgresql.org/support/security/CVE-2026-116326)
+  + [CVE-2026-116327](https://www.postgresql.org/support/security/CVE-2026-116327)
+  + [CVE-2026-116328](https://www.postgresql.org/support/security/CVE-2026-116328)
+  + [CVE-2026-116330](https://www.postgresql.org/support/security/CVE-2026-116330)
+  + [CVE-2026-116331](https://www.postgresql.org/support/security/CVE-2026-116331)
+  + [CVE-2026-116332](https://www.postgresql.org/support/security/CVE-2026-116332)
+  + [CVE-2026-116335](https://www.postgresql.org/support/security/CVE-2026-116335)
+  + [CVE-2026-116336](https://www.postgresql.org/support/security/CVE-2026-116336)
+  + [CVE-2026-120139](https://www.postgresql.org/support/security/CVE-2026-120139)
+  + [CVE-2026-120141](https://www.postgresql.org/support/security/CVE-2026-120141)
+  + [CVE-2026-120143](https://www.postgresql.org/support/security/CVE-2026-120143)
+  + [CVE-2026-120145](https://www.postgresql.org/support/security/CVE-2026-120145)
+  + [CVE-2026-120146](https://www.postgresql.org/support/security/CVE-2026-120146)
+  + [CVE-2026-120147](https://www.postgresql.org/support/security/CVE-2026-120147)
+  + [CVE-2026-120148](https://www.postgresql.org/support/security/CVE-2026-120148)
+  + [CVE-2026-120149](https://www.postgresql.org/support/security/CVE-2026-120149)
+  + [CVE-2026-120150](https://www.postgresql.org/support/security/CVE-2026-120150)
+  + [CVE-2026-120151](https://www.postgresql.org/support/security/CVE-2026-120151)
+  + [CVE-2026-120153](https://www.postgresql.org/support/security/CVE-2026-120153)
+  + [CVE-2026-120154](https://www.postgresql.org/support/security/CVE-2026-120154)
+
+**General enhancements**
++ Fixed an issue that could cause increased latency during Aurora storage maintenance activities.
++ Fixed an issue with a write optimization that could cause increased replication latency.
++ Fixed an issue with internal read replica status monitoring that can cause writer to restart.
++ Fixed an issue where a read request on an Aurora read replica could conflict with log replay and cause the replica to stop applying log records.
++ Fixed an issue where operations applied by logical replication subscriptions were not reflected in recovery point objective (RPO) lag.
++ Fixed an issue that can cause an automatic failover in a cluster containing an Aurora replica.
++ Fixed an issue that can cause the restart of an Aurora Replica after replicating a vacuum operation.
++ Fixed an issue causing Aurora Optimized Reads replicas to restart during recovery.
++ Fixed a rare race condition that could cause Aurora Serverless v2 to crash during a shrink operation.
++ Fixed a rare race condition that could cause the database to restart when a query referencing a function was run at the same time that the function was being dropped.
++ Fixed an issue in the Aurora Storage Daemon that in rare cases could impact availability.
++ Fixed an issue that could cause a database instance to restart due to a race condition in read queries.
++ Fixed an issue that could cause a major version upgrade to fail during the database restore step.
++ Fixed a rare race condition that could prevent an Aurora Serverless reader in an Aurora Global Database secondary cluster from completing scaling operations.
++ Fixed a memory management issue in WAL replay process that occurs when Shared Plan Cache is enabled in the reader.
++ Fixed an issue that can cause minor or patch upgrade failure in shared memory allocation.
++ Fixed an issue that prepared statement restoration in minor or patch upgrade can leave orphaned open transaction.
++ Fixed an issue in the pglogical extension that could, in rare circumstances, cause a brief period of unavailability.
++ Fixed an issue in reporting AuroraGlobalDBProgressLag metric.
++ Updated time zone data files to tzdata release 2026f.
++ Updated the following extensions:
+  + pgvector to version 0.8.6.
+  + pg\_partman to version 5.5.0.
+  + hll to version 2.21.
+  + ip4r to version 2.4.3.
+  + orafce to version 4.17.1.
+  + pg\_hint\_plan to version 1.5.4.
 
 ### PostgreSQL 15.19
 <a name="aurorapostgresql-versions-version1519x"></a>
@@ -3895,10 +4830,68 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 15.19. For more 
 This release of Aurora PostgreSQL is compatible with PostgreSQL 15.18. For more information about the improvements in PostgreSQL 15.18, see [PostgreSQL release 15.18](https://www.postgresql.org/docs/15/release-15-18.html).
 
 **Topics**
++ [Aurora PostgreSQL 15.18.4, December 21, 2026](#aurorapostgresql-versions-version1518x-15184)
 + [Aurora PostgreSQL 15.18.3, October 9, 2026](#aurorapostgresql-versions-version1518x-15183)
 + [Aurora PostgreSQL 15.18.2, September 14, 2026](#aurorapostgresql-versions-version1518x-15182)
 + [Aurora PostgreSQL 15.18.1, August 21, 2026](#aurorapostgresql-versions-version15181x-15181)
 + [Aurora PostgreSQL 15.18, August 21, 2026](#aurorapostgresql-versions-version1518x-1518)
+
+#### Aurora PostgreSQL 15.18.4, December 21, 2026
+<a name="aurorapostgresql-versions-version1518x-15184"></a>
+
+**High priority enhancements**
++ Backported fixes for the following PostgreSQL community security issues:
+  + [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460)
+  + [CVE-2026-6467](https://www.postgresql.org/support/security/CVE-2026-6467)
+  + [CVE-2026-14661](https://www.postgresql.org/support/security/CVE-2026-14661)
+  + [CVE-2026-16237](https://www.postgresql.org/support/security/CVE-2026-16237)
+  + [CVE-2026-16240](https://www.postgresql.org/support/security/CVE-2026-16240)
+  + [CVE-2026-18447](https://www.postgresql.org/support/security/CVE-2026-18447)
+  + [CVE-2026-19385](https://www.postgresql.org/support/security/CVE-2026-19385)
+  + [CVE-2026-116303](https://www.postgresql.org/support/security/CVE-2026-116303)
+  + [CVE-2026-116304](https://www.postgresql.org/support/security/CVE-2026-116304)
+  + [CVE-2026-116306](https://www.postgresql.org/support/security/CVE-2026-116306)
+  + [CVE-2026-116307](https://www.postgresql.org/support/security/CVE-2026-116307)
+  + [CVE-2026-116308](https://www.postgresql.org/support/security/CVE-2026-116308)
+  + [CVE-2026-116309](https://www.postgresql.org/support/security/CVE-2026-116309)
+  + [CVE-2026-116311](https://www.postgresql.org/support/security/CVE-2026-116311)
+  + [CVE-2026-116312](https://www.postgresql.org/support/security/CVE-2026-116312)
+  + [CVE-2026-116314](https://www.postgresql.org/support/security/CVE-2026-116314)
+  + [CVE-2026-116315](https://www.postgresql.org/support/security/CVE-2026-116315)
+  + [CVE-2026-116316](https://www.postgresql.org/support/security/CVE-2026-116316)
+  + [CVE-2026-116317](https://www.postgresql.org/support/security/CVE-2026-116317)
+  + [CVE-2026-116319](https://www.postgresql.org/support/security/CVE-2026-116319)
+  + [CVE-2026-116320](https://www.postgresql.org/support/security/CVE-2026-116320)
+  + [CVE-2026-116321](https://www.postgresql.org/support/security/CVE-2026-116321)
+  + [CVE-2026-116323](https://www.postgresql.org/support/security/CVE-2026-116323)
+  + [CVE-2026-116326](https://www.postgresql.org/support/security/CVE-2026-116326)
+  + [CVE-2026-116327](https://www.postgresql.org/support/security/CVE-2026-116327)
+  + [CVE-2026-116328](https://www.postgresql.org/support/security/CVE-2026-116328)
+  + [CVE-2026-116330](https://www.postgresql.org/support/security/CVE-2026-116330)
+  + [CVE-2026-116331](https://www.postgresql.org/support/security/CVE-2026-116331)
+  + [CVE-2026-116332](https://www.postgresql.org/support/security/CVE-2026-116332)
+  + [CVE-2026-116335](https://www.postgresql.org/support/security/CVE-2026-116335)
+  + [CVE-2026-116336](https://www.postgresql.org/support/security/CVE-2026-116336)
+  + [CVE-2026-120139](https://www.postgresql.org/support/security/CVE-2026-120139)
+  + [CVE-2026-120141](https://www.postgresql.org/support/security/CVE-2026-120141)
+  + [CVE-2026-120143](https://www.postgresql.org/support/security/CVE-2026-120143)
+  + [CVE-2026-120145](https://www.postgresql.org/support/security/CVE-2026-120145)
+  + [CVE-2026-120146](https://www.postgresql.org/support/security/CVE-2026-120146)
+  + [CVE-2026-120147](https://www.postgresql.org/support/security/CVE-2026-120147)
+  + [CVE-2026-120148](https://www.postgresql.org/support/security/CVE-2026-120148)
+  + [CVE-2026-120149](https://www.postgresql.org/support/security/CVE-2026-120149)
+  + [CVE-2026-120150](https://www.postgresql.org/support/security/CVE-2026-120150)
+  + [CVE-2026-120151](https://www.postgresql.org/support/security/CVE-2026-120151)
+  + [CVE-2026-120153](https://www.postgresql.org/support/security/CVE-2026-120153)
+  + [CVE-2026-120154](https://www.postgresql.org/support/security/CVE-2026-120154)
+
+**General enhancements**
++ Fixed an issue where a read request on an Aurora read replica could conflict with log replay and cause the replica to stop applying log records.
++ Fixed an issue that could leave stale commit log files, which could later cause unavailability.
++ Updated the following extensions:
+  + orafce to version 4.17.1.
+  + pg\_hint\_plan to version 1.5.4.
++ Updated time zone data files to tzdata release 2026f.
 
 #### Aurora PostgreSQL 15.18.3, October 9, 2026
 <a name="aurorapostgresql-versions-version1518x-15183"></a>
@@ -4002,10 +4995,67 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 15.18. For more 
 This release of Aurora PostgreSQL is compatible with PostgreSQL 15.17. For more information about the improvements in PostgreSQL 15.17, see [PostgreSQL release 15.17](https://www.postgresql.org/docs/15/release-15-17.html).
 
 **Topics**
++ [Aurora PostgreSQL 15.17.6, December 23, 2026](#aurorapostgresql-versions-version1517x-15176)
 + [Aurora PostgreSQL 15.17.5, October 27, 2026](#aurorapostgresql-versions-version1517x-15175)
 + [Aurora PostgreSQL 15.17.3, July 20, 2026](#aurorapostgresql-versions-version1517x-15173)
 + [Aurora PostgreSQL 15.17.2, June 1, 2026](#aurorapostgresql-versions-version1517x-15172)
 + [Aurora PostgreSQL 15.17, April 6, 2026](#aurorapostgresql-versions-version1517x-1517)
+
+#### Aurora PostgreSQL 15.17.6, December 23, 2026
+<a name="aurorapostgresql-versions-version1517x-15176"></a>
+
+**High priority enhancements**
++ Backported fixes for the following PostgreSQL community security issues:
+  + [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460)
+  + [CVE-2026-6467](https://www.postgresql.org/support/security/CVE-2026-6467)
+  + [CVE-2026-14661](https://www.postgresql.org/support/security/CVE-2026-14661)
+  + [CVE-2026-16237](https://www.postgresql.org/support/security/CVE-2026-16237)
+  + [CVE-2026-16240](https://www.postgresql.org/support/security/CVE-2026-16240)
+  + [CVE-2026-18447](https://www.postgresql.org/support/security/CVE-2026-18447)
+  + [CVE-2026-19385](https://www.postgresql.org/support/security/CVE-2026-19385)
+  + [CVE-2026-116303](https://www.postgresql.org/support/security/CVE-2026-116303)
+  + [CVE-2026-116304](https://www.postgresql.org/support/security/CVE-2026-116304)
+  + [CVE-2026-116306](https://www.postgresql.org/support/security/CVE-2026-116306)
+  + [CVE-2026-116307](https://www.postgresql.org/support/security/CVE-2026-116307)
+  + [CVE-2026-116308](https://www.postgresql.org/support/security/CVE-2026-116308)
+  + [CVE-2026-116309](https://www.postgresql.org/support/security/CVE-2026-116309)
+  + [CVE-2026-116311](https://www.postgresql.org/support/security/CVE-2026-116311)
+  + [CVE-2026-116312](https://www.postgresql.org/support/security/CVE-2026-116312)
+  + [CVE-2026-116314](https://www.postgresql.org/support/security/CVE-2026-116314)
+  + [CVE-2026-116315](https://www.postgresql.org/support/security/CVE-2026-116315)
+  + [CVE-2026-116316](https://www.postgresql.org/support/security/CVE-2026-116316)
+  + [CVE-2026-116317](https://www.postgresql.org/support/security/CVE-2026-116317)
+  + [CVE-2026-116319](https://www.postgresql.org/support/security/CVE-2026-116319)
+  + [CVE-2026-116320](https://www.postgresql.org/support/security/CVE-2026-116320)
+  + [CVE-2026-116321](https://www.postgresql.org/support/security/CVE-2026-116321)
+  + [CVE-2026-116323](https://www.postgresql.org/support/security/CVE-2026-116323)
+  + [CVE-2026-116326](https://www.postgresql.org/support/security/CVE-2026-116326)
+  + [CVE-2026-116327](https://www.postgresql.org/support/security/CVE-2026-116327)
+  + [CVE-2026-116328](https://www.postgresql.org/support/security/CVE-2026-116328)
+  + [CVE-2026-116330](https://www.postgresql.org/support/security/CVE-2026-116330)
+  + [CVE-2026-116331](https://www.postgresql.org/support/security/CVE-2026-116331)
+  + [CVE-2026-116332](https://www.postgresql.org/support/security/CVE-2026-116332)
+  + [CVE-2026-116335](https://www.postgresql.org/support/security/CVE-2026-116335)
+  + [CVE-2026-116336](https://www.postgresql.org/support/security/CVE-2026-116336)
+  + [CVE-2026-120139](https://www.postgresql.org/support/security/CVE-2026-120139)
+  + [CVE-2026-120141](https://www.postgresql.org/support/security/CVE-2026-120141)
+  + [CVE-2026-120143](https://www.postgresql.org/support/security/CVE-2026-120143)
+  + [CVE-2026-120145](https://www.postgresql.org/support/security/CVE-2026-120145)
+  + [CVE-2026-120146](https://www.postgresql.org/support/security/CVE-2026-120146)
+  + [CVE-2026-120147](https://www.postgresql.org/support/security/CVE-2026-120147)
+  + [CVE-2026-120148](https://www.postgresql.org/support/security/CVE-2026-120148)
+  + [CVE-2026-120149](https://www.postgresql.org/support/security/CVE-2026-120149)
+  + [CVE-2026-120150](https://www.postgresql.org/support/security/CVE-2026-120150)
+  + [CVE-2026-120151](https://www.postgresql.org/support/security/CVE-2026-120151)
+  + [CVE-2026-120153](https://www.postgresql.org/support/security/CVE-2026-120153)
+  + [CVE-2026-120154](https://www.postgresql.org/support/security/CVE-2026-120154)
+
+**General enhancements**
++ Fixed an issue that could leave stale commit log files, which could later cause unavailability.
++ Updated the following extensions:
+  + orafce to version 4.17.1.
+  + pg\_hint\_plan to version 1.5.4.
++ Updated time zone data files to tzdata release 2026f.
 
 #### Aurora PostgreSQL 15.17.5, October 27, 2026
 <a name="aurorapostgresql-versions-version1517x-15175"></a>
@@ -4135,6 +5185,7 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 15.17. For more 
 This release of Aurora PostgreSQL is compatible with PostgreSQL 15.15. For more information about the improvements in PostgreSQL 15.15, see [PostgreSQL release 15.15](https://www.postgresql.org/docs/15/release-15-15.html).
 
 **Topics**
++ [Aurora PostgreSQL 15.15.7, December 23, 2026](#aurorapostgresql-versions-version1515x-15157)
 + [Aurora PostgreSQL 15.15.6, October 30, 2026](#aurorapostgresql-versions-version1515x-15156)
 + [Aurora PostgreSQL 15.15.5, July 20, 2026](#aurorapostgresql-versions-version1515x-15155)
 + [Aurora PostgreSQL 15.15.4, June 9, 2026](#aurorapostgresql-versions-version1515x-15154)
@@ -4142,6 +5193,62 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 15.15. For more 
 + [Aurora PostgreSQL 15.15.2, March 20, 2026](#aurorapostgresql-versions-version1515x-15152)
 + [Aurora PostgreSQL 15.15.1, January 16, 2026](#aurorapostgresql-versions-version15151x-15151)
 + [Aurora PostgreSQL 15.15, Decemeber, 18, 2025](#aurorapostgresql-versions-version1515x-1515)
+
+#### Aurora PostgreSQL 15.15.7, December 23, 2026
+<a name="aurorapostgresql-versions-version1515x-15157"></a>
+
+**High priority enhancements**
++ Backported fixes for the following PostgreSQL community security issues:
+  + [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460)
+  + [CVE-2026-6467](https://www.postgresql.org/support/security/CVE-2026-6467)
+  + [CVE-2026-14661](https://www.postgresql.org/support/security/CVE-2026-14661)
+  + [CVE-2026-16237](https://www.postgresql.org/support/security/CVE-2026-16237)
+  + [CVE-2026-16240](https://www.postgresql.org/support/security/CVE-2026-16240)
+  + [CVE-2026-18447](https://www.postgresql.org/support/security/CVE-2026-18447)
+  + [CVE-2026-19385](https://www.postgresql.org/support/security/CVE-2026-19385)
+  + [CVE-2026-116303](https://www.postgresql.org/support/security/CVE-2026-116303)
+  + [CVE-2026-116304](https://www.postgresql.org/support/security/CVE-2026-116304)
+  + [CVE-2026-116306](https://www.postgresql.org/support/security/CVE-2026-116306)
+  + [CVE-2026-116307](https://www.postgresql.org/support/security/CVE-2026-116307)
+  + [CVE-2026-116308](https://www.postgresql.org/support/security/CVE-2026-116308)
+  + [CVE-2026-116309](https://www.postgresql.org/support/security/CVE-2026-116309)
+  + [CVE-2026-116311](https://www.postgresql.org/support/security/CVE-2026-116311)
+  + [CVE-2026-116312](https://www.postgresql.org/support/security/CVE-2026-116312)
+  + [CVE-2026-116314](https://www.postgresql.org/support/security/CVE-2026-116314)
+  + [CVE-2026-116315](https://www.postgresql.org/support/security/CVE-2026-116315)
+  + [CVE-2026-116316](https://www.postgresql.org/support/security/CVE-2026-116316)
+  + [CVE-2026-116317](https://www.postgresql.org/support/security/CVE-2026-116317)
+  + [CVE-2026-116319](https://www.postgresql.org/support/security/CVE-2026-116319)
+  + [CVE-2026-116320](https://www.postgresql.org/support/security/CVE-2026-116320)
+  + [CVE-2026-116321](https://www.postgresql.org/support/security/CVE-2026-116321)
+  + [CVE-2026-116323](https://www.postgresql.org/support/security/CVE-2026-116323)
+  + [CVE-2026-116326](https://www.postgresql.org/support/security/CVE-2026-116326)
+  + [CVE-2026-116327](https://www.postgresql.org/support/security/CVE-2026-116327)
+  + [CVE-2026-116328](https://www.postgresql.org/support/security/CVE-2026-116328)
+  + [CVE-2026-116330](https://www.postgresql.org/support/security/CVE-2026-116330)
+  + [CVE-2026-116331](https://www.postgresql.org/support/security/CVE-2026-116331)
+  + [CVE-2026-116332](https://www.postgresql.org/support/security/CVE-2026-116332)
+  + [CVE-2026-116335](https://www.postgresql.org/support/security/CVE-2026-116335)
+  + [CVE-2026-116336](https://www.postgresql.org/support/security/CVE-2026-116336)
+  + [CVE-2026-120139](https://www.postgresql.org/support/security/CVE-2026-120139)
+  + [CVE-2026-120141](https://www.postgresql.org/support/security/CVE-2026-120141)
+  + [CVE-2026-120143](https://www.postgresql.org/support/security/CVE-2026-120143)
+  + [CVE-2026-120145](https://www.postgresql.org/support/security/CVE-2026-120145)
+  + [CVE-2026-120146](https://www.postgresql.org/support/security/CVE-2026-120146)
+  + [CVE-2026-120147](https://www.postgresql.org/support/security/CVE-2026-120147)
+  + [CVE-2026-120148](https://www.postgresql.org/support/security/CVE-2026-120148)
+  + [CVE-2026-120149](https://www.postgresql.org/support/security/CVE-2026-120149)
+  + [CVE-2026-120150](https://www.postgresql.org/support/security/CVE-2026-120150)
+  + [CVE-2026-120151](https://www.postgresql.org/support/security/CVE-2026-120151)
+  + [CVE-2026-120153](https://www.postgresql.org/support/security/CVE-2026-120153)
+  + [CVE-2026-120154](https://www.postgresql.org/support/security/CVE-2026-120154)
+
+**General enhancements**
++ Fixed an issue that could leave stale commit log files, which could later cause unavailability.
++ Updated the following extensions:
+  + orafce to version 4.17.1.
+  + pg\_hint\_plan to version 1.5.4.
++ Updated time zone data files to tzdata release 2026f.
 
 #### Aurora PostgreSQL 15.15.6, October 30, 2026
 <a name="aurorapostgresql-versions-version1515x-15156"></a>
@@ -6019,7 +7126,7 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 15.3. For more i
 Following the announcement of updates to the PostgreSQL database by the open source community, we have updated Amazon Aurora PostgreSQL-Compatible Edition to support PostgreSQL versions 15.3, 14.8, 13.11, 12.15, and 11.20. These releases contains product improvements and bug fixes made by the PostgreSQL community, along with Aurora-specific improvements. The releases also contain new features and improvements for [Babelfish for Aurora PostgreSQL version 3.2](AuroraBabelfish.Updates.md), and improved support for [AWS Database Migration Service](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Target.PostgreSQL.html#CHAP_Target.PostgreSQL.Babelfish). Refer to the [Amazon Aurora versions](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.VersionPolicy.html) to help you to decide how often to upgrade and how to plan your upgrade process. As a reminder, if you are running any version of Amazon Aurora PostgreSQL 11, you must upgrade to a newer major version by February 29, 2024.
 
 **New features**
-+ This release contains memory management improvements which increase database stability and availability by proactively preventing issues caused by insufficient memory. For more information, see [Improved memory management in Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.BestPractices.memory.management).
++ This release contains memory management improvements which increase database stability and availability by proactively preventing issues caused by insufficient memory. For more information, see [Improved resource management in Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.BestPractices.resource.management).
 + Added support for the `pgvector` extension version 0.4.1.
 
 **High priority enhancements**
@@ -6223,6 +7330,7 @@ Due to Aurora's unique distributed storage system, Amazon Aurora PostgreSQL vers
 <a name="aurorapostgresql-versions-version14"></a>
 
 **Topics**
++ [PostgreSQL 14.25](#aurorapostgresql-versions-version1425x)
 + [PostgreSQL 14.24](#aurorapostgresql-versions-version1424x)
 + [PostgreSQL 14.23](#aurorapostgresql-versions-version1423x)
 + [PostgreSQL 14.22](#aurorapostgresql-versions-version1422x)
@@ -6242,6 +7350,95 @@ Due to Aurora's unique distributed storage system, Amazon Aurora PostgreSQL vers
 + [PostgreSQL 14.5 (Deprecated)](#AuroraPostgreSQL.Updates.20180305.145X)
 + [PostgreSQL 14.4 (Deprecated)](#AuroraPostgreSQL.Updates.20180305.144X)
 + [PostgreSQL 14.3 (Deprecated)](#AuroraPostgreSQL.Updates.20180305.143X)
+
+### PostgreSQL 14.25
+<a name="aurorapostgresql-versions-version1425x"></a>
+
+This release of Aurora PostgreSQL is compatible with PostgreSQL 14.25. For more information about the improvements in PostgreSQL 14.25, see [PostgreSQL release 14.25](https://www.postgresql.org/docs/14/release-14-25.html).
+
+**Topics**
++ [Aurora PostgreSQL 14.25, December 23, 2026](#aurorapostgresql-versions-version1425x-1425)
+
+#### Aurora PostgreSQL 14.25, December 23, 2026
+<a name="aurorapostgresql-versions-version1425x-1425"></a>
+
+**New features**
++ Reduced minor version and patch upgrade downtime with new backend transfer mechanism that skips temporary objects serialization.
+
+**High priority enhancements**
++ Fixed a race condition in the Aurora Storage Daemon that could cause longer downtime during a database restart.
++ Fixed an issue in the pg\_columnmask extension where a pg\_cron job could return unmasked values from columns protected by a masking policy. Masking policies now apply to queries run by pg\_cron jobs in the same way they apply to queries in a client session.
++ Fixed an issue in the pg\_columnmask extension where a role subject to a masking policy could read unmasked sample values of masked columns through the pg\_stats view. pg\_stats no longer returns statistics for a table with a masking policy unless the role is the table owner or a member of the owner role, a superuser, or a member of rds\_superuser. This is the same way pg\_stats already treats tables with row-level security enabled.
++ Back-ported fixes for the following PostgreSQL community security issues:
+  + [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460)
+  + [CVE-2026-6467](https://www.postgresql.org/support/security/CVE-2026-6467)
+  + [CVE-2026-14661](https://www.postgresql.org/support/security/CVE-2026-14661)
+  + [CVE-2026-16237](https://www.postgresql.org/support/security/CVE-2026-16237)
+  + [CVE-2026-16240](https://www.postgresql.org/support/security/CVE-2026-16240)
+  + [CVE-2026-18447](https://www.postgresql.org/support/security/CVE-2026-18447)
+  + [CVE-2026-116303](https://www.postgresql.org/support/security/CVE-2026-116303)
+  + [CVE-2026-116304](https://www.postgresql.org/support/security/CVE-2026-116304)
+  + [CVE-2026-116306](https://www.postgresql.org/support/security/CVE-2026-116306)
+  + [CVE-2026-116307](https://www.postgresql.org/support/security/CVE-2026-116307)
+  + [CVE-2026-116308](https://www.postgresql.org/support/security/CVE-2026-116308)
+  + [CVE-2026-116309](https://www.postgresql.org/support/security/CVE-2026-116309)
+  + [CVE-2026-116311](https://www.postgresql.org/support/security/CVE-2026-116311)
+  + [CVE-2026-116314](https://www.postgresql.org/support/security/CVE-2026-116314)
+  + [CVE-2026-116315](https://www.postgresql.org/support/security/CVE-2026-116315)
+  + [CVE-2026-116316](https://www.postgresql.org/support/security/CVE-2026-116316)
+  + [CVE-2026-116317](https://www.postgresql.org/support/security/CVE-2026-116317)
+  + [CVE-2026-116319](https://www.postgresql.org/support/security/CVE-2026-116319)
+  + [CVE-2026-116320](https://www.postgresql.org/support/security/CVE-2026-116320)
+  + [CVE-2026-116321](https://www.postgresql.org/support/security/CVE-2026-116321)
+  + [CVE-2026-116323](https://www.postgresql.org/support/security/CVE-2026-116323)
+  + [CVE-2026-116326](https://www.postgresql.org/support/security/CVE-2026-116326)
+  + [CVE-2026-116327](https://www.postgresql.org/support/security/CVE-2026-116327)
+  + [CVE-2026-116330](https://www.postgresql.org/support/security/CVE-2026-116330)
+  + [CVE-2026-116331](https://www.postgresql.org/support/security/CVE-2026-116331)
+  + [CVE-2026-116332](https://www.postgresql.org/support/security/CVE-2026-116332)
+  + [CVE-2026-116335](https://www.postgresql.org/support/security/CVE-2026-116335)
+  + [CVE-2026-116336](https://www.postgresql.org/support/security/CVE-2026-116336)
+  + [CVE-2026-120139](https://www.postgresql.org/support/security/CVE-2026-120139)
+  + [CVE-2026-120141](https://www.postgresql.org/support/security/CVE-2026-120141)
+  + [CVE-2026-120143](https://www.postgresql.org/support/security/CVE-2026-120143)
+  + [CVE-2026-120145](https://www.postgresql.org/support/security/CVE-2026-120145)
+  + [CVE-2026-120146](https://www.postgresql.org/support/security/CVE-2026-120146)
+  + [CVE-2026-120147](https://www.postgresql.org/support/security/CVE-2026-120147)
+  + [CVE-2026-120148](https://www.postgresql.org/support/security/CVE-2026-120148)
+  + [CVE-2026-120149](https://www.postgresql.org/support/security/CVE-2026-120149)
+  + [CVE-2026-120150](https://www.postgresql.org/support/security/CVE-2026-120150)
+  + [CVE-2026-120151](https://www.postgresql.org/support/security/CVE-2026-120151)
+  + [CVE-2026-120153](https://www.postgresql.org/support/security/CVE-2026-120153)
+  + [CVE-2026-120154](https://www.postgresql.org/support/security/CVE-2026-120154)
+
+**General enhancements**
++ Fixed an issue that could cause increased latency during Aurora storage maintenance activities.
++ Fixed an issue with a write optimization that could cause increased replication latency.
++ Fixed an issue with internal read replica status monitoring that can cause writer to restart.
++ Fixed an issue where a read request on an Aurora read replica could conflict with log replay and cause the replica to stop applying log records.
++ Fixed an issue where operations applied by logical replication subscriptions were not reflected in recovery point objective (RPO) lag.
++ Fixed an issue that can cause an automatic failover in a cluster containing an Aurora replica.
++ Fixed an issue that can cause the restart of an Aurora Replica after replicating a vacuum operation.
++ Fixed an issue causing Aurora Optimized Reads replicas to restart during recovery.
++ Fixed a rare race condition that could cause Aurora Serverless v2 to crash during a shrink operation.
++ Fixed a rare race condition that could cause the database to restart when a query referencing a function was run at the same time that the function was being dropped.
++ Fixed an issue in the Aurora Storage Daemon that in rare cases could impact availability.
++ Fixed an issue that could cause a database instance to restart due to a race condition in read queries.
++ Fixed an issue that could cause a major version upgrade to fail during the database restore step.
++ Fixed a rare race condition that could prevent an Aurora Serverless reader in an Aurora Global Database secondary cluster from completing scaling operations.
++ Fixed a memory management issue in WAL replay process that occurs when Shared Plan Cache is enabled in the reader.
++ Fixed an issue that can cause minor or patch upgrade failure in shared memory allocation.
++ Fixed an issue that prepared statement restoration in minor or patch upgrade can leave orphaned open transaction.
++ Fixed an issue in the pglogical extension that could, in rare circumstances, cause a brief period of unavailability.
++ Fixed an issue in reporting AuroraGlobalDBProgressLag metric.
++ Updated time zone data files to tzdata release 2026f.
++ Updated the following extensions:
+  + pgvector to version 0.8.6.
+  + pg\_partman to version 5.5.0.
+  + hll to version 2.21.
+  + ip4r to version 2.4.3.
+  + orafce to version 4.17.1.
+  + pg\_hint\_plan to version 1.4.5.
 
 ### PostgreSQL 14.24
 <a name="aurorapostgresql-versions-version1424x"></a>
@@ -6366,10 +7563,66 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 14.24. For more 
 This release of Aurora PostgreSQL is compatible with PostgreSQL 14.23. For more information about the improvements in PostgreSQL 14.23, see [PostgreSQL release 14.23](https://www.postgresql.org/docs/14/release-14-23.html).
 
 **Topics**
++ [Aurora PostgreSQL 14.23.4, December 21, 2026](#aurorapostgresql-versions-version1423x-14234)
 + [Aurora PostgreSQL 14.23.3, October 9, 2026](#aurorapostgresql-versions-version1423x-14233)
 + [Aurora PostgreSQL 14.23.2, September 14, 2026](#aurorapostgresql-versions-version1423x-14232)
 + [Aurora PostgreSQL 14.23.1, August 21, 2026](#aurorapostgresql-versions-version14231x-14231)
 + [Aurora PostgreSQL 14.23, August 21, 2026](#aurorapostgresql-versions-version1423x-1423)
+
+#### Aurora PostgreSQL 14.23.4, December 21, 2026
+<a name="aurorapostgresql-versions-version1423x-14234"></a>
+
+**High priority enhancements**
++ Backported fixes for the following PostgreSQL community security issues:
+  + [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460)
+  + [CVE-2026-6467](https://www.postgresql.org/support/security/CVE-2026-6467)
+  + [CVE-2026-14661](https://www.postgresql.org/support/security/CVE-2026-14661)
+  + [CVE-2026-16237](https://www.postgresql.org/support/security/CVE-2026-16237)
+  + [CVE-2026-16240](https://www.postgresql.org/support/security/CVE-2026-16240)
+  + [CVE-2026-18447](https://www.postgresql.org/support/security/CVE-2026-18447)
+  + [CVE-2026-19385](https://www.postgresql.org/support/security/CVE-2026-19385)
+  + [CVE-2026-116303](https://www.postgresql.org/support/security/CVE-2026-116303)
+  + [CVE-2026-116304](https://www.postgresql.org/support/security/CVE-2026-116304)
+  + [CVE-2026-116306](https://www.postgresql.org/support/security/CVE-2026-116306)
+  + [CVE-2026-116307](https://www.postgresql.org/support/security/CVE-2026-116307)
+  + [CVE-2026-116308](https://www.postgresql.org/support/security/CVE-2026-116308)
+  + [CVE-2026-116309](https://www.postgresql.org/support/security/CVE-2026-116309)
+  + [CVE-2026-116311](https://www.postgresql.org/support/security/CVE-2026-116311)
+  + [CVE-2026-116314](https://www.postgresql.org/support/security/CVE-2026-116314)
+  + [CVE-2026-116315](https://www.postgresql.org/support/security/CVE-2026-116315)
+  + [CVE-2026-116316](https://www.postgresql.org/support/security/CVE-2026-116316)
+  + [CVE-2026-116317](https://www.postgresql.org/support/security/CVE-2026-116317)
+  + [CVE-2026-116319](https://www.postgresql.org/support/security/CVE-2026-116319)
+  + [CVE-2026-116320](https://www.postgresql.org/support/security/CVE-2026-116320)
+  + [CVE-2026-116321](https://www.postgresql.org/support/security/CVE-2026-116321)
+  + [CVE-2026-116323](https://www.postgresql.org/support/security/CVE-2026-116323)
+  + [CVE-2026-116326](https://www.postgresql.org/support/security/CVE-2026-116326)
+  + [CVE-2026-116327](https://www.postgresql.org/support/security/CVE-2026-116327)
+  + [CVE-2026-116330](https://www.postgresql.org/support/security/CVE-2026-116330)
+  + [CVE-2026-116331](https://www.postgresql.org/support/security/CVE-2026-116331)
+  + [CVE-2026-116332](https://www.postgresql.org/support/security/CVE-2026-116332)
+  + [CVE-2026-116335](https://www.postgresql.org/support/security/CVE-2026-116335)
+  + [CVE-2026-116336](https://www.postgresql.org/support/security/CVE-2026-116336)
+  + [CVE-2026-120139](https://www.postgresql.org/support/security/CVE-2026-120139)
+  + [CVE-2026-120141](https://www.postgresql.org/support/security/CVE-2026-120141)
+  + [CVE-2026-120143](https://www.postgresql.org/support/security/CVE-2026-120143)
+  + [CVE-2026-120145](https://www.postgresql.org/support/security/CVE-2026-120145)
+  + [CVE-2026-120146](https://www.postgresql.org/support/security/CVE-2026-120146)
+  + [CVE-2026-120147](https://www.postgresql.org/support/security/CVE-2026-120147)
+  + [CVE-2026-120148](https://www.postgresql.org/support/security/CVE-2026-120148)
+  + [CVE-2026-120149](https://www.postgresql.org/support/security/CVE-2026-120149)
+  + [CVE-2026-120150](https://www.postgresql.org/support/security/CVE-2026-120150)
+  + [CVE-2026-120151](https://www.postgresql.org/support/security/CVE-2026-120151)
+  + [CVE-2026-120153](https://www.postgresql.org/support/security/CVE-2026-120153)
+  + [CVE-2026-120154](https://www.postgresql.org/support/security/CVE-2026-120154)
+
+**General enhancements**
++ Fixed an issue where a read request on an Aurora read replica could conflict with log replay and cause the replica to stop applying log records.
++ Fixed an issue that could leave stale commit log files, which could later cause unavailability.
++ Updated the following extensions:
+  + orafce to version 4.17.1.
+  + pg\_hint\_plan to version 1.4.5.
++ Updated time zone data files to tzdata release 2026f.
 
 #### Aurora PostgreSQL 14.23.3, October 9, 2026
 <a name="aurorapostgresql-versions-version1423x-14233"></a>
@@ -6471,10 +7724,65 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 14.23. For more 
 This release of Aurora PostgreSQL is compatible with PostgreSQL 14.22. For more information about the improvements in PostgreSQL 14.22, see [PostgreSQL release 14.22](https://www.postgresql.org/docs/14/release-14-22.html).
 
 **Topics**
++ [Aurora PostgreSQL 14.22.6, December 23, 2026](#aurorapostgresql-versions-version1422x-14226)
 + [Aurora PostgreSQL 14.22.5, October 27, 2026](#aurorapostgresql-versions-version1422x-14225)
 + [Aurora PostgreSQL 14.22.3, July 20, 2026](#aurorapostgresql-versions-version1422x-14223)
 + [Aurora PostgreSQL 14.22.2, June 1, 2026](#aurorapostgresql-versions-version1422x-14222)
 + [Aurora PostgreSQL 14.22, April 6, 2026](#aurorapostgresql-versions-version1422x-1422)
+
+#### Aurora PostgreSQL 14.22.6, December 23, 2026
+<a name="aurorapostgresql-versions-version1422x-14226"></a>
+
+**High priority enhancements**
++ Backported fixes for the following PostgreSQL community security issues:
+  + [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460)
+  + [CVE-2026-6467](https://www.postgresql.org/support/security/CVE-2026-6467)
+  + [CVE-2026-14661](https://www.postgresql.org/support/security/CVE-2026-14661)
+  + [CVE-2026-16237](https://www.postgresql.org/support/security/CVE-2026-16237)
+  + [CVE-2026-16240](https://www.postgresql.org/support/security/CVE-2026-16240)
+  + [CVE-2026-18447](https://www.postgresql.org/support/security/CVE-2026-18447)
+  + [CVE-2026-19385](https://www.postgresql.org/support/security/CVE-2026-19385)
+  + [CVE-2026-116303](https://www.postgresql.org/support/security/CVE-2026-116303)
+  + [CVE-2026-116304](https://www.postgresql.org/support/security/CVE-2026-116304)
+  + [CVE-2026-116306](https://www.postgresql.org/support/security/CVE-2026-116306)
+  + [CVE-2026-116307](https://www.postgresql.org/support/security/CVE-2026-116307)
+  + [CVE-2026-116308](https://www.postgresql.org/support/security/CVE-2026-116308)
+  + [CVE-2026-116309](https://www.postgresql.org/support/security/CVE-2026-116309)
+  + [CVE-2026-116311](https://www.postgresql.org/support/security/CVE-2026-116311)
+  + [CVE-2026-116314](https://www.postgresql.org/support/security/CVE-2026-116314)
+  + [CVE-2026-116315](https://www.postgresql.org/support/security/CVE-2026-116315)
+  + [CVE-2026-116316](https://www.postgresql.org/support/security/CVE-2026-116316)
+  + [CVE-2026-116317](https://www.postgresql.org/support/security/CVE-2026-116317)
+  + [CVE-2026-116319](https://www.postgresql.org/support/security/CVE-2026-116319)
+  + [CVE-2026-116320](https://www.postgresql.org/support/security/CVE-2026-116320)
+  + [CVE-2026-116321](https://www.postgresql.org/support/security/CVE-2026-116321)
+  + [CVE-2026-116323](https://www.postgresql.org/support/security/CVE-2026-116323)
+  + [CVE-2026-116326](https://www.postgresql.org/support/security/CVE-2026-116326)
+  + [CVE-2026-116327](https://www.postgresql.org/support/security/CVE-2026-116327)
+  + [CVE-2026-116330](https://www.postgresql.org/support/security/CVE-2026-116330)
+  + [CVE-2026-116331](https://www.postgresql.org/support/security/CVE-2026-116331)
+  + [CVE-2026-116332](https://www.postgresql.org/support/security/CVE-2026-116332)
+  + [CVE-2026-116335](https://www.postgresql.org/support/security/CVE-2026-116335)
+  + [CVE-2026-116336](https://www.postgresql.org/support/security/CVE-2026-116336)
+  + [CVE-2026-120139](https://www.postgresql.org/support/security/CVE-2026-120139)
+  + [CVE-2026-120141](https://www.postgresql.org/support/security/CVE-2026-120141)
+  + [CVE-2026-120143](https://www.postgresql.org/support/security/CVE-2026-120143)
+  + [CVE-2026-120145](https://www.postgresql.org/support/security/CVE-2026-120145)
+  + [CVE-2026-120146](https://www.postgresql.org/support/security/CVE-2026-120146)
+  + [CVE-2026-120147](https://www.postgresql.org/support/security/CVE-2026-120147)
+  + [CVE-2026-120148](https://www.postgresql.org/support/security/CVE-2026-120148)
+  + [CVE-2026-120149](https://www.postgresql.org/support/security/CVE-2026-120149)
+  + [CVE-2026-120150](https://www.postgresql.org/support/security/CVE-2026-120150)
+  + [CVE-2026-120151](https://www.postgresql.org/support/security/CVE-2026-120151)
+  + [CVE-2026-120153](https://www.postgresql.org/support/security/CVE-2026-120153)
+  + [CVE-2026-120154](https://www.postgresql.org/support/security/CVE-2026-120154)
+
+**General enhancements**
++ Fixed an issue that could leave stale commit log files, which could later cause unavailability.
++ Updated the following extensions:
+  + orafce to version 4.17.1.
+  + pg\_hint\_plan to version 1.4.5.
++ Updated time zone data files to tzdata release 2026f.
 
 #### Aurora PostgreSQL 14.22.5, October 27, 2026
 <a name="aurorapostgresql-versions-version1422x-14225"></a>
@@ -6605,6 +7913,7 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 14.22. For more 
 This release of Aurora PostgreSQL is compatible with PostgreSQL 14.20. For more information about the improvements in PostgreSQL 14.20, see [PostgreSQL release 14.20](https://www.postgresql.org/docs/14/release-14-20.html).
 
 **Topics**
++ [Aurora PostgreSQL 14.20.7, December 23, 2026](#aurorapostgresql-versions-version1420x-14207)
 + [Aurora PostgreSQL 14.20.6, October 30, 2026](#aurorapostgresql-versions-version1420x-14206)
 + [Aurora PostgreSQL 14.20.5, July 20, 2026](#aurorapostgresql-versions-version1420x-14205)
 + [Aurora PostgreSQL 14.20.4, June 9, 2026](#aurorapostgresql-versions-version1420x-14204)
@@ -6612,6 +7921,60 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 14.20. For more 
 + [Aurora PostgreSQL 14.20.2, March 20, 2026](#aurorapostgresql-versions-version1420x-14202)
 + [Aurora PostgreSQL 14.20.1, January 16, 2026](#aurorapostgresql-versions-version14201x-14201)
 + [Aurora PostgreSQL 14.20, December, 18, 2025](#aurorapostgresql-versions-version1420x-1420)
+
+#### Aurora PostgreSQL 14.20.7, December 23, 2026
+<a name="aurorapostgresql-versions-version1420x-14207"></a>
+
+**High priority enhancements**
++ Backported fixes for the following PostgreSQL community security issues:
+  + [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460)
+  + [CVE-2026-6467](https://www.postgresql.org/support/security/CVE-2026-6467)
+  + [CVE-2026-14661](https://www.postgresql.org/support/security/CVE-2026-14661)
+  + [CVE-2026-16237](https://www.postgresql.org/support/security/CVE-2026-16237)
+  + [CVE-2026-16240](https://www.postgresql.org/support/security/CVE-2026-16240)
+  + [CVE-2026-18447](https://www.postgresql.org/support/security/CVE-2026-18447)
+  + [CVE-2026-19385](https://www.postgresql.org/support/security/CVE-2026-19385)
+  + [CVE-2026-116303](https://www.postgresql.org/support/security/CVE-2026-116303)
+  + [CVE-2026-116304](https://www.postgresql.org/support/security/CVE-2026-116304)
+  + [CVE-2026-116306](https://www.postgresql.org/support/security/CVE-2026-116306)
+  + [CVE-2026-116307](https://www.postgresql.org/support/security/CVE-2026-116307)
+  + [CVE-2026-116308](https://www.postgresql.org/support/security/CVE-2026-116308)
+  + [CVE-2026-116309](https://www.postgresql.org/support/security/CVE-2026-116309)
+  + [CVE-2026-116311](https://www.postgresql.org/support/security/CVE-2026-116311)
+  + [CVE-2026-116314](https://www.postgresql.org/support/security/CVE-2026-116314)
+  + [CVE-2026-116315](https://www.postgresql.org/support/security/CVE-2026-116315)
+  + [CVE-2026-116316](https://www.postgresql.org/support/security/CVE-2026-116316)
+  + [CVE-2026-116317](https://www.postgresql.org/support/security/CVE-2026-116317)
+  + [CVE-2026-116319](https://www.postgresql.org/support/security/CVE-2026-116319)
+  + [CVE-2026-116320](https://www.postgresql.org/support/security/CVE-2026-116320)
+  + [CVE-2026-116321](https://www.postgresql.org/support/security/CVE-2026-116321)
+  + [CVE-2026-116323](https://www.postgresql.org/support/security/CVE-2026-116323)
+  + [CVE-2026-116326](https://www.postgresql.org/support/security/CVE-2026-116326)
+  + [CVE-2026-116327](https://www.postgresql.org/support/security/CVE-2026-116327)
+  + [CVE-2026-116330](https://www.postgresql.org/support/security/CVE-2026-116330)
+  + [CVE-2026-116331](https://www.postgresql.org/support/security/CVE-2026-116331)
+  + [CVE-2026-116332](https://www.postgresql.org/support/security/CVE-2026-116332)
+  + [CVE-2026-116335](https://www.postgresql.org/support/security/CVE-2026-116335)
+  + [CVE-2026-116336](https://www.postgresql.org/support/security/CVE-2026-116336)
+  + [CVE-2026-120139](https://www.postgresql.org/support/security/CVE-2026-120139)
+  + [CVE-2026-120141](https://www.postgresql.org/support/security/CVE-2026-120141)
+  + [CVE-2026-120143](https://www.postgresql.org/support/security/CVE-2026-120143)
+  + [CVE-2026-120145](https://www.postgresql.org/support/security/CVE-2026-120145)
+  + [CVE-2026-120146](https://www.postgresql.org/support/security/CVE-2026-120146)
+  + [CVE-2026-120147](https://www.postgresql.org/support/security/CVE-2026-120147)
+  + [CVE-2026-120148](https://www.postgresql.org/support/security/CVE-2026-120148)
+  + [CVE-2026-120149](https://www.postgresql.org/support/security/CVE-2026-120149)
+  + [CVE-2026-120150](https://www.postgresql.org/support/security/CVE-2026-120150)
+  + [CVE-2026-120151](https://www.postgresql.org/support/security/CVE-2026-120151)
+  + [CVE-2026-120153](https://www.postgresql.org/support/security/CVE-2026-120153)
+  + [CVE-2026-120154](https://www.postgresql.org/support/security/CVE-2026-120154)
+
+**General enhancements**
++ Fixed an issue that could leave stale commit log files, which could later cause unavailability.
++ Updated the following extensions:
+  + orafce to version 4.17.1.
+  + pg\_hint\_plan to version 1.4.5.
++ Updated time zone data files to tzdata release 2026f.
 
 #### Aurora PostgreSQL 14.20.6, October 30, 2026
 <a name="aurorapostgresql-versions-version1420x-14206"></a>
@@ -8397,7 +9760,7 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 14.8. For more i
 Following the announcement of updates to the PostgreSQL database by the open source community, we have updated Amazon Aurora PostgreSQL-Compatible Edition to support PostgreSQL versions 15.3, 14.8, 13.11, 12.15, and 11.20. These releases contains product improvements and bug fixes made by the PostgreSQL community, along with Aurora-specific improvements. The releases also contain new features and improvements for [Babelfish for Aurora PostgreSQL version 3.2](AuroraBabelfish.Updates.md), and improved support for [AWS Database Migration Service](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Target.PostgreSQL.html#CHAP_Target.PostgreSQL.Babelfish). Refer to the [Amazon Aurora versions](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.VersionPolicy.html) to help you to decide how often to upgrade and how to plan your upgrade process. As a reminder, if you are running any version of Amazon Aurora PostgreSQL 11, you must upgrade to a newer major version by February 29, 2024.
 
 **New features**
-+ This release contains memory management improvements which increase database stability and availability by proactively preventing issues caused by insufficient memory. For more information, see [Improved memory management in Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.BestPractices.memory.management).
++ This release contains memory management improvements which increase database stability and availability by proactively preventing issues caused by insufficient memory. For more information, see [Improved resource management in Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.BestPractices.resource.management).
 + Added support for `pgvector` extension version 0.4.1
 
 **High priority enhancements**
@@ -9255,6 +10618,7 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 14.3. For more i
 This release of Aurora PostgreSQL is compatible with PostgreSQL 13.23. For more information about the improvements in PostgreSQL 13.23, see [PostgreSQL release 13.23](https://www.postgresql.org/docs/13/release-13-23.html).
 
 **Topics**
++ [Aurora PostgreSQL 13.23.7, December 23, 2026](#aurorapostgresql-versions-version1323x-13237)
 + [Aurora PostgreSQL 13.23.6, October 30, 2026](#aurorapostgresql-versions-version1323x-13236)
 + [Aurora PostgreSQL 13.23.5, July 20, 2026](#aurorapostgresql-versions-version1323x-13235)
 + [Aurora PostgreSQL 13.23.4, June 9, 2026](#aurorapostgresql-versions-version1323x-13234)
@@ -9262,6 +10626,53 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 13.23. For more 
 + [Aurora PostgreSQL 13.23.2, March 20, 2026](#aurorapostgresql-versions-version1323x-13232)
 + [Aurora PostgreSQL 13.23.1, January 16, 2026](#aurorapostgresql-versions-version13231x-13231)
 + [Aurora PostgreSQL 13.23, December, 18, 2025](#aurorapostgresql-versions-version1323x-1323)
+
+#### Aurora PostgreSQL 13.23.7, December 23, 2026
+<a name="aurorapostgresql-versions-version1323x-13237"></a>
+
+**High priority enhancements**
++ Backported fixes for the following PostgreSQL community security issues:
+  + [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460)
+  + [CVE-2026-6467](https://www.postgresql.org/support/security/CVE-2026-6467)
+  + [CVE-2026-14661](https://www.postgresql.org/support/security/CVE-2026-14661)
+  + [CVE-2026-16237](https://www.postgresql.org/support/security/CVE-2026-16237)
+  + [CVE-2026-16240](https://www.postgresql.org/support/security/CVE-2026-16240)
+  + [CVE-2026-18447](https://www.postgresql.org/support/security/CVE-2026-18447)
+  + [CVE-2026-19385](https://www.postgresql.org/support/security/CVE-2026-19385)
+  + [CVE-2026-116303](https://www.postgresql.org/support/security/CVE-2026-116303)
+  + [CVE-2026-116304](https://www.postgresql.org/support/security/CVE-2026-116304)
+  + [CVE-2026-116307](https://www.postgresql.org/support/security/CVE-2026-116307)
+  + [CVE-2026-116308](https://www.postgresql.org/support/security/CVE-2026-116308)
+  + [CVE-2026-116311](https://www.postgresql.org/support/security/CVE-2026-116311)
+  + [CVE-2026-116314](https://www.postgresql.org/support/security/CVE-2026-116314)
+  + [CVE-2026-116315](https://www.postgresql.org/support/security/CVE-2026-116315)
+  + [CVE-2026-116316](https://www.postgresql.org/support/security/CVE-2026-116316)
+  + [CVE-2026-116317](https://www.postgresql.org/support/security/CVE-2026-116317)
+  + [CVE-2026-116319](https://www.postgresql.org/support/security/CVE-2026-116319)
+  + [CVE-2026-116320](https://www.postgresql.org/support/security/CVE-2026-116320)
+  + [CVE-2026-116321](https://www.postgresql.org/support/security/CVE-2026-116321)
+  + [CVE-2026-116323](https://www.postgresql.org/support/security/CVE-2026-116323)
+  + [CVE-2026-116330](https://www.postgresql.org/support/security/CVE-2026-116330)
+  + [CVE-2026-116331](https://www.postgresql.org/support/security/CVE-2026-116331)
+  + [CVE-2026-116332](https://www.postgresql.org/support/security/CVE-2026-116332)
+  + [CVE-2026-116335](https://www.postgresql.org/support/security/CVE-2026-116335)
+  + [CVE-2026-116336](https://www.postgresql.org/support/security/CVE-2026-116336)
+  + [CVE-2026-120139](https://www.postgresql.org/support/security/CVE-2026-120139)
+  + [CVE-2026-120141](https://www.postgresql.org/support/security/CVE-2026-120141)
+  + [CVE-2026-120143](https://www.postgresql.org/support/security/CVE-2026-120143)
+  + [CVE-2026-120145](https://www.postgresql.org/support/security/CVE-2026-120145)
+  + [CVE-2026-120146](https://www.postgresql.org/support/security/CVE-2026-120146)
+  + [CVE-2026-120147](https://www.postgresql.org/support/security/CVE-2026-120147)
+  + [CVE-2026-120150](https://www.postgresql.org/support/security/CVE-2026-120150)
+  + [CVE-2026-120151](https://www.postgresql.org/support/security/CVE-2026-120151)
+  + [CVE-2026-120153](https://www.postgresql.org/support/security/CVE-2026-120153)
+  + [CVE-2026-120154](https://www.postgresql.org/support/security/CVE-2026-120154)
+
+**General enhancements**
++ Fixed an issue that could leave stale commit log files, which could later cause unavailability.
++ Updated the following extensions:
+  + orafce to version 4.17.1.
++ Updated time zone data files to tzdata release 2026f.
 
 #### Aurora PostgreSQL 13.23.6, October 30, 2026
 <a name="aurorapostgresql-versions-version1323x-13236"></a>
@@ -10700,7 +12111,7 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 13.11. For more 
 Following the announcement of updates to the PostgreSQL database by the open source community, we have updated Amazon Aurora PostgreSQL-Compatible Edition to support PostgreSQL versions 15.3, 14.8, 13.11, 12.15, and 11.20. These releases contains product improvements and bug fixes made by the PostgreSQL community, along with Aurora-specific improvements. The releases also contain new features and improvements for [Babelfish for Aurora PostgreSQL version 3.2](AuroraBabelfish.Updates.md), and improved support for [AWS Database Migration Service](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Target.PostgreSQL.html#CHAP_Target.PostgreSQL.Babelfish). Refer to the [Amazon Aurora versions](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.VersionPolicy.html) to help you to decide how often to upgrade and how to plan your upgrade process. As a reminder, if you are running any version of Amazon Aurora PostgreSQL 11, you must upgrade to a newer major version by February 29, 2024.
 
 **New features**
-+ This release contains memory management improvements which increase database stability and availability by proactively preventing issues caused by insufficient memory. For more information, see [Improved memory management in Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.BestPractices.memory.management).
++ This release contains memory management improvements which increase database stability and availability by proactively preventing issues caused by insufficient memory. For more information, see [Improved resource management in Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.BestPractices.resource.management).
 + Added support for the `pgvector` extension version 0.4.1.
 
 **High priority enhancements**
@@ -12650,7 +14061,7 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 12.15. For more 
 Following the announcement of updates to the PostgreSQL database by the open source community, we have updated Amazon Aurora PostgreSQL-Compatible Edition to support PostgreSQL versions 15.3, 14.8, 13.11, 12.15, and 11.20. These releases contains product improvements and bug fixes made by the PostgreSQL community, along with Aurora-specific improvements. The releases also contain new features and improvements for [Babelfish for Aurora PostgreSQL version 3.2](AuroraBabelfish.Updates.md), and improved support for [AWS Database Migration Service](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Target.PostgreSQL.html#CHAP_Target.PostgreSQL.Babelfish). Refer to the [Amazon Aurora versions](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.VersionPolicy.html) to help you to decide how often to upgrade and how to plan your upgrade process. As a reminder, if you are running any version of Amazon Aurora PostgreSQL 11, you must upgrade to a newer major version by February 29, 2024.
 
 **New features**
-+ This release contains memory management improvements which increase database stability and availability by proactively preventing issues caused by insufficient memory. For more information, see [Improved memory management in Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.BestPractices.memory.management).
++ This release contains memory management improvements which increase database stability and availability by proactively preventing issues caused by insufficient memory. For more information, see [Improved resource management in Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.BestPractices.resource.management).
 + Added support for the `pgvector` extension version 0.4.1.
 
 **High priority enhancements**
@@ -14111,7 +15522,7 @@ This release of Aurora PostgreSQL is compatible with PostgreSQL 11.20. For more 
 Following the announcement of updates to the PostgreSQL database by the open source community, we have updated Amazon Aurora PostgreSQL-Compatible Edition to support PostgreSQL versions 15.3, 14.8, 13.11, 12.15, and 11.20. These releases contains product improvements and bug fixes made by the PostgreSQL community, along with Aurora-specific improvements. The releases also contain new features and improvements for [Babelfish for Aurora PostgreSQL version 3.2](AuroraBabelfish.Updates.md), and improved support for [AWS Database Migration Service](https://docs.aws.amazon.com/dms/latest/userguide/CHAP_Target.PostgreSQL.html#CHAP_Target.PostgreSQL.Babelfish). Refer to the [Amazon Aurora versions](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.VersionPolicy.html) to help you to decide how often to upgrade and how to plan your upgrade process. As a reminder, if you are running any version of Amazon Aurora PostgreSQL 11, you must upgrade to a newer major version by February 29, 2024.
 
 **New features**
-+ This release contains memory management improvements which increase database stability and availability by proactively preventing issues caused by insufficient memory. For more information, see [Improved memory management in Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.BestPractices.memory.management).
++ This release contains memory management improvements which increase database stability and availability by proactively preventing issues caused by insufficient memory. For more information, see [Improved resource management in Aurora PostgreSQL](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraPostgreSQL.BestPractices.resource.management).
 
 **High priority enhancements**
 + Fixed an issue during ZDP which is related to the extension environment variables.
