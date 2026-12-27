@@ -34,12 +34,13 @@ The following example VPC endpoint policy specifies that the user `MyUser` is al
 
 ```json
 {
+   "Version": "2012-10-17",
    "Statement": [{
       "Action": ["sqs:SendMessage"],
       "Effect": "Allow",
       "Resource": "arn:aws:sqs:us-east-2:123456789012:MyQueue",
       "Principal": {
-        "AWS": "arn:aws:iam:123456789012:user/MyUser"
+        "AWS": "arn:aws:iam::123456789012:user/MyUser"
       }
    }]
 }

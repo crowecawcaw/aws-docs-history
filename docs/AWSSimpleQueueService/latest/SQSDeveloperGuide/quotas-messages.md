@@ -10,7 +10,7 @@ The following table lists quotas related to messages.
   - A batched message ID can have up to 80 characters. The following characters are accepted: alphanumeric characters, hyphens (-), and underscores (\_).
 
 - **Message attributes**
-  - A message can contain up to 10 metadata attributes.
+  - A message can contain up to 100 metadata attributes.
 
 - **Message batch**
   - A single message batch request can include a maximum of 10 messages. For more information, see [Configuring AmazonSQSBufferedAsyncClient](sqs-client-side-buffering-request-batching.md#configuring-buffered-async-client) in the [Amazon SQS batch actions](sqs-batch-api-actions.md) section.

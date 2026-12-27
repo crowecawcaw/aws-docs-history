@@ -103,12 +103,13 @@ In the following example, the VPC endpoint policy specifies that the IAM user {{
 
 ```json
 {
+   "Version": "2012-10-17",
    "Statement": [{
       "Action": ["sqs:SendMessage"],
       "Effect": "Allow",
       "Resource": "arn:aws:sqs:us-east-2:123456789012:{{MyQueue}}",
       "Principal": {
-        "AWS": "arn:aws:iam:123456789012:user/{{MyUser}}"
+        "AWS": "arn:aws:iam::123456789012:user/{{MyUser}}"
       }
    }]
 }

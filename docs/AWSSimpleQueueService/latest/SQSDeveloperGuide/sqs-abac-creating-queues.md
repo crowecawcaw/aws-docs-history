@@ -87,7 +87,27 @@ Resources:
                         {
                             "Sid": "DenyAccessForProd",
                             "Effect": "Deny",
-                            "Action": "sqs:*",
+                            "Action": [
+                                "sqs:AddPermission",
+                                "sqs:CancelMessageMoveTask",
+                                "sqs:ChangeMessageVisibility",
+                                "sqs:CreateQueue",
+                                "sqs:DeleteMessage",
+                                "sqs:DeleteQueue",
+                                "sqs:GetQueueAttributes",
+                                "sqs:GetQueueUrl",
+                                "sqs:ListDeadLetterSourceQueues",
+                                "sqs:ListMessageMoveTasks",
+                                "sqs:ListQueueTags",
+                                "sqs:PurgeQueue",
+                                "sqs:ReceiveMessage",
+                                "sqs:RemovePermission",
+                                "sqs:SendMessage",
+                                "sqs:SetQueueAttributes",
+                                "sqs:StartMessageMoveTask",
+                                "sqs:TagQueue",
+                                "sqs:UntagQueue"
+                            ],
                             "Resource": "*",
                             "Condition": {
                                 "StringEquals": {

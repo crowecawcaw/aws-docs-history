@@ -11,13 +11,6 @@ Amazon SQS supports ABAC by allowing you to control access to your Amazon SQS qu
 
 With ABAC, you can use tags to configure IAM access permissions and policies for your Amazon SQS queues, which helps you to scale your permissions management. You can create a single permissions policy in IAM using tags that you add to each business role—without having to update the policy each time you add a new resource. You can also attach tags to IAM principals to create an ABAC policy. You can design ABAC policies to allow Amazon SQS operations when the tag on the IAM user role that's making the call matches the Amazon SQS queue tag. To learn more about tagging in AWS, see [AWS Tagging Strategies](https://docs.aws.amazon.com/general/latest/gr/aws_tagging.html) and [Amazon SQS cost allocation tags](sqs-queue-tags.md).
 
-**Note**  
-ABAC for Amazon SQS is currently available in all AWS Commercial Regions where Amazon SQS is available, with the following exceptions:   
-Asia Pacific (Hyderabad)
-Asia Pacific (Melbourne)
-Europe (Spain) 
-Europe (Zurich)
-
 ## Why should I use ABAC in Amazon SQS?
 <a name="sqs-abac-benefits"></a>
 
