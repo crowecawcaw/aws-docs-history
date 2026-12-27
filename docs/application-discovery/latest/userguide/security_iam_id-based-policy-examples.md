@@ -35,7 +35,10 @@ The AWSApplicationDiscoveryServiceFullAccess managed policy grants the IAM user 
 
 An IAM user with this policy attached to their account can configure Application Discovery Service, start and stop agents, start and stop agentless discovery, and query data from the AWS Discovery Service database. For more information about this policy, see [AWS managed policies for AWS Application Discovery Service](security-iam-awsmanpol.md). 
 
-**Example AWSApplicationDiscoveryServiceFullAccess policy**    
+**Example AWSApplicationDiscoveryServiceFullAccess policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -61,6 +64,8 @@ An IAM user with this policy attached to their account can configure Application
 }
 ```
 
+------
+
 ## Granting access to discovery agents
 <a name="security_iam_id-based-policy-examples-ads-agentaccess"></a>
 
@@ -70,7 +75,10 @@ Attach this policy to any user whose credentials are used by Application Discove
 
 This policy also grants the user access to Arsenal. Arsenal is an agent service that is managed and hosted by AWS. Arsenal forwards data to Application Discovery Service in the cloud.
 
-**Example AWSApplicationDiscoveryAgentAccess Policy**    
+**Example AWSApplicationDiscoveryAgentAccess Policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -88,6 +96,8 @@ This policy also grants the user access to Arsenal. Arsenal is an agent service 
 }
 ```
 
+------
+
 ## Granting permissions for agent data collection
 <a name="security_iam_id-based-policy-examples-ads-export-service"></a>
 
@@ -97,7 +107,10 @@ In addition, this policy creates an AWS Glue Data Catalog with a new database ca
 
 For information about using this policy, see [AWS managed policies for AWS Application Discovery Service](security-iam-awsmanpol.md).
 
-**Example ApplicationDiscoveryServiceContinuousExportServiceRolePolicy**    
+**Example ApplicationDiscoveryServiceContinuousExportServiceRolePolicy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -180,12 +193,17 @@ For information about using this policy, see [AWS managed policies for AWS Appli
 }
 ```
 
+------
+
 ## Granting permissions for data exploration
 <a name="security_iam_id-based-policy-examples-ads-export-firehose"></a>
 
 The AWSDiscoveryContinuousExportFirehosePolicy policy is required to use data exploration in Amazon Athena. It allows Amazon Data Firehose to write data that's collected from Application Discovery Service to Amazon S3. For information about using this policy, see [Creating the AWSApplicationDiscoveryServiceFirehose role](security-iam-awsmanpol.md#security-iam-awsmanpol-create-firehose-role). 
 
-**Example AWSDiscoveryContinuousExportFirehosePolicy**    
+**Example AWSDiscoveryContinuousExportFirehosePolicy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -227,6 +245,8 @@ The AWSDiscoveryContinuousExportFirehosePolicy policy is required to use data ex
 }
 ```
 
+------
+
 ## Granting permissions to use the Migration Hub console network diagram
 <a name="security_iam_id-based-policy-examples-network-connection-graph"></a>
 
@@ -238,7 +258,10 @@ You must use the `discovery:GetNetworkConnectionGraph` action in new policies or
 
 The following example shows how to use the `discovery:GetNetworkConnectionGraph` action in an IAM policy.
 
-**Example**    
+**Example**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -253,5 +276,7 @@ The following example shows how to use the `discovery:GetNetworkConnectionGraph`
     ]
 }
 ```
+
+------
 
 For information about the Migration Hub network diagram, see [Viewing network connections in Migration Hub](https://docs.aws.amazon.com/migrationhub/latest/ug/network-diagram.html).
