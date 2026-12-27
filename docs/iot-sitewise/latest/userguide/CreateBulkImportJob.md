@@ -34,7 +34,10 @@ The following are examples of configuration settings:
 + Replace {{column-name}} with the column name specified in the .csv file.
 + Replace {{job-name}} with a unique name that identifies the bulk import job.
 + Replace {{job-role-arn}} with the IAM role that allows AWS IoT SiteWise to read Amazon S3 data.
-Make sure that your role has the permissions shown in the following example. Replace amzn-s3-demo-bucket{{-data}} with the name of the Amazon S3 bucket that contains your data. Also, replace {{amzn-s3-demo-bucket-for-errors}} with the name of the Amazon S3 bucket to which errors associated with this bulk import job are sent.    
+Make sure that your role has the permissions shown in the following example. Replace amzn-s3-demo-bucket{{-data}} with the name of the Amazon S3 bucket that contains your data. Also, replace {{amzn-s3-demo-bucket-for-errors}} with the name of the Amazon S3 bucket to which errors associated with this bulk import job are sent.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -67,6 +70,8 @@ Make sure that your role has the permissions shown in the following example. Rep
     ]
 }
 ```
+
+------
 
 ```json
 {

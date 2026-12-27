@@ -13,7 +13,10 @@ The value of `aws:SourceArn` must be the AWS IoT SiteWise customer resource that
 The most effective way to protect against the confused deputy problem is to use the `aws:SourceArn` global condition context key with the full ARN of the resource. If you don't know the full ARN of the resource or if you're specifying multiple resources, use the `aws:SourceArn` global context condition key with wildcards (`*`) for the unknown portions of the ARN. For example, `arn:aws:{{servicename}}:*:{{123456789012}}:*`. 
 
 **Example – Confused Deputy Prevention**  
-The following example shows how you can use the `aws:SourceArn` and `aws:SourceAccount` global condition context keys in AWS IoT SiteWise to prevent the confused deputy problem.    
+The following example shows how you can use the `aws:SourceArn` and `aws:SourceAccount` global condition context keys in AWS IoT SiteWise to prevent the confused deputy problem.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -37,3 +40,5 @@ The following example shows how you can use the `aws:SourceArn` and `aws:SourceA
   }
 }
 ```
+
+------

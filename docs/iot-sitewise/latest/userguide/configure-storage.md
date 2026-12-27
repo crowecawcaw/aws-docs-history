@@ -221,7 +221,10 @@ If you don't have an Amazon S3 bucket, choose **View**, and then create one in t
 You must use the same Amazon S3 bucket name for the **S3 bucket location** that you used in the previous step and in your IAM policy.
 Make sure that your role has the permissions shown in the following example.  
 
-**Example permissions policy:**    
+**Example permissions policy:**  
+
+          ------
+          #### [ JSON ]  
 ****  
 
           ```json
@@ -245,6 +248,8 @@ Make sure that your role has the permissions shown in the following example.
                 ]
             }
           ```
+
+          ------
 Replace amzn-s3-demo-bucket with the name of your Amazon S3 bucket.
  If the Amazon S3 bucket is encrypted using a customer managed KMS key, the KMS key must have an access policy with an IAM role for `kms:Decrypt` and `kms:GenerateDataKey` operations. 
 
@@ -306,7 +311,10 @@ The following procedure shows you how to configure the storage settings to repli
 You must use the same Amazon S3 bucket name in the AWS IoT SiteWise storage configuration and IAM policy.
 Make sure that your role has the permissions shown in the following example.  
 
-**Example permissions policy:**    
+**Example permissions policy:**  
+
+     ------
+     #### [ JSON ]  
 ****  
 
      ```json
@@ -330,6 +338,8 @@ Make sure that your role has the permissions shown in the following example.
            ]
        }
      ```
+
+     ------
 Replace amzn-s3-demo-bucket with the name of your Amazon S3 bucket.
  If the Amazon S3 bucket is encrypted using a customer managed KMS key, the KMS key must have an access policy with an IAM role for `kms:Decrypt` and `kms:GenerateDataKey` operations.   
 **Example response**  

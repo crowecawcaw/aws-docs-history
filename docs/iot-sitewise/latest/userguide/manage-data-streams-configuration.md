@@ -6,7 +6,10 @@
 
  The following IAM policy disables disassociated data ingestion from the gateway, while still allowing data ingestion to data streams associated with an asset property: 
 
-**Example IAM user policy that disables disassociated data ingestion from the gateway**    
+**Example IAM user policy that disables disassociated data ingestion from the gateway**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -45,7 +48,12 @@
 }
 ```
 
-**Example IAM user policy that disables all data ingestion from the gateway**    
+------
+
+**Example IAM user policy that disables all data ingestion from the gateway**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -64,3 +72,5 @@
     ]
 }
 ```
+
+------

@@ -20,7 +20,10 @@ Before you define an AWS IoT Events alarm model, you must grant the following pe
 For more information about AWS IoT SiteWise supported actions, see [Actions defined by AWS IoT SiteWise](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiotsitewise.html#awsiotsitewise-actions-as-permissions) in the *Service Authorization Reference*.
 
 **Example permissions policy 1**  
-The following policy allows AWS IoT SiteWise to send asset property values to any AWS IoT Events alarm models.    
+The following policy allows AWS IoT SiteWise to send asset property values to any AWS IoT Events alarm models.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -48,8 +51,13 @@ The following policy allows AWS IoT SiteWise to send asset property values to an
 }
 ```
 
+------
+
 **Example permissions policy 2**  
-The following policy allows AWS IoT SiteWise to send values of a specified asset property to a specified AWS IoT Events alarm model.    
+The following policy allows AWS IoT SiteWise to send values of a specified asset property to a specified AWS IoT Events alarm model.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -90,6 +98,8 @@ The following policy allows AWS IoT SiteWise to send values of a specified asset
     ]
 }
 ```
+
+------
 
 ## (Optional) ListInputRoutings permission
 <a name="alarms-listInputRoutings-permissions"></a>

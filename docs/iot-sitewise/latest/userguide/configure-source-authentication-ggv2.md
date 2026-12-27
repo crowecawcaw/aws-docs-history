@@ -46,7 +46,10 @@ You can use AWS Secrets Manager to create an authentication secret for your data
 To authorize your SiteWise Edge gateway to interact with AWS Secrets Manager, the IAM role for your SiteWise Edge gateway must allow the `secretsmanager:GetSecretValue` action. You can use the **Greengrass core device** to search for the IAM policy. For more information about updating an IAM policy, see [Editing IAM policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_manage-edit.html) in the *AWS Identity and Access Management User Guide*.
 
 **Example policy**  
-Replace {{secret-arn}} with the Amazon Resource Name (ARN) of the secret that you created in the previous step. For more information about how to get the ARN of a secret, see [Find secrets in AWS Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/manage_search-secret.html) in the *AWS Secrets Manager User Guide*.    
+Replace {{secret-arn}} with the Amazon Resource Name (ARN) of the secret that you created in the previous step. For more information about how to get the ARN of a secret, see [Find secrets in AWS Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/manage_search-secret.html) in the *AWS Secrets Manager User Guide*.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -65,6 +68,8 @@ Replace {{secret-arn}} with the Amazon Resource Name (ARN) of the secret that yo
 ]
 }
 ```
+
+------
 
 ## Step 2: Deploy secrets to your SiteWise Edge gateway device
 <a name="deploy-secrets-ggv2"></a>

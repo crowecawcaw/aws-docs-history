@@ -37,6 +37,9 @@ You will be charged for the SiteWise Monitor resources that this demo creates an
 **Important**  
 Your IAM role must have the following permissions.  
 
+      ------
+      #### [ JSON ]
+
 ****  
 
       ```json
@@ -61,6 +64,8 @@ Your IAM role must have the following permissions.
           ]
       }
       ```
+
+      ------
 
    For more information about how to work with SiteWise Monitor, see [What is AWS IoT SiteWise Monitor?](https://docs.aws.amazon.com/iot-sitewise/latest/appguide/what-is-monitor-app.html) in the *AWS IoT SiteWise Monitor Application Guide*.
 
