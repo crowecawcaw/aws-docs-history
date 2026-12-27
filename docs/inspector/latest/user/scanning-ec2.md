@@ -73,7 +73,7 @@ Amazon Inspector will use the agent-based method to scan an instance if it meets
 When using the agent-based scan method, Amazon Inspector initiates new vulnerability scans of EC2 instances in the following situations:
 + When you launch a new EC2 instance.
 + When you install new software on an existing EC2 instance (Linux and Mac).
-+ When Amazon Inspector adds a new common vulnerabilities and exposures (CVE) item to its database, and that CVE is relevant to your EC2 instance (Linux and Mac).
++ When Amazon Inspector adds a new common vulnerabilities and exposures (CVE) item to its database, and that CVE is relevant to your EC2 instance. With standard scanning, this applies to Linux and Mac instances. With [Enhanced EC2 Scanning](#agent-based-upgraded), it applies to all supported operating systems.
 
 Amazon Inspector updates the **Last scanned** field for an EC2 instance when an initial scan is completed. After this, the **Last scanned** field is updated when Amazon Inspector evaluates SSM inventory (every 30 minutes by default), or when an instance is re-scanned because a new CVE impacting that instance was added to the Amazon Inspector database.
 

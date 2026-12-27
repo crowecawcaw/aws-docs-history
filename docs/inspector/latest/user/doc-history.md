@@ -9,6 +9,7 @@
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [Added support for new operating systems](doc-history.md) |  Amazon Inspector now supports Amazon Linux 2027 (AL2027) for Amazon EC2 scanning, and AL2027, Alpine Linux 3.25, and Hummingbird OS for Amazon ECR enhanced scanning. For more information, see [Supported operating systems and programming languages for Amazon Inspector](https://docs.aws.amazon.com/inspector/latest/user/supported.html).  | December 23, 2026 | 
 | [Amazon Inspector SBOM Generator download locations in other partitions](doc-history.md) |  Amazon Inspector SBOM Generator is now available from download locations in other partitions. For more information, see [Installing Sbomgen](https://docs.aws.amazon.com/inspector/latest/user/sbom-generator.html#install-sbomgen).  | December 18, 2026 | 
 | [Updates for the Amazon Inspector SBOM Generator](doc-history.md) |  Amazon Inspector is aware of a scenario where the Amazon Inspector SBOM Generator might generate vulnerability findings for CVE-2026-97044, CVE-2026-97047, CVE-2026-97048, CVE-2026-97049, CVE-2026-97050, and CVE-2026-97053. These findings are resolved by upgrading the Amazon Inspector SBOM Generator to version 1.18.2 or later.  | December 16, 2026 | 
 | [Amazon Inspector SBOM Generator 1.18.2 release](doc-history.md) |  Released Amazon Inspector SBOM Generator 1.18.2. For download links and release details, see [Previous versions of the Amazon Inspector SBOM Generator](https://docs.aws.amazon.com/inspector/latest/user/sbom-generator-versions.html).  | December 16, 2026 | 

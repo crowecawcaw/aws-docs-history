@@ -77,6 +77,7 @@ Ubuntu
 | AlmaLinux | 9 | CVE Errata | Fixed | Yes | Yes | 
 | AlmaLinux | 10 | CVE Errata | Fixed | Yes | Yes | 
 | Amazon Linux 2023 (AL2023) | AL2023 | CVE Errata | Fixed | Yes | Yes | 
+| Amazon Linux 2027 (AL2027) | AL2027 | CVE Errata | Fixed | Yes | Yes | 
 | Bottlerocket | 1.7.0 and later | CVE Errata | Fixed | Yes | Yes | 
 | Debian Server (Bookworm) | 12 | DSA CVE | Fixed, Open | Yes | Yes | 
 | Debian Server (Trixie) | 13 | DSA CVE | Fixed, Open | Yes | Yes | 
@@ -181,9 +182,10 @@ Ubuntu
 | Alpine Linux | 3.22 | CVE Errata | Fixed | Yes | Yes | 
 | Alpine Linux | 3.23 | CVE Errata | Fixed | Yes | Yes | 
 | Alpine Linux | 3.24 | CVE Errata | Fixed | Yes | Yes | 
-| Alpine Linux | 3.25 | CVE Errata | Fixed | Yes | No | 
+| Alpine Linux | 3.25 | CVE Errata | Fixed | Yes | Yes | 
 | Alpine Linux | 3.26 (edge) | CVE Errata | Fixed | Yes | No | 
 | Amazon Linux 2023 (AL2023) | AL2023 | CVE Errata | Fixed | Yes | Yes | 
+| Amazon Linux 2027 (AL2027) | AL2027 | CVE Errata | Fixed | No | Yes | 
 | Azure Linux | 3 | CVE Errata | Fixed | Yes | Yes | 
 | BusyBox | – | MITRE CVE | Fixed | Yes | Yes | 
 | Debian Server (Bookworm) | 12 | DSA CVE | Fixed, Open | Yes | Yes | 
@@ -225,7 +227,7 @@ Ubuntu
 | Chiseled Ubuntu | – | USN | Fixed | Yes | Yes | 
 | CleanStart | – | OSV | Fixed | Yes | No | 
 | Echo | 2 | CVE Errata | Fixed | Yes | Yes | 
-| Hummingbird OS | – | RHEL VEX CVE | Fixed | Yes | No | 
+| Hummingbird OS | – | RHEL VEX CVE | Fixed | Yes | Yes | 
 | Wolfi | – | OSV | Fixed | Yes | Yes | 
 
 ### Supported operating systems: CIS scanning
