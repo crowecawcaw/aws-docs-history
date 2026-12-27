@@ -19,6 +19,24 @@ Describes Amazon Athena features, improvements, and bug fixes by release date.
 ## Athena release notes for 2026
 <a name="release-notes-2026"></a>
 
+### December 19, 2026
+<a name="release-note-2026-12-19-odbc-v4"></a>
+
+AWS releases Amazon Athena ODBC 4.x driver version 4.1.0.0. This release includes a Windows 32-bit installer, the `SageMakerSignInEndpointOverride` connection parameter, and parameter binding through descriptors, along with additional improvements and fixes. For more information about this version of the driver, see [Release notes](odbc-v4-driver-release-notes.md). To download the ODBC 4.x driver, see [Download and installation packages](odbc-v4-driver.md#odbc-v4-driver-download).
+
+### December 18, 2026
+<a name="release-note-2026-12-18"></a>
+
+Published on December 18, 2026
+
+Amazon Athena announces the following improvements and fixes for Athena, powered by DuckDB.
++ **Performance** – Improved query planning latency, query execution latency, and memory utilization, benefiting queries on tables with a high number of partitions.
++ **More accurate query results** – Fixed issues that could cause some queries to return incorrect or incomplete results.
++ **Fewer query failures** – Fixed issues causing queries to fail with out-of-memory and internal errors.
++ **Apache Iceberg and Apache Hive tables** – Fixed issues with reading Apache Iceberg tables after schema changes. Athena now blocks table operations that would make Apache Iceberg tables unreadable, and rejects column changes to Hive tables that use an Avro schema, which made those tables unreadable by other engines.
+
+For more information, see [Use Amazon Athena, powered by DuckDB](use-duckdb.md).
+
 ### December 16, 2026
 <a name="release-note-2026-12-16"></a>
 

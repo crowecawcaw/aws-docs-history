@@ -19,7 +19,10 @@ Where `{{<capacity-reservation-name>}}` is the name of your capacity reservation
 For a complete list of Amazon Athena actions, see the API action names in the [Amazon Athena API Reference](https://docs.aws.amazon.com/athena/latest/APIReference/). For more information about IAM policies, see [Creating policies with the visual editor](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_create.html#access_policies_create-visual-editor) in the *IAM User Guide*.
 
 **Example policy to list capacity reservations**  
-The following policy allows all users to list all capacity reservations.    
+The following policy allows all users to list all capacity reservations.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -37,8 +40,13 @@ The following policy allows all users to list all capacity reservations.
 }
 ```
 
+------
+
 **Example policy for management operations**  
-The following policy allows a user to create, cancel, obtain details, and update the capacity reservation `test_capacity_reservation`. The policy also allows a user to assign `workgroupA` and `workgroupB` to `test_capacity_reservation`.    
+The following policy allows a user to create, cancel, obtain details, and update the capacity reservation `test_capacity_reservation`. The policy also allows a user to assign `workgroupA` and `workgroupB` to `test_capacity_reservation`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -64,3 +72,5 @@ The following policy allows a user to create, cancel, obtain details, and update
    ] 
 }
 ```
+
+------

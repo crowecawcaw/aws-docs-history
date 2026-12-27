@@ -7,14 +7,14 @@ Choose a workgroup and authentication method, and grant the connection credentia
 ## Install
 <a name="odbc-v4-driver-windows-install"></a>
 
-Run the `AmazonAthenaODBC-4.0.0.0-windows-amd64.msi` installer and follow its installation wizard.
+Run the `AmazonAthenaODBC-4.1.0.0-windows-amd64.msi` installer for 64-bit applications, or the `AmazonAthenaODBC-4.1.0.0-windows-x86.msi` installer for 32-bit applications, and follow its installation wizard.
 
 ## Create and test a DSN
 <a name="odbc-v4-driver-windows-dsn"></a>
 
-Open **ODBC Data Sources (64-bit)**. On the **Drivers** tab, confirm that **Amazon Athena ODBC (x64)** is installed.
+Open **ODBC Data Sources (64-bit)** or **ODBC Data Sources (32-bit)**, matching your application. On the **Drivers** tab, confirm that the Amazon Athena ODBC driver is listed.
 
-On the **System DSN** or **User DSN** tab, choose **Add**, select **Amazon Athena ODBC (x64)**, and choose **Finish**.
+On the **System DSN** or **User DSN** tab, choose **Add**, select **Amazon Athena ODBC (x64)** or **Amazon Athena ODBC (x86)**, and choose **Finish**.
 
 Enter a data source name, Region, catalog, database, and workgroup. For a workgroup with an S3 result location, configure **S3 Output Location** if the workgroup does not supply one.
 

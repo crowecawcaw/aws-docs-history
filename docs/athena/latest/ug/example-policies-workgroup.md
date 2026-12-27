@@ -29,7 +29,10 @@ For a complete list of Amazon Athena actions, see the API action names in the [A
 +  [Example policy for running queries and streaming results in an DuckDB workgroup](#example10-duckdb-result-stream) 
 
 **Example policy for full access to all workgroups**  
-The following policy allows full access to all workgroup resources that might exist in the account. We recommend that you use this policy for those users in your account that must administer and manage workgroups for all other users.    
+The following policy allows full access to all workgroup resources that might exist in the account. We recommend that you use this policy for those users in your account that must administer and manage workgroups for all other users.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -49,8 +52,13 @@ The following policy allows full access to all workgroup resources that might ex
 }
 ```
 
+------
+
 **Example policy for full access to a specified workgroup**  
-The following policy allows full access to the single specific workgroup resource, named `workgroupA`. You could use this policy for users with full control over a particular workgroup.    
+The following policy allows full access to the single specific workgroup resource, named `workgroupA`. You could use this policy for users with full control over a particular workgroup.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -111,8 +119,13 @@ The following policy allows full access to the single specific workgroup resourc
 }
 ```
 
+------
+
 **Example policy for running queries in a specified workgroup**  
-In the following policy, a user is allowed to run queries in the specified `workgroupA`, and view them. The user is not allowed to perform management tasks for the workgroup itself, such as updating or deleting it. Note that the example policy does not limit users to only this workgroup or deny access to other workgroups.    
+In the following policy, a user is allowed to run queries in the specified `workgroupA`, and view them. The user is not allowed to perform management tasks for the workgroup itself, such as updating or deleting it. Note that the example policy does not limit users to only this workgroup or deny access to other workgroups.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -162,6 +175,8 @@ In the following policy, a user is allowed to run queries in the specified `work
 }
 ```
 
+------
+
 **Example policy for running queries in the primary workgroup**  
 You can modify the preceding example to allow a particular user to also run queries in the primary workgroup.   
 We recommend that you add the primary workgroup resource for all users who are otherwise configured to run queries in their designated workgroups. Adding this resource to their workgroup user policies is useful in case their designated workgroup is deleted or is disabled. In this case, they can continue running queries in the primary workgroup.
@@ -172,7 +187,10 @@ arn:aws:athena:{{us-east-1}}:{{123456789012}}:workgroup/primary"
 ```
 
 **Example policy for management operations on a specified workgroup**  
-In the following policy, a user is allowed to create, delete, obtain details, and update a workgroup `test_workgroup`.     
+In the following policy, a user is allowed to create, delete, obtain details, and update a workgroup `test_workgroup`.   
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -202,8 +220,13 @@ In the following policy, a user is allowed to create, delete, obtain details, an
 }
 ```
 
+------
+
 **Example policy for listing workgroups**  
-The following policy allows all users to list all workgroups:    
+The following policy allows all users to list all workgroups:  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -221,8 +244,13 @@ The following policy allows all users to list all workgroups:
 }
 ```
 
+------
+
 **Example policy for running and stopping queries in a specific workgroup**  
-In this policy, a user is allowed to run queries in the workgroup:    
+In this policy, a user is allowed to run queries in the workgroup:  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -243,8 +271,13 @@ In this policy, a user is allowed to run queries in the workgroup:
 }
 ```
 
+------
+
 **Example policy for working with named queries in a specific workgroup**  
-In the following policy, a user has permissions to create, delete, and obtain information about named queries in the specified workgroup:    
+In the following policy, a user has permissions to create, delete, and obtain information about named queries in the specified workgroup:  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -265,8 +298,13 @@ In the following policy, a user has permissions to create, delete, and obtain in
 }
 ```
 
+------
+
 **Example policy for working with Spark notebooks in Athena**  
-Use a policy like the following to work with Spark notebooks in Athena.    
+Use a policy like the following to work with Spark notebooks in Athena.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -321,6 +359,8 @@ Use a policy like the following to work with Spark notebooks in Athena.
     ]
 }
 ```
+
+------
 
 **Example policy for running queries and streaming results in a DuckDB workgroup**  
 Use a policy like the following for a principal that runs queries in one DuckDB workgroup and reads the results from managed query results with `GetQueryResults` or `GetQueryResultStream`, for example through the JDBC or ODBC driver version 4.0.0 or later. The policy allows these Athena actions only on the workgroup {{my-duckdb-workgroup}}. The `athena:GetWorkGroup` action is included because the JDBC and ODBC drivers call it. Tools that browse databases and tables through the drivers also need the Athena data catalog metadata actions, such as `athena:ListDatabases` and `athena:GetTableMetadata`, on the data catalog.  

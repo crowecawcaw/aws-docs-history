@@ -38,7 +38,10 @@ You can create a policy for Amazon VPC endpoints for Athena to specify restricti
 For more information, see [Controlling access to services with VPC endpoints](https://docs.aws.amazon.com/vpc/latest/userguide/vpc-endpoints-access.html) in the *Amazon VPC User Guide* and [Appendix 2 – VPC endpoint policy examples](https://docs.aws.amazon.com/whitepapers/latest/building-a-data-perimeter-on-aws/appendix-2-vpc-endpoint-policy-examples.html) in the AWS Whitepaper *Building a data perimeter on AWS*.
 
 **Example – VPC endpoint policy**  
-The following example allows requests by organization identities to organization resources and allows requests by AWS service principals.    
+The following example allows requests by organization identities to organization resources and allows requests by AWS service principals.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -77,6 +80,8 @@ The following example allows requests by organization identities to organization
     ]
 }
 ```
+
+------
 
 Whenever you use IAM policies, make sure that you follow IAM best practices. For more information, see [Security best practices in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) in the *IAM User Guide*.
 

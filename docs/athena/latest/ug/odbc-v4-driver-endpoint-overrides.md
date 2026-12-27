@@ -113,10 +113,25 @@ For SageMaker authentication, use this parameter to override the Amazon DataZone
 **Note**  
 The ODBC 4.x connection parameter is named `SageMakerEndpointOverride`. Use this exact spelling when you configure the endpoint. The parameter name identifies the driver's SageMaker authentication configuration; the endpoint belongs to Amazon DataZone.
 
+For `SageMakerBrowserIdc` authentication, the driver also uses this value for the call that redeems the IAM Identity Center access token when `SageMakerSignInEndpointOverride` is not set. For more information, see [SageMaker sign-in endpoint override](#odbc-v4-driver-endpoint-overrides-sagemaker-signin).
+
 
 
 | **Connection string name** | **Parameter type** | **Default value** | **Connection string example** | 
 | --- | --- | --- | --- | 
 | SageMakerEndpointOverride | Optional | none | SageMakerEndpointOverride=datazone.us-east-1.amazonaws.com | 
+
+## SageMaker sign-in endpoint override
+<a name="odbc-v4-driver-endpoint-overrides-sagemaker-signin"></a>
+
+For `SageMakerBrowserIdc` authentication, use this parameter to override the host for the call that redeems the IAM Identity Center access token. When it is set, the driver does not retry that call at another host. The value is a host name or a bracketed IPv6 address with an optional port. The driver ignores one trailing `/`. A path, query, fragment, or non-HTTPS scheme fails the connection before the browser sign-in opens. For more information about the default host and the retry, see [Sign-in host and outbound access](odbc-v4-driver-sagemaker-idc.md#odbc-v4-driver-sagemaker-idc-sign-in-host).
+
+The following table describes the `SageMakerSignInEndpointOverride` parameter.
+
+
+
+| **Connection string name** | **Parameter type** | **Default value** | **Connection string example** | 
+| --- | --- | --- | --- | 
+| SageMakerSignInEndpointOverride | Optional | none | SageMakerSignInEndpointOverride=signin.datazone.us-east-2.on.aws | 
 
 Endpoint overrides must specify a valid HTTPS endpoint. If you provide a host without a scheme, the driver adds `https://`; an explicit non-HTTPS scheme fails validation.

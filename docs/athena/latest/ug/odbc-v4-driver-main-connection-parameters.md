@@ -120,10 +120,18 @@ Set `EngineVersion` to `DuckDB` or `Athena engine version 3` to select a connect
 ## DSN and connection-string syntax
 <a name="odbc-v4-driver-dsn-selection"></a>
 
-For a DSN-less connection, start the connection string with `DRIVER={Amazon Athena ODBC (x64)};` and supply the required connection parameters. Use braces around values containing semicolons; escape a closing brace by doubling it.
+For a DSN-less connection, start the connection string with the `DRIVER` value for your driver and supply the required connection parameters. Use braces around values containing semicolons; escape a closing brace by doubling it.
 
 The first occurrence of a repeated key is used. If `DSN` and `FILEDSN` are both present, the first is selected. The same first-occurrence rule applies to `DSN` and `DRIVER`.
 
+The following ODBC connection string starts a DSN-less connection with the 64-bit driver:
+
 ```
 DRIVER={Amazon Athena ODBC (x64)};AwsRegion=us-west-2;Workgroup=my-duckdb-workgroup;AuthenticationType=Default Credentials;
+```
+
+The following ODBC connection string starts a DSN-less connection with the Windows 32-bit driver:
+
+```
+DRIVER={Amazon Athena ODBC (x86)};AwsRegion=us-west-2;Workgroup=my-duckdb-workgroup;AuthenticationType=Default Credentials;
 ```

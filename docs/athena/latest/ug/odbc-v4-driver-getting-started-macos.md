@@ -9,7 +9,7 @@ Choose a workgroup and authentication method, and grant the connection credentia
 
 Use the platform installer for your client computer and configure the installed driver with your ODBC driver manager.
 
-Open the `AmazonAthenaODBC-4.0.0.0-macos11-universal.pkg` package and follow the installer. Check the installed package receipts with `pkgutil`.
+Open the `AmazonAthenaODBC-4.1.0.0-macos11-universal.pkg` package and follow the installer. Check the installed package receipts with `pkgutil`.
 
 ```bash
 pkgutil --pkgs | grep athena.odbc

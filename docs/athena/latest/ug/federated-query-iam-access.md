@@ -9,7 +9,10 @@ For information about attaching policies to IAM identities, see [Adding and remo
 +  [Example Policy to Allow an IAM Principal to Create a Data Source Connector](#fed-creating-iam) 
 
 **Example – Allow an IAM principal to run and return results using Athena Federated Query**  
-The following identity-based permissions policy allows actions that a user or other IAM principal requires to use Athena Federated Query. Principals who are allowed to perform these actions are able to run queries that specify Athena catalogs associated with a federated data source.    
+The following identity-based permissions policy allows actions that a user or other IAM principal requires to use Athena Federated Query. Principals who are allowed to perform these actions are able to run queries that specify Athena catalogs associated with a federated data source.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -68,6 +71,8 @@ The following identity-based permissions policy allows actions that a user or ot
     ]
 }
 ```
+
+------
 
 
 **Explanation of permissions**  

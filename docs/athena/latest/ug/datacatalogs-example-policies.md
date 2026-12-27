@@ -25,7 +25,10 @@ For a complete list of Amazon Athena actions, see the API action names in the [A
 + [Example Policy for Metadata Operations on Data Catalogs](#datacatalog-policy-metadata-operations)
 
 **Example policy for full access to all data catalogs**  
-The following policy allows full access to all data catalog resources that might exist in the account. We recommend that you use this policy for those users in your account that must administer and manage data catalogs for all other users.    
+The following policy allows full access to all data catalog resources that might exist in the account. We recommend that you use this policy for those users in your account that must administer and manage data catalogs for all other users.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -45,8 +48,13 @@ The following policy allows full access to all data catalog resources that might
 }
 ```
 
+------
+
 **Example policy for full access to a specified Data Catalog**  
-The following policy allows full access to the single specific data catalog resource, named `datacatalogA`. You could use this policy for users with full control over a particular data catalog.    
+The following policy allows full access to the single specific data catalog resource, named `datacatalogA`. You could use this policy for users with full control over a particular data catalog.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -67,8 +75,13 @@ The following policy allows full access to the single specific data catalog reso
    } ] }
 ```
 
+------
+
 **Example policy for querying a specified Data Catalog**  
-In the following policy, a user is allowed to run queries on the specified `datacatalogA`. The user is not allowed to perform management tasks for the data catalog itself, such as updating or deleting it.     
+In the following policy, a user is allowed to run queries on the specified `datacatalogA`. The user is not allowed to perform management tasks for the data catalog itself, such as updating or deleting it.   
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -80,8 +93,13 @@ In the following policy, a user is allowed to run queries on the specified `data
    ] } ] }
 ```
 
+------
+
 **Example policy for management operations on a specified Data Catalog**  
-In the following policy, a user is allowed to create, delete, obtain details, and update a data catalog `datacatalogA`.     
+In the following policy, a user is allowed to create, delete, obtain details, and update a data catalog `datacatalogA`.   
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -92,8 +110,13 @@ In the following policy, a user is allowed to create, delete, obtain details, an
     ] } ] }
 ```
 
+------
+
 **Example policy for listing data catalogs**  
-The following policy allows all users to list all data catalogs:    
+The following policy allows all users to list all data catalogs:  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -111,8 +134,13 @@ The following policy allows all users to list all data catalogs:
 }
 ```
 
+------
+
 **Example policy for metadata operations on data catalogs**  
-The following policy allows metadata operations on data catalogs:    
+The following policy allows metadata operations on data catalogs:  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -132,3 +160,5 @@ The following policy allows metadata operations on data catalogs:
     ]
 }
 ```
+
+------

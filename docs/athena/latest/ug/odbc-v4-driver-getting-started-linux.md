@@ -10,7 +10,7 @@ Choose a workgroup and authentication method, and grant the connection credentia
 Use the platform installer for your client computer and configure the installed driver with your ODBC driver manager.
 
 ```bash
-sudo rpm -Uvh AmazonAthenaODBC-4.0.0.0-x86_64.rpm
+sudo rpm -Uvh AmazonAthenaODBC-4.1.0.0-x86_64.rpm
 rpm -qa | grep amazon-athena-odbc-driver
 ```
 

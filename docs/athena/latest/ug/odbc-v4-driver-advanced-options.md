@@ -18,7 +18,7 @@ The following table describes fetch size.
 ## ResultFetcher
 <a name="odbc-v4-driver-advanced-options-result-fetcher"></a>
 
-The default `ResultFetcher` value is `auto`. For DuckDB, `auto` uses the Arrow `GetQueryResultStream` API with Athena-managed results and the S3 fetcher with bucket results.
+The default `ResultFetcher` value is `auto`. For DuckDB, `auto` uses the Arrow `GetQueryResultStream` API with Athena-managed results and the S3 fetcher with bucket results. The Windows 32-bit driver does not support the Arrow result fetcher and uses `GetQueryResults` with Athena-managed results.
 
 The following table shows which explicit fetchers the driver accepts for each engine and result storage.
 
@@ -27,7 +27,7 @@ The following table shows which explicit fetchers the driver accepts for each en
 | Fetcher | Engine version 3 | DuckDB, managed results | DuckDB, S3 results | 
 | --- | --- | --- | --- | 
 | GetQueryResults | Accepted | Accepted | Accepted | 
-| GetQueryResultStream | Rejected | Accepted | Rejected | 
+| GetQueryResultStream | Rejected | Accepted. Rejected on the Windows 32-bit driver. | Rejected | 
 | GetQueryResultsStream | Accepted | Rejected | Rejected | 
 | S3 | Accepted | Rejected | Accepted | 
 
@@ -81,20 +81,6 @@ Set this parameter to `0` or `1`. Any other value causes the connection to fail.
 <a name="odbc-v4-driver-advanced-options-use-query-to-list-tables"></a>
 
 For Lambda catalogs, the default `UseQueryToListTables=1` submits a query to list tables. Set it to `0` to use `ListTableMetadata`.
-
-## Compatibility metadata parameters
-<a name="odbc-v4-driver-query-advanced-options-external-catalogs"></a>
-
-The driver accepts `QueryExternalCatalogs` and `MetadataRetrievalMethod` for connection-string compatibility. `MetadataRetrievalMethod=ProxyAPI` sets `QueryExternalCatalogs=1`; use `UseQueryToListTables` to control Lambda-catalog table listing.
-
-The following table describes metadata compatibility options.
-
-
-
-| Parameter | Default | Behavior | 
-| --- | --- | --- | 
-| QueryExternalCatalogs | Unset | Compatibility setting. | 
-| MetadataRetrievalMethod | Unset | ProxyAPI maps to QueryExternalCatalogs=1. | 
 
 ## Verify SSL
 <a name="odbc-v4-driver-advanced-options-verify-ssl"></a>
@@ -161,7 +147,7 @@ Use the following operating-system guidance to configure certificate verificatio
 
 | Operating system | Default behavior | Private CA configuration | 
 | --- | --- | --- | 
-| Windows | The driver selects the WinHTTP client and passes an explicit TrustedCerts value through the SDK client configuration. | Use the certificate configuration supported by your client environment. | 
+| Windows | The driver uses the Windows certificate store and does not support TrustedCerts. | Import the private CA certificate into the Windows certificate store and remove TrustedCerts from the connection settings. | 
 | Linux | If TrustedCerts is unset, the driver checks readable files specified by CURL\_CA\_BUNDLE, then SSL\_CERT\_FILE, then known system paths. It performs this check when initializing a client. | Set TrustedCerts to your CA bundle path to override the environment variables and system paths. | 
 | macOS | If TrustedCerts is unset, the driver leaves the SDK client certificate path unchanged. | Set TrustedCerts to your CA bundle path. | 
 

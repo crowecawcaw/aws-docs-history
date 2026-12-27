@@ -7,7 +7,10 @@ The permission policy examples in this topic demonstrate required allowed action
 +  [Example Policy to Allow an IAM Principal to Create an Athena Data Connector for External Hive Metastore](#hive-creating-iam) 
 
 **Example – Allow an IAM principal to query data using Athena Data Connector for External Hive Metastore**  
-The following policy is attached to IAM principals in addition to the [AWS managed policy: AmazonAthenaFullAccess](security-iam-awsmanpol.md#amazonathenafullaccess-managed-policy), which grants full access to Athena actions.    
+The following policy is attached to IAM principals in addition to the [AWS managed policy: AmazonAthenaFullAccess](security-iam-awsmanpol.md#amazonathenafullaccess-managed-policy), which grants full access to Athena actions.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -45,6 +48,8 @@ The following policy is attached to IAM principals in addition to the [AWS manag
 }
 ```
 
+------
+
 
 **Explanation of permissions**  
 
@@ -54,7 +59,10 @@ The following policy is attached to IAM principals in addition to the [AWS manag
 |  <pre>"lambda:GetFunction",<br />"lambda:GetLayerVersion",<br />"lambda:InvokeFunction"</pre>  | Allows queries to invoke the AWS Lambda functions specified in the Resource block. For example, arn:aws:lambda:\*:{{MyAWSAcctId}}:function:{{MyAthenaLambdaFunction}}, where {{MyAthenaLambdaFunction}} specifies the name of a Lambda function to be invoked. Multiple functions can be specified as shown in the example. | 
 
 **Example – Allow an IAM principal to create an Athena Data Connector for External Hive Metastore**  
-The following policy is attached to IAM principals in addition to the [AWS managed policy: AmazonAthenaFullAccess](security-iam-awsmanpol.md#amazonathenafullaccess-managed-policy), which grants full access to Athena actions.    
+The following policy is attached to IAM principals in addition to the [AWS managed policy: AmazonAthenaFullAccess](security-iam-awsmanpol.md#amazonathenafullaccess-managed-policy), which grants full access to Athena actions.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -82,5 +90,7 @@ The following policy is attached to IAM principals in addition to the [AWS manag
     ]
 }
 ```
+
+------
  **Explanation of Permissions**   
 Allows queries to invoke the AWS Lambda functions for the AWS Lambda functions specified in the `Resource` block. For example, `arn:aws:lambda:*:{{MyAWSAcctId}}:function:{{MyAthenaLambdaFunction}}`, where {{MyAthenaLambdaFunction}} specifies the name of a Lambda function to be invoked. Multiple functions can be specified as shown in the example.

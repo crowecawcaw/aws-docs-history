@@ -49,6 +49,8 @@ Use the following table when you explicitly set `ResultFetcher`. Combinations ma
 | GetQueryResultStream | Not available | Accepted | Not available | 
 | S3 | Accepted; see the restriction below. | Not available | Accepted | 
 
+The Windows 32-bit driver does not support the Arrow `GetQueryResultStream` fetcher. For more information, see [ResultFetcher](odbc-v4-driver-advanced-options.md#odbc-v4-driver-advanced-options-result-fetcher).
+
 On engine version 3, `S3` is accepted as a connection option, but reading results with this fetcher requires an Amazon S3 result location. Use `auto` for Athena-managed results.
 
 For DuckDB, `UseResultsetStreaming` and `EnableS3Fetcher` must be absent, empty, or the literal string `0`. Remove those legacy toggles and select a supported `ResultFetcher`.

@@ -68,6 +68,16 @@ The AWS Region where the AWS Identity and Access Management Identity Center inst
 | --- | --- | --- | --- | 
 | sso\_oidc\_region | Required | none | sso\_oidc\_region=us-east-1; | 
 
+## Workgroup for projects with several Athena connections
+<a name="odbc-v4-driver-sagemaker-idc-workgroup"></a>
+
+When a SageMaker Unified Studio project has more than one Athena connection, the driver uses the connection whose workgroup matches `Workgroup`. If `Workgroup` is missing or matches none of them, the connection fails. For more information about the parameter, see [Workgroup](odbc-v4-driver-main-connection-parameters.md#odbc-v4-driver-workgroup).
+
+## Sign-in host and outbound access
+<a name="odbc-v4-driver-sagemaker-idc-sign-in-host"></a>
+
+The driver redeems the IAM Identity Center access token at `https://signin.datazone.{{region}}.on.aws`. If your network allows outbound HTTPS only to listed hosts, add this host. If the host is unreachable or returns HTTP 403, the driver retries once at `https://datazone.{{region}}.api.aws`. It does not retry after an authentication error, or when `SageMakerEndpointOverride` or `SageMakerSignInEndpointOverride` is set. For more information about changing the sign-in host, see [SageMaker sign-in endpoint override](odbc-v4-driver-endpoint-overrides.md#odbc-v4-driver-endpoint-overrides-sagemaker-signin).
+
 ## SSO OIDC cache
 <a name="odbc-v4-driver-sagemaker-idc-sso-oidc-cache"></a>
 
