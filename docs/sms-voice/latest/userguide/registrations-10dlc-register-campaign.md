@@ -165,4 +165,4 @@ Don't use placeholder text in your sample MMS images. The example MMS images tha
 
 1. Choose **Submit registration**. 
 **Note**  
-After your 10DLC campaign registration has been approved you can request a new 10DLC phone number or use an existing 10DLC phone number and associate it with the 10DLC campaign. For more information on registering for 10DLC, see [Requesting dedicated long codes](phone-numbers-request-long-code.md).
+After your 10DLC campaign registration has been approved you can request a new 10DLC phone number or use an existing 10DLC phone number and associate it with the 10DLC campaign. For more information on registering for 10DLC, see [Requesting dedicated long codes using AWS End User Messaging SMS](phone-numbers-request-long-code.md).

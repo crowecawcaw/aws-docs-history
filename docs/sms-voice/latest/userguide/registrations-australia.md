@@ -6,6 +6,10 @@ Starting July 1, 2026, the Australian Communications and Media Authority (ACMA) 
 
 Follow these directions to register your sender ID in Australia.
 
+**Note**  
+Processing of Australia sender ID registrations is on hold December 24, 2026–January 4, 2027. Registrations that are in progress or that you submit during this period resume processing after January 4, 2027 at the earliest.  
+Expect delays in approval. Sender IDs that are already registered aren't affected.
+
 ## Before you begin
 <a name="registrations-australia-before-you-begin"></a>
 

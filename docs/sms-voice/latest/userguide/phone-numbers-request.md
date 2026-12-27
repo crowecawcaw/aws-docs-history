@@ -7,7 +7,7 @@ Using the AWS End User Messaging SMS console, we’ll recommend one of the below
 **Note**  
 Depending on the country, the following phone number types have to be requested in the Support Center Console.  
 **Short codes** – [Requesting dedicated short codes](phone-numbers-request-short-code.md).
-**Long codes** – [Requesting dedicated long codes](phone-numbers-request-long-code.md).
+**Long codes** – [Requesting dedicated long codes using AWS End User Messaging SMS](phone-numbers-request-long-code.md).
 
 **Note**  
 You must use a **Resource policy** to share the phone number with Amazon Pinpoint or Amazon SNS even if you are using the same AWS account.
@@ -50,7 +50,7 @@ MMS capabilities are only available in certain countries and are only supported 
 1. Under **Select originator type**, choose either the recommend phone number type or one of the available number types. The available options are based on the use case information you filled out in the previous steps. 
    + If you choose 10DLC and already have a registered campaign you can choose the campaign from the **Associate to registered campaign** to add the 10DLC phone number to the 10DLC campaign.
    + If the number type you want isn't available you can choose **Previous** to go back and modify your use case. Also check the [Supported countries and regions for SMS messaging with AWS End User Messaging SMS](phone-numbers-sms-by-country.md) to make sure the originator type you want is supported in the destination country.
-   + If you want to request a short code or long code you may need to open a case with Support. For more information, see [Requesting dedicated short codes](phone-numbers-request-short-code.md) and [Requesting dedicated long codes](phone-numbers-request-long-code.md).
+   + If you want to request a short code or long code you may need to open a case with Support. For more information, see [Requesting dedicated short codes](phone-numbers-request-short-code.md) and [Requesting dedicated long codes using AWS End User Messaging SMS](phone-numbers-request-long-code.md).
 
 1. Use **Resource policy** to share your phone number other AWS accounts or AWS services. To share the phone number at a later time, see [Sharing a phone number, pool, opt-out list, or sender ID](shared-resources.md#sharing-share). For more information on **Resource policy**, see [Working with shared resources in AWS End User Messaging SMS](shared-resources.md).
 **Note**  
@@ -102,7 +102,7 @@ The **Messaging capabilities** (SMS, MMS, or VOICE) are specified in the 10DLC r
    + For a 10DLC phone number you have to choose the registered brand and registered campaign to associate with the 10DLC phone number request.
      + Use **Associate to registered brand** to choose a brand.
      + Use **Associate to registered campaign** to choose a campaign.
-   + If you want to request a short code or long code you need to open a case with Support. For more information, see [Requesting dedicated short codes](phone-numbers-request-short-code.md) and [Requesting dedicated long codes](phone-numbers-request-long-code.md).
+   + If you want to request a short code or long code you need to open a case with Support. For more information, see [Requesting dedicated short codes](phone-numbers-request-short-code.md) and [Requesting dedicated long codes using AWS End User Messaging SMS](phone-numbers-request-long-code.md).
 
 1. Use **Resource policy** to share your resources with other AWS accounts or AWS services. To share the phone number at a later time, see [Sharing a phone number, pool, opt-out list, or sender ID](shared-resources.md#sharing-share). For more information on **Resource policy**, see [Working with shared resources in AWS End User Messaging SMS](shared-resources.md).
 **Note**  

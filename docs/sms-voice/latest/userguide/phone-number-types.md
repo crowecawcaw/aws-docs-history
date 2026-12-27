@@ -170,7 +170,7 @@ Answer the following questions to determine the right type of origination identi
 1. Are dedicated long codes available in the country that you plan to send messages to? For a list of countries that support dedicated long codes, see [Supported countries and regions for SMS](phone-numbers-sms-by-country.md).
    + If you answered **Yes**, you can use a dedicated long code. However, if any other type of dedicated identity is available in that country (such as Sender IDs or short codes), you should use the other identity type instead. Carriers are more likely to block messages that are sent using long codes if other origination identity types are also available.
 
-     For more information about requesting dedicated SMS long codes, see [Requesting dedicated long codes](phone-numbers-request-long-code.md).
+     For more information about requesting dedicated SMS long codes, see [Requesting dedicated long codes using AWS End User Messaging SMS](phone-numbers-request-long-code.md).
 
      If you want to determine what kind of origination identity to use for another country, return to [question 1](#one-way-q1). Otherwise, **stop here**.
    + If you answered **No**, you can start sending without obtaining an origination ID. Your messages are sent using an origination identity that is shared with other users. The capabilities of the mobile networks in the destination country determine what identity is shown to recipients when they receive a message from you. In countries that support unregistered Sender IDs, your messages are sent using a generic Sender ID (such as "NOTICE"). In countries that don't support Sender IDs, your messages are sent from a random long code or short code. 
@@ -215,7 +215,7 @@ Answer the following questions to determine the right type of origination identi
    + If you answered **Yes**, use a dedicated short code. For more information about requesting a short code, see [Requesting dedicated short codes](phone-numbers-request-short-code.md).
 
      If you want to determine what kind of origination number to use for another country, return to [question 1](#two-way-q1). Otherwise, **stop here**.
-   + If you answered **No**, use a dedicated long code. For more information about requesting dedicated SMS long codes, see [Requesting dedicated long codes](phone-numbers-request-long-code.md).
+   + If you answered **No**, use a dedicated long code. For more information about requesting dedicated SMS long codes, see [Requesting dedicated long codes using AWS End User Messaging SMS](phone-numbers-request-long-code.md).
 **Note**  
 If both dedicated short codes and dedicated long codes are available in the destination country, you should use a dedicated short code. Mobile carriers are more likely to block or limit the messages that are sent from long codes if short codes are also available.
 

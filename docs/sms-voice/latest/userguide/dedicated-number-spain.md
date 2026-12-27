@@ -5,9 +5,9 @@
 Registering a dedicated number is the first step in creating an origination identity.
 
 **Important**  
-New Spain short code provisioning is temporarily on hold. If you need a dedicated number for Spain, request a long code instead. For more information, see [Requesting dedicated long codes](phone-numbers-request-long-code.md).
+New Spain short code provisioning is temporarily on hold. If you need a dedicated number for Spain, request a long code instead. For more information, see [Requesting dedicated long codes using AWS End User Messaging SMS](phone-numbers-request-long-code.md).
 
-To request a long code phone number, see [Requesting dedicated long codes](phone-numbers-request-long-code.md).
+To request a long code phone number, see [Requesting dedicated long codes using AWS End User Messaging SMS](phone-numbers-request-long-code.md).
 
 Follow these directions to register your dedicated number in Spain.
 

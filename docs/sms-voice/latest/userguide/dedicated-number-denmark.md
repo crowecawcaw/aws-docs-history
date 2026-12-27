@@ -4,7 +4,7 @@
 
 Registering a dedicated number is the first step in creating an origination identity.
 
-To request a long code phone number, see [Requesting dedicated long codes](phone-numbers-request-long-code.md).
+To request a long code phone number, see [Requesting dedicated long codes using AWS End User Messaging SMS](phone-numbers-request-long-code.md).
 
 Follow these directions to register your dedicated number in Denmark.
 
