@@ -145,7 +145,10 @@ The following example policies demonstrate how you could control user access to 
 #### [ Example 1: Allow users to get data from a stream ]
 
 **Example**  
- This policy allows a user or group to perform the `DescribeStreamSummary`, `GetShardIterator`, and `GetRecords` operations on the specified stream and `ListStreams` on any stream. This policy could be applied to users who should be able to get data from a specific stream.     
+ This policy allows a user or group to perform the `DescribeStreamSummary`, `GetShardIterator`, and `GetRecords` operations on the specified stream and `ListStreams` on any stream. This policy could be applied to users who should be able to get data from a specific stream.   
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -176,10 +179,15 @@ The following example policies demonstrate how you could control user access to 
 ```
 
 ------
+
+------
 #### [ Example 2: Allow users to add data to any stream in the account ]
 
 **Example**  
-This policy allows a user or group to use the `PutRecord` operation with any of the account's streams. This policy could be applied to users that should be able to add data records to all streams in an account.    
+This policy allows a user or group to use the `PutRecord` operation with any of the account's streams. This policy could be applied to users that should be able to add data records to all streams in an account.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -200,10 +208,15 @@ This policy allows a user or group to use the `PutRecord` operation with any of 
 ```
 
 ------
+
+------
 #### [ Example 3: Allow any Kinesis Data Streams action on a specific stream ]
 
 **Example**  
-This policy allows a user or group to use any Kinesis Data Streams operation on the specified stream. This policy could be applied to users that should have administrative control over a specific stream.    
+This policy allows a user or group to use any Kinesis Data Streams operation on the specified stream. This policy could be applied to users that should have administrative control over a specific stream.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -222,10 +235,15 @@ This policy allows a user or group to use any Kinesis Data Streams operation on 
 ```
 
 ------
+
+------
 #### [ Example 4: Allow any Kinesis Data Streams action on any stream ]
 
 **Example**  
-This policy allows a user or group to use any Kinesis Data Streams operation on any stream in an account. Because this policy grants full access to all your streams, you should restrict it to administrators only.    
+This policy allows a user or group to use any Kinesis Data Streams operation on any stream in an account. Because this policy grants full access to all your streams, you should restrict it to administrators only.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -242,6 +260,8 @@ This policy allows a user or group to use any Kinesis Data Streams operation on 
     ]
 }
 ```
+
+------
 
 ------
 
@@ -297,7 +317,10 @@ Multiple Principals (can be combination of account, user, role) – `{"AWS":["12
 ------
 #### [ Example 1: Write access to the data stream ]
 
-**Example**    
+**Example**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -324,9 +347,14 @@ Multiple Principals (can be combination of account, user, role) – `{"AWS":["12
 ```
 
 ------
+
+------
 #### [ Example 2: Read access to the data stream ]
 
-**Example**    
+**Example**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -353,10 +381,15 @@ Multiple Principals (can be combination of account, user, role) – `{"AWS":["12
 ```
 
 ------
+
+------
 #### [ Example 3: Share enhanced fan-out read access to a registered consumer ]
 
 **Example**  
-Data stream policy statement:     
+Data stream policy statement:   
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -379,7 +412,12 @@ Data stream policy statement:
     ]
 }
 ```
-Consumer policy statement:    
+
+------
+Consumer policy statement:  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -402,6 +440,8 @@ Consumer policy statement:
     ]
 }
 ```
+
+------
 Wildcard (\*) is not supported for actions or principal field in order maintain the principle of least privilege.. 
 
 ------
