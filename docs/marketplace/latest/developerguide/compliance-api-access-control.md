@@ -591,6 +591,8 @@ The `aws-marketplace:VerificationType` condition key filters verification proces
 
 Valid values for this condition key are:
 + `BusinessVerification`
++ `BankAccountVerification`
++ `AuthorizedUserVerification`
 
 **Note**  
 Evidence management operations (`CreateVerificationEvidence`, `UpdateVerificationEvidence`, `GetVerificationEvidence`, `ListVerificationEvidence`) do not use this condition key because the verification type is already encoded in the resource ARN.
