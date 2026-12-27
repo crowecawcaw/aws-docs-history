@@ -17,6 +17,9 @@ There are different options to perform planned maintenance on nodes, resources, 
 Use maintenance mode if you want to make any changes to the configuration or take control of the resources and nodes in the cluster. In most cases, this is the safest option for administrative tasks.
 
 **Example**  
+
+------
+#### [ On ]
 Use one of the following commands to turn on maintenance mode.  
 
 ```console
@@ -26,6 +29,9 @@ Use one of the following commands to turn on maintenance mode.
 ```console
 # crm configure property maintenance-mode="true"
 ```
+
+------
+#### [ Off ]
 Use one of the following commands to turn off maintenance mode.  
 
 ```console
@@ -35,6 +41,8 @@ Use one of the following commands to turn off maintenance mode.
 ```console
 # crm configure property maintenance-mode="false"
 ```
+
+------
 
 ## Placing a node in standby mode
 <a name="node-standby-nw-sles"></a>

@@ -369,6 +369,9 @@ The minor difference in creating SAP instance resources between classic and simp
 The SAP instance is started and stopped using cluster resources.
 
 **Example**  
+
+------
+#### [ ENSA1 ]
 Create an **ASCS** SAP instance resource:  
 
 ```console
@@ -438,6 +441,9 @@ priority="1000"
   meta \
   priority="1000"
   ```
+
+------
+#### [ ENSA2 ]
 Create an **ASCS** SAP instance resource:  
 
 ```console
@@ -500,6 +506,8 @@ op monitor interval="11" timeout="60" on-fail="restart"
   op monitor interval="11" timeout="60" on-fail="restart"
   ```
 
+------
+
 The difference between ENSA1 and ENSA2 is that ENSA2 allows the lock table to be consumed remotely, which means that for ENSA2, ASCS can restart in its current location (assuming the node is still available). This change impacts stickiness, migration and priority parameters. Ensure that you use the right command for your enqueue version.
 
 ## Create SAPInstance resources (classic only)
@@ -508,6 +516,9 @@ The difference between ENSA1 and ENSA2 is that ENSA2 allows the lock table to be
 The SAP instance is started and stopped using cluster resources.
 
 **Example**  
+
+------
+#### [ ENSA1 ]
 Create an **ASCS** SAPInstance resource:  
 
 ```console
@@ -573,6 +584,9 @@ priority="1000"
   meta \
   priority="1000"
   ```
+
+------
+#### [ ENSA2 ]
 Create an **ASCS** SAPInstance resource:  
 
 ```console
@@ -630,6 +644,8 @@ op monitor interval="11" timeout="60" on-fail="restart"
   op stop interval="0" timeout="240" \
   op monitor interval="11" timeout="60" on-fail="restart"
   ```
+
+------
 
 The change between ENSA1 and ENSA2 allows the lock table to be consumed remotely. If the node is still available, ASCS can restart in its current location for ENSA2. This impacts stickiness, migration, and priority parameters. Make sure to use the right command, depending on your enqueue server.
 
