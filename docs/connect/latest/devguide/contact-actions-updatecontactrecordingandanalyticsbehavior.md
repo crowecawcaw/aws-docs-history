@@ -78,7 +78,7 @@ Sets contact recording behavior, including analysis behavior and which participa
         }
     },
     
-    "ScreenRecordingBehavior": { // Optional configuration for agent screen recording. Can be defined independently or alongside any channel behavior.
+    "ScreenRecordingBehavior": { // Optional configuration for agent screen recording.
         "ScreenRecordedParticipants": [ ] a list of participants for which to record their screen, can only include "Agent". An empty list disables screen recording. Must be set statically.
     }
 }
@@ -117,8 +117,20 @@ None.
 ## Errors
 <a name="updatecontactrecordingandanalyticsbehavior-errors"></a>
 + **NoMatchingError** - if no other Error matches. Must always be defined.
-+ **ChannelMismatch** - if the media channel that initiated the contact is not the same as the one defined in the action. For screen recording, any channel other than voice, chat or tasks would result in this branch being taken. Must always be defined.
++ **ChannelMismatch** - if the media channel that initiated the contact is not the same as the one defined in the action. For screen recording, any channel other than voice, chat or tasks would result in this branch being taken. Must always be defined. For voicemail, a contact that isn't a task contact takes this branch.
 + **InFlightRedactionConfigurationFailed** - if starting/stopping in-flight chat redaction fails. Must be defined if chat behavior is defined in action.
+
+## Restrictions
+<a name="updatecontactrecordingandanalyticsbehavior-restrictions"></a>
+
+The following restrictions apply to this action:
++ `VoicemailBehavior` is supported only for voicemail task contacts.
++ If `Enabled` is `"True"`, the flow must also contain a StartExistingMessageProcessing action with `"MediaChannel": "Voicemail"`, or the flow can't be published. For voicemail, `ProcessingTimeoutSeconds` can be 0 to 3600. Use 0 to start analysis without waiting for it to finish. (The flow designer adds this action for you.)
++ `SummaryConfiguration` isn't supported for voicemail, and neither are the `RealTime`, `PostContact`, or `AutomatedInteraction` analytics modes.
++ Only one analytics language is supported.
++ You must enable Contact Lens for the instance. If you don't, or if the instance is in Asia Pacific (Osaka), the action takes the `NoMatchingError` branch.
++ `VoicemailBehavior` is available only when next generation Connect Customer is enabled for the instance.
++ Each action can define only one of `ChatBehavior`, `EmailBehavior`, `VoiceBehavior`, `ScreenRecordingBehavior`, or `VoicemailBehavior`.
 
 ## Corresponding block in the UI
 <a name="updatecontactrecordingandanalyticsbehavior-ui"></a>
