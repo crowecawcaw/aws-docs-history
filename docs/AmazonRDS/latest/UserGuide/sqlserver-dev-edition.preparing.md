@@ -52,17 +52,20 @@ The following table lists the supported SQL Server Developer Edition version and
 
 | SQL Server Version | Supported CU | KB Article | Download File Name | 
 | --- | --- | --- | --- | 
+| SQL Server 2025 (Enterprise/Standard Developer Edition) | `CU11` | [KB5129223](https://support.microsoft.com/en-us/servicing/sql/sql-server-2025/cumulative-update/kb5129223-cu11) | `SQLServer2025-KB5129223-x64.exe` | 
 | SQL Server 2025 (Enterprise/Standard Developer Edition) | `CU10` | [KB5125471](https://support.microsoft.com/en-us/servicing/sql/sql-server-2025/cumulative-update/kb5125471-cu10) | `SQLServer2025-KB5125471-x64.exe` | 
 | SQL Server 2025 (Enterprise/Standard Developer Edition) | `CU9` | [KB5122048](https://support.microsoft.com/en-us/servicing/sql/sql-server-2025/cumulative-update/kb5122048-cu9) | `SQLServer2025-KB5122048-x64.exe` | 
 | SQL Server 2025 (Enterprise/Standard Developer Edition) | `CU8` | [KB5104822](https://support.microsoft.com/en-us/servicing/sql/sql-server-2025/cumulative-update/kb5104822-cu8) | `SQLServer2025-KB5104822-x64.exe` | 
 | SQL Server 2025 (Enterprise/Standard Developer Edition) | `CU7` | [KB5096981](https://support.microsoft.com/en-us/servicing/sql/sql-server-2025/cumulative-update/kb5096981-cu7) | `SQLServer2025-KB5096981-x64.exe` | 
 | SQL Server 2025 (Enterprise/Standard Developer Edition) | `CU6` | [KB5093421](https://learn.microsoft.com/en-us/troubleshoot/sql/releases/sqlserver-2025/cumulativeupdate6) | `SQLServer2025-KB5093421-x64.exe` | 
 | SQL Server 2025 (Enterprise/Standard Developer Edition) | `CU5` | [KB5084896](https://learn.microsoft.com/en-us/troubleshoot/sql/releases/sqlserver-2025/cumulativeupdate5) | `SQLServer2025-KB5084896-x64.exe` | 
+| SQL Server 2022 | `CU28` | [KB5125472](https://support.microsoft.com/en-us/servicing/sql/sql-server-2022/cumulative-update/kb5125472-cu28) | `SQLServer2022-KB5125472-x64.exe` | 
 | SQL Server 2022 | `CU27 GDR` | [KB5126934](https://support.microsoft.com/en-us/servicing/sql/sql-server-2022/cumulative-update/kb5126934-cu27-gdr-october-2026) | `SQLServer2022-KB5126934-x64.exe` | 
 | SQL Server 2022 | `CU27` | [KB5104824](https://support.microsoft.com/en-us/servicing/sql/sql-server-2022/cumulative-update/kb5104824-cu27) | `SQLServer2022-KB5104824-x64.exe` | 
 | SQL Server 2022 | `CU26` | [KB5093420](https://support.microsoft.com/en-us/servicing/sql/sql-server-2022/cumulative-update/kb5093420-cu26) | `SQLServer2022-KB5093420-x64.exe` | 
 | SQL Server 2022 | `CU25` | [KB5081477](https://learn.microsoft.com/en-us/troubleshoot/sql/releases/sqlserver-2022/cumulativeupdate25) | `SQLServer2022-KB5081477-x64.exe` | 
 | SQL Server 2022 | `CU21` | [KB5065865](https://learn.microsoft.com/en-us/troubleshoot/sql/releases/sqlserver-2022/cumulativeupdate21) | `SQLServer2022-KB5065865-x64.exe` | 
+| SQL Server 2019 | `CU32 GDR` | [KB5132745](https://support.microsoft.com/en-us/servicing/sql/sql-server-2019/cumulative-update/kb5132745-cu32-gdr-november-2026) | `SQLServer2019-KB5132745-x64.exe` | 
 | SQL Server 2019 | `CU32 GDR` | [KB5128494](https://support.microsoft.com/en-us/servicing/sql/sql-server-2019/cumulative-update/kb5128494-cu32-gdr-october-2026) | `SQLServer2019-KB5128494-x64.exe` | 
 | SQL Server 2019 | `CU32 GDR` | [KB5122772](https://support.microsoft.com/en-us/servicing/sql/sql-server-2019/cumulative-update/kb5122772-cu32-gdr-september-2026) | `SQLServer2019-KB5122772-x64.exe` | 
 | SQL Server 2019 | `CU32 GDR` | [KB5102335](https://support.microsoft.com/en-us/servicing/sql/sql-server-2019/general-distribution-release/kb5102335-july) | `SQLServer2019-KB5102335-x64.exe` | 

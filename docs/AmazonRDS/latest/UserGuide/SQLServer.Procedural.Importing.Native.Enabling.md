@@ -35,7 +35,10 @@ You might use both global condition context keys and have the `aws:SourceArn` va
 
 In the trust relationship, make sure to use the `aws:SourceArn` global condition context key with the full ARN of the resources accessing the role. For native backup and restore, make sure to include both the DB option group and the DB instances, as shown in the following example.
 
-**Example of trust relationship with global condition context key for native backup and restore**    
+**Example of trust relationship with global condition context key for native backup and restore**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -62,9 +65,14 @@ In the trust relationship, make sure to use the `aws:SourceArn` global condition
 }
 ```
 
+------
+
 The following example uses an ARN to specify a resource. For more information on using ARNs, see [ Amazon resource names (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html). 
 
-**Example of permissions policy for native backup and restore without encryption support**    
+**Example of permissions policy for native backup and restore without encryption support**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -97,10 +105,15 @@ The following example uses an ARN to specify a resource. For more information on
 }
 ```
 
+------
+
 **Example permissions policy for native backup and restore with encryption support**  
 If you want to encrypt your backup files, include an encryption key in your permissions policy. For more information about encryption keys, see [Getting started](https://docs.aws.amazon.com/kms/latest/developerguide/getting-started.html) in the *AWS Key Management Service Developer Guide*.  
 You must use a symmetric encryption KMS key to encrypt your backups. Amazon RDS doesn't support asymmetric KMS keys. For more information, see [Creating symmetric encryption KMS keys](https://docs.aws.amazon.com/kms/latest/developerguide/create-keys.html#create-symmetric-cmk) in the *AWS Key Management Service Developer Guide*.  
-The IAM role must also be a key user and key administrator for the KMS key, that is, it must be specified in the key policy. For more information, see [Creating symmetric encryption KMS keys](https://docs.aws.amazon.com/kms/latest/developerguide/create-keys.html#create-symmetric-cmk) in the *AWS Key Management Service Developer Guide*.  
+The IAM role must also be a key user and key administrator for the KMS key, that is, it must be specified in the key policy. For more information, see [Creating symmetric encryption KMS keys](https://docs.aws.amazon.com/kms/latest/developerguide/create-keys.html#create-symmetric-cmk) in the *AWS Key Management Service Developer Guide*.
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -143,9 +156,14 @@ The IAM role must also be a key user and key administrator for the KMS key, that
 }
 ```
 
+------
+
 **Example permissions policy for native backup and restore using access points without encryption support**  
 The actions required to use S3 access points are the same as for S3 buckets. The resource path is updated to match the S3 access point ARN pattern.  
-Access points must be configured to use **Network origin: Internet** as RDS does not publish private VPCs. S3 traffic from RDS instances does not go through the public internet since it goes through private VPCs.  
+Access points must be configured to use **Network origin: Internet** as RDS does not publish private VPCs. S3 traffic from RDS instances does not go through the public internet since it goes through private VPCs.
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -181,9 +199,14 @@ Access points must be configured to use **Network origin: Internet** as RDS does
 }
 ```
 
+------
+
 **Example permissions policy for native backup and restore using access points for directory buckets without encryption support**  
 Directory buckets use a different, [session-based authorization mechanism](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-express-authenticating-authorizing.html) than general purpose buckets, so the only required permission for native backup restore is the bucket-level “s3express:CreateSession” permission. To configure object-level access, you must use [access points for directory buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-points-directory-buckets-policies.html).  
-Access points must be configured to use **Network origin: Internet** as RDS does not publish private VPCs. S3 traffic from RDS instances does not go through the public internet since it goes through private VPCs.  
+Access points must be configured to use **Network origin: Internet** as RDS does not publish private VPCs. S3 traffic from RDS instances does not go through the public internet since it goes through private VPCs.
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -203,3 +226,5 @@ Access points must be configured to use **Network origin: Internet** as RDS does
     ]
 }
 ```
+
+------

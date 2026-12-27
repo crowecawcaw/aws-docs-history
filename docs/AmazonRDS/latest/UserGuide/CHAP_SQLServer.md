@@ -9,10 +9,10 @@ Amazon RDS supports several versions and editions of Microsoft SQL Server. The f
 
 | Major version | Service Pack / GDR | Cumulative Update | Minor version | Knowledge Base Article | Release Date | 
 | --- | --- | --- | --- | --- | --- | 
-| SQL Server 2025 | Not applicable | CU10 | 17.0.5035.5 | [KB5125471](https://support.microsoft.com/en-us/servicing/sql/sql-server-2025/cumulative-update/kb5125471-cu10) | October 22, 2026 | 
-| SQL Server 2022 | GDR | CU27 GDR | 16.0.4305.5 | [KB5126934](https://support.microsoft.com/en-us/servicing/sql/sql-server-2022/cumulative-update/kb5126934-cu27-gdr-october-2026) | October 13, 2026 | 
-| SQL Server 2019 | GDR | CU32 GDR | 15.0.4500.2 | [KB5128494](https://support.microsoft.com/en-us/servicing/sql/sql-server-2019/cumulative-update/kb5128494-cu32-gdr-october-2026) | October 13, 2026 | 
-| SQL Server 2017 | GDR | CU31 GDR | 14.0.3560.2 | [KB5128496](https://support.microsoft.com/en-us/servicing/sql/sql-server-2017/cumulative-update/kb5128496-cu31-gdr-october-2026) | October 13, 2026 | 
+| SQL Server 2025 | Not applicable | CU11 | 17.0.5065.9 | [KB5129223](https://support.microsoft.com/en-us/servicing/sql/sql-server-2025/cumulative-update/kb5129223-cu11) | November 12, 2026 | 
+| SQL Server 2022 | Not applicable | CU28 | 16.0.4325.4 | [KB5125472](https://support.microsoft.com/en-us/servicing/sql/sql-server-2022/cumulative-update/kb5125472-cu28) | November 12, 2026 | 
+| SQL Server 2019 | GDR | CU32 GDR | 15.0.4510.2 | [KB5132745](https://support.microsoft.com/en-us/servicing/sql/sql-server-2019/cumulative-update/kb5132745-cu32-gdr-november-2026) | November 10, 2026 | 
+| SQL Server 2017 | GDR | CU31 GDR | 14.0.3570.2 | [KB5132746](https://support.microsoft.com/en-us/servicing/sql/sql-server-2017/cumulative-update/kb5132746-cu31-gdr-november-2026) | November 10, 2026 | 
 | SQL Server 2016 | SP3 GDR | Not applicable | 13.0.6500.1 | [KB5102340](https://support.microsoft.com/en-us/servicing/sql/sql-server-2016/general-distribution-release/kb5102340-july) | July 14, 2026 | 
 
 For information about licensing for SQL Server, see [Licensing Microsoft SQL Server on Amazon RDS](SQLServer.Concepts.General.Licensing.md). For information about SQL Server builds, see this Microsoft support article about [Where to find information about the latest SQL Server builds](https://support.microsoft.com/en-us/topic/kb957826-where-to-find-information-about-the-latest-sql-server-builds-43994ba5-9aed-2323-ea7c-d29fe9c4fbe8).

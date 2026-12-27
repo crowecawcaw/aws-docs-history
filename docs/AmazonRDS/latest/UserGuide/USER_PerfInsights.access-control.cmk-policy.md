@@ -11,7 +11,10 @@ Database Insights uses an AWS KMS key to encrypt sensitive data. When you enable
   If you specify a customer managed key, users in your account that call the Database Insights API need the `kms:Decrypt` and `kms:GenerateDataKey` permissions on the KMS key. You can configure these permissions through IAM policies. However, we recommend that you manage these permissions through your KMS key policy. For more information, see [Key policies in AWS KMS](https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html) in the *AWS Key Management Service Developer Guide*. 
 
 **Example**  
-The following example shows how to add statements to your KMS key policy. These statements allow access to Database Insights. Depending on how you use the KMS key, you might want to change some restrictions. Before adding statements to your policy, remove all comments.    
+The following example shows how to add statements to your KMS key policy. These statements allow access to Database Insights. Depending on how you use the KMS key, you might want to change some restrictions. Before adding statements to your policy, remove all comments.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -46,6 +49,8 @@ The following example shows how to add statements to your KMS key policy. These 
     ]
 }
 ```
+
+------
 
 ## How Database Insights uses AWS KMS customer managed key
 <a name="USER_PerfInsights.access-control.PI-using-KMS-cmk-policy"></a>

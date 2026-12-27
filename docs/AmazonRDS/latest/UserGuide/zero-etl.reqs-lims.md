@@ -37,7 +37,7 @@ The following limitations apply to RDS zero-ETL integrations.
 
 ## RDS for PostgreSQL limitations
 <a name="zero-etl.reqs-lims-rds-postgres"></a>
-+ The source database must be an RDS for PostgreSQL instance running version 15.7\+, 16.3\+, or 17.1\+. Earlier versions are not supported.
++ The source database must be an RDS for PostgreSQL instance running version 15.11\+, 16.7\+, or 17.3\+. Earlier versions are not supported.
 + RDS for PostgreSQL zero-ETL integrations do not support Multi-AZ DB clusters as source databases.
 + You cannot create a zero-ETL integration from an RDS for PostgreSQL read replica instance.
 + PostgreSQL unlogged tables and materialized views are not replicated to Amazon Redshift.

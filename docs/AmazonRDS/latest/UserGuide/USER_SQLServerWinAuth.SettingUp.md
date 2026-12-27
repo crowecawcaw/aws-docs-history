@@ -87,7 +87,10 @@ If you are using a custom policy for joining a domain, rather than using the AWS
 
 The following IAM policy, `AmazonRDSDirectoryServiceAccess`, provides access to Directory Service.
 
-**Example IAM policy for providing access to Directory Service**    
+**Example IAM policy for providing access to Directory Service**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -108,6 +111,8 @@ The following IAM policy, `AmazonRDSDirectoryServiceAccess`, provides access to 
 }
 ```
 
+------
+
 We recommend using the [`aws:SourceArn`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourcearn) and [`aws:SourceAccount`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourceaccount) global condition context keys in resource-based trust relationships to limit the service's permissions to a specific resource. This is the most effective way to protect against the [confused deputy problem](https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html).
 
 You might use both global condition context keys and have the `aws:SourceArn` value contain the account ID. In this case, the `aws:SourceAccount` value and the account in the `aws:SourceArn` value must use the same account ID when used in the same statement.
@@ -116,7 +121,10 @@ You might use both global condition context keys and have the `aws:SourceArn` va
 
 In the trust relationship, make sure to use the `aws:SourceArn` global condition context key with the full Amazon Resource Name (ARN) of the resources accessing the role. For Windows Authentication, make sure to include the DB instances. In most AWS Regions, use the default service principal `rds.amazonaws.com` in the trust policy, as shown in the following example.
 
-**Example trust relationship with global condition context key for Windows Authentication**    
+**Example trust relationship with global condition context key for Windows Authentication**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -140,6 +148,8 @@ In the trust relationship, make sure to use the `aws:SourceArn` global condition
     ]
 }
 ```
+
+------
 
 For some AWS Regions, Directory Service requires a Region-specific, engine-specific service principal in the trust policy instead of the default `rds.amazonaws.com` principal. For these Regions, use `directoryservice-sqlserver.rds.{{region-code}}.amazonaws.com`. This requirement applies to the Regions in the following table, and to AWS Regions launched after these. For more information about opt-in Regions (Regions that are disabled by default), see [Managing AWS Regions](https://docs.aws.amazon.com/general/latest/gr/rande-manage.html).
 

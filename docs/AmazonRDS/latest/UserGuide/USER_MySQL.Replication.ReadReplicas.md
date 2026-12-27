@@ -35,6 +35,8 @@ You can run multiple read replica create and delete actions at the same time tha
 
 A read replica of a MySQL DB instance can't use a lower DB engine version than its source DB instance.
 
+We recommend that you turn off the Event Scheduler (set the `event_scheduler` parameter to `OFF`) on MySQL read replicas. Because a read replica is read-only, scheduled events that attempt write operations can't run and might cause the read replica to enter the `incompatible-parameters` state.
+
 ### Preparing MySQL DB instances that use MyISAM
 <a name="USER_MySQL.Replication.ReadReplicas.Configuration-MyISAM-Instances"></a>
 

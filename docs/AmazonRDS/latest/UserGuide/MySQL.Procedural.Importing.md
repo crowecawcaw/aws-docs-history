@@ -139,7 +139,10 @@ To create a new IAM role manually for importing your database from Amazon S3, cr
 
 The trust and permissions policies require that you provide an Amazon Resource Name (ARN). For more information about ARN formatting, see [Amazon Resource Names (ARNs) and AWS service namespaces](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html). 
 
-**Example trust policy for importing from Amazon S3**    
+**Example trust policy for importing from Amazon S3**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -158,8 +161,13 @@ The trust and permissions policies require that you provide an Amazon Resource N
 }
 ```
 
+------
+
 **Example permissions policy for importing from Amazon S3 — IAM user permissions**  
-In the following example, replace {{iam\_user\_id}} with your own value.    
+In the following example, replace {{iam\_user\_id}} with your own value.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -176,8 +184,13 @@ In the following example, replace {{iam\_user\_id}} with your own value.
 }
 ```
 
+------
+
 **Example permissions policy for importing from Amazon S3 — role permissions**  
-In the following example, replace {{amzn-s3-demo-bucket}} and {{prefix}} with your own values.    
+In the following example, replace {{amzn-s3-demo-bucket}} and {{prefix}} with your own values.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -215,6 +228,8 @@ In the following example, replace {{amzn-s3-demo-bucket}} and {{prefix}} with yo
     ]
 }
 ```
+
+------
 If you include a file name prefix, include the asterisk (\*) after the prefix. If you don't want to specify a prefix, specify only an asterisk.
 
 ## Importing data from Amazon S3 to a new MySQL DB instance

@@ -8,7 +8,10 @@ You can use the examples in this section to create the trust relationships and p
 
 The following example shows a trust relationship for SQL Server Audit. It uses the *service principal* `rds.amazonaws.com` to allow RDS to write to the S3 bucket. A *service principal* is an identifier that is used to grant permissions to a service. Anytime you allow access to `rds.amazonaws.com` in this way, you are allowing RDS to perform an action on your behalf. For more information about service principals, see [AWS JSON policy elements: Principal](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_principal.html).
 
-**Example trust relationship for SQL Server Audit**    
+**Example trust relationship for SQL Server Audit**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -26,6 +29,8 @@ The following example shows a trust relationship for SQL Server Audit. It uses t
 	}
 ```
 
+------
+
 We recommend using the [`aws:SourceArn`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourcearn) and [`aws:SourceAccount`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourceaccount) global condition context keys in resource-based trust relationships to limit the service's permissions to a specific resource. This is the most effective way to protect against the [confused deputy problem](https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html).
 
 You might use both global condition context keys and have the `aws:SourceArn` value contain the account ID. In this case, the `aws:SourceAccount` value and the account in the `aws:SourceArn` value must use the same account ID when used in the same statement.
@@ -34,7 +39,10 @@ You might use both global condition context keys and have the `aws:SourceArn` va
 
 In the trust relationship, make sure to use the `aws:SourceArn` global condition context key with the full Amazon Resource Name (ARN) of the resources accessing the role. For SQL Server Audit, make sure to include both the DB option group and the DB instances, as shown in the following example.
 
-**Example trust relationship with global condition context key for SQL Server Audit**    
+**Example trust relationship with global condition context key for SQL Server Audit**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -60,9 +68,14 @@ In the trust relationship, make sure to use the `aws:SourceArn` global condition
 }
 ```
 
+------
+
 In the following example of a permissions policy for SQL Server Audit, we specify an ARN for the Amazon S3 bucket. You can use ARNs to identify a specific account, user, or role that you want grant access to. For more information about using ARNs, see [ Amazon resource names (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html).
 
-**Example permissions policy for SQL Server Audit**    
+**Example permissions policy for SQL Server Audit**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -95,6 +108,8 @@ In the following example of a permissions policy for SQL Server Audit, we specif
 	    ]
 	}
 ```
+
+------
 
 **Note**  
 The `s3:ListAllMyBuckets` action is required for verifying that the same AWS account owns both the S3 bucket and the SQL Server DB instance. The action lists the names of the buckets in the account.  

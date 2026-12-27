@@ -38,6 +38,9 @@ For information about creating tags, see [Tagging Amazon RDS resources](USER_Tag
 **Important**  
 If you manage access to your RDS resources using tagging, we recommend that you secure access to the tags for your RDS resources. You can manage access to tags by creating policies for the `AddTagsToResource` and `RemoveTagsFromResource` actions. For example, the following policy denies users the ability to add or remove tags for all resources. You can then create policies to allow specific users to add or remove tags.   
 
+------
+#### [ JSON ]
+
 ****  
 
 ```json
@@ -56,6 +59,8 @@ If you manage access to your RDS resources using tagging, we recommend that you 
    ]
 }
 ```
+
+------
 
 To see a list of Amazon RDS actions, see [Actions Defined by Amazon RDS](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonrds.html#amazonrds-actions-as-permissions) in the *Service Authorization Reference*.
 

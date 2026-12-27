@@ -22,7 +22,7 @@ You can disable GTID-based replication for a MySQL DB instance with read replica
 
 1. Reset the `gtid_mode` to `ON_PERMISSIVE`.
 
-   1. Make sure that the parameter group associated with the MySQL DB instance and each read replica has `gtid_mode` set to `ON_PERMISSIVE`.
+   1. Make sure that the parameter group associated with the primary MySQL DB instance and each read replica has `gtid_mode` set to `ON_PERMISSIVE`.
 
       For more information about setting configuration parameters using parameter groups, see [Parameter groups for Amazon RDS](USER_WorkingWithParamGroups.md).
 
@@ -30,7 +30,7 @@ You can disable GTID-based replication for a MySQL DB instance with read replica
 
 1. Reset the `gtid_mode` to `OFF_PERMISSIVE`.
 
-   1. Make sure that the parameter group associated with the MySQL DB instance and each read replica has `gtid_mode` set to `OFF_PERMISSIVE`.
+   1. Make sure that the parameter group associated with the primary MySQL DB instance and each read replica has `gtid_mode` set to `OFF_PERMISSIVE`.
 
    1. Reboot the MySQL DB instance and each read replica.
 
@@ -91,7 +91,7 @@ You can disable GTID-based replication for a MySQL DB instance with read replica
 
 1. Reset the GTID parameters to disable GTID-based replication.
 
-   1. Make sure that the parameter group associated with the MySQL DB instance and each read replica has the following parameter settings:
+   1. Make sure that the parameter group associated with the primary MySQL DB instance and each read replica has the following parameter settings:
       + `gtid_mode` – `OFF`
       + `enforce_gtid_consistency` – `OFF`
 

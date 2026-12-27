@@ -361,6 +361,11 @@ The following table shows the event category and a list of events when a DB snap
   - **Message:** Automated snapshot created.
   - **Notes:** None
 
+- ** backup **
+  - **RDS event ID:** RDS-EVENT-0658
+  - **Message:** RDS created automated snapshot {{name}} while deleting DB instance {{name}}. You can restore from it or copy it until {{date}}. After that, RDS deletes it automatically.
+  - **Notes:** The snapshot identifier begins with the prefix `rds-delete:`.
+
 - ** deletion **
   - **RDS event ID:** RDS-EVENT-0041
   - **Message:** Deleted user snapshot.
