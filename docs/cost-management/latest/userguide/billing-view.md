@@ -40,7 +40,7 @@ By sharing custom billing views with other accounts, application owners can moni
 
 **Topics**
 + [Getting started with custom billing views](billing-view-getting-started.md)
-+ [Creating custom billing views](create-custom-billing-views.md)
-+ [Sharing custom billing views](share-custom-billing-views.md)
++ [Creating custom billing views to share cost management data](create-custom-billing-views.md)
++ [Sharing custom billing views with other accounts using AWS RAM](share-custom-billing-views.md)
 + [Managing custom billing views](manage-custom-billing-views.md)
 + [Accessing cost management data using billing views](access-data-custom-billing-views.md)

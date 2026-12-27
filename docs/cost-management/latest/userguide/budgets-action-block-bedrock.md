@@ -24,14 +24,14 @@ To block Amazon Bedrock usage with an AI cost budget, you must meet the followin
 + You create the budget from the management account of an organization in AWS Organizations. You can't block usage from a budget in a member account or a standalone account.
 + Your organization has all features turned on, and service control policies (SCPs) are turned on for the organization root. For more information, see [Service control policies (SCPs)](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html) in the *AWS Organizations User Guide*.
 + The budget covers only Amazon Bedrock, with **All models** selected. Linked account is the only filter that you can use. You can select up to 100 linked accounts. If you choose specific providers or models, or add any other filter, blocking isn't available.
-+ You allow AWS Budgets to create the `AWSServiceRoleForBudgetsActionExecution` service-linked role. For more information, see [Service-linked roles for Budgets actions](budgets-actions-SLR.md).
++ You allow AWS Budgets to create the `AWSServiceRoleForBudgetsActionExecution` service-linked role. For more information, see [Using service-linked roles for AWS Budgets actions](budgets-actions-SLR.md).
 
 ## How blocking works
 <a name="budgets-action-block-bedrock-how"></a>
 
 Blocking uses two pieces that work together:
 + A service control policy (SCP) enforces the block. An SCP is an AWS Organizations policy that limits what the accounts in your organization can do. A deny in the SCP stops Amazon Bedrock requests in those accounts.
-+ The `AWSServiceRoleForBudgetsActionExecution` service-linked role lets AWS Budgets create, update, and remove that SCP on your behalf. The role can manage only SCPs that have the `budgets:managed` tag. For more information, see [Service-linked roles for Budgets actions](budgets-actions-SLR.md).
++ The `AWSServiceRoleForBudgetsActionExecution` service-linked role lets AWS Budgets create, update, and remove that SCP on your behalf. The role can manage only SCPs that have the `budgets:managed` tag. For more information, see [Using service-linked roles for AWS Budgets actions](budgets-actions-SLR.md).
 
 When you turn on blocking for an AI cost budget, AWS Budgets creates one SCP for that budget in your organization. The SCP has the tag `budgets:managed` with the value `true`. AWS Budgets attaches the SCP as follows:
 + If the budget has no linked account filter, AWS Budgets attaches the SCP to the organization root. The SCP then applies to every account in the organization except the management account.

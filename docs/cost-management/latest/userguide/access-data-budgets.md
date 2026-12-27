@@ -1,23 +1,23 @@
 
 
-# Viewing and creating budgets using billing views
+# Viewing and creating AWS Budgets using billing views
 
-AWS Budgets supports primary and custom billing views, allowing you to create and manage budgets based on filtered cost and usage data across multiple accounts within your organization. This feature enables decentralized cloud cost management across your organization without requiring access to the management account.
+AWS Budgets supports primary and custom billing views. You can create and manage budgets based on filtered cost and usage data across multiple accounts in your organization, without access to the management account.
 
-When creating a new budget, you can select a billing view to define the scope of cost and usage data the budget will track. The selected billing view is saved as part of the budget definition.
+When creating a new budget, you can select a billing view to define the scope of cost and usage data the budget tracks. The selected billing view is saved as part of the budget definition.
 
-When you create a budget using a billing view, the budget only tracks cost and usage data within the scope of that billing view. For instance, you could create a budget that tracks costs only for a specific department or project. This allows for more granular budget management aligned with your organizational structure or cost allocation strategies.
+For example, you can create a budget that tracks costs only for a specific department or project. This allows for more granular budget management that matches your organizational structure or cost allocation strategy.
 
 **To view or create a budget using a billing view**
 
-1. Open the Billing and Cost Management console at [https://console.aws.amazon.com/costmanagement/](https://console.aws.amazon.com/costmanagement/).
+1. Open the [Billing and Cost Management console](https://console.aws.amazon.com/costmanagement/).
 
-1. In the navigation pane, select the **Choose billing view** menu. The default selection is the **Primary view**, which represents cost management data for the account you're currently logged in to.
+1. In the navigation pane, choose the **Choose billing view** menu. The default selection is the **Primary view**, which represents cost management data for the account you're currently logged in to.
 
 1. From the dropdown list, choose the billing view you want to use:
    + **Primary view**: Shows cost management data for your current account.
    + **Custom views**: Shows filtered cost management data based on defined criteria.
-   + **AWS managed billing views (billing transfer view and billing group views)**: Shows cost management data for bill source accounts transferring their bills via Billing Transfer and for accounts included in billing groups via AWS Billing Conductor.
+   + **AWS managed billing views (billing transfer view and billing group views)**: Shows cost management data for bill source accounts that transfer their bills through Billing Transfer, and for accounts in billing groups in AWS Billing Conductor.
 
 1. In the navigation pane, choose **Budgets**.
 

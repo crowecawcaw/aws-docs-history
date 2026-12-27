@@ -1,6 +1,6 @@
 
 
-# Service-linked roles for Budgets actions
+# Using service-linked roles for AWS Budgets actions
 
 Budgets actions use AWS Identity and Access Management (IAM) [service-linked roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_terms-and-concepts.html#iam-term-service-linked-role). A service-linked role is a unique type of IAM role that is linked directly to Budgets. Service-linked roles are predefined by Budgets and include all the permissions that the service requires to call other AWS services on your behalf.
 
@@ -11,7 +11,7 @@ For information about other services that support service-linked roles, see [AWS
 ## Service-linked role permissions for Budgets actions
 <a name="budgets-actions-SLR-permissions"></a>
 
-Budgets uses the service-linked role named `AWSServiceRoleForBudgetsActionExecution`, which lets Budgets run budget actions that limit spend on your behalf. Budgets uses this role to block Amazon Bedrock usage when an AI budget reaches its limit. For more information, see [Blocking Amazon Bedrock usage with an AI cost budget](budgets-action-block-bedrock.md).
+Budgets uses the service-linked role named `AWSServiceRoleForBudgetsActionExecution`, which lets Budgets run budget actions that limit spend on your behalf. Budgets uses this role to block Amazon Bedrock usage when an AI cost budget reaches its limit. For more information, see [Blocking Amazon Bedrock usage with an AI cost budget](budgets-action-block-bedrock.md).
 
 The `AWSServiceRoleForBudgetsActionExecution` service-linked role trusts the `actions.budgets.amazonaws.com` service to assume the role.
 
@@ -23,14 +23,14 @@ The role permissions policy, `AWSBudgetsActionExecutionPolicy`, allows Budgets t
 
 The role can't change, attach, detach, or delete SCPs that don't have the `budgets:managed` tag, such as SCPs that you create yourself.
 
-To view the full permissions details of the service-linked role `AWSBudgetsActionExecutionPolicy`, see [AWSBudgetsActionExecutionPolicy](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBudgetsActionExecutionPolicy.html) in the *AWS Managed Policy Reference Guide*.
+To view the full permissions details of the `AWSBudgetsActionExecutionPolicy` managed policy, see [AWSBudgetsActionExecutionPolicy](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSBudgetsActionExecutionPolicy.html) in the *AWS Managed Policy Reference Guide*.
 
 You must configure permissions to allow an IAM entity (such as a user, group, or role) to create, edit, or delete a service-linked role. For more information, see [Service-linked role permissions](https://docs.aws.amazon.com/IAM/latest/UserGuide/using-service-linked-roles.html#service-linked-role-permissions) in the *IAM User Guide*.
 
 ## Creating the Budgets actions service-linked role
 <a name="budgets-actions-create-SLR"></a>
 
-You don't need to manually create the service-linked role. When you turn on **Block Bedrock requests** for an AI cost budget in the management account, select **Allow AWS Budgets to block requests with Service Control Policies (SCPs)**. Budgets creates the `AWSServiceRoleForBudgetsActionExecution` service-linked role when you create the budget.
+You don't need to manually create the service-linked role. To create it, turn on **Block Bedrock requests** for an AI cost budget in the management account, and then select **Allow AWS Budgets to block requests with Service Control Policies (SCPs)**. Budgets creates the `AWSServiceRoleForBudgetsActionExecution` service-linked role when you create the budget.
 
 If you delete this service-linked role, and then need to create it again, you can use the same process to recreate the role in your account.
 
@@ -57,7 +57,7 @@ Add the following statement to the permissions policy for the IAM entity that ne
 ## Deleting the Budgets actions service-linked role
 <a name="budgets-actions-delete-SLR"></a>
 
-If you no longer need to block Amazon Bedrock usage with AI budgets, we recommend that you delete the `AWSServiceRoleForBudgetsActionExecution` service-linked role. That way, you don't have an unused entity that isn't actively monitored or maintained. However, before you delete the role, you must turn off blocking for, or delete, every AI budget that blocks Amazon Bedrock. This lets Budgets detach and delete the SCPs that it created.
+If you no longer need to block Amazon Bedrock usage with AI cost budgets, we recommend that you delete the `AWSServiceRoleForBudgetsActionExecution` service-linked role. That way, you don't have an unused entity that isn't actively monitored or maintained. However, before you delete the role, you must turn off blocking for, or delete, every AI cost budget that blocks Amazon Bedrock. This lets Budgets detach and delete the SCPs that it created.
 
 If you delete the role first, Budgets can't block Amazon Bedrock usage or remove its SCPs. You can then detach and delete the SCPs that have the `budgets:managed` tag yourself in AWS Organizations.
 

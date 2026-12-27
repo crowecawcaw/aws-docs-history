@@ -8,7 +8,7 @@ When you create a budget, AWS Budgets provides a Cost Explorer graph to help you
 
 You can create and set up a budget in two ways:
 + [Using a budget template (simplified)](budget-templates.md)
-+ [Customizing a budget (advanced)](custom-budgets.md)
++ [Customizing a budget with the advanced workflow](custom-budgets.md)
 
 To learn how to add email recipients to your budget notifications and how email verification works, see [Adding email recipients to a budget notification](budgets-email-recipients.md).
 

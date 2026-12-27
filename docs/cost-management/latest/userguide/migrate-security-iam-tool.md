@@ -67,7 +67,10 @@ If you don't see the **Manage New IAM Actions** section, this means your account
 1. (Optional) You can then update your existing policies to remove any of the old actions.
 
 **Example: Before and after IAM policy**  
-The following IAM policy has the old `aws-portal:ViewPaymentMethods` action.    
+The following IAM policy has the old `aws-portal:ViewPaymentMethods` action.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -84,7 +87,12 @@ The following IAM policy has the old `aws-portal:ViewPaymentMethods` action.
     ]
 }
 ```
-After you copy the updated policy, the following example has the new `Sid` block with the fine-grained actions.    
+
+------
+After you copy the updated policy, the following example has the new `Sid` block with the fine-grained actions.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -113,6 +121,8 @@ After you copy the updated policy, the following example has the new `Sid` block
     ]
 }
 ```
+
+------
 
 ## Related resources
 <a name="related-resources-affected-policies"></a>

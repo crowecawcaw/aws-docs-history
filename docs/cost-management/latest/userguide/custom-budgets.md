@@ -1,10 +1,10 @@
 
 
-# Customizing a budget (advanced)
+# Customizing a budget with the advanced workflow
 
-You can customize a budget to set parameters specific to your use case. You can customize the time period, the start month, and specific accounts. Creating a customized budget involves a 5-step workflow.
+Customize a budget to fit your use case. You can set the time period, the start month, and specific accounts.
 
-You can choose between five main budget types that track against the following:
+You can choose from five budget types. Each tracks one of the following:
 + AI cost (see [Creating an AI cost budget for Amazon Bedrock, Kiro, and AWS Quick](create-ai-cost-budget.md))
 + Cost (see [Creating a cost budget](create-cost-budget.md))
 + Usage (see [Creating a usage budget](create-usage-budget.md))

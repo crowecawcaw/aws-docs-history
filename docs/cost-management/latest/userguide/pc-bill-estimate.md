@@ -17,7 +17,7 @@ When you use billing transfer as a bill source account, AWS Pricing Calculator p
 + [Adding historical usage to your bill scenario](pc-create-bill-scenario-historical-usage.md)
 + [Adding new services to my bill scenario](pc-create-bill-scenario-new-service.md)
 + [Adding previously saved estimates to my bill scenario](pc-create-bill-scenario-previous-url.md)
-+ [Adding benefit sharing preference to my bill scenario](pc-create-bill-scenario-preferences.md)
++ [Adding benefit sharing preferences to a bill scenario in AWS Pricing Calculator](pc-create-bill-scenario-preferences.md)
 + [Adding Savings Plans to my bill scenario](pc-create-bill-scenario-sp.md)
 + [Adding Reserved Instances to my bill scenario](pc-create-bill-scenario-ri.md)
 + [Stale and expired bill scenarios](pc-scenario-stale.md)

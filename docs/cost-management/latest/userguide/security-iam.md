@@ -22,7 +22,7 @@ AWS Identity and Access Management (IAM) is an AWS service that helps an adminis
 + [Cross-service confused deputy prevention](cross-service-confused-deputy-prevention.md)
 + [Troubleshooting AWS Cost Management identity and access](security_iam_troubleshoot.md)
 + [Service-linked roles for AWS Cost Management](#security_iam_service-with-iam-roles-service-linked)
-+ [Using service-linked roles](cost-management-SLR.md)
++ [Using service-linked roles for AWS Billing and Cost Management](cost-management-SLR.md)
 + [AWS managed policies for AWS Billing and Cost Management](security-iam-awsmanpol.md)
 
 ## User types and billing permissions

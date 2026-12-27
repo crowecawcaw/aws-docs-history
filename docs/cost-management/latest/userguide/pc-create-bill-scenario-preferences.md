@@ -1,10 +1,10 @@
 
 
-# Adding benefit sharing preference to my bill scenario
+# Adding benefit sharing preferences to a bill scenario in AWS Pricing Calculator
 
-This section outlines how to add Reserved Instances and Savings Plans sharing group preference to a bill scenario. This allows you to model benefit sharing preference to evaluate the impact on your bill.
+You can add Reserved Instances and Savings Plans sharing preferences to a bill scenario. This shows how benefit sharing affects your bill.
 
-For information on sharing preferences, you can read details at [ Reserved Instances and Savings Plans discount sharing](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off.html).
+For more information about sharing preferences, see [Reserved Instances and Savings Plans discount sharing](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/ri-turn-off.html) in the *AWS Billing and Cost Management User Guide*.
 
 ## Prerequisites
 <a name="pc-create-bill-scenario-previous-url-prerequisites"></a>
