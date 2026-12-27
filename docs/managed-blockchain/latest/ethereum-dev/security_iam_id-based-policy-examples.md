@@ -181,7 +181,10 @@ The following example policies demonstrate how you can use tags to limit access 
 This topic includes examples of policy statements with a `Deny` effect. These policies assume that other policies with `Allow` effect for those actions exist with broader applicability. The `Deny` policy statement is being used to restrict that otherwise overly-permissive allow statement.
 
 **Example – Deny access to networks with a specific tag key**  
-The following identity-based policy statement denies the IAM principal the ability to retrieve or view network information if the network has a tag with the tag key of `restricted`.    
+The following identity-based policy statement denies the IAM principal the ability to retrieve or view network information if the network has a tag with the tag key of `restricted`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -209,8 +212,13 @@ The following identity-based policy statement denies the IAM principal the abili
 }
 ```
 
+------
+
 **Example – Deny node creation on networks that have a specific tag and value**  
-The following identity-based policy statement denies the IAM principal the ability to create a node on an Ethereum public network tagged in the AWS account with the tag key of `department` and the value `accounting`.    
+The following identity-based policy statement denies the IAM principal the ability to create a node on an Ethereum public network tagged in the AWS account with the tag key of `department` and the value `accounting`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -238,8 +246,13 @@ The following identity-based policy statement denies the IAM principal the abili
 }
 ```
 
+------
+
 **Example – Require a specific tag key and value to be added when a node is created**  
-The following identity-based policy statements allow an IAM principal to create a node for the AWS account 111122223333 only if a key with the tag key of `department` and a value of `accounting` is added during creation.    
+The following identity-based policy statements allow an IAM principal to create a node for the AWS account 111122223333 only if a key with the tag key of `department` and a value of `accounting` is added during creation.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -277,8 +290,13 @@ The following identity-based policy statements allow an IAM principal to create 
 }
 ```
 
+------
+
 **Example – Deny listing nodes for networks that have a specific tag key and value**  
-The following identity-based policy statement denies the IAM principal the ability to list nodes on an Ethereum public network tagged in the AWS account with the tag key of `department` and the value `accounting`.    
+The following identity-based policy statement denies the IAM principal the ability to list nodes on an Ethereum public network tagged in the AWS account with the tag key of `department` and the value `accounting`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -306,8 +324,13 @@ The following identity-based policy statement denies the IAM principal the abili
 }
 ```
 
+------
+
 **Example – Deny retrieving and viewing node information for nodes with a specific tag key and value**  
-The following identity-based policy statement denies the IAM principal the ability to view node information for nodes that have a tag with the tag key of `department` and the value `accounting`.    
+The following identity-based policy statement denies the IAM principal the ability to view node information for nodes that have a tag with the tag key of `department` and the value `accounting`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -334,3 +357,5 @@ The following identity-based policy statement denies the IAM principal the abili
     ]
 }
 ```
+
+------
