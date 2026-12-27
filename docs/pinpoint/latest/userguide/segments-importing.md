@@ -60,6 +60,9 @@ The example files in this section are based on the following data:
 Each row in this table represents an individual endpoint. Note that the user IDs `example-user-id-2` and `example-user-id-3` are assigned to two endpoints each.
 
 **Example File with endpoint definitions**  
+
+------
+#### [ CSV ]
 You can import endpoints that are defined in a CSV file, as in the following example:  
 
 ```
@@ -74,6 +77,9 @@ The first line is the header, which contains the endpoint attributes. For a comp
 The subsequent lines define the endpoints by providing values for each attribute in the header.  
 To include a comma or double quote in a value, enclose the value in double quotes, as in `"aaa,bbb"`.   
 The CSV file can't contain line breaks or tabs. If your file contains data with line breaks or tabs, the data in the file might not be imported, or the import process might fail.
+
+------
+#### [ JSON ]
 You can import endpoints that are defined in a newline-delimited JSON file. In this format, each line is a complete JSON object that contains an individual endpoint definition, as in the following example:  
 
 ```json
@@ -84,6 +90,8 @@ You can import endpoints that are defined in a newline-delimited JSON file. In t
 {"ChannelType":"EMAIL","Address":"wang.xiulan@example.com","Location":{"Country":"CN"},"Demographic":{"Platform":"Android","Make":"OnePlus"},"User":{"UserId":"example-user-id-3"}}
 ```
 For a complete list of possible attributes, see [Supported attributes](#segments-importing-available-attributes).
+
+------
 
 ## Importing a segment
 <a name="segments-importing-procedure"></a>
