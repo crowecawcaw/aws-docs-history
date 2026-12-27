@@ -9,7 +9,10 @@ You must have an active Support case ID number.
 
 **IAM policy**  
 Your IAM user or role must have the `mediaconvert:CreateResourceShare` permission. This permission is separate from `mediaconvert:GetJob` and you must grant it explicitly.  
-The following is an example IAM policy that allows the operation `mediaconvert:CreateResourceShare` for a specific MediaConvert job :    
+The following is an example IAM policy that allows the operation `mediaconvert:CreateResourceShare` for a specific MediaConvert job :  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -29,6 +32,8 @@ The following is an example IAM policy that allows the operation `mediaconvert:C
     ]
 }
 ```
+
+------
 
 **Job access**  
 The job that you want to share must exist and be accessible to your AWS account. 

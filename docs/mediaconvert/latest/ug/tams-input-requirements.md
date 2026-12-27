@@ -16,7 +16,10 @@ For information about EventBridge connections, see the [EventBridge user guide](
 A UUID that identifies a valid multi-format source on your TAMS server. The source must contain video, audio, or combined flows with segments available for the specified time range.
 
 **IAM permissions**  
-Your MediaConvert service role must have permissions to access the specified EventBridge connection. Add the following permissions to your service role:    
+Your MediaConvert service role must have permissions to access the specified EventBridge connection. Add the following permissions to your service role:  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -43,6 +46,8 @@ Your MediaConvert service role must have permissions to access the specified Eve
     ]
 }
 ```
+
+------
 
 **Under 10,000 segments**  
 Each TAMS flow can contain a maximum of 10,000 segments. If your time range includes more segments, the job fails with an error. Consider using shorter time ranges or multiple jobs for longer content.

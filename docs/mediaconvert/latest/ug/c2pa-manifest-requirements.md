@@ -17,7 +17,10 @@ An AWS KMS key with ECDSA\_SHA\_256 signing capability. This key is used to sign
 For information about AWS KMS, see the [AWS KMS user guide](https://docs.aws.amazon.com/kms/latest/developerguide/overview.html).
 
 **IAM permissions**  
-Your MediaConvert service role must have permissions to access the specified Secrets Manager secret and AWS KMS key. Add the following permissions to your service role:    
+Your MediaConvert service role must have permissions to access the specified Secrets Manager secret and AWS KMS key. Add the following permissions to your service role:  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -37,6 +40,8 @@ Your MediaConvert service role must have permissions to access the specified Sec
     ]
 }
 ```
+
+------
 
 **Size limitations**  
 The C2PA manifest has a size limit of 32KB. If your certificate chain or other manifest components exceed this limit, the job will fail with an error.
