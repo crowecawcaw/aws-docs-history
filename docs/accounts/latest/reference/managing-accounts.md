@@ -14,6 +14,7 @@ If your AWS account was created in India by using Amazon Web Services India Priv
 + [Enable or disable AWS Regions in your account](manage-acct-regions.md)
 + [Update billing for your AWS account](manage-acct-billing.md)
 + [Update the root user email address](manage-acct-update-root-user-email.md)
++ [Protect the root user email address of the management account with Multi-party approval](root-user-email-mpa.md)
 + [Update root user password](manage-acct-update-root-user-password.md)
 + [Update your AWS account name](manage-acct-update-acct-name.md)
 + [Update the alternate contacts for your AWS account](manage-acct-update-contact-alternate.md)

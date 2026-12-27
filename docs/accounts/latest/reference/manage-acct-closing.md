@@ -21,6 +21,7 @@ Before closing your AWS account, you should consider the following:
 
 **Additional considerations for member accounts**
 + When you close a member account, that account isn't removed from the organization until after the [post-closure period](#post-closure-period). During the post-closure period, a closed member account still counts toward your quota of accounts in the organization. To avoid having the account count against the quota, see [Remove a member account from your organization](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_remove-member-account.html) before closing it.
++ You can reopen a closed member account during the post-closure period. For more information, see [Reopen a member account in an organization with AWS Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_reopen.html) in the *AWS Organizations User Guide*.
 + You can only close 20% or 250 of member accounts to a maximum of 1,000 within a rolling 30 day period, whichever is higher. This quota is not bound by a calendar month, but starts when you close an account. For more information about Organizations quotas, see [Quotas for AWS Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_reference_limits.html).
 + If you use AWS Control Tower, you need to unmanage the member account before you attempt to close the account. See [ Unmanage a member account](https://docs.aws.amazon.com/controltower/latest/userguide/unmanage-account.html) in the * AWS Control Tower User Guide*.
 

@@ -22,6 +22,9 @@ You can update the root user email differently, depending on whether or not the 
 
 To edit the root user email address for a standalone AWS account or a management account, perform the steps in the following procedure.
 
+**Note**  
+If Multi-party approval protects your organization's management account, a change to the root user email address requires approval from your approval team. After you enter the verification code, the change stays pending until the team approves it. If the team doesn't approve within 24 hours, the request expires and the email address doesn't change. For more information, see [Protect the root user email address of the management account with Multi-party approval](root-user-email-mpa.md). If Multi-party approval protects the management account, an IAM principal in the management account can also make this change if it has the required permissions. For more information, see [Required permissions](root-user-email-mpa.md#root-user-email-mpa-permissions). You can also make this change with the AWS CLI or SDKs. For instructions, see [Change the email address when protection is on](root-user-email-mpa.md#root-user-email-mpa-change-email).
+
 ------
 #### [ AWS Management Console ]
 **Note**  

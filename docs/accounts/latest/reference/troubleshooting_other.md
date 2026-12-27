@@ -10,6 +10,7 @@ Use the information here to help you troubleshoot issues related to your AWS acc
 + [I need to change the credit card for my AWS account](#troubleshoot-change-credit-card)
 + [I need to report fraudulent AWS account activity](#troubleshoot-report-suspicious-account-activity)
 + [I need to close my AWS account](#troubleshoot-close-aws-account)
++ [I need to reopen my AWS account](#troubleshoot-reopen-aws-account)
 + [I get an `AccessDeniedException` when I update a root user email address](#troubleshoot-project-account-access-denied)
 
 ## I need to change the credit card for my AWS account
@@ -28,6 +29,11 @@ If you are having trouble with a purchase made on Amazon.com, see [Amazon Custom
 <a name="troubleshoot-close-aws-account"></a>
 
 For help troubleshooting issues with closing your AWS account, see [Close an AWS account](manage-acct-closing.md).
+
+## I need to reopen my AWS account
+<a name="troubleshoot-reopen-aws-account"></a>
+
+For help reopening your AWS account, see [Reopen an AWS account](manage-acct-reopening.md). For help troubleshooting issues with reopening your account, see [Troubleshooting issues with reopening an AWS account](troubleshooting_reopen-account.md).
 
 ## I get an `AccessDeniedException` when I update a root user email address
 <a name="troubleshoot-project-account-access-denied"></a>

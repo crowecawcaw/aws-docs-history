@@ -10,7 +10,7 @@ When you use Sign up for AWS (new), you create a preconfigured AWS environment t
 ![Structure of your organization and projects.](https://docs.aws.amazon.com/accounts/latest/reference/images/sign-up-aws-new-org.png)
 
 
-When you sign up for AWS using Sign up for AWS (new), AWS also creates a AWS Builder ID account, which is a personal profile that represents you as an individual. You can only have one AWS Builder ID for each email address. If you've created a AWS Builder ID but have not created an AWS account, you might have some settings already made for you and you'll have to modify those later.
+When you sign up for AWS using Sign up for AWS (new), AWS also creates a AWS Builder ID account, which is a personal profile that represents you as an individual. You can only have one AWS Builder ID for each email address. If you've created a AWS Builder ID but have not created an AWS account, you can use your existing Builder ID to sign up for the new AWS experience.
 
 For more information about Sign up for AWS (new), see the following documentation:
 + [Compare sign-up options](sign-up-for-aws.md)
@@ -50,7 +50,7 @@ To start sign-up from the AWS Command Line Interface (AWS CLI) instead, see [Sig
 
 1. Enter your contact details and choose **Continue**.
 
-1. AWS will provision your first project in one of three AWS Regions with a new name. For more information, see [AWS Regions for your projects](project-regions.md). You can change the name at any time.
+1. AWS will provision your first project in one of seven AWS Regions with a new name. For more information, see [AWS Regions for your projects](project-regions.md). You can change the name at any time.
 
 You can now access the AWS Management Console. To access AWS Settings, choose **Manage projects** from the AWS Management Console. In AWS Settings, you can invite team members, create new projects, and modify your billing and other settings.
 

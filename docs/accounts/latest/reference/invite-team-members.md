@@ -46,7 +46,7 @@ A team member can't do the following actions:
 + Get help with billing issues at the organization level.
 + Request a quota increase for account and billing quotas.
 
-## How team members access your AWS resources
+## How AWS enables access for team members
 <a name="invite-team-members-access-resources"></a>
 
 Our new AWS experience creates a service-linked role for the organization that contains all your projects that you cannot modify. This role periodically verifies that the internal records of your team members stay in sync with your actual team members.

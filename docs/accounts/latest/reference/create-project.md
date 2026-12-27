@@ -16,7 +16,7 @@ Each project has its own cost controls based on the resources in the account. If
 + You can access projects that you don't own as a team member.
 + Each project name must be unique to your projects. Projects owned by other team members can have the same name.
 + Project names can contain the following valid characters: a-z, A-Z, 0-9, and periods (.).
-+ When you create your project, AWS assigns it to a Region—US East (Ohio) (`us-east-2`), Europe (Stockholm) (`eu-north-1`), or Asia Pacific (Sydney) (`ap-southeast-2`)—based on the country in your contact address—either the United States, Europe, or Asia Pacific. Any Regional resources that you create will be hosted in that Region. For more information, see [AWS Regions for your projects](project-regions.md).
++ When you create your project, AWS assigns it to one of the following Regions based on the country in your contact address: US East (Ohio) (`us-east-2`), Europe (Ireland) (`eu-west-1`), Europe (London) (`eu-west-2`), Europe (Stockholm) (`eu-north-1`), Asia Pacific (Mumbai) (`ap-south-1`), Asia Pacific (Tokyo) (`ap-northeast-1`), or Asia Pacific (Sydney) (`ap-southeast-2`). Any Regional resources that you create will be hosted in that Region. For more information, see [AWS Regions for your projects](project-regions.md).
 
 ## To create a project
 <a name="create-project-procedure"></a>

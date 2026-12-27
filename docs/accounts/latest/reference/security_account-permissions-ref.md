@@ -28,6 +28,7 @@ To grant IAM users write access to a specific account setting in the [**Account*
 | `account:GetRegionOptStatus` | Read | Grants permission to get the opt-in status of a Region. | 
 | `account:AcceptPrimaryEmailUpdate` | Write | Grants permission to accept the primary email address update of the member account in an AWS organization. | 
 | `account:CloseAccount` | Write | Grants permission to close an account. This is a permission for the console only. No API access is available for this permission.  | 
+| `account:ReopenAccount` | Write | Grants permission to reopen a closed account. This permission applies only to the AWS Management Console. No API operation uses this permission.  | 
 | `account:DeleteAlternateContact` | Write | Grants permission to delete the alternate contacts for an account. | 
 | `account:DisableRegion` | Write | Grants permission to disable use of a Region. | 
 | `account:EnableRegion` | Write | Grants permission to enable use of a Region. | 

@@ -9,4 +9,5 @@ Use the information in the following topics to help you diagnose and fix issues 
 **Topics**
 + [Troubleshooting issues with AWS account creation](troubleshooting_create-account.md)
 + [Troubleshooting issues with AWS account closure](troubleshooting_close-account.md)
++ [Troubleshooting issues with reopening an AWS account](troubleshooting_reopen-account.md)
 + [Troubleshooting other issues with AWS accounts](troubleshooting_other.md)
