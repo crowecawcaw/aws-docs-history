@@ -39,6 +39,9 @@ If Amazon VPC requirements are not met, cluster creation fails.
 
 **Example**  
 
+------
+#### [  Amazon VPC console ]
+
 1. Open the [Amazon VPC console](https://console.aws.amazon.com/vpc).
 
 1. On the VPC dashboard, choose **Create VPC**.
@@ -68,6 +71,9 @@ Some ROSA instance types are only available in select Availability Zones. You ca
 1. Leave the default DNS options selected. ROSA requires DNS hostname support on the VPC.
 
 1. Choose **Create VPC**.
+
+------
+#### [  AWS CLI  ]
 
 1. Create a VPC with a `10.0.0.0/16` CIDR block.
 
@@ -204,6 +210,8 @@ Some ROSA instance types are only available in select Availability Zones. You ca
    ```
 
 1. (Optional) For multi-AZ deployments, repeat the above steps to configure two more Availability Zones with public and private subnets.
+
+------
 
 ## Create a ROSA classic cluster using the ROSA CLI and AWS PrivateLink
 <a name="create-classic-cluster-cli-privatelink"></a>

@@ -39,6 +39,9 @@ If Amazon VPC requirements are not met, cluster creation fails.
 
 **Example**  
 
+------
+#### [ Terraform ]
+
 1. Install the Terraform CLI. For more information, see the [install instructions in the Terraform documentation](https://developer.hashicorp.com/terraform/tutorials/aws-get-started/install-cli).
 
 1. Open a terminal session and clone the Terraform VPC repository.
@@ -89,6 +92,9 @@ If Amazon VPC requirements are not met, cluster creation fails.
       echo $SUBNET_IDS
       ```
 
+------
+#### [  Amazon VPC console ]
+
 1. Open the [Amazon VPC console](https://console.aws.amazon.com/vpc).
 
 1. On the VPC dashboard, choose **Create VPC**.
@@ -122,6 +128,9 @@ ROSA with HCP requires that customers configure at least one public and private 
    +  **Key**: `kubernetes.io/role/internal-elb` 
 
 1. Choose **Create VPC**.
+
+------
+#### [  AWS CLI  ]
 
 1. Create a VPC with a `10.0.0.0/16` CIDR block.
 
@@ -267,6 +276,8 @@ You must tag at least one private subnet and, if applicable, one public subnet.
    ```
 
 1. (Optional) For multi-AZ deployments, repeat the above steps to configure two more Availability Zones with public and private subnets.
+
+------
 
 ## Create the required IAM roles and OpenID Connect configuration
 <a name="create-iam-roles-oidc-hcp"></a>

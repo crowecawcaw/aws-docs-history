@@ -251,7 +251,7 @@ To view the full JSON policy document, see [ROSAControlPlaneOperatorPolicy](http
 
 You can attach `ROSAKarpenterControllerPolicy` to your IAM entities. Attach this policy to an operator IAM role so the ROSA with hosted control planes cluster can make calls to other AWS services. Each cluster requires a unique set of operator roles.
 
-The ROSA Karpenter controller uses this policy to dynamically provision, scale, and manage EC2 worker nodes based on real-time cluster workload demands. The policy grants permissions for EC2 instance lifecycle management (launching, tagging, and terminating instances), fleet creation, and launch template management. The policy also covers cost-aware instance selection through the Pricing API, EBS volume encryption using customer-managed KMS keys, and IAM instance profile management for node roles. A strict service boundary, enforced through the `red-hat-managed: "true"` resource and request tag, scopes all mutative operations so the controller can only create, modify, or terminate resources that belong to the ROSA-managed infrastructure.
+The ROSA Karpenter controller uses this policy to dynamically provision, scale, and manage EC2 worker nodes based on real-time cluster workload demands. The policy grants permissions to launch, tag, reboot, and terminate EC2 instances. It also grants permissions to create fleets and manage launch templates. The policy also covers cost-aware instance selection through the Pricing API, EBS volume encryption using customer-managed KMS keys, and IAM instance profile management for node roles. Instance creation requires the `red-hat-managed: "true"` request tag. The policy limits instance termination and reboot to instances with the `red-hat-managed: "true"` resource tag.
 
 The policy restricts EC2 images to approved Red Hat and AWS AMI publisher accounts, limits IAM instance profiles to the ROSA-specific naming pattern (`rosa-service-managed- `), and permits the controller to pass only ROSA worker node roles (``) to the EC2 service. This policy complements the existing ROSANodePoolManagementPolicy by adding dynamic, Karpenter-driven autoscaling capabilities while maintaining ROSA’s established security model and least-privilege principles.
 
@@ -259,7 +259,14 @@ The policy restricts EC2 images to approved Red Hat and AWS AMI publisher accoun
 <a name="_permissions_details"></a>
 
 This policy includes the following permissions that allow the ROSA Karpenter controller to complete the following tasks:
-+  `ec2` — Describe and discover availability zones, instance types, images, launch templates, security groups, subnets, VPCs, snapshots, spot price history, and capacity reservations. Create and manage EC2 fleets, instances, volumes, launch templates, and spot instance requests. Tag and terminate resources tagged with `red-hat-managed: true`.
++  `ec2` – The policy grants permissions for the ROSA Karpenter controller to perform the following actions:
+  + Describe availability zones, instance types, images, launch templates, security groups, subnets, and virtual private clouds (VPCs).
+  + Describe snapshots, spot prices, capacity reservations, Dynamic Host Configuration Protocol option sets, instance status, and placement groups.
+  + Create EC2 fleets, instances, volumes, launch templates, and spot instance requests.
+  + Launch instances using placement groups or Amazon Elastic Block Store volumes created from snapshots.
+  + Tag EC2 resources.
+  + Reboot instances tagged with `red-hat-managed: true`.
+  + Terminate instances tagged with `red-hat-managed: true`.
 +  `pricing` — Query EC2 instance pricing information for cost-optimized node selection.
 +  `kms` — Describe, decrypt, re-encrypt, and generate data keys using customer-managed KMS keys tagged with `red-hat: true` for EBS volume encryption. Create scoped KMS grants that delegate these operations to the EC2 service.
 +  `iam` — Pass ROSA worker node roles to the EC2 service for instance launches. Create, read, tag, and manage instance profiles matching the ROSA-specific naming pattern (`rosa-service-managed-*`).
@@ -274,6 +281,7 @@ View details about updates to AWS managed policies for ROSA since this service b
 
 | Change | Description | Date | 
 | --- | --- | --- | 
+| ROSAKarpenterControllerPolicy — Policy updated | With this update, you can grant the controller additional read, instance launch, and reboot permissions. For more information, see [AWS managed policy: ROSAKarpenterControllerPolicy](#security-iam-awsmanpol-rosakarpentercontrollerpolicy). | December 21, 2026 | 
 | ROSAControlPlaneOperatorPolicy — Policy updated | With this policy update, you can use the Control Plane Operator to create, inspect, tag, and delete Route 53 hosted zones. The operator can manage records under additional Red Hat-managed domain names for managed cluster DNS. To learn more, see [AWS managed policy: ROSAControlPlaneOperatorPolicy](#security-iam-awsmanpol-rosacontrolplaneoperatorpolicy). | November 12, 2026 | 
 | ROSANodePoolManagementPolicy — Policy updated | With this policy update, you can remove stale tags from worker instances, Amazon EBS volumes, and elastic network interfaces using the NodePool controller. You can also modify instance metadata options on existing worker instances using the controller. You can use both permissions only on resources that carry the `red-hat-managed: "true"` tag. To learn more, see [AWS managed policy: ROSANodePoolManagementPolicy](#security-iam-awsmanpol-rosanodepoolmanagementpolicy). | November 5, 2026 | 
 | ROSAAmazonEBSCSIDriverOperatorPolicy — Policy updated | We updated ROSAAmazonEBSCSIDriverOperatorPolicy to extend the Amazon EBS CSI driver to the release-1.61 feature set. With this update, the Amazon EBS CSI Driver Operator can copy and lock Amazon EBS snapshots and enable fast snapshot restores. It can also use customer-managed AWS KMS keys for encrypted volume operations. To learn more, see [AWS managed policy: ROSAAmazonEBSCSIDriverOperatorPolicy](#security-iam-awsmanpol-rosaamazonebscsidriveroperatorpolicy). | August 18, 2026 | 
