@@ -86,7 +86,10 @@ This example shows how you might create a policy that allows IAM users to view t
 In order to access the public endpoints for the Polygon `mainnet` and `mainnet` to make JSON-RPC calls, you will need user credentials (`AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`) that have the appropriate IAM permissions for AMB Access Polygon. 
 
 **Example IAM Policy to access all Polygon Networks**  
-This example grants an IAM user in your AWS account access to all Polygon networks.    
+This example grants an IAM user in your AWS account access to all Polygon networks.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -105,8 +108,13 @@ This example grants an IAM user in your AWS account access to all Polygon networ
 }
 ```
 
+------
+
 **Example IAM Policy to access the Polygon Mainnet network**  
-This example grants an IAM user in your AWS account access to the Polygon Mainnet network.    
+This example grants an IAM user in your AWS account access to the Polygon Mainnet network.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -124,3 +132,5 @@ This example grants an IAM user in your AWS account access to the Polygon Mainne
     ]
 }
 ```
+
+------
