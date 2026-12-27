@@ -6,6 +6,7 @@ The following table provides an overview of the important changes to Amazon Linu
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [Updated packages](https://docs.aws.amazon.com/AL2/latest/relnotes/relnotes-20261223.html) |  Amazon Linux 2 2.0.20261223.0 includes updated packages for this release. | December 23, 2026 | 
 | [Updated packages](https://docs.aws.amazon.com/AL2/latest/relnotes/relnotes-20261218.html) |  Amazon Linux 2 2.0.20261218.0 includes updated packages for this release. | December 18, 2026 | 
 | [Updated packages](https://docs.aws.amazon.com/AL2/latest/relnotes/relnotes-20261217.html) |  Amazon Linux 2 2.0.20261217.0 includes updated packages for this release. | December 17, 2026 | 
 | [Updated packages](https://docs.aws.amazon.com/AL2/latest/relnotes/relnotes-20261215.html) |  Amazon Linux 2 2.0.20261215.0 includes updated packages for this release. | December 15, 2026 | 
