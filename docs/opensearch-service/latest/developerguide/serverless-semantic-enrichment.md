@@ -362,15 +362,21 @@ aws opensearchserverless create-security-policy \
 Automatic semantic enrichment for OpenSearch Serverless is available in the following AWS Regions:
 + US East (N. Virginia)
 + US East (Ohio)
++ US West (N. California)
 + US West (Oregon)
 + Asia Pacific (Mumbai)
 + Asia Pacific (Singapore)
 + Asia Pacific (Sydney)
 + Asia Pacific (Tokyo)
++ Asia Pacific (Seoul)
++ Canada (Central)
 + Europe (Frankfurt)
 + Europe (Ireland)
++ Europe (London)
++ Europe (Paris)
 + Europe (Stockholm)
 + Europe (Spain)
++ South America (São Paulo)
 
 ## Query rewrites
 <a name="serverless-collection-query-rewrite"></a>

@@ -19,7 +19,10 @@ OpenSearch Serverless Collections support Workflows when it's used as a data sou
 
 Before you create and provision a template, verify that you have the required permissions. If you need assistance, contact your account administrator. OpenSearch Serverless Workflows require the following permissions. You can scope permissions to a specific collection by defining the collection resource ARN in your IAM policy.
 
-**Example : Workflows policy**    
+**Example : Workflows policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -46,6 +49,8 @@ Before you create and provision a template, verify that you have the required pe
   ]
 }
 ```
+
+------
 + **aoss:\*CollectionItems** – Grants permission to create and manage templates, and provision [search and ingest pipelines](serverless-configure-neural-search.md).
 + **aoss:\*Index** – Grants permission to create and delete indices using OpenSearch API operations.
 + **aoss:\*MLResource** – Grants permission to provision workflow steps that use [machine learning resources](serverless-configure-machine-learning.md). Add these permissions to a data access policy rule with the `model` resource type, and grant them on `model/{{collection_name}}/*`.
