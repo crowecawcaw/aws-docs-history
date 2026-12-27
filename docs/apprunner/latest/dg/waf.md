@@ -80,7 +80,10 @@ For more information about IAM permissions, see [Policies and permissions in IAM
 
 The following is an example of the updated IAM policy for AWS WAF. This IAM policy includes the necessary permissions to work with an App Runner service.
 
-**Example**    
+**Example**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -104,6 +107,8 @@ The following is an example of the updated IAM policy for AWS WAF. This IAM poli
    ]
 }
 ```
+
+------
 
 **Note**  
 Though you must grant IAM permissions, the listed actions are permission-only and don't correspond to an API operation.
