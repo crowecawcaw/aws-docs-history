@@ -96,7 +96,10 @@ This policy grants full access to Partner Central opportunity management actions
 
 If the managed policies don't meet your needs, create custom IAM policies that grant the permissions required for your use case. The following example is a custom policy that grants permissions to list AWS Marketplace entities:
 
-**Example of custom policy**    
+**Example of custom policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -114,6 +117,8 @@ If the managed policies don't meet your needs, create custom IAM policies that g
     ]
 }
 ```
+
+------
 
 **Custom permissive policy**
 
