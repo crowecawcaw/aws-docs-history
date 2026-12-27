@@ -118,6 +118,9 @@ Enhanced mode task reports use a somewhat different schema than Basic mode task 
 **Example transferred data reports with success status**  
 The following reports show successful transfers for an object named `object1.txt`.  
 
+------
+#### [ Enhanced mode ]
+
 ```json
 {
     "TaskExecutionId": "exec-abcdefgh12345678",
@@ -144,6 +147,9 @@ The following reports show successful transfers for an object named `object1.txt
 }
 ```
 
+------
+#### [ Basic mode ]
+
 ```json
 {
     "TaskExecutionId": "exec-abcdefgh12345678",
@@ -167,8 +173,13 @@ The following reports show successful transfers for an object named `object1.txt
 }
 ```
 
+------
+
 **Example transferred data reports with error status**  
 The following reports provide examples of when DataSync can't transfer an object named `object1.txt`.  
+
+------
+#### [ Enhanced mode ]
 This report shows that DataSync can't access an object named `object1.txt` because of an AWS KMS permissions issue. (If you get an error like this, see [Accessing S3 buckets using server-side encryption](create-s3-location.md#create-s3-location-encryption).)  
 
 ```json
@@ -197,6 +208,9 @@ This report shows that DataSync can't access an object named `object1.txt` becau
     }]
 }
 ```
+
+------
+#### [ Basic mode ]
 This report shows that an object named `object1.txt` didn't transfer because of an S3 bucket permissions issue. (If you get an error like this, see [Providing DataSync access to S3 buckets](create-s3-location.md#create-s3-location-access).)  
 
 ```json
@@ -223,6 +237,8 @@ This report shows that an object named `object1.txt` didn't transfer because of 
     }]
 }
 ```
+
+------
 
 ## Limitations
 <a name="task-report-limitations"></a>
