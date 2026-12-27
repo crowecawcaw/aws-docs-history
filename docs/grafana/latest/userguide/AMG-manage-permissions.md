@@ -21,7 +21,10 @@ Amazon Managed Grafana attaches the AWS managed policy **AmazonGrafanaCloudWatch
 For workspaces that used CloudWatch before the **AmazonGrafanaCloudWatchAccess** managed policy was created, Amazon Managed Grafana created a customer-managed policy with the name **AmazonGrafanaCloudWatchPolicy-{{random-id}}**.
 
 **Amazon OpenSearch Service**  
-Amazon Managed Grafana creates a customer-managed policy with the name **AmazonGrafanaOpenSearchPolicy-{{random-id}}**. The Get/Post permissions are needed for data source access. The List/Describe permissions are used by Amazon Managed Grafana for data source discovery, but they aren’t required for the data source plugin to work. The contents of the policy are as follows:    
+Amazon Managed Grafana creates a customer-managed policy with the name **AmazonGrafanaOpenSearchPolicy-{{random-id}}**. The Get/Post permissions are needed for data source access. The List/Describe permissions are used by Amazon Managed Grafana for data source discovery, but they aren’t required for the data source plugin to work. The contents of the policy are as follows:  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -49,6 +52,8 @@ Amazon Managed Grafana creates a customer-managed policy with the name **AmazonG
 }
 ```
 
+------
+
 **AWS IoT SiteWise**  
 Amazon Managed Grafana attaches the AWS managed policy **AWSIoTSiteWiseReadOnlyAccess**.
 
@@ -59,7 +64,10 @@ Amazon Managed Grafana attaches the AWS managed policy **AmazonGrafanaRedshiftAc
 Amazon Managed Grafana attaches the AWS managed policy **AmazonGrafanaAthenaAccess**.
 
 **Amazon Managed Service for Prometheus**  
-Amazon Managed Grafana creates a customer-managed policy with the name **AmazonGrafanaPrometheusPolicy-{{random-id}}**. The List/Describe permissions are used by Amazon Managed Grafana for data source discovery, they aren’t required for the plugin to work. The contents of the policy are as follows:    
+Amazon Managed Grafana creates a customer-managed policy with the name **AmazonGrafanaPrometheusPolicy-{{random-id}}**. The List/Describe permissions are used by Amazon Managed Grafana for data source discovery, they aren’t required for the plugin to work. The contents of the policy are as follows:  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -82,8 +90,13 @@ Amazon Managed Grafana creates a customer-managed policy with the name **AmazonG
 }
 ```
 
+------
+
 **Amazon SNS**  
-Amazon Managed Grafana creates a customer-managed policy with the name **AmazonGrafanaSNSPolicy-{{random-id}}**. The policy restricts you to only using SNS topics in your account that start with the string `grafana`. This is not necessary if you create your own policy. The contents of the policy are as follows:    
+Amazon Managed Grafana creates a customer-managed policy with the name **AmazonGrafanaSNSPolicy-{{random-id}}**. The policy restricts you to only using SNS topics in your account that start with the string `grafana`. This is not necessary if you create your own policy. The contents of the policy are as follows:  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -102,6 +115,8 @@ Amazon Managed Grafana creates a customer-managed policy with the name **AmazonG
     ]
 }
 ```
+
+------
 
 **Timestream**  
 Amazon Managed Grafana attaches the AWS managed policy **AmazonTimestreamReadOnlyAccess**.
