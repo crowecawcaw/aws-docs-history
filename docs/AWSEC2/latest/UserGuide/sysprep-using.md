@@ -168,3 +168,6 @@ You can manually invoke the Windows Sysprep tool from the command line using the
 The double quotation marks in the command are not required if your CMD shell is already in the C:\\Program Files\\Amazon\\EC2ConfigService\\ directory.
 
 However, you must be very careful that the XML file options specified in the `Ec2ConfigService\Settings` folder are correct; otherwise, you might not be able to connect to the instance. For more information about the settings files, see [EC2Config settings files](ec2config-service.md#UsingConfigXML_WinAMI). For an example of configuring and then running Windows Sysprep from the command line, see `Ec2ConfigService\Scripts\InstallUpdates.ps1`.
+
+**Important**  
+When applying Windows updates on EC2 instances using the `InstallUpdates.ps1` script included with EC2Config, under certain conditions the script may report success when Windows Update was unsuccessful. We recommend that you verify updates were installed using the Windows Update history information on the instance. For Windows Server 2012 and above, you should migrate to [AWS Systems Manager Patch Manager](https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html) to install updates and report patch compliance.

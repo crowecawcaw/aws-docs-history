@@ -76,6 +76,9 @@ Reboot migration can be enabled on instances that meet the following criteria:
 **Instance types**  
 Not all instance types support enabling reboot migration. You can view the instance types that support enabling reboot migration.  
 
+------
+#### [ Console ]
+
 **To view the instance types that support enabling reboot migration**
 
 1. Open the Amazon EC2 console at [https://console.aws.amazon.com/ec2/](https://console.aws.amazon.com/ec2/).
@@ -85,6 +88,9 @@ Not all instance types support enabling reboot migration. You can view the insta
 1. In the filter bar, enter **Reboot Migration support: supported**. As you enter the characters and the filter name appears, you can select it.
 
    The **Instance types** table displays all the instance types that support enabling reboot migration.
+
+------
+#### [ AWS CLI ]
 **To view the instance types that support enabling reboot migration**  
 Use the [describe-instance-types](https://docs.aws.amazon.com/cli/latest/reference/ec2/describe-instance-types.html) command with the `reboot-migration-support` filter.
 
@@ -94,6 +100,9 @@ aws ec2 describe-instance-types \
     --query "InstanceTypes[*].[InstanceType]" \
     --output text | sort
 ```
+
+------
+#### [ PowerShell ]
 **To view the instance types that support enabling reboot migration**  
 Use the [Get-EC2InstanceType](https://docs.aws.amazon.com/powershell/latest/reference/items/Get-EC2InstanceType.html) cmdlet with the `reboot-migration-support` filter.
 
@@ -102,6 +111,8 @@ Get-EC2InstanceType `
     -Filter @{Name="reboot-migration-support";Values="true"} | `
     Select InstanceType | Sort-Object InstanceType
 ```
+
+------
 
 **Tenancy**  
 + Shared

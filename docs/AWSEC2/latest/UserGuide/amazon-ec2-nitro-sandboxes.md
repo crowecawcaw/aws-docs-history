@@ -79,7 +79,10 @@ AWS KMS releases a secret only when the document matches the conditions in your 
 The following considerations apply when you use Nitro Sandboxes:
 
 Supported instance types  
-Nitro Sandboxes are not available on flex instances, such as C7i-flex, M7i-flex, C8i-flex, M8i-flex, and R8i-flex. The following instance types support Nitro Sandboxes.  
+Nitro Sandboxes are not available on flex instances, such as C7i-flex, M7i-flex, C8i-flex, M8i-flex, and R8i-flex. The following instance types support Nitro Sandboxes:  
+
+------
+#### [ General purpose ]
 
 
 **General purpose instances that support Nitro Sandboxes**  
@@ -126,6 +129,9 @@ Nitro Sandboxes are not available on flex instances, such as C7i-flex, M7i-flex,
 </table>
 
 
+------
+#### [ Compute optimized ]
+
 
 **Compute optimized instances that support Nitro Sandboxes**  
 
@@ -166,6 +172,9 @@ Nitro Sandboxes are not available on flex instances, such as C7i-flex, M7i-flex,
 </tbody>
 </table>
 
+
+------
+#### [ Memory optimized ]
 
 
 **Memory optimized instances that support Nitro Sandboxes**  
@@ -221,6 +230,9 @@ Nitro Sandboxes are not available on flex instances, such as C7i-flex, M7i-flex,
 </table>
 
 
+------
+#### [ Storage optimized ]
+
 
 **Storage optimized instances that support Nitro Sandboxes**  
 
@@ -243,6 +255,9 @@ Nitro Sandboxes are not available on flex instances, such as C7i-flex, M7i-flex,
 </tbody>
 </table>
 
+
+------
+#### [ Accelerated computing ]
 On accelerated computing instances, a Nitro Sandbox runs CPU workloads only.  
 
 
@@ -265,6 +280,8 @@ On accelerated computing instances, a Nitro Sandbox runs CPU workloads only.
 </tbody>
 </table>
 
+
+------
 
 Number of Nitro Sandboxes and vCPUs  
 Each vCPU of a Nitro Sandbox either has a dedicated hardware thread of the parent instance or, with *CPU overcommit*, shares the vCPUs of the parent instance. You choose this for each Nitro Sandbox at launch.  

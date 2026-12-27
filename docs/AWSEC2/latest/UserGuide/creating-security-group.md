@@ -17,6 +17,7 @@ You can add inbound and outbound security group rules when you create a security
 + You can associate multiple security groups with an instance. Therefore, an instance can have hundreds of rules that apply. This might cause problems when you access the instance. We recommend that you condense your rules as much as possible.
 + When you specify a security group as the source or destination for a rule, the rule affects all instances that are associated with the security group. Incoming traffic is allowed based on the private IP addresses of the instances that are associated with the source security group (and not the public IP or Elastic IP addresses). For more information about IP addresses, see [Amazon EC2 instance IP addressing](using-instance-addressing.md).
 + Amazon EC2 blocks traffic on port 25 by default. For more information, see [Restriction on email sent using port 25](ec2-resource-limits.md#port-25-throttle).
++ You can set the maximum number of rules (MaxRules) for a security group when you create it. The sum of the MaxRules values of the security groups that are associated with an instance can't exceed your Security group rules per network interface quota. For more information, see [Maximum rules (MaxRules)](https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html#security-group-max-rules) in the *Amazon VPC User Guide*.
 
 ------
 #### [ Console ]

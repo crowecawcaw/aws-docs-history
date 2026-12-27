@@ -521,7 +521,7 @@ Use the [modify-instance-event-window](https://docs.aws.amazon.com/cli/latest/re
 ```bash
 aws ec2 modify-instance-event-window 
     --instance-event-window-id {{iew-0abcdef1234567890}} \
-    --time-range StartWeekDay={{monday}},StartHour={{2}},EndWeekDay={{wednesday}},EndHour={{8}}
+    --time-ranges StartWeekDay={{monday}},StartHour={{2}},EndWeekDay={{wednesday}},EndHour={{8}}
 ```
 
 The following is example output.

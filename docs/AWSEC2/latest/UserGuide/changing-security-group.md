@@ -18,6 +18,8 @@ After you launch an instance, you can add or remove security groups from the lis
 **Requirements**
 + The instance must be in the `running` or `stopped` state.
 
+If the security groups have MaxRules, the sum of the MaxRules values of the security groups that are associated with the network interface can't exceed your Security group rules per network interface quota. If it does, the request fails with `SecurityGroupRulesPerInterfaceLimitExceeded`. For more information, see [Maximum rules (MaxRules)](https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html#security-group-max-rules) in the *Amazon VPC User Guide*.
+
 ------
 #### [ Console ]
 

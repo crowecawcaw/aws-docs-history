@@ -9,6 +9,8 @@ Security is a shared responsibility between AWS and you. For more information, s
 **Pricing**  
 There is no additional charge for using security groups.
 
+By default, every security group has the same maximum number of rules. To set a different maximum for individual security groups, use MaxRules. For more information, see [Maximum rules (MaxRules)](https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html#security-group-max-rules) in the *Amazon VPC User Guide*.
+
 **Topics**
 + [Overview](#security-group-basics)
 + [Create a security group for your Amazon EC2 instance](creating-security-group.md)

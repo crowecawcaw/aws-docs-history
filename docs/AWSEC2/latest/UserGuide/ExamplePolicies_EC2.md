@@ -1050,6 +1050,9 @@ To use RunInstances to create Spot Instance requests, you can omit `spot-instanc
 The following policy is not supported for the `spot-instances-request` resource.  
 The following policy is meant to give users the permission to launch On-Demand Instances, but deny users the permission to request Spot Instances. The `spot-instances-request` resource, which is created by RunInstances, is the resource that requests Spot Instances. The second statement is meant to deny the RunInstances action for the `spot-instances-request` resource. However, this condition is not supported because Amazon EC2 does not evaluate the `spot-instances-request` resource in the RunInstances statement if the Spot Instance request is not tagged on create.  
 
+------
+#### [ JSON ]
+
 ****  
 
 ```json
@@ -1081,6 +1084,8 @@ The following policy is meant to give users the permission to launch On-Demand I
     ]
 }
 ```
+
+------
 
 **Example: Tag Spot Instance requests on create**
 
@@ -1179,6 +1184,9 @@ The first statement allows RunInstances to create the listed resources.
 The second statement is meant to grant users the permission to create a Spot Instance request only if the request has the tag `environment=production`. If this condition is applied to other resources created by RunInstances, specifying no tags results in an `Unauthenticated` error. However, if no tags are specified for the Spot Instance request, Amazon EC2 does not evaluate the `spot-instances-request` resource in the RunInstances statement, which results in non-tagged Spot Instance requests being created by RunInstances.  
 Note that specifying another tag other than `environment=production` results in an `Unauthenticated` error, because if a user tags a Spot Instance request, Amazon EC2 evaluates the `spot-instances-request` resource in the RunInstances statement.  
 
+------
+#### [ JSON ]
+
 ****  
 
 ```json
@@ -1222,6 +1230,8 @@ Note that specifying another tag other than `environment=production` results in 
     ]
 }
 ```
+
+------
 
 **Example: Deny creating a Spot Instance request if it is assigned a specific tag**
 
