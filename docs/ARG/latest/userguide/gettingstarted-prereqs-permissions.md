@@ -45,6 +45,9 @@ Many services provide a service-specific read-only AWS-managed policies that you
 You could create your own policy that grants access to only the very specific read-only operations for the few services and resources you want your users to access. This policy use either an "allow list" strategy or a deny list strategy.  
 An allow list strategy takes advantage of the fact that access is denied by default until you ***explicitly allow*** it in a policy. So you can use a policy like the following example:  
 
+  ------
+  #### [ JSON ]
+
 ****  
 
   ```json
@@ -59,7 +62,12 @@ An allow list strategy takes advantage of the fact that access is denied by defa
       ]
   }
   ```
+
+  ------
 Alternatively, you could use a "deny list" strategy that allows access to all resources except those that you explicitly block.  
+
+  ------
+  #### [ JSON ]
 
 ****  
 
@@ -75,6 +83,8 @@ Alternatively, you could use a "deny list" strategy that allows access to all re
       ]
   }
   ```
+
+  ------
 
 ### Adding Resource Groups and Tag Editor permissions manually
 <a name="prereqs-permissions-manualadd"></a>
