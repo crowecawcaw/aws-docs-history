@@ -6,6 +6,10 @@ The following release notes cover the latest changes to AWS Transform for migrat
 
 For supported AWS Transform regions, see [Supported Regions](https://docs.aws.amazon.com/transform/latest/userguide/regions.html). For supported target regions, see the [account connector setup page](https://docs.aws.amazon.com/transform/latest/userguide/transform-vmware-connect-target-account.html#transform-vmware-cta-supported-regions).
 
+## December 2026
+<a name="transform-vmware-release-notes-december-2026"></a>
++ You can now set the AMI for test and cutover instances directly in the AWS Transform launch template, or update it for many servers at once in the new `mgn:launch:ami-id` column of the inventory file. This is in addition to editing the Amazon EC2 launch template of an individual server, which you can continue to do. For more information, see [Launching from a specific AMI](https://docs.aws.amazon.com/mgn/latest/ug/launch-ami.html).
+
 ## November 2026
 <a name="transform-vmware-release-notes-november-2026"></a>
 + AWS Transform for migrations now supports Amazon EBS Adaptive Volumes for test and cutover instances. Select the General Purpose SSD Adaptive (gp3a) or Provisioned IOPS SSD Adaptive (io2a) volume type in the launch template to pay for the storage you use, not for what you provision. For more information, see [Launch template](https://docs.aws.amazon.com/mgn/latest/ug/launch-template.html).
