@@ -22,6 +22,9 @@ You can use the AWS Policy Generator to build a policy that fits your requiremen
 Make sure the role begins with `AmazonDataZone` to follow conventions. This is not mandatory, but recommended. If the IAM administrator is using the `AmazonDataZoneFullAccess` policy, you must follow this convention because there is a pass role check validation.  
 When you create your custom role, make sure that it trusts `datazone.amazonaws.com` in its trust policy:  
 
+     ------
+     #### [ JSON ]
+
 ****  
 
      ```json
@@ -43,4 +46,6 @@ When you create your custom role, make sure that it trusts `datazone.amazonaws.c
          ]
      }
      ```
+
+     ------
    + **AWS region** - specify an AWS region in which you want to create this environment.
