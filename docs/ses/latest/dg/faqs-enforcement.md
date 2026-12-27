@@ -218,7 +218,7 @@ Your bounce rate includes only hard bounces to domains you haven't verified. Har
 
 For best results, you should maintain a bounce rate below 2%. Higher bounce rates can impact the delivery of your emails.
 
-If your bounce rate is 5% or greater, we'll place your account under review. If your bounce rate is 10% or greater, we might pause your account's ability to send additional email until you resolve the issue that resulted in the high bounce rate.
+If your bounce rate rises well above this level, we'll place your account under review. If it stays high, or keeps rising, we might pause your account's ability to send additional email to protect your sender reputation until you resolve the issue that resulted in the high bounce rate. To see your current bounce rate and account status, use the reputation metrics page of the SES console.
 
 ### Q5. Over what period of time is my bounce rate calculated?
 <a name="bn-q5"></a>
@@ -336,7 +336,7 @@ Then, take a close look at your sending to determine why your recipients don't a
 
 For best results, you should maintain a complaint rate below 0.1%. Higher complaint rates can impact the delivery of your emails.
 
-If your complaint rate is 0.1% or greater, we'll place your account under review. If your complaint rate is 0.5% or greater, we might pause your account's ability to send additional email until you resolve the issue that resulted in the high complaint rate. 
+If your complaint rate rises well above this level, we'll place your account under review. If it stays high, or keeps rising, we might pause your account's ability to send additional email to protect your sender reputation until you resolve the issue that resulted in the high complaint rate. To see your current complaint rate and account status, use the reputation metrics page of the SES console.
 
 #### Q6. Over what period of time is my complaint rate calculated?
 <a name="cm-feedback-loop-q6"></a>

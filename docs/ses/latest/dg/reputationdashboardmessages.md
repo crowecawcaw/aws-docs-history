@@ -52,7 +52,7 @@ A hard bounce occurs when an email is sent to an address that doesn't exist. Ama
 
 We calculate your bounce rate based on a *representative volume* of email. A representative volume is an amount of email that represents your typical sending practices. To be fair to both high- and low-volume senders, the representative volume is different for each account and changes as the account's sending patterns change.
 
-For best results, maintain a bounce rate below 5%. Higher bounce rates can impact the delivery of your emails. If your bounce rate is 5% or greater, we automatically place your account under review. If your bounce rate is 10% or greater, we might pause your account's ability to send additional email until you resolve the issue that caused the high bounce rate.
+For best results, maintain a bounce rate below 2%. Higher bounce rates can impact the delivery of your emails. If your bounce rate rises well above this level, we automatically place your account under review. If it stays high, or keeps rising, we might pause your account's ability to send additional email to protect your sender reputation until you resolve the issue that caused the high bounce rate.
 
 ### What you can do to resolve the issue
 <a name="reputationdashboard-bounce-whattodo"></a>
@@ -64,7 +64,7 @@ Next, determine which email addresses are bouncing, and create and implement a p
 ### If your account is under review
 <a name="reputationdashboard-bounce-probation"></a>
 
-At the end of the review period, if the bounce rate for your account remains above 10%, we might pause your account's ability to send email until you resolve the issue.
+At the end of the review period, if your bounce rate is still well above the recommended level, we might pause your account's ability to send email to protect your sender reputation until you resolve the issue.
 
 If you have implemented changes that you believe will resolve the issue, sign into the AWS Console and go to Support Center. Reply to the case we opened on your behalf. In your response to the case, describe the changes you implemented. If we agree that the changes will reduce your bounce rate, we adjust our calculations to only consider bounces received after your changes were implemented.
 
@@ -89,7 +89,7 @@ A complaint occurs when a recipient identifies an email that you sent as spam. T
 
 We calculate your complaint rate based on a *representative volume* of email. A representative volume is an amount of email that represents your typical sending practices. To be fair to both high- and low-volume senders, the representative volume is different for each account and changes as the account's sending patterns change. 
 
-For best results, maintain a complaint rate below 0.1%. Higher complaint rates can impact the delivery of your emails. If your complaint rate is 0.1% or greater, we automatically place your account under review. If your complaint rate is 0.5% or greater, we might pause your account's ability to send additional email until you resolve the issue that caused the high complaint rate.
+For best results, maintain a complaint rate below 0.1%. Higher complaint rates can impact the delivery of your emails. If your complaint rate rises well above this level, we automatically place your account under review. If it stays high, or keeps rising, we might pause your account's ability to send additional email to protect your sender reputation until you resolve the issue that caused the high complaint rate.
 
 ### What you can do to resolve the issue
 <a name="reputationdashboard-complaint-whattodo"></a>
@@ -103,7 +103,7 @@ While you should immediately stop sending to addresses that have complained, it 
 ### If your account is under review
 <a name="reputationdashboard-complaint-probation"></a>
 
-At the end of the review period, if the complaint rate for your account remains above 0.5%, we might pause your account's ability to send email until you resolve the issue.
+At the end of the review period, if your complaint rate is still well above the recommended level, we might pause your account's ability to send email to protect your sender reputation until you resolve the issue.
 
 If you have implemented changes that you believe will resolve the issue, sign into the AWS Console and go to Support Center. Reply to the case we opened on your behalf. In your response to the case, describe the changes you implemented. If we agree that the changes will reduce your complaint rate, we adjust our calculations to only consider the complaints that were received after you implemented the changes.
 

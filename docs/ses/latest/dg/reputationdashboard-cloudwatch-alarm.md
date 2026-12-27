@@ -27,8 +27,8 @@ The CloudWatch portion of the procedures in this section are intended to just pr
    1. In the **Whenever {{metric}} is...** field, choose **Greater/Equal**.
 
    1. In the **than...** field, specify the value that should cause CloudWatch to raise an alarm.
-      + If you're creating an alarm to monitor your bounce rate, note that Amazon SES recommends that you maintain a bounce rate under 5%. If the bounce rate for your account is greater than 10%, we might pause your account's ability to send email. For this reason, you should configure CloudWatch to send you a notification when the bounce rate for your account is greater than or equal to 0.05 (5%).
-      + If you're creating an alarm to monitor your complaint rate, note that Amazon SES recommends that you maintain a complaint rate under 0.1%. If the complaint rate for your account is greater than 0.5%, we might pause your account's ability to send email. For this reason, you should configure CloudWatch to send you a notification when the complaint rate for your account is greater than or equal to 0.001 (0.1%).
+      + If you're creating an alarm to monitor your bounce rate, note that Amazon SES recommends that you maintain a bounce rate below 2%. If your bounce rate rises well above this level and stays high, we might pause your account's ability to send email to protect your sender reputation. For this reason, you should configure CloudWatch to send you a notification when the bounce rate for your account is greater than or equal to 0.02 (2%).
+      + If you're creating an alarm to monitor your complaint rate, note that Amazon SES recommends that you maintain a complaint rate below 0.1%. If your complaint rate rises well above this level and stays high, we might pause your account's ability to send email to protect your sender reputation. For this reason, you should configure CloudWatch to send you a notification when the complaint rate for your account is greater than or equal to 0.001 (0.1%).
 
    1. Expand **Additional configuration** and choose **Treat missing data as ignore (maintain the alarm state)** in the **Missing data treatment** field.
 

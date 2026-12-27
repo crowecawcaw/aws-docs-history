@@ -25,6 +25,9 @@ You can publish following Amazon SES email sending metrics to CloudWatch:
 + **Open** – The recipient received the message and opened it in their email client.
 + **Click** – The recipient clicked one or more links in the email.
 
+Amazon SES also publishes the following metric for your AWS account to the `AWS/SES` namespace automatically. You don't need to set up event publishing for it.
++ **DelayedRecipients** – The number of recipients of messages that Amazon SES accepted from your account that are still waiting for delivery. If this number keeps growing, Amazon SES might temporarily reject new send requests from your account. For more information, see [Errors related to the sending quotas for your Amazon SES account](manage-sending-quotas-errors.md).
+
 ## Available Dimensions
 <a name="event-publishing-retrieving-cloudwatch-dimensions"></a>
 

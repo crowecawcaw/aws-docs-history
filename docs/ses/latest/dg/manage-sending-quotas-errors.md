@@ -15,11 +15,15 @@ If you attempt to send an email by using the Amazon SES API (or an AWS SDK), but
 
 If you encounter a throttling error, you should program your application to wait for an interval of up to 10 minutes, and then retry the send request.
 
+If you receive the `Maximum in-flight message depth exceeded` message, too many of the messages that Amazon SES accepted from your account are still waiting to be delivered. This can happen when recipients' mailbox providers temporarily throttle the messages coming from your domain, or when Amazon SES paces delivery to protect the reputation of your account and domains with those providers. Amazon SES continues to deliver the waiting messages. Retry your requests with exponential backoff, and increase your sending rate gradually as delivery catches up. To see how many recipients of your accepted messages are still waiting for delivery, monitor the `DelayedRecipients` metric in the `AWS/SES` namespace in CloudWatch. For more information, see [Available Metrics](event-publishing-retrieving-cloudwatch.md#event-publishing-retrieving-cloudwatch-metrics).
+
 ## Reaching sending limits with SMTP
 <a name="manage-sending-quotas-errors-smtp"></a>
 
 If you attempt to send an email by using the Amazon SES SMTP interface, but you've already exceeded your account's sending limits, your SMTP client might display one of the following errors:
 + `454 Throttling failure: Maximum sending rate exceeded`
 + `454 Throttling failure: Daily message quota exceeded`
+
+Your SMTP client might also display `454 Throttling failure: Maximum in-flight message depth exceeded for this account`. For more information, see [Reaching sending limits with the Amazon SES API](#manage-sending-quotas-errors-api).
 
 Different SMTP clients handle these errors in different ways.

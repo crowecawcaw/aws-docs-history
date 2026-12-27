@@ -224,7 +224,7 @@ This section contains procedures for creating an alarm in CloudWatch that is tri
    + Under **Alarm Threshold**, for **Name**, type a name for the alarm.
    + Under **Whenever: Reputation.BounceRate** or **Whenever: Reputation.ComplaintRate**, specify the threshold that causes the alarm to trigger.
 **Note**  
-If the overall bounce rate for your Amazon SES account exceeds 10%, or if the overall complaint rate for your Amazon SES account exceeds .5%, your Amazon SES account is automatically placed under review. When you specify the bounce or complaint rate that causes the CloudWatch alarm to trigger, we recommend that you use values that are far below these rates to prevent your account from being placed under review.
+For best results, keep the overall bounce rate for your Amazon SES account below 2% and the overall complaint rate below 0.1%. When you specify the bounce or complaint rate that causes the CloudWatch alarm to trigger, we recommend that you use values at or below these levels. This gives you time to fix an issue before your rates get high enough for us to place your account under review.
    + Under **Actions**, for **Whenever this alarm**, choose **State is ALARM**. For **Send notification to**, choose the Amazon SNS topic you created in [Part 5: Create an Amazon SNS Topic](#monitoring-sender-reputation-pausing-configuration-set-part-5).
 
    Choose **Create Alarm**.

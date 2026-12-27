@@ -37,7 +37,7 @@ When you configure a custom MAIL FROM domain, the generated `Reply-To` address u
 
 ```
 From: Travel Desk <bookings@example.com>
-Reply-To: Travel Concierge <booking-generated-value@bounce.example.com>
+Reply-To: Travel Concierge <booking-generated-value@incoming.example.com>
 ```
 
 The example replaces the opaque, service-generated part of the address with `generated-value`. Do not parse, construct, or modify this value.

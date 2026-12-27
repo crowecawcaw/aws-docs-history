@@ -51,7 +51,7 @@ Then set a Custom MAIL FROM domain with the following AWS CLI command, so that b
 ```bash
 aws sesv2 put-email-identity-mail-from-attributes \
   --email-identity "$DOMAIN" \
-  --mail-from-domain "bounce.$DOMAIN" \
+  --mail-from-domain "incoming.$DOMAIN" \
   --behavior-on-mx-failure USE_DEFAULT_VALUE
 ```
 
@@ -66,7 +66,7 @@ This command returns no output.
 
 1. Choose **Domain**, and enter your domain.
 
-1. Select **Use a custom MAIL FROM domain**. Enter `bounce` as the subdomain, and for **Behavior on MX failure**, choose **Use default MAIL FROM domain**.
+1. Select **Use a custom MAIL FROM domain**. Enter `incoming` as the subdomain, and for **Behavior on MX failure**, choose **Use default MAIL FROM domain**.
 
 1. If Route 53 hosts your domain, keep **Enabled** selected for **Publish DNS records to Route53**. SES then publishes the DKIM and MAIL FROM records for you.
 
@@ -80,7 +80,7 @@ What this step sets up:
 DKIM is a signature on each message. It lets the receiver confirm that the message came from your domain and wasn't changed on the way. With Easy DKIM, SES signs your mail with a 2048-bit key that it creates and rotates for you.
 
 [Custom MAIL FROM domain](mail-from.md)  
-Bounces return to `bounce.`{{your-domain}} instead of `amazonses.com`. Your mail then also passes [Sender Policy Framework (SPF)](send-email-authentication-spf.md), a check that the sending server is allowed to send for your domain. With `USE_DEFAULT_VALUE`, if the `bounce` DNS records ever go missing, SES uses its own MAIL FROM domain instead of rejecting your mail.
+Bounces return to `incoming.`{{your-domain}} instead of `amazonses.com`. Your mail then also passes [Sender Policy Framework (SPF)](send-email-authentication-spf.md), a check that the sending server is allowed to send for your domain. With `USE_DEFAULT_VALUE`, if the `incoming` DNS records ever go missing, SES uses its own MAIL FROM domain instead of rejecting your mail.
 
 For other options, such as using your own DKIM keys, see [Creating a domain identity](creating-identities.md#verify-domain-procedure).
 
@@ -114,8 +114,8 @@ If you kept **Publish DNS records to Route53** enabled in Step 1, the DKIM and M
 | Type | Name | Value | 
 | --- | --- | --- | 
 | CNAME (3 records, one per token) | `{{TOKEN}}._domainkey.{{your-domain}}` | `{{TOKEN}}.{{SIGNING_HOSTED_ZONE}}` | 
-| MX | `bounce.{{your-domain}}` | `10 feedback-smtp.{{REGION}}.amazonses.com` | 
-| TXT | `bounce.{{your-domain}}` | `"v=spf1 include:amazonses.com ~all"` | 
+| MX | `incoming.{{your-domain}}` | `10 feedback-smtp.{{REGION}}.amazonses.com` | 
+| TXT | `incoming.{{your-domain}}` | `"v=spf1 include:amazonses.com ~all"` | 
 | TXT | `_dmarc.{{your-domain}}` | `"v=DMARC1; p=none;"`. Skip this record if `_dmarc` already has a value. | 
 
 What these records do:
@@ -123,8 +123,8 @@ What these records do:
 CNAME records  
 Prove that you control the domain, and publish the [Easy DKIM](send-email-authentication-dkim-easy.md) keys that receivers use to check your signature.
 
-MX and TXT records on `bounce`  
-Make the [Custom MAIL FROM domain](mail-from.md) work. The mail exchanger (MX) record receives bounces, and the TXT record is the [SPF](send-email-authentication-spf.md) record. Both are on the `bounce` subdomain, so the mail records on your domain stay as they are.
+MX and TXT records on `incoming`  
+Make the [Custom MAIL FROM domain](mail-from.md) work. The mail exchanger (MX) record receives bounces, and the TXT record is the [SPF](send-email-authentication-spf.md) record. Both are on the `incoming` subdomain, so the mail records on your domain stay as they are.
 
 TXT record on `_dmarc`  
 Publishes a [Domain-based Message Authentication, Reporting, and Conformance (DMARC)](send-email-authentication-dmarc.md) policy. DMARC tells receivers what to do with mail that fails [DKIM](send-email-authentication-dkim.md) and [SPF](send-email-authentication-spf.md). The `p=none` policy asks them to report that mail without blocking it.
@@ -147,8 +147,8 @@ add_record() {
 }
 
 for T in "$T1" "$T2" "$T3"; do add_record CNAME "$T._domainkey.$DOMAIN" "$T.$SIGNING_ZONE"; done
-add_record MX  "bounce.$DOMAIN" "10 feedback-smtp.$AWS_REGION.amazonses.com"
-add_record TXT "bounce.$DOMAIN" '\"v=spf1 include:amazonses.com ~all\"'
+add_record MX  "incoming.$DOMAIN" "10 feedback-smtp.$AWS_REGION.amazonses.com"
+add_record TXT "incoming.$DOMAIN" '\"v=spf1 include:amazonses.com ~all\"'
 add_record TXT "_dmarc.$DOMAIN" '\"v=DMARC1; p=none;\"'
 ```
 
@@ -378,14 +378,14 @@ keep_existing() {
   "$@" > /dev/null 2> "$ERR" || grep -q -i -E "already ?exist|ConflictException" "$ERR" || { cat "$ERR"; exit 1; }
 }
 
-# Step 1: the domain identity with 2048-bit Easy DKIM, and the bounce. MAIL FROM domain unless
-# the domain already has one.
+# Step 1: the domain identity with 2048-bit Easy DKIM, and the
+# incoming.$DOMAIN MAIL FROM domain unless it already has one.
 printf 'Step 1 of 6: Creating your domain identity... '
 keep_existing aws sesv2 create-email-identity --email-identity "$DOMAIN" \
   --dkim-signing-attributes NextSigningKeyLength=RSA_2048_BIT
 if [ "$(aws sesv2 get-email-identity --email-identity "$DOMAIN" --query MailFromAttributes.MailFromDomain --output text)" = "None" ]; then
   aws sesv2 put-email-identity-mail-from-attributes --email-identity "$DOMAIN" \
-    --mail-from-domain "bounce.$DOMAIN" --behavior-on-mx-failure USE_DEFAULT_VALUE
+    --mail-from-domain "incoming.$DOMAIN" --behavior-on-mx-failure USE_DEFAULT_VALUE
 fi
 echo "done"
 
@@ -407,8 +407,8 @@ else
   echo "Step 2 of 6: Add these DNS records at your DNS provider (skip _dmarc if it already has a value):"
 fi
 for T in "$T1" "$T2" "$T3"; do add_record CNAME "$T._domainkey.$DOMAIN" "$T.$SIGNING_ZONE"; done
-add_record MX  "bounce.$DOMAIN" "10 feedback-smtp.$AWS_REGION.amazonses.com"
-add_record TXT "bounce.$DOMAIN" '\"v=spf1 include:amazonses.com ~all\"'
+add_record MX  "incoming.$DOMAIN" "10 feedback-smtp.$AWS_REGION.amazonses.com"
+add_record TXT "incoming.$DOMAIN" '\"v=spf1 include:amazonses.com ~all\"'
 add_record TXT "_dmarc.$DOMAIN" '\"v=DMARC1; p=none;\"'
 [ -z "$ZONE_ID" ] || echo "done"
 
@@ -474,7 +474,7 @@ echo "Setup complete. SES accepted the test email with message ID $MESSAGE_ID."
 | --- | --- | 
 | [Domain identity](creating-identities.md#verify-domain-procedure) | {{your-domain}}, verified | 
 | [Easy DKIM](send-email-authentication-dkim-easy.md) | Turned on, with 2048-bit keys that SES rotates | 
-| [Custom MAIL FROM domain](mail-from.md) | `bounce.`{{your-domain}} | 
+| [Custom MAIL FROM domain](mail-from.md) | `incoming.`{{your-domain}} | 
 | [DMARC policy](send-email-authentication-dmarc.md) | `p=none`, unless your domain already had a policy | 
 | [Configuration set](using-configuration-sets.md) | `default-example_com` for the domain `example.com`. It is your domain's default and has reputation metrics turned on. | 
 | [Account-level suppression list](sending-email-suppression-list.md) | Turned on for `BOUNCE` and `COMPLAINT` | 
