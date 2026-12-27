@@ -48,7 +48,10 @@ DynamoDbAsyncClient client = ClusterDaxAsyncClient.builder()
 When you use resource-based IAM policies to restrict IP addresses for DynamoDB tables in IPv6-only environments with DAX, you must create an exception for your DAX cluster's IAM role if you block the IPv4 address space (`0.0.0.0/0`). Add an `ArnNotEquals` condition to your policy that specifically allows access for the DAX cluster's IAM role while maintaining IP-based restrictions for other access paths. Without this exception, DAX cannot access your DynamoDB table.  
 For example:  
 
-**Example**    
+**Example**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -72,3 +75,5 @@ For example:
   ]
 }
 ```
+
+------
