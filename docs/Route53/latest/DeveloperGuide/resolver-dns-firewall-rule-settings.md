@@ -51,7 +51,7 @@ Detects suspicious DNS queries based on known threat signatures in DNS queries. 
 
   Dictionary DGAs are used by attackers to generate domains using dictionary words to evade detection in malware command-and-control communications.
 In a DNS Firewall Advanced rule you can choose to either block, or alert on a query that matches the threat.   
-For more information, see For more information, see [DNS Firewall Advanced Rules](firewall-advanced.md).   
+For more information, see For more information, see [DNS Firewall Advanced rules](firewall-advanced.md).   
 A rule can contain ether a DNS Firewall Advanced protection or a domain list, but not both.
 
 **Confidence threshold (DNS Firewall Advanced only)**  

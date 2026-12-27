@@ -12,9 +12,9 @@ The following sections describe how to get started with a private-only Route 53 
 <a name="gr-getting-started-cwan-prerequisites"></a>
 
 Before you begin, make sure that you have the following:
-+ Completion of the setup steps. Your system administrator must complete the steps in [Setting up account access for Route 53 Global Resolver](gr-setting-up.md), and then return to this tutorial.
-+ An existing AWS Cloud WAN core network that you own. We recommend that its core network policy is at version `2026.10` or later so that DNS queries route to the closest AWS Region. For more information, see [Core network policy versions](https://docs.aws.amazon.com/network-manager/latest/cloudwan/cloudwan-policies-json.html#cloudwan-version-json).
 + An AWS account and the appropriate permissions to access, view, and edit Route 53 Global Resolver components.
++ Completion of the setup steps. Your system administrator completes the steps in [Setting up account access for Route 53 Global Resolver](gr-setting-up.md). After that setup is done, you can continue this tutorial.
++ An existing AWS Cloud WAN core network that you own. We recommend that its core network policy is at version `2026.10` or later so that DNS queries route to the closest AWS Region. For more information, see [Core network policy versions](https://docs.aws.amazon.com/network-manager/latest/cloudwan/cloudwan-policies-json.html#cloudwan-version-json).
 
 ## Step 1: Create a global resolver with public IP connectivity disabled
 <a name="gr-getting-started-cwan-step1"></a>
@@ -27,17 +27,17 @@ First, create a global resolver instance, select the AWS Regions where it will o
 
 1. For **Name**, enter a descriptive name for your global resolver.
 
-1. For **Description**, optionally enter a description.
+1. (Optional) For **Description**, enter a description.
 
 1. For **Regions**, select two or more AWS Regions where you want to instantiate the global resolver. Choose Regions closest to your clients for optimal performance.
 
 1. For **Public IP connectivity**, disable public IP connectivity. When public IP connectivity is disabled, the global resolver is reachable only from a connected core network, and not over the internet.
 
-1. Optionally, add tags to help organize and manage your resources.
+1. (Optional) Add tags to help organize and manage your resources.
 
 1. Choose **Create global resolver**.
 
-The global resolver creation process takes a few minutes to complete. Because public IP connectivity is disabled, you connect a Cloud WAN core network in the next step to make the resolver reachable from your private connections.
+The global resolver creation process takes a few minutes to complete.
 
 ## Step 2: Connect a Cloud WAN core network
 <a name="gr-getting-started-cwan-step2"></a>
@@ -73,7 +73,7 @@ Create a DNS view to organize your clients, and then create an access source tha
 
 1. For **Segment**, select the core network segment whose clients you want to authorize.
 
-1. Choose **Create Access Source rule**.
+1. Choose **Create access source rule**.
 
 For more information about access sources, see [Managing access controls with access sources and tokens in Route 53 Global Resolver](gr-managing-access-controls.md).
 
@@ -81,6 +81,6 @@ For more information about access sources, see [Managing access controls with ac
 <a name="gr-getting-started-cwan-next-steps"></a>
 
 Now that you have a private-only Route 53 Global Resolver connected to a Cloud WAN core network, you can explore additional features:
-+ Configure client devices to use your resolver (required for production). Update your client DNS settings to use the private IP addresses of the core network endpoint.
++ Configure client devices to use your resolver (required for production). Update your client DNS settings to use the private IP addresses of the core network endpoint. For more information, see [Configuring client devices with access tokens](gr-managing-access-tokens.md#gr-configuring-client-devices).
 + Set up logging for monitoring and compliance (recommended for production). Configure logging to Amazon CloudWatch, Amazon S3, or Amazon Data Firehose for monitoring and analysis. For more information, see [Monitoring DNS activity and performance with Route 53 Global Resolver](gr-monitoring.md).
-+ Add DNS filtering rules to block malicious domains. For more information, see *DNS filtering*.
++ Add DNS filtering rules to block malicious domains. For more information, see [Configure and manage DNS Firewall rules](gr-configure-manage-firewall-rules.md).

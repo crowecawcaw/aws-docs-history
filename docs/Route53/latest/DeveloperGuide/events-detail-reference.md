@@ -88,7 +88,7 @@ The ID of the DNS Firewall rule group that matched the domain name in the query.
 `firewall-domain-list-id`  
 The domain list used by the rule that matched the domain name in the query.   
 `firewall-protection`  
-The DNS Firewall Advanced protection: DGA, DICTIONARY\_DGA, or DNS\_TUNNELING. For more information, see DNS Firewall [DNS Firewall Advanced Rules](firewall-advanced.md).   
+The DNS Firewall Advanced protection: DGA, DICTIONARY\_DGA, or DNS\_TUNNELING. For more information, see DNS Firewall [DNS Firewall Advanced rules](firewall-advanced.md).   
 `resourcese`  
 Contains resource types and additional details about them.  
 `resource-type`  
@@ -207,7 +207,7 @@ The ID of the DNS Firewall rule group that matched the domain name in the query.
 `firewall-domain-list-id`  
 The domain list used by the rule that matched the domain name in the query.   
 `firewall-protection`  
-The DNS Firewall Advanced protection: DGA, DICTIONARY\_DGA, or DNS\_TUNNELING. For more information, see DNS Firewall [DNS Firewall Advanced Rules](firewall-advanced.md).   
+The DNS Firewall Advanced protection: DGA, DICTIONARY\_DGA, or DNS\_TUNNELING. For more information, see DNS Firewall [DNS Firewall Advanced rules](firewall-advanced.md).   
 `resourcese`  
 Contains resource types and additional details about them.  
 `resource-type`  

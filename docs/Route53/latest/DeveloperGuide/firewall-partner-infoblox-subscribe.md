@@ -4,8 +4,7 @@
 
 You can subscribe to Infoblox directly from the DNS Firewall console during the rule creation flow, or from AWS Marketplace. When you subscribe, you authorize AWS to share DNS query metadata with Infoblox.
 
-**Subscribe through the DNS Firewall console (recommended)**  
-Use the following procedure to subscribe through the console.
+**To subscribe through the DNS Firewall console (recommended)**
 
 1. Sign in to the AWS Management Console and open the Amazon Virtual Private Cloud console.
 
@@ -15,24 +14,27 @@ Use the following procedure to subscribe through the console.
 
 1. Choose **Add rule**.
 
-1. Under **Rule details**, enter a **Name** for the rule (for example, `Infoblox Threat Protection Rule`). Valid characters: A-Z, a-z, 0-9, hyphen (-), and underscore (\_). Maximum 64 characters. Select the **Advanced** pricing option.
+1. Under **Rule details**, enter a **Name** for the rule (for example, `Infoblox Threat Protection Rule`). Valid characters: A-Z, a-z, 0-9, hyphen (-), and underscore (\_). Maximum 64 characters.
+
+1. Select the **Advanced** pricing option.
 
 1. Under **Rule configurations** > **Rule type**, select **Partner managed DNS threat protection**.
 
 1. Under **Vendor**, select **Infoblox**.
 
-If you are not yet subscribed, a banner appears indicating that a subscription is required through AWS Marketplace for Infoblox.
+If you aren't subscribed to the Infoblox product in AWS Marketplace, a banner appears indicating that a subscription is required.
 
-1. Choose **View subscription options**. A subscription dialog appears showing available offers, pricing details, and legal terms.
+**To complete the AWS Marketplace subscription**
+
+1. On the banner, choose **View subscription options**. A subscription dialog appears showing available offers, pricing details, and legal terms.
 
 1. Review the terms and pricing, then choose **Subscribe**.
 
 1. Wait for the subscription to process. A status banner indicates that your AWS Marketplace subscription is being processed. The form updates automatically when your subscription is active.
 
-1. After your subscription is active, the DNS security categories dropdown becomes available, so you can select threat list feeds for rule creation.
+After your subscription is active, the DNS security categories dropdown becomes available, so you can select threat list feeds for rule creation.
 
-**Subscribe through AWS Marketplace**  
-Use the following procedure to subscribe through Marketplace.
+**To subscribe through AWS Marketplace**
 
 1. Open the AWS Marketplace console.
 

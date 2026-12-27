@@ -110,7 +110,7 @@ Added Resolver DNS Firewall findings to the Security Hub CSPM. For more informat
 <a name="doc-history-2024"></a>
 
 **November 15, 2024**  
-Added Resolver DNS Firewall Advanced, a new set of features on Resolver DNS Firewall that allows you to identify and block DNS traffic associated with advanced DNS threats, such as DNS tunneling, Domain Generation Algorithm (DGA), and Dictionary DGA based threats. For more information, see [DNS Firewall Advanced Rules](firewall-advanced.md).
+Added Resolver DNS Firewall Advanced, a new set of features on Resolver DNS Firewall that allows you to identify and block DNS traffic associated with advanced DNS threats, such as DNS tunneling, Domain Generation Algorithm (DGA), and Dictionary DGA based threats. For more information, see [DNS Firewall Advanced rules](firewall-advanced.md).
 
 **October 29, 2024**  
 Added support for HTTPS, SSHFP, SVCB, and TLSA DNS record types. For more information, see [Supported DNS record types](ResourceRecordTypes.md).

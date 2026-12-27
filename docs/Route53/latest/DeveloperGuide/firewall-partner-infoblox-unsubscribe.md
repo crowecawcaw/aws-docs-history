@@ -2,11 +2,12 @@
 
 # Unsubscribe from Infoblox
 
+You can stop using Infoblox by removing its rules from your DNS Firewall rule groups and canceling your AWS Marketplace subscription.
+
 **Important**  
 To stop subscription charges, you must remove all Infoblox rules from your DNS Firewall rule groups in addition to unsubscribing from AWS Marketplace. If you unsubscribe but leave the rules in your rule groups, charges continue until you remove the rules.
 
-**Remove Infoblox rules from all rule groups**  
-Use the following procedure to remove Infoblox rules.
+**To remove Infoblox rules from all rule groups**
 
 1. Open the Amazon Virtual Private Cloud console.
 
@@ -16,8 +17,9 @@ Use the following procedure to remove Infoblox rules.
 
 1. Confirm deletion.
 
-**Cancel the Marketplace subscription**  
-Use the following procedure to cancel the subscription.
+The Infoblox rules no longer appear in your DNS Firewall rule groups.
+
+**To cancel the Marketplace subscription**
 
 1. Open the AWS Marketplace console.
 
@@ -28,3 +30,5 @@ Use the following procedure to cancel the subscription.
 1. Under **Agreement**, open the **Actions** list and choose **Cancel subscription** next to the Infoblox product.
 
 1. In the **Cancel subscription** dialog box, enter **confirm**, then choose **Yes, cancel subscription**.
+
+Your AWS Marketplace subscription to Infoblox is canceled.

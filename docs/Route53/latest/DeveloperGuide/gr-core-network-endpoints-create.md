@@ -5,12 +5,15 @@
 To create a core network endpoint, connect a global resolver to a Cloud WAN core network that you own. After you create the endpoint, the core network's segments can be used as access sources for DNS resolution.
 
 **Note**  
-A core network endpoint requires a minimum of two AWS Regions, which must be among the Regions where the global resolver operates, and supports a maximum of five private IP addresses.
-+ [Console](#gr-core-network-endpoints-create-console)
-+ [CLI](#gr-core-network-endpoints-create-cli)
+A core network endpoint requires a minimum of two AWS Regions, which must be among the Regions where the global resolver operates (see [Opt-in Region considerations for Route 53 Global Resolver](gr-opt-in-regions.md)).
 
-## Creating a core network endpoint (console)
-<a name="gr-core-network-endpoints-create-console"></a>
+**Note**  
+A core network endpoint supports a maximum of five private IP addresses.
+
+Choose a tab for your preferred method:
+
+------
+#### [ Console ]
 
 **To create a core network endpoint**
 
@@ -28,7 +31,9 @@ A core network endpoint requires a minimum of two AWS Regions, which must be amo
 
 After the endpoint is created, you can reference the core network's segments as access sources. For more information about access sources, see [Managing access controls with access sources and tokens in Route 53 Global Resolver](gr-managing-access-controls.md).
 
-## Creating a core network endpoint (CLI)
-<a name="gr-core-network-endpoints-create-cli"></a>
+------
+#### [ CLI ]
 
-You can also create and manage core network endpoints with the AWS CLI and the Route 53 Global Resolver API. Use the create operation to connect a global resolver to a core network, the get and list operations to view your endpoints, the update operation to change an endpoint, and the delete operation to disconnect a core network. For the command syntax and parameters, see the [Route 53 Global Resolver section of the *AWS Command Line Interface Reference*](https://docs.aws.amazon.com/cli/latest/reference/route53globalresolver/).
+You can create and manage core network endpoints with the AWS CLI and the Route 53 Global Resolver API. For more information about the operations you can perform, see [Managing core network endpoints](gr-core-network-endpoints-managing.md). For the command syntax and parameters, see the [Route 53 Global Resolver section of the AWS Command Line Interface Reference](https://docs.aws.amazon.com/cli/latest/reference/route53globalresolver/).
+
+------

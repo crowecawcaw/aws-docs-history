@@ -4,8 +4,10 @@
 
 You can create a core network endpoint, view its details, list the endpoints for a global resolver, update an endpoint, and delete an endpoint. You can manage core network endpoints with the AWS Management Console, the AWS CLI, or the Route 53 Global Resolver API.
 
+You can perform the following operations on core network endpoints:
+
 **Create**  
-Create a core network endpoint to connect a global resolver to a Cloud WAN core network. After you create the endpoint, the core network's segments can be used as access sources.
+Create a core network endpoint to connect a global resolver to a Cloud WAN core network. After you create the endpoint, you can use the core network's segments as access sources.
 
 **Get**  
 Get a core network endpoint to view its details, such as the connected core network and the endpoint's current status.

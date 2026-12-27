@@ -101,7 +101,10 @@ The console prepends **dualstack.** for Application and Classic Load Balancer fr
 For more information, see [Routing traffic to an ELB load balancer](routing-to-elb-load-balancer.md).
 
 **Elastic Load Balancing for Envoy proxies**  
-For Elastic Load Balancing for Envoy proxies, choose the Region that the proxy is in, and enter the DNS name of the proxy. To get the DNS name, use the `dnsName` field that the `GetProxy` or `ListProxies` API operation returns.  
+For Elastic Load Balancing for Envoy proxies, choose the Region that the proxy is in, and then do one of the following:  
++ **If you used the same account to create your Route 53 hosted zone and your proxy** – Choose the proxy from the list, or enter its DNS name. The list shows the proxies in the Region, by name and DNS name. The list leaves out proxies that couldn't be created and proxies that are deleted or being deleted.
++ **If you used different accounts to create your Route 53 hosted zone and your proxy** – Enter the DNS name of the proxy. To get the DNS name, use the `dnsName` field that the `GetProxy` or `ListProxies` API operation returns.
+To list proxies, the console needs permission for `elasticloadbalancing:ListProxies`. If the console can't get the list, for example because you don't have this permission, you can still enter the DNS name.  
 For more information, see [Routing traffic to an Elastic Load Balancing for Envoy proxy](routing-to-elb-envoy-proxy.md).
 
 **AWS Global Accelerator accelerators**  

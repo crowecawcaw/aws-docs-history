@@ -17,6 +17,15 @@ Partner managed DNS threat protection with Infoblox is available in preview in a
 
 **Prerequisites**  
 Before you can use partner managed DNS threat protection with Infoblox, you must have the following:
-+ An AWS account with appropriate IAM permissions for DNS Firewall and AWS Marketplace.
++ An AWS account with appropriate AWS Identity and Access Management permissions for DNS Firewall and AWS Marketplace.
 + A DNS Firewall rule group already created (or create one during the workflow).
 + The Advanced plan pricing option selected for your rule (required for partner managed DNS threat protection). You can select this during DNS Firewall rule creation.
+
+The following topics describe how to subscribe to, configure, and manage Infoblox DNS threat protection in your DNS Firewall rule groups:
+
+**Topics**
++ [Subscribe to Infoblox DNS threat protection](firewall-partner-infoblox-subscribe.md)
++ [Unsubscribe from Infoblox](firewall-partner-infoblox-unsubscribe.md)
++ [Adding Infoblox rules to DNS Firewall rule groups](firewall-partner-infoblox-adding-rules.md)
++ [Rule states for Infoblox rules](firewall-partner-infoblox-rule-states.md)
++ [Best practices for Infoblox partner managed rules](firewall-partner-infoblox-best-practices.md)

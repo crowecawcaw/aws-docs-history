@@ -13,7 +13,7 @@ Route 53 doesn't charge for alias queries to Elastic Load Balancing for Envoy p
 <a name="routing-to-elb-envoy-proxy-prereqs"></a>
 
 To get started, you need the following:
-+ An Elastic Load Balancing for Envoy proxy. To get the DNS name of the proxy, open the Amazon EC2 console, choose **Proxies** in the navigation pane, and then choose the proxy name to open its details page. You can also get the DNS name from the `dnsName` field that the `GetProxy` or `ListProxies` API operation returns.
++ An Elastic Load Balancing for Envoy proxy. If the proxy and the hosted zone are in the same AWS account, you can choose the proxy from a list when you create the record. If they're in different accounts, or if the console can't list your proxies, you need the DNS name of the proxy. To get it, open the Amazon EC2 console, choose **Proxies** in the navigation pane, and then choose the proxy name to open its details page. You can also get the DNS name from the `dnsName` field that the `GetProxy` or `ListProxies` API operation returns.
 + A registered domain name. You can use Route 53 as your domain registrar, or you can use a different registrar.
 + Route 53 as the DNS service for the domain. If you register your domain name by using Route 53, we automatically configure Route 53 as the DNS service for the domain. 
 
@@ -45,8 +45,11 @@ For example, if the name of the hosted zone is example.com and you want to use a
 **Alias**  
 If you are using the **Quick create** record creation method, turn on **Alias**.  
 **Value/Route traffic to**  
-Choose **Alias to ELB for Envoy proxy**, then choose the Region that the proxy is in. Enter the DNS name of the proxy, for example, `my-proxy-1234567890.elb-proxy.us-east-1.on.aws`.  
-The console doesn't list your proxies, so you need to enter the DNS name. Only Regions that support this alias target are available. If the DNS name isn't for a proxy in the Region that you chose, the console displays an error.  
+Choose **Alias to ELB for Envoy proxy**, then choose the Region that the proxy is in. Only Regions that support this alias target are available.  
+If you created the hosted zone and the proxy using the same AWS account, choose the proxy from the list, or enter its DNS name. The list shows the proxies in the Region that you chose. Each proxy appears by name, with its DNS name below the name. A proxy that has no name appears by its DNS name. The list leaves out proxies that couldn't be created and proxies that are deleted or being deleted.  
+To list proxies, the console needs permission for `elasticloadbalancing:ListProxies`. If the console can't get the list, for example because you don't have this permission, you can still enter the DNS name.  
+If you created the hosted zone and the proxy using different accounts, enter the DNS name of the proxy, for example, `my-proxy-1234567890.elb-proxy.us-east-1.on.aws`.  
+If the DNS name doesn't match the format for the Region that you chose, the console displays an error.  
 **Record type**  
 Choose **A – IPv4 address** or **AAAA – IPv6 address**, depending on the IP addressing configuration of your proxy.  
 **Evaluate target health**  

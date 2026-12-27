@@ -39,20 +39,27 @@ Before you can use a segment as an access source, you must connect the Cloud WAN
 
 Follow these steps to create an access source rule that uses a Cloud WAN segment.
 
-1. Open the Route 53 Global Resolver console and navigate to your DNS view.
+**To create a segment-based access source rule**
+
+1. Open the Route 53 Global Resolver console at [https://console.aws.amazon.com/route53globalresolver/](https://console.aws.amazon.com/route53globalresolver/).
+
+1. Navigate to your DNS view.
 
 1. In the **Access source** section, choose **Create access source rule**.
 
 1. For **Rule name**, enter a descriptive name that identifies the purpose of this rule, such as `cloudwan-production`.
 
-1. For **IP address type**, choose **NONE**. A segment-based access source isn't defined by an IP range, so you don't choose IPV4 or IPV6.
+1. For **IP address type**, choose **NONE**. A segment-based access source isn't defined by an IP range, so you don't choose IPv4 or IPv6.
 
-1. For **Segment**, select the Cloud WAN core network segment that should have access instead of entering a CIDR block. Only segments from core networks that you have connected with a core network endpoint are available.
+1. For **Segment**, select the Cloud WAN core network segment that should have access. Only segments from core networks that you have connected with a core network endpoint are available.
 
-1. For **Protocol**, select the DNS protocols this rule applies to:
-   + **Do53** - Standard DNS over UDP/TCP (port 53)
-   + **DoT** - DNS over TLS (port 853)
-   + **DoH** - DNS over HTTPS (port 443)
+1. For **Protocol**, select the DNS protocols this rule applies to:  
+**Do53**  
+Standard DNS over UDP/TCP (port 53)  
+**DoT**  
+DNS over TLS (port 853)  
+**DoH**  
+DNS over HTTPS (port 443)
 
 1. Choose **Create access source rule**.
 

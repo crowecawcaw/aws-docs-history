@@ -97,7 +97,7 @@ Test that your Route 53 Global Resolver configuration is working correctly.
 
 1. Check the Route 53 Global Resolver console for query logs and filtering activity.
 
-For comprehensive testing procedures and troubleshooting, see *Troubleshooting Route 53 Global Resolver*.
+For comprehensive testing procedures and troubleshooting, see [Troubleshooting DNS issues with Route 53 Global Resolver](gr-troubleshooting-dns-issues.md).
 
 ## Step 5: Monitoring DNS activity
 <a name="gr-getting-started-step5"></a>
@@ -108,7 +108,7 @@ Configure logging for your DNS activity.
 
 1. Select the destination for query logs.
 
-For comprehensive testing procedures and troubleshooting, see *Testing and troubleshooting Route 53 Global Resolver*.
+For comprehensive testing procedures and troubleshooting, see [Troubleshooting DNS issues with Route 53 Global Resolver](gr-troubleshooting-dns-issues.md).
 
 ## Step 6: Clean up (optional)
 <a name="gr-getting-started-cleanup"></a>
@@ -132,7 +132,7 @@ Deleting these resources will stop DNS resolution for any clients configured to 
 Now that you have a basic Route 53 Global Resolver configuration, you can explore additional features:
 + Configure client devices to use your resolver (required for production). Update your client DNS settings to use the anycast IP addresses provided by your global resolver.
 + Set up logging for monitoring and compliance (recommended for production). Configure logging to Amazon CloudWatch, Amazon S3, or Amazon Data Firehose for monitoring and analysis. For more information, see [Monitoring DNS activity and performance with Route 53 Global Resolver](gr-monitoring.md).
-+ Configure private hosted zone forwarding for internal domains (required if you have private AWS resources). For more information, see *Working with private hosted zones*.
++ Configure private hosted zone forwarding for internal domains (required if you have private AWS resources). For more information, see [Working with private hosted zones](hosted-zones-private.md).
 + Set up encrypted DNS connectivity using DNS-over-HTTPS (DoH) or DNS-over-TLS (DoT). For more information, see *Configuring encrypted DNS*.
-+ Create custom domain lists and advanced filtering rules. For more information, see *DNS filtering*.
++ Create custom domain lists and advanced filtering rules. For more information, see [Configure and manage DNS Firewall rules](gr-configure-manage-firewall-rules.md).
 + Connect your global resolver to an AWS Cloud WAN core network. Create a core network endpoint so that the core network's segments can be used as access sources for DNS resolution. For more information, see [Connecting a global resolver to a core network](gr-core-network-endpoints.md).
