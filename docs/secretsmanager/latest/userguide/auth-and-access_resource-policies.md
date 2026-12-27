@@ -54,7 +54,10 @@ aws secretsmanager put-resource-policy \
     --resource-policy file://mypolicy.json \
     --block-public-policy
 ```
-Contents of `mypolicy.json`:    
+Contents of `mypolicy.json`:  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -72,6 +75,8 @@ Contents of `mypolicy.json`:
     ]
 }
 ```
+
+------
 
 ## AWS SDK
 <a name="auth-and-access_resource_sdk"></a>
@@ -100,7 +105,10 @@ To grant permission to retrieve secret values, you can attach policies to secret
 This example is useful when you want to grant access to a single secret to multiple users or roles. To grant permission to retrieve a group of secrets in a batch API call, see [Example: Permission to retrieve a group of secret values in a batch](auth-and-access_iam-policies.md#auth-and-access_examples_batch).
 
 **Example Read one secret**  
-You can grant access to a secret by attaching the following policy to the secret.    
+You can grant access to a secret by attaching the following policy to the secret.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -119,6 +127,8 @@ You can grant access to a secret by attaching the following policy to the secret
 }
 ```
 
+------
+
 ### Example: Permissions and VPCs
 <a name="auth-and-access_examples_vpc"></a>
 
@@ -127,7 +137,10 @@ If you need to access Secrets Manager from within a VPC, you can make sure that 
 Make sure that requests to access the secret from other AWS services also come from the VPC, otherwise this policy will deny them access.
 
 **Example Require requests to come through a VPC endpoint**  
-The following policy allows a user to perform Secrets Manager operations only when the request comes through the VPC endpoint {{`vpce-1234a5678b9012c`}}.    
+The following policy allows a user to perform Secrets Manager operations only when the request comes through the VPC endpoint {{`vpce-1234a5678b9012c`}}.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -151,8 +164,13 @@ The following policy allows a user to perform Secrets Manager operations only wh
 }
 ```
 
+------
+
 **Example Require requests to come from a VPC**  
-The following policy allows commands to create and manage secrets only when they come from {{`vpc-12345678`}}. In addition, the policy allows operations that use access the secret encrypted value only when the requests come from `vpc-2b2b2b2b`. You might use a policy like this one if you run an application in one VPC, but you use a second, isolated VPC for management functions.     
+The following policy allows commands to create and manage secrets only when they come from {{`vpc-12345678`}}. In addition, the policy allows operations that use access the secret encrypted value only when the requests come from `vpc-2b2b2b2b`. You might use a policy like this one if you run an application in one VPC, but you use a second, isolated VPC for management functions.   
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -200,6 +218,8 @@ The following policy allows commands to create and manage secrets only when they
 }
 ```
 
+------
+
 ### Example: Service principal
 <a name="auth-and-access_service"></a>
 
@@ -209,7 +229,10 @@ If a resource ARN includes characters that are not permitted in a resource polic
 
 Service principals are not typically used as principals in a policy attached to a secret, but some AWS services require it. For information about resource policies that a service requires you to attach to a secret, see the service's documentation.
 
-**Example Allow a service to access a secret using a service principal**    
+**Example Allow a service to access a secret using a service principal**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -238,3 +261,5 @@ Service principals are not typically used as principals in a policy attached to 
 ]
 }
 ```
+
+------
