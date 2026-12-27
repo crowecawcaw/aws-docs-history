@@ -1284,7 +1284,7 @@ The following example key policy allows users who can assume the `testers` role 
 | --- | --- | --- | --- | --- | 
 | `kms:MessageType` | String | Single-valued | `Sign`<br />`Verify` | Key policies and IAM policies | 
 
-The `kms:MessageType` condition key controls access to the [Sign](https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html) and [Verify](https://docs.aws.amazon.com/kms/latest/APIReference/API_Verify.html) operations based on the value of the `MessageType` parameter in the request. Valid values for `MessageType` are `RAW`, `DIGEST` and `EXTERNAL_MU`. 
+The `kms:MessageType` condition key controls access to the [Sign](https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html) and [Verify](https://docs.aws.amazon.com/kms/latest/APIReference/API_Verify.html) operations based on the value of the `MessageType` parameter in the request. Valid values for `MessageType` are `RAW`, `DIGEST`, `EXTERNAL_MU`, and `PRE_HASH`. If a policy allows only specific message types, add `PRE_HASH` to sign or verify a SHA-512 digest with the ED25519\_PH\_SHA\_512 signing algorithm.
 
 For example, the following key policy statement uses the `kms:MessageType` condition key to to use an asymmetric KMS key to sign a message, but not a message digest.
 

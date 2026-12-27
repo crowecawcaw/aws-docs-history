@@ -27,7 +27,7 @@ AWS KMS supports the following key specs for KMS keys:
   + ECC\_NIST\_P384 (secp384r1)
   + ECC\_NIST\_P521 (secp521r1)
   + ECC\_NIST\_EDWARDS25519 (ed25519) - signing and verification only
-    + **Note:** For ECC\_NIST\_EDWARDS25519 KMS keys, the ED25519\_SHA\_512 signing algorithm requires [`MessageType:RAW`](https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType), while ED25519\_PH\_SHA\_512 requires [`MessageType:DIGEST`](https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType). These message types cannot be used interchangeably.
+    + **Note:** For ECC\_NIST\_EDWARDS25519 KMS keys, the ED25519\_SHA\_512 signing algorithm requires [`MessageType:RAW`](https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType). The ED25519\_PH\_SHA\_512 signing algorithm accepts `MessageType:RAW` for a full message. It also accepts `MessageType:PRE_HASH` for the SHA-512 digest of a message. With `MessageType:DIGEST`, ED25519\_PH\_SHA\_512 hashes the input again. In the China Regions, ED25519\_PH\_SHA\_512 supports only `MessageType:DIGEST`. `RAW` and `PRE_HASH` are not available.
 + Other asymmetric elliptic curve key pairs (signing and verification)
   + ECC\_SECG\_P256K1 ([secp256k1](https://en.bitcoin.it/wiki/Secp256k1)), commonly used for cryptocurrency.
 
@@ -163,7 +163,7 @@ AWS KMS supports the following ECC key specs for asymmetric KMS keys.
   + ECC\_NIST\_P384 (secp384r1)
   + ECC\_NIST\_P521 (secp521r1)
   + ECC\_NIST\_EDWARDS25519 (ed25519) - signing and verification only
-    + **Note:** For ECC\_NIST\_EDWARDS25519 KMS keys, the ED25519\_SHA\_512 signing algorithm requires [`MessageType:RAW`](https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType), while ED25519\_PH\_SHA\_512 requires [`MessageType:DIGEST`](https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType). These message types cannot be used interchangeably.
+    + **Note:** For ECC\_NIST\_EDWARDS25519 KMS keys, the ED25519\_SHA\_512 signing algorithm requires [`MessageType:RAW`](https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType). The ED25519\_PH\_SHA\_512 signing algorithm accepts `MessageType:RAW` for a full message. It also accepts `MessageType:PRE_HASH` for the SHA-512 digest of a message. With `MessageType:DIGEST`, ED25519\_PH\_SHA\_512 hashes the input again. In the China Regions, ED25519\_PH\_SHA\_512 supports only `MessageType:DIGEST`. `RAW` and `PRE_HASH` are not available.
 + Other asymmetric elliptic curve key pairs (signing and verification)
   + ECC\_SECG\_P256K1 ([secp256k1](https://en.bitcoin.it/wiki/Secp256k1)), commonly used for cryptocurrencies.
 
@@ -185,7 +185,7 @@ The following table shows the signing algorithms that AWS KMS supports for each 
 | ECC\_NIST\_P521 | ECDSA\_SHA\_512 | NIST FIPS 186-4, Section 6.4, ECDSA signature using the curve specified by the key and SHA-512 for the message digest. | 
 | ECC\_SECG\_P256K1 | ECDSA\_SHA\_256 | NIST FIPS 186-4, Section 6.4, ECDSA signature using the curve specified by the key and SHA-256 for the message digest. | 
 | ECC\_NIST\_EDWARDS25519 | ED25519\_SHA\_512 | NIST FIPS 186-5, Section 7.6, EdDSA signature using the curve specified by the key and SHA-512 for the message digest. KMS requires [`MessageType:RAW`](https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType) with this algorithm. | 
-| ECC\_NIST\_EDWARDS25519 | ED25519\_PH\_SHA\_512 | NIST FIPS 186-5, Section 7.8, HashEdDSA signature using the curve specified by the key and SHA-512 for the message digest. KMS requires [`MessageType:DIGEST`](https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType) with this algorithm. When you specify the ED25519\_PH\_SHA\_512 signing algorithm with MessageType:DIGEST, AWS KMS still performs the SHA-512 prehash described in [Step 1 of Section 7.8.1](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf#page=39). This means the input is hashed twice: once by you and once by KMS. | 
+| ECC\_NIST\_EDWARDS25519 | ED25519\_PH\_SHA\_512 | NIST FIPS 186-5, Section 7.8, HashEdDSA signature using the curve specified by the key and SHA-512 for the message digest. Use [`MessageType:RAW`](https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType) to sign the full message, or MessageType:PRE\_HASH to sign the 64-byte SHA-512 digest of the message. Both produce the same standard HashEdDSA signature. With MessageType:DIGEST, AWS KMS still performs the SHA-512 prehash described in [Step 1 of Section 7.8.1](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf#page=39), so the input is hashed twice: once by you and once by KMS. In the China Regions, ED25519\_PH\_SHA\_512 supports only MessageType:DIGEST. RAW and PRE\_HASH are not available. | 
 
 ## Key specs for HMAC KMS keys
 <a name="hmac-key-specs"></a>

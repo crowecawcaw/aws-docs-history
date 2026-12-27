@@ -12,6 +12,7 @@ This topic provides example offline operations and details the tools AWS KMS pro
 + [Deriving shared secrets offline](#key-spec-ecc-offline)
 + [Encapsulate a shared secret with a downloaded public key offline](#key-spec-mlkem-offline)
 + [Offline verification with ML-DSA key pairs](#mldsa-offline-verification)
++ [Offline verification with Ed25519ph](#ed25519ph-offline-verification)
 + [Offline verification with SM2 key pairs (China Regions only)](#key-spec-sm-offline-verification)
 
 ## Deriving shared secrets offline
@@ -207,6 +208,33 @@ The resulting signature is the same as a `RAW` signature on the original message
 ```bash
 echo -n 'your message' | ./openssl dgst -verify public_key.der -signature ExampleSignature.bin
 ```
+
+## Offline verification with Ed25519ph
+<a name="ed25519ph-offline-verification"></a>
+
+The ED25519\_PH\_SHA\_512 signing algorithm produces HashEdDSA (Ed25519ph) signatures, as described in [Federal Information Processing Standards (FIPS) 186-5](https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.186-5.pdf) section 7.8 on the NIST website and [RFC 8032](https://www.rfc-editor.org/rfc/rfc8032) on the RFC Editor website. How you verify a signature outside of AWS KMS depends on the `MessageType` that you used to sign.
++ `RAW`: AWS KMS computes the SHA-512 digest of the message and signs the digest. To verify offline, pass the full message to any Ed25519ph implementation.
++ `PRE_HASH`: AWS KMS signs the 64-byte SHA-512 digest that you provide without hashing it again, and produces the same signature as `RAW` does for the full message. To verify offline, pass the full message to any Ed25519ph implementation, or pass the digest to an implementation that accepts a pre-hashed input.
++ `DIGEST`: AWS KMS hashes the digest that you provide again, so the signature covers the SHA-512 digest of your digest. To verify offline, pass your digest, not the original message, to an Ed25519ph implementation as the message. For new signatures, use `PRE_HASH` instead.
+
+The following OpenSSL and AWS CLI commands compute the SHA-512 digest of a message and sign the digest with `MessageType:PRE_HASH`.
+
+```bash
+$ openssl dgst -sha512 -binary message.txt > digest.bin
+$ aws kms sign \
+    --key-id {{1234abcd-12ab-34cd-56ef-1234567890ab}} \
+    --message fileb://digest.bin \
+    --message-type PRE_HASH \
+    --signing-algorithm ED25519_PH_SHA_512 \
+    --output text \
+    --query Signature | base64 --decode > ExampleSignature.bin
+```
++ {{1234abcd-12ab-34cd-56ef-1234567890ab}}: Replace with the ID of your KMS key.
++ `digest.bin`: The 64-byte SHA-512 digest of the message that OpenSSL creates.
++ `ExampleSignature.bin`: The signature, decoded from Base64.
+
+**Note**  
+In the China Regions, ED25519\_PH\_SHA\_512 supports only `MessageType:DIGEST`. `RAW` and `PRE_HASH` are not available.
 
 ## Offline verification with SM2 key pairs (China Regions only)
 <a name="key-spec-sm-offline-verification"></a>

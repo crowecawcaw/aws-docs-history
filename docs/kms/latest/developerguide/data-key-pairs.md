@@ -19,7 +19,7 @@ To create a data key pair, call the [GenerateDataKeyPair](https://docs.aws.amazo
 
 `GenerateDataKeyPairWithoutPlaintext` returns a plaintext public key and an encrypted private key, but not a plaintext private key. Use this operation when you don't need a plaintext private key immediately, such as when you're encrypting with a public key. Later, when you need a plaintext private key to decrypt the data, you can call the [Decrypt](https://docs.aws.amazon.com/kms/latest/APIReference/API_Decrypt.html) operation.
 
-You can generate RSA, ECC, and ML-KEM data key pairs. In China Regions, you can also generate SM2 data key pairs. If your applications rely on the long-term confidentiality of the plaintext private key returned by `GenerateDataKeyPair`, we recommend that you [use post-quantum TLS with AWS KMS](pqtls.md).
+You can generate RSA, ECC, ML-KEM, and ML-DSA data key pairs. In China Regions, you can also generate SM2 data key pairs. If your applications rely on the long-term confidentiality of the plaintext private key returned by `GenerateDataKeyPair`, we recommend that you [use post-quantum TLS with AWS KMS](pqtls.md).
 
 The following image shows the `GenerateDataKeyPair` operation. The `GenerateDataKeyPairWithoutPlaintext` operation omits the plaintext private key.
 

@@ -8,7 +8,13 @@ In an asymmetric KMS key, the private key is created in AWS KMS and never leaves
 
 If your use case requires encryption outside of AWS by users who cannot call AWS KMS, asymmetric KMS keys are a good choice. However, if you are creating a KMS key to encrypt the data that you store or manage in an AWS service, use a symmetric encryption KMS key. [AWS services that are integrated with AWS KMS](https://aws.amazon.com/kms/features/#AWS_Service_Integration) use only symmetric encryption KMS keys to encrypt your data. These services do not support encryption with asymmetric KMS keys.
 
-When signing messages larger than 4 KB with AWS KMS, you must hash the message outside of AWS KMS before signing. AWS KMS provides three `MessageType` options for handling message input: `RAW` for plaintext messages (where AWS KMS performs the hashing), `DIGEST` for pre-hashed messages (where AWS KMS skips the hashing step), and `EXTERNAL_MU` specifically for ML-DSA KMS key specs where the input is a 64-byte representative μ value. For large messages exceeding the 4 KB limit, hash the message externally and use [`MessageType:DIGEST`](https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType) (or [`MessageType:EXTERNAL_MU`](https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType) for ML-DSA KMS keys) when calling AWS KMS [Sign](https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html) and AWS KMS [Verify](https://docs.aws.amazon.com/kms/latest/APIReference/API_Verify.html) operations.
+When you sign or verify with AWS KMS, you can choose from four `MessageType` options for the message input:
++ `RAW` for a plaintext message. AWS KMS performs the hashing.
++ `DIGEST` for a message digest. AWS KMS skips the hashing step, except with the ED25519\_PH\_SHA\_512 signing algorithm, which hashes the digest again.
++ `EXTERNAL_MU` for ML-DSA KMS key specs. The input is a 64-byte representative μ value.
++ `PRE_HASH` for the ED25519\_PH\_SHA\_512 signing algorithm. The input is the 64-byte SHA-512 digest of the message. `PRE_HASH` is not available in the China Regions.
+
+For large messages exceeding the 4 KB limit, hash the message externally and use [`MessageType:DIGEST`](https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType) (or [`MessageType:EXTERNAL_MU`](https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html#KMS-Sign-request-MessageType) for ML-DSA KMS keys, or `MessageType:PRE_HASH` for ED25519\_PH\_SHA\_512) when calling AWS KMS [Sign](https://docs.aws.amazon.com/kms/latest/APIReference/API_Sign.html) and AWS KMS [Verify](https://docs.aws.amazon.com/kms/latest/APIReference/API_Verify.html) operations.
 
 AWS KMS supports several types of asymmetric KMS keys. 
 
