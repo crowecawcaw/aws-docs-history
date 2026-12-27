@@ -6,6 +6,9 @@
 
 **Example**  
 
+------
+#### [ Current Generation ]
+
 
 | Instance type | vCPU | Memory (GiB) | SAPS | Max concurrent users | 
 | --- | --- | --- | --- | --- | 
@@ -36,6 +39,9 @@
 | x8i.32xlarge | 128 | 2048 | 290,420 | 800 | 
 | x1.16xlarge | 64 | 976 | 65,750 | 200 | 
 
+------
+#### [ Previous Generation ]
+
 
 | Instance type | vCPU | Memory (GiB) | SAPS | Max concurrent users | 
 | --- | --- | --- | --- | --- | 
@@ -43,3 +49,5 @@
 | m4.10xlarge | 40 | 160 | 47,320 | 50 | 
 | m4.16xlarge | 64 | 256 | 75,770 | 100 | 
 | r3.8xlarge | 32 | 244 | 31,920 | 50 | 
+
+------

@@ -13,6 +13,9 @@ Previous generation Amazon EC2 instances for SAP NetWeaver are fully supported a
 
 **Example**  
 
+------
+#### [ General Purpose ]
+
 
 | Instance type | vCPU | Memory (GiB) | SAPS | Network (Gbps) | Storage (Mbps) | Max IOPS | 
 | --- | --- | --- | --- | --- | --- | --- | 
@@ -111,6 +114,9 @@ Previous generation Amazon EC2 instances for SAP NetWeaver are fully supported a
 | m8i.32xlarge | 128 | 512 | 273,792 | 50 | 40,000 | 160,000 | 
 | m8i.48xlarge | 192 | 768 | 410,730 | 75 | 60,000 | 240,000 | 
 
+------
+#### [ Compute Optimized ]
+
 
 | Instance type | vCPU | Memory (GiB) | SAPS | Network (Gbps) | Storage (Mbps) | Max IOPS | 
 | --- | --- | --- | --- | --- | --- | --- | 
@@ -162,6 +168,9 @@ Previous generation Amazon EC2 instances for SAP NetWeaver are fully supported a
 | c6id.16xlarge | 64 | 128 | 94,390 | 25 | 20,600 | 80,000 | 
 | c6id.24xlarge | 96 | 192 | 141,585 | 37.5 | 30,000 | 120,000 | 
 | c6id.32xlarge | 128 | 256 | 188,780 | 50 | 40,000 | 160,000 | 
+
+------
+#### [ Memory Optimized ]
 
 
 | Instance type | vCPU | Memory (GiB) | SAPS | aSAPS | Network (Gbps) | Storage (Mbps) | Max IOPS | 
@@ -338,6 +347,9 @@ Previous generation Amazon EC2 instances for SAP NetWeaver are fully supported a
 | x8i.96xlarge | 384 | 6144 | 733,800 | 143,600 | 100 | 80,000 | 480,000 | 
  <sup>1</sup> Supported only under RISE with SAP.
 
+------
+#### [ Storage Optimized ]
+
 
 | Instance type | vCPU | Memory (GiB) | SAPS | Network (Gbps) | Storage (Mbps) | Max IOPS | 
 | --- | --- | --- | --- | --- | --- | --- | 
@@ -359,6 +371,8 @@ Previous generation Amazon EC2 instances for SAP NetWeaver are fully supported a
 | i4i.32xlarge | 128 | 1,024 | 196,050 | 75 | 40,000 | 160,000 | 
 | i4i.metal | 128 | 1,024 | 203,600 | 75 | 40,000 | 160,000 | 
 
+------
+
 \*m7i.48xlarge and r7i.48xlarge are supported on Windows 2016 and later, SLES 15 SP3 and later, and RHEL 8.6 and later.
 
 \*advanced SAP Application Performance Standard (aSAPS) is a hardware-independent unit of measurement that describes the performance of a system configuration in the SAP environment. It is derived from the SAP Quote-to-cash Standard Application benchmark (Q2C)
@@ -367,6 +381,9 @@ Previous generation Amazon EC2 instances for SAP NetWeaver are fully supported a
 <a name="previous-gen-netweaver-ec2"></a>
 
 **Example**  
+
+------
+#### [ General Purpose ]
 
 
 | Instance type | vCPU | Memory (GiB) | SAPS | 
@@ -382,6 +399,9 @@ Previous generation Amazon EC2 instances for SAP NetWeaver are fully supported a
 | m4.10xlarge | 40 | 160 | 47,320 | 
 | m4.16xlarge | 64 | 256 | 75,770 | 
 
+------
+#### [ Compute Optimized ]
+
 
 | Instance type | vCPU | Memory (GiB) | SAPS | 
 | --- | --- | --- | --- | 
@@ -395,6 +415,9 @@ Previous generation Amazon EC2 instances for SAP NetWeaver are fully supported a
 | c4.2xlarge | 8 | 15 | 9,515 | 
 | c4.4xlarge | 16 | 30 | 19,030 | 
 | c4.8xlarge | 36 | 60 | 37,950 | 
+
+------
+#### [ Memory Optimized ]
 
 
 | Instance type | vCPU | Memory (GiB) | SAPS | 
@@ -410,3 +433,5 @@ Previous generation Amazon EC2 instances for SAP NetWeaver are fully supported a
 | r4.4xlarge | 16 | 122 | 19,100 | 
 | r4.8xlarge | 32 | 244 | 38,200 | 
 | r4.16xlarge | 64 | 488 | 76,400 | 
+
+------
