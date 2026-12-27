@@ -7,6 +7,7 @@
 + This release adds support for the following operating systems:
   + Rocky Linux 10.3
   + AlmaLinux 10.3
++ You can now set the AMI for test and cutover instances directly in MGN, either through the MGN launch template to apply it to newly added source servers, or for many source servers at once with the new `mgn:launch:ami-id` column of the inventory file. MGN checks that the AMI exists and is available when you set it and before each launch. For more information, see [Launching from a specific AMI](launch-ami.md).
 
 ## November 2026
 <a name="release-notes-nov-2026"></a>

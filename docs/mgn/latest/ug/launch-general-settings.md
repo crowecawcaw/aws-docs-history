@@ -11,5 +11,6 @@ Make your changes and then choose **Save settings** to finalize your changes.
 + [Start instance upon launching](start-launch.md)
 + [Copy Private IP](copy-private.md)
 + [Operating system licensing](os-licensing.md)
++ [Launching from a specific AMI](launch-ami.md)
 + [Transfer server tags](transfer-tags.md)
 + [Boot mode](boot-mode.md)

@@ -21,18 +21,19 @@ When processing the inventory file import, values provided in the file overwrite
 To delete a value replace the existing value with the string `[RESET_VALUE]` and then save and upload the file. This clears the value in the MGN resource or the Amazon EC2 launch template.
 
 Using `[RESET_VALUE]` is available for these parameters:
-+ mgn:launch:iam-instance-profile:name
-+ mgn:launch:nic:0:network-interface-id
-+ mgn:launch:nic:0:private-ip:0
-+ mgn:launch:nic:0:security-group-id:0
-+ mgn:launch:nic:0:subnet-id
-+ mgn:launch:tag:instance:key1
-+ mgn:launch:volume:/dev/sda:type
-+ mgn:launch:default:ebs:delete-on-termination
-+ mgn:launch:default:ebs:iops
-+ mgn:launch:default:ebs:throughput
-+ mgn:launch:default:ebs:volume-initialization-rate
-+ mgn:launch:default:ebs:volume-type
++ `mgn:launch:ami-id`
++ `mgn:launch:iam-instance-profile:name`
++ `mgn:launch:nic:0:network-interface-id`
++ `mgn:launch:nic:0:private-ip:0`
++ `mgn:launch:nic:0:security-group-id:0`
++ `mgn:launch:nic:0:subnet-id`
++ `mgn:launch:tag:instance:key1`
++ `mgn:launch:volume:/dev/sda:type`
++ `mgn:launch:default:ebs:delete-on-termination`
++ `mgn:launch:default:ebs:iops`
++ `mgn:launch:default:ebs:throughput`
++ `mgn:launch:default:ebs:volume-initialization-rate`
++ `mgn:launch:default:ebs:volume-type`
 
 ## Deleting tags from the inventory file
 <a name="deleting-tags-inventory-file"></a>

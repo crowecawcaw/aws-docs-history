@@ -2,7 +2,7 @@
 
 # Inventory Import parameters
 
-The imported file can include multiple parameters, including:
+The following table describes the parameters that the imported file can include.
 
 
 |  |  | 
@@ -13,6 +13,7 @@ The imported file can include multiple parameters, including:
 | mgn:app:id | The ID of the application being imported. Use this parameter to update an existing application. | 
 | mgn:app:name | The name of the application being imported. | 
 | mgn:app:tag:appkey1 | The value of the application tag key (in this example, the tag key is appkey1). | 
+| mgn:launch:ami-id | The AMI to launch the instance from. Enter an AMI ID, such as ami-0abcdef1234567890, or an SSM parameter that resolves to an AMI ID, such as resolve:ssm:/aws/service/ami-windows-latest/Windows\_Server-2022-English-Full-Base. Sets the AMI in the EC2 launch template of the server. The AMI must exist in the Region of the server, and the account must have access to it. When you set an AMI, the AMI determines licensing, and mgn:launch:operating-system-licensing applies only when you don't set an AMI. To remove the AMI, use [RESET\_VALUE]. For more information, see [Launching from a specific AMI](launch-ami.md). | 
 | mgn:launch:boot-mode | The boot mode of the launch instance. Expected values: LEGACY\_BIOS, UEFI, or USE\_SOURCE. | 
 | mgn:launch:copy-private-ip | The option to copy the private IP of the source server to the launch instance (true or false). | 
 | mgn:launch:default:ebs:delete-on-termination | Whether the Amazon EBS volumes of the launch instance are deleted when the instance is terminated (ENABLED or DISABLED). Sets this value in the server's storage settings defaults. | 

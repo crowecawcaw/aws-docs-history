@@ -7,7 +7,7 @@ This section reviews the entire EC2 launch template and identifies which fields 
 
 + **Launch template name** – This name is automatically generated when the template is first created upon Agent installation. The name cannot be changed.
 + **Template version description** – You can give the template any description you wish.
-+ **AMI** – Customers do not typically choose a specific AMI to include in the launch template. If you edit the launch template to use an existing AMI, the contents of the AMI are not used by AWS Transform MGN. If the AMI is not configured properly (licensing, flags, and more), then this may prevent the test or cutover instance launched from booting correctly or from being properly licensed. 
++ **AMI ID** – By default, leave the AMI ID empty and AWS Transform MGN chooses it. If you set an AMI, AWS Transform MGN launches from it and uses only its billing, architecture, and boot mode. For more information, see [Launching from a specific AMI](launch-ami.md).
 + **Instance type** – You can select any instance type you want. The launch template shows the instance type suggested by AWS Transform MGN. 
 + **Key pair (login)** – **Do not** alter this field. Do not include a key pair with the launch template. 
 + **Networking platform** – Be sure to select **Virtual Private Cloud (VPC)**. **EC2-Classic** is **not** supported. 

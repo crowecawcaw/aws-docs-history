@@ -57,7 +57,7 @@ On Linux, scripts are executed as root using sudo under the configured user acco
 
 **Standard input:** The script's standard input is empty. Commands that read input (such as `read`) or expect interactive prompts (such as package manager confirmations) get end-of-input. Use non-interactive options where available, for example, `apt-get -y`.
 
-**Script output:** SSM keeps the first 24,000 characters of the script's standard output and the first 8,000 characters of its standard error. Standard error also includes AWS Transform MGN's own progress messages and result summary, which count toward the 8,000 characters.
+**Script output:** SSM keeps the first 24,000 characters of the script's standard output and the first 8,000 characters of its standard error. Standard error also includes AWS Transform MGN's own progress messages and result summary, which count toward the 8,000 characters. If the AWS Transform MGN connector also sends command output to Amazon S3 or Amazon CloudWatch Logs, the full output is kept there too.
 
 **Script limitations:**
 + Maximum script size: 4096 characters for a standard SSM parameter, 8192 for an advanced parameter (SSM counts characters as UTF-16 code units, so emoji and characters outside the Basic Multilingual Plane count as two). For more information, see [Managing parameter tiers](https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-advanced-parameters.html) in the *AWS Systems Manager User Guide*
@@ -74,7 +74,7 @@ On Windows, scripts run as Windows PowerShell scripts. There is no equivalent of
 
 **PowerShell language mode:** The script runs in Windows PowerShell FullLanguage mode. Constrained Language Mode is not supported; scripts fail with exit code 1 if the server is configured with Constrained Language Mode. To check your server, run `$ExecutionContext.SessionState.LanguageMode`; it must print `FullLanguage`.
 
-**Script output:** SSM keeps the first 24,000 characters of the script's standard output and the first 8,000 characters of its standard error. Standard error also includes AWS Transform MGN's own progress messages and result summary, which count toward the 8,000 characters. Progress output is suppressed (`$ProgressPreference = 'SilentlyContinue'`); if your script needs progress output, set `$ProgressPreference` explicitly.
+**Script output:** SSM keeps the first 24,000 characters of the script's standard output and the first 8,000 characters of its standard error. Standard error also includes AWS Transform MGN's own progress messages and result summary, which count toward the 8,000 characters. If the AWS Transform MGN connector also sends command output to Amazon S3 or Amazon CloudWatch Logs, the full output is kept there too. Progress output is suppressed (`$ProgressPreference = 'SilentlyContinue'`); if your script needs progress output, set `$ProgressPreference` explicitly.
 
 **Script paths:** `$PSCommandPath` and `$PSScriptRoot` are empty because the script does not run from a visible file path.
 
