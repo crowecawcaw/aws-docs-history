@@ -33,6 +33,9 @@ To create the new host in the Amazon EVS console or with the AWS CLI, use the fo
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
 1. In the navigation pane, choose **Environments**.
@@ -46,6 +49,9 @@ To create the new host in the Amazon EVS console or with the AWS CLI, use the fo
 1. Enter the host name, the instance type, the ESX version, and your Amazon EC2 key pair, and then choose **Create host**.
 
 1. To verify completion, check that the **Host state** has changed to **Created**.
+
+------
+#### [  AWS CLI  ]
 
 1. Run the `create-environment-host` command. The following example adds a host that runs ESX 8.0 U3g. Replace the example environment ID, host name, and key pair name with your own values.
 
@@ -66,6 +72,8 @@ To create the new host in the Amazon EVS console or with the AWS CLI, use the fo
    aws evs list-environment-hosts \
        --environment-id "env-abcde12345"
    ```
+
+------
 
 ## Step 2: Retrieve the ESX root password
 <a name="host-replace-evs-deployed-creds"></a>
@@ -92,9 +100,15 @@ To delete the old host in the Amazon EVS console or with the AWS CLI, use the fo
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Return to the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
 1. On the **Hosts** tab, select the old host and choose **Delete** > **Delete host**.
+
+------
+#### [  AWS CLI  ]
 
 1. Run the `delete-environment-host` command. Replace the example environment ID and host name with your own values.
 
@@ -110,5 +124,7 @@ To delete the old host in the Amazon EVS console or with the AWS CLI, use the fo
    aws evs list-environment-hosts \
        --environment-id "env-abcde12345"
    ```
+
+------
 
 You have replaced the host. To check the environment after the change, see [Monitor environment status](evs-env-status-check.md). If a step fails, see [Troubleshoot hosts](troubleshoot-hosts.md).

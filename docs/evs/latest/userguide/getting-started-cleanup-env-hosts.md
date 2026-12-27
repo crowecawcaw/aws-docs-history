@@ -18,6 +18,9 @@ You can delete the hosts and the environment by using the Amazon EVS console or 
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
 1. In the navigation pane, choose **Environments**.
@@ -33,6 +36,9 @@ You can delete the hosts and the environment by using the Amazon EVS console or 
 1. At the top of the **Environments** page, choose **Delete** and then **Delete environment**.
 
 1. If you have Amazon EC2 Capacity Reservations that you no longer need, cancel them. For more information, see [Cancel a Capacity Reservation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-reservations-release.html) in the *Amazon EC2 User Guide*.
+
+------
+#### [  AWS CLI ]
 
 1. Open a terminal session.
 
@@ -94,6 +100,8 @@ You can delete the hosts and the environment by using the Amazon EVS console or 
    ```
 
 1. If you have Amazon EC2 Capacity Reservations that you no longer need, cancel them. For more information, see [Cancel a Capacity Reservation](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/capacity-reservations-release.html) in the *Amazon EC2 User Guide*.
+
+------
 
 You have deleted the hosts and the environment.
 

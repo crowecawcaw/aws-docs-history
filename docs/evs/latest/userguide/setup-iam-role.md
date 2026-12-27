@@ -25,6 +25,9 @@ You can create the policy and the role in the IAM console or with the AWS CLI. C
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [IAM console](https://console.aws.amazon.com/iam), choose **Policies** in the navigation pane, and then choose **Create policy**.
 
 1. In the policy editor, enter a permissions policy that allows Amazon EVS operations.
@@ -48,6 +51,9 @@ You can create the policy and the role in the IAM console or with the AWS CLI. C
 1. (Optional) Add tags, and then choose **Create role**.
 
 1. Verify the result. Choose the role, and confirm that the **Permissions** tab lists your policy and the **Trust relationships** tab lists the trusted account.
+
+------
+#### [  AWS CLI  ]
 
 1. Copy the following contents to a trust policy JSON file. For the principal ARN, replace the example AWS account ID and `service-user` name with your own AWS account ID and IAM user name.
 
@@ -102,6 +108,8 @@ You can create the policy and the role in the IAM console or with the AWS CLI. C
    ```
 
    The response lists `myAmazonEVSAdminPolicy` under `AttachedPolicies`.
+
+------
 
 You have created an IAM role that your administrators can assume to work with Amazon EVS.
 

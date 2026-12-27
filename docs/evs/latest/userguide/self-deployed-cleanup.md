@@ -19,6 +19,9 @@ Delete all hosts before you delete the environment, because you can’t delete a
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
 1. In the navigation pane, choose **Environments**.
@@ -30,6 +33,9 @@ Delete all hosts before you delete the environment, because you can’t delete a
 1. Select a host and choose **Delete**. Repeat this step for each host in the environment.
 
 1. At the top of the **Environments** page, choose **Delete** and then **Delete environment**.
+
+------
+#### [  AWS CLI  ]
 
 1. Find the ID of the environment.
 
@@ -52,6 +58,8 @@ Delete all hosts before you delete the environment, because you can’t delete a
    ```bash
    aws evs delete-environment --environment-id <environment-id>
    ```
+
+------
 
 Environment deletion also deletes the Amazon EVS VLAN subnets and the AWS Secrets Manager secrets that Amazon EVS created. It doesn’t delete the VPC, the route server, or other AWS resources that you created outside of Amazon EVS. These resources can continue to incur costs.
 

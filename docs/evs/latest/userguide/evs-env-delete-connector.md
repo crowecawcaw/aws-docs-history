@@ -21,6 +21,9 @@ To delete the connector in the Amazon EVS console or with the AWS CLI, use the f
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
 1. In the navigation pane, choose **Environments**.
@@ -37,6 +40,9 @@ To delete the connector in the Amazon EVS console or with the AWS CLI, use the f
 
 1. To verify, check that the connector no longer appears in the list.
 
+------
+#### [  AWS CLI  ]
+
 1. Run the `delete-environment-connector` command.
 
    ```bash
@@ -51,6 +57,8 @@ To delete the connector in the Amazon EVS console or with the AWS CLI, use the f
    aws evs list-environment-connectors \
        --environment-id env-abcde12345
    ```
+
+------
 
 You have deleted the connector when it no longer appears in the list.
 

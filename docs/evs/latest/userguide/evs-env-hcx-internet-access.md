@@ -45,6 +45,9 @@ To create the pool in the IPAM console or with the AWS CLI, choose the tab for t
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [IPAM console](https://console.aws.amazon.com/ipam).
 
 1. In the navigation pane, choose **Pools**.
@@ -68,6 +71,9 @@ To create the pool in the IPAM console or with the AWS CLI, choose the tab for t
 1. Under **CIDRs to provision**, choose **Add Amazon-owned public CIDR**, and choose a netmask length. The minimum is /28.
 
 1. Choose **Create pool**.
+
+------
+#### [  AWS CLI  ]
 
 1. Get the public scope ID of your IPAM.
 
@@ -109,6 +115,8 @@ To create the pool in the IPAM console or with the AWS CLI, choose the tab for t
      --netmask-length 28
    ```
 
+------
+
 You have created a public IPv4 IPAM pool.
 
 ### Step 3. Allocate Elastic IP addresses from the IPAM pool
@@ -120,6 +128,9 @@ Enter each address manually. If you let IPAM choose the address, IPAM can alloca
 To allocate the addresses in the Amazon VPC console or with the AWS CLI, choose the tab for the method that you use.
 
 **Example**  
+
+------
+#### [ Console ]
 
 1. Open the [Amazon VPC console](https://console.aws.amazon.com/vpc).
 
@@ -134,6 +145,9 @@ To allocate the addresses in the Amazon VPC console or with the AWS CLI, choose 
 1. Enter the address to allocate, and choose **Allocate**.
 
 1. Repeat for each address that you need. You need at least two, plus one for each HCX network appliance.
+
+------
+#### [  AWS CLI  ]
 
 1. Allocate each address from the pool. Use the pool ID from [Step 2](#evs-env-hcx-internet-access-create-pool) (`POOL_ID`). Replace the example addresses with addresses from your CIDR block.
 
@@ -157,6 +171,8 @@ To allocate the addresses in the Amazon VPC console or with the AWS CLI, choose 
      --address xx.xx.xxx.5
    ```
 
+------
+
 You have allocated the Elastic IP addresses.
 
 ### Step 4. Add the public CIDR block to the VPC
@@ -171,6 +187,9 @@ To add the CIDR block in the Amazon VPC console or with the AWS CLI, choose the 
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon VPC console](https://console.aws.amazon.com/vpc).
 
 1. In the navigation pane, choose **Your VPCs**.
@@ -182,6 +201,9 @@ To add the CIDR block in the Amazon VPC console or with the AWS CLI, choose the 
 1. Select **IPv4 CIDR manual input**.
 
 1. Enter the CIDR block from the public IPAM pool.
+
+------
+#### [  AWS CLI  ]
 
 1. Get the CIDR block that you provisioned in the pool. Use the pool ID from [Step 2](#evs-env-hcx-internet-access-create-pool) (`POOL_ID`).
 
@@ -199,6 +221,8 @@ To add the CIDR block in the Amazon VPC console or with the AWS CLI, choose the 
      --vpc-id <vpc-id> \
      --cidr-block $CIDR_BLOCK
    ```
+
+------
 
 You have added the public CIDR block to your VPC.
 
@@ -221,6 +245,9 @@ To associate the addresses in the Amazon EVS console or with the AWS CLI, choose
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
 1. In the navigation pane, choose **Environments**.
@@ -236,6 +263,9 @@ To associate the addresses in the Amazon EVS console or with the AWS CLI, choose
 1. Choose **Associate EIPs**.
 
 1. On the **EIP associations** tab, check that the addresses are listed.
+
+------
+#### [  AWS CLI  ]
 
 1. Run the `associate-eip-to-vlan` command with these values:  
  `environment-id`   
@@ -275,6 +305,8 @@ Note the `associationId`. You need it to disassociate the address.
 
 1. Repeat the command for each Elastic IP address.
 
+------
+
 You have associated the Elastic IP addresses with the public HCX VLAN subnet. Next, check the environment before you connect HCX. See [Prepare for HCX migration](hcx-prepare.md).
 
 ## Disassociate an Elastic IP address
@@ -288,6 +320,9 @@ Disassociating an Elastic IP address can cause a loss of internet connectivity f
 To disassociate an address in the Amazon EVS console or with the AWS CLI, choose the tab for the method that you use.
 
 **Example**  
+
+------
+#### [ Console ]
 
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
@@ -305,6 +340,9 @@ To disassociate an address in the Amazon EVS console or with the AWS CLI, choose
 
 1. On the **EIP associations** tab, check that the addresses are no longer listed.
 
+------
+#### [  AWS CLI  ]
+
 1. Run the `disassociate-eip-from-vlan` command with these values:  
  `environment-id`   
 The ID of your environment.  
@@ -321,6 +359,8 @@ The ID of the association to remove.
    ```
 
 1. In the output, check that the association is no longer in the `eipAssociations` array.
+
+------
 
 You have disassociated the Elastic IP addresses from the public HCX VLAN subnet.
 

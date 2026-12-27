@@ -32,6 +32,9 @@ To create the connector in the Amazon EVS console or with the AWS CLI, use the f
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
 1. In the navigation pane, choose **Environments**.
@@ -47,6 +50,9 @@ To create the connector in the Amazon EVS console or with the AWS CLI, use the f
 1. For the Secrets Manager dropdown, select the **Secret** that contains the appliance credentials.
 
 1. Choose **Create connector**.
+
+------
+#### [  AWS CLI  ]
 
 1. Run the `aws evs create-environment-connector` command. The secret identifier can be the secret name or ARN. Replace `<environment-id>` with the ID of your environment. Replace the example FQDN and secret name with your own values.
 
@@ -64,6 +70,8 @@ To create the connector in the Amazon EVS console or with the AWS CLI, use the f
    aws evs list-environment-connectors \
        --environment-id <environment-id>
    ```
+
+------
 
 Connector creation is asynchronous and doesn’t validate appliance reachability or credentials. After the connector state reaches `ACTIVE`, the reachability check status changes from `UNKNOWN` to `PASSED` or `FAILED` within 10 minutes. You have created the connector when its state is `ACTIVE` and its reachability check is `PASSED`.
 

@@ -55,6 +55,9 @@ To create the rule in the Amazon EventBridge console or with the AWS CLI, use th
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EventBridge console](https://console.aws.amazon.com/events).
 
 1. Create a rule on the default event bus with the event pattern from the previous section. For the steps, see [Creating rules in Amazon EventBridge](https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-create-rule-visual.html) in the *Amazon EventBridge User Guide*.
@@ -62,6 +65,9 @@ To create the rule in the Amazon EventBridge console or with the AWS CLI, use th
 1. For the target, choose your Amazon SNS topic.
 
 1. Create the rule.
+
+------
+#### [  AWS CLI  ]
 
 1. Save the event pattern from the previous section in a file named `evs-host-events.json`.
 
@@ -92,6 +98,8 @@ To create the rule in the Amazon EventBridge console or with the AWS CLI, use th
        --name evs-host-events \
        --region <region-code>
    ```
+
+------
 
 You have created a rule that sends EC2 scheduled change events to your Amazon SNS topic. To check the pattern without waiting for an event, use the sample events in the EventBridge console. For more information, see [Configuring an EventBridge rule to send notifications about events in AWS Health](https://docs.aws.amazon.com/health/latest/ug/creating-event-bridge-events-rule-for-aws-health.html) in the * AWS Health User Guide*.
 

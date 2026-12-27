@@ -44,6 +44,9 @@ You can create the environment by using the Amazon EVS console or the AWS CLI.
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs). Check that the AWS Region in the upper right of the console is the Region where you want to create the environment. To change it, choose the Region name and choose another Region.
 
 1. In the navigation pane, choose **Environments**.
@@ -111,6 +114,9 @@ You can create the environment by using the Amazon EVS console or the AWS CLI.
 1. (Optional) On the **Add tags** page, add tags for the environment and choose **Next**.
 
 1. On the **Review and create** page, review your configuration and choose **Create environment**.
+
+------
+#### [  AWS CLI ]
 
 1. Open a terminal session.
 
@@ -262,6 +268,8 @@ You can create the environment by using the Amazon EVS console or the AWS CLI.
      ```
 
      The ARN in the sample uses the `aws` partition. In other partitions, the ARN starts with that partition name.
+
+------
 
 You have started the creation of an Amazon EVS environment.
 

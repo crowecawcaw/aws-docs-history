@@ -41,6 +41,9 @@ To check the versions in the Amazon EVS console or with the AWS CLI, do the foll
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
 1. On the navigation menu, choose **Environments**.
@@ -60,6 +63,9 @@ To check the versions in the Amazon EVS console or with the AWS CLI, do the foll
    1. Choose **Create host**.
 
    1. Select an instance type to see the available ESX versions.
+
+------
+#### [  AWS CLI ]
 Run the following command to retrieve information about VCF and ESX versions. Replace `<region-code>` with the code of the Region that you want to check.  
 
 ```bash
@@ -182,6 +188,8 @@ The following is example output.
     ]
 }
 ```
+
+------
 
 ## ESX version considerations
 <a name="esx-versions"></a>

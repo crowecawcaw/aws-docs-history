@@ -52,6 +52,9 @@ To create the file system in the Amazon FSx console or with the AWS CLI, use the
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon FSx console](https://console.aws.amazon.com/fsx).
 
 1. Choose **Create file system**, and then choose **Amazon FSx for OpenZFS**.
@@ -73,6 +76,9 @@ To create the file system in the Amazon FSx console or with the AWS CLI, use the
 1. For the NFS exports of the root volume, specify the host management VLAN subnet CIDR block as the client, and set the options to `rw,crossmnt,no_root_squash`.
 
 1. Review the settings, and choose **Create file system**.
+
+------
+#### [  AWS CLI  ]
 
 1. Run the `aws fsx create-file-system` command. The following example creates a Single-AZ (HA) generation 2 file system. For `--subnet-ids`, specify the Amazon EVS service access subnet. For `Clients`, specify the CIDR block of the host management VLAN subnet. Replace the values in angle brackets with your own values. Replace the example CIDR block with your own value. Replace `<region-code>` with the Region where you created the environment.
 
@@ -101,6 +107,8 @@ To create the file system in the Amazon FSx console or with the AWS CLI, use the
        }' \
        --region <region-code>
    ```
+
+------
 
 Keep the `no_root_squash` option, because ESX mounts NFS datastores as the root user. The example turns off automatic backups. Choose the backup and maintenance settings that match your requirements. For more information, see [Creating FSx for OpenZFS file systems](https://docs.aws.amazon.com/fsx/latest/OpenZFSGuide/creating-file-systems.html) in the *Amazon FSx for OpenZFS User Guide*.
 
@@ -163,6 +171,9 @@ To create the volumes in the Amazon FSx console or with the AWS CLI, use the fol
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon FSx console](https://console.aws.amazon.com/fsx).
 
 1. In the navigation pane, choose **File systems**, and then choose your file system.
@@ -176,6 +187,9 @@ To create the volumes in the Amazon FSx console or with the AWS CLI, use the fol
 1. Apply the settings in the previous list, and choose **Confirm**.
 
 1. Repeat these steps for `installer-staging`.
+
+------
+#### [  AWS CLI  ]
 
 1. Get the ID of the root volume. Replace `<file-system-id>` with the ID of your file system, and replace `<region-code>` with the Region where you created the environment.
 
@@ -210,6 +224,8 @@ To create the volumes in the Amazon FSx console or with the AWS CLI, use the fol
 
 1. Repeat the command with `--name installer-staging` and `"RecordSizeKiB": 128`.
 
+------
+
 You have created the two volumes.
 
 ## Get the endpoint IP address
@@ -219,6 +235,9 @@ You use the endpoint IP address of the file system as the NFS server when you mo
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon FSx console](https://console.aws.amazon.com/fsx).
 
 1. In the navigation pane, choose **File systems**, and then choose your file system.
@@ -226,6 +245,9 @@ You use the endpoint IP address of the file system as the NFS server when you mo
 1. Choose the **Network & security** tab.
 
 1. Copy the **Endpoint IP address**.
+
+------
+#### [  AWS CLI  ]
 
 1. Run the following command. Replace `<file-system-id>` with the ID of your file system, and replace `<region-code>` with the Region where you created the environment.
 
@@ -236,6 +258,8 @@ You use the endpoint IP address of the file system as the NFS server when you mo
        --output text \
        --region <region-code>
    ```
+
+------
 
 The NFS export path of a volume is `/fsx/<volume-name>`. For example, the path of the principal volume is `/fsx/vcf-principal`.
 

@@ -20,6 +20,9 @@ You can associate the VLAN subnets in the Amazon VPC console or with the AWS CLI
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon VPC console](https://console.aws.amazon.com/vpc).
 
 1. In the navigation pane, choose **Route tables**.
@@ -35,6 +38,9 @@ You can associate the VLAN subnets in the Amazon VPC console or with the AWS CLI
 1. Choose **Save associations**.
 
 1. Verify that the VLAN subnets appear under **Explicit subnet associations**.
+
+------
+#### [  AWS CLI  ]
 
 1. Identify the Amazon EVS VLAN subnet IDs in your VPC. If `$VPC_ID` isn’t set in your shell, replace it in the following commands with the ID of your VPC.
 
@@ -62,6 +68,8 @@ You can associate the VLAN subnets in the Amazon VPC console or with the AWS CLI
    ```
 
    The output lists the IDs of the VLAN subnets that you associated.
+
+------
 
 You have explicitly associated the VLAN subnets with a route table.
 

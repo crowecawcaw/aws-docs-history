@@ -30,6 +30,9 @@ To delete the host in the Amazon EVS console or with the AWS CLI, use the follow
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
 1. In the navigation pane, choose **Environments**.
@@ -41,6 +44,9 @@ To delete the host in the Amazon EVS console or with the AWS CLI, use the follow
 1. Select the host and choose **Delete** > **Delete host**. Repeat this step for each host that you want to delete.
 
 1. To verify completion, check that the host no longer appears on the **Hosts** tab, or that its **Host state** is **Deleted**.
+
+------
+#### [  AWS CLI  ]
 
 1. Run the `delete-environment-host` command. Replace the example environment ID and host name with your own values.
 
@@ -58,5 +64,7 @@ To delete the host in the Amazon EVS console or with the AWS CLI, use the follow
        --query 'environmentHosts[].[hostName,hostState]' \
        --output table
    ```
+
+------
 
 You have deleted the host. In SDDC Manager, confirm that the host no longer appears in the host inventory. To check the environment after the change, see [Monitor environment status](evs-env-status-check.md).

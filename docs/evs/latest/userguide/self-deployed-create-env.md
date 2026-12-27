@@ -17,6 +17,9 @@ To create the environment in the Amazon EVS console or with the AWS CLI, use the
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs). Check that the Region selector in the upper right of the console shows the AWS Region where you want to create the environment.
 
 1. In the navigation pane, choose **Environments**.
@@ -55,6 +58,9 @@ To create the environment in the Amazon EVS console or with the AWS CLI, use the
 
    An information alert on the **Review** page confirms: "Your environment infrastructure will be provisioned now. After creation, add hosts and deploy VCF from the Environment Detail page."
 
+------
+#### [  AWS CLI  ]
+
 1. Open a terminal session.
 
 1. Run the `aws evs create-environment` command, and specify `--vcf-version SELF_DEPLOYED`.
@@ -88,6 +94,8 @@ To create the environment in the Amazon EVS console or with the AWS CLI, use the
    The `vSan` CIDR block is a required input, also for diskless hosts that don’t use vSAN.
 
 1. Don’t run the command again while the environment is being created, because a repeated command can create a second environment. Check the environment state with `aws evs get-environment` until `environmentState` is `CREATED`.
+
+------
 
 Environment creation takes about 25 to 30 minutes. When the environment reaches the `CREATED` state, you have created the environment and its VLAN subnets.
 

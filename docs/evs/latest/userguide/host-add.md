@@ -26,6 +26,9 @@ To create the host in the Amazon EVS console or with the AWS CLI, use the follow
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
 1. In the navigation pane, choose **Environments**, and then choose your environment.
@@ -37,6 +40,9 @@ To create the host in the Amazon EVS console or with the AWS CLI, use the follow
 1. Choose **Create host**.
 
 1. To verify completion, check that the **Host state** has changed to **Created**.
+
+------
+#### [  AWS CLI  ]
 
 1. Run the `aws evs create-environment-host` command. The following example adds a host that runs ESX 9.0.2. Replace the example environment ID, host name, and key pair name with your own values. Replace `<region-code>` with the Region where you created the environment.
 
@@ -61,6 +67,8 @@ To create the host in the Amazon EVS console or with the AWS CLI, use the follow
        --output table \
        --region <region-code>
    ```
+
+------
 
 Don’t run the create command again for a host that is in the `CREATING` state. A host usually reaches `CREATED` in about 9 minutes. When the host is `CREATED`, confirm that its IP address equals the address in its A record. If the host stays in `CREATING` or moves to `CREATE_FAILED`, check its DNS records first. For more information, see [Troubleshoot Self-deployed deployments](troubleshoot-self-deployed.md).
 

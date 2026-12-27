@@ -22,6 +22,9 @@ To update the connector in the Amazon EVS console or with the AWS CLI, use the f
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
 1. In the navigation pane, choose **Environments**.
@@ -41,6 +44,9 @@ To update the connector in the Amazon EVS console or with the AWS CLI, use the f
    1. For **Update FQDN**, enter the new FQDN, and choose **Update**.
 
 1. To verify, check that the connector state has returned to **Active** from **Updating**.
+
+------
+#### [  AWS CLI  ]
 
 1. Run the `update-environment-connector` command with either `--secret-identifier` or `--appliance-fqdn`.
 
@@ -70,5 +76,7 @@ To update the connector in the Amazon EVS console or with the AWS CLI, use the f
    aws evs list-environment-connectors \
        --environment-id env-abcde12345
    ```
+
+------
 
 You have updated the connector when its state is `ACTIVE` again. After the update, check that the reachability check result is `PASSED`. If the update fails or the reachability check stays `FAILED`, see [Troubleshoot environment status checks](troubleshoot-status-checks.md).

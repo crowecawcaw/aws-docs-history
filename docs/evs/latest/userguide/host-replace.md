@@ -46,6 +46,9 @@ To delete the old host in the Amazon EVS console or with the AWS CLI, use the fo
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
 1. In the navigation pane, choose **Environments**, and then choose your environment.
@@ -55,6 +58,9 @@ To delete the old host in the Amazon EVS console or with the AWS CLI, use the fo
 1. Select the old host and choose **Delete** > **Delete host**.
 
 1. To verify completion, check that the old host no longer appears in the **Hosts** tab, or that its **Host state** is **Deleted**.
+
+------
+#### [  AWS CLI  ]
 
 1. Run the `delete-environment-host` command. Replace the example environment ID and host name with your own values. Replace `<region-code>` with the Region where you created the environment.
 
@@ -74,5 +80,7 @@ To delete the old host in the Amazon EVS console or with the AWS CLI, use the fo
        --output table \
        --region <region-code>
    ```
+
+------
 
 You have replaced the host. To check the environment after the change, see [Monitor environment status](evs-env-status-check.md). If a step fails, see [Troubleshoot hosts](troubleshoot-hosts.md).

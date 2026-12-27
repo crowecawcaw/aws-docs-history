@@ -44,6 +44,9 @@ You can create the network ACL in the Amazon VPC console or with the AWS CLI. Ch
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon VPC console](https://console.aws.amazon.com/vpc) and choose **Network ACLs** in the navigation pane.
 
 1. Choose **Create network ACL**.
@@ -55,6 +58,9 @@ You can create the network ACL in the Amazon VPC console or with the AWS CLI. Ch
 1. Add a rule for each row in the required traffic table and for any traffic that your workloads need, and then choose **Save changes**.
 
 1. Choose the **Outbound rules** tab, choose **Edit outbound rules**, add the matching outbound rules and return traffic rules, and then choose **Save changes**.
+
+------
+#### [  AWS CLI  ]
 
 1. Create the network ACL and store its ID. If `$VPC_ID` isn’t set in your shell, replace it in the following commands with the ID of your VPC.
 
@@ -91,6 +97,8 @@ You can create the network ACL in the Amazon VPC console or with the AWS CLI. Ch
 
    The output includes the entries that you added, with their rule numbers, protocols, port ranges, and actions.
 
+------
+
 You have created a network ACL with the rules that the Amazon EVS VLAN subnets need. For more information, see [Create a network ACL for your VPC](https://docs.aws.amazon.com/vpc/latest/userguide/create-network-acl.html) in the * Amazon VPC User Guide*.
 
 ## Associate the network ACL with the VLAN subnets
@@ -102,11 +110,17 @@ After you create the environment, associate your network ACL with the VLAN subne
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. In the Amazon VPC console, choose **Network ACLs** and select your network ACL.
 
 1. Choose the **Subnet associations** tab, and then choose **Edit subnet associations**.
 
 1. Select the Amazon EVS VLAN subnets, and then choose **Save changes**.
+
+------
+#### [  AWS CLI  ]
 
 1. Find the current network ACL association ID for a VLAN subnet. Replace the example subnet ID with the ID of your VLAN subnet.
 
@@ -126,6 +140,8 @@ After you create the environment, associate your network ACL with the VLAN subne
    ```
 
 1. Repeat these steps for each VLAN subnet.
+
+------
 
 Your VLAN subnets now use the network ACL that you created.
 

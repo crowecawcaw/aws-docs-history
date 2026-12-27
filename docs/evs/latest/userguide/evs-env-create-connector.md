@@ -46,6 +46,9 @@ To create the connector in the Amazon EVS console or with the AWS CLI, use the f
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
 1. In the navigation pane, choose **Environments**.
@@ -63,6 +66,9 @@ To create the connector in the Amazon EVS console or with the AWS CLI, use the f
 1. Choose **Create connector**.
 
 1. To verify, check that the connector state is **Active** and the reachability check result is **Passed**.
+
+------
+#### [  AWS CLI  ]
 
 1. Run the `create-environment-connector` command. For `--type`, use `OPERATIONS_MANAGER`, `SDDC_MANAGER`, or `VCENTER`. For `--secret-identifier`, use the secret name or ARN.
 
@@ -82,6 +88,8 @@ To create the connector in the Amazon EVS console or with the AWS CLI, use the f
    aws evs list-environment-connectors \
        --environment-id env-abcde12345
    ```
+
+------
 
 You have created the connector when its state is `ACTIVE` and its reachability check is `PASSED`. If the required management connector isn’t created or becomes unreachable, Amazon EVS reports impaired environment health through AWS Health notifications.
 

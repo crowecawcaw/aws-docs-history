@@ -18,6 +18,9 @@ To check the HCX VLAN subnet in the Amazon EVS console or with the AWS CLI, choo
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
 1. In the navigation pane, choose **Environments**.
@@ -27,6 +30,9 @@ To check the HCX VLAN subnet in the Amazon EVS console or with the AWS CLI, choo
 1. Select the **Networks and connectivity** tab.
 
 1. Under **VLANs**, find the HCX VLAN and check that **State** is **Created**. For internet connectivity, also check that **Public** is **true**.
+
+------
+#### [  AWS CLI  ]
 
 1. Run the following command with the ID of your environment and the Region that contains your resources.
 
@@ -68,6 +74,8 @@ To check the HCX VLAN subnet in the Amazon EVS console or with the AWS CLI, choo
    }
    ```
 
+------
+
 ## Step 2. Check that the HCX VLAN subnet has a network ACL
 <a name="check-nacl-config"></a>
 
@@ -80,6 +88,9 @@ To check the network ACL in the Amazon VPC console or with the AWS CLI, choose t
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon VPC console](https://console.aws.amazon.com/vpc).
 
 1. In the navigation pane, choose **Network ACLs**.
@@ -90,6 +101,9 @@ To check the network ACL in the Amazon VPC console or with the AWS CLI, choose t
 
 1. Check that the HCX VLAN subnet is in the list.
 
+------
+#### [  AWS CLI  ]
+
 1. Run the following command with the HCX VLAN subnet ID in the `Values` filter.
 
    ```bash
@@ -97,6 +111,8 @@ To check the network ACL in the Amazon VPC console or with the AWS CLI, choose t
    ```
 
 1. Check that the output returns the correct network ACL.
+
+------
 
 ## Step 3. Check the route table association
 <a name="check-hcx-vlan-rtb-association"></a>
@@ -106,6 +122,9 @@ Amazon EVS requires that every VLAN subnet is explicitly associated with a route
 To check the route table association in the Amazon VPC console or with the AWS CLI, choose the tab for the method that you use.
 
 **Example**  
+
+------
+#### [ Console ]
 
 1. Open the [Amazon VPC console](https://console.aws.amazon.com/vpc).
 
@@ -118,6 +137,9 @@ To check the route table association in the Amazon VPC console or with the AWS C
 1. Under **Explicit subnet associations**, check that all VLAN subnets are in the list.
 
 1. If a VLAN subnet is missing, choose **Edit subnet associations** and add it.
+
+------
+#### [  AWS CLI  ]
 
 1. Open a terminal session.
 
@@ -136,6 +158,8 @@ To check the route table association in the Amazon VPC console or with the AWS C
      --subnet-id subnet-01234a1b2cde1234f
    ```
 
+------
+
 For more information, see [Associate VLAN subnets with a route table](evs-env-config-custom-rt.md).
 
 ## Step 4. (Internet connectivity) Check the Elastic IP address associations
@@ -147,6 +171,9 @@ To check the associations in the Amazon EVS console or with the AWS CLI, choose 
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
 1. In the navigation pane, choose **Environments**.
@@ -157,6 +184,9 @@ To check the associations in the Amazon EVS console or with the AWS CLI, choose 
 
 1. On the **EIP associations** tab, check that the Elastic IP addresses are listed.
 
+------
+#### [  AWS CLI  ]
+
 1. Run the `list-environment-vlans` command from [Step 1](#check-hcx-config).
 
 1. In the `eipAssociations` array of the HCX VLAN, check that each Elastic IP address is listed. Each entry has these fields:  
@@ -166,6 +196,8 @@ The ID of the association.
 The allocation ID of the Elastic IP address.  
  `ipAddress`   
 The IP address assigned on the VLAN.
+
+------
 
 To add missing associations, see [Configure HCX public internet connectivity](evs-env-hcx-internet-access.md).
 

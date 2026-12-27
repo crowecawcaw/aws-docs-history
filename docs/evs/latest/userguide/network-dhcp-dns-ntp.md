@@ -58,6 +58,9 @@ Create the DHCP option set and associate it with your VPC in the Amazon VPC cons
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon VPC console](https://console.aws.amazon.com/vpc) and choose **DHCP option sets** in the navigation pane.
 
 1. Choose **Create DHCP option set**.
@@ -75,6 +78,9 @@ Create the DHCP option set and associate it with your VPC in the Amazon VPC cons
 1. Choose **Actions**, **Edit VPC settings**.
 
 1. For **DHCP option set**, choose the option set that you created, and then choose **Save**.
+
+------
+#### [  AWS CLI  ]
 
 1. Create the DHCP option set and store its ID. Replace the example addresses and names with your own values.
 
@@ -105,6 +111,8 @@ Create the DHCP option set and associate it with your VPC in the Amazon VPC cons
    ```
 
    The output is the ID of the DHCP option set that you created.
+
+------
 
 You have configured DNS and NTP for your VPC. For more information, see [Create a DHCP option set](https://docs.aws.amazon.com/vpc/latest/userguide/DHCPOptionSet.html#CreatingaDHCPOptionSet) in the * Amazon VPC User Guide*.
 

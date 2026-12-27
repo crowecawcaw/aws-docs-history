@@ -16,6 +16,9 @@ You can retrieve the credentials by using the Amazon EVS console or the AWS CLI.
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
 1. In the navigation pane, choose **Environments**.
@@ -25,6 +28,9 @@ You can retrieve the credentials by using the Amazon EVS console or the AWS CLI.
 1. Choose the **Management appliances** tab. The tab shows the VCF management appliances in your environment with their DNS host names and related credentials.
 
 1. Note the credentials for the appliance that you want to access. Then, in the Secrets Manager console, open that secret and retrieve the secret value. For the steps, see [Get secrets from AWS Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets.html) in the * AWS Secrets Manager User Guide*.
+
+------
+#### [  AWS CLI ]
 
 1. Open a terminal session.
 
@@ -45,6 +51,8 @@ You can retrieve the credentials by using the Amazon EVS console or the AWS CLI.
    ```
 
    For more information, see [Get secrets from AWS Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/retrieving-secrets.html) in the * AWS Secrets Manager User Guide*.
+
+------
 
 ## Sign in to the VCF management appliances
 <a name="access-vcf-sign-in"></a>

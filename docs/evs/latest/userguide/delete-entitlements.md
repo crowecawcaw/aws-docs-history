@@ -14,6 +14,9 @@ To delete entitlements in the Amazon EVS console or with the AWS CLI, choose the
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
 1. In the navigation pane, choose **Environments**.
@@ -29,6 +32,9 @@ To delete entitlements in the Amazon EVS console or with the AWS CLI, choose the
 1. Confirm the deletion.
 
 1. To verify, check that the entitlements for those VMs no longer appear in the list.
+
+------
+#### [  AWS CLI  ]
 
 1. Open a terminal session.
 
@@ -50,6 +56,8 @@ To delete entitlements in the Amazon EVS console or with the AWS CLI, choose the
        --connector-id <connector-id> \
        --entitlement-type WINDOWS_SERVER
    ```
+
+------
 
 You have deleted the Windows Server entitlements for the selected VMs.
 

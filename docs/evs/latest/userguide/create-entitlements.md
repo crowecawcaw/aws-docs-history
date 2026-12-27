@@ -17,6 +17,9 @@ To create entitlements in the Amazon EVS console or with the AWS CLI, choose the
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
 1. In the navigation pane, choose **Environments**.
@@ -34,6 +37,9 @@ To create entitlements in the Amazon EVS console or with the AWS CLI, choose the
 1. Choose **Add entitlement**.
 
 1. To verify, check that the entitlement **Status** changes to **Created**.
+
+------
+#### [  AWS CLI  ]
 
 1. Open a terminal session.
 
@@ -55,6 +61,8 @@ To create entitlements in the Amazon EVS console or with the AWS CLI, choose the
        --connector-id <connector-id> \
        --entitlement-type WINDOWS_SERVER
    ```
+
+------
 
 You have created Windows Server entitlements for your VMs.
 

@@ -180,6 +180,9 @@ You can add a host by using the Amazon EVS console or the AWS CLI.
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
 1. In the navigation pane, choose **Environments**, and then choose your environment.
@@ -189,6 +192,9 @@ You can add a host by using the Amazon EVS console or the AWS CLI.
 1. Enter the short host name from your DNS records, such as `esx02`. Choose your Amazon EC2 key pair. Choose the same instance type and ESX version as for the first host.
 
 1. Choose **Create host**.
+
+------
+#### [  AWS CLI ]
 
 1. Run the `aws evs create-environment-host` command.
 
@@ -217,6 +223,8 @@ You can add a host by using the Amazon EVS console or the AWS CLI.
        --output table \
        --region <region-code>
    ```
+
+------
 
 Don’t run the create command again for a host that is in the `CREATING` state. A host usually reaches `CREATED` in about 9 minutes. When a host is `CREATED`, confirm that its IP address equals the address in its A record. If a host stays in `CREATING`, check its DNS records first. For more information, see [Troubleshoot Self-deployed deployments](troubleshoot-self-deployed.md).
 

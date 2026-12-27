@@ -30,6 +30,9 @@ To add a host in the Amazon EVS console or with the AWS CLI, use the following s
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
 1. In the navigation pane, choose **Environments**, and then choose your environment.
@@ -41,6 +44,9 @@ To add a host in the Amazon EVS console or with the AWS CLI, use the following s
 1. Choose **Create host**.
 
 1. Repeat these steps for each host that your VCF topology requires.
+
+------
+#### [  AWS CLI  ]
 
 1. Run the `aws evs create-environment-host` command. The following example adds a host that runs ESX 9.0.2 to an Amazon EVS environment. Replace the values in angle brackets with your own values. Replace the example host name, key pair name, and instance type with your own values. Replace `<region-code>` with the Region where you created the environment.
 
@@ -67,6 +73,8 @@ To add a host in the Amazon EVS console or with the AWS CLI, use the following s
        --output table \
        --region <region-code>
    ```
+
+------
 
 A host is ready when its state is `CREATED`. Confirm that the IP address of each host equals the address in its A record. If a host stays in `CREATING` or moves to `CREATE_FAILED`, check its DNS records first. For more information, see [Troubleshoot Self-deployed deployments](troubleshoot-self-deployed.md).
 

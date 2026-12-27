@@ -26,6 +26,9 @@ You can create the VPC and subnets in the Amazon VPC console or with the AWS CLI
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon VPC console](https://console.aws.amazon.com/vpc), and on the VPC dashboard choose **Create VPC**.
 
 1. For **Resources to create**, choose **VPC and more**. Keep **Name tag auto-generation** selected to create Name tags, or clear it to enter your own Name tags.
@@ -51,6 +54,9 @@ You can create the VPC and subnets in the Amazon VPC console or with the AWS CLI
 1. Choose **Create VPC**.
 
     Amazon VPC creates a main route table and implicitly associates the subnets with it.
+
+------
+#### [  AWS CLI  ]
 
 1. Create the VPC and store its ID for the following commands. Replace the example addresses and names with your own values.
 
@@ -174,6 +180,8 @@ You can create the VPC and subnets in the Amazon VPC console or with the AWS CLI
 
     Amazon VPC also creates a main route table for the VPC. Subnets without an explicit association use it.
 
+------
+
 You have created the VPC, the service access subnet, and the route tables.
 
 ## Configure the main route table
@@ -199,6 +207,9 @@ To add a route in the Amazon VPC console or with the AWS CLI, choose the tab for
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon VPC console](https://console.aws.amazon.com/vpc) and choose **Route tables** in the navigation pane.
 
 1. Select the route table for your VPC where **Main** is **Yes**.
@@ -208,6 +219,9 @@ To add a route in the Amazon VPC console or with the AWS CLI, choose the tab for
 1. Enter the destination CIDR block and choose the target gateway.
 
 1. Choose **Save changes**.
+
+------
+#### [  AWS CLI  ]
 
 1. Find the ID of the main route table. If `$VPC_ID` isn’t set in your shell, replace it in the following commands with the ID of your VPC.
 
@@ -226,6 +240,8 @@ To add a route in the Amazon VPC console or with the AWS CLI, choose the tab for
      --destination-cidr-block 0.0.0.0/0 \
      --nat-gateway-id $NAT_GW_ID
    ```
+
+------
 
 You have added the routes to the main route table.
 

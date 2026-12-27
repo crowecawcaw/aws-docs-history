@@ -44,6 +44,9 @@ To check your environment status and view the underlying resources in the Amazon
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
 1. In the navigation pane, choose **Environments**.
@@ -60,6 +63,9 @@ To check your environment status and view the underlying resources in the Amazon
    +  **Management appliances** shows the VCF management appliances in your environment with their DNS host names and related credentials.
    +  **Connectors** shows the connectors of your environment, their state, and their reachability check result.
    +  **Tags** shows the tags of your environment.
+
+------
+#### [  AWS CLI  ]
 
 1. To list all environments with their state and status, run the following command.
 
@@ -97,6 +103,8 @@ To check your environment status and view the underlying resources in the Amazon
    aws evs list-environment-connectors \
        --environment-id env-abcde12345
    ```
+
+------
 
 For more information about the API operations, see [ListEnvironments](https://docs.aws.amazon.com/evs/latest/APIReference/API_ListEnvironments.html), [GetEnvironment](https://docs.aws.amazon.com/evs/latest/APIReference/API_GetEnvironment.html), [ListEnvironmentHosts](https://docs.aws.amazon.com/evs/latest/APIReference/API_ListEnvironmentHosts.html), and [ListEnvironmentVlans](https://docs.aws.amazon.com/evs/latest/APIReference/API_ListEnvironmentVlans.html) in the *Amazon Elastic VMware Service API Reference*.
 

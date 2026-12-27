@@ -31,6 +31,9 @@ To create the host in the Amazon EVS console or with the AWS CLI, use the follow
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
 1. In the navigation pane, choose **Environments**.
@@ -44,6 +47,9 @@ To create the host in the Amazon EVS console or with the AWS CLI, use the follow
 1. Enter the host name, the instance type, the ESX version, and your Amazon EC2 key pair, and then choose **Create host**.
 
 1. To verify completion, check that the **Host state** has changed to **Created**.
+
+------
+#### [  AWS CLI  ]
 
 1. Run the `create-environment-host` command. The following example adds a host that runs ESX 8.0 U3g. Replace the example environment ID, host name, and key pair name with your own values.
 
@@ -64,6 +70,8 @@ To create the host in the Amazon EVS console or with the AWS CLI, use the follow
    aws evs list-environment-hosts \
        --environment-id "env-abcde12345"
    ```
+
+------
 
 ## Commission the host in SDDC Manager
 <a name="evs-env-create-host-sddc"></a>

@@ -15,6 +15,9 @@ You can check the environment by using the Amazon EVS console or the AWS CLI.
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon EVS console](https://console.aws.amazon.com/evs).
 
 1. In the navigation pane, choose **Environments**.
@@ -26,6 +29,9 @@ You can check the environment by using the Amazon EVS console or the AWS CLI.
 1. Check that the **Environment status** is **Passed** and the **Environment state** is **Created**. If the **Environment state** still shows **Creating**, refresh the page.
 
 1. Choose the **Hosts** tab and check that the four hosts that you specified are listed.
+
+------
+#### [  AWS CLI ]
 
 1. Open a terminal session.
 
@@ -91,6 +97,8 @@ You can check the environment by using the Amazon EVS console or the AWS CLI.
    ```bash
    aws evs list-environment-hosts --environment-id env-abcde12345 --region <region-code>
    ```
+
+------
 
 The environment is ready when its state is **Created** (`CREATED`). In the console, its status also shows **Passed**.
 
