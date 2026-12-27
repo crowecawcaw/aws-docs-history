@@ -11,7 +11,7 @@ You can verify that AWS ParallelCluster was installed correctly by running [`pcl
 ```bash
 $ pcluster version
 {
-"version": "3.16.3"
+"version": "3.16.4"
 }
 ```
 

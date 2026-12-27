@@ -15,7 +15,7 @@ Option 2: To update the existing API, run the following commands:
 ```sh
 $ REGION={{<region>}}
 $ API_STACK_NAME={{<stack-name>}}  # This needs to correspond to the existing API stack name
-$ VERSION=3.16.3
+$ VERSION=3.16.4
 $ aws cloudformation update-stack \
     --region ${REGION} \
     --stack-name ${API_STACK_NAME} \

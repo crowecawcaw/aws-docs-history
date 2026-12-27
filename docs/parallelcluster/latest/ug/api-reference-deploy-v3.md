@@ -17,7 +17,7 @@ Run the following commands to deploy the API:
 ```sh
 $ REGION={{<region>}}
 $ API_STACK_NAME={{<stack-name>}}  # This can be any name
-$ VERSION=3.16.3
+$ VERSION=3.16.4
 $ aws cloudformation create-stack \
     --region ${REGION} \
     --stack-name ${API_STACK_NAME} \

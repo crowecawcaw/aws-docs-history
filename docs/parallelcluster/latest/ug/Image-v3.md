@@ -47,7 +47,10 @@ All AWS commercial Regions support all of the following operating systems.
 `CustomAmi` (**Optional**, `String`)  
 Specifies the ID of a custom AMI to use for the head and compute nodes instead of the default AMI. For more information, see [AWS ParallelCluster AMI customization](custom-ami-v3.md).  
 If the custom AMI requires additional permissions for its launch, these permissions must be added to both the user and head node policies.  
-For example, if a custom AMI has an encrypted snapshot associated with it, the following additional policies are required in both the user and head node policies:    
+For example, if a custom AMI has an encrypted snapshot associated with it, the following additional policies are required in both the user and head node policies:  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -69,6 +72,8 @@ For example, if a custom AMI has an encrypted snapshot associated with it, the f
     ]
 }
 ```
+
+------
 To build a Red Hat Enterprise Linux custom AMI, you must configure the OS for installing the packages that are provided by the RHUI (AWS) repositories: `rhel-<version>-baseos-rhui-rpms`, `rhel-<version>-appstream-rhui-rpms`, and `codeready-builder-for-rhel-<version>-rhui-rpms`. Moreover, the repositories on the custom AMI must contain `kernel-devel` packages on the same version as the running kernel version. kernel.  
 
 **Known limitations:**

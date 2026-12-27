@@ -21,6 +21,9 @@ If AWS Batch is used as a scheduler, FSx for Lustre is only available on the clu
 SharedStorage:
   - MountDir: {{string}}
     Name: {{string}}
+    MountDirPermissions:
+      SetPermissions: {{boolean}}
+      Permissions: {{string}}
     StorageType: Ebs
     EbsSettings:
       VolumeType: {{string}}
@@ -37,6 +40,9 @@ SharedStorage:
         NumberOfVolumes: {{integer}}
   - MountDir: {{string}}
     Name: {{string}}
+    MountDirPermissions:
+      SetPermissions: {{boolean}}
+      Permissions: {{string}}
     StorageType: Efs
     EfsSettings:
       Encrypted: {{boolean}}
@@ -51,6 +57,9 @@ SharedStorage:
       AccessPointId: {{string}}
   - MountDir: {{string}}
     Name: {{string}}
+    MountDirPermissions:
+      SetPermissions: {{boolean}}
+      Permissions: {{string}}
     StorageType: FsxLustre
     FsxLustreSettings:
       StorageCapacity: {{integer}}
@@ -81,16 +90,25 @@ SharedStorage:
         AutoImportPolicy: {{string}}
   - MountDir: {{string}}
     Name: {{string}}
+    MountDirPermissions:
+      SetPermissions: {{boolean}}
+      Permissions: {{string}}
     StorageType: FsxOntap
     FsxOntapSettings:
       VolumeId: {{string}}
   - MountDir: {{string}}
     Name: {{string}}
+    MountDirPermissions:
+      SetPermissions: {{boolean}}
+      Permissions: {{string}}
     StorageType: FsxOpenZfs
     FsxOpenZfsSettings:
       VolumeId: {{string}}
   - MountDir: {{string}}
     Name: {{string}}
+    MountDirPermissions:
+      SetPermissions: {{boolean}}
+      Permissions: {{string}}
     StorageType: FileCache
     FileCacheSettings:
       FileCacheId: {{string}}
@@ -113,11 +131,56 @@ The name of the shared storage. You use this name when you update the settings.
 If you specify AWS ParallelCluster managed shared storage, and you change the value for `Name`, the existing managed shared storage and data is deleted and new managed shared storage is created. Changing the value for `Name` with a cluster update is equivalent to replacing the existing managed shared storage with a new one. Make sure you back up your data before you change `Name` if you need to retain the data from the existing shared storage.
 [Update policy: For this list values setting, the compute fleet must be stopped or QueueUpdateStrategy must be set to add a new value; the compute fleet must be stopped when removing an existing value.](using-pcluster-update-cluster-v3.md#update-policy-update-cluster-v3)
 
+`MountDirPermissions` (**Optional**)  
+The permissions of the mount directory of the shared storage. For more information, see [MountDirPermissions](#SharedStorage-v3-MountDirPermissions).  
+This setting is supported starting with AWS ParallelCluster version 3.17.0.  
+[Update policy: This setting can be changed during an update.](using-pcluster-update-cluster-v3.md#update-policy-setting-supported-v3)
+
 `StorageType` (**Required**, `String`)  
 The type of the shared storage. Supported values are `Ebs`, `Efs`, `FsxLustre`, `FsxOntap`, and `FsxOpenZfs`.  
 For more information, see [`FsxLustreSettings`](#SharedStorage-v3-FsxLustreSettings), [`FsxOntapSettings`](#SharedStorage-v3-FsxOntapSettings), and [`FsxOpenZfsSettings`](#SharedStorage-v3-FsxOpenZfsSettings).  
 If you use AWS Batch as a scheduler, FSx for Lustre is only available on the cluster head node.
 [Update policy: If this setting is changed, the update is not allowed.](using-pcluster-update-cluster-v3.md#update-policy-fail-v3)
+
+## `MountDirPermissions`
+<a name="SharedStorage-v3-MountDirPermissions"></a>
+
+**(Optional)** The permissions of the mount directory of the shared storage.
+
+By default, the mount directory has the mode `1777`, or `755` if the [MountDir](#yaml-SharedStorage-MountDir) is `/home`. Use `MountDirPermissions` to set a different mode, or to leave the permissions of an existing file system unchanged.
+
+This section is supported starting with AWS ParallelCluster version 3.17.0.
+
+To set the permissions of the mount directory, add a `MountDirPermissions` section with the following format to the shared storage settings:
+
+```yaml
+MountDirPermissions:
+  SetPermissions: {{boolean}}
+  Permissions: {{string}}
+```
+
+[Update policy: This setting can be changed during an update.](using-pcluster-update-cluster-v3.md#update-policy-setting-supported-v3)
+
+### `MountDirPermissions` properties
+<a name="SharedStorage-v3-MountDirPermissions.properties"></a>
+
+Use the following properties to set the mode of the mount directory or to leave the permissions of the mount directory unchanged:
+
+`SetPermissions` (**Optional**, `Boolean`)  
+If `true`, sets the mode specified in [Permissions](#yaml-SharedStorage-MountDirPermissions-Permissions) on the mount directory. If `false`, AWS ParallelCluster doesn't change the permissions of the mount directory. Use `false` for an existing file system whose permissions you manage outside of the cluster.  
+If `SetPermissions` is `false`, you can't set `Permissions`.  
+The default value is `true`.  
+[Update policy: This setting can be changed during an update.](using-pcluster-update-cluster-v3.md#update-policy-setting-supported-v3)
+
+`Permissions` (**Optional**, `String`)  
+The octal mode of the mount directory, with three or four digits. For example, `0755`, `755`, `2775`, or `1777`. You can specify the value with or without quotes.  
+The default value is `1777`, or `755` if `MountDir` is `/home`.  
+[Update policy: This setting can be changed during an update.](using-pcluster-update-cluster-v3.md#update-policy-setting-supported-v3)
+
+**Note**  
+When you change `MountDirPermissions` during a cluster update, the head node applies the new mode to the mounted storage without unmounting and mounting it again.
+Setting `SetPermissions` to `false` during an update doesn't restore the previous permissions of the mount directory. Removing `MountDirPermissions` during an update applies the default mode again.
+For FSx for OpenZFS, `MountDirPermissions` has no effect. The default NFS export of the volume (`root_squash`) prevents the cluster nodes from changing the permissions as `root`. If you set `MountDirPermissions` for an FSx for OpenZFS storage, `pcluster` returns a warning.
 
 ## `EbsSettings`
 <a name="SharedStorage-v3-EbsSettings"></a>

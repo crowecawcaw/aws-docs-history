@@ -694,7 +694,10 @@ The AMI must be based on the same operating system that's used by the head node.
 pcluster list-official-images
 ```
 If the custom AMI requires additional permissions for its launch, you must add these permissions to the head node policy.  
-For example, if a custom AMI has an encrypted snapshot associated with it, the following additional policies are required in the head node policies.    
+For example, if a custom AMI has an encrypted snapshot associated with it, the following additional policies are required in the head node policies.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -716,6 +719,8 @@ For example, if a custom AMI has an encrypted snapshot associated with it, the f
     ]
 }
 ```
+
+------
 To troubleshoot custom AMI validation warnings, see [Troubleshooting custom AMI issues](troubleshooting-v3-custom-amis.md).  
 [Update policy: The compute fleet must be stopped or QueueUpdateStrategy must be set for this setting to be changed for an update.](using-pcluster-update-cluster-v3.md#update-policy-queue-update-strategy-v3)
 

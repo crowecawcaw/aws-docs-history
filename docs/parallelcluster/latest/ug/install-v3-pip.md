@@ -34,7 +34,7 @@ You can also install AWS ParallelCluster in a non-virtual environment using pip,
    ```sh
    $ pcluster version
    {
-     "version": "3.16.3"
+     "version": "3.16.4"
    }
    ```
 

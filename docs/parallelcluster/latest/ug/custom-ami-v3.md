@@ -28,6 +28,9 @@ When called from pcluster [`build-image`](pcluster.build-image-v3.md) to create 
 
 The [ParentImage](Build-v3.md#yaml-build-image-Build-ParentImage) must not use Logical Volume Manager (LVM) for the root file system. For example, Rocky Linux publishes both `Base` and `LVM` images. Use the `Base` image. By default, the build instance has a root volume that's larger than the parent image (see [RootVolume / Size](build-Image-v3.md#yaml-build-image-Image-RootVolume-Size)). cloud-init doesn't grow an LVM root file system to fill the larger volume. As a result, the build runs out of disk space. The resulting errors don't point to the cause.
 
+The [ParentImage](Build-v3.md#yaml-build-image-Build-ParentImage) must have `curl` and the `ca-certificates` package installed, and its CA certificate bundle must not be expired. The official base AMIs of the [supported operating systems](operating-systems-v3.md) include both.
++ Otherwise, the build fails. The build instance needs the CA certificates to connect to Image Builder, and the build uses `curl` to download AWS ParallelCluster components before it installs any package.
+
 ## Perform custom component validation tests
 <a name="custom-ami-validation-v3"></a>
 

@@ -509,7 +509,10 @@ Image:
 `CustomAmi` (**Optional**, `String`)  
 Specifies the ID of a custom AMI to use for the head node instead of the default AMI. For more information, see [AWS ParallelCluster AMI customization](custom-ami-v3.md).  
 If the custom AMI requires additional permissions for its launch, these permissions must be added to both the user and head node policies.  
-For example, if a custom AMI has an encrypted snapshot associated with it, the following additional policies are required in both the user and head node policies:    
+For example, if a custom AMI has an encrypted snapshot associated with it, the following additional policies are required in both the user and head node policies:  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -531,5 +534,7 @@ For example, if a custom AMI has an encrypted snapshot associated with it, the f
     ]
 }
 ```
+
+------
 To troubleshoot custom AMI validation warnings, see [Troubleshooting custom AMI issues](troubleshooting-v3-custom-amis.md).  
 [Update policy: If this setting is changed, the update is not allowed.](using-pcluster-update-cluster-v3.md#update-policy-fail-v3)

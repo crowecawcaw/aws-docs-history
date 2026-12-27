@@ -76,7 +76,7 @@ Resources:
     Properties:
       TemplateURL: !Sub
         - https://${AWS::Region}-aws-parallelcluster.s3.${AWS::Region}.${AWS::URLSuffix}/parallelcluster/${Version}/templates/custom_resource/cluster.yaml
-        - { Version: 3.16.3 }
+        - { Version: 3.16.4 }
 
   PclusterCluster:
     Type: Custom::PclusterCluster
