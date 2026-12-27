@@ -22,7 +22,10 @@ As you go, remember the following:
 **Note**  
 The `PutRawMessageContent` API ensures that the MIME content of the updated message meets RFC standards, as wells as the criteria mentioned in the [RawMessageContent](https://docs.aws.amazon.com/workmail/latest/APIReference/API_messageflow_RawMessageContent.html) data type. Emails inbound to your Amazon WorkMail organization don't always meet those standards, so the `PutRawMessageContent` API may reject them. In such cases, you can consult the error message returned for more information on how to fix any issues.
 
-**Example S3 policy**    
+**Example S3 policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -54,6 +57,8 @@ The `PutRawMessageContent` API ensures that the MIME content of the updated mess
     ]
 }
 ```
+
+------
 
 The following example shows how a Lambda function uses the Python runtime to update the subject of an in-transit email message.
 
