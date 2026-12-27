@@ -17,7 +17,10 @@ Changing the permissions for a service role might break Amazon AppFlow functiona
 
 Before you can create a flow that catalogs its output data in the AWS Glue Data Catalog, you must grant Amazon AppFlow the required permissions. Amazon AppFlow requires permissions to create Data Catalog tables, databases, and partitions. To grant the required permissions, you provide an IAM role that contains the following permissions policy and trust policy. You provide this role to Amazon AppFlow in the settings for your flows.
 
-**Example permissions policy**    
+**Example permissions policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -64,7 +67,12 @@ Before you can create a flow that catalogs its output data in the AWS Glue Data 
 }
 ```
 
-**Example trust policy**    
+------
+
+**Example trust policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -83,6 +91,8 @@ Before you can create a flow that catalogs its output data in the AWS Glue Data 
 }
 ```
 
+------
+
 ## Allow Amazon AppFlow to access Amazon Redshift databases with the Data API
 <a name="access-redshift"></a>
 
@@ -92,7 +102,10 @@ Before you can create a flow that transfers data to an Amazon Redshift database 
 
 To grant those permissions, you create an IAM role that contains the permissions policy and trust policy below. You provide this role to Amazon AppFlow in the settings for your Amazon Redshift connections.
 
-**Example permissions policy**    
+**Example permissions policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -155,6 +168,8 @@ To grant those permissions, you create an IAM role that contains the permissions
   ]
 }
 ```
+
+------
 **Tag condition for Amazon Redshift Serverless resources**  
 In the example permissions policy, the statement that grants the `redshift-serverless:GetCredentials` action has the following condition block:   
 
@@ -170,7 +185,10 @@ In the example permissions policy, the statement that grants the `redshift-serve
 In IAM policies, `condition` is an optional element that specifies conditions for when a policy is in effect. With this condition block, the policy allows Amazon AppFlow to get temporary credentials for only those Amazon Redshift Serverless resources that meet the condition. To meet the condition, the resources must be tagged with the key `RedshiftDataFullAccess`. Therefore, to use this policy, you must apply that tag to the appropriate workgroup.  
 For more information about tagging resources in Amazon Redshift Serverless, see [Tagging resources overview](https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-tagging-resources.html) in the *Amazon Redshift Management Guide*.
 
-**Example trust policy**    
+**Example trust policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -188,6 +206,8 @@ For more information about tagging resources in Amazon Redshift Serverless, see 
   ]
 }
 ```
+
+------
 
 For more information about authorizing access to the Data API, see [Authorizing access to the Amazon Redshift Data API](https://docs.aws.amazon.com/redshift/latest/mgmt/data-api-access.html) in the *Amazon Redshift Management Guide*.
 
@@ -226,7 +246,10 @@ To provide the required permissions to Amazon Redshift, you can attach the follo
 
 ------
 
-**Example trust policy**    
+**Example trust policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -244,3 +267,5 @@ To provide the required permissions to Amazon Redshift, you can attach the follo
   ]
 }
 ```
+
+------

@@ -257,7 +257,10 @@ This example shows how you might create a policy that allows IAM users to view t
 
 Before you can create a flow that catalogs its output data in the AWS Glue Data Catalog, you must grant Amazon AppFlow the required permissions. Amazon AppFlow requires permissions to create Data Catalog tables, databases, and partitions. To grant those permissions, create an IAM role that contains the following permissions policy and trust policy. Provide this role to Amazon AppFlow in the settings for your flows.
 
-**Example permissions policy**    
+**Example permissions policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -304,7 +307,12 @@ Before you can create a flow that catalogs its output data in the AWS Glue Data 
 }
 ```
 
-**Example trust policy**    
+------
+
+**Example trust policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -321,3 +329,5 @@ Before you can create a flow that catalogs its output data in the AWS Glue Data 
     ]
 }
 ```
+
+------
