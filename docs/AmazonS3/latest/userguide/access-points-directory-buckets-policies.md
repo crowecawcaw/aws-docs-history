@@ -28,7 +28,10 @@ Permissions granted in an access point policy are effective only if the underlyi
 Add the same permissions contained in the access point policy to the underlying bucket's policy. 
 
 **Example 1 – Service control policy to limit access points to VPC network origins**  
-The following service control policy requires all new access points are to be created with a virtual private cloud (VPC) network origin. With this policy in place, users in your organization can't create any access point that is accessible from the internet.    
+The following service control policy requires all new access points are to be created with a virtual private cloud (VPC) network origin. With this policy in place, users in your organization can't create any access point that is accessible from the internet.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -49,8 +52,13 @@ The following service control policy requires all new access points are to be cr
 }
 ```
 
+------
+
 **Example 2 – Access point policy to limit bucket access to access points with VPC network origin**  
-The following access point policy limits all access to the bucket {{amzn-s3-demo-bucket--zoneID--x-s3}} to an access point with a VPC networking origin.    
+The following access point policy limits all access to the bucket {{amzn-s3-demo-bucket--zoneID--x-s3}} to an access point with a VPC networking origin.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -67,6 +75,8 @@ The following access point policy limits all access to the bucket {{amzn-s3-demo
     ]
 }
 ```
+
+------
 
 ## Condition keys
 <a name="access-points-directory-buckets-condition-keys"></a>
@@ -152,7 +162,10 @@ To create an access point to a bucket that's owned by another account, you must 
 
 Replace {{Bucket ARN}} with the ARN of the bucket.
 
-**Example of bucket policy delegating permissions to another AWS account**    
+**Example of bucket policy delegating permissions to another AWS account**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -176,3 +189,5 @@ Replace {{Bucket ARN}} with the ARN of the bucket.
     }]
 }
 ```
+
+------

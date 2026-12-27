@@ -46,7 +46,10 @@ If you delete this service-linked role, the preceding actions will re-create it 
 ### Example policy for S3 Storage Lens service-linked role
 <a name="slr-sample-policy"></a>
 
-**Example Permissions policy for the S3 Storage Lens service-linked role**    
+**Example Permissions policy for the S3 Storage Lens service-linked role**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -69,6 +72,8 @@ If you delete this service-linked role, the preceding actions will re-create it 
     ]
 }
 ```
+
+------
 
 ## Editing a service-linked role for Amazon S3 Storage Lens
 <a name="edit-slr"></a>

@@ -175,7 +175,10 @@ To allow the same access to both the Multi-Region Access Point and the underlyin
 Delegating access control for a bucket to a Multi-Region Access Point policy doesn't change the bucket's behavior when the bucket is accessed directly through its bucket name or Amazon Resource Name (ARN). All operations made directly against the bucket will continue to work as before. Restrictions that you include in a Multi-Region Access Point policy apply only to requests made through that Multi-Region Access Point.
 
 **Example 1 – Delegating access to specific Multi-Region Access Points in your bucket policy (for the same account or cross-account)**  
-The following example bucket policy grants full bucket access to a specific Multi-Region Access Point. This means that all access to this bucket is controlled by the policies that are attached to the Multi-Region Access Point. We recommend configuring your buckets this way for all use cases that don't require direct access to the bucket. You can use this bucket policy structure for Multi-Region Access Points in either the same account or in another account.    
+The following example bucket policy grants full bucket access to a specific Multi-Region Access Point. This means that all access to this bucket is controlled by the policies that are attached to the Multi-Region Access Point. We recommend configuring your buckets this way for all use cases that don't require direct access to the bucket. You can use this bucket policy structure for Multi-Region Access Points in either the same account or in another account.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -193,10 +196,15 @@ The following example bucket policy grants full bucket access to a specific Mult
     }]
 }
 ```
+
+------
 If there are multiple Multi-Region Access Points that you're granting access to, make sure to list each Multi-Region Access Point.
 
 **Example 2 – Granting an account access to a Multi-Region Access Point in your Multi-Region Access Point policy**  
-The following Multi-Region Access Point policy allows account `{{123456789012}}` permission to list and read the objects contained in the Multi-Region Access Point defined by the {{`MultiRegionAccessPoint_ARN`}}.    
+The following Multi-Region Access Point policy allows account `{{123456789012}}` permission to list and read the objects contained in the Multi-Region Access Point defined by the {{`MultiRegionAccessPoint_ARN`}}.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -220,6 +228,8 @@ The following Multi-Region Access Point policy allows account `{{123456789012}}`
   ]
 }
 ```
+
+------
 
 **Example 3 – Multi-Region Access Point policy that allows bucket listing**  
 The following Multi-Region Access Point policy allows account `{{123456789012}}` permission to list the objects contained in the Multi-Region Access Point defined by the {{`MultiRegionAccessPoint_ARN`}}.

@@ -16,7 +16,10 @@ When granting permissions for the `PUT Object` and `DELETE Object` operations, t
 For a complete list of Amazon S3 service-specific condition keys, see [Bucket policy examples using condition keys](amazon-s3-policy-keys.md). The following permissions policies illustrate how object tagging enables fine grained access permissions management.
 
 **Example 1: Allow a user to read only the objects that have a specific tag and key value**  
-The following permissions policy limits a user to only reading objects that have the `environment: production` tag key and value. This policy uses the `s3:ExistingObjectTag` condition key to specify the tag key and value.    
+The following permissions policy limits a user to only reading objects that have the `environment: production` tag key and value. This policy uses the `s3:ExistingObjectTag` condition key to specify the tag key and value.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -41,9 +44,14 @@ The following permissions policy limits a user to only reading objects that have
 }
 ```
 
+------
+
 **Example 2: Restrict which object tag keys that users can add**  
 The following permissions policy grants a user permissions to perform the `s3:PutObjectTagging` action, which allows user to add tags to an existing object. The condition uses the `s3:RequestObjectTagKeys` condition key to specify the allowed tag keys, such as `Owner` or `CreationDate`. For more information, see [Creating a condition that tests multiple key values](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_multi-value-conditions.html) in the *IAM User Guide*.  
-The policy ensures that every tag key specified in the request is an authorized tag key. The `ForAnyValue` qualifier in the condition ensures that at least one of the specified keys must be present in the request.    
+The policy ensures that every tag key specified in the request is an authorized tag key. The `ForAnyValue` qualifier in the condition ensures that at least one of the specified keys must be present in the request.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -72,8 +80,13 @@ The policy ensures that every tag key specified in the request is an authorized 
 }
 ```
 
+------
+
 **Example 3: Require a specific tag key and value when allowing users to add object tags**  
-The following example policy grants a user permission to perform the `s3:PutObjectTagging` action, which allows a user to add tags to an existing object. The condition requires the user to include a specific tag key (such as `{{Project}}`) with the value set to `{{X}}`.    
+The following example policy grants a user permission to perform the `s3:PutObjectTagging` action, which allows a user to add tags to an existing object. The condition requires the user to include a specific tag key (such as `{{Project}}`) with the value set to `{{X}}`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -98,4 +111,6 @@ The following example policy grants a user permission to perform the `s3:PutObje
   ]
 }
 ```
+
+------
 

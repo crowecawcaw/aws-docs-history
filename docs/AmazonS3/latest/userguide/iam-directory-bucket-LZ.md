@@ -67,7 +67,10 @@ The condition key `s3express:AllAccessRestrictedToLocalZoneGroup` doesn't suppor
 }
 ```
 
-**Example – IAM identity-based policy (attached to IAM role)**    
+**Example – IAM identity-based policy (attached to IAM role)**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -88,7 +91,12 @@ The condition key `s3express:AllAccessRestrictedToLocalZoneGroup` doesn't suppor
 }
 ```
 
-**Example – VPC endpoint policy**    
+------
+
+**Example – VPC endpoint policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -113,7 +121,12 @@ The condition key `s3express:AllAccessRestrictedToLocalZoneGroup` doesn't suppor
 }
 ```
 
-**Example – bucket policy**    
+------
+
+**Example – bucket policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -137,3 +150,5 @@ The condition key `s3express:AllAccessRestrictedToLocalZoneGroup` doesn't suppor
     ]
 }
 ```
+
+------

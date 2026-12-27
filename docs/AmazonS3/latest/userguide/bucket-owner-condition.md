@@ -58,11 +58,17 @@ The following examples show how you can implement bucket owner condition in Amaz
 ***Example: Upload an object***  
 The following example uploads an object to S3 bucket `{{amzn-s3-demo-bucket1}}`, using bucket owner condition to ensure that `{{amzn-s3-demo-bucket1}}` is owned by AWS account `111122223333`.  
 
+------
+#### [ AWS CLI ]
+
 ```
 aws s3api put-object \
                  --bucket {{{{amzn-s3-demo-bucket1}}}} --key {{exampleobject}} --body {{example_file.txt}} \
                  --expected-bucket-owner {{111122223333}}
 ```
+
+------
+#### [ AWS SDK for Java 2.x ]
 
 ```java
 public void putObjectExample() {
@@ -77,6 +83,8 @@ public void putObjectExample() {
 }
 ```
 
+------
+
 **Example**  
 ***Example: Copy an object***  
 The following example copies the object `object1` from S3 bucket `{{amzn-s3-demo-bucket1}}` to S3 bucket `{{amzn-s3-demo-bucket2}}`. It uses bucket owner condition to ensure that the buckets are owned by the expected accounts according to the following table.   
@@ -88,11 +96,17 @@ The following example copies the object `object1` from S3 bucket `{{amzn-s3-demo
 | {{amzn-s3-demo-bucket1}} | 111122223333 | 
 | {{amzn-s3-demo-bucket2}} | 444455556666 | 
 
+------
+#### [ AWS CLI ]
+
 ```
 aws s3api copy-object --copy-source {{{{amzn-s3-demo-bucket1}}/object1}} \
                             --bucket {{{{amzn-s3-demo-bucket2}}}} --key {{object1copy}} \
                             --expected-source-bucket-owner {{111122223333}} --expected-bucket-owner {{444455556666}}
 ```
+
+------
+#### [ AWS SDK for Java 2.x ]
 
 ```java
 public void copyObjectExample() {
@@ -108,13 +122,21 @@ public void copyObjectExample() {
     }
 ```
 
+------
+
 **Example**  
 ***Example: Retrieve a bucket policy***  
 The following example retrieves the access policy for S3 bucket `{{amzn-s3-demo-bucket1}}`, using bucket owner condition to ensure that `{{amzn-s3-demo-bucket1}}` is owned by AWS account `111122223333`.  
 
+------
+#### [ AWS CLI ]
+
 ```
 aws s3api get-bucket-policy --bucket {{{{amzn-s3-demo-bucket1}}}} --expected-bucket-owner {{111122223333}}
 ```
+
+------
+#### [ AWS SDK for Java 2.x ]
 
 ```java
 public void getBucketPolicyExample() {
@@ -133,6 +155,8 @@ public void getBucketPolicyExample() {
     }
 }
 ```
+
+------
 
 ## Restrictions and limitations
 <a name="bucket-owner-condition-restrictions-limitations"></a>

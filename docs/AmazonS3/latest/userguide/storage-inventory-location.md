@@ -45,6 +45,9 @@ Whenever a `manifest.json` file is written, it is accompanied by a `manifest.che
 
 **Example Inventory manifest in a `manifest.json` file**  
 The following examples show an inventory manifest in a `manifest.json` file for CSV, ORC, and Parquet-formatted inventories.  
+
+------
+#### [ CSV ]
 The following is an example of a manifest in a `manifest.json` file for a CSV-formatted inventory.  
 
 ```json
@@ -64,6 +67,9 @@ The following is an example of a manifest in a `manifest.json` file for a CSV-fo
     ]
 }
 ```
+
+------
+#### [ ORC ]
 The following is an example of a manifest in a `manifest.json` file for an ORC-formatted inventory.  
 
 ```json
@@ -83,6 +89,9 @@ The following is an example of a manifest in a `manifest.json` file for an ORC-f
     ]
 }
 ```
+
+------
+#### [ Parquet ]
 The following is an example of a manifest in a `manifest.json` file for a Parquet-formatted inventory.  
 
 ```json
@@ -102,6 +111,8 @@ The following is an example of a manifest in a `manifest.json` file for a Parque
     ]
 }
 ```
+
+------
 The `symlink.txt` file is an Apache Hive-compatible manifest file that allows Hive to automatically discover inventory files and their associated data files. The Hive-compatible manifest works with the Hive-compatible services Athena and Amazon Redshift Spectrum. It also works with Hive-compatible applications, including [Presto](https://prestodb.io/), [Apache Hive](https://hive.apache.org/), [Apache Spark](https://databricks.com/spark/about/), and many others.  
 The `symlink.txt` Apache Hive-compatible manifest file does not currently work with AWS Glue.  
 Reading the `symlink.txt` file with [Apache Hive](https://hive.apache.org/) and [Apache Spark](https://databricks.com/spark/about/) is not supported for ORC and Parquet-formatted inventory files. 

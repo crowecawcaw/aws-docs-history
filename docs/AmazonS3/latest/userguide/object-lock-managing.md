@@ -160,7 +160,7 @@ The following example shows a bucket policy that uses the `s3:object-lock-remain
 **Note**  
 If your bucket is the destination bucket for a replication configuration, you can set up minimum and maximum allowable retention periods for object replicas that are created by using replication. To do so, you must allow the `s3:ReplicateObject` action in your bucket policy. For more information about replication permissions, see [Setting up permissions for live replication](setting-repl-config-perm-overview.md). 
 
-For variable retention, you can control event holds and durations with the following condition keys. Amazon S3 evaluates these keys against the values in a request. They don't apply to an event hold or duration that Amazon S3 applies from a bucket's default retention configuration. For more information, see [Set or modify a default variable retention period on an S3 bucket](object-lock-configure.md#object-lock-configure-set-variable-retention-bucket). To restrict bucket defaults, deny the `s3:PutBucketObjectLockConfiguration` action.
+For variable retention, you can control event holds and durations with the following condition keys. For `PutObjectRetention` requests, Amazon S3 evaluates these keys against the values that the request supplies, so they don't apply to an event hold or duration that Amazon S3 applies from a bucket's default retention configuration. For `PutObject`, `POST Object`, `CopyObject`, and `CreateMultipartUpload` requests to a bucket that has a `DefaultEventHold` in its default retention configuration, Amazon S3 applies the default only when the request doesn't include any Object Lock headers. In that case, Amazon S3 populates these condition keys with the default values. As a result, a bucket policy that uses these keys evaluates the default values when you create the object. If the request includes any Object Lock header, Amazon S3 doesn't apply the bucket default, and these keys contain only the values from the request. For more information, see [Set or modify a default variable retention period on an S3 bucket](object-lock-configure.md#object-lock-configure-set-variable-retention-bucket). To restrict bucket defaults, deny the `s3:PutBucketObjectLockConfiguration` action.
 + <a name="object-lock-managing-condition-event-hold"></a>`s3:object-lock-event-hold` – Restricts who can set or release event holds. Values: `ON`, `OFF`.
 + <a name="object-lock-managing-condition-event-hold-duration-days"></a>`s3:object-lock-event-hold-duration-days` – Lets you enforce a minimum or maximum event hold duration, in days.
 
@@ -210,6 +210,9 @@ The following example denies any request that sets an event hold on this bucket:
     ]
 }
 ```
+
+**Note**  
+On a bucket that has a `DefaultEventHold` in its default retention configuration, the preceding example also denies `PutObject`, `POST Object`, `CopyObject`, and `CreateMultipartUpload` requests that don't include any Object Lock headers, because those requests inherit the default event hold. To deny only requests that explicitly set an event hold, scope the `Action` to `s3:PutObjectRetention`.
 
 **Note**  
 A bucket policy that uses the `s3:object-lock-remaining-retention-days` condition key denies a `PutObjectRetention` request when the retention period that you specify exceeds your limit. While an event hold is active, Amazon S3 recalculates the retain-until-date on the service side. The date can move past a limit that the policy enforces at request time. If you don't want this behavior, also restrict the `s3:object-lock-event-hold` condition key to control who can enable event holds.

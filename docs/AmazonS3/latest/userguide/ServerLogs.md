@@ -25,6 +25,7 @@ The following table compares the two delivery options.
 | --- | --- | --- | 
 | Destinations | CloudWatch Logs log group, Amazon S3 (JSON or Parquet), or Amazon Data Firehose. The CloudWatch Logs log group delivery can be extended to mirror logs to S3 Tables in Iceberg format. | Amazon S3 bucket (space-delimited text) | 
 | Log format | Structured JSON (log group), JSON or Apache Parquet (Amazon S3), Apache Iceberg (S3 Tables) | Space-delimited text | 
+| Field selection | Yes (choose which optional fields to include) | No (all fields) | 
 | Querying | CloudWatch Logs Insights (log group), Amazon Athena or Spark (S3 Tables) | Amazon Athena | 
 | SQL analytics through S3 Tables | Yes (automatic Iceberg mirror) | No (requires ETL) | 
 | Cross-account aggregation | Yes (Amazon S3 and Firehose destinations support cross-account delivery) | No (same account only) | 

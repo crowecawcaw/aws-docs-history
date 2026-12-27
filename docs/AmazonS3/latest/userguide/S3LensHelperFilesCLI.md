@@ -227,7 +227,10 @@ The `tags.json` file contains the tags that you want to apply to your S3 Storage
 <a name="S3LensHelperFilesSampleConfigurationIAMPermissionsCLI"></a>
 
 **Example `permissions.json` – Specific dashboard name**  
-This example policy shows an S3 Storage Lens IAM `permissions.json` file with a specific dashboard name specified. Replace {{`value1`}}, `{{us-east-1}}`, `{{your-dashboard-name}}`, and `{{example-account-id}}` with your own values.    
+This example policy shows an S3 Storage Lens IAM `permissions.json` file with a specific dashboard name specified. Replace {{`value1`}}, `{{us-east-1}}`, `{{your-dashboard-name}}`, and `{{example-account-id}}` with your own values.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -252,8 +255,13 @@ This example policy shows an S3 Storage Lens IAM `permissions.json` file with a 
 }
 ```
 
+------
+
 **Example `permissions.json` – No specific dashboard name**  
-This example policy shows an S3 Storage Lens IAM `permissions.json` file without a specific dashboard name specified. Replace {{`value1`}}, `{{us-east-1}}`, and `{{example-account-id}}` with your own values.    
+This example policy shows an S3 Storage Lens IAM `permissions.json` file without a specific dashboard name specified. Replace {{`value1`}}, `{{us-east-1}}`, and `{{example-account-id}}` with your own values.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -277,3 +285,5 @@ This example policy shows an S3 Storage Lens IAM `permissions.json` file without
     ]
 }
 ```
+
+------

@@ -22,6 +22,9 @@ Save the lifecycle configuration policy to a JSON file. In this example, the fil
 
 **Example**  
 
+------
+#### [ JSON ]
+
 ```json
 {
     "Rules": [
@@ -48,7 +51,12 @@ Submit the JSON file as part of the `put-bucket-lifecycle-configuration` CLI com
 aws s3api put-bucket-lifecycle-configuration --region {{us-west-2}} --profile default --bucket {{amzn-s3-demo-bucket--usw2-az1--x-s3}} --lifecycle-configuration file:{{//lc-policy.json}} --checksum-algorithm {{crc32c}} 
 ```
 
+------
+
 **Example**  
+
+------
+#### [ XML ]
 
 ```XML
 <LifecycleConfiguration>
@@ -68,6 +76,8 @@ aws s3api put-bucket-lifecycle-configuration --region {{us-west-2}} --profile de
     </Rule>
 </LifecycleConfiguration>
 ```
+
+------
 
 ## Using the AWS SDKs
 <a name="directory-bucket-upload-sdks"></a>

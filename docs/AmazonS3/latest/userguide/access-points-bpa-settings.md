@@ -15,6 +15,9 @@ After you create an access point, you can't change its block public access setti
 ***Example: Create an access point with Custom Block Public Access Settings***  
 This example creates an access point named `example-ap` for bucket `{{amzn-s3-demo-bucket}}` in account `123456789012` with non-default Block Public Access settings. The example then retrieves the new access point's configuration to verify its Block Public Access settings.  
 
+------
+#### [ AWS CLI ]
+
 ```
 aws s3control create-access-point --name example-ap --account-id 123456789012 --bucket {{amzn-s3-demo-bucket}}--public-access-block-configuration BlockPublicAcls=false,IgnorePublicAcls=false,BlockPublicPolicy=true,RestrictPublicBuckets=true
 ```
@@ -35,3 +38,5 @@ aws s3control get-access-point --name example-ap --account-id 123456789012
     "CreationDate": "2019-11-27T00:00:00Z"
 }
 ```
+
+------

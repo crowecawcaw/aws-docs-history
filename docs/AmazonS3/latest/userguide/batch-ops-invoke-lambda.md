@@ -63,7 +63,10 @@ For more information, see [Handler interfaces](https://docs.aws.amazon.com/lambd
 The following are examples of the IAM permissions that are necessary to use a Lambda function with S3 Batch Operations. 
 
 **Example — S3 Batch Operations trust policy**  
-The following is an example of the trust policy that you can use for the Batch Operations IAM role. This IAM role is specified when you create the job and gives Batch Operations permission to assume the IAM role.    
+The following is an example of the trust policy that you can use for the Batch Operations IAM role. This IAM role is specified when you create the job and gives Batch Operations permission to assume the IAM role.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -81,8 +84,13 @@ The following is an example of the trust policy that you can use for the Batch O
 }
 ```
 
+------
+
 **Example — Lambda IAM policy**  
-The following is an example of an IAM policy that gives S3 Batch Operations permission to invoke the Lambda function and read the input manifest.    
+The following is an example of an IAM policy that gives S3 Batch Operations permission to invoke the Lambda function and read the input manifest.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -103,6 +111,8 @@ The following is an example of an IAM policy that gives S3 Batch Operations perm
     ]
 }
 ```
+
+------
 
 ### Example request and response
 <a name="batch-ops-invoke-lambda-custom-functions-request"></a>

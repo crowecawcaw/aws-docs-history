@@ -22,7 +22,10 @@ Permissions granted in an access point policy are effective only if the underlyi
 Add the same permissions contained in the access point policy to the underlying bucket's policy. The Example 1 access point policy example demonstrates how to modify the underlying bucket policy to allow the necessary access.
 
 **Example 1 – Access point policy grant**  
-The following access point policy grants IAM user `{{Jane}}` in account `{{123456789012}}` permissions to `GET` and `PUT` objects with the prefix `{{Jane/}}` through the access point {{`my-access-point`}} in account {{`123456789012`}}.    
+The following access point policy grants IAM user `{{Jane}}` in account `{{123456789012}}` permissions to `GET` and `PUT` objects with the prefix `{{Jane/}}` through the access point {{`my-access-point`}} in account {{`123456789012`}}.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -40,8 +43,13 @@ The following access point policy grants IAM user `{{Jane}}` in account `{{12345
 }
 ```
 
+------
+
 **Note**  
 For the access point policy to effectively grant access to {{`Jane`}}, the underlying bucket must also allow the same access to {{`Jane`}}. You can delegate access control from the bucket to the access point as described in [Delegating access control to access points](#access-points-delegating-control). Or, you can add the following policy to the underlying bucket to grant the necessary permissions to Jane. Note that the `Resource` entry differs between the access point and bucket policies.   
+
+------
+#### [ JSON ]
 
 ****  
 
@@ -60,8 +68,13 @@ For the access point policy to effectively grant access to {{`Jane`}}, the under
 }
 ```
 
+------
+
 **Example 2 – Access point policy with tag condition**  
-The following access point policy grants IAM user {{`Mateo`}} in account {{`123456789012`}} permissions to `GET` objects through the access point {{`my-access-point`}} in the account {{`123456789012`}} that have the tag key {{`data`}} set with a value of {{`finance`}}.    
+The following access point policy grants IAM user {{`Mateo`}} in account {{`123456789012`}} permissions to `GET` objects through the access point {{`my-access-point`}} in the account {{`123456789012`}} that have the tag key {{`data`}} set with a value of {{`finance`}}.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -84,8 +97,13 @@ The following access point policy grants IAM user {{`Mateo`}} in account {{`1234
 }
 ```
 
+------
+
 **Example 3 – Access point policy that allows bucket listing**  
-The following access point policy allows IAM user `Arnav` in the account {{`123456789012`}} permission to view the objects contained in the bucket underlying the access point {{`my-access-point`}} in the account {{`123456789012`}}.    
+The following access point policy allows IAM user `Arnav` in the account {{`123456789012`}} permission to view the objects contained in the bucket underlying the access point {{`my-access-point`}} in the account {{`123456789012`}}.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -103,8 +121,13 @@ The following access point policy allows IAM user `Arnav` in the account {{`1234
 }
 ```
 
+------
+
 **Example 4 – Service control policy**  
-The following service control policy requires all new access points to be created with a virtual private cloud (VPC) network origin. With this policy in place, users in your organization can't create new access points that are accessible from the internet.    
+The following service control policy requires all new access points to be created with a virtual private cloud (VPC) network origin. With this policy in place, users in your organization can't create new access points that are accessible from the internet.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -124,9 +147,14 @@ The following service control policy requires all new access points to be create
 }
 ```
 
+------
+
 **Example 5 – Bucket policy to limit S3 operations to VPC network origins**  
 The following bucket policy limits access to all S3 object operations for the bucket `{{amzn-s3-demo-bucket}}` to access points with a VPC network origin.  
-Before using a statement like the one shown in this example, make sure that you don't need to use features that aren't supported by access points, such as Cross-Region Replication.  
+Before using a statement like the one shown in this example, make sure that you don't need to use features that aren't supported by access points, such as Cross-Region Replication.
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -171,6 +199,8 @@ Before using a statement like the one shown in this example, make sure that you 
     ]
 }
 ```
+
+------
 
 ## Condition keys
 <a name="access-points-condition-keys"></a>
@@ -219,7 +249,10 @@ For more information about the permissions to S3 API operations by S3 resource t
 
 You can delegate access control for a bucket to the bucket's access points. The following example bucket policy allows full access to all access points that are owned by the bucket owner's account. Thus, all access to this bucket is controlled by the policies attached to its access points. We recommend configuring your buckets this way for all use cases that don't require direct access to the bucket.
 
-**Example 6 – Bucket policy that delegates access control to access points**    
+**Example 6 – Bucket policy that delegates access control to access points**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -238,6 +271,8 @@ You can delegate access control for a bucket to the bucket's access points. The 
 }
 ```
 
+------
+
 ## Granting permissions for cross-account access points
 <a name="access-points-cross-account"></a>
 
@@ -245,7 +280,10 @@ To create an access point to a bucket that's owned by another account, you must 
 
 Replace {{Bucket ARN}} with the ARN of the bucket.
 
-**Example 7 – Bucket policy delegating permissions to another AWS account**    
+**Example 7 – Bucket policy delegating permissions to another AWS account**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -263,4 +301,6 @@ Replace {{Bucket ARN}} with the ARN of the bucket.
     }]
 }
 ```
+
+------
 Cross-account access points are only available for access points attached to S3 buckets. You cannot attach an access point to a volume on an Amazon FSx file system owned by another AWS account.

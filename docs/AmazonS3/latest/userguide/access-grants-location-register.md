@@ -197,7 +197,10 @@ To use the following example commands, replace the `{{user input placeholders}}`
 
 **Example Create a resource policy**  
 Create a policy that allows S3 Access Grants to assume the IAM role. To do so, you can create a JSON file that contains the following statements. To add the resource policy to your account, see [Create and attach your first customer managed policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/tutorial_managed-policies.html).  
-*TestRolePolicy.json*    
+*TestRolePolicy.json*  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -213,6 +216,8 @@ Create a policy that allows S3 Access Grants to assume the IAM role. To do so, y
   ]
 }
 ```
+
+------
 
 **Example Create the role**  
 Run the following IAM command to create the role.  
@@ -256,7 +261,10 @@ Running the `create-role` command returns the policy:
 Create an IAM policy to attach Amazon S3 permissions to the IAM role. See the following example `iam-policy.json` file and replace the `{{user input placeholders}}` with your own information.   
 If you use server-side encryption with AWS Key Management Service (AWS KMS) keys to encrypt your data, the following example adds the necessary AWS KMS permissions for the IAM role in the policy. If you do not use this feature, you can remove these permissions from your IAM policy.   
 To make sure that the IAM role can only be used to access data in S3 if the credentials are vended out by S3 Access Grants, this example shows you how to add a `Condition` statement that specifies the S3 Access Grants instance (`s3:AccessGrantsInstance: {{InstanceArn}}`) in your IAM policy. When using following example policy, replace the `{{user input placeholders}}` with your own information.
-*iam-policy.json*    
+*iam-policy.json*  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -339,6 +347,8 @@ To make sure that the IAM role can only be used to access data in S3 if the cred
    ]
 }
 ```
+
+------
 
 **Example**  
 Run the following command:  

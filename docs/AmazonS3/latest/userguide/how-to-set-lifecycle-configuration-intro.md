@@ -168,6 +168,9 @@ Consider the following example S3 Lifecycle configuration.
 
 **Example**  
 
+------
+#### [ XML ]
+
 ```xml
 <LifecycleConfiguration>
     <Rule>
@@ -186,6 +189,11 @@ Consider the following example S3 Lifecycle configuration.
     </Rule>
 </LifecycleConfiguration>
 ```
+
+------
+
+------
+#### [ JSON ]
 
 ```json
 {
@@ -210,9 +218,14 @@ Consider the following example S3 Lifecycle configuration.
 }
 ```
 
+------
+
 **Example 2**  
 
 **Example**  
+
+------
+#### [ XML ]
 
 ```xml
 <LifecycleConfiguration xmlns="http://s3.amazonaws.com/doc/2006-03-01/">
@@ -238,6 +251,11 @@ Consider the following example S3 Lifecycle configuration.
     </Rule>
 </LifecycleConfiguration>
 ```
+
+------
+
+------
+#### [ JSON ]
 
 ```json
 {
@@ -267,6 +285,8 @@ Consider the following example S3 Lifecycle configuration.
     ]
 }
 ```
+
+------
 
 You can test the `put-bucket-lifecycle-configuration` as follows.
 

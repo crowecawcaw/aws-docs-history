@@ -208,7 +208,10 @@ When AWS services make calls to other AWS services on your behalf (service-to-se
 This policy denies access to S3 operations when HTTPS is not used (`aws:SecureTransport` is false), but only for non-AWS service principals. This ensures your conditional restrictions apply to all principals except AWS service principals.
 
 **Example**  
-The following example bucket policy *denies* `PutObject` requests by clients that have a TLS version earlier than 1.2, for example, 1.1 or 1.0. To use this example policy, replace the `{{user input placeholders}}` with your own information.    
+The following example bucket policy *denies* `PutObject` requests by clients that have a TLS version earlier than 1.2, for example, 1.1 or 1.0. To use this example policy, replace the `{{user input placeholders}}` with your own information.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -233,8 +236,13 @@ The following example bucket policy *denies* `PutObject` requests by clients tha
 }
 ```
 
+------
+
 **Example**  
-The following example bucket policy *allows* `PutObject` requests by clients that have a TLS version later than 1.1, for example, 1.2, 1.3, or later:    
+The following example bucket policy *allows* `PutObject` requests by clients that have a TLS version later than 1.1, for example, 1.2, 1.3, or later:  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -258,6 +266,8 @@ The following example bucket policy *allows* `PutObject` requests by clients tha
     ]
 }
 ```
+
+------
 
 ### Example 7: Excluding certain principals from a `Deny` statement
 <a name="example-exclude-principal-from-deny-statement"></a>

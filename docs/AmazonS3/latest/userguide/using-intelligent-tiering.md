@@ -109,6 +109,9 @@ The following example puts an S3 Intelligent-Tiering configuration to the specif
 
 **Example [`put-bucket-intelligent-tiering-configuration`](https://docs.aws.amazon.com/cli/latest/reference/s3api/put-bucket-intelligent-tiering-configuration.html)**  
 
+------
+#### [ JSON ]
+
 ```json
 {
   "Id": "string",
@@ -140,6 +143,9 @@ The following example puts an S3 Intelligent-Tiering configuration to the specif
 }
 ```
 
+------
+#### [ XML ]
+
 ```xml
 PUT /?intelligent-tiering&id=Id HTTP/1.1
 Host: Bucket.s3.amazonaws.com
@@ -169,6 +175,8 @@ Host: Bucket.s3.amazonaws.com
    ...
 </IntelligentTieringConfiguration>
 ```
+
+------
 
 ### Using the PUT API operation
 <a name="enable-auto-archiving-int-tiering-api"></a>

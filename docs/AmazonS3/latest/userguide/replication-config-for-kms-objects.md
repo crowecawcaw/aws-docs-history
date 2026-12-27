@@ -205,7 +205,10 @@ The following example IAM policies show statements for using SSE-S3 and SSE-KMS 
 The following example policy shows statements for using SSE-KMS with separate destination buckets. 
 
 **Example – Replicating objects created with SSE-S3 and SSE-KMS**  
-The following is a complete IAM policy that grants the necessary permissions to replicate unencrypted objects, objects created with SSE-S3, and objects created with SSE-KMS.    
+The following is a complete IAM policy that grants the necessary permissions to replicate unencrypted objects, objects created with SSE-S3, and objects created with SSE-KMS.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -278,8 +281,13 @@ The following is a complete IAM policy that grants the necessary permissions to 
 }
 ```
 
+------
+
 **Example – Replicating objects with S3 Bucket Keys**  
-The following is a complete IAM policy that grants the necessary permissions to replicate objects with S3 Bucket Keys.    
+The following is a complete IAM policy that grants the necessary permissions to replicate objects with S3 Bucket Keys.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -351,6 +359,8 @@ The following is a complete IAM policy that grants the necessary permissions to 
    ]
 }
 ```
+
+------
 
 ### Granting additional permissions for cross-account scenarios
 <a name="replication-kms-cross-acct-scenario"></a>
