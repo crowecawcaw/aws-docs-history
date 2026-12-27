@@ -6,10 +6,21 @@ This page lists the current and previous versions of AWS Elastic Beanstalk's Go 
 
 See the [Supported platforms](platforms-supported.md) page for information on the latest version of each platform supported by Elastic Beanstalk. Detailed release notes are available for recent releases at [AWS Elastic Beanstalk Release Notes](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/). 
 
-## December 17, 2026 – present
+## December 21, 2026 – present
+<a name="platform-history-2026-12-21"></a>
+
+The following Elastic Beanstalk platform versions for Go have been current since December 21, 2026:
+
+
+
+|  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  AWS X-Ray  |  Proxy Server  | 
+| --- | --- | --- | --- | --- | 
+|  ** Go 1 AL2023 version 4.11.9** <br /> * 64bit Amazon Linux 2023 v4.11.9 running Go 1 *  | 2023.12.20261219 | Go 1.26.12 | 3.7.2 | nginx 1.30.8 | 
+
+## December 17, 2026 – December 21, 2026
 <a name="platform-history-2026-12-17"></a>
 
-The following Elastic Beanstalk platform versions for Go have been current since December 17, 2026:
+The following Elastic Beanstalk platform versions for Go were current between December 17, 2026 and December 21, 2026:
 
 
 

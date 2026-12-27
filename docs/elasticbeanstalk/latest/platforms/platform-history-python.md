@@ -6,10 +6,25 @@ This page lists the current and previous versions of AWS Elastic Beanstalk's Pyt
 
 See the [Supported platforms](platforms-supported.md) page for information on the latest version of each platform supported by Elastic Beanstalk. Detailed release notes are available for recent releases at [AWS Elastic Beanstalk Release Notes](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/). 
 
-## December 17, 2026 – present
+## December 21, 2026 – present
+<a name="platform-history-2026-12-21"></a>
+
+The following Elastic Beanstalk platform versions for Python have been current since December 21, 2026:
+
+
+
+|  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  Package Manager  |  AWS X-Ray  |  Proxy Server  | 
+| --- | --- | --- | --- | --- | --- | 
+|  ** Python 3.15 AL2023 version 4.16.0** <br /> * 64bit Amazon Linux 2023 v4.16.0 running Python 3.15 *  | 2023.12.20261219 | Python 3.15.3 | pip 26.3.1, pipenv 2026.14.3, uv 0.14.0 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Python 3.14 AL2023 version 4.16.0** <br /> * 64bit Amazon Linux 2023 v4.16.0 running Python 3.14 *  | 2023.12.20261219 | Python 3.14.11 | pip 26.3.1, pipenv 2026.14.3, uv 0.14.0 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Python 3.13 AL2023 version 4.16.0** <br /> * 64bit Amazon Linux 2023 v4.16.0 running Python 3.13 *  | 2023.12.20261219 | Python 3.13.18 | pip 26.3.1, pipenv 2026.14.3, uv 0.14.0 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Python 3.12 AL2023 version 4.16.0** <br /> * 64bit Amazon Linux 2023 v4.16.0 running Python 3.12 *  | 2023.12.20261219 | Python 3.12.16 | pip 26.3.1, pipenv 2026.14.3, uv 0.14.0 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** Python 3.11 AL2023 version 4.16.0** <br /> * 64bit Amazon Linux 2023 v4.16.0 running Python 3.11 *  | 2023.12.20261219 | Python 3.11.18 | pip 26.3.1, pipenv 2026.14.3, uv 0.14.0 | 3.7.2 | nginx 1.30.8 (default), Apache 2.4.72 | 
+
+## December 17, 2026 – December 21, 2026
 <a name="platform-history-2026-12-17"></a>
 
-The following Elastic Beanstalk platform versions for Python have been current since December 17, 2026:
+The following Elastic Beanstalk platform versions for Python were current between December 17, 2026 and December 21, 2026:
 
 
 

@@ -6,10 +6,23 @@ This page lists the current and previous versions of AWS Elastic Beanstalk's Nod
 
 See the [Supported platforms](platforms-supported.md) page for information on the latest version of each platform supported by Elastic Beanstalk. Detailed release notes are available for recent releases at [AWS Elastic Beanstalk Release Notes](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/). 
 
-## December 17, 2026 – present
+## December 21, 2026 – present
+<a name="platform-history-2026-12-21"></a>
+
+The following Elastic Beanstalk platform versions for Node.js have been current since December 21, 2026:
+
+
+
+|  Platform Version and *Solution Stack Name*   |  AMI  |  Node.js versions (npm versions)  |  Proxy Server  |  Git  |  AWS X-Ray  | 
+| --- | --- | --- | --- | --- | --- | 
+|  ** Node.js 26 AL2023 version 6.12.9** <br /> * 64bit Amazon Linux 2023 v6.12.9 running Node.js 26 *  | 2023.12.20261219 | 26.15.1 (11.21.3)<br /> Default version: v26.15.1 | nginx 1.30.8 (default), Apache 2.4.72 | 2.50.1 | 3.7.2 | 
+|  ** Node.js 24 AL2023 version 6.12.9** <br /> * 64bit Amazon Linux 2023 v6.12.9 running Node.js 24 *  | 2023.12.20261219 | 24.24.0 (11.21.3)<br /> Default version: v24.24.0 | nginx 1.30.8 (default), Apache 2.4.72 | 2.50.1 | 3.7.2 | 
+|  ** Node.js 22 AL2023 version 6.12.9** <br /> * 64bit Amazon Linux 2023 v6.12.9 running Node.js 22 *  | 2023.12.20261219 | 22.24.0 (10.9.9)<br /> Default version: v22.24.0 | nginx 1.30.8 (default), Apache 2.4.72 | 2.50.1 | 3.7.2 | 
+
+## December 17, 2026 – December 21, 2026
 <a name="platform-history-2026-12-17"></a>
 
-The following Elastic Beanstalk platform versions for Node.js have been current since December 17, 2026:
+The following Elastic Beanstalk platform versions for Node.js were current between December 17, 2026 and December 21, 2026:
 
 
 

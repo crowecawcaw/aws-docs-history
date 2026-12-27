@@ -6,10 +6,25 @@ This page lists the current and previous versions of AWS Elastic Beanstalk's PHP
 
 See the [Supported platforms](platforms-supported.md) page for information on the latest version of each platform supported by Elastic Beanstalk. Detailed release notes are available for recent releases at [AWS Elastic Beanstalk Release Notes](https://docs.aws.amazon.com/elasticbeanstalk/latest/relnotes/). 
 
-## December 17, 2026 – present
+## December 21, 2026 – present
+<a name="platform-history-2026-12-21"></a>
+
+The following Elastic Beanstalk platform versions for PHP have been current since December 21, 2026:
+
+
+
+|  Platform Version and *Solution Stack Name*   |  AMI  |  Language  |  Package Manager  |  Proxy Server  | 
+| --- | --- | --- | --- | --- | 
+|  ** PHP 8.6 AL2023 version 4.15.3** <br /> * 64bit Amazon Linux 2023 v4.15.3 running PHP 8.6 *  | 2023.12.20261219 | PHP 8.6.1 | Composer 2.11.4, PIE 1.6.4 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** PHP 8.5 AL2023 version 4.15.3** <br /> * 64bit Amazon Linux 2023 v4.15.3 running PHP 8.5 *  | 2023.12.20261219 | PHP 8.5.14 | Composer 2.11.4, PIE 1.6.4 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** PHP 8.4 AL2023 version 4.15.3** <br /> * 64bit Amazon Linux 2023 v4.15.3 running PHP 8.4 *  | 2023.12.20261219 | PHP 8.4.29 | Composer 2.11.4, PIE 1.6.4 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** PHP 8.3 AL2023 version 4.15.3** <br /> * 64bit Amazon Linux 2023 v4.15.3 running PHP 8.3 *  | 2023.12.20261219 | PHP 8.3.38 | Composer 2.11.4, PIE 1.6.4 | nginx 1.30.8 (default), Apache 2.4.72 | 
+|  ** PHP 8.2 AL2023 version 4.15.3** <br /> * 64bit Amazon Linux 2023 v4.15.3 running PHP 8.2 *  | 2023.12.20261219 | PHP 8.2.37 | Composer 2.11.4, PIE 1.6.4 | nginx 1.30.8 (default), Apache 2.4.72 | 
+
+## December 17, 2026 – December 21, 2026
 <a name="platform-history-2026-12-17"></a>
 
-The following Elastic Beanstalk platform versions for PHP have been current since December 17, 2026:
+The following Elastic Beanstalk platform versions for PHP were current between December 17, 2026 and December 21, 2026:
 
 
 
