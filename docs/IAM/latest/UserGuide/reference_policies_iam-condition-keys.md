@@ -53,7 +53,10 @@ Works with [string operators](reference_policies_elements_condition_operators.md
 Specifies the AWS service to which this role is attached.  
 This condition key is supported by the [`CreateServiceLinkedRole`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateServiceLinkedRole.html) API operation.  
 For information about which services support using service-linked roles, see [AWS services that work with IAM](reference_aws-services-that-work-with-iam.md) and look for the services that have **Yes **in the **Service-Linked Role** column. Choose a **Yes** with a link to view the service-linked role documentation for that service.
-In this example, you allow an entity to create a service-linked role using the [`CreateServiceLinkedRole`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateServiceLinkedRole.html) API operation if the service name is *access-analyzer.amazonaws.com.*    
+In this example, you allow an entity to create a service-linked role using the [`CreateServiceLinkedRole`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateServiceLinkedRole.html) API operation if the service name is *access-analyzer.amazonaws.com.*  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -72,11 +75,16 @@ In this example, you allow an entity to create a service-linked role using the [
  }
 ```
 
+------
+
 **iam:FIDO-certification**  
 Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String).  
 Checks the MFA device FIDO certification level at the time of registration of a FIDO security key. The device certification is retrieved from the [FIDO Alliance Metadata Service (MDS)](https://fidoalliance.org/metadata/). If the certification status or level of your FIDO security key changes, it will not be updated unless the device is unregistered and registered again to fetch the updated certification information.  
 Possible values of L1, L1plus, L2, L2plus, L3, L3plus  
-In this example, you register a security key and retrieve the FIDO Level 1 plus certification for your device.    
+In this example, you register a security key and retrieve the FIDO Level 1 plus certification for your device.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -108,11 +116,16 @@ In this example, you register a security key and retrieve the FIDO Level 1 plus 
  }
 ```
 
+------
+
 **iam:FIDO-FIPS-140-2-certification**  
 Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String).  
 Checks the MFA device FIPS-140-2 validation certification level at the time of registration of a FIDO security key. The device certification is retrieved from the [FIDO Alliance Metadata Service (MDS)](https://fidoalliance.org/metadata/). If the certification status or level of your FIDO security key changes, it will not be updated unless the device is unregistered and registered again to fetch the updated certification information.  
 Possible values of L1, L2, L3, L4  
-In this example, you register a security key and retrieve the FIPS-140-2 Level 2 certification for your device.    
+In this example, you register a security key and retrieve the FIPS-140-2 Level 2 certification for your device.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -144,11 +157,16 @@ In this example, you register a security key and retrieve the FIPS-140-2 Level 2
  }
 ```
 
+------
+
 **iam:FIDO-FIPS-140-3-certification**  
 Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String).  
 Checks the MFA device FIPS-140-3 validation certification level at the time of registration of a FIDO security key. The device certification is retrieved from the [FIDO Alliance Metadata Service (MDS)](https://fidoalliance.org/metadata/). If the certification status or level of your FIDO security key changes, it will not be updated unless the device is unregistered and registered again to fetch the updated certification information.  
 Possible values of L1, L2, L3, L4  
-In this example, you register a security key and retrieve the FIPS-140-3 Level 3 certification for your device.    
+In this example, you register a security key and retrieve the FIPS-140-3 Level 3 certification for your device.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -180,6 +198,8 @@ In this example, you register a security key and retrieve the FIPS-140-3 Level 3
  }
 ```
 
+------
+
 **iam:OrganizationsPolicyId**  
 Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String).  
 Checks that the policy with the specified AWS Organizations ID matches the policy used in the request. To view an example IAM policy that uses this condition key, see [IAM: View service last accessed information for an AWS Organizations policy](reference_policies_examples_iam_service-accessed-data-orgs.md).
@@ -210,7 +230,10 @@ Specifies the ARN of the role template used to create or manage a role. When an 
 Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String).  
 Checks the current state of MFA device enablement.  
 Possible values of `Create` or `Activate`.  
-In this example, you register a security key and retrieve the FIPS-140-3 Level 1 certification for your device.    
+In this example, you register a security key and retrieve the FIPS-140-3 Level 1 certification for your device.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -241,6 +264,8 @@ In this example, you register a security key and retrieve the FIPS-140-3 Level 1
                   
  }
 ```
+
+------
 
 **iam:RequestSigninSessionDuration**  
 Works with [numeric operators](reference_policies_elements_condition_operators.md#Conditions_Numeric).  
@@ -277,7 +302,10 @@ Works with [string operators](reference_policies_elements_condition_operators.md
 Checks that the tag attached to the identity resource (user or role) matches the specified key name and value.  
 IAM and AWS STS support both the `iam:ResourceTag` IAM condition key and the `aws:ResourceTag` global condition key.
 You can add custom attributes to IAM resources in the form of a key-value pair. For more information about tags for IAM resources, see [Tags for AWS Identity and Access Management resources](id_tags.md). You can use `ResourceTag` to [control access](access_tags.md#access_tags_control-resources) to AWS resources, including IAM resources. However, because IAM does not support tags for groups, you cannot use tags to control access to groups.  
-This example shows how you might create an identity-based policy that allows deleting users with the **status=terminated** tag. To use this policy, replace the {{italicized placeholder text}} in the example policy with your own information. Then, follow the directions in [create a policy](access_policies_create.md) or [edit a policy](access_policies_manage-edit.md).    
+This example shows how you might create an identity-based policy that allows deleting users with the **status=terminated** tag. To use this policy, replace the {{italicized placeholder text}} in the example policy with your own information. Then, follow the directions in [create a policy](access_policies_create.md) or [edit a policy](access_policies_manage-edit.md).  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -292,12 +320,17 @@ This example shows how you might create an identity-based policy that allows del
 }
 ```
 
+------
+
 **iam:ServiceSpecificCredentialAgeDays**  
 Works with [numeric operators](reference_policies_elements_condition_operators.md#Conditions_Numeric).  
 This condition key limits the creation of service-specific credentials based on their expiration settings. It allows you to control the maximum age, in days, of service-specific credentials that can be created.  
 The valid range for days is 1 to 36600 (minimum 1 day, maximum 36600 days).  
 This condition key is supported by the [`CreateServiceSpecificCredential`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateServiceSpecificCredential.html) API operation.  
-In this example, you allow a user to create service-specific credentials for the Amazon Bedrock service only if they expire within 90 days.    
+In this example, you allow a user to create service-specific credentials for the Amazon Bedrock service only if they expire within 90 days.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -321,6 +354,8 @@ In this example, you allow a user to create service-specific credentials for the
 }
 ```
 
+------
+
 **iam:ServiceSpecificCredentialServiceName**  
 Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String).  
 Specifies which AWS services can be used when managing service-specific credentials. This condition key allows you to restrict which AWS services are permitted when managing service-specific credentials.  
@@ -333,7 +368,10 @@ The following services are supported for service-specific credentials with their
 + `bedrock.amazonaws.com`
 + `cassandra.amazonaws.com`
 + `codecommit.amazonaws.com`
-In this example, you allow a user to create service-specific credentials using the [`CreateServiceSpecificCredential`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateServiceSpecificCredential.html) API operation only for the Amazon Bedrock service.    
+In this example, you allow a user to create service-specific credentials using the [`CreateServiceSpecificCredential`](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateServiceSpecificCredential.html) API operation only for the Amazon Bedrock service.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -353,6 +391,8 @@ In this example, you allow a user to create service-specific credentials using t
     ]
 }
 ```
+
+------
 
 **iam:DelegationDuration**  
 Works with [numeric operators](reference_policies_elements_condition_operators.md#Conditions_Numeric).  
@@ -685,7 +725,7 @@ GitHub Actions workflows and Google are some examples of IdPs that use the defau
 | AWS STS condition key | IdP JWT claim | Available in session | 
 | --- | --- | --- | 
 | amr | amr | Yes | 
-| aud | azp<br />If no value is set for `azp`, the `aud` condition key maps to the `aud` claim. | Yes | 
+| aud | azp<br />If no value is set for `azp`, the `aud` condition key maps to the `aud` claim.<br />If `azp` is set, AWS STS matches it against the registered client IDs. | Yes | 
 | email | email | No | 
 | oaud | aud | No | 
 | sub | sub | Yes | 
@@ -700,17 +740,36 @@ Authentication Methods Reference includes login information about the user. The 
 + If the user is authenticated, the key contains the value `authenticated` and the name of the login provider used in the call (`accounts.google.com`).
 
 **aud**  
-Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String).  
+Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String). The key is single-valued. If the `aud` claim in the token contains more than one value, the token must also contain an `azp` claim. In that case, the `aud` condition key contains the `azp` value. Don't use the `ForAllValues` or `ForAnyValue` condition set operators with this key. For more information, see [Single-valued vs. multivalued context keys](reference_policies_condition-single-vs-multi-valued-context-keys.md).  
 **Examples**:   
 + `accounts.google.com:aud`
 + `token.actions.githubusercontent.com:aud`
-Use the `aud` condition key to verify that the audience matches the one you specify in the policy. You can use the aud key with the sub key for the same identity provider.  
-This condition key is set from the following token fields:  
+Use the `aud` condition key to verify that the audience matches the one you specify in the policy. You can use the `aud` condition key with the `sub` condition key for the same identity provider.  
+For identity providers that use the default mapping, the following table shows which claim AWS STS matches against the client IDs that you registered for the IAM OIDC identity provider, and which claim each condition key contains.  
+
+
+<table>
+<thead>
+  <tr><th>ID token</th><th>Claim matched against client IDs</th><th><code>aud</code> condition key</th><th><code>oaud</code> condition key</th></tr>
+</thead>
+<tbody>
+  <tr><td>No <code>azp</code> claim (single <code>aud</code> value)</td><td><code>aud</code></td><td><code>aud</code></td><td><code>aud</code></td></tr>
+  <tr><td><code>azp</code> claim present</td><td><code>azp</code></td><td><code>azp</code></td><td><code>aud</code> (first value if multi-valued)</td></tr>
+  <tr><td>No <code>azp</code> claim (more than one <code>aud</code> value)</td><td>None. The request fails with <code>InvalidIdentityToken</code>.</td><td>Not applicable</td><td>Not applicable</td></tr>
+</tbody>
+</table>
+
+A token with more than one `aud` value must contain an `azp` claim. Otherwise, the request fails with `InvalidIdentityToken`. If the `azp` claim doesn't match a registered client ID, the request fails with `InvalidIdentityToken`, even if the `aud` claim matches. To accept the token, add the `azp` value as a client ID. For more information, see [Creating and managing an OIDC provider (console)](id_roles_providers_create_oidc.md#manage-oidc-provider-console).  
+If tokens from your identity provider can contain an `azp` claim, review the `aud` conditions in your role trust policies. To verify the token audience in that case, see the guidance for the [`oaud`](#condition-keys-wif-oaud) condition key.
+For Google, the `aud` condition key is set from the following token fields:  
 + `aud` for OAuth 2.0 Google client IDs of your application, when the `azp` field is not set. When the `azp` field is set, the `aud` field matches the `accounts.google.com:oaud` condition key.
 + `azp` when the `azp` field is set. This can happen for hybrid apps where a web application and Android app have a different OAuth 2.0 Google client ID but share the same Google APIs project. 
 When you write a policy using the `accounts.google.com:aud` condition key, you must know whether the app is a hybrid app that sets the `azp` field.   
 `azp` Field Not Set  
-The following example policy works for non-hybrid apps that do not set the `azp` field. In this case the Google ID Token `aud` field value matches both the `accounts.google.com:aud` and the `accounts.google.com:oaud` condition key values.    
+The following example policy works for non-hybrid apps that do not set the `azp` field. In this case the Google ID Token `aud` field value matches both the `accounts.google.com:aud` and the `accounts.google.com:oaud` condition key values.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -732,8 +791,13 @@ The following example policy works for non-hybrid apps that do not set the `azp`
     ]
 }
 ```
+
+------
 `azp` Field Set  
-The following example policy works for hybrid apps that do set the `azp` field. In this case, the Google ID Token `aud` field value matches only the `accounts.google.com:oaud` condition key value. The `azp` field value matches the `accounts.google.com:aud` condition key value.    
+The following example policy works for hybrid apps that do set the `azp` field. In this case, the Google ID Token `aud` field value matches only the `accounts.google.com:oaud` condition key value. The `azp` field value matches the `accounts.google.com:aud` condition key value.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -756,15 +820,18 @@ The following example policy works for hybrid apps that do set the `azp` field. 
 }
 ```
 
+------
+
 **email**  
 Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String).  
 **Example**: `accounts.google.com:email`  
 This condition key validates the user's email address. The value of this claim might not be unique to this account and could change over time, therefore you should not use this value as the primary identifier to verify your user record.
 
 **oaud**  
-Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String).  
+Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String). The key is single-valued. For more information, see [Single-valued vs. multivalued context keys](reference_policies_condition-single-vs-multi-valued-context-keys.md).  
 **Example**: `accounts.google.com:oaud`  
-This key specifies the other audience (`aud`) that this ID token is intended for. It must be one of the OAuth 2.0 client IDs of your application.
+This key always contains the `aud` (audience) claim of the ID token. If the `aud` claim has more than one value, `oaud` contains only the first value. The OIDC specification doesn't guarantee the order of `aud` values. When the token contains an `azp` claim, AWS STS doesn't check this value against your registered client IDs.  
+<a name="condition-keys-wif-oaud"></a>When the token contains an `azp` claim, the client ID that you registered for the IAM OIDC identity provider is the `azp` value. The `aud` claim can contain a different value, such as an API or resource identifier. To make sure that the token was issued for your application, add a condition that matches the `oaud` condition key (for example, `accounts.google.com:oaud`) to the value that your identity provider issues in the `aud` claim, along with a condition on the `sub` condition key. Use `oaud` conditions only when the `aud` claim contains a single value.
 
 **sub**  
 Works with [string operators](reference_policies_elements_condition_operators.md#Conditions_String).  
@@ -772,7 +839,10 @@ Works with [string operators](reference_policies_elements_condition_operators.md
 + `accounts.google.com:sub`
 + token.actions.githubusercontent.com:sub
 Use these keys to verify that the subject matches the one that you specify in the policy. You can use the `sub` key with the `aud` key for the same identity provider.  
-In the following role trust policy, the `sub` condition key limits the role to the GitHub branch named `demo`.    
+In the following role trust policy, the `sub` condition key limits the role to the GitHub branch named `demo`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -795,6 +865,8 @@ In the following role trust policy, the `sub` condition key limits the role to t
   ]
 }
 ```
+
+------
 
 ------
 #### [ AWS STS ]
@@ -1764,7 +1836,7 @@ The resource scope of a workload identity template action, either `ACCOUNT` or `
 **sts:RequestContextProviders**  
 Works with [ARN operators](reference_policies_elements_condition_operators.md#Conditions_ARN).  
 Use this key to identify the context provider whose context AWS STS is evaluating for attachment to a role session.  
-**Availability** – This key is present when an `AssumeRole` request supplies a context assertion through the `ProvidedContexts` parameter. It is also present for `AssumeRoleWithSAML` and `AssumeRoleWithWebIdentity` requests when the IAM identity provider has TIP configured. This key is multivalued. On an `AssumeRole` request, it contains the context provider ARN of each assertion in the `ProvidedContexts` parameter, for example `arn:aws:iam::aws:contextProvider/IdentityCenter`.  
+**Availability** – This key is present when an `AssumeRole` request supplies a context assertion through the `ProvidedContexts` parameter. It is also present for `AssumeRoleWithSAML` and `AssumeRoleWithWebIdentity` requests when the IAM identity provider has TIP configured. This key is multivalued. On an `AssumeRole` request, it contains the context provider ARN of each assertion in the `ProvidedContexts` parameter that names one, for example `arn:aws:iam::aws:contextProvider/IdentityCenter`.  
 For federation requests, AWS STS uses these AWS-owned context-provider ARN formats:  
 
 ```
@@ -1883,7 +1955,10 @@ Use this key to compare the session name that a principal specifies when assumin
 For [AssumeRoleWithWebIdentity](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html) requests, the session name can also come from the identity provider. When the identity token includes the `https://aws.amazon.com/role_session_name` claim, the claim value names the session. When the token omits the claim, the `RoleSessionName` request parameter names it. If the request supplies both, the values must be identical, including letter case. This key compares the policy value against the resulting session name.  
 You can use this key in a role trust policy to require that your users provide a specific session name when they assume a role. For example, you can require that IAM users specify their own user name as their session name. After the IAM user assumes the role, activity appears in [AWS CloudTrail logs](cloudtrail-integration.md#cloudtrail-integration_signin-tempcreds) with the session name that matches their user name. This makes it easier for administrators to differentiate between role sessions when a role is used by different principals.  
 The following role trust policy requires that IAM users in account `111122223333` provide their IAM user name as the session name when they assume the role. This requirement is enforced using the `aws:username` [condition variable](reference_policies_variables.md) in the condition key. This policy allows IAM users to assume the role to which the policy is attached. This policy does not allow anyone using temporary credentials to assume the role because the `username` variable is present for only IAM users.  
-You can use any single-valued condition key as a [variable](reference_policies_variables.md). You can't use a multivalued condition key as a variable.  
+You can use any single-valued condition key as a [variable](reference_policies_variables.md). You can't use a multivalued condition key as a variable.
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -1902,6 +1977,8 @@ You can use any single-valued condition key as a [variable](reference_policies_v
     ]
 }
 ```
+
+------
 When an administrator views the AWS CloudTrail log for an action, they can compare the session name to the user names in their account. In the following example, the user named `matjac` performed the operation using the role named `MateoRole`. The administrator can then contact Mateo Jackson, who has the user named `matjac`.  
 
 ```json
@@ -1920,7 +1997,10 @@ You can use this key in a role trust policy to require that your users set a spe
 After the user assumes the role, activity appears in [AWS CloudTrail logs](cloudtrail-integration.md#cloudtrail-integration_signin-tempcreds) with the source identity value that was set. This makes it easier for administrators to determine who or what performed actions with a role in AWS. You must grant permissions for the `sts:SetSourceIdentity` action to allow an identity to set a source identity.   
 Unlike [`sts:RoleSessionName`](#ck_rolesessionname), after the source identity is set, the value cannot be changed. It is present in the request context for all actions taken with the role by the source identity. The value persists into subsequent role sessions when you use the session credentials to assume another role. Assuming one role from another is called [role chaining](id_roles.md#iam-term-role-chaining).   
 You can use the [`aws:SourceIdentity`](reference_policies_condition-keys.md#condition-keys-sourceidentity) global condition key to further control access to AWS resources based on the value of source identity in subsequent requests.   
-The following role trust policy allows the IAM user `AdminUser` to assume a role in account `111122223333`. It also grants permission to the `AdminUser` to set a source identity, as long as the source identity set is `DiegoRamirez`.    
+The following role trust policy allows the IAM user `AdminUser` to assume a role in account `111122223333`. It also grants permission to the `AdminUser` to set a source identity, as long as the source identity set is `DiegoRamirez`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -1942,6 +2022,8 @@ The following role trust policy allows the IAM user `AdminUser` to assume a role
     ]
 }
 ```
+
+------
 To learn more about using source identity information, see [Monitor and control actions taken with assumed roles](id_credentials_temp_control-access_monitor.md).
 
 **sts:TaskPolicyArn**  

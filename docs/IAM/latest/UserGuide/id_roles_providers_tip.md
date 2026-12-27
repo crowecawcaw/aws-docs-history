@@ -63,6 +63,8 @@ TIP sessions include context keys that identify an origin account. For IAM feder
 **Important**  
 For IAM federation, `aws:OriginIdentity/IdentityProviderAccount` identifies the origin account, and `aws:OriginIdentity/IdentityProviderOrgID` identifies the origin organization when that value is present. AWS STS uses these AWS-derived values to determine where TIP context can propagate.
 
+For IAM Identity Center, the TIP propagation boundary applies to context that carries `aws:OriginIdentity/Subject`. The TIP propagation boundary does not apply to IAM Identity Center context that identifies the user only by `identitystore:UserId`. AWS STS can carry that context into a role session outside the account and organization boundary that the following table shows.
+
 The origin account and the account that owns the target role determine whether AWS STS carries TIP context. The following table shows the behavior.
 
 
@@ -84,7 +86,7 @@ Some supported AWS services perform work for a user or workload after the initia
 
 When the AWS service later uses that context assertion to assume a role, AWS STS sets `aws:BackgroundJobResource` to the bound job resource while it authorizes the `AssumeRole` request. You can use the key in the role trust policy to limit which jobs can obtain role credentials with TIP context.
 
-`aws:BackgroundJobResource` is a single-valued String key. It is present only when the context assertion is bound to a background job and AWS STS attaches the assertion's TIP context within the [TIP propagation boundary](#id_roles_providers_tip_propagation). AWS STS does not add the key to the resulting role session, so requests made with the resulting credentials do not contain it. When the AWS service renews the context assertion, the job binding stays the same.
+`aws:BackgroundJobResource` is a single-valued String key. It is present only when the context assertion is bound to a background job. For TIP context from IAM federation or IAM Roles Anywhere, and for IAM Identity Center context that carries `aws:OriginIdentity/Subject`, the key is present only when AWS STS attaches the assertion's TIP context within the [TIP propagation boundary](#id_roles_providers_tip_propagation). For IAM Identity Center context that identifies the user only by `identitystore:UserId`, the key remains present outside the boundary. AWS STS does not add the key to the resulting role session, so requests made with the resulting credentials do not contain it. When the AWS service renews the context assertion, the job binding stays the same.
 
 The following role trust policy statement denies `sts:AssumeRole` when the context assertion is bound to a job outside an approved path. `ArnNotLike` also matches a request without `aws:BackgroundJobResource`, so the statement also denies role assumptions that have no background-job binding. Add the statement to the trust policy of the role that the AWS service assumes:
 
@@ -104,7 +106,7 @@ The following role trust policy statement denies `sts:AssumeRole` when the conte
 
 Replace the service, account, resource type, and path with the format that the integrated AWS service uses. If the service uses an identifier rather than an ARN, use a string condition operator, such as `StringNotLike`.
 
-When the role is outside the [TIP propagation boundary](#id_roles_providers_tip_propagation), AWS STS drops the TIP context and `aws:BackgroundJobResource` is absent. This statement then also denies role assumptions for approved jobs, which would otherwise succeed without TIP context. To allow those role assumptions, add the `Null` condition described in the next paragraph.
+For TIP context from IAM federation or IAM Roles Anywhere, and for IAM Identity Center context that carries `aws:OriginIdentity/Subject`, when the role is outside the [TIP propagation boundary](#id_roles_providers_tip_propagation), AWS STS drops the TIP context and `aws:BackgroundJobResource` is absent. This statement then also denies role assumptions for approved jobs, which would otherwise succeed without TIP context. To allow those role assumptions, add the `Null` condition described in the next paragraph. For IAM Identity Center context that identifies the user only by `identitystore:UserId`, the key remains present outside the boundary, so the statement evaluates the bound job as it does within the boundary.
 
 To deny only role assumptions that are bound to an unapproved job, add a `Null` condition set to `false` for `aws:BackgroundJobResource` to the same statement. Role assumptions without a background-job binding are then evaluated by the role's other trust policy statements.
 

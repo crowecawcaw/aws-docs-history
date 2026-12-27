@@ -27,7 +27,10 @@ In this example, you have a browser-based client application that relies on two 
 
 Your authentication server calls the `GetFederationToken` API with the long-term security credentials of an IAM user named `token-app`. But the long-term IAM user credentials remain on your server and are never distributed to the client. The following example policy is attached to the `token-app` IAM user and defines the broadest set of permissions that your AWS STS federated users (clients) will need. Note that the `sts:GetFederationToken` permission is required for your authentication service to obtain temporary security credentials for the AWS STS federated users.
 
-**Example policy attached to IAM user `token-app` that calls `GetFederationToken`**    
+**Example policy attached to IAM user `token-app` that calls `GetFederationToken`**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -63,6 +66,8 @@ Your authentication server calls the `GetFederationToken` API with the long-term
 }
 ```
 
+------
+
 The preceding policy grants several permissions to the IAM user. However, this policy alone doesn't grant any permissions to the AWS STS federated user. If this IAM user calls `GetFederationToken` and does not pass a policy as a parameter of the API call, the resulting AWS STS federated user has no effective permissions. 
 
 ### Session policy passed as parameter
@@ -74,7 +79,10 @@ The federated user is assigned these permissions because the permissions are the
 
 The AWS STS federated user could not perform actions in Amazon SNS, Amazon SQS, Amazon DynamoDB, or in any S3 bucket except `productionapp`. These actions are denied even though those permissions are granted to the IAM user that is associated with the `GetFederationToken` call.
 
-**Example session policy passed as parameter of `GetFederationToken` API call**    
+**Example session policy passed as parameter of `GetFederationToken` API call**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -99,6 +107,8 @@ The AWS STS federated user could not perform actions in Amazon SNS, Amazon SQS, 
 }
 ```
 
+------
+
 ### Resource-based policies
 <a name="permissions-get-federation-token-resource-based-policy"></a>
 
@@ -108,7 +118,10 @@ The following resource-based policy is attached to the bucket. This bucket polic
 
 Remember, an AWS STS federated user is granted permissions only when those permissions are explicitly granted to both the IAM user ***and*** the AWS STS federated user. They can also be granted (within the account) by a resource-based policy that explicitly names the AWS STS federated user in the `Principal` element of the policy, as in the following example.
 
-**Example bucket policy that allows access to federated user**    
+**Example bucket policy that allows access to federated user**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -130,5 +143,7 @@ Remember, an AWS STS federated user is granted permissions only when those permi
     }
 }
 ```
+
+------
 
 For more information about how policies are evaluated see [Policy evaluation logic](reference_policies_evaluation-logic.md).

@@ -24,9 +24,9 @@ If you use condition keys that are available only in some circumstances, you can
 To compare your condition against a request context with multiple key values, you must use the `ForAllValues` or `ForAnyValue` set operators. Use set operators only with multivalued condition keys. Do not use set operators with single-valued condition keys. For more information, see [Set operators for multivalued context keys](reference_policies_condition-single-vs-multi-valued-context-keys.md#reference_policies_condition-multi-valued-context-keys).
 
 
-| Properties of the principal | Properties of a role session | Properties of the network | Properties of the resource | Properties of the request | Properties of an agent or workload identity | 
+| Properties of the principal | Properties of a role session | Properties of the network | Properties of the resource | Properties of the request | Properties of the user, agent, or workload identity behind a role session | 
 | --- | --- | --- | --- | --- | --- | 
-| `aws:PrincipalArn`<br />`aws:PrincipalAccount`<br />`aws:PrincipalOrgPaths`<br />`aws:PrincipalOrgID`<br />`aws:PrincipalTag/*tag-key*`<br />`aws:PrincipalIsAWSService`<br />`aws:PrincipalServiceName`<br />`aws:PrincipalServiceNamesList`<br />`aws:PrincipalType`<br />`aws:userid`<br />`aws:username` | `aws:AssumedRoot`<br />`aws:FederatedProvider`<br />`aws:CrossPartitionSourceRegion`<br />`aws:TokenIssueTime`<br />`aws:SignInSessionArn`<br />`aws:MultiFactorAuthAge`<br />`aws:MultiFactorAuthPresent`<br />`aws:ChatbotSourceArn`<br />`aws:Ec2InstanceSourceVpc`<br />`aws:Ec2InstanceSourcePrivateIPv4`<br />`aws:SourceIdentity`<br />`aws:ViaCustomerDomain`<br />`aws:CodaOperatorEntity`<br />`aws:CodaOperatorDepartment`<br />`aws:CodaOperatorTeam`<br />`aws:CodaDelegationArn`<br />`aws:CodaOperator`<br />`ec2:RoleDelivery`<br />`ec2:SourceInstanceArn`<br />`glue:RoleAssumedBy`<br />`glue:CredentialIssuingService`<br />`codebuild:BuildArn`<br />`codebuild:ProjectArn`<br />`lambda:SourceFunctionArn`<br />`ssm:SourceInstanceArn`<br />`identitystore:UserId` | `aws:SourceIp`<br />`aws:SourceVpc`<br />`aws:SourceVpcArn`<br />`aws:SourceVpce`<br />`aws:VpceAccount`<br />`aws:VpceOrgID`<br />`aws:VpceOrgPaths`<br />`aws:VpcSourceIp` | `aws:ResourceAccount`<br />`aws:ResourceOrgID`<br />`aws:ResourceOrgPaths`<br />`aws:ResourceTag/*tag-key*` | `aws:CalledVia`<br />`aws:CalledViaFirst`<br />`aws:CalledViaLast`<br />`aws:CalledViaAWSMCP`<br />`aws:ViaAWSService`<br />`aws:ViaAWSMCPService`<br />`aws:CurrentTime`<br />`aws:EpochTime`<br />`aws:referer`<br />`aws:RequestedRegion`<br />`aws:RequestTag/*tag-key*`<br />`aws:TagKeys`<br />`aws:SecureTransport`<br />`aws:SourceAccount`<br />`aws:SourceArn`<br />`aws:SourceOrgID`<br />`aws:SourceOrgPaths`<br />`aws:UserAgent`<br />`aws:IsMcpServiceAction` | `aws:OriginIdentity/Subject`<br />`aws:OriginIdentity/SubjectType`<br />`aws:OriginIdentity/Issuer`<br />`aws:OriginIdentity/WorkloadIdentityTemplateArn`<br />`aws:OriginIdentity/IssuedFor`<br />`aws:OriginIdentity/IdentityProviderAccount`<br />`aws:OriginIdentity/IdentityProviderOrgID`<br />`aws:WorkloadAttestation/<tier>/<provider>/<key>` | 
+| `aws:PrincipalArn`<br />`aws:PrincipalAccount`<br />`aws:PrincipalOrgPaths`<br />`aws:PrincipalOrgID`<br />`aws:PrincipalTag/*tag-key*`<br />`aws:PrincipalIsAWSService`<br />`aws:PrincipalServiceName`<br />`aws:PrincipalServiceNamesList`<br />`aws:PrincipalType`<br />`aws:userid`<br />`aws:username` | `aws:AssumedRoot`<br />`aws:FederatedProvider`<br />`aws:CrossPartitionSourceRegion`<br />`aws:TokenIssueTime`<br />`aws:SignInSessionArn`<br />`aws:MultiFactorAuthAge`<br />`aws:MultiFactorAuthPresent`<br />`aws:ChatbotSourceArn`<br />`aws:Ec2InstanceSourceVpc`<br />`aws:Ec2InstanceSourcePrivateIPv4`<br />`aws:SourceIdentity`<br />`aws:ViaCustomerDomain`<br />`aws:CodaOperatorEntity`<br />`aws:CodaOperatorDepartment`<br />`aws:CodaOperatorTeam`<br />`aws:CodaDelegationArn`<br />`aws:CodaOperator`<br />`ec2:RoleDelivery`<br />`ec2:SourceInstanceArn`<br />`glue:RoleAssumedBy`<br />`glue:CredentialIssuingService`<br />`codebuild:BuildArn`<br />`codebuild:ProjectArn`<br />`lambda:SourceFunctionArn`<br />`ssm:SourceInstanceArn`<br />`identitystore:UserId` | `aws:SourceIp`<br />`aws:SourceVpc`<br />`aws:SourceVpcArn`<br />`aws:SourceVpce`<br />`aws:VpceAccount`<br />`aws:VpceOrgID`<br />`aws:VpceOrgPaths`<br />`aws:VpcSourceIp` | `aws:ResourceAccount`<br />`aws:ResourceOrgID`<br />`aws:ResourceOrgPaths`<br />`aws:ResourceTag/*tag-key*` | `aws:CalledVia`<br />`aws:CalledViaFirst`<br />`aws:CalledViaLast`<br />`aws:CalledViaAWSMCP`<br />`aws:ViaAWSService`<br />`aws:ViaAWSMCPService`<br />`aws:CurrentTime`<br />`aws:EpochTime`<br />`aws:referer`<br />`aws:RequestedRegion`<br />`aws:RequestTag/*tag-key*`<br />`aws:TagKeys`<br />`aws:SecureTransport`<br />`aws:SourceAccount`<br />`aws:SourceArn`<br />`aws:SourceOrgID`<br />`aws:SourceOrgPaths`<br />`aws:UserAgent`<br />`aws:IsMcpServiceAction`<br />`aws:BackgroundJobResource` | `aws:OriginIdentity/Subject`<br />`aws:OriginIdentity/SubjectType`<br />`aws:OriginIdentity/Issuer`<br />`aws:OriginIdentity/FederatedProviderArn`<br />`aws:OriginIdentity/IdentityProviderAccount`<br />`aws:OriginIdentity/IdentityProviderOrgID`<br />`aws:OriginIdentity/InitialAWSSessionIssueTime`<br />`aws:OriginIdentity/InitialAWSSessionAge`<br />`aws:TransactionContext/IdentityProvider/<TargetKey>`<br />`aws:IdentityCenterInstanceArn`<br />`aws:IdentityStoreArn`<br />`aws:OriginIdentity/WorkloadIdentityTemplateArn`<br />`aws:OriginIdentity/IssuedFor`<br />`aws:WorkloadAttestation/<tier>/<provider>/<key>` | 
 
 ## Sensitive condition keys
 <a name="condition-keys-sensitive"></a>
@@ -1069,28 +1069,27 @@ Use this key to compare IAM Identity Center workforce identity in the signed req
 
 You can find the UserId of a user in IAM Identity Center by making a request to the [GetUserId](https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_GetUserId.html) API using the AWS CLI, AWS API, or AWS SDK.
 
-## Properties of an agent or workload identity
+## Properties of the user, agent, or workload identity behind a role session
 <a name="condition-keys-agent-workload-identity-properties"></a>
 
-**Preview release**  
-Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
-
-These keys are present on role sessions that carry an agent or workload identity. For details, see [Condition keys for agent and workload identity](workload-identity-condition-keys.md).
+Use the following condition keys to compare identity, session, and attestation details with the values that you specify in the policy. The keys apply to trusted identity propagation (TIP) context established through IAM federation, IAM Identity Center, or IAM Roles Anywhere, and to agent and workload identity context. For details, see [Trusted identity propagation with IAM](id_roles_providers_tip.md) and [Condition keys for agent and workload identity](workload-identity-condition-keys.md).
 
 ### aws:OriginIdentity/Subject
 <a name="condition-keys-originidentity-subject"></a>
 
 Use this key to compare the identifier of the identity that started the call chain with the identifier that you specify in the policy. Always use it together with `aws:OriginIdentity/Issuer`.
-+ **Availability** – Present in the request context when the role session carries an agent or workload identity or a propagated user identity.
++ **Availability** – Present when the role session carries TIP context from IAM federation, IAM Roles Anywhere, or IAM Identity Center with the [simplified experience for trusted identity propagation](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html), or carries an agent or workload identity.
 + **Data type** – String
 + **Value type** – Single-valued
 + **Example value** – `spiffe://corp.example.com/retail-payments/eks/prod-cluster-1/ns/payments/sa/checkout`
+
+The value depends on how the identity was established. For IAM federation, it is the SAML NameID or assertion attribute, or the OIDC token claim, that identifies the end user, workload, or agent. For IAM Identity Center, it is the user's username. For IAM Roles Anywhere, it is the certificate field that the profile uses. For agent and workload identity, it is the workload identifier.
 
 ### aws:OriginIdentity/SubjectType
 <a name="condition-keys-originidentity-subjecttype"></a>
 
 Use this key to check whether the origin identity is a workload or a user.
-+ **Availability** – Always present, with the value `workload`, when the role session carries an agent or workload identity. Optional for a trusted identity propagation session from IAM federation.
++ **Availability** – The value depends on how the identity was established. For IAM Identity Center sessions that use the [simplified experience for trusted identity propagation](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html), the key is always present with the value `user`. For IAM federation and IAM Roles Anywhere, the value is `user` or `workload`, depending on whether the TIP configuration identifies the end entity as a user or a workload. IAM federation takes the value from a fixed setting or from a SAML assertion attribute or OIDC token claim. IAM Roles Anywhere takes it from the profile. When the configuration doesn't set a subject type, the key is absent. For agent and workload identity, the key is always present with the value `workload`.
 + **Data type** – String
 + **Value type** – Single-valued
 + **Values** – `workload` \| `user`
@@ -1098,16 +1097,109 @@ Use this key to check whether the origin identity is a workload or a user.
 ### aws:OriginIdentity/Issuer
 <a name="condition-keys-originidentity-issuer"></a>
 
-For an agent or workload identity session, the value is the ARN of the workload identity provider. For a trusted identity propagation session from IAM federation, see [TIP context keys and runtime claims for IAM federation](id_roles_providers_tip_federation_context_keys.md).
+Use this key to compare the source that verified the identity with the value that you specify in the policy. A Subject value is unique only within the source that issued it, and two sources can issue the same Subject value. To allow or deny one specific identity, match this key together with `aws:OriginIdentity/Subject`. The value depends on the source:
++ IAM federation with OIDC: the `iss` claim without the `https://` prefix.
++ IAM federation with SAML: the lowercase hexadecimal SHA-384 hash of the DER-encoded public key that AWS STS used to verify the assertion's signature. It isn't the assertion's `<Issuer>` entity ID.
++ IAM Roles Anywhere: the lowercase hexadecimal SHA-384 hash of the DER-encoded CA certificate in the trust anchor.
++ IAM Identity Center: the ARN of the IAM Identity Center instance.
++ Agent and workload identity: the ARN of the workload identity provider.
 
 Use string condition operators, such as `StringEquals` or `StringLike`, with this key, including for workload identity provider ARNs. The value isn't always an ARN, and a statement that uses an ARN condition operator might not take effect when it isn't.
-+ **Availability** – Present when `aws:OriginIdentity/Subject` is present.
++ **Availability** – Present when `aws:OriginIdentity/Subject` is present. Also present when AWS STS evaluates the role trust policy for an `AssumeRoleWithSAML` request, or for an `AssumeRoleWithWebIdentity` request from an OIDC identity provider, even when TIP isn't configured. Absent for Login with Amazon and Facebook tokens.
 + **Data type** – String
 + **Value type** – Single-valued
 + **Example value** – `arn:aws:iam::o-a1b2c3d4e5:workload-identity-provider/corp-example-prod`
 
+### aws:OriginIdentity/FederatedProviderArn
+<a name="condition-keys-originidentity-federatedproviderarn"></a>
+
+Use this key to compare the ARN of the IAM identity provider or IAM Roles Anywhere trust anchor that the TIP context originated from with the ARN that you specify in the policy.
++ **Availability** – Present when the role session carries TIP context from IAM federation or IAM Roles Anywhere. Absent for IAM Identity Center sessions and for agent and workload identity sessions, which carry `aws:OriginIdentity/WorkloadIdentityTemplateArn` instead.
++ **Data type** – ARN
++ **Value type** – Single-valued
++ **Example value** – `arn:aws:iam::111122223333:saml-provider/ExampleProvider`
+
+For more information, see [TIP context keys and runtime claims for IAM federation](id_roles_providers_tip_federation_context_keys.md).
+
+### aws:OriginIdentity/IdentityProviderAccount
+<a name="condition-keys-originidentity-idpaccount"></a>
+
+The AWS account where the identity provider that issued the origin identity is configured. Use this key to anchor a policy on the account that configured the provider, instead of the account of the calling role, which role chaining changes.
++ **Availability** – Present when the role session carries TIP context from IAM federation, IAM Roles Anywhere, or IAM Identity Center, or carries an agent or workload identity issued under an account-level template. For IAM Identity Center, the value is the account that owns the instance, whether it's an account instance or an organization instance. Absent for organization-level templates.
++ **Data type** – String
++ **Value type** – Single-valued
++ **Example value** – `111122223333`
+
+AWS STS uses this key and `aws:OriginIdentity/IdentityProviderOrgID` to decide whether TIP context propagates when the session assumes another role. For details, see [Understand where TIP context propagates](id_roles_providers_tip.md#id_roles_providers_tip_propagation).
+
+### aws:OriginIdentity/IdentityProviderOrgID
+<a name="condition-keys-originidentity-idporgid"></a>
+
+The organization of the account in `aws:OriginIdentity/IdentityProviderAccount`, or the organization that owns an organization-level workload identity template. Use this key to trust every account in that organization, which `aws:OriginIdentity/IdentityProviderAccount` alone can't express. When this key is absent, `StringEquals` evaluates as false and `StringNotEquals` as true, so an Allow on `StringEquals` doesn't admit the session and a Deny on `StringNotEquals` refuses it. Add `"Null": { "aws:OriginIdentity/IdentityProviderOrgID": "false" }` to keep such a Deny off sessions that don't carry the key.
++ **Availability** – Present when `aws:OriginIdentity/IdentityProviderAccount` is present and that account is in an organization. For an agent or workload identity issued under an organization-level template, this key is present without `aws:OriginIdentity/IdentityProviderAccount` and names the organization that owns the template. Absent, never blank, otherwise.
++ **Data type** – String
++ **Value type** – Single-valued
++ **Example value** – `o-a1b2c3d4e5`
+
+### aws:OriginIdentity/InitialAWSSessionIssueTime
+<a name="condition-keys-originidentity-initialawssessionissuetime"></a>
+
+Use this key to compare when AWS STS created the initial IAM federation session with the date and time that you specify in the policy. Use date condition operators with this key.
++ **Availability** – Present on every role session with TIP context from IAM federation, including sessions created by role chaining or by an AWS service on the user's behalf. AWS STS doesn't reset the value when the session assumes another role. Absent for TIP context from IAM Identity Center or IAM Roles Anywhere, and for agent and workload identity sessions.
++ **Data type** – Date
++ **Value type** – Single-valued
++ **Example value** – `1790000000` (whole epoch seconds)
+
+For more information, see [Evaluate the age of the initial IAM federation session](id_roles_providers_tip_federation_context_keys.md#id_roles_providers_tip_federation_context_keys_evaluate_initial_session_age).
+
+### aws:OriginIdentity/InitialAWSSessionAge
+<a name="condition-keys-originidentity-initialawssessionage"></a>
+
+Use this key to compare how many seconds have passed since AWS STS created the initial IAM federation session with the number that you specify in the policy. Use numeric condition operators with this key.
++ **Availability** – AWS derives this key for each request made with a session that carries `aws:OriginIdentity/InitialAWSSessionIssueTime`. The key is absent when AWS STS evaluates the role trust policy for the initial `AssumeRoleWithSAML` or `AssumeRoleWithWebIdentity` request, and when an AWS service assumes a role with an extracted context assertion. AWS doesn't store the value in the role session.
++ **Data type** – Numeric
++ **Value type** – Single-valued
++ **Example value** – `3600`
+
+For more information, see [Evaluate the age of the initial IAM federation session](id_roles_providers_tip_federation_context_keys.md#id_roles_providers_tip_federation_context_keys_evaluate_initial_session_age).
+
+### aws:TransactionContext/IdentityProvider/<TargetKey>
+<a name="condition-keys-transactioncontext-identityprovider"></a>
+
+Use this key to compare an identity provider claim that you mapped into TIP context with the value that you specify in the policy. Replace `<TargetKey>` with the target key that you configured. If the mapping omits the target key, AWS uses the source key.
++ **Availability** – Present when the role session carries TIP context from IAM federation that includes the mapped claim. There is one key for each mapped claim. When a target key ends with `IssueTime`, AWS also derives a matching key that ends with `Age`, such as `loginAge` for `loginIssueTime`. The suffix is case-sensitive, and the claim must contain an integer number of epoch seconds. Otherwise, the federation request fails. A federation request fails if a mapped target key matches, without regard to case, an `Age` key derived from another target key ending in `IssueTime`. For example, `loginIssueTime` reserves the derived key `loginAge`. The value of the `Age` key is the number of seconds since the issue time. AWS derives the `Age` key for policy evaluation and doesn't store or propagate it.
++ **Data type** – String. The `Age` keys that AWS derives are Numeric. Use numeric condition operators with them.
++ **Value type** – Single-valued
+
+For more information, see [Map identity provider runtime claims](id_roles_providers_tip_federation_context_keys.md#id_roles_providers_tip_federation_context_keys_map_identity_provider_runtime_claims).
+
+### aws:IdentityCenterInstanceArn
+<a name="condition-keys-identitycenterinstancearn"></a>
+
+Use this key to compare the ARN of the IAM Identity Center instance associated with the end user or workload with the ARN that you specify in the policy.
++ **Availability** – Present when the role session carries TIP context from IAM Identity Center, or TIP context from IAM federation when group-based access is configured for the IAM identity provider.
++ **Data type** – ARN
++ **Value type** – Single-valued
++ **Example value** – `arn:aws:sso:::instance/ssoins-1111111111111111`
+
+For more information, see [Use the identity context for IAM policies](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-iam-policies.html) in the *IAM Identity Center User Guide* and [Configure group-based access for TIP](id_roles_providers_tip_federation_configure_group_access.md).
+
+### aws:IdentityStoreArn
+<a name="condition-keys-identitystorearn"></a>
+
+Use this key to compare the ARN of the identity store associated with the end user or workload with the ARN that you specify in the policy.
++ **Availability** – Present when the role session carries TIP context from IAM Identity Center, or TIP context from IAM federation when group-based access is configured for the IAM identity provider.
++ **Data type** – ARN
++ **Value type** – Single-valued
++ **Example value** – `arn:aws:identitystore::111122223333:identitystore/d-1111111111`
+
+IAM Identity Center sessions also carry `identitystore:IdentityStoreArn` with the same value. Use `aws:IdentityStoreArn` in new policies, because it is the same key on the IAM Identity Center and IAM federation paths.
+
 ### aws:OriginIdentity/WorkloadIdentityTemplateArn
 <a name="condition-keys-originidentity-templatearn"></a>
+
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
 
 The ARN of the template that built the identity of a workload origin. Agent and workload identity sessions carry this key instead of `aws:OriginIdentity/FederatedProviderArn`.
 + **Availability** – Present when the role session carries an agent or workload identity. Absent for a propagated user identity.
@@ -1117,32 +1209,20 @@ The ARN of the template that built the identity of a workload origin. Agent and 
 ### aws:OriginIdentity/IssuedFor
 <a name="condition-keys-originidentity-issuedfor"></a>
 
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
 The member account that used an organization-level template. Use this key to tell one member account's use of a shared template from another's.
 + **Availability** – Present when the role session carries an agent or workload identity that was created from an organization-level template. Absent for an account-level template.
 + **Data type** – String
 + **Value type** – Single-valued
 + **Example value** – `111122223333`
 
-### aws:OriginIdentity/IdentityProviderAccount
-<a name="condition-keys-originidentity-idpaccount"></a>
-
-The AWS account where the identity provider that issued the origin identity is configured. Use this key to anchor a policy on the account that configured the provider, instead of the account of the calling role, which role chaining changes.
-+ **Availability** – Present when the role session carries an agent or workload identity created from an account-level resource, or a propagated user identity from IAM federation. Absent for an organization-level template.
-+ **Data type** – String
-+ **Value type** – Single-valued
-+ **Example value** – `111122223333`
-
-### aws:OriginIdentity/IdentityProviderOrgID
-<a name="condition-keys-originidentity-idporgid"></a>
-
-The organization of `aws:OriginIdentity/IdentityProviderAccount`. Use this key to trust every account in that organization, which `aws:OriginIdentity/IdentityProviderAccount` alone can't express. When this key is absent, `StringEquals` evaluates as false and `StringNotEquals` as true, so an Allow on `StringEquals` doesn't admit the session and a Deny on `StringNotEquals` refuses it. Add `"Null": { "aws:OriginIdentity/IdentityProviderOrgID": "false" }` to keep such a Deny off sessions that don't carry the key.
-+ **Availability** – Present when `aws:OriginIdentity/IdentityProviderAccount` is present and that account is in an organization. Absent, never blank, when it isn't.
-+ **Data type** – String
-+ **Value type** – Single-valued
-+ **Example value** – `o-a1b2c3d4e5`
-
 ### aws:WorkloadAttestation/<tier>/<provider>/<key>
 <a name="condition-keys-workloadattestation"></a>
+
+**Preview release**  
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
 
 A fact about the workload reported by the service that attested it. Available in attestation policies and role trust policies. For the keys available, see [Condition keys for agent and workload identity](workload-identity-condition-keys.md).
 + **Data type** – String
@@ -1292,45 +1372,101 @@ Use this key to verify the ARN of the VPC that a request passed through using a 
   + AWS AppConfig (prefix: [`appconfig`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_appconfig.html))
   + Application Auto Scaling (prefix: [`application-autoscaling`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-autoscaling.html))
   + AWS Application Discovery Service (prefix: [`discovery`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_discovery.html))
+  + Amazon AppStream (prefix: [`appstream`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_appstream.html))
+  + AWS AppSync (prefix: [`appsync`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_appsync.html))
   + AWS ARC - Zonal Shift (prefix: [`arc-zonal-shift`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_arc-zonal-shift.html))
   + Amazon Athena (prefix: [`athena`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_athena.html))
   + AWS Auto Scaling (prefix: [`autoscaling-plans`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_autoscaling-plans.html))
   + AWS B2B Data Interchange (prefix: [`b2bi`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_b2bi.html))
+  + AWS Backup (prefix: [`backup`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_backup.html))
   + AWS Batch (prefix: [`batch`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_batch.html))
+  + Amazon Bedrock AgentCore (prefix: [`bedrock-agentcore`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-agentcore.html))
+  + Amazon Braket (prefix: [`braket`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_braket.html))
+  + AWS Clean Rooms (prefix: [`cleanrooms`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cleanrooms.html))
+  + AWS Clean Rooms ML (prefix: [`cleanrooms-ml`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cleanroomsml.html))
   + AWS Cloud Map (prefix: [`servicediscovery`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_servicediscovery.html))
   + AWS CloudHSM (prefix: [`cloudhsmv2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudhsm.html))
+  + AWS CloudTrail (prefix: [`cloudtrail`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudtrail.html))
+  + Amazon CloudWatch (prefix: [`cloudwatch`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudwatch.html))
   + Amazon CloudWatch Application Insights (prefix: [`applicationinsights`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-insights.html))
   + AWS CloudFormation (prefix: [`cloudformation`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudformation.html))
+  + Amazon CloudWatch Application Signals (prefix: [`application-signals`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-signals.html))
   + Amazon CloudWatch Internet Monitor (prefix: [`internetmonitor`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_internetmonitor.html))
+  + Amazon CloudWatch Logs (prefix: [`logs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_logs.html))
+  + Amazon CloudWatch Observability Access Manager (prefix: [`oam`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_oam.html))
   + Amazon CloudWatch Synthetics (prefix: [`synthetics`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_synthetics.html))
+  + AWS CodeArtifact (prefix: [`codeartifact`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codeartifact.html))
   + AWS CodeBuild (prefix: [`codebuild`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codebuild.html))
   + AWS CodeCommit (prefix: [`codecommit`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codecommit.html))
+  + AWS CodeDeploy (prefix: [`codedeploy`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codedeploy.html))
+  + Amazon CodeGuru Profiler (prefix: [`codeguru-profiler`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codeguruprofiler.html))
   + AWS CodePipeline (prefix: [`codepipeline`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codepipeline.html))
   + Amazon Cognito (prefix: [`cognito-identity`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cognito-identity.html))
+  + Amazon Comprehend (prefix: [`comprehend`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_comprehend.html))
   + Amazon Comprehend Medical (prefix: [`comprehendmedical`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_comprehendmedical.html))
   + AWS Compute Optimizer (prefix: [`compute-optimizer`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_compute-optimizer.html))
+  + AWS Config (prefix: [`config`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_config.html))
   + AWS Control Catalog (prefix: [`controlcatalog`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_controlcatalog.html))
+  + AWS Cost Explorer (prefix: [`ce`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ce.html))
   + AWS Cost Optimization Hub (prefix: [`cost-optimization-hub`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cost-optimization-hub.html))
+  + AWS Data Exchange (prefix: [`dataexchange`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dataexchange.html))
   + Amazon Data Lifecycle Manager (prefix: [`dlm`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dlm.html))
   + AWS Database Migration Service (prefix: [`dms`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dms.html))
+  + AWS Deadline Cloud (prefix: [`deadline`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_deadline.html))
   + Amazon Detective (prefix: [`detective`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_detective.html))
   + AWS Directory Service (prefix: [`ds`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ds.html))
   + AWS Directory Service Data (prefix: [`ds-data`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ds-data.html))
   + Amazon DynamoDB (prefix: [`dynamodb`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dynamodb.html))
   + Amazon EC2 Auto Scaling (prefix: [`autoscaling`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_autoscaling.html))
+  + Amazon EC2 Image Builder (prefix: [`imagebuilder`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_imagebuilder.html))
+  + Amazon Elastic Compute Cloud (prefix: [`ec2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html))
   + Amazon Elastic Container Registry (prefix: [`ecr`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecr.html))
   + Amazon Elastic Container Service (prefix: [`ecs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecs.html))
+  + AWS Elastic Disaster Recovery (prefix: [`drs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_drs.html))
+  + Amazon Elastic File System (prefix: [`elasticfilesystem`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_efs.html))
+  + Amazon Elastic Kubernetes Service (prefix: [`eks`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_eks.html))
+  + Elastic Load Balancing (prefix: [`elasticloadbalancing`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_elb.html))
+  + Amazon Elastic VMware Service (prefix: [`evs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_evs.html))
   + Amazon ElastiCache (prefix: [`elasticache`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_elasticache.html))
+  + AWS Elemental MediaConnect (prefix: [`mediaconnect`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_mediaconnect.html))
+  + Amazon EMR (prefix: [`elasticmapreduce`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr.html))
+  + Amazon EMR on EKS (prefix: [`emr-containers`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr-containers.html))
+  + Amazon EMR Serverless (prefix: [`emr-serverless`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr-serverless.html))
+  + AWS Entity Resolution (prefix: [`entityresolution`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_entityresolution.html))
   + Amazon EventBridge (prefix: [`events`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_eventbridge.html))
   + Amazon EventBridge Pipes (prefix: [`pipes`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_pipes.html))
   + Amazon EventBridge Schemas (prefix: [`schemas`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_schemas.html))
+  + AWS Fault Injection Service (prefix: [`fis`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_fis.html))
+  + Amazon FSx (prefix: [`fsx`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_fsx.html))
+  + AWS Glue DataBrew (prefix: [`databrew`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_databrew.html))
+  + Amazon GuardDuty (prefix: [`guardduty`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_guardduty.html))
+  + IAM Access Analyzer (prefix: [`access-analyzer`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_accessanalyzer.html))
+  + IAM Roles Anywhere (prefix: [`rolesanywhere`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_rolesanywhere.html))
+  + Amazon Inspector (prefix: [`inspector2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_inspector2.html))
   + Amazon Inspector Scan (prefix: [`inspector-scan`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_inspector-scan.html))
+  + AWS IoT SiteWise (prefix: [`iotsitewise`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_iotsitewise.html))
   + Amazon Kinesis Data Streams (prefix: [`kinesis`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesis.html))
   + Amazon Kinesis Analytics (prefix: [`kinesisanalytics`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesisanalytics.html))
+  + AWS Lake Formation (prefix: [`lakeformation`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_lakeformation.html))
+  + AWS Launch Wizard (prefix: [`launchwizard`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_launch-wizard.html))
+  + Amazon Location (prefix: [`geo`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_location.html))
+  + Amazon Macie (prefix: [`macie2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_macie2.html))
+  + Amazon Managed Grafana (prefix: [`grafana`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_grafana.html))
+  + Amazon Managed Service for Prometheus (prefix: [`aps`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amp.html))
+  + Amazon Managed Streaming for Apache Kafka Connect (prefix: [`kafkaconnect`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_kafkaconnect.html))
+  + Amazon OpenSearch (prefix: [`opensearch`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_opensearch.html))
+  + Amazon OpenSearch Serverless (prefix: [`aoss`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_opensearchserverless.html))
+  + Amazon OpenSearch Service (prefix: [`es`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_es.html))
+  + AWS Parallel Computing Service (prefix: [`pcs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_pcs.html))
+  + Amazon Personalize (prefix: [`personalize`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_personalize.html))
+  + AWS Proton (prefix: [`proton`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_proton.html))
   + Amazon Q Business (prefix: [`qbusiness`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_qbusiness.html))
+  + Amazon Redshift (prefix: [`redshift`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_redshift.html))
   + Amazon Relational Database Service (prefix: [`rds`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html))
   + Amazon Relational Database Service Data API (prefix: [`rds-data`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds-data.html))
   + AWS Resource Access Manager (prefix: [`ram`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ram.html))
+  + AWS Resource Explorer (prefix: [`resource-explorer-2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_resource-explorer-2.html))
+  + AWS Resource Groups (prefix: [`resource-groups`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_resource-groups.html))
   + Amazon Route 53 (prefix: [`route53`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53.html))
   + AWS DataSync (prefix: [`datasync`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_datasync.html))
   + Amazon Elastic Block Store (prefix: [`ebs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ebs.html))
@@ -1358,22 +1494,36 @@ Use this key to verify the ARN of the VPC that a request passed through using a 
   + Amazon Rekognition (prefix: [`rekognition`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_rekognition.html))
   + Amazon Route 53 Resolver (prefix: [`route53resolver`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53resolver.html))
   + Amazon S3 Tables (prefix: [`s3tables`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3tables.html))
+  + Amazon SageMaker AI (prefix: [`sagemaker`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker.html))
   + AWS Secrets Manager (prefix: [`secretsmanager`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_secretsmanager.html))
+  + AWS Security Hub CSPM (prefix: [`securityhub`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_securityhub.html))
+  + Amazon Security Lake (prefix: [`securitylake`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_securitylake.html))
   + AWS Security Token Service (prefix: [`sts`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_sts.html))
+  + AWS Serverless Application Repository (prefix: [`serverlessrepo`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_serverlessrepo.html))
   + Service Quotas (prefix: [`servicequotas`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_service-quotas.html))
   + Amazon Simple Email Service (prefix: [`ses`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ses.html))
   + AWS Shield (prefix: [`shield`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_shield.html))
   + Amazon Simple Notification Service (prefix: [`sns`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_sns.html))
   + Amazon Simple Storage Service (prefix: [`s3`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html))
   + Amazon Simple Queue Service (prefix: [`sqs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_sqs.html))
+  + Amazon Simple Workflow Service (prefix: [`swf`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_swf.html))
   + AWS Step Functions (prefix: [`states`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_stepfunctions.html))
   + AWS Storage Gateway (prefix: [`storagegateway`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_storagegateway.html))
+  + AWS Systems Manager (prefix: [`ssm`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm.html))
   + AWS Systems Manager Incident Manager Contacts (prefix: [`ssm-contacts`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm-contacts.html))
+  + AWS Systems Manager Quick Setup (prefix: [`ssm-quicksetup`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm-quicksetup.html))
   + Amazon Textract (prefix: [`textract`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_textract.html))
   + Amazon Transcribe (prefix: [`transcribe`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_transcribe.html))
   + AWS Transfer Family (prefix: [`transfer`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_transfer.html))
+  + AWS Trusted Advisor (prefix: [`trustedadvisor`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_trustedadvisor.html))
+  + Amazon Verified Permissions (prefix: [`verifiedpermissions`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_verifiedpermissions.html))
+  + Amazon VPC Lattice (prefix: [`vpc-lattice`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_vpc-lattice.html))
   + AWS WAF (prefix: [`wafv2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_wafv2.html))
+  + AWS Well-Architected Tool (prefix: [`wellarchitected`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_wellarchitected.html))
   + Amazon WorkMail (prefix: [`workmail`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_workmail.html))
+  + Amazon WorkSpaces (prefix: [`workspaces`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_workspaces.html))
+  + AWS WorkSpaces Managed Instances (prefix: [`workspaces-instances`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_workspaces-instances.html))
+  + Amazon WorkSpaces Secure Browser (prefix: [`workspaces-web`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_workspaces-web.html))
   + AWS X-Ray (prefix: [`xray`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_xray.html))
 + **Data type** – ARN
 
@@ -1433,45 +1583,101 @@ Use this key to compare the AWS account ID that owns the VPC endpoint through wh
   + AWS AppConfig (prefix: [`appconfig`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_appconfig.html))
   + Application Auto Scaling (prefix: [`application-autoscaling`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-autoscaling.html))
   + AWS Application Discovery Service (prefix: [`discovery`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_discovery.html))
+  + Amazon AppStream (prefix: [`appstream`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_appstream.html))
+  + AWS AppSync (prefix: [`appsync`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_appsync.html))
   + AWS ARC - Zonal Shift (prefix: [`arc-zonal-shift`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_arc-zonal-shift.html))
   + Amazon Athena (prefix: [`athena`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_athena.html))
   + AWS Auto Scaling (prefix: [`autoscaling-plans`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_autoscaling-plans.html))
   + AWS B2B Data Interchange (prefix: [`b2bi`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_b2bi.html))
+  + AWS Backup (prefix: [`backup`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_backup.html))
   + AWS Batch (prefix: [`batch`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_batch.html))
+  + Amazon Bedrock AgentCore (prefix: [`bedrock-agentcore`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-agentcore.html))
+  + Amazon Braket (prefix: [`braket`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_braket.html))
+  + AWS Clean Rooms (prefix: [`cleanrooms`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cleanrooms.html))
+  + AWS Clean Rooms ML (prefix: [`cleanrooms-ml`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cleanroomsml.html))
   + AWS Cloud Map (prefix: [`servicediscovery`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_servicediscovery.html))
   + AWS CloudHSM (prefix: [`cloudhsmv2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudhsm.html))
+  + AWS CloudTrail (prefix: [`cloudtrail`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudtrail.html))
+  + Amazon CloudWatch (prefix: [`cloudwatch`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudwatch.html))
   + Amazon CloudWatch Application Insights (prefix: [`applicationinsights`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-insights.html))
   + AWS CloudFormation (prefix: [`cloudformation`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudformation.html))
+  + Amazon CloudWatch Application Signals (prefix: [`application-signals`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-signals.html))
   + Amazon CloudWatch Internet Monitor (prefix: [`internetmonitor`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_internetmonitor.html))
+  + Amazon CloudWatch Logs (prefix: [`logs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_logs.html))
+  + Amazon CloudWatch Observability Access Manager (prefix: [`oam`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_oam.html))
   + Amazon CloudWatch Synthetics (prefix: [`synthetics`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_synthetics.html))
+  + AWS CodeArtifact (prefix: [`codeartifact`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codeartifact.html))
   + AWS CodeBuild (prefix: [`codebuild`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codebuild.html))
   + AWS CodeCommit (prefix: [`codecommit`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codecommit.html))
+  + AWS CodeDeploy (prefix: [`codedeploy`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codedeploy.html))
+  + Amazon CodeGuru Profiler (prefix: [`codeguru-profiler`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codeguruprofiler.html))
   + AWS CodePipeline (prefix: [`codepipeline`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codepipeline.html))
   + Amazon Cognito (prefix: [`cognito-identity`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cognito-identity.html))
+  + Amazon Comprehend (prefix: [`comprehend`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_comprehend.html))
   + Amazon Comprehend Medical (prefix: [`comprehendmedical`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_comprehendmedical.html))
   + AWS Compute Optimizer (prefix: [`compute-optimizer`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_compute-optimizer.html))
+  + AWS Config (prefix: [`config`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_config.html))
   + AWS Control Catalog (prefix: [`controlcatalog`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_controlcatalog.html))
+  + AWS Cost Explorer (prefix: [`ce`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ce.html))
   + AWS Cost Optimization Hub (prefix: [`cost-optimization-hub`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cost-optimization-hub.html))
+  + AWS Data Exchange (prefix: [`dataexchange`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dataexchange.html))
   + Amazon Data Lifecycle Manager (prefix: [`dlm`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dlm.html))
   + AWS Database Migration Service (prefix: [`dms`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dms.html))
+  + AWS Deadline Cloud (prefix: [`deadline`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_deadline.html))
   + Amazon Detective (prefix: [`detective`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_detective.html))
   + AWS Directory Service (prefix: [`ds`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ds.html))
   + AWS Directory Service Data (prefix: [`ds-data`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ds-data.html))
   + Amazon DynamoDB (prefix: [`dynamodb`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dynamodb.html))
   + Amazon EC2 Auto Scaling (prefix: [`autoscaling`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_autoscaling.html))
+  + Amazon EC2 Image Builder (prefix: [`imagebuilder`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_imagebuilder.html))
+  + Amazon Elastic Compute Cloud (prefix: [`ec2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html))
   + Amazon Elastic Container Registry (prefix: [`ecr`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecr.html))
   + Amazon Elastic Container Service (prefix: [`ecs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecs.html))
+  + AWS Elastic Disaster Recovery (prefix: [`drs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_drs.html))
+  + Amazon Elastic File System (prefix: [`elasticfilesystem`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_efs.html))
+  + Amazon Elastic Kubernetes Service (prefix: [`eks`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_eks.html))
+  + Elastic Load Balancing (prefix: [`elasticloadbalancing`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_elb.html))
+  + Amazon Elastic VMware Service (prefix: [`evs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_evs.html))
   + Amazon ElastiCache (prefix: [`elasticache`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_elasticache.html))
+  + AWS Elemental MediaConnect (prefix: [`mediaconnect`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_mediaconnect.html))
+  + Amazon EMR (prefix: [`elasticmapreduce`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr.html))
+  + Amazon EMR on EKS (prefix: [`emr-containers`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr-containers.html))
+  + Amazon EMR Serverless (prefix: [`emr-serverless`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr-serverless.html))
+  + AWS Entity Resolution (prefix: [`entityresolution`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_entityresolution.html))
   + Amazon EventBridge (prefix: [`events`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_eventbridge.html))
   + Amazon EventBridge Pipes (prefix: [`pipes`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_pipes.html))
   + Amazon EventBridge Schemas (prefix: [`schemas`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_schemas.html))
+  + AWS Fault Injection Service (prefix: [`fis`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_fis.html))
+  + Amazon FSx (prefix: [`fsx`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_fsx.html))
+  + AWS Glue DataBrew (prefix: [`databrew`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_databrew.html))
+  + Amazon GuardDuty (prefix: [`guardduty`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_guardduty.html))
+  + IAM Access Analyzer (prefix: [`access-analyzer`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_accessanalyzer.html))
+  + IAM Roles Anywhere (prefix: [`rolesanywhere`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_rolesanywhere.html))
+  + Amazon Inspector (prefix: [`inspector2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_inspector2.html))
   + Amazon Inspector Scan (prefix: [`inspector-scan`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_inspector-scan.html))
+  + AWS IoT SiteWise (prefix: [`iotsitewise`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_iotsitewise.html))
   + Amazon Kinesis Data Streams (prefix: [`kinesis`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesis.html))
   + Amazon Kinesis Analytics (prefix: [`kinesisanalytics`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesisanalytics.html))
+  + AWS Lake Formation (prefix: [`lakeformation`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_lakeformation.html))
+  + AWS Launch Wizard (prefix: [`launchwizard`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_launch-wizard.html))
+  + Amazon Location (prefix: [`geo`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_location.html))
+  + Amazon Macie (prefix: [`macie2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_macie2.html))
+  + Amazon Managed Grafana (prefix: [`grafana`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_grafana.html))
+  + Amazon Managed Service for Prometheus (prefix: [`aps`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amp.html))
+  + Amazon Managed Streaming for Apache Kafka Connect (prefix: [`kafkaconnect`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_kafkaconnect.html))
+  + Amazon OpenSearch (prefix: [`opensearch`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_opensearch.html))
+  + Amazon OpenSearch Serverless (prefix: [`aoss`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_opensearchserverless.html))
+  + Amazon OpenSearch Service (prefix: [`es`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_es.html))
+  + AWS Parallel Computing Service (prefix: [`pcs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_pcs.html))
+  + Amazon Personalize (prefix: [`personalize`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_personalize.html))
+  + AWS Proton (prefix: [`proton`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_proton.html))
   + Amazon Q Business (prefix: [`qbusiness`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_qbusiness.html))
+  + Amazon Redshift (prefix: [`redshift`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_redshift.html))
   + Amazon Relational Database Service (prefix: [`rds`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html))
   + Amazon Relational Database Service Data API (prefix: [`rds-data`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds-data.html))
   + AWS Resource Access Manager (prefix: [`ram`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ram.html))
+  + AWS Resource Explorer (prefix: [`resource-explorer-2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_resource-explorer-2.html))
+  + AWS Resource Groups (prefix: [`resource-groups`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_resource-groups.html))
   + Amazon Route 53 (prefix: [`route53`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53.html))
   + AWS DataSync (prefix: [`datasync`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_datasync.html))
   + Amazon Elastic Block Store (prefix: [`ebs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ebs.html))
@@ -1499,22 +1705,36 @@ Use this key to compare the AWS account ID that owns the VPC endpoint through wh
   + Amazon Rekognition (prefix: [`rekognition`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_rekognition.html))
   + Amazon Route 53 Resolver (prefix: [`route53resolver`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53resolver.html))
   + Amazon S3 Tables (prefix: [`s3tables`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3tables.html))
+  + Amazon SageMaker AI (prefix: [`sagemaker`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker.html))
   + AWS Secrets Manager (prefix: [`secretsmanager`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_secretsmanager.html))
+  + AWS Security Hub CSPM (prefix: [`securityhub`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_securityhub.html))
+  + Amazon Security Lake (prefix: [`securitylake`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_securitylake.html))
   + AWS Security Token Service (prefix: [`sts`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_sts.html))
+  + AWS Serverless Application Repository (prefix: [`serverlessrepo`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_serverlessrepo.html))
   + Service Quotas (prefix: [`servicequotas`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_service-quotas.html))
   + Amazon Simple Email Service (prefix: [`ses`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ses.html))
   + AWS Shield (prefix: [`shield`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_shield.html))
   + Amazon Simple Notification Service (prefix: [`sns`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_sns.html))
   + Amazon Simple Storage Service (prefix: [`s3`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html))
   + Amazon Simple Queue Service (prefix: [`sqs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_sqs.html))
+  + Amazon Simple Workflow Service (prefix: [`swf`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_swf.html))
   + AWS Step Functions (prefix: [`states`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_stepfunctions.html))
   + AWS Storage Gateway (prefix: [`storagegateway`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_storagegateway.html))
+  + AWS Systems Manager (prefix: [`ssm`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm.html))
   + AWS Systems Manager Incident Manager Contacts (prefix: [`ssm-contacts`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm-contacts.html))
+  + AWS Systems Manager Quick Setup (prefix: [`ssm-quicksetup`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm-quicksetup.html))
   + Amazon Textract (prefix: [`textract`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_textract.html))
   + Amazon Transcribe (prefix: [`transcribe`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_transcribe.html))
   + AWS Transfer Family (prefix: [`transfer`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_transfer.html))
+  + AWS Trusted Advisor (prefix: [`trustedadvisor`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_trustedadvisor.html))
+  + Amazon Verified Permissions (prefix: [`verifiedpermissions`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_verifiedpermissions.html))
+  + Amazon VPC Lattice (prefix: [`vpc-lattice`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_vpc-lattice.html))
   + AWS WAF (prefix: [`wafv2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_wafv2.html))
+  + AWS Well-Architected Tool (prefix: [`wellarchitected`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_wellarchitected.html))
   + Amazon WorkMail (prefix: [`workmail`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_workmail.html))
+  + Amazon WorkSpaces (prefix: [`workspaces`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_workspaces.html))
+  + AWS WorkSpaces Managed Instances (prefix: [`workspaces-instances`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_workspaces-instances.html))
+  + Amazon WorkSpaces Secure Browser (prefix: [`workspaces-web`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_workspaces-web.html))
   + AWS X-Ray (prefix: [`xray`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_xray.html))
 + **Data type** – [String](reference_policies_elements_condition_operators.md#Conditions_String)
 + **Value type** – Single-valued
@@ -1569,45 +1789,101 @@ Use this key to compare the identifier of the organization in AWS Organizations 
   + AWS AppConfig (prefix: [`appconfig`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_appconfig.html))
   + Application Auto Scaling (prefix: [`application-autoscaling`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-autoscaling.html))
   + AWS Application Discovery Service (prefix: [`discovery`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_discovery.html))
+  + Amazon AppStream (prefix: [`appstream`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_appstream.html))
+  + AWS AppSync (prefix: [`appsync`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_appsync.html))
   + AWS ARC - Zonal Shift (prefix: [`arc-zonal-shift`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_arc-zonal-shift.html))
   + Amazon Athena (prefix: [`athena`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_athena.html))
   + AWS Auto Scaling (prefix: [`autoscaling-plans`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_autoscaling-plans.html))
   + AWS B2B Data Interchange (prefix: [`b2bi`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_b2bi.html))
+  + AWS Backup (prefix: [`backup`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_backup.html))
   + AWS Batch (prefix: [`batch`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_batch.html))
+  + Amazon Bedrock AgentCore (prefix: [`bedrock-agentcore`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-agentcore.html))
+  + Amazon Braket (prefix: [`braket`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_braket.html))
+  + AWS Clean Rooms (prefix: [`cleanrooms`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cleanrooms.html))
+  + AWS Clean Rooms ML (prefix: [`cleanrooms-ml`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cleanroomsml.html))
   + AWS Cloud Map (prefix: [`servicediscovery`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_servicediscovery.html))
   + AWS CloudHSM (prefix: [`cloudhsmv2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudhsm.html))
+  + AWS CloudTrail (prefix: [`cloudtrail`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudtrail.html))
+  + Amazon CloudWatch (prefix: [`cloudwatch`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudwatch.html))
   + Amazon CloudWatch Application Insights (prefix: [`applicationinsights`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-insights.html))
   + AWS CloudFormation (prefix: [`cloudformation`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudformation.html))
+  + Amazon CloudWatch Application Signals (prefix: [`application-signals`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-signals.html))
   + Amazon CloudWatch Internet Monitor (prefix: [`internetmonitor`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_internetmonitor.html))
+  + Amazon CloudWatch Logs (prefix: [`logs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_logs.html))
+  + Amazon CloudWatch Observability Access Manager (prefix: [`oam`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_oam.html))
   + Amazon CloudWatch Synthetics (prefix: [`synthetics`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_synthetics.html))
+  + AWS CodeArtifact (prefix: [`codeartifact`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codeartifact.html))
   + AWS CodeBuild (prefix: [`codebuild`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codebuild.html))
   + AWS CodeCommit (prefix: [`codecommit`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codecommit.html))
+  + AWS CodeDeploy (prefix: [`codedeploy`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codedeploy.html))
+  + Amazon CodeGuru Profiler (prefix: [`codeguru-profiler`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codeguruprofiler.html))
   + AWS CodePipeline (prefix: [`codepipeline`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codepipeline.html))
   + Amazon Cognito (prefix: [`cognito-identity`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cognito-identity.html))
+  + Amazon Comprehend (prefix: [`comprehend`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_comprehend.html))
   + Amazon Comprehend Medical (prefix: [`comprehendmedical`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_comprehendmedical.html))
   + AWS Compute Optimizer (prefix: [`compute-optimizer`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_compute-optimizer.html))
+  + AWS Config (prefix: [`config`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_config.html))
   + AWS Control Catalog (prefix: [`controlcatalog`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_controlcatalog.html))
+  + AWS Cost Explorer (prefix: [`ce`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ce.html))
   + AWS Cost Optimization Hub (prefix: [`cost-optimization-hub`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cost-optimization-hub.html))
+  + AWS Data Exchange (prefix: [`dataexchange`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dataexchange.html))
   + Amazon Data Lifecycle Manager (prefix: [`dlm`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dlm.html))
   + AWS Database Migration Service (prefix: [`dms`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dms.html))
+  + AWS Deadline Cloud (prefix: [`deadline`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_deadline.html))
   + Amazon Detective (prefix: [`detective`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_detective.html))
   + AWS Directory Service (prefix: [`ds`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ds.html))
   + AWS Directory Service Data (prefix: [`ds-data`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ds-data.html))
   + Amazon DynamoDB (prefix: [`dynamodb`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dynamodb.html))
   + Amazon EC2 Auto Scaling (prefix: [`autoscaling`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_autoscaling.html))
+  + Amazon EC2 Image Builder (prefix: [`imagebuilder`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_imagebuilder.html))
+  + Amazon Elastic Compute Cloud (prefix: [`ec2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html))
   + Amazon Elastic Container Registry (prefix: [`ecr`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecr.html))
   + Amazon Elastic Container Service (prefix: [`ecs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecs.html))
+  + AWS Elastic Disaster Recovery (prefix: [`drs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_drs.html))
+  + Amazon Elastic File System (prefix: [`elasticfilesystem`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_efs.html))
+  + Amazon Elastic Kubernetes Service (prefix: [`eks`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_eks.html))
+  + Elastic Load Balancing (prefix: [`elasticloadbalancing`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_elb.html))
+  + Amazon Elastic VMware Service (prefix: [`evs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_evs.html))
   + Amazon ElastiCache (prefix: [`elasticache`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_elasticache.html))
+  + AWS Elemental MediaConnect (prefix: [`mediaconnect`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_mediaconnect.html))
+  + Amazon EMR (prefix: [`elasticmapreduce`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr.html))
+  + Amazon EMR on EKS (prefix: [`emr-containers`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr-containers.html))
+  + Amazon EMR Serverless (prefix: [`emr-serverless`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr-serverless.html))
+  + AWS Entity Resolution (prefix: [`entityresolution`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_entityresolution.html))
   + Amazon EventBridge (prefix: [`events`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_eventbridge.html))
   + Amazon EventBridge Pipes (prefix: [`pipes`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_pipes.html))
   + Amazon EventBridge Schemas (prefix: [`schemas`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_schemas.html))
+  + AWS Fault Injection Service (prefix: [`fis`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_fis.html))
+  + Amazon FSx (prefix: [`fsx`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_fsx.html))
+  + AWS Glue DataBrew (prefix: [`databrew`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_databrew.html))
+  + Amazon GuardDuty (prefix: [`guardduty`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_guardduty.html))
+  + IAM Access Analyzer (prefix: [`access-analyzer`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_accessanalyzer.html))
+  + IAM Roles Anywhere (prefix: [`rolesanywhere`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_rolesanywhere.html))
+  + Amazon Inspector (prefix: [`inspector2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_inspector2.html))
   + Amazon Inspector Scan (prefix: [`inspector-scan`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_inspector-scan.html))
+  + AWS IoT SiteWise (prefix: [`iotsitewise`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_iotsitewise.html))
   + Amazon Kinesis Data Streams (prefix: [`kinesis`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesis.html))
   + Amazon Kinesis Analytics (prefix: [`kinesisanalytics`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesisanalytics.html))
+  + AWS Lake Formation (prefix: [`lakeformation`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_lakeformation.html))
+  + AWS Launch Wizard (prefix: [`launchwizard`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_launch-wizard.html))
+  + Amazon Location (prefix: [`geo`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_location.html))
+  + Amazon Macie (prefix: [`macie2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_macie2.html))
+  + Amazon Managed Grafana (prefix: [`grafana`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_grafana.html))
+  + Amazon Managed Service for Prometheus (prefix: [`aps`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amp.html))
+  + Amazon Managed Streaming for Apache Kafka Connect (prefix: [`kafkaconnect`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_kafkaconnect.html))
+  + Amazon OpenSearch (prefix: [`opensearch`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_opensearch.html))
+  + Amazon OpenSearch Serverless (prefix: [`aoss`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_opensearchserverless.html))
+  + Amazon OpenSearch Service (prefix: [`es`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_es.html))
+  + AWS Parallel Computing Service (prefix: [`pcs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_pcs.html))
+  + Amazon Personalize (prefix: [`personalize`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_personalize.html))
+  + AWS Proton (prefix: [`proton`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_proton.html))
   + Amazon Q Business (prefix: [`qbusiness`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_qbusiness.html))
+  + Amazon Redshift (prefix: [`redshift`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_redshift.html))
   + Amazon Relational Database Service (prefix: [`rds`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html))
   + Amazon Relational Database Service Data API (prefix: [`rds-data`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds-data.html))
   + AWS Resource Access Manager (prefix: [`ram`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ram.html))
+  + AWS Resource Explorer (prefix: [`resource-explorer-2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_resource-explorer-2.html))
+  + AWS Resource Groups (prefix: [`resource-groups`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_resource-groups.html))
   + Amazon Route 53 (prefix: [`route53`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53.html))
   + AWS DataSync (prefix: [`datasync`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_datasync.html))
   + Amazon Elastic Block Store (prefix: [`ebs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ebs.html))
@@ -1635,22 +1911,36 @@ Use this key to compare the identifier of the organization in AWS Organizations 
   + Amazon Rekognition (prefix: [`rekognition`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_rekognition.html))
   + Amazon Route 53 Resolver (prefix: [`route53resolver`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53resolver.html))
   + Amazon S3 Tables (prefix: [`s3tables`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3tables.html))
+  + Amazon SageMaker AI (prefix: [`sagemaker`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker.html))
   + AWS Secrets Manager (prefix: [`secretsmanager`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_secretsmanager.html))
+  + AWS Security Hub CSPM (prefix: [`securityhub`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_securityhub.html))
+  + Amazon Security Lake (prefix: [`securitylake`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_securitylake.html))
   + AWS Security Token Service (prefix: [`sts`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_sts.html))
+  + AWS Serverless Application Repository (prefix: [`serverlessrepo`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_serverlessrepo.html))
   + Service Quotas (prefix: [`servicequotas`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_service-quotas.html))
   + Amazon Simple Email Service (prefix: [`ses`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ses.html))
   + AWS Shield (prefix: [`shield`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_shield.html))
   + Amazon Simple Notification Service (prefix: [`sns`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_sns.html))
   + Amazon Simple Storage Service (prefix: [`s3`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html))
   + Amazon Simple Queue Service (prefix: [`sqs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_sqs.html))
+  + Amazon Simple Workflow Service (prefix: [`swf`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_swf.html))
   + AWS Step Functions (prefix: [`states`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_stepfunctions.html))
   + AWS Storage Gateway (prefix: [`storagegateway`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_storagegateway.html))
+  + AWS Systems Manager (prefix: [`ssm`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm.html))
   + AWS Systems Manager Incident Manager Contacts (prefix: [`ssm-contacts`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm-contacts.html))
+  + AWS Systems Manager Quick Setup (prefix: [`ssm-quicksetup`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm-quicksetup.html))
   + Amazon Textract (prefix: [`textract`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_textract.html))
   + Amazon Transcribe (prefix: [`transcribe`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_transcribe.html))
   + AWS Transfer Family (prefix: [`transfer`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_transfer.html))
+  + AWS Trusted Advisor (prefix: [`trustedadvisor`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_trustedadvisor.html))
+  + Amazon Verified Permissions (prefix: [`verifiedpermissions`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_verifiedpermissions.html))
+  + Amazon VPC Lattice (prefix: [`vpc-lattice`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_vpc-lattice.html))
   + AWS WAF (prefix: [`wafv2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_wafv2.html))
+  + AWS Well-Architected Tool (prefix: [`wellarchitected`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_wellarchitected.html))
   + Amazon WorkMail (prefix: [`workmail`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_workmail.html))
+  + Amazon WorkSpaces (prefix: [`workspaces`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_workspaces.html))
+  + AWS WorkSpaces Managed Instances (prefix: [`workspaces-instances`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_workspaces-instances.html))
+  + Amazon WorkSpaces Secure Browser (prefix: [`workspaces-web`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_workspaces-web.html))
   + AWS X-Ray (prefix: [`xray`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_xray.html))
 + **Data type** – [String](reference_policies_elements_condition_operators.md#Conditions_String)
 + **Value type** – Single-valued
@@ -1712,45 +2002,101 @@ Use this key to compare the AWS Organizations path for the VPC endpoint from whi
   + AWS AppConfig (prefix: [`appconfig`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_appconfig.html))
   + Application Auto Scaling (prefix: [`application-autoscaling`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-autoscaling.html))
   + AWS Application Discovery Service (prefix: [`discovery`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_discovery.html))
+  + Amazon AppStream (prefix: [`appstream`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_appstream.html))
+  + AWS AppSync (prefix: [`appsync`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_appsync.html))
   + AWS ARC - Zonal Shift (prefix: [`arc-zonal-shift`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_arc-zonal-shift.html))
   + Amazon Athena (prefix: [`athena`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_athena.html))
   + AWS Auto Scaling (prefix: [`autoscaling-plans`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_autoscaling-plans.html))
   + AWS B2B Data Interchange (prefix: [`b2bi`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_b2bi.html))
+  + AWS Backup (prefix: [`backup`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_backup.html))
   + AWS Batch (prefix: [`batch`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_batch.html))
+  + Amazon Bedrock AgentCore (prefix: [`bedrock-agentcore`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_bedrock-agentcore.html))
+  + Amazon Braket (prefix: [`braket`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_braket.html))
+  + AWS Clean Rooms (prefix: [`cleanrooms`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cleanrooms.html))
+  + AWS Clean Rooms ML (prefix: [`cleanrooms-ml`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cleanroomsml.html))
   + AWS Cloud Map (prefix: [`servicediscovery`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_servicediscovery.html))
   + AWS CloudHSM (prefix: [`cloudhsmv2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudhsm.html))
+  + AWS CloudTrail (prefix: [`cloudtrail`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudtrail.html))
+  + Amazon CloudWatch (prefix: [`cloudwatch`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudwatch.html))
   + Amazon CloudWatch Application Insights (prefix: [`applicationinsights`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-insights.html))
   + AWS CloudFormation (prefix: [`cloudformation`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cloudformation.html))
+  + Amazon CloudWatch Application Signals (prefix: [`application-signals`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_application-signals.html))
   + Amazon CloudWatch Internet Monitor (prefix: [`internetmonitor`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_internetmonitor.html))
+  + Amazon CloudWatch Logs (prefix: [`logs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_logs.html))
+  + Amazon CloudWatch Observability Access Manager (prefix: [`oam`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_oam.html))
   + Amazon CloudWatch Synthetics (prefix: [`synthetics`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_synthetics.html))
+  + AWS CodeArtifact (prefix: [`codeartifact`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codeartifact.html))
   + AWS CodeBuild (prefix: [`codebuild`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codebuild.html))
   + AWS CodeCommit (prefix: [`codecommit`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codecommit.html))
+  + AWS CodeDeploy (prefix: [`codedeploy`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codedeploy.html))
+  + Amazon CodeGuru Profiler (prefix: [`codeguru-profiler`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codeguruprofiler.html))
   + AWS CodePipeline (prefix: [`codepipeline`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_codepipeline.html))
   + Amazon Cognito (prefix: [`cognito-identity`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cognito-identity.html))
+  + Amazon Comprehend (prefix: [`comprehend`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_comprehend.html))
   + Amazon Comprehend Medical (prefix: [`comprehendmedical`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_comprehendmedical.html))
   + AWS Compute Optimizer (prefix: [`compute-optimizer`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_compute-optimizer.html))
+  + AWS Config (prefix: [`config`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_config.html))
   + AWS Control Catalog (prefix: [`controlcatalog`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_controlcatalog.html))
+  + AWS Cost Explorer (prefix: [`ce`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ce.html))
   + AWS Cost Optimization Hub (prefix: [`cost-optimization-hub`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_cost-optimization-hub.html))
+  + AWS Data Exchange (prefix: [`dataexchange`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dataexchange.html))
   + Amazon Data Lifecycle Manager (prefix: [`dlm`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dlm.html))
   + AWS Database Migration Service (prefix: [`dms`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dms.html))
+  + AWS Deadline Cloud (prefix: [`deadline`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_deadline.html))
   + Amazon Detective (prefix: [`detective`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_detective.html))
   + AWS Directory Service (prefix: [`ds`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ds.html))
   + AWS Directory Service Data (prefix: [`ds-data`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ds-data.html))
   + Amazon DynamoDB (prefix: [`dynamodb`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dynamodb.html))
   + Amazon EC2 Auto Scaling (prefix: [`autoscaling`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_autoscaling.html))
+  + Amazon EC2 Image Builder (prefix: [`imagebuilder`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_imagebuilder.html))
+  + Amazon Elastic Compute Cloud (prefix: [`ec2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ec2.html))
   + Amazon Elastic Container Registry (prefix: [`ecr`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecr.html))
   + Amazon Elastic Container Service (prefix: [`ecs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ecs.html))
+  + AWS Elastic Disaster Recovery (prefix: [`drs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_drs.html))
+  + Amazon Elastic File System (prefix: [`elasticfilesystem`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_efs.html))
+  + Amazon Elastic Kubernetes Service (prefix: [`eks`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_eks.html))
+  + Elastic Load Balancing (prefix: [`elasticloadbalancing`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_elb.html))
+  + Amazon Elastic VMware Service (prefix: [`evs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_evs.html))
   + Amazon ElastiCache (prefix: [`elasticache`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_elasticache.html))
+  + AWS Elemental MediaConnect (prefix: [`mediaconnect`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_mediaconnect.html))
+  + Amazon EMR (prefix: [`elasticmapreduce`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr.html))
+  + Amazon EMR on EKS (prefix: [`emr-containers`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr-containers.html))
+  + Amazon EMR Serverless (prefix: [`emr-serverless`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_emr-serverless.html))
+  + AWS Entity Resolution (prefix: [`entityresolution`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_entityresolution.html))
   + Amazon EventBridge (prefix: [`events`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_eventbridge.html))
   + Amazon EventBridge Pipes (prefix: [`pipes`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_pipes.html))
   + Amazon EventBridge Schemas (prefix: [`schemas`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_schemas.html))
+  + AWS Fault Injection Service (prefix: [`fis`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_fis.html))
+  + Amazon FSx (prefix: [`fsx`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_fsx.html))
+  + AWS Glue DataBrew (prefix: [`databrew`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_databrew.html))
+  + Amazon GuardDuty (prefix: [`guardduty`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_guardduty.html))
+  + IAM Access Analyzer (prefix: [`access-analyzer`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_accessanalyzer.html))
+  + IAM Roles Anywhere (prefix: [`rolesanywhere`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_rolesanywhere.html))
+  + Amazon Inspector (prefix: [`inspector2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_inspector2.html))
   + Amazon Inspector Scan (prefix: [`inspector-scan`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_inspector-scan.html))
+  + AWS IoT SiteWise (prefix: [`iotsitewise`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_iotsitewise.html))
   + Amazon Kinesis Data Streams (prefix: [`kinesis`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesis.html))
   + Amazon Kinesis Analytics (prefix: [`kinesisanalytics`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_kinesisanalytics.html))
+  + AWS Lake Formation (prefix: [`lakeformation`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_lakeformation.html))
+  + AWS Launch Wizard (prefix: [`launchwizard`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_launch-wizard.html))
+  + Amazon Location (prefix: [`geo`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_location.html))
+  + Amazon Macie (prefix: [`macie2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_macie2.html))
+  + Amazon Managed Grafana (prefix: [`grafana`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_grafana.html))
+  + Amazon Managed Service for Prometheus (prefix: [`aps`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amp.html))
+  + Amazon Managed Streaming for Apache Kafka Connect (prefix: [`kafkaconnect`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_kafkaconnect.html))
+  + Amazon OpenSearch (prefix: [`opensearch`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_opensearch.html))
+  + Amazon OpenSearch Serverless (prefix: [`aoss`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_opensearchserverless.html))
+  + Amazon OpenSearch Service (prefix: [`es`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_es.html))
+  + AWS Parallel Computing Service (prefix: [`pcs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_pcs.html))
+  + Amazon Personalize (prefix: [`personalize`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_personalize.html))
+  + AWS Proton (prefix: [`proton`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_proton.html))
   + Amazon Q Business (prefix: [`qbusiness`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_qbusiness.html))
+  + Amazon Redshift (prefix: [`redshift`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_redshift.html))
   + Amazon Relational Database Service (prefix: [`rds`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds.html))
   + Amazon Relational Database Service Data API (prefix: [`rds-data`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_rds-data.html))
   + AWS Resource Access Manager (prefix: [`ram`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ram.html))
+  + AWS Resource Explorer (prefix: [`resource-explorer-2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_resource-explorer-2.html))
+  + AWS Resource Groups (prefix: [`resource-groups`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_resource-groups.html))
   + Amazon Route 53 (prefix: [`route53`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53.html))
   + AWS DataSync (prefix: [`datasync`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_datasync.html))
   + Amazon Elastic Block Store (prefix: [`ebs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ebs.html))
@@ -1778,22 +2124,36 @@ Use this key to compare the AWS Organizations path for the VPC endpoint from whi
   + Amazon Rekognition (prefix: [`rekognition`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_rekognition.html))
   + Amazon Route 53 Resolver (prefix: [`route53resolver`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_route53resolver.html))
   + Amazon S3 Tables (prefix: [`s3tables`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3tables.html))
+  + Amazon SageMaker AI (prefix: [`sagemaker`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_sagemaker.html))
   + AWS Secrets Manager (prefix: [`secretsmanager`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_secretsmanager.html))
+  + AWS Security Hub CSPM (prefix: [`securityhub`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_securityhub.html))
+  + Amazon Security Lake (prefix: [`securitylake`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_securitylake.html))
   + AWS Security Token Service (prefix: [`sts`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_sts.html))
+  + AWS Serverless Application Repository (prefix: [`serverlessrepo`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_serverlessrepo.html))
   + Service Quotas (prefix: [`servicequotas`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_service-quotas.html))
   + Amazon Simple Email Service (prefix: [`ses`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ses.html))
   + AWS Shield (prefix: [`shield`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_shield.html))
   + Amazon Simple Notification Service (prefix: [`sns`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_sns.html))
   + Amazon Simple Storage Service (prefix: [`s3`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_s3.html))
   + Amazon Simple Queue Service (prefix: [`sqs`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_sqs.html))
+  + Amazon Simple Workflow Service (prefix: [`swf`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_swf.html))
   + AWS Step Functions (prefix: [`states`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_stepfunctions.html))
   + AWS Storage Gateway (prefix: [`storagegateway`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_storagegateway.html))
+  + AWS Systems Manager (prefix: [`ssm`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm.html))
   + AWS Systems Manager Incident Manager Contacts (prefix: [`ssm-contacts`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm-contacts.html))
+  + AWS Systems Manager Quick Setup (prefix: [`ssm-quicksetup`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm-quicksetup.html))
   + Amazon Textract (prefix: [`textract`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_textract.html))
   + Amazon Transcribe (prefix: [`transcribe`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_transcribe.html))
   + AWS Transfer Family (prefix: [`transfer`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_transfer.html))
+  + AWS Trusted Advisor (prefix: [`trustedadvisor`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_trustedadvisor.html))
+  + Amazon Verified Permissions (prefix: [`verifiedpermissions`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_verifiedpermissions.html))
+  + Amazon VPC Lattice (prefix: [`vpc-lattice`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_vpc-lattice.html))
   + AWS WAF (prefix: [`wafv2`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_wafv2.html))
+  + AWS Well-Architected Tool (prefix: [`wellarchitected`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_wellarchitected.html))
   + Amazon WorkMail (prefix: [`workmail`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_workmail.html))
+  + Amazon WorkSpaces (prefix: [`workspaces`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_workspaces.html))
+  + AWS WorkSpaces Managed Instances (prefix: [`workspaces-instances`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_workspaces-instances.html))
+  + Amazon WorkSpaces Secure Browser (prefix: [`workspaces-web`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_workspaces-web.html))
   + AWS X-Ray (prefix: [`xray`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_xray.html))
 + **Data type** – [String](reference_policies_elements_condition_operators.md#Conditions_String) (list)
 + **Value type** – Multivalued
@@ -2676,6 +3036,16 @@ Use this key to verify that the action being authorized is an MCP Service action
 + **Availability** – This key is included in the request context and set to True only when the MCP service is authorizing an MCP service action.
 + **Data type** – [Boolean](reference_policies_elements_condition_operators.md#Conditions_Boolean)
 + **Value type** – Single-valued
+
+### aws:BackgroundJobResource
+<a name="condition-keys-backgroundjobresource"></a>
+
+Use this key to compare the job resource that a context assertion is bound to with the value that you specify in the policy. A supported AWS service binds a context assertion to a job resource when it runs work for a user or workload after the initiating session would normally expire.
++ **Availability** – Present only when an AWS service assumes a role with a context assertion that is bound to a background job. For TIP context from IAM federation or IAM Roles Anywhere, and for IAM Identity Center context that carries `aws:OriginIdentity/Subject`, the key is present only when AWS STS attaches the assertion's TIP context within the TIP propagation boundary. The key is absent when AWS STS drops that context outside the boundary. For IAM Identity Center context that identifies the user only by `identitystore:UserId`, the key remains present outside the boundary. AWS STS doesn't add this key to the resulting role session.
++ **Data type** – String
++ **Value type** – Single-valued
+
+For more information, see [Control background role sessions](id_roles_providers_tip.md#id_roles_providers_tip_background).
 
 ## Other cross-service condition keys
 <a name="condition-keys-other"></a>

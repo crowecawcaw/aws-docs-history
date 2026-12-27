@@ -346,7 +346,10 @@ When you specify an incomplete ARN (one with fewer than the standard six fields)
 **Example use of paths and ARNs for a project-based user group**  
 Paths cannot be created or manipulated in the AWS Management Console. To use paths you must work with the resource by using the AWS API, the AWS CLI, or the Tools for Windows PowerShell.  
 In this example, Jules in the Marketing\_Admin user group creates a project-based user group within the /marketing/ path. Jules assigns users from different parts of the company to the user group. This example illustrates that a user's path isn't related to the user groups the user is in.  
-The marketing group has a new product they'll be launching, so Jules creates a new user group in the /marketing/ path called Widget\_Launch. Jules then assigns the following policy to the user group, which gives the user group access to objects in the part of the `example_bucket` that is designated to this particular launch.     
+The marketing group has a new product they'll be launching, so Jules creates a new user group in the /marketing/ path called Widget\_Launch. Jules then assigns the following policy to the user group, which gives the user group access to objects in the part of the `example_bucket` that is designated to this particular launch.   
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -367,6 +370,8 @@ The marketing group has a new product they'll be launching, so Jules creates a n
   ]
 }
 ```
+
+------
 Jules then assigns the users who are working on this launch to the user group. This includes Patricia and Eli from the /marketing/ path. It also includes Chris and Chloe from the /sales/ path, and Alice and Jim from the /legal/ path.
 
 ## Unique identifiers

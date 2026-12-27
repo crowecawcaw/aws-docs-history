@@ -173,7 +173,10 @@ The API operations in the preceding list correspond to actions that you can allo
 
 Consider the following example policy. It allows a user to create, update (that is, create a new policy version), delete, and set a default version for all customer managed policies in the AWS account. The example policy also allows the user to list policies and get policies. To learn how to create a policy using this example JSON policy document, see [Creating policies using the JSON editor](access_policies_create-console.md#access_policies_create-json-editor).
 
-**Example policy that allows creating, updating, deleting, listing, getting, and setting the default version for all policies**    
+**Example policy that allows creating, updating, deleting, listing, getting, and setting the default version for all policies**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -197,13 +200,18 @@ Consider the following example policy. It allows a user to create, update (that 
 }
 ```
 
+------
+
 You can create policies that limit the use of these API operations to affect only the managed policies that you specify. For example, you might want to allow a user to set the default version and delete policy versions, but only for specific customer managed policies. You do this by specifying the policy ARN in the `Resource` element of the policy that grants these permissions. 
 
 The following example shows a policy that allows a user to delete policy versions and set the default version. But these actions are only allowed for the customer managed policies that include the path /TEAM-A/. The customer managed policy ARN is specified in the `Resource` element of the policy. (In this example the ARN includes a path and a wildcard and thus matches all customer managed policies that include the path /TEAM-A/). To learn how to create a policy using this example JSON policy document, see [Creating policies using the JSON editor](access_policies_create-console.md#access_policies_create-json-editor).
 
 For more information about using paths in the names of customer managed policies, see [Friendly names and paths](reference_identifiers.md#identifiers-friendly-names). 
 
-**Example policy that allows deleting policy versions and setting the default version for only specific policies**    
+**Example policy that allows deleting policy versions and setting the default version for only specific policies**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -219,6 +227,8 @@ For more information about using paths in the names of customer managed policies
     }
 }
 ```
+
+------
 
 ### Controlling permissions for attaching and detaching managed policies
 <a name="policies-controlling-access-attach-detach"></a>
@@ -237,7 +247,10 @@ You can create policies that limit the use of these API operations to affect onl
 
 The following example policy allows a user to attach managed policies to only the IAM groups and roles that include the path /TEAM-A/. The user group and role ARNs are specified in the `Resource` element of the policy. (In this example the ARNs include a path and a wildcard character and thus match all IAM groups and roles that include the path /TEAM-A/). To learn how to create a policy using this example JSON policy document, see [Creating policies using the JSON editor](access_policies_create-console.md#access_policies_create-json-editor).
 
-**Example policy that allows attaching managed policies to only specific user groups or roles**    
+**Example policy that allows attaching managed policies to only specific user groups or roles**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -256,6 +269,8 @@ The following example policy allows a user to attach managed policies to only th
     }
 }
 ```
+
+------
 
 You can further limit the actions in the preceding example to affect only specific policies. That is, you can control which permissions a user is allowed to attach to other principal entities—by adding a condition to the policy. 
 

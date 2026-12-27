@@ -41,7 +41,10 @@ String condition operators let you construct `Condition` elements that restrict 
 |  `StringNotLike`  | Negated case-sensitive matching. The values can include multi-character match wildcards (\*) or single-character match wildcards (?) anywhere in the string. | 
 
 **Example string condition operator**  
-For example, the following statement contains a `Condition` element that uses [`aws:PrincipalTag`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-principaltag) key to specify that the principal making the request must be tagged with the `iamuser-admin` job category.    
+For example, the following statement contains a `Condition` element that uses [`aws:PrincipalTag`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-principaltag) key to specify that the principal making the request must be tagged with the `iamuser-admin` job category.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -59,6 +62,8 @@ For example, the following statement contains a `Condition` element that uses [`
     }
 }
 ```
+
+------
 If the key that you specify in a policy condition is not present in the request context, the values do not match. In this example, the `aws:PrincipalTag/job-category` key is present in the request context if the principal is using an IAM user with attached tags. It is also included for a principal using an IAM role with attached tags or session tags. If a user without the tag attempts to view or edit an access key, the condition returns `false` and the request is implicitly denied by this statement.  
 The following table shows how AWS evaluates this policy based on the condition key values in your request.  
 
@@ -70,7 +75,10 @@ The following table shows how AWS evaluates this policy based on the condition k
 |  <pre>"StringEquals": {<br />  "aws:PrincipalTag/job-category": "iamuser-admin"<br />}</pre>  | No `aws:PrincipalTag/job-category` in the request context. | No match | 
 
 **Example using a policy variable with a string condition operator**  
-The following example uses the `StringLike` condition operator to perform string matching with a [policy variable](reference_policies_variables.md) to create a policy that lets an IAM user use the Amazon S3 console to manage his or her own "home directory" in an Amazon S3 bucket. The policy allows the specified actions on an S3 bucket as long as the `s3:prefix` matches any one of the specified patterns.    
+The following example uses the `StringLike` condition operator to perform string matching with a [policy variable](reference_policies_variables.md) to create a policy that lets an IAM user use the Amazon S3 console to manage his or her own "home directory" in an Amazon S3 bucket. The policy allows the specified actions on an S3 bucket as long as the `s3:prefix` matches any one of the specified patterns.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -110,6 +118,8 @@ The following example uses the `StringLike` condition operator to perform string
   ]
 }
 ```
+
+------
 The following table shows how AWS evaluates this policy for different users based on the [aws:username](reference_policies_condition-keys.md#condition-keys-username) value in the request context.  
 
 
@@ -139,7 +149,10 @@ If a key in the request contains multiple values, string operators can be qualif
 
 **Example using `ForAnyValue` with a string condition operator**  
 This example shows how you might create an identity-based policy that allows using the Amazon EC2 `CreateTags` action to attach tags to an instance. When you use `StringEqualsIgnoreCase`, you can attach tags only if the tag contains the `environment` key with the `preprod` or `storage` values. When you append `IgnoreCase` to the operator, you allow any existing tag value capitalization, such as `preprod`, `Preprod`, and `PreProd`, to resolve to true.  
-When you add the `ForAnyValue` modifier with the [aws:TagKeys](reference_policies_condition-keys.md#condition-keys-tagkeys) condition key, at least one tag key value in the request must match the value `environment`. `ForAnyValue` comparison is case sensitive, which stops users from using the incorrect case for the tag key, such as using `Environment` instead of `environment`.    
+When you add the `ForAnyValue` modifier with the [aws:TagKeys](reference_policies_condition-keys.md#condition-keys-tagkeys) condition key, at least one tag key value in the request must match the value `environment`. `ForAnyValue` comparison is case sensitive, which stops users from using the incorrect case for the tag key, such as using `Environment` instead of `environment`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -163,6 +176,8 @@ When you add the `ForAnyValue` modifier with the [aws:TagKeys](reference_policie
   }
 }
 ```
+
+------
  The following table shows how AWS evaluates this policy based on the condition key values in your request.   
 
 
@@ -185,7 +200,10 @@ We recommend you use condition operators that correspond to the values you're co
 
 **Example**  
 This example shows how you might create a boundary around resources in your organization. The condition in this policy denies access to Amazon S3 actions unless the resource being accessed is in a specific set of organizational units (OUs) in AWS Organizations. An AWS Organizations path is a text representation of the structure of an organization's entity.  
-The condition requires that `aws:ResourceOrgPaths` contains any of the listed OU paths. Because `aws:ResourceOrgPaths` is a multi-value condition, the policy uses the `ForAllValues:StringNotLike` operator to compare the values of `aws:ResourceOrgPaths` to the list of OUs in the policy.    
+The condition requires that `aws:ResourceOrgPaths` contains any of the listed OU paths. Because `aws:ResourceOrgPaths` is a multi-value condition, the policy uses the `ForAllValues:StringNotLike` operator to compare the values of `aws:ResourceOrgPaths` to the list of OUs in the policy.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -211,6 +229,8 @@ The condition requires that `aws:ResourceOrgPaths` contains any of the listed OU
   ]
 }
 ```
+
+------
 The following table shows how AWS evaluates this policy based on the condition key values in your request.  
 
 
@@ -325,7 +345,10 @@ If a key contains multiple values, boolean operators can be qualified with set o
 
 **Example boolean condition operator**  
 The following identity-based policy uses the `Bool` condition operator with the [`aws:SecureTransport`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-securetransport) key to deny replicating objects and object tags to the destination bucket and its contents if the request is not over SSL.  
-This policy does not allow any actions. Use this policy in combination with other policies that allow specific actions.   
+This policy does not allow any actions. Use this policy in combination with other policies that allow specific actions. 
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -349,6 +372,8 @@ This policy does not allow any actions. Use this policy in combination with othe
   ]
 }
 ```
+
+------
 The following table shows how AWS evaluates this policy based on the condition key values in your request.  
 
 
@@ -397,7 +422,10 @@ Some AWS services support IPv6, using :: to represent a range of 0s. To learn wh
 |  `NotIpAddress`  | All IP addresses except the specified IP address or range | 
 
 **Example IP address condition operator**  
-The following statement uses the `IpAddress` condition operator with the `aws:SourceIp` key to specify that the request must come from the IP range 203.0.113.0 to 203.0.113.255.    
+The following statement uses the `IpAddress` condition operator with the `aws:SourceIp` key to specify that the request must come from the IP range 203.0.113.0 to 203.0.113.255.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -415,6 +443,8 @@ The following statement uses the `IpAddress` condition operator with the `aws:So
     }
 }
 ```
+
+------
 The `aws:SourceIp` condition key resolves to the IP address that the request originates from. If the requests originates from an Amazon EC2 instance, `aws:SourceIp` evaluates to the instance's public IP address.   
 If the key that you specify in a policy condition is not present in the request context, the values do not match. The `aws:SourceIp` key is always present in the request context, except when the requester uses a VPC endpoint to make the request. In this case, the condition returns `false` and the request is implicitly denied by this statement.  
 The following table shows how AWS evaluates this policy based on the condition key values in your request.  
@@ -424,7 +454,10 @@ The following table shows how AWS evaluates this policy based on the condition k
 | --- | --- | --- | 
 |  <pre>"IpAddress": {<br />  "aws:SourceIp": "203.0.113.0/24"<br />}</pre>  | <pre>aws:SourceIp:<br />  – 203.0.113.1</pre>  | Match | 
 |  <pre>"IpAddress": {<br />  "aws:SourceIp": "203.0.113.0/24"<br />}</pre>  | <pre>aws:SourceIp:<br />  – 198.51.100.1</pre>  | No match | 
-The following example shows how to mix IPv4 and IPv6 addresses to cover all of your organization's valid IP addresses. We recommend that you update your organization's policies with your IPv6 address ranges in addition to IPv4 ranges you already have to ensure the policies continue to work as you make the transition to IPv6.    
+The following example shows how to mix IPv4 and IPv6 addresses to cover all of your organization's valid IP addresses. We recommend that you update your organization's policies with your IPv6 address ranges in addition to IPv4 ranges you already have to ensure the policies continue to work as you make the transition to IPv6.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -445,6 +478,8 @@ The following example shows how to mix IPv4 and IPv6 addresses to cover all of y
   }
 }
 ```
+
+------
 The `aws:SourceIp` condition key works only in a JSON policy if you are calling the tested API directly as a user. If you instead use a service to call the target service on your behalf, the target service sees the IP address of the calling service rather than the IP address of the originating user. This can happen, for example, if you use AWS CloudFormation to call Amazon EC2 to construct instances for you. There is currently no way to pass the originating IP address through a calling service to the target service for evaluation in a JSON policy. For these types of service API calls, do not use the `aws:SourceIp` condition key.
 
 ## Amazon Resource Name (ARN) condition operators
@@ -462,7 +497,10 @@ Amazon Resource Name (ARN) condition operators let you construct `Condition` ele
 |  `ArnNotEquals`, `ArnNotLike` | Negated matching for ARN. The `ArnNotEquals` and `ArnNotLike` condition operators behave identically. | 
 
 **Example ARN condition operator**  
-The following resource-based policy example shows a policy attached to an Amazon SQS queue to which you want to send SNS messages. It gives Amazon SNS permission to send messages to the queue (or queues) of your choice, but only if the service is sending the messages on behalf of a particular Amazon SNS topic (or topics). You specify the queue in the `Resource` field, and the Amazon SNS topic as the value for the `SourceArn` key.    
+The following resource-based policy example shows a policy attached to an Amazon SQS queue to which you want to send SNS messages. It gives Amazon SNS permission to send messages to the queue (or queues) of your choice, but only if the service is sending the messages on behalf of a particular Amazon SNS topic (or topics). You specify the queue in the `Resource` field, and the Amazon SNS topic as the value for the `SourceArn` key.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -483,6 +521,8 @@ The following resource-based policy example shows a policy attached to an Amazon
     }
 }
 ```
+
+------
 The [`aws:SourceArn`](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-sourcearn) key is present in the request context only if a resource triggers a service to call another service on behalf of the resource owner. If an IAM user attempts to perform this operation directly, the condition returns `false` and the request is implicitly denied by this statement.  
 The following table shows how AWS evaluates this policy based on the condition key values in your request.  
 
@@ -507,7 +547,10 @@ If a key in the request contains multiple values, ARN operators can be qualified
 | `ForAnyValue:ArnNotEquals`<br />`ForAnyValue:ArnNotLike` | Negated matching.<br />At least one ARN in the request context must NOT match any of ARN patterns in your policy. | 
 
 **Example using `ForAllValues` with an ARN condition operator**  
-The following example uses `ForAllValues:ArnLike` to create or update a logical delivery source for Amazon CloudWatch Logs logs. The condition block includes the condition key [`logs:LogGeneratingResourceArns`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazoncloudwatchlogs.html#amazoncloudwatchlogs-policy-keys) to filter the log generating resource ARNs passed in the request. Using this condition operator, all of the ARNs in the request must match at least one ARN in the policy.    
+The following example uses `ForAllValues:ArnLike` to create or update a logical delivery source for Amazon CloudWatch Logs logs. The condition block includes the condition key [`logs:LogGeneratingResourceArns`](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazoncloudwatchlogs.html#amazoncloudwatchlogs-policy-keys) to filter the log generating resource ARNs passed in the request. Using this condition operator, all of the ARNs in the request must match at least one ARN in the policy.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -531,6 +574,8 @@ The following example uses `ForAllValues:ArnLike` to create or update a logical 
     ]
 }
 ```
+
+------
 The following table shows how AWS evaluates this policy based on the condition key values in your request.  
 
 

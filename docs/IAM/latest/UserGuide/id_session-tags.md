@@ -87,7 +87,10 @@ You can use the `sts:TagSession` action with the following condition keys.
 
 For example, the following [role trust policy](id_roles.md#term_trust-policy) allows the `test-session-tags` user to assume the role with the attached policy. When that user assumes the role, they must use the AWS CLI or AWS API to pass the three required session tags and the required [external ID](id_roles_common-scenarios_third-party.md#id_roles_third-party_external-id). Additionally, the user can choose to set the `Project` and `Department` tags as transitive.
 
-**Example role trust policy for session tags**    
+**Example role trust policy for session tags**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -135,6 +138,8 @@ For example, the following [role trust policy](id_roles.md#term_trust-policy) al
     ]
 }
 ```
+
+------
 
 **What does this policy do?**
 + The `AllowIamUserAssumeRole` statement allows the `test-session-tags` user to assume the role with the attached policy. When that user assumes the role, they must pass the required session tags and [external ID](id_roles_common-scenarios_third-party.md#id_roles_third-party_external-id).

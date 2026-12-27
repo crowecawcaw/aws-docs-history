@@ -36,6 +36,9 @@ The following is an example of an identity-based policy granting permission to `
 
 **Example**  
 
+------
+#### [ JSON ]
+
 ```json
 {
         "Version": "2012-10-17",
@@ -49,12 +52,17 @@ The following is an example of an identity-based policy granting permission to `
     }
 ```
 
+------
+
 ## Condition keys for GetScopedCredentials
 <a name="id_credentials_temp_control-access_getscopedcredentials_conditions"></a>
 
 You can use the `sts:DurationSeconds` condition key to restrict the lifetime of scoped down credentials. For example, an SCP could enforce that scoped down credentials can never be valid for more than 15 minutes.
 
 **Example SCP restricting scoped down credential duration to 900 seconds (15 minutes)**  
+
+------
+#### [ JSON ]
 
 ```json
 {
@@ -73,6 +81,8 @@ You can use the `sts:DurationSeconds` condition key to restrict the lifetime of 
         ]
     }
 ```
+
+------
 
 ## Identity preservation
 <a name="id_credentials_temp_control-access_getscopedcredentials_identity"></a>
@@ -184,6 +194,9 @@ To create a deny list, use a scope down policy with an `Allow` statement that us
 
 **Example scope down policy that uses Allow with NotAction**  
 
+------
+#### [ JSON ]
+
 ```json
 {
         "Version": "2012-10-17",
@@ -201,6 +214,8 @@ To create a deny list, use a scope down policy with an `Allow` statement that us
         ]
     }
 ```
+
+------
 
 When you pass this policy to `GetScopedCredentials`, the resulting credentials keep the calling session's permissions, except for the listed actions. The effective permissions are:
 

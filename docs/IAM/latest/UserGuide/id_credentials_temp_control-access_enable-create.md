@@ -14,7 +14,10 @@ To grant an IAM group permission to create temporary security credentials for AW
 IAM users can also call [`GetSessionToken`](https://docs.aws.amazon.com/STS/latest/APIReference/API_GetSessionToken.html) to create temporary security credentials. No permissions are required for a user to call `GetSessionToken`. The purpose of this operation is to authenticate the user using MFA. You cannot use policies to control authentication. This means that you cannot prevent IAM users from calling `GetSessionToken` to create temporary credentials.
 
 **Example policy that grants permission to assume a role**  
-The following example policy grants permission to call `AssumeRole` for the `UpdateApp` role in AWS account `123123123123`. When `AssumeRole` is used, the user (or application) that creates the security credentials on behalf of a federated user cannot delegate any permissions that are not already specified in the role permission policy.     
+The following example policy grants permission to call `AssumeRole` for the `UpdateApp` role in AWS account `123123123123`. When `AssumeRole` is used, the user (or application) that creates the security credentials on behalf of a federated user cannot delegate any permissions that are not already specified in the role permission policy.   
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -28,8 +31,13 @@ The following example policy grants permission to call `AssumeRole` for the `Upd
 }
 ```
 
+------
+
 **Example policy that grants permission to create temporary security credentials for a federated user**  
-The following example policy grants permission to access `GetFederationToken`.    
+The following example policy grants permission to access `GetFederationToken`.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -43,11 +51,16 @@ The following example policy grants permission to access `GetFederationToken`.
 }
 ```
 
+------
+
 **Important**  
 When you give IAM users permission to create temporary security credentials for AWS STS federated users with `GetFederationToken`, be aware that this permits those users to delegate their own permissions. For more information about delegating permissions across IAM users and AWS accounts, see [Examples of policies for delegating access](id_roles_create_policy-examples.md). For more information about controlling permissions in temporary security credentials, see [Permissions for temporary security credentials](id_credentials_temp_control-access.md). 
 
 **Example policy that grants a user limited permission to create temporary security credentials for federated users**  
-When you let an IAM user call `GetFederationToken`, it is a best practice to restrict the permissions that the IAM user can delegate. For example, the following policy shows how to let an IAM user create temporary security credentials only for AWS STS federated users whose names start with *Manager*.    
+When you let an IAM user call `GetFederationToken`, it is a best practice to restrict the permissions that the IAM user can delegate. For example, the following policy shows how to let an IAM user create temporary security credentials only for AWS STS federated users whose names start with *Manager*.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -61,10 +74,15 @@ When you let an IAM user call `GetFederationToken`, it is a best practice to res
 }
 ```
 
+------
+
 Unlike `AssumeRole`, `GetScopedCredentials` does not require a trust policy on a target role, because there is no target role. The caller is scoping down its own existing credentials. The only permission required is the `sts:GetScopedCredentials` action on the caller's own identity-based policy or an identity-based policy attached to the role whose session the caller holds.
 
 **Example policy that grants permission to create scoped down credentials from an existing session**  
 The following sample policy grants permission to call `GetScopedCredentials`. Because `GetScopedCredentials` operates on the caller's own session (there is no separate resource ARN), the resource is specified as `"*"`.  
+
+------
+#### [ JSON ]
 
 ```json
 {
@@ -78,3 +96,5 @@ The following sample policy grants permission to call `GetScopedCredentials`. Be
     ]
 }
 ```
+
+------

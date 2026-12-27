@@ -114,18 +114,29 @@ Runtime claims are optional and do not replace the required Subject. Each `Sourc
 ## Meet source-value requirements
 <a name="id_roles_providers_tip_federation_context_keys_meet_source_value_requirements"></a>
 
-The Subject, a mapped Subject type, and each mapped runtime claim must contain a single value of 128 or fewer characters. AWS STS accepts strings, numbers, and Boolean values and represents accepted numbers and Boolean values as strings. Values can contain letters from any script, numbers, spaces, and the characters `_`, `.`, `:`, `/`, `=`, `+`, `-`, and `@`. Values cannot contain separate accent characters or vowel signs, including signs used in Devanagari and Tamil, but single-character accented letters such as `é` are accepted.
+The Subject, a mapped Subject type, and each mapped runtime claim must contain a single value. AWS STS accepts strings, numbers, and Boolean values and represents accepted numbers and Boolean values as strings. A value can contain up to 128 characters. Most emoji and some less common characters count as two or more characters toward this limit.
+
+A value can contain letters, accent marks, vowel signs, numbers, symbols, and punctuation marks from any script, except `*` and `?`. Symbols include emoji and currency signs. The characters in IAM Identity Center user names and email addresses meet this requirement unless they include `*` or `?`.
+
+A value that contains a space can contain only letters, numbers, spaces, and the characters `_`, `.`, `:`, `/`, `=`, `+`, `-`, and `@`. It cannot include any other symbol or punctuation mark, or a separate accent mark or vowel sign, such as the signs used in Devanagari, Tamil, and Thai. For a runtime claim, this requirement also applies to a value that contains another Unicode separator character, such as the no-break space or the line separator. In a Subject, the only separator allowed is the ASCII space (U\+0020), and a Subject cannot start or end with a space.
+
+For example, AWS STS accepts `mary_major@example.com`, `Carlos Salazar`, `María García`, and `carlos.salazar#1`. It rejects `Carlos Salazar #1` and `Mary O'Major` because a value that contains a space cannot contain `#` or an apostrophe.
+
+No value can contain `*`, `?`, control characters, formatting characters, private-use characters, or unassigned code points. For example, AWS STS rejects emoji that are combined with a zero-width joiner, such as `👨‍💻`.
+
+AWS STS does not normalize values. A value written with a single accented character, such as `é` (U\+00E9), is different from the same text written with a separate accent mark (`e` followed by U\+0301). Policy conditions compare the exact characters, so write condition values in the same form that your identity provider sends.
 
 For an OIDC token, AWS STS flattens an object claim nested one level into `<claim>/<member>` sources. For example, you can map `org/team` from `"org": {"team": "payments"}`. The object claim itself is not a mappable value and is treated as absent. AWS STS rejects a mapped object nested more than one level deep. It also rejects a flattened key that collides with another claim of the same name, even when neither claim is mapped.
 
 AWS STS rejects the federation request with `InvalidIdentityToken` in these cases:
 + The required Subject source is absent.
 + A configured mapped Subject type source is absent.
-+ A configured source is present but empty, contains only whitespace or space separators, contains multiple values, exceeds 128 characters, uses an unsupported type, or contains an unsupported character.
++ A configured source is present but empty or contains only whitespace or space separators.
++ A configured source contains multiple values, exceeds 128 characters, uses an unsupported type, or contains a character that is not allowed.
 + The Subject starts or ends with a space or contains a separator character other than a space.
 + A mapped Subject type has a value other than `user` or `workload`.
 + A claim mapped to a target key ending in `IssueTime`, with that capitalization, does not contain an integer.
-+ A target key matches, without regard to case, the `Age` key derived from another target key ending in `IssueTime`. For example, `loginIssueTime` reserves the derived key `loginAge`.
++ A target key matches, without regard to case, the `Age` key derived from another target key ending in `IssueTime`, such as `loginAge` when the token also supplies a claim mapped to `loginIssueTime`.
 
 An absent optional runtime claim is omitted from the session. A present optional runtime claim that violates a requirement causes the federation request to fail.
 

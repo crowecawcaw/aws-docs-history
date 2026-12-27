@@ -18,7 +18,7 @@ The following table lists the AWS services that support API keys and the type of
 | \# | Service | Long-term API keys | Short-term API keys | Managed policy auto-attached | Service-specific documentation | 
 | --- | --- | --- | --- | --- | --- | 
 | 1 | Amazon Bedrock | Yes | Yes | [AmazonBedrockLimitedAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AmazonBedrockLimitedAccess.html) | [Use an Amazon Bedrock API key](https://docs.aws.amazon.com/bedrock/latest/userguide/api-keys-use.html) | 
-| 2 | Claude Platform on AWS | Yes | Yes | [AnthropicInferenceAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AnthropicInferenceAccess.html) | [Authentication](https://docs.aws.amazon.com/claude-platform/latest/userguide/authentication.html) | 
+| 2 | Claude Platform on AWS | Yes | Yes | [AnthropicLimitedAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AnthropicLimitedAccess.html) | [Authentication](https://docs.aws.amazon.com/claude-platform/latest/userguide/authentication.html) | 
 | 3 | Amazon CloudWatch | Yes | N/A | [CloudWatchAPIKeyAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/CloudWatchAPIKeyAccess.html) | [Setting up bearer token authentication for Metrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch-OTLP-MetricsBearerTokenAuth.html) | 
 | 4 | Amazon CloudWatch Logs | Yes | N/A | [CloudWatchLogsAPIKeyAccess](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/CloudWatchLogsAPIKeyAccess.html) | [Setting up bearer token authentication](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CWL_HTTP_Endpoints_BearerTokenAuth.html) | 
 
@@ -113,7 +113,7 @@ To generate a long-term API key using the AWS CLI, use the following steps:
 
    ```bash
    aws iam attach-user-policy --user-name {{APIKeyUser_1}} \
-       --policy-arn arn:aws:iam::aws:policy/AnthropicInferenceAccess
+       --policy-arn arn:aws:iam::aws:policy/AnthropicLimitedAccess
    ```
 
    For Amazon CloudWatch:

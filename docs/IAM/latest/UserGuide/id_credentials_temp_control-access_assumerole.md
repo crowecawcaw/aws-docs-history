@@ -21,7 +21,10 @@ You can use the `AssumeRole` API operation with different kinds of policies. Her
 
 In this example, you call the `AssumeRole` API operation without specifying the session policy in the optional `Policy` parameter. The permissions assigned to the temporary credentials are determined by the permissions policy of the role being assumed. The following example permissions policy grants the role permission to list all objects that are contained in an S3 bucket named `productionapp`. It also allows the role to get, put, and delete objects within that bucket.
 
-**Example role permissions policy**    
+**Example role permissions policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -46,6 +49,8 @@ In this example, you call the `AssumeRole` API operation without specifying the 
 }
 ```
 
+------
+
 ### Session policy passed as a parameter
 <a name="permissions-assume-role-example-passed-policy"></a>
 
@@ -59,7 +64,10 @@ For example, imagine that the following policy is passed as a parameter of the A
 
 In the following session policy, the `s3:DeleteObject` permission is filtered out and the assumed session is not granted the `s3:DeleteObject` permission. The policy sets the maximum permissions for the role session so that it overrides any existing permissions policies on the role.
 
-**Example session policy passed with `AssumeRole` API call**    
+**Example session policy passed with `AssumeRole` API call**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -83,6 +91,8 @@ In the following session policy, the `s3:DeleteObject` permission is filtered ou
 }
 ```
 
+------
+
 ### Resource-based policy
 <a name="permissions-assume-role-example-resource-based-policy"></a>
 
@@ -90,7 +100,10 @@ Some AWS resources support resource-based policies, and these policies provide a
 
 When you attach the following resource-based policy to the `productionapp` bucket, *all* users are denied permission to delete objects from the bucket. (See the `Principal` element in the policy.) This includes all assumed role users, even though the role permissions policy grants the `DeleteObject` permission. An explicit `Deny` statement always takes precedence over an `Allow` statement.
 
-**Example bucket policy**    
+**Example bucket policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -104,5 +117,7 @@ When you attach the following resource-based policy to the `productionapp` bucke
   }
 }
 ```
+
+------
 
 For more information about how multiple policy types are combined and evaluated by AWS, see [Policy evaluation logic](reference_policies_evaluation-logic.md).

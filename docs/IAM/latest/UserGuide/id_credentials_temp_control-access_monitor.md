@@ -75,7 +75,10 @@ sts:SetSourceIdentity
 
 As the account administrator, imagine that you want to allow the IAM user `DevUser` in your account to assume the `Developer_Role` in the same account. But you want to allow this action only if the user has set the source identity to their IAM user name. You can attach the following policy to the IAM user.
 
-**Example identity-based policy attached to DevUser**    
+**Example identity-based policy attached to DevUser**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -102,6 +105,8 @@ As the account administrator, imagine that you want to allow the IAM user `DevUs
   ]
 }
 ```
+
+------
 
 To enforce the acceptable source identity values, you can configure the following role trust policy. The policy gives the IAM user `DevUser` permissions to assume the role and set a source identity. The `sts:SourceIdentity` condition key defines the acceptable source identity value.
 

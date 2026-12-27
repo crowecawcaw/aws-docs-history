@@ -54,7 +54,10 @@ To launch an instance with a role, the developer must have permission to launch 
 
 The following sample policy allows users to use the AWS Management Console to launch an instance with a role. The policy includes wildcards (`*`) to allow a user to pass any role and to perform the listed Amazon EC2 actions. The `ListInstanceProfiles` action allows users to view all of the roles available in the AWS account.
 
-**Example policy that grants a user permission to use the Amazon EC2 console to launch an instance with any role**    
+**Example policy that grants a user permission to use the Amazon EC2 console to launch an instance with any role**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -87,6 +90,8 @@ The following sample policy allows users to use the AWS Management Console to la
 }
 ```
 
+------
+
 ### Restricting which roles can be passed to Amazon EC2 instances (using PassRole)
 <a name="roles-usingrole-ec2instance-passrole"></a>
 
@@ -98,7 +103,10 @@ To restrict which roles a user can pass to an Amazon EC2 instance, you create a 
 `PassRole` is not an API action in the same way that `RunInstances` or `ListInstanceProfiles` is. Instead, it's a permission that AWS checks whenever a role ARN is passed as a parameter to an API (or the console does this on the user's behalf). It helps an administrator to control which roles can be passed by which users. In this case, it ensures that the user is allowed to attach a specific role to an Amazon EC2 instance.
 
 **Example policy that grants a user permission to launch an Amazon EC2 instance with a specific role**  
-The following sample policy allows users to use the Amazon EC2 API to launch an instance with a role. The `Resource` element specifies the Amazon Resource Name (ARN) of a role. By specifying the ARN, the policy grants the user the permission to pass only the `Get-pics` role. If the user tries to specify a different role when launching an instance, the action fails. The user does have permissions to run any instance, regardless of whether they pass a role.    
+The following sample policy allows users to use the Amazon EC2 API to launch an instance with a role. The `Resource` element specifies the Amazon Resource Name (ARN) of a role. By specifying the ARN, the policy grants the user the permission to pass only the `Get-pics` role. If the user tries to specify a different role when launching an instance, the action fails. The user does have permissions to run any instance, regardless of whether they pass a role.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -118,6 +126,8 @@ The following sample policy allows users to use the Amazon EC2 API to launch an 
     ]
 }
 ```
+
+------
 
 ### Allowing an instance profile role to switch to a role in another account
 <a name="switch-role-ec2-another-account"></a>
