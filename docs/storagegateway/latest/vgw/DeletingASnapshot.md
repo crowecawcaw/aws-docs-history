@@ -167,7 +167,10 @@ In the following C\# code example, an AWS Identity and Access Management user ca
 The following code example uses the AWS SDK for .NET version 2 and 3. You can migrate older versions of .NET to the newer version. For more information, see [Migrating your project for the AWS SDK for .NET](https://docs.aws.amazon.com/sdk-for-net/v4/developer-guide/net-dg-migrating.html).  
 Update the code to provide the service endpoint, your gateway Amazon Resource Name (ARN), and the number of days back you want to save snapshots. Snapshots taken before this cutoff are deleted. You also need to specify the Boolean value `viewOnly`, which indicates whether you want to view the snapshots to be deleted or to actually perform the snapshot deletions. Run the code first with just the view option (that is, with `viewOnly` set to `true`) to see what the code deletes. For a list of AWS service endpoints you can use with Storage Gateway, see [AWS Storage Gateway Endpoints and Quotas](https://docs.aws.amazon.com/general/latest/gr/sg.html) in the *AWS General Reference*.   
  First, you create an user and attach the minimum IAM policy to the user. Then you schedule automated snapshots for your gateway.   
-The following code creates the minimum policy that allows an user to delete snapshots. In this example, the policy is named **sgw-delete-snapshot**.    
+The following code creates the minimum policy that allows an user to delete snapshots. In this example, the policy is named **sgw-delete-snapshot**.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -198,6 +201,8 @@ The following code creates the minimum policy that allows an user to delete snap
       ]
   }
 ```
+
+------
 The following C\# code finds all snapshots in the specified gateway that match the volumes and the specified cut-off period and then deletes them.   
 
 ```
