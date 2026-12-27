@@ -24,6 +24,11 @@ All data stored by AWS Well-Architected is encrypted at rest.
 
 All data sent to and from AWS Well-Architected is encrypted in transit.
 
+## Well-Architected optimization-specific data protection
+<a name="data_protection-wao"></a>
+
+All customer-owned data that Well-Architected optimization stores, such as your optimization profiles and recommendations, is encrypted using AWS managed keys, not customer managed keys.
+
 ## How AWS uses your data
 <a name="data_protection-how-aws-uses-data"></a>
 

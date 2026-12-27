@@ -33,9 +33,10 @@ WA optimization requires an active AWS Support plan at Business\+ or higher in e
 
 Organizational profiles also require the following additional prerequisites:
 +  The account that creates an organizational profile must be the management account of an AWS Organization. 
-+ You have enabled [Trusted Access](optimization-preferences.md#optimization-preferences-trusted-access) in the **Preferences** page of WA optimization.
++  You have enabled [**Trusted access with AWS Organizations**](optimization-preferences.md#optimization-preferences-trusted-access) in [WA optimization preferences](optimization-preferences.md) (either directly in the console or with `PutAgentPreferences` if you are onboarding with the API). 
 **Important**  
- Trusted Access must be enabled prior to creating the organizational profile. For more information, see [Preferences](optimization-preferences.md). 
+ Perform this step before you perform any WA optimization setup steps in AWS Organizations. Do not call `EnableAWSServiceAccess` through the AWS Organizations API prior to completing this prerequisite.   
+ If you get an `Caller is not authorized for organization` error in the management account, first verify that you completed this prerequisite.
 
 ### (Optional) AWS Cost Explorer prerequisites
 <a name="optimization-prerequisites-cost"></a>

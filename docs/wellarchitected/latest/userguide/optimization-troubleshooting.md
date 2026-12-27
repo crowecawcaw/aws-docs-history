@@ -4,7 +4,7 @@
 
 This section provides solutions to common issues you may encounter when setting up and using Well-Architected optimization.
 
-## Profile shows eligibleForScheduledGeneration: false
+## Profile shows `eligibleForScheduledGeneration: false`
 <a name="optimization-ts-not-eligible"></a>
 
 **Possible causes and solutions:**
@@ -40,7 +40,7 @@ To identify the specific issue, call `GetAgentProfile` and check the `fieldError
 **Possible causes and solutions:**
 + **Member account below Business\+ support plan:** WA optimization requires an active AWS Support plan at Business\+ or higher in every account within the monitoring boundary. If a monitored account has only a Basic or Developer plan, WA optimization cannot call AWS Trusted Advisor APIs for that account and limits its recommendations to Application-level recommendations (beta). Check the support plan entitlement of each member (monitored) account in the profile, and upgrade any account that is below Business\+.
 
-## ServiceQuotaExceededException during profile creation
+## `ServiceQuotaExceededException` during profile creation
 <a name="optimization-ts-quota-exceeded"></a>
 
 **Possible causes and solutions:**
@@ -56,3 +56,10 @@ If you have the correct IAM permissions but a service control policy (SCP) in AW
 + **SCP does not allow the resource-scanning actions:** The access roles use the [`WellArchitectedAgentResourceScanning`](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/WellArchitectedAgentResourceScanning.html) managed policy so that WA optimization can view your resources. An SCP must allow those actions at every level between the member account and the organization root. If the SCP blocks them, you can create a profile, but recommendation generation returns empty applications because WA optimization cannot view your resources. From the management account, update the applicable SCP to allow those actions.
 + **You cannot edit the SCP:** You manage SCPs from the organization management account. If your account is a member account, contact your management-account administrator to update the policy.
 + **AWS Control Tower Region-deny control:** If your organization uses AWS Control Tower, you might need to add the `wellarchitected:*` actions as an exception to the Region-deny control. Repairing drift in AWS Control Tower can remove manual SCP edits.
+
+## Error message `Caller is not authorized for organization`
+<a name="optimization-ts-orgs-auth"></a>
+
+**Possible causes and solutions:**
++  **You have enabled trusted access in the AWS Organizations API prior to enabling trusted access in WA optimization:** WA optimization requires that you first enable the [**Trusted access with AWS Organizations**](optimization-preferences.md#optimization-preferences-trusted-access) setting in WA optimization preferences. If you have enabled trusted access using the Organizations API first, you might receive this error. 
++  **Your account is not the management account:** Only the management account of the AWS Organization can take actions for AWS Organizations in WA optimization. Delegated administrators can only generate organization reports, not create or modify profiles. 

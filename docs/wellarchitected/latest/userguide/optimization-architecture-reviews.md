@@ -95,7 +95,7 @@ aws wellarchitected list-agent-recommendation-generations \
 ## Architecture review limits
 <a name="optimization-review-limits"></a>
 
-Architecture reviews are limited to 5 reviews per day per profile. You can run reviews consecutively while daily quota remains. Architecture reviews aren't subject to the manual or scheduled generation cooldowns.
+You can perform 100 architecture reviews per profile, with a daily reset. You can run reviews consecutively while daily quota remains. Architecture reviews aren't subject to the manual or scheduled generation cooldowns. For more information about architecture review quotas, see [Quotas and limits](optimization-quotas.md#optimization-quotas-limits).
 
 ## Viewing review results
 <a name="optimization-review-results"></a>

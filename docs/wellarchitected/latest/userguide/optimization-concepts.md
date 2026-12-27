@@ -14,7 +14,7 @@ AWS Well-Architected Tool also has a feature named profiles. AWS WA Tool profile
 
 When you create a profile, you can create an execution role during the setup process or select an existing one. You create access roles in your workload accounts before or after profile creation, then link them by updating the access role trust policies. If you choose to monitor only the current account during profile creation, WA optimization creates both the execution role and the access role automatically, so you don't need to create any roles manually.
 
-You can also create an organizational profile with AWS Organizations. When you use AWS Organizations during profile creation, WA optimization creates the required roles automatically for the organization accounts you select, and you select accounts from your organization structure rather than entering account IDs manually. For more information, see [Step 1: Enter profile details](optimization-getting-started.md#optimization-create-profile).
+You can also create an organizational profile with AWS Organizations with the Organization's management account. When you use AWS Organizations during profile creation, WA optimization creates the required roles automatically for the organization accounts you select, and you select accounts from your organization structure rather than entering account IDs manually. For more information, see [Step 1: Enter profile details](optimization-getting-started.md#optimization-create-profile).
 
 Each profile has the following attributes:
 + A unique name within an AWS account and AWS Region.

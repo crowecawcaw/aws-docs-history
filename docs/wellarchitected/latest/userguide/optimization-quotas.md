@@ -31,7 +31,7 @@ WA optimization access and entitlements depend on your AWS Support plan tier.
 | Profile hosting Regions | 16 | Profiles can be hosted in one of 16 supported AWS Regions. For a full list, see [Supported Regions](#optimization-supported-regions). | 
 | Scannable Regions | All | WA optimization can scan resources in any AWS Region. | 
 | Recommendations per generation run | 30 | Maximum recommendations produced per scheduled or manual generation run. There is no limit on total stored recommendations. Future runs can add new recommendations. | 
-| Architecture reviews per day | 5 | Maximum architecture review generations per day, per profile. Reviews can be run consecutively without cooldown while quota remains. | 
+| Architecture reviews per profile | 100 (daily reset) | All customers at all eligible entitlement levels can perform 100 architecture reviews per profile each day. | 
 | Scheduled recommendation generation cooldown | 14 days (2 weeks) | This cooldown begins from the last successful recommendation generation, regardless of whether the generation was manual or scheduled. | 
 | On-demand recommendation refresh cooldown | 7 days (1 week) | This cooldown begins after the last successful manual refresh. Another manual refresh cannot be triggered during this cooldown or while another recommendation generation is in progress. | 
 | Basic profile refresh cooldown | 24 hours | This cooldown is specific to basic profiles only. This cooldown begins after the last successful scan. | 

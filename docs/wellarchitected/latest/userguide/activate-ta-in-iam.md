@@ -50,6 +50,9 @@ The owners of associated accounts for workloads that have activated Trusted Advi
 **Note**  
 The `aws:sourceArn` in the condition block of the preceeding custom trust policy is `"arn:aws:wellarchitected:*:{{WORKLOAD_OWNER_ACCOUNT_ID}}:workload/*"`, which is a generic condition stating this role can be used by AWS WA Tool for all of the workload owner's workloads. However, access can be narrowed to a specific workload ARN, or set of workload ARNs. To specify multiple ARNs, see the following example trust policy.  
 
+   ------
+   #### [ JSON ]
+
 ****  
 
    ```json
@@ -77,6 +80,8 @@ The `aws:sourceArn` in the condition block of the preceeding custom trust policy
        ]
    }
    ```
+
+   ------
 
 1. On the **Add permissions** page, for **Permissions policies** choose **Create policy** to give AWS WA Tool access to read data from Trusted Advisor. Selecting **Create policy** opens a new window.
 **Note**  
