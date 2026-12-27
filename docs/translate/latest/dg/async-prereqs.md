@@ -37,7 +37,10 @@ When you create a batch translation job by using the Amazon Translate console, y
 For more information, see [Creating a Role to Delegate Permissions to an AWS Service](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html) in the *IAM User Guide*.
 
 **Example Permissions policy**  
-The following example permissions policy grants read access to an input folder in an Amazon S3 bucket. It grants read and write access to an output bucket.    
+The following example permissions policy grants read access to an input folder in an Amazon S3 bucket. It grants read and write access to an output bucket.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -71,9 +74,14 @@ The following example permissions policy grants read access to an input folder i
 }
 ```
 
+------
+
 **Example Trust policy**  
 The following trust policy allows Amazon Translate to assume the IAM role that the policy belongs to.  
-We recommend that you verify the AWS account that is using the trust policy, to mitigate the [ Confused deputy](https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html) problem. This example uses the **aws:SourceArn** and **aws:SourceAccount** condition keys to verify the source account. Enter the AWS account that submits the batch translation job.     
+We recommend that you verify the AWS account that is using the trust policy, to mitigate the [ Confused deputy](https://docs.aws.amazon.com/IAM/latest/UserGuide/confused-deputy.html) problem. This example uses the **aws:SourceArn** and **aws:SourceAccount** condition keys to verify the source account. Enter the AWS account that submits the batch translation job.   
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -98,6 +106,8 @@ We recommend that you verify the AWS account that is using the trust policy, to 
   ]
 }
 ```
+
+------
 
 ## Prerequisite permissions to customize encryption
 <a name="async-prereqs-permissions-custom-encryption"></a>
