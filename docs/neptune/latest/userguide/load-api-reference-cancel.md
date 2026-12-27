@@ -58,12 +58,18 @@ The following are possible error messages from the cancel API with a description
 **Example Request**  
 The following is a request sent via HTTP `DELETE` using the `curl` command.  
 
+------
+#### [ AWS CLI ]
+
 ```
 aws neptunedata cancel-loader-job \
   --endpoint-url https://{{your-neptune-endpoint}}:{{port}} \
   --load-id {{0a237328-afd5-4574-a0bc-c29ce5f54802}}
 ```
 For more information, see [cancel-loader-job](https://docs.aws.amazon.com/cli/latest/reference/neptunedata/cancel-loader-job.html) in the AWS CLI Command Reference.
+
+------
+#### [ SDK ]
 
 ```python
 import boto3
@@ -82,6 +88,9 @@ response = client.cancel_loader_job(
 print(response)
 ```
 
+------
+#### [ awscurl ]
+
 ```
 awscurl 'https://{{your-neptune-endpoint}}:{{port}}/loader/{{0a237328-afd5-4574-a0bc-c29ce5f54802}}' \
   --region {{us-east-1}} \
@@ -90,7 +99,12 @@ awscurl 'https://{{your-neptune-endpoint}}:{{port}}/loader/{{0a237328-afd5-4574-
 ```
 To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
 
+------
+#### [ curl ]
+
 ```
 curl -X DELETE 'https://{{your-neptune-endpoint}}:{{port}}/loader/{{0a237328-afd5-4574-a0bc-c29ce5f54802}}'
 ```
 To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------

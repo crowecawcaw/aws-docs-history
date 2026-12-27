@@ -9,6 +9,9 @@
 **Example Request**  
 The following is a request sent via HTTP POST using the `curl` command. It loads a file in the Neptune CSV format. For more information, see [Gremlin load data format](bulk-load-tutorial-format-gremlin.md).  
 
+------
+#### [ AWS CLI ]
+
 ```
 aws neptunedata start-loader-job \
   --endpoint-url https://{{your-neptune-endpoint}}:{{port}} \
@@ -22,6 +25,9 @@ aws neptunedata start-loader-job \
   --no-queue-request
 ```
 For more information, see [start-loader-job](https://docs.aws.amazon.com/cli/latest/reference/neptunedata/start-loader-job.html) in the AWS CLI Command Reference.
+
+------
+#### [ SDK ]
 
 ```python
 import boto3
@@ -47,6 +53,9 @@ response = client.start_loader_job(
 print(response)
 ```
 
+------
+#### [ awscurl ]
+
 ```
 awscurl https://{{your-neptune-endpoint}}:{{port}}/loader \
   --region {{us-east-1}} \
@@ -66,6 +75,9 @@ awscurl https://{{your-neptune-endpoint}}:{{port}}/loader \
 ```
 To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
 
+------
+#### [ curl ]
+
 ```
 curl -X POST https://{{your-neptune-endpoint}}:{{port}}/loader \
   -H 'Content-Type: application/json' \
@@ -81,6 +93,8 @@ curl -X POST https://{{your-neptune-endpoint}}:{{port}}/loader \
       }'
 ```
 To connect to a cluster that has IAM authentication enabled, each request must be signed. See [Connecting from the command line](iam-auth-connect-command-line.md).
+
+------
 
 **Example Response**  
 

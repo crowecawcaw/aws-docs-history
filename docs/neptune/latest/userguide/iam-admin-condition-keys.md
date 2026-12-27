@@ -30,6 +30,9 @@ For example, if you add a tag named `environment` to your DB instances, with val
 If you manage access to your Neptune resources using tagging, be sure to secure access to the tags. You can restrict access to the tags by creating policies for the `AddTagsToResource` and `RemoveTagsFromResource` actions.  
 For example, you could use the following policy to deny users the ability to add or remove tags for all resources. Then, you could create policies to allow specific users to add or remove tags.  
 
+------
+#### [ JSON ]
+
 ****  
 
 ```json
@@ -46,6 +49,8 @@ For example, you could use the following policy to deny users the ability to add
   ]
 }
 ```
+
+------
 
 The following tag-based condition keys only work with administrative resources in administrative policy statements.
 
