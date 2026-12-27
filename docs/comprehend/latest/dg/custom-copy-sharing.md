@@ -63,7 +63,10 @@ Use the following condition keys in the policy to validate the entities that acc
 
 In the following example, the policy authorizes AWS account `444455556666` to use version 1 of the specified classifier model owned by AWS account `111122223333`.
 
-**Example KMS key policy to access a specific classifier model version**    
+**Example KMS key policy to access a specific classifier model version**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -106,13 +109,18 @@ In the following example, the policy authorizes AWS account `444455556666` to us
 }
 ```
 
+------
+
 The following example policy authorizes user **ExampleUser **from AWS account `444455556666` and **ExampleRole** from AWS account `123456789012` to access this KMS key via the Amazon Comprehend service. 
 
 **Example KMS key policy to allow access to the Amazon Comprehend service (alternative 1).**  
 
 The following example policy authorizes AWS account `444455556666` to access this KMS key via the Amazon Comprehend service, using an alternative syntax to the previous example. 
 
-**Example KMS key policy to allow access to the Amazon Comprehend service (alternative 2).**    
+**Example KMS key policy to allow access to the Amazon Comprehend service (alternative 2).**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -140,6 +148,8 @@ The following example policy authorizes AWS account `444455556666` to access thi
 }
 ```
 
+------
+
 For more information, see [Key policies in AWS KMS](https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html) in the *AWS Key Management Service Developer Guide*.
 
 ## Resource-based policies for custom models
@@ -150,7 +160,10 @@ Before an Amazon Comprehend user in another AWS account can import a custom mode
 When you attach a resource policy to a custom model version, the policy authorizes users, groups, or roles to perform the `comprehend:ImportModel` action on the model version.
 
 **Example Resource-based policy for a custom model version**  
-This example specifies the authorized entities in the `Principal` attribute. Resource "\*" refers to the specific model version that you attach the policy to.    
+This example specifies the authorized entities in the `Principal` attribute. Resource "\*" refers to the specific model version that you attach the policy to.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -172,6 +185,8 @@ This example specifies the authorized entities in the `Principal` attribute. Res
   ]
 }
 ```
+
+------
 For policies that you attach to custom models, `comprehend:ImportModel` is the only action that Amazon Comprehend supports.  
 For more information about resource-based policies, see [Identity-based policies and resource-based policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_identity-vs-resource.html) in the *IAM User Guide*.
 
@@ -248,7 +263,10 @@ $ aws comprehend put-resource-policy \
 The JSON file for the resource policy contains the following contents:  
 + *Action* – The policy authorizes the named principals to use `comprehend:ImportModel`. 
 + *Resource* – The ARN of the custom model. Resource "\*" refers to the model version that you specify in the `put-resource-policy` command.
-+ *Principal* – The policy authorizes user `jane` from AWS account 444455556666 and all users from AWS account 123456789012.  
++ *Principal* – The policy authorizes user `jane` from AWS account 444455556666 and all users from AWS account 123456789012.
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -268,6 +286,8 @@ The JSON file for the resource policy contains the following contents:
  ]
 }
 ```
+
+------
 
 ### Amazon Comprehend API
 <a name="custom-copy-sharing-adding-policy-api"></a>

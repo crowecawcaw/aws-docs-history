@@ -64,7 +64,10 @@ The IAM service role must have a permissions policy and a trust policy, as shown
 **Example permissions policy**  
 The following permissions policy allows the AWS KMS operations that Amazon Comprehend uses to encrypt and decrypt custom models. It grants access to two KMS keys:  
 + One KMS key is in the AWS account that contains the model to import. It was used to encrypt the model, and Amazon Comprehend uses it to decrypt the model during the import.
-+ The other KMS key is in the AWS account that imports the model. Amazon Comprehend uses this key to encrypt the new custom model that is created by the import.  
++ The other KMS key is in the AWS account that imports the model. Amazon Comprehend uses this key to encrypt the new custom model that is created by the import.
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -102,6 +105,8 @@ The following permissions policy allows the AWS KMS operations that Amazon Compr
   ]
 }
 ```
+
+------
 
 **Example trust policy**  
 
