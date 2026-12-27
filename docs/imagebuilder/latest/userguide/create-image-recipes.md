@@ -92,16 +92,24 @@ Review the following constraints before you create an image recipe:
 + Your final image can contain at most nine AWS Marketplace product codes, combined from the base image and components. A product code is an identifier that AWS Marketplace attaches to a paid or supported AMI for billing and licensing.
 **Tip**  
 Components published through AWS Marketplace can also carry product codes. Image Builder reads the product codes from each component's metadata. It counts the distinct product code IDs, along with the product codes on the base AMI, toward the limit.  
-To check the product codes on a base AMI, run the Amazon EC2 [describe-images](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/ec2/describe-images.html) command and query the `ProductCodes` field, as shown in the following example:  
+
+  ------
+  #### [ AWS CLI ]
+  To check the product codes on a base AMI, run the Amazon EC2 [describe-images](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/ec2/describe-images.html) command and query the `ProductCodes` field, as shown in the following example:  
 
   ```
   aws ec2 describe-images --image-ids {{ami-example12345}} --query "Images[].ProductCodes"
   ```
-To check the product codes on a base AMI, run the [Get-EC2Image](https://docs.aws.amazon.com/powershell/latest/reference/items/Get-EC2Image.html) cmdlet and read the `ProductCodes` property, as shown in the following example:  
+
+  ------
+  #### [ PowerShell ]
+  To check the product codes on a base AMI, run the [Get-EC2Image](https://docs.aws.amazon.com/powershell/latest/reference/items/Get-EC2Image.html) cmdlet and read the `ProductCodes` property, as shown in the following example:  
 
   ```ps
   (Get-EC2Image -ImageId {{ami-example12345}}).ProductCodes
   ```
+
+  ------
 + You can include up to 20 components (build and test combined). This is the default limit, which you can request to increase through AWS Support.
 + The same component can't appear more than once in a recipe.
 + All components must match the platform (Linux, Windows, or macOS) of your base image. Components must also support the OS version when that metadata is available.
