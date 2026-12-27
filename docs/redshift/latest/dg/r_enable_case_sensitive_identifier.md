@@ -17,7 +17,7 @@ A configuration value that determines whether name identifiers of databases, sch
 The case of a *username* enclosed in double quotation marks is always preserved regardless of the setting of the `enable_case_sensitive_identifier` configuration option.
 
 ## Examples
-<a name="w2aac61c49b7"></a>
+<a name="w2aac63c49b7"></a>
 
 The following example shows how to create and use case sensitive identifiers for a table and column name.
 

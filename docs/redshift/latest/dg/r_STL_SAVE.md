@@ -14,7 +14,7 @@ STL\_SAVE is visible to all users. Superusers can see all rows; regular users ca
 STL\_SAVE only contains queries run on main provisioned clusters. It doesn't contain queries run on concurrency scaling clusters or on serverless namespaces. To access explain plans for queries run on both main clusters, concurrency scaling clusters, and serverless namespaces, we recommend that you use the SYS monitoring view [SYS\_QUERY\_DETAIL](SYS_QUERY_DETAIL.md) . The data in the SYS monitoring view is formatted to be easier to use and understand.
 
 ## Table columns
-<a name="w2aac59c29b9c99c13"></a>
+<a name="w2aac61c29b9c99c13"></a>
 
 
 | Column name  | Data type  | Description  | 

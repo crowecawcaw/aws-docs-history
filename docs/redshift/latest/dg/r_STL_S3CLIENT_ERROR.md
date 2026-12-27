@@ -29,12 +29,12 @@ STL\_S3CLIENT\_ERROR is visible to all users. Superusers can see all rows; regul
 | start\_offset | bigint | Value that, if the input file is split during a COPY operation, indicates the offset value of the split (in bytes). If the file isn't split, this value is 0.  | 
 
 ## Usage notes
-<a name="w2aac59c29b9c97c11"></a>
+<a name="w2aac61c29b9c97c11"></a>
 
 If you see multiple errors with "Connection timed out", you might have a networking issue. If you're using Enhanced VPC Routing, verify that you have a valid network path between your cluster's VPC and your data resources. For more information, see [Amazon Redshift Enhanced VPC Routing](https://docs.aws.amazon.com/redshift/latest/mgmt/enhanced-vpc-routing.html).
 
 ## Sample query
-<a name="w2aac59c29b9c97c13"></a>
+<a name="w2aac61c29b9c97c13"></a>
 
 The following query returns the errors from COPY commands completed during the current session.
 

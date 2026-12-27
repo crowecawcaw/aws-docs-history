@@ -21,7 +21,7 @@ When you enclose an attribute name in double quotation marks and set `enable_cas
 For more information on navigating uppercase and mixed-case JSON fields, see [Accessing JSON fields with uppercase and mixed-case field names or attributes](super-configurations.md#upper-mixed-case).
 
 ## Examples
-<a name="w2aac61c51b7"></a>
+<a name="w2aac63c51b7"></a>
 
 The following example shows the results of selecting SUPER values with `enable_case_sensitive_super_attribute` enabled and with it disabled.
 

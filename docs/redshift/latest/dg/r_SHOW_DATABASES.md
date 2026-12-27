@@ -65,7 +65,10 @@ The following shows the syntax for the IAM\_ROLE parameter string for a single A
 IAM_ROLE 'arn:aws:iam::{{<aws-account-id>}}:role/{{<role-name>}}'
 ```
 You can chain roles so that your cluster can assume another IAM role, possibly belonging to another account. You can chain up to 10 roles. For more information, see [Chaining IAM roles in Amazon Redshift Spectrum](c-spectrum-iam-policies.md#c-spectrum-chaining-roles).   
- To this IAM role, attach an IAM permissions policy similar to the following.    
+ To this IAM role, attach an IAM permissions policy similar to the following.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -95,6 +98,8 @@ You can chain roles so that your cluster can assume another IAM role, possibly b
     ]
 }
 ```
+
+------
 For the steps to create an IAM role to use with federated query, see [Creating a secret and an IAM role to use federated queries](federated-create-secret-iam-role.md).   
 Don't include spaces in the list of chained roles.
 The following shows the syntax for chaining three roles.  

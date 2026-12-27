@@ -75,7 +75,7 @@ STL\_SCAN only contains queries run on main provisioned clusters. It doesn't con
 | 37 | Read data from a remote Kinesis stream. | 
 
 ## Usage notes
-<a name="w2aac59c29b9d101c15"></a>
+<a name="w2aac61c29b9d101c15"></a>
 
 Ideally `rows` should be relatively close to `rows_pre_filter`. A large difference between `rows` and `rows_pre_filter` is an indication that the execution engine is scanning rows that are later discarded, which is inefficient. The difference between `rows_pre_filter` and `rows_pre_user_filter` is the number of ghost rows in the scan. Run a VACUUM to remove rows marked for deletion. The difference between `rows` and `rows_pre_user_filter` is the number of rows filtered by the query. If a lot of rows are discarded by the user filter, review your choice of sort column or, if this is due to a large unsorted region, run a vacuum.
 

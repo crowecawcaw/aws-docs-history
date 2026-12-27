@@ -77,6 +77,9 @@ When you create a role for Amazon Redshift, choose one of the following approach
 **Note**  
 The `AmazonS3ReadOnlyAccess` policy gives your cluster read-only access to all Amazon S3 buckets. To grant access to only the AWS sample data bucket, create a new policy and add the following permissions.  
 
+   ------
+   #### [ JSON ]
+
 ****  
 
    ```json
@@ -94,6 +97,8 @@ The `AmazonS3ReadOnlyAccess` policy gives your cluster read-only access to all A
        ]
    }
    ```
+
+   ------
 
 1. For **Role name**, enter a name for your role, for example **myspectrum\_role**.
 

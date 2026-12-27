@@ -93,7 +93,7 @@ The query-related system tables and views, such as SVL\_QUERY\_SUMMARY, SVL\_QLO
 <a name="sys_view_migration-use_cases"></a>
 
 ### Migrating from provisioned clusters to Amazon Redshift Serverless
-<a name="w2aac59c17b3"></a>
+<a name="w2aac61c17b3"></a>
 
 If you're migrating a provisioned cluster to Amazon Redshift Serverless, you may have queries using the following system views, which only store data from provisioned clusters. 
 +  All STL views 
@@ -106,7 +106,7 @@ If you're migrating a provisioned cluster to Amazon Redshift Serverless, you may
  To keep using your queries, refit them to use columns defined in the SYS monitoring views that correspond to the columns in your provisioned-only views. To see the mapping relation between the provisioned-only views and the SYS monitoring views, go to [System view mapping for migrating to SYS monitoring views](sys_view_migration.md) 
 
 ### Updating queries while staying on a provisioned cluster
-<a name="w2aac59c17b5"></a>
+<a name="w2aac61c17b5"></a>
 
 If you're not migrating to Amazon Redshift Serverless, you might still want to update your existing queries. The SYS monitoring views are designed for ease of use and reduced complexity, providing a complete array of metrics for effective monitoring and troubleshooting. Using SYS views such as [SYS\_QUERY\_HISTORY](SYS_QUERY_HISTORY.md) and [SYS\_QUERY\_DETAIL](SYS_QUERY_DETAIL.md) that consolidate the information of multiple provisioned-only views, you can streamline your queries.
 
