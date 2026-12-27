@@ -23,12 +23,18 @@ Explore the [demo dashboard with synthetic data](https://cid.workshops.aws.dev/d
 Key capabilities:
 
 **Example**  
+
+------
+#### [ Executive Summary ]
 See how much AWS Ops Agent is used across the organization. An *agent run* is an investigation, evaluation, code change risk analysis, custom agent run, or chat started by your users or integrations. Background system learning and grader runs are left out.  
 + KPIs: agent runs and their trend, accounts and Agent Spaces using the agent, investigations with findings, active and billed agent hours, and failed runs
 + Agent runs or active agent hours per month, and their share, by run type, account, Region, Agent Space, payer, or status (**Show** and **Group by** controls)
 + Metered hours per month as reported by AWS, and the most active accounts and Agent Spaces
 + Code change risk analysis verdicts, and the most used tools and skills  
 ![The Executive Summary tab showing KPI tiles for agent runs, accounts, Agent Spaces, investigations, and active and billed agent hours, and agent runs per month and their share, grouped by run type.](https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/images/images/dashboards/oasis-executive-summary.png)
+
+------
+#### [ Investigations ]
 See what investigations achieve and how to help the agent do more.  
 + KPIs: investigations, cause identified, minutes to conclusion, investigation hours, started from a recommendation, and canceled or failed
 + Monthly and weekly outcomes by result, and a flow chart between two dimensions you choose, such as Account → Result or Origin → Result
@@ -36,6 +42,9 @@ See what investigations achieve and how to help the agent do more.
 + Gaps grouped by the fix needed, patterns behind investigations without a cause, and tool errors by cause
 + Progress by stage, hot spots, the mitigations the agent proposed, and the reasoning trail of each investigation  
 ![The Investigations tab showing KPI tiles for investigations, cause identified, minutes to conclusion, investigation hours, investigations started from a recommendation, and canceled or failed investigations, and investigation outcomes per month by result.](https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/images/images/dashboards/oasis-investigations.png)
+
+------
+#### [ Chats ]
 See how your teams use chat with the agent. *Intent* groups chats by keywords in the first user message.  
 + KPIs: chats and their trend, Agent Spaces using chat, user messages, tool calls, custom skill use, and chats where the agent asked back
 + Chats per week and their share by intent, account, Agent Space, conversation depth, skill or custom agent use, and more (**Group chats by** control)
@@ -43,10 +52,15 @@ See how your teams use chat with the agent. *Intent* groups chats by keywords in
 + The tools, AWS services, skills, and custom agents used, tool errors by cause, and the actions taken from chat
 + The first user message of each chat  
 ![The Chats tab showing KPI tiles for chats, messages and tool calls, the most common intents, and weekly chats grouped by intent.](https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/images/images/dashboards/oasis-chats.png)
+
+------
+#### [ Ask with AWS Quick ]
 After you deploy the dashboard, you can ask the AWS Quick chat agent about the OASIS datasets in plain language, for example "What are the top incident reasons across my organization?". The agent runs code over the datasets, answers with tables and charts, and suggests follow-up questions. For more about using generative AI with the dashboards, see [Generative AI with CID](generative-ai.md).  
 
 ![Animated walkthrough of the AWS Quick chat agent answering two questions about OASIS data. For the first question, about the top incident reasons across the organization, the agent runs code over the OASIS datasets, ranks the root causes, describes the patterns behind them, and suggests follow-up questions. For the second question, a follow-up that breaks root causes down by agent space or account, the agent returns tables by account and by Agent Space, a chart of root causes by account, and an explanation of what to fix first.](https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/images/images/dashboards/oasis-ai-walkthrough.gif)
 
+
+------
 
 All tabs share the filter controls for period (the last 6 months by default), payer, account name, account ID, Region, and Agent Space. The Executive Summary tab also has a **Run Type** filter, and the Investigations tab an **Investigation** filter. Select a bar, a slice, or a row to focus the tab on that value.
 
@@ -107,6 +121,9 @@ The first collection runs on the daily schedule. To collect right away, start th
 During deployment, `cid-cmd` creates the Athena views of the dashboard. The views read the last 6 months of collected data, the current month included.
 
 **Example**  
+
+------
+#### [ CloudFormation ]
  **Prerequisite**: To install this dashboard using CloudFormation, you need to install Foundational Dashboards CFN with version v4.0.0 or above as described [here](deployment-in-global-regions.md#deployment-in-global-region-deploy-dashboard) 
 
 1. Sign in to your **Data Collection** account. Choose the following Launch Stack button to open the **pre-populated stack template** in your CloudFormation.
@@ -125,6 +142,9 @@ During deployment, `cid-cmd` creates the Athena views of the dashboard. The view
 **Note**  
  **Troubleshooting:** If you see the error `No export named cid-CidExecArn found` during stack deployment, make sure you have completed the prerequisite steps.
 
+------
+#### [ Command Line ]
+
 1. Sign in to your **Data Collection** account.
 
 1. Open a command-line interface with permissions to run API requests in your AWS account. We recommend [AWS CloudShell](https://console.aws.amazon.com/cloudshell/home).
@@ -142,6 +162,8 @@ During deployment, `cid-cmd` creates the Athena views of the dashboard. The view
    ```
 
    Follow the instructions from the deployment wizard. For more information about command line options, see the [README](https://github.com/aws-solutions-library-samples/cloud-intelligence-dashboards-framework/?tab=readme-ov-file#command-line-tool-cid-cmd) or run `cid-cmd --help`.
+
+------
 
 ## Adding New Accounts and Regions
 <a name="adding-new-accounts-and-regions"></a>

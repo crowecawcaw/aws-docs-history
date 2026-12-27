@@ -60,6 +60,9 @@ To validate that the new Split Cost Allocation Data columns exist in CUR:
 
 **Example**  
 
+------
+#### [ Legacy CUR ]
+
 1. Open Athena console and change to CUR database
 
 1. Expand CUR table and filter it as in the below screenshots to view the columns: Split line item columns (relevant for EKS and ECS):
@@ -77,6 +80,9 @@ To validate that the new Split Cost Allocation Data columns exist in CUR:
    AWS Batch cost allocation tags (relevant only if you’re using AWS Batch on ECS):
 
     ![SCAD CUR Athena Table AWS Batch Tags Columns](https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/images/scad_cur_athena_table_batch_tags_columns.png) 
+
+------
+#### [ CUR 2.0 ]
 Run the following Athena query against the CUR 2.0 table:  
 EKS cost allocation tags columns (relevant only if you’re using EKS):  
 
@@ -137,6 +143,8 @@ Expected result:
 | 3 | aws_batch_compute_environment |
 +---+-------------------------------+
 ```
+
+------
 
 Only once you see all these columns (respective for the service you use), proceed to the dashboard deployment in the [Deployment](scad-containers-dashboard-deployment.md) chapter.
 

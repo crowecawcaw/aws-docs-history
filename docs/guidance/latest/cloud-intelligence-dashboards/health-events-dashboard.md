@@ -116,6 +116,9 @@ Get more familiar with the Dashboard using the live, interactive demo dashboard 
 <a name="deployment"></a>
 
 **Example**  
+
+------
+#### [ CloudFormation ]
  **Prerequisite**: To install this dashboard using CloudFormation, you need to install Foundational Dashboards CFN with version v4.0.0 or above as described [here](deployment-in-global-regions.md#deployment-in-global-region-deploy-dashboard) 
 
 1. Log in to your **Data Collection** Account. 1. Click the Launch Stack button below to open the **pre-populated stack template** in your CloudFormation.
@@ -133,6 +136,9 @@ Get more familiar with the Dashboard using the live, interactive demo dashboard 
 1. You can check the stack output for dashboard URLs.
 **Note**  
  **Troubleshooting:** If you see error "No export named cid-CidExecArn found" during stack deployment, make sure you have completed prerequisite steps.
+
+------
+#### [ Command Line ]
 An alternative method to install dashboards is the [cid-cmd](https://github.com/aws-solutions-library-samples/cloud-intelligence-dashboards-framework/blob/main/CID-CMD.md#command-line-tool-cid-cmd) tool.  
 
 1. Log in to your **Data Collection** Account.
@@ -152,6 +158,8 @@ An alternative method to install dashboards is the [cid-cmd](https://github.com/
    ```
 
    Please follow the instructions from the deployment wizard. More info about command line options are in the [Readme](https://github.com/aws-solutions-library-samples/cloud-intelligence-dashboards-framework/blob/main/CID-CMD.md#command-line-tool-cid-cmd) or `cid-cmd --help`.
+
+------
 
 ## Troubleshooting
 <a name="troubleshooting"></a>

@@ -26,6 +26,9 @@ Get more familiar with the Sustainability Proxy Metrics and Carbon Emissions Das
 <a name="deployment"></a>
 
 **Example**  
+
+------
+#### [ Command Line ]
 Install the dashboard using the [cid-cmd](https://github.com/aws-solutions-library-samples/cloud-intelligence-dashboards-framework/blob/main/CID-CMD.md#command-line-tool-cid-cmd) tool:  
 
 1. Log in to your **Data Collection** Account.
@@ -60,6 +63,9 @@ Install the dashboard using the [cid-cmd](https://github.com/aws-solutions-libra
      You will also be asked if you want to "Share the dashboard". This shares the dashboard with all Quick Sight users setup in your AWS account. If you want to restrict access, you can say no, which means only the current user can see it. You can share with selective users later using [Quick sharing features](https://docs.aws.amazon.com/quicksight/latest/user/sharing-a-dashboard.html).
 
      More info about command line options is in the [Readme](https://github.com/aws-solutions-library-samples/cloud-intelligence-dashboards-framework/blob/main/CID-CMD.md#command-line-tool-cid-cmd) or `cid-cmd --help`.
+
+------
+#### [ CloudFormation ]
  **Prerequisite**: To install this dashboard using CloudFormation, you need to install Foundational Dashboards CFN with version v4.0.0 or above as described [here](deployment-in-global-regions.md#deployment-in-global-region-deploy-dashboard).
 
 1. Log in to your **Data Collection** Account.
@@ -79,6 +85,8 @@ Install the dashboard using the [cid-cmd](https://github.com/aws-solutions-libra
 1. You can check the stack output for dashboard URLs.
 **Note**  
  **Troubleshooting:** If you see error "No export named cid-CidExecArn found" during stack deployment, make sure you have completed prerequisite steps.
+
+------
 
 ## Update
 <a name="update"></a>

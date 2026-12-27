@@ -45,6 +45,9 @@ Follow instructions depending on the CUR version you use:
 
 **Example**  
 
+------
+#### [ Legacy CUR ]
+
 1. Navigate in the AWS Console to the **Athena** service
 
 1. Select the **AwsDataCatalog** in the **DataSource** drop down
@@ -114,6 +117,9 @@ Follow instructions depending on the CUR version you use:
 
 1. Repeat the steps above on the **hourly\_view** and **resource\_view** datasets.
 
+------
+#### [ CUR 2.0 ]
+
 1. Navigate in the AWS Console to the **Athena** service
 
 1. Select the **AwsDataCatalog** in the **DataSource** drop down
@@ -164,6 +170,8 @@ Follow instructions depending on the CUR version you use:
 ![Inset show the run again button of the query window and the successful result](https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/images/cust_runagain.png)
 
 1. Repeat the steps above on the **hourly\_view** and **resource\_view** datasets.
+
+------
 
 ### Step 2. Modify Data Set in Amazon Quick Sight
 <a name="step-2-modify-data-set-in-amazon-quick-sight"></a>

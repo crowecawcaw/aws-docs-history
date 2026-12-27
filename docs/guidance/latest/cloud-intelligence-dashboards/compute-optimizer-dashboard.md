@@ -56,8 +56,14 @@ Get more familiar with the Dashboard using the live, interactive demo dashboard 
 <a name="deployment"></a>
 
 **Example**  
+
+------
+#### [ CloudFormation ]
 If you already have CUDOS, Cost Intelligence Dashboard or KPI Dashboard installed via CloudFormation as described [here](deployment-in-global-regions.md), you can update the Stack by setting DeployComputeOptimizerDashboard to "yes" and updating the path of Data Collection S3 bucket (if different from default).  
 If you do not have the stack installed, you can install using the instructions [here](deployment-in-global-regions.md) (you can ignore the Cost and Usage report part as it is not required for this dashboard).
+
+------
+#### [ Command Line ]
 An alternative method to install dashboards is the [cid-cmd](https://github.com/aws-solutions-library-samples/cloud-intelligence-dashboards-framework/blob/main/CID-CMD.md#command-line-tool-cid-cmd) tool.  
 
 1. Log in to your **Data Collection** Account.
@@ -85,6 +91,8 @@ An alternative method to install dashboards is the [cid-cmd](https://github.com/
    Tags that are using a dash as separator (`-`) are not supported by default. If you have this kind of tags you might need additional customization of a dataset compute\_optimizer\_all\_options. For example in `primary_tag` field you can use `parseJson(replace(tags, '-', '_'),'$.My_Tag')` 
 
    You can also define these tags later and apply to dashboard using `cid-cmd update --force --recursive` 
+
+------
 
 ## Update
 <a name="update"></a>

@@ -124,6 +124,9 @@ SELECT COUNT(*) FROM optimization_data.inventory_rds_db_clusters_data;
 <a name="step-3-deploy-the-dashboard"></a>
 
 **Example**  
+
+------
+#### [ CloudFormation ]
 **Prerequisite**  
 To install this dashboard using AWS CloudFormation, install the Foundational Dashboards template version v4.0.0 or above. For steps, see [Deploying dashboards in the global Region](deployment-in-global-regions.md#deployment-in-global-region-deploy-dashboard).
 
@@ -145,6 +148,9 @@ To install this dashboard using AWS CloudFormation, install the Foundational Das
 **Troubleshooting**  
 If you see the error "No export named cid-CidExecArn found", confirm that you completed the [prerequisite steps](deployment-in-global-regions.md#deployment-in-global-region-deploy-dashboard).
 
+------
+#### [ Command Line ]
+
 1. Sign in to your **Data Collection** account.
 
 1. Open a command-line interface with permissions to run API requests. We recommend [AWS CloudShell](https://console.aws.amazon.com/cloudshell).
@@ -163,6 +169,8 @@ If you see the error "No export named cid-CidExecArn found", confirm that you co
 
    Follow the deployment wizard. The wizard prompts you for the CUR database and table. For more information about command line options, see the [README](https://github.com/aws-solutions-library-samples/cloud-intelligence-dashboards-framework/?tab=readme-ov-file#command-line-tool-cid-cmd) on the GitHub website or run `cid-cmd --help`.
 
+------
+
 ### Step 4: Verify the dashboard views
 <a name="step-4-verify-the-dashboard-views"></a>
 
@@ -178,6 +186,9 @@ For the full list of views, see [Views reference](#views-reference).
 <a name="usage-guide"></a>
 
 **Example**  
+
+------
+#### [ RDS Inventory ]
 Start on the RDS Inventory tab for a fleet-wide overview of your Amazon RDS and Amazon Aurora estate: what you run, where, and on which engines and instance types. This tab provides:  
 + Headline KPIs: total instances, accounts, Regions, database engines, and instance classes
 + Instance distribution by account, Region, and engine to spot concentration and sprawl
@@ -185,6 +196,9 @@ Start on the RDS Inventory tab for a fleet-wide overview of your Amazon RDS and 
 + A daily instance-count trend to track fleet growth over time
 + A dynamic group-by control to pivot the breakdown by account, Region, engine, instance class, or processor type
 + A detailed inventory table you can filter, sort, and export for offline analysis
+
+------
+#### [ RDS Version and Maintenance ]
 Use the RDS Version and Maintenance tab to keep engines current and stay ahead of end-of-support and maintenance events. This tab provides:  
 + Headline KPIs: total instances, instances on the latest major and minor versions, auto-minor-upgrade adoption, instances in Extended Support, and pending maintenance actions
 + Fleet percentage on the latest major and minor versions, shown as gauges
@@ -194,6 +208,9 @@ Use the RDS Version and Maintenance tab to keep engines current and stay ahead o
 + Count of instances in Extended Support and the associated monthly charges
 + Auto minor version upgrade adoption
 + Pending maintenance actions per instance, with current, forced, and auto-apply dates
+
+------
+#### [ RDS Security and Resiliency ]
 Review the security and resiliency posture of every database on the RDS Security and Resiliency tab. This tab provides:  
 + Headline KPIs: total instances, unencrypted instances, active certificates, Multi-AZ instances, publicly accessible instances, and Database Insights Advanced-mode instances
 + Storage encryption coverage, with a fleet encryption percentage and an unencrypted count
@@ -203,12 +220,18 @@ Review the security and resiliency posture of every database on the RDS Security
 + Storage autoscaling enablement
 + Amazon CloudWatch Database Insights mode (Standard or Advanced)
 + A configuration summary with color-coded OK and attention indicators
+
+------
+#### [ RDS Snapshot Backup ]
 Monitor backup and recovery readiness on the RDS Snapshot Backup tab. This tab provides:  
 + Headline KPIs: total instances, instances with automated backups disabled, instances without a recent backup, and average backup percentage
 + Daily backup coverage for both DB instances and Aurora clusters
 + Backup percentage over the last 14 and 30 days
 + Backup coverage broken down by account, Region, and engine
 + A snapshot backup history table for detailed review
+
+------
+#### [ RDS Cost and Usage ]
 Analyze Amazon RDS and Amazon Aurora spend and find savings on the RDS Cost and Usage tab. This tab provides:  
 + Headline KPIs: total RDS and Aurora spend, Aurora I/O-Optimized savings, and I/O-Optimized recommendation count
 + Amortized cost by account, Region, and engine, reflecting Reserved Instance and Savings Plans discounts
@@ -217,6 +240,8 @@ Analyze Amazon RDS and Amazon Aurora spend and find savings on the RDS Cost and 
 + Amazon Aurora I/O-Optimized recommendations per cluster, with I/O percentage and estimated monthly savings
 + Cost breakdown by usage type and instance
 + A cost dimension group-by control
+
+------
 
 ## Views reference
 <a name="views-reference"></a>

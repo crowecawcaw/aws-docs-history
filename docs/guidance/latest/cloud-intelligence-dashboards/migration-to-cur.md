@@ -33,6 +33,9 @@ You can query the data to make sure that the data are identical.
 
 **Example**  
 
+------
+#### [ CUR 2.0 ]
+
 ```sql
 SELECT
     billing_period,
@@ -41,6 +44,9 @@ FROM cid_data_export.cur2
 GROUP BY 1
 ```
 
+------
+#### [ Legacy CUR ]
+
 ```sql
 SELECT
     concat("`year`", '`-`', "`month`") AS billing_period,
@@ -48,6 +54,8 @@ SELECT
 FROM cid_cur.cur -- replace with your legacy CUR table
 GROUP BY 1
 ```
+
+------
 
 Proceed to the next step once you have the data returned by Athena query above for several billing periods.
 

@@ -5,102 +5,91 @@
 ## Introduction
 <a name="introduction"></a>
 
-This dashboard provides insights on resources reaching extended support and projects the cost of extended support based on resource usage over a given period of time.
+When a major engine or Kubernetes version reaches the end of standard support, you can keep running it with Extended Support for an additional fee, or upgrade. The Extended Support Cost Projection Dashboard helps you plan these upgrades. It shows which resources reach Extended Support in the next 3, 6, and 12 months and beyond, and estimates what Extended Support would cost each month based on the last 30 days of usage.
 
-Services with extended support covered by this dashboard:
+The dashboard covers:
++ Amazon RDS and Amazon Aurora databases. See [Amazon RDS Extended Support](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html).
++ Amazon EKS clusters. See [Amazon EKS Extended Support](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html#extended-support-faqs).
++ Amazon OpenSearch Service domains that run Elasticsearch or OpenSearch. See [Amazon OpenSearch Service Extended Support](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html#standard-support-extended-suppport).
++ Amazon ElastiCache clusters. See [Amazon ElastiCache Extended Support](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/extended-support.html).
++ Amazon DocumentDB instance-based clusters. See [Amazon DocumentDB Extended Support](https://docs.aws.amazon.com/documentdb/latest/devguide/extended-support.html) and the [engine version support dates](https://docs.aws.amazon.com/documentdb/latest/devguide/docdb-version-support-dates.html).
 
- **ElastiCache Extended Support** 
+Explore the [demo dashboard with synthetic data](https://cid.workshops.aws.dev/demo?dashboard=extended-support-cost-projection&sheet=default) to see each tab in action.
 
-With ElastiCache Extended Support, you can continue running your cache on a major engine version past the end of standard support date for an additional cost. If you don’t upgrade after the end of standard support date, you will be charged.
+Key capabilities:
 
-Extended Support provides the following updates and technical support:
-+ Security updates for critical and high CVEs for your cache and cache engine
-+ Bug fixes and patches for critical issues
-+ The ability to open support cases and receive troubleshooting help within the standard ElastiCache service level agreement
+**Example**  
 
-This dashboard provides a clear view on ElastiCache clusters reaching extended support in the next 3, 6, 12 months, and beyond.
+------
+#### [ RDS ]
+See which Amazon RDS and Aurora databases reach Extended Support and what it will cost.  
++ Extended Support dates by engine version: start of year 1-2 pricing, start of year 3 pricing, and end of Extended Support
++ Databases reaching Extended Support in less than 3 months, in 3 to 6 months, in 6 to 12 months, and in more than 12 months, with their estimated cost
++ Estimated monthly cost for year 1, year 2, and year 3
++ vCPU or ACU hours of usage and their timeline, grouped by tag, account, engine, or engine version
++ Estimated cost breakdown down to the database instance  
+![The RDS tab showing the Extended Support dates by engine version, the databases reaching Extended Support and their estimated cost by time window, and the estimated monthly cost for years 1, 2, and 3.](https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/images/images/dashboards/extended-support-rds.png)
 
-It presents the estimated monthly cost of extended support, and allows you to drill down to cluster level, to review where your usage and estimated cost will be if, and when, your clusters enter the extended support period.
+------
+#### [ EKS ]
+See which Amazon EKS clusters run a Kubernetes version in or near Extended Support.  
++ Start and end of Extended Support and the estimated cost by Kubernetes version
++ Clusters reaching Extended Support by time window, with their estimated cost
++ Estimated monthly cost
++ Hours of usage and their timeline, grouped by tag, account, or cluster version
++ Estimated cost breakdown down to the cluster
 
-See also:
-+  [Amazon ElastiCache Extended Support](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/extended-support.html) 
+  You can choose which clusters enter Extended Support and which are upgraded automatically with the [cluster upgrade policy](https://docs.aws.amazon.com/eks/latest/userguide/view-upgrade-policy.html).  
+![The EKS tab showing the Extended Support dates and estimated cost by Kubernetes version, the clusters reaching Extended Support by time window, and the estimated monthly cost.](https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/images/images/dashboards/extended-support-eks.png)
 
- **EKS Extended Support** 
+------
+#### [ OpenSearch ]
+See which Amazon OpenSearch Service domains run an Elasticsearch or OpenSearch version in or near Extended Support. Only versions with announced Extended Support dates are shown.  
++ Start and end of Extended Support and the estimated cost by engine version
++ Domains reaching Extended Support by time window, with their estimated cost
++ Estimated monthly cost
++ Hours of usage and their timeline, grouped by tag, account, or engine version
++ Estimated cost breakdown down to the domain  
+![The OpenSearch tab showing the Extended Support dates and estimated cost by Elasticsearch and OpenSearch version, the domains reaching Extended Support by time window, and the estimated monthly cost.](https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/images/images/dashboards/extended-support-opensearch.png)
 
-With Amazon EKS Extended Support, you can continue running your EKS clusters on a version that has reached the end of its standard support, for an additional 12 months.
+------
+#### [ ElastiCache ]
+See which Amazon ElastiCache clusters run an engine version in or near Extended Support. Only versions with announced Extended Support dates are shown.  
++ Start and end of Extended Support and the current pricing period by engine version
++ Clusters reaching Extended Support by time window, with their estimated cost
++ Estimated monthly cost for year 1, year 2, and year 3
++ Hours of usage and their timeline, grouped by tag, account, or engine version
++ Estimated cost breakdown down to the cluster  
+![The ElastiCache tab showing the Extended Support dates by engine version, the clusters reaching Extended Support by time window, and the estimated monthly cost for years 1, 2, and 3.](https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/images/images/dashboards/extended-support-elasticache.png)
 
-During extended support, Amazon EKS clusters will receive ongoing security patches for the Kubernetes control plane. Additionally, Amazon EKS will release patches for specific add-ons.
+------
+#### [ DocumentDB ]
+See which Amazon DocumentDB instances run an engine version in Extended Support. Only versions with announced Extended Support dates are shown. Elastic clusters are left out because Extended Support doesn’t apply to them.  
++ Start and end of Extended Support and the current pricing period by engine version
++ Instances reaching Extended Support by time window, with their estimated cost
++ Estimated monthly cost for year 1, year 2, and year 3, at 80% (years 1 and 2) and 160% (year 3) of the standard On-Demand instance rate
++ Hours of usage and their timeline, grouped by tag, account, or engine version
++ Estimated cost breakdown down to the instance  
+![The DocumentDB tab showing the Extended Support dates for version 3.6, the instances reaching Extended Support by time window, and the estimated monthly cost for years 1, 2, and 3.](https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/images/images/dashboards/extended-support-documentdb.png)
 
-This dashboard provides a clear view on EKS clusters reaching extended support in the next 3, 6, 12 months, and beyond.
+------
 
-It presents the estimated monthly cost of extended support, and allows you to drill down to cluster level, to review where your usage and estimated cost will be if, and when, your clusters enter the extended support period.
-
-See also:
-+  [Amazon EKS Extended Support FAQs](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html#extended-support-faqs) 
-
- **RDS Extended Support** 
-
-With Amazon RDS Extended Support, you can continue running your database on a major engine version past the RDS end of standard support date for an additional cost.
-
-The dashboard provides a clear view on databases reaching extended support in the next 3, 6, 12 months, and beyond.
-
-It presents the estimated monthly cost of extended support, and allows you to drill down to database instance level, to review where your usage and estimated cost will be if, and when, your databases enter the extended support period.
-
-See also:
-+  [Using Amazon RDS Extended Support](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html) 
-
- **OpenSearch Extended Support** 
-
-With Amazon OpenSearch Extended Support, you can continue running your legacy ElasticSearch and OpenSearch versions beyond end of Standard Support for an incremental flat fee over regular instance pricing.
-
-The dashboard provides a clear view on ElasticSearch and OpenSearch domains reaching extended support in the next 3, 6, 12 months, and beyond.
-
-It presents the estimated monthly cost of extended support, and allows you to drill down to domain level, to review where your usage and estimated cost will be if, and when, your domains enter the extended support period.
-
-See also:
-+  [Using Amazon OpenSearch Extended Support](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html#standard-support-extended-suppport) 
-
- **Amazon DocumentDB Extended Support** 
-
-With Amazon DocumentDB Extended Support, you can continue running your instance-based clusters on a major engine version past the end of standard support date for an additional cost.
-
-Extended Support provides the following updates and technical support:
-+ Security updates for critical and high common vulnerabilities and exposures (CVEs) for your instance or cluster
-+ Bug fixes and patches for critical issues
-+ The ability to open support cases and receive troubleshooting help within the standard Amazon DocumentDB service level agreement
-
-Currently, only Amazon DocumentDB version 3.6 is affected. Its standard support ended on March 30, 2026, and Amazon DocumentDB started charging the Extended Support premium on July 1, 2026. Year 3 pricing starts on March 31, 2028.
-
-The dashboard covers instance-based clusters only. Amazon DocumentDB elastic clusters are compatible with MongoDB 5.0 only, so Amazon DocumentDB 3.6 Extended Support doesn’t apply to them.
-
-This dashboard provides a clear view on Amazon DocumentDB clusters reaching extended support in the next 3, 6, 12 months, and beyond.
-
-It presents the estimated monthly cost of extended support. You can drill down to the instance level to review your usage and estimated cost when your clusters enter the extended support period.
-
-See also:
-+  [Amazon DocumentDB Extended Support](https://docs.aws.amazon.com/documentdb/latest/devguide/extended-support.html) 
-+  [Amazon DocumentDB engine version support dates](https://docs.aws.amazon.com/documentdb/latest/devguide/docdb-version-support-dates.html) 
-+  [Amazon DocumentDB pricing](https://aws.amazon.com/documentdb/pricing/) 
-
-## Demo Dashboard
-<a name="demo-dashboard"></a>
-
-Get more familiar with the Dashboard using the live, interactive demo dashboard following this [link](https://cid.workshops.aws.dev/demo?dashboard=extended-support-cost-projection&sheet=default) 
-
-![Extended Support Cost Projection Dashboard](https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/images/rdsxtsuppcp.png)
-
+All tabs share the filter controls for environment tag, payer account, linked account, and engine or cluster version. The RDS tab also has an **Engine** filter. Use **Group By** to change the grouping of the usage charts, and select an item in **Hours of Usage** to focus the tab on it.
 
 ## Prerequisites
 <a name="prerequisites"></a>
 
-1. Deploy the [Foundational dashboards (CUDOS, CID, KPI)](deployment-in-global-regions.md) to ensure cost and usage information is available to produce the cost projection for RDS Extended Support based on actual usage for a given period of time.
+1. Deploy the [Foundational dashboards (CUDOS, CID, KPI)](deployment-in-global-regions.md). The dashboard uses your cost and usage data to estimate Extended Support costs.
 
-1. Deploy or update [Data Collection Lab](data-collection.md) and make sure Inventory Data collection module is enabled. Version 3.14.13 or higher required. This version adds Amazon DocumentDB instances to the Inventory module.
+1. Deploy or update the [Data Collection Lab](data-collection.md) to version 3.14.13 or later, and turn on the Inventory module. Each tab needs its inventory object: `RdsDbInstances` and `RdsDbClusters` for RDS, `EKSClusters` for EKS, `OpensearchDomains` for OpenSearch, `ElasticacheClusters` for ElastiCache, and `DocdbInstances` for DocumentDB.
 
 ## Deployment
 <a name="deployment"></a>
 
 **Example**  
+
+------
+#### [ CloudFormation ]
  **Prerequisite**: To install this dashboard using CloudFormation, you need to install Foundational Dashboards CFN with version v4.0.0 or above as described [here](deployment-in-global-regions.md#deployment-in-global-region-deploy-dashboard) 
 
 1. Log in to your **Data Collection** Account.
@@ -120,6 +109,9 @@ Get more familiar with the Dashboard using the live, interactive demo dashboard 
 1. You can check the stack output for dashboard URLs.
 **Note**  
  **Troubleshooting:** If you see error "No export named cid-CidExecArn found" during stack deployment, make sure you have completed prerequisite steps.
+
+------
+#### [ Command Line ]
 An alternative method to install dashboards is the [cid-cmd](https://github.com/aws-solutions-library-samples/cloud-intelligence-dashboards-framework/blob/main/CID-CMD.md#command-line-tool-cid-cmd) tool.  
 
 1. Log in to your **Data Collection** Account.
@@ -138,12 +130,14 @@ An alternative method to install dashboards is the [cid-cmd](https://github.com/
     cid-cmd deploy --dashboard-id extended-support-cost-projection
    ```
 
-   Please follow the instructions from the deployment wizard. More info about command line options are in the [Readme](https://github.com/aws-solutions-library-samples/cloud-intelligence-dashboards-framework/blob/main/CID-CMD.md#command-line-tool-cid-cmd) or `cid-cmd --help`.
+   Follow the instructions of the deployment wizard. More info about command line options are in the [Readme](https://github.com/aws-solutions-library-samples/cloud-intelligence-dashboards-framework/blob/main/CID-CMD.md#command-line-tool-cid-cmd) or `cid-cmd --help`.
+
+------
 
 ## Update
 <a name="update"></a>
 
-Please note that dashboards are not updated with update of CloudFormation Stack. When a new version of the dashboard template is released, you can update your dashboard by running the following command in your command-line interface:
+Updating the CloudFormation stack doesn’t update the dashboard. When a new version of the dashboard is released, update it by running the following command in your command-line interface:
 
 ```bash
 cid-cmd update --dashboard-id extended-support-cost-projection

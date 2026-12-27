@@ -102,6 +102,9 @@ This customization requires several manual steps:
 
 **Example**  
 
+------
+#### [ Simple Conversion ]
+
 ```sql
 switch( ${Currency},
     "$", {unblended_cost},
@@ -110,6 +113,9 @@ switch( ${Currency},
 )
 ```
 
+------
+#### [ Multi Currency ]
+
 ```sql
 switch( ${Currency},
     "$", switch(substring(region, 1, 4), 'cn-', {unblended_cost} * {currencyconversionrate}, {unblended_cost}),
@@ -117,6 +123,8 @@ switch( ${Currency},
     NULL
 )
 ```
+
+------
 
 ![Cost in USD](https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/images/customizations/currency-conversion/cost-usd.png)
 

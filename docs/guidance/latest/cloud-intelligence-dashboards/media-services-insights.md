@@ -52,6 +52,9 @@ Deploy the [CID Foundational Dashboards](dashboard-foundational.md) stack. This 
 <a name="media-services-insights-deployment"></a>
 
 **Example**  
+
+------
+#### [ CloudFormation ]
  **Prerequisite**: To install this dashboard using CloudFormation, you need to install the [Data Exports Lab](data-exports.md) 
 
 1. Log in to your **Data Collection** Account.
@@ -71,6 +74,9 @@ Deploy the [CID Foundational Dashboards](dashboard-foundational.md) stack. This 
 1. You can check the stack output for dashboard URLs.
 **Note**  
  **Troubleshooting:** If you see error "No export named cid-CidExecArn found" during stack deployment, make sure you have completed prerequisite steps.
+
+------
+#### [ Command Line ]
 An alternative method to install dashboards is the [cid-cmd](https://github.com/aws-solutions-library-samples/cloud-intelligence-dashboards-framework/blob/main/CID-CMD.md#command-line-tool-cid-cmd) tool.  
 
 1. Log in to your **Data Collection** Account.
@@ -90,6 +96,9 @@ An alternative method to install dashboards is the [cid-cmd](https://github.com/
    ```
 
    Please follow the instructions from the deployment wizard. More info about command line options are in the [Readme](https://github.com/aws-solutions-library-samples/cloud-intelligence-dashboards-framework/blob/main/CID-CMD.md#command-line-tool-cid-cmd) or `cid-cmd --help`.
+
+------
+#### [ Terraform ]
 You can deploy the Media Services Insights Dashboard using the [CID Terraform module](https://github.com/aws-solutions-library-samples/cloud-intelligence-dashboards-framework/tree/main/terraform/cicd-deployment).  
  **Prerequisite**: Complete the foundational Terraform deployment as described in the [Foundational Dashboards deployment guide](deployment-in-global-regions.md#deployment-in-global-region-deploy-dashboard) (select the **Terraform** tab) before deploying additional dashboards. This dashboard also needs the [Data Exports](data-exports.md) stack, which the foundational Terraform deployment includes. It is disabled by default (`msih = "no"`) because it shows data only for payers with AWS Elemental usage.
 
@@ -126,6 +135,8 @@ If you are adding this dashboard to an existing Terraform deployment, `terraform
 
    For detailed instructions, refer to the [Terraform Deployment README](https://github.com/aws-solutions-library-samples/cloud-intelligence-dashboards-framework/blob/main/terraform/cicd-deployment/README.md).
 
+------
+
 ## Update
 <a name="update"></a>
 
@@ -150,6 +161,9 @@ cid-cmd update --dashboard-id media-services-insights
 There are multiple tabs available in this dashboard.
 
 **Example**  
+
+------
+#### [ Executive Summary Tab ]
 Start with the Executive Summary to get a high-level view of your media services spending and usage patterns. This tab provides:  
 + Total media services costs and month-over-month trends
 + Service-wise cost breakdown and utilization metrics
@@ -158,6 +172,9 @@ Start with the Executive Summary to get a high-level view of your media services
 + Key performance indicators and cost optimization opportunities
 + Regional distribution of media services usage
 + Monthly cost forecasting and budget tracking
+
+------
+#### [ MediaConnect Tab ]
 Monitor live video transport costs and connection performance:  
 + Connection usage patterns and data transfer volumes
 + Cost breakdown by connection type and region
@@ -166,6 +183,9 @@ Monitor live video transport costs and connection performance:
 + Data transfer cost optimization opportunities
 + Connection uptime and reliability metrics
 + Regional cost comparison for optimal placement
+
+------
+#### [ MediaConvert Tab ]
 Track transcoding job costs and queue performance:  
 + Job processing costs by queue and priority
 + Queue utilization and processing time analysis
@@ -175,6 +195,9 @@ Track transcoding job costs and queue performance:
 + Processing time trends and optimization opportunities
 + Cost per minute of content processed
 + Peak usage periods and capacity planning
+
+------
+#### [ MediaLive Tab ]
 Analyze live streaming costs and channel utilization:  
 + Channel costs by type and configuration
 + Input/output bandwidth utilization
@@ -184,6 +207,9 @@ Analyze live streaming costs and channel utilization:
 + Encoding profile cost optimization
 + Redundancy configuration cost impact
 + Peak concurrent channel usage
+
+------
+#### [ MediaPackage Tab ]
 Review packaging and origination costs:  
 + Endpoint usage and request volume analysis
 + Content delivery cost breakdown
@@ -193,6 +219,9 @@ Review packaging and origination costs:
 + Content protection and DRM costs
 + Harvest job costs and optimization
 + CDN integration cost analysis
+
+------
+#### [ MediaTailor Tab ]
 Examine ad insertion costs and session analytics:  
 + Session volume and ad request patterns
 + Personalization costs and revenue impact
@@ -203,32 +232,51 @@ Examine ad insertion costs and session analytics:
 + Revenue per session analysis
 + Peak traffic handling and scaling costs
 
+------
+
 ## Cost Optimization Recommendations
 <a name="cost-optimization-recommendations"></a>
 
 There are several ways to optimize your Elemental costs. Below are some of them.
 
 **Example**  
+
+------
+#### [ Reserved Capacity ]
 + Purchase MediaLive reserved instances for predictable live streaming workloads (up to 75% savings)
 + Consider MediaConvert reserved capacity for consistent transcoding volumes
 + Analyze usage patterns to determine optimal reservation terms (1-year vs 3-year)
 + Monitor reservation utilization and adjust capacity as needed
+
+------
+#### [ Right-sizing and Configuration ]
 + Review MediaLive channel configurations and encoding profiles
 + Optimize MediaConvert job settings for cost-effective processing
 + Implement appropriate redundancy levels based on content criticality
 + Use efficient encoding presets to reduce processing time and costs
+
+------
+#### [ Data Transfer ]
 + Leverage CloudFront for global content delivery and reduced origin costs
 + Place MediaConnect flows and MediaLive channels in optimal regions
 + Implement efficient caching strategies for MediaPackage endpoints
 + Use VPC endpoints to reduce data transfer costs between services
+
+------
+#### [ Operational Efficiency ]
 + Implement automated scaling for MediaLive channels based on demand
 + Use MediaTailor’s server-side ad insertion to reduce CDN costs
 + Monitor and optimize MediaPackage harvest jobs scheduling
 + Implement proper content lifecycle management to reduce storage costs
+
+------
+#### [ Monitoring ]
 + Set up cost anomaly detection for unusual spending patterns
 + Create budget alerts for each media service
 + Monitor service-specific metrics to identify optimization opportunities
 + Regular review of unused or underutilized resources
+
+------
 
 ## Authors & Contributors
 <a name="authors-contributors"></a>

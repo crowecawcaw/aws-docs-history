@@ -224,6 +224,9 @@ SELECT * FROM optimization_data.kiro_user_activity LIMIT 10;
 <a name="step-5-deploy-the-quick-suite-dashboard"></a>
 
 **Example**  
+
+------
+#### [ CloudFormation ]
  **Prerequisite**: To install this dashboard using CloudFormation, you need to install Foundational Dashboards CFN with version v4.0.0 or above as described [here](deployment-in-global-regions.md#deployment-in-global-region-deploy-dashboard) 
 
 1. Sign in to your **Data Collection** account. Choose the Launch Stack button below to open the **pre-populated stack template** in your CloudFormation.
@@ -242,6 +245,9 @@ SELECT * FROM optimization_data.kiro_user_activity LIMIT 10;
 **Note**  
  **Troubleshooting:** If you see error "No export named cid-CidExecArn found" during stack deployment, make sure you have completed prerequisite steps.
 
+------
+#### [ Command Line ]
+
 1. Sign in to your **Data Collection** account.
 
 1. Open a command-line interface with permissions to run API requests in your AWS account. We recommend [AWS CloudShell](https://console.aws.amazon.com/cloudshell).
@@ -259,6 +265,8 @@ SELECT * FROM optimization_data.kiro_user_activity LIMIT 10;
    ```
 
    Follow the instructions from the deployment wizard. For more information about command line options, see the [README](https://github.com/aws-solutions-library-samples/cloud-intelligence-dashboards-framework/?tab=readme-ov-file#command-line-tool-cid-cmd) or run `cid-cmd --help`.
+
+------
 
 ### Step 6: Trigger Initial SPICE Refresh
 <a name="step-6-trigger-initial-spice-refresh"></a>
@@ -288,6 +296,9 @@ You do not need to redeploy the dashboard. New accounts automatically appear as 
 A typical review runs left to right. Set the **Billing period** to the month you are reviewing, read the Executive Summary to see whether the licence pool is the right size, use User Engagement to decide what to do about individual licences, and use Credit & Overage Tracking to spot people on the wrong tier. Model & Client Breakdown answers a separate question about which models and clients your developers actually work in.
 
 **Example**  
+
+------
+#### [ Executive Summary ]
 This tab answers whether you are buying the right number of Kiro licences and whether they are being used. The first three KPIs come from billing data and count **licences**; the next three come from the activity report and count **usage**. They deliberately measure different populations and will not reconcile with each other, because CUR also covers accounts whose Kiro activity report you are not collecting.  
 +  **Total Kiro Subscriptions**: licences that appear on the selected month’s bill. This is your licence pool for that month, and it is the denominator for everything else on the tab. A licence cancelled in a previous month simply has no fee line in the selected month and drops out on its own.
 +  **Active Kiro Licences**: of those, the ones that consumed credits during the month. Someone was working in Kiro on this licence.
@@ -297,6 +308,9 @@ This tab answers whether you are buying the right number of Kiro licences and wh
 +  **Daily Active Users by Client Type**: the same population broken down by day, which shows whether usage is steady or concentrated in bursts.
 +  **Credits by Subscription Tier**: where consumption sits across Pro, ProPlus, ProMax, and Power. Read alongside the tier recommendations on the next tab.
 +  **Messages by Model**: which models drive the most activity.
+
+------
+#### [ User Engagement ]
 This tab is where you decide what to do about individual licences. The **User Summary** pivot handles people who are using Kiro, and the **Idle Kiro Licences** table handles the ones who are not.  
 +  **Users by Message Count** and **Top 50 Users by Message Count**: identify your heaviest users and likely internal champions. The Top 50 chart colors each bar by model, so you can also see whose work depends on which model.
 +  **User Summary**: one row per user per month, with total messages, credits used, plan credits, monthly utilization percentage, credits per message, and a tier recommendation of Upgrade Candidate, Downgrade Candidate, Review Overage Settings, or Right-Sized. Because plan credits reset monthly, select a single month for these figures to be meaningful.
@@ -305,15 +319,23 @@ This tab is where you decide what to do about individual licences. The **User Su
   +  **Months Active**: how long the person used Kiro before going quiet. This is the column that prevents over-reacting. Somebody productive for a year who has been quiet for two months, perhaps on parental leave or between projects, is a different case from a licence barely touched since it was bought.
   +  **Months Idle**: whole calendar months of no credit consumption, measured to the last day of the selected period.
   +  **Monthly Fee** and **Inactivity Cost**: what the licence costs per month, taken from what CUR actually charged rather than from a price list, and Months Idle multiplied by that fee. Inactivity Cost is cumulative across the whole idle stretch rather than for the selected month alone, so a licence idle since March shows six months of fees in a September review, not one.
+
+------
+#### [ Credit & Overage Tracking ]
 This tab is about whether individual users are on the right plan. The three KPIs mark out the two ends of the utilization range, and the pivot shows who sits where.  
 +  **Users at Risk**: users at or above 75% of their monthly plan credits. They are on course to exceed their plan.
 +  **Users in Overage**: users who have already exceeded it and are consuming credits at the overage rate.
 +  **Users Below 25% of Plan**: users who consumed less than a quarter of their allowance. Treat this list differently from the idle licences: low credit consumption is not the same as low productivity, since an experienced developer can be effective on very few credits. Share it with the relevant team managers to judge whether Kiro is landing, rather than acting on it directly.
 +  **Daily Credits Used vs Overage**: daily burn rate with the overage portion stacked on top, which shows when in the month users cross their plan limit.
 +  **Monthly Credits and Overage by User**: per-user detail behind the three KPIs, with plan credits, credits used, utilization percentage, overage credits, and the tier recommendation.
+
+------
+#### [ Model & Client Breakdown ]
 This tab describes how developers work rather than what it costs. Use it when choosing which models to make available, or when sizing the impact of a model deprecation.  
 +  **Daily Messages by Model**: a stacked bar chart of model popularity over time.
 +  **Monthly Messages by Model and Client Type**: message volumes and distinct user counts grouped by model, client type, and subscription tier.
+
+------
 This tab reports **messages**, not credits. The Kiro activity report writes a user’s daily credit total on a single one of that user’s model rows rather than splitting it per model, so credits cannot be attributed to an individual model from this data source. Any per-model credit figure would report which row happened to carry the total, not which model spent it.
 
 ### How licences are counted

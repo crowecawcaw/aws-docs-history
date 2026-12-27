@@ -20,34 +20,51 @@ The dashboard has the following tabs. Each tab ends with a request-level detail 
 Explore the [demo dashboard with synthetic data](https://cid.workshops.aws.dev/demo?dashboard=build) to see each tab in action.
 
 **Example**  
+
+------
+#### [ Overview ]
 Start on the Overview tab for the top-level picture: how much Bedrock is used, how many tokens it consumes, and who the biggest consumers are. This tab provides:  
 + Headline KPIs: requests, callers, accounts, error rate, and input, output, cache read, and cache write tokens
 + Token consumption per day by the dimension you choose with the **Group By** control: account, Region, operation, model, model category, caller role, caller session, or any taxonomy field you added
 + Total tokens and a top-10 ranking for the same dimension
 + Daily request and token trends, and requests and tokens by model  
 ![The Overview tab showing KPI tiles for requests, callers, accounts, error rate and tokens, and daily token consumption grouped by caller role with a donut and a ranking of the top roles.](https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/images/images/dashboards/build-overview.png)
+
+------
+#### [ Usage Breakdown ]
 Use the Usage Breakdown tab to see who and what uses Bedrock. This tab provides:  
 + Operations, model categories, models, and Regions as donuts, each with a daily trend; the **Show** control switches them between tokens and requests
 + Tokens and requests per account, and tokens per day stacked by account
 + Average request size and a heat map of daily token volume
 + A ranked table of tokens and requests by account, caller role, and caller session, with a daily trend and a data bar  
 ![The Usage Breakdown tab showing donuts and daily trends of tokens by operation, model category, model and Region, and token usage by account.](https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/images/images/dashboards/build-usage-breakdown.png)
+
+------
+#### [ Reliability ]
 Find what fails and why on the Reliability tab. This tab provides:  
 + Headline KPIs: error rate, failed requests, throttled requests, and responses stopped by the maximum token limit
 + Successful and failed requests per day
 + The daily percentage of each request outcome: successful, validation error, throttled, server error, not found, or other error
 + Requests by outcome and error code, and the stop reason breakdown  
 ![The Reliability tab showing KPI tiles for error rate, failed and throttled requests and max token cutoffs, daily successful and failed requests, request outcomes per day, errors by error code and stop reasons.](https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/images/images/dashboards/build-reliability.png)
+
+------
+#### [ Capacity & Cost Drivers ]
 See how your traffic is served on the Capacity & Cost Drivers tab. This tab provides:  
 + Traffic types: on-demand in a single Region, through a geographic or global cross-Region inference profile, or through an application inference profile
 + Capacity model (on-demand or provisioned) and the service tier reported by the model, each with a daily trend
 + Cache read and cache write tokens per day, and the daily prompt cache hit rate  
 ![The Capacity and Cost Drivers tab showing donuts and daily trends of traffic types, capacity model and service tier, cache read and write tokens per day and the cache hit rate.](https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/images/images/dashboards/build-capacity-cost-drivers.png)
+
+------
+#### [ Raw Data Explorer ]
 Investigate individual requests on the Raw Data Explorer tab. This tab provides:  
 + A request-level table with time, request ID, account, Region, caller session and role, model, operation, error code, stop reason, prompt and response previews, and token counts
 + A filter above each column of that table
 + A token usage table per request, including cache read and cache write tokens  
 ![The Raw Data Explorer tab showing a row of filters above a request-level table with time, request ID, account, Region, caller, model, operation, error code, stop reason and prompt preview columns.](https://docs.aws.amazon.com/guidance/latest/cloud-intelligence-dashboards/images/images/dashboards/build-raw-data-explorer.png)
+
+------
 
 All tabs share the filter controls for date range (the last 6 months by default), Region, operation, model ID, caller session, and AWS account.
 
@@ -251,6 +268,9 @@ Before deploying the dashboard, verify all of the following:
 During deployment, `cid-cmd` creates the `bedrock_invocations_view` Athena view in the Athena database you select. The view reads the `bedrock_logs` table from the Data Collection database, which `cid-cmd` finds by looking for that table (the default is `optimization_data`).
 
 **Example**  
+
+------
+#### [ CloudFormation ]
  **Prerequisite**: To install this dashboard using CloudFormation, you need to install Foundational Dashboards CFN with version v4.0.0 or above as described [here](deployment-in-global-regions.md#deployment-in-global-region-deploy-dashboard) 
 
 1. Sign in to your **Data Collection** account. Choose the following Launch Stack button to open the **pre-populated stack template** in your CloudFormation.
@@ -269,6 +289,9 @@ During deployment, `cid-cmd` creates the `bedrock_invocations_view` Athena view 
 **Note**  
  **Troubleshooting:** If you see the error `No export named cid-CidExecArn found` during stack deployment, make sure you have completed the prerequisite steps.
 
+------
+#### [ Command Line ]
+
 1. Sign in to your **Data Collection** account.
 
 1. Open a command-line interface with permissions to run API requests in your AWS account. We recommend [AWS CloudShell](https://console.aws.amazon.com/cloudshell/home).
@@ -286,6 +309,8 @@ During deployment, `cid-cmd` creates the `bedrock_invocations_view` Athena view 
    ```
 
    Follow the instructions from the deployment wizard. For more information about command line options, see the [README](https://github.com/aws-solutions-library-samples/cloud-intelligence-dashboards-framework/?tab=readme-ov-file#command-line-tool-cid-cmd) or run `cid-cmd --help`.
+
+------
 
 ## Adding New Source Accounts
 <a name="adding-new-source-accounts"></a>

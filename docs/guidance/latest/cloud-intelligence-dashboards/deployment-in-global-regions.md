@@ -172,6 +172,9 @@ In this step we will use CloudFormation stack to create Athena Workgroup, S3 buc
 
 **Example**  
 
+------
+#### [ CloudFormation ]
+
 1. Log in to your **Data Collection** Account.
 
 1. Click the Launch Stack button below to open the **pre-populated stack template** in your CloudFormation.
@@ -200,6 +203,9 @@ In this step we will use CloudFormation stack to create Athena Workgroup, S3 buc
     **No export named cid-DataExports-ReadAccessPolicyARN found.** 
 
    If you see `No export named cid-DataExports-ReadAccessPolicyARN found.` then you probably did not install CUR2 with Cloud formation stack as per Step 1. Alternatively you can also use Legacy CUR but in this case you need explicitly specify the parameter `CurVersion=1.0`.
+
+------
+#### [ Command Line ]
 An alternative method to install dashboards is the [cid-cmd](https://github.com/aws-solutions-library-samples/cloud-intelligence-dashboards-framework/blob/main/CID-CMD.md#command-line-tool-cid-cmd) tool.  
 
 1. Log in to your **Data Collection** Account.
@@ -227,6 +233,9 @@ An alternative method to install dashboards is the [cid-cmd](https://github.com/
    ```
 
    Please note that Advanced Dashboard will require Advanced [Data Collection](data-collection.md) 
+
+------
+#### [ Terraform ]
 You can also deploy the foundational dashboards (CUDOS, Cost Intelligence, and KPI) using the [CID Terraform module](https://github.com/aws-solutions-library-samples/cloud-intelligence-dashboards-framework/tree/main/terraform/cicd-deployment). This module uses Terraform to orchestrate CloudFormation stacks across your Management (Payer) and Data Collection accounts.  
  **Getting Started:**   
 
@@ -249,6 +258,8 @@ You can also deploy the foundational dashboards (CUDOS, Cost Intelligence, and K
 The module deploys three CloudFormation stacks automatically: Data Exports Destination, Data Exports Source, and the CID Dashboards stack. Stack creation can take up to 60 minutes.
 
    For detailed instructions including file structure, cross-account setup, advanced configuration, and FAQ, refer to the [Terraform Deployment README](https://github.com/aws-solutions-library-samples/cloud-intelligence-dashboards-framework/blob/main/terraform/cicd-deployment/README.md).
+
+------
 
 **Note**  
 After update Quick Sight datasets will be refreshed automatically. During the refresh process you may see "Dataset changed too much" error which should disappear once datasets are fully refreshed
