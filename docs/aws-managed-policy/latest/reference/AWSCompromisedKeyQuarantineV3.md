@@ -15,13 +15,13 @@ You can attach `AWSCompromisedKeyQuarantineV3` to your users, groups, and roles.
 <a name="AWSCompromisedKeyQuarantineV3-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: August 21, 2024, 17:36 UTC 
-+ **Edited time:** November 09, 2026, 21:37 UTC
++ **Edited time:** December 23, 2026, 03:03 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AWSCompromisedKeyQuarantineV3`
 
 ## Policy version
 <a name="AWSCompromisedKeyQuarantineV3-version"></a>
 
-**Policy version:** v4 (default)
+**Policy version:** v5 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -147,7 +147,23 @@ The policy's default version is the version that defines the permissions for the
         "kms:RetireGrant",
         "kms:RevokeGrant",
         "kms:ScheduleKeyDeletion",
-        "kms:DeleteImportedKeyMaterial"
+        "kms:DeleteImportedKeyMaterial",
+        "payments:*",
+        "invoicing:*",
+        "tax:GetTaxRegistration",
+        "tax:ListTaxRegistrations",
+        "tax:GetTaxRegistrationDocument",
+        "tax:ListSupplementalTaxRegistrations",
+        "tax:GetTaxInheritance",
+        "tax:GetExemptions",
+        "tax:PutTaxRegistration",
+        "tax:BatchPutTaxRegistration",
+        "tax:DeleteTaxRegistration",
+        "tax:BatchDeleteTaxRegistration",
+        "tax:PutSupplementalTaxRegistration",
+        "tax:DeleteSupplementalTaxRegistration",
+        "tax:PutTaxInheritance",
+        "tax:UpdateExemptions"
       ],
       "Resource" : [
         "*"

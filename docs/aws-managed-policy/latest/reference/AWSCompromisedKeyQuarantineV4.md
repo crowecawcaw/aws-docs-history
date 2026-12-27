@@ -15,13 +15,13 @@ You can attach `AWSCompromisedKeyQuarantineV4` to your users, groups, and roles.
 <a name="AWSCompromisedKeyQuarantineV4-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: November 06, 2026, 00:37 UTC 
-+ **Edited time:** December 15, 2026, 18:07 UTC
++ **Edited time:** December 23, 2026, 03:03 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AWSCompromisedKeyQuarantineV4`
 
 ## Policy version
 <a name="AWSCompromisedKeyQuarantineV4-version"></a>
 
-**Policy version:** v3 (default)
+**Policy version:** v4 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -264,7 +264,23 @@ The policy's default version is the version that defines the permissions for the
         "bedrock:InvokeAgent",
         "bedrock:InvokeFlow",
         "bedrock:StartFlowExecution",
-        "bedrock:RetrieveAndGenerate"
+        "bedrock:RetrieveAndGenerate",
+        "payments:*",
+        "invoicing:*",
+        "tax:GetTaxRegistration",
+        "tax:ListTaxRegistrations",
+        "tax:GetTaxRegistrationDocument",
+        "tax:ListSupplementalTaxRegistrations",
+        "tax:GetTaxInheritance",
+        "tax:GetExemptions",
+        "tax:PutTaxRegistration",
+        "tax:BatchPutTaxRegistration",
+        "tax:DeleteTaxRegistration",
+        "tax:BatchDeleteTaxRegistration",
+        "tax:PutSupplementalTaxRegistration",
+        "tax:DeleteSupplementalTaxRegistration",
+        "tax:PutTaxInheritance",
+        "tax:UpdateExemptions"
       ],
       "Resource" : [
         "*"

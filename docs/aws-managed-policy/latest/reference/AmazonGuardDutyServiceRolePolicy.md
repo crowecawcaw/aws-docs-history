@@ -15,13 +15,13 @@ This policy is attached to a service-linked role that allows the service to perf
 <a name="AmazonGuardDutyServiceRolePolicy-details"></a>
 + **Type**: Service-linked role policy 
 + **Creation time**: November 28, 2017, 20:12 UTC 
-+ **Edited time:** September 09, 2026, 21:27 UTC
++ **Edited time:** December 22, 2026, 18:30 UTC
 + **ARN**: `arn:aws:iam::aws:policy/aws-service-role/AmazonGuardDutyServiceRolePolicy`
 
 ## Policy version
 <a name="AmazonGuardDutyServiceRolePolicy-version"></a>
 
-**Policy version:** v13 (default)
+**Policy version:** v14 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -318,6 +318,16 @@ The policy's default version is the version that defines the permissions for the
       "Effect" : "Allow",
       "Action" : "vpc-lattice:AssociateViaAWSService",
       "Resource" : "*"
+    },
+    {
+      "Sid" : "LambdaGetWebFunctionRevisionPermission",
+      "Effect" : "Allow",
+      "Action" : [
+        "lambda:GetWebFunctionRevision"
+      ],
+      "Resource" : [
+        "arn:aws:lambda:*:*:web-function/*/revision/*"
+      ]
     }
   ]
 }

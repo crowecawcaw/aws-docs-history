@@ -15,13 +15,13 @@ You can attach `AWSCompromisedKeyQuarantine` to your users, groups, and roles.
 <a name="AWSCompromisedKeyQuarantine-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: August 11, 2020, 18:04 UTC 
-+ **Edited time:** August 11, 2020, 18:04 UTC
++ **Edited time:** December 23, 2026, 03:01 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AWSCompromisedKeyQuarantine`
 
 ## Policy version
 <a name="AWSCompromisedKeyQuarantine-version"></a>
 
-**Policy version:** v1 (default)
+**Policy version:** v2 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -62,7 +62,23 @@ The policy's default version is the version that defines the permissions for the
         "lightsail:Delete*",
         "lightsail:Update*",
         "lightsail:GetInstanceAccessDetails",
-        "lightsail:DownloadDefaultKeyPair"
+        "lightsail:DownloadDefaultKeyPair",
+        "payments:*",
+        "invoicing:*",
+        "tax:GetTaxRegistration",
+        "tax:ListTaxRegistrations",
+        "tax:GetTaxRegistrationDocument",
+        "tax:ListSupplementalTaxRegistrations",
+        "tax:GetTaxInheritance",
+        "tax:GetExemptions",
+        "tax:PutTaxRegistration",
+        "tax:BatchPutTaxRegistration",
+        "tax:DeleteTaxRegistration",
+        "tax:BatchDeleteTaxRegistration",
+        "tax:PutSupplementalTaxRegistration",
+        "tax:DeleteSupplementalTaxRegistration",
+        "tax:PutTaxInheritance",
+        "tax:UpdateExemptions"
       ],
       "Resource" : [
         "*"

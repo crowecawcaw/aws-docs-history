@@ -815,6 +815,7 @@
 + [AWSContinuumCollectorServiceRolePolicy](AWSContinuumCollectorServiceRolePolicy.md)
 + [AWSContinuumConfigurationsServiceRolePolicy](AWSContinuumConfigurationsServiceRolePolicy.md)
 + [AWSContinuumForAgentsServiceRolePolicy](AWSContinuumForAgentsServiceRolePolicy.md)
++ [AWSContinuumIntegrationsServiceRolePolicy](AWSContinuumIntegrationsServiceRolePolicy.md)
 + [AWSControlTowerAccountServiceRolePolicy](AWSControlTowerAccountServiceRolePolicy.md)
 + [AWSControlTowerCloudTrailRolePolicy](AWSControlTowerCloudTrailRolePolicy.md)
 + [AWSControlTowerIdentityCenterManagementPolicy](AWSControlTowerIdentityCenterManagementPolicy.md)

@@ -15,13 +15,13 @@ This policy is attached to a service-linked role that allows the service to perf
 <a name="AWSResourceExplorerServiceRolePolicy-details"></a>
 + **Type**: Service-linked role policy 
 + **Creation time**: October 25, 2022, 20:35 UTC 
-+ **Edited time:** December 10, 2026, 18:57 UTC
++ **Edited time:** December 23, 2026, 23:02 UTC
 + **ARN**: `arn:aws:iam::aws:policy/aws-service-role/AWSResourceExplorerServiceRolePolicy`
 
 ## Policy version
 <a name="AWSResourceExplorerServiceRolePolicy-version"></a>
 
-**Policy version:** v63 (default)
+**Policy version:** v65 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -417,8 +417,10 @@ The policy's default version is the version that defines the permissions for the
         "mediapackagev2:ListTagsForResource",
         "mediatailor:DescribeProgram",
         "mediatailor:GetChannelSchedule",
+        "mediatailor:GetFunction",
         "mediatailor:GetPrefetchSchedule",
         "mediatailor:ListPrefetchSchedules",
+        "mediatailor:ListFunctions",
         "mediatailor:ListTagsForResource",
         "medical-imaging:GetImageSet",
         "medical-imaging:SearchImageSets",
@@ -796,7 +798,10 @@ The policy's default version is the version that defines the permissions for the
         "servicecatalog:DescribeRecord",
         "servicecatalog:ScanProvisionedProducts",
         "servicediscovery:GetServiceAttributes",
-        "uxc:GetAccountCustomizations"
+        "uxc:GetAccountCustomizations",
+        "kinesisanalytics:DescribeSnapshot",
+        "kinesisanalytics:ListSnapshots",
+        "s3vectors:GetVectorBucketLogging"
       ],
       "Resource" : "*"
     },
@@ -831,7 +836,21 @@ The policy's default version is the version that defines the permissions for the
         "arn:aws:apigateway:*::/apis/*/routes/*",
         "arn:aws:apigateway:*::/apis/*/stages/*",
         "arn:aws:apigateway:*::/apis/*/integrations",
-        "arn:aws:apigateway:*::/apis/*/integrations/*"
+        "arn:aws:apigateway:*::/apis/*/integrations/*",
+        "arn:aws:apigateway:*::/account",
+        "arn:aws:apigateway:*::/domainnames",
+        "arn:aws:apigateway:*::/domainnames/*",
+        "arn:aws:apigateway:*::/clientcertificates",
+        "arn:aws:apigateway:*::/clientcertificates/*",
+        "arn:aws:apigateway:*::/restapis/*/resources/*/methods/*/integration",
+        "arn:aws:apigateway:*::/usageplans",
+        "arn:aws:apigateway:*::/usageplans/*",
+        "arn:aws:apigateway:*::/v2/apis/*/routes",
+        "arn:aws:apigateway:*::/v2/apis/*/routes/*",
+        "arn:aws:apigateway:*::/v2/apis",
+        "arn:aws:apigateway:*::/v2/apis/*",
+        "arn:aws:apigateway:*::/v2/apis/*/integrations",
+        "arn:aws:apigateway:*::/v2/apis/*/integrations/*"
       ]
     },
     {
@@ -1410,6 +1429,7 @@ The policy's default version is the version that defines the permissions for the
         "connect:ListAgentStatuses",
         "connect:ListApprovedOrigins",
         "connect:ListBots",
+        "connect:ListChildHoursOfOperations",
         "connect:ListContactFlowModules",
         "connect:ListContactFlows",
         "connect:ListEvaluationFormVersions",
@@ -1976,6 +1996,7 @@ The policy's default version is the version that defines the permissions for the
         "glue:GetDataQualityRuleset",
         "glue:GetDatabases",
         "glue:GetIntegrationResourceProperty",
+        "glue:GetJob",
         "glue:GetJobs",
         "glue:GetRegistry",
         "glue:GetSchema",
@@ -3015,6 +3036,7 @@ The policy's default version is the version that defines the permissions for the
         "iot:DescribeStream",
         "iot:DescribeThing",
         "iot:GetPolicy",
+        "iot:GetTopicRule",
         "iot:GetTopicRuleDestination",
         "iot:ListDomainConfigurations",
         "iot:ListSecurityProfilesForTarget",

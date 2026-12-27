@@ -15,13 +15,13 @@ You can attach `AmazonEKSLoadBalancingPolicy` to your users, groups, and roles.
 <a name="AmazonEKSLoadBalancingPolicy-details"></a>
 + **Type**: AWS managed policy 
 + **Creation time**: October 30, 2024, 20:18 UTC 
-+ **Edited time:** August 20, 2026, 23:07 UTC
++ **Edited time:** December 22, 2026, 19:20 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AmazonEKSLoadBalancingPolicy`
 
 ## Policy version
 <a name="AmazonEKSLoadBalancingPolicy-version"></a>
 
-**Policy version:** v10 (default)
+**Policy version:** v11 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -247,7 +247,8 @@ The policy's default version is the version that defines the permissions for the
         "ec2:GetCoipPoolUsage",
         "ec2:GetSecurityGroupsForVpc",
         "ec2:DescribeVpcPeeringConnections",
-        "ec2:DescribeIpamPools"
+        "ec2:DescribeIpamPools",
+        "ec2:ValidateSecurityGroupQuotasForInterface"
       ],
       "Resource" : "*"
     },

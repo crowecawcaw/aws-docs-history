@@ -15,13 +15,13 @@ You can attach `ROSAKarpenterControllerPolicy` to your users, groups, and roles.
 <a name="ROSAKarpenterControllerPolicy-details"></a>
 + **Type**: Service role policy 
 + **Creation time**: July 27, 2026, 16:42 UTC 
-+ **Edited time:** July 27, 2026, 16:42 UTC
++ **Edited time:** December 21, 2026, 21:57 UTC
 + **ARN**: `arn:aws:iam::aws:policy/service-role/ROSAKarpenterControllerPolicy`
 
 ## Policy version
 <a name="ROSAKarpenterControllerPolicy-version"></a>
 
-**Policy version:** v1 (default)
+**Policy version:** v2 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request. 
 
@@ -38,11 +38,14 @@ The policy's default version is the version that defines the permissions for the
       "Action" : [
         "ec2:DescribeAvailabilityZones",
         "ec2:DescribeCapacityReservations",
+        "ec2:DescribeDhcpOptions",
         "ec2:DescribeImages",
         "ec2:DescribeInstances",
+        "ec2:DescribeInstanceStatus",
         "ec2:DescribeInstanceTypeOfferings",
         "ec2:DescribeInstanceTypes",
         "ec2:DescribeLaunchTemplates",
+        "ec2:DescribePlacementGroups",
         "ec2:DescribeSecurityGroups",
         "ec2:DescribeSnapshots",
         "ec2:DescribeSpotPriceHistory",
@@ -135,7 +138,9 @@ The policy's default version is the version that defines the permissions for the
       "Resource" : [
         "arn:aws:ec2:*:*:security-group/*",
         "arn:aws:ec2:*:*:subnet/*",
-        "arn:aws:ec2:*:*:capacity-reservation/*"
+        "arn:aws:ec2:*:*:capacity-reservation/*",
+        "arn:aws:ec2:*:*:placement-group/*",
+        "arn:aws:ec2:*::snapshot/*"
       ]
     },
     {
@@ -235,6 +240,7 @@ The policy's default version is the version that defines the permissions for the
       "Effect" : "Allow",
       "Action" : [
         "ec2:TerminateInstances",
+        "ec2:RebootInstances",
         "ec2:DeleteLaunchTemplate"
       ],
       "Resource" : [
