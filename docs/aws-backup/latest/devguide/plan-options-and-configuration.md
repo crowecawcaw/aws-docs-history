@@ -103,7 +103,7 @@ Backups are maintained in a storage tier. Each tier incurs a different cost for 
 
 Local vaults do not support cold storage or lifecycle transitions. To apply lifecycle rules, copy the recovery point to a cloud vault.
 
-For recovery points in a local vault, the backup rule's local backup settings control retention. `DeleteAfterDays` sets how long AWS Backup keeps each local recovery point, and `DeleteAfterNextBackup` deletes the previous local recovery point when the next scheduled backup completes. If the rule copies the recovery point to its target vault, AWS Backup waits for that copy to complete first. For more information, see [Local backup settings for on-premises and self-managed resources](#plan-local-backup-settings).
+For recovery points in a local vault, the backup rule's local backup settings control retention. `DeleteAfterDays` sets how long AWS Backup keeps each local recovery point, and `DeleteAfterNextBackup` deletes the previous local recovery point when the next scheduled backup completes. If the rule copies the previous recovery point to its target vault, AWS Backup waits for that copy to complete before it deletes the previous recovery point. It doesn't wait for the copy of the next recovery point. For more information, see [Local backup settings for on-premises and self-managed resources](#plan-local-backup-settings).
 
 
 
@@ -233,7 +233,7 @@ For more information about the managed policies, see [AWSBackupGuardDutyRolePoli
 When a backup rule helps protect on-premises or self-managed resources, AWS Backup stores each recovery point in the local vault of the resource's backup appliance. By default, the rule also copies the recovery point to the rule's target vault and has delete-after-next-backup enabled. You control this with the rule's local backup settings (`LocalBackupConfiguration` in the API):
 + `DeleteAfterDays` (required) – The number of days to keep recovery points in the local vault.
 + `BackupToLocalVaultOnly` – Set to true to keep recovery points only in the local vault. The default is false, which also copies each recovery point to the rule's target vault.
-+ `DeleteAfterNextBackup` – Set to true to delete the previous local recovery point when the next scheduled backup completes. If the rule copies the recovery point to its target vault, AWS Backup waits for that copy to complete first. On-demand backups don't trigger this delete.
++ `DeleteAfterNextBackup` – Set to true to delete the previous local recovery point when the next scheduled backup completes. If the rule copies the previous recovery point to its target vault, AWS Backup waits for that copy to complete before it deletes the previous recovery point. It doesn't wait for the copy of the next recovery point. On-demand backups don't trigger this delete.
 
 If you omit the local backup settings, AWS Backup uses these defaults: it copies each recovery point to the rule's target vault, deletes the previous local recovery point when the next scheduled backup completes, and keeps local recovery points for no longer than the retention in the rule's [Lifecycle](#backup-lifecycle) setting. Cold storage settings don't apply to the local vault.
 

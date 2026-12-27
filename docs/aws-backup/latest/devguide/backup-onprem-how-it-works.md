@@ -30,7 +30,7 @@ You back up on-premises and self-managed resources through the following end-to-
 By default, a backup rule that protects on-premises or self-managed resources stores each recovery point in the local vault of the resource's appliance and also copies it to the rule's target vault. You control this with the rule's local backup settings (`LocalBackupConfiguration` in the API):
 + `DeleteAfterDays` (required) – the number of days to keep recovery points in the local vault.
 + `BackupToLocalVaultOnly` – set to `true` to keep recovery points only in the local vault. The default is `false`, which also copies each recovery point to the rule's target vault.
-+ `DeleteAfterNextBackup` – set to `true` to delete the previous local recovery point when the next scheduled backup completes. If the rule copies the recovery point to its target vault, AWS Backup waits for that copy to complete first. On-demand backups don't trigger this delete.
++ `DeleteAfterNextBackup` – set to `true` to delete the previous local recovery point when the next scheduled backup completes. If the rule copies the previous recovery point to its target vault, AWS Backup waits for that copy to complete before it deletes the previous recovery point. It doesn't wait for the copy of the next recovery point. On-demand backups don't trigger this delete.
 
 If you omit the local backup settings, AWS Backup uses these defaults: it copies each recovery point to the rule's target vault, deletes the previous local recovery point when the next scheduled backup completes, and keeps local recovery points for no longer than the retention in the rule's [Lifecycle](plan-options-and-configuration.md#backup-lifecycle) setting. Cold storage settings don't apply to the local vault.
 

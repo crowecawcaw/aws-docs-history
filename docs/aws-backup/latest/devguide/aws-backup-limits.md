@@ -32,7 +32,7 @@ The following table lists quotas for AWS Backup.
 | Versions per backup plan | 2,000 | Yes | 
 | Resource assignments per backup plan | 100 | No | 
 | Concurrent cross-Region or in-Region copy jobs per account in destination Region | 1002 | No | 
-| Additional cross-Region copy jobs per vault in a destination Region after the limit in row above entry has been reached.1 | 52 | No | 
+| Additional cross-Region or in-Region copy jobs per vault in a destination Region after the limit in row above entry has been reached.1 | 52 | No | 
 | Concurrent cross-account copies that can be made of the same resource to the same destination Region | 30 | No | 
 | Concurrent backup and copy jobs per resource | 1 | No | 
 | Tags per resource selection in a cross account backup policy | 30 | No. Include additional tags using multiple resource assignments or backups plans. | 
@@ -40,9 +40,9 @@ The following table lists quotas for AWS Backup.
 | Legal holds per account | 50 | No | 
 | Nested backup layers of application stacks | 10 | No | 
 
-<sup>1</sup>The limit for concurrent copy jobs from one Region to another Region is 100 per account per Region. After this limit is reached, if a specific vault in the destination Region has fewer than five concurrent copy jobs, new copy jobs can begin, up to a maximum of five concurrently.
+<sup>1</sup>The limit for concurrent copy jobs into a destination Region is 100 per destination account (50 in Asia Pacific (Sydney)). This includes copies from other Regions and accounts and copies into logically air-gapped vaults. After this limit is reached, if a specific vault in the destination Region has fewer than five concurrent copy jobs, new copy jobs can begin, up to a maximum of five concurrently.
 
-<sup>2</sup>This limit applies only to resource types [fully managed by AWS Backup](backup-feature-availability.md).
+<sup>2</sup>This limit applies only to resource types [fully managed by AWS Backup](backup-feature-availability.md), except Amazon S3.
 
 ## Backup index and search quotas
 <a name="aws-backup-search-quotas-table"></a>
@@ -197,6 +197,8 @@ The following quotas apply per source account and per copy destination Region. T
 | Neptune | 20 | No | 
 | Storage Gateway | 20 | No | 
 | FSx | 5 | No | 
+
+Resource types that aren't listed in this table, such as Amazon S3, Amazon EFS, and DynamoDB, aren't subject to these quotas. Copies of Amazon EFS and DynamoDB recovery points count toward the concurrent copy jobs quota in [Backup](#aws-backup-quotas-table) for the account that owns the logically air-gapped vault. Copies of Amazon S3 recovery points don't count toward that quota.
 
 ## On-premises and self-managed resource quotas
 <a name="aws-backup-appliance-quotas-table"></a>

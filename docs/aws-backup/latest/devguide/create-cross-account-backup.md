@@ -119,7 +119,10 @@ Toggle to choose this option. The option turns blue when selected. The **Externa
 **External vault ARN**  
 Enter the Amazon Resource Name (ARN) of the destination account. The ARN is a string that contains the account ID and its AWS Region. AWS Backup will copy the backup to the destination account's vault. The **Destination region** list automatically updates to the Region in the external vault ARN.   
 For **Allow Backup vault access**, choose **Allow**. Then choose **Allow** in the wizard that opens.   
-AWS Backup needs permissions to access the external account to copy backup to the specified value. The wizard shows the following example policy that provides this access.    
+AWS Backup needs permissions to access the external account to copy backup to the specified value. The wizard shows the following example policy that provides this access.  
+
+   ------
+   #### [ JSON ]  
 ****  
 
    ```json
@@ -137,7 +140,9 @@ AWS Backup needs permissions to access the external account to copy backup to th
        }
      ]
    }
-   ```  
+   ```
+
+   ------  
 **Transition to cold storage**  
 Choose when to transition the backup copy to cold storage and when to expire (delete) the copy. Backups transitioned to cold storage must be stored in cold storage for a minimum of 90 days. This value cannot be changed after a copy has transitioned to cold storage.   
 To see the list of resources that you can transition to cold storage, see the "Lifecycle to cold storage" section of the [Feature availability by resource](backup-feature-availability.md#features-by-resource) table. The cold storage expression is ignored for other resources.  

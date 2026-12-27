@@ -67,6 +67,9 @@ AWS Backup can continuously back up your Oracle archive logs so that you can res
 
 Because Oracle archive logs are independent, sequence-numbered files, Oracle continues producing logs on its own after a break. If archive logs that were missed are already gone from the source, you can't restore to points in time inside that gap. We recommend using Oracle's RMAN archive log deletion policy as a secondary safeguard.
 
+**Important**  
+Each log chain break starts a new restorable range in the log recovery point. AWS Backup keeps up to 500 restorable log backup ranges for each Oracle database. If a database has more than 500 ranges, AWS Backup deletes the oldest ranges until 500 remain. You can't restore to a point in time within a deleted range.
+
 ## Oracle configurations and features
 <a name="backup-onprem-oracle-configs"></a>
 

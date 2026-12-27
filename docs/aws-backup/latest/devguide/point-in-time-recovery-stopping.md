@@ -4,7 +4,7 @@
 
 You can stop the creation of continuous backups or you can delete specific backups (point-in-time-recovery or PITR points).
 
-If you want to stop continuous backups, you must delete the continuous backup rule from your backup plan. If you wish to stop continuous backups for one or more resources but not for all resources, create a new backup plan with the continuous backup rule for those resources you still want to be continuously backed up. If instead you only delete a continuous backup recovery point from your backup vault, your backup plan still continues to execute the continuous backup rule, creating a new recovery point.
+If you want to stop continuous backups, you must delete the continuous backup rule from your backup plan. If you wish to stop continuous backups for one or more resources but not for all resources, create a new backup plan with the continuous backup rule for those resources you still want to be continuously backed up. For some resource types, the existing continuous recovery point doesn't stop immediately when you remove the resource from a backup plan. For example, an Amazon S3 recovery point keeps capturing changes until its retention period ends. For more information about your resource type, see [Considerations](#considerations-before-deleting). If instead you only delete a continuous backup recovery point from your backup vault, your backup plan still continues to execute the continuous backup rule, creating a new recovery point.
 
 However, even after you delete your continuous backup rule, AWS Backup remembers the retention period from your now-deleted backup rule. It automatically deletes your continuous backup recovery point from your backup vault based on your specified retention period.
 
@@ -23,6 +23,11 @@ When stopping or deleting continuous backups of SQL Server database or Oracle da
 + You can keep point-in-time recovery points for up to 35 days.
 + To stop the current log backup job, call `StopBackupJob` on it. If the continuous backup rule and the resource assignment are still in place, the next backup plan run starts a new log backup job.
 + To turn off log backups permanently, remove the continuous backup rule from your backup plan, or remove the database from the plan's resource assignment. The log recovery point stays available, and you can restore to points in time within its captured ranges until it expires.
+
+Consider the following when you stop or delete continuous backups of Amazon S3 buckets:
++ Removing a bucket from the backup plan's resource assignment doesn't stop its continuous backup immediately. The recovery point stays in `AVAILABLE` status and keeps capturing changes until its retention period ends. During that time, you can restore the bucket to any point after you removed it from the plan.
++ You continue to incur backup storage charges until the recovery point expires.
++ To stop the continuous backup immediately, call `DisassociateRecoveryPoint` on the recovery point, or delete the recovery point. A disassociated recovery point moves to the `STOPPED` state and stays in the backup vault.
 
 ## Transitioning continuous backups between backup plans
 <a name="pitr-transitioning-between-plans"></a>

@@ -73,6 +73,9 @@ With transaction log backups, you can restore a database to a specific point in 
 + **Log chain breaks** - A log chain break happens when logs are removed outside of AWS Backup, for example when another product backs up the same database, or when a recovery fork occurs. When a log backup run detects a break, the log backup job's status code changes to `LOG_BACKUP_NOT_CAPTURING`, and the status message describes the break. AWS Backup also sends a Log Backup Range Break event. You can't restore to a point in time inside the gap. The log recovery point stays available, and you can still restore to points in time within its captured ranges until it expires. Log capture resumes after the next scheduled or on-demand full backup. AWS Backup doesn't start a backup automatically after a chain break.
 + **Local vault only** - Transaction logs are stored in the local vault only and are not copied to AWS Backup cloud vaults. Point-in-time recovery runs from the local vault. To recover to a point in time from a cloud snapshot, first copy that snapshot back to a local vault.
 
+**Important**  
+Each log chain break starts a new restorable range in the log recovery point. AWS Backup keeps up to 500 restorable log backup ranges for each SQL Server database. If a database has more than 500 ranges, AWS Backup deletes the oldest ranges until 500 remain. You can't restore to a point in time within a deleted range.
+
 **Note**  
 **SQL Server engine behavior.** SQL Server uses a Log Sequence Number (LSN)-linked log chain. While logs aren't being captured, the transaction log can't be truncated and keeps growing until a log backup runs. A full transaction log can force the database into read-only. We recommend that you monitor log-disk usage and keep a disk buffer.
 

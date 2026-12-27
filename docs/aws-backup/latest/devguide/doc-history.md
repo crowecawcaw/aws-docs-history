@@ -11,6 +11,7 @@ The following table describes the important changes to the documentation since t
 
 | Change | Description | Date | 
 | --- | --- | --- | 
+| AWS Backup is now available in South America (Chile) | AWS Backup is now available in the South America (Chile) Region. For more information, see [Feature availability by AWS Region](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html#features-by-region). | December 24, 2026 | 
 | Support for on-premises and self-managed resources | Added support for backing up on-premises and self-managed resources (VMware virtual machines, NAS file shares, SQL Server and Oracle databases, and Linux and Windows servers) using a backup appliance. | November 29, 2026 | 
 | Added a new AWS managed policy | AWS Backup added the [`AWSBackupServiceRolePolicyForBackupAppliance`](security-iam-awsmanpol.md#AWSBackupServiceRolePolicyForBackupAppliance) AWS managed policy.<br />For more information, see [Managed policies for AWS Backup](https://docs.aws.amazon.com/aws-backup/latest/devguide/security-iam-awsmanpol.html). | November 29, 2026 | 
 | Managed policy updates | AWS Backup added additional permissions to the following AWS managed policies:<br />+  `AWSBackupFullAccess` <br />+  `AWSBackupOperatorAccess` <br />+  `AWSBackupServiceRolePolicyForBackup` <br />+  `AWSBackupServiceRolePolicyForRestores` <br />For more information, see [Managed policy updates for AWS Backup](security-iam-awsmanpol.md#policy-updates). | November 29, 2026 | 
