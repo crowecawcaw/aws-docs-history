@@ -27,7 +27,7 @@ IAM Identity Center integration requires Apache Airflow version 3.3.1 or later. 
 + Users and groups synced into IAM Identity Center from your corporate identity provider (for example, Okta, Azure AD, or Ping) through SAML or federation, or managed directly in the IAM Identity Center directory.
 + The Amazon MWAA environment's AWS account must be accessible in your IAM Identity Center organization.
 + The IAM Identity Center instance must be in the same AWS Region as the Amazon MWAA environment. If the IAM Identity Center instance is in a different Region, users can't sign in to the Apache Airflow UI. For more information, see [Troubleshooting IAM Identity Center integration](#iic-integration-troubleshooting).
-+ An environment that uses the public network access mode for the Apache Airflow webserver. You can't use IAM Identity Center integration with the private network access mode. For more information, see [Known limitations](#iic-integration-limitations).
++ An environment that uses any access mode for the Apache Airflow webserver: **Public network**, **Private network**, or **Both public and private network access**. For more information about access modes, see [Apache Airflow access modes](configuring-networking.md).
 
 ## How it works
 <a name="iic-integration-how-it-works"></a>
@@ -420,7 +420,6 @@ To fully sign out of IAM Identity Center, log out from the IAM Identity Center a
 ## Known limitations
 <a name="iic-integration-limitations"></a>
 + **One-way enablement.** Once IAM Identity Center integration is enabled on an environment, it cannot be disabled. Use the parallel-environment approach described in [Recommended: create a new environment](#iic-integration-enabling-new-env) for a safe migration path.
-+ **Private webserver access isn't supported yet.** You can't use IAM Identity Center integration on environments that use the private network access mode for the Apache Airflow webserver. This is a temporary limitation. You can't disable IAM Identity Center integration after you enable it, so don't enable it on an environment that uses private network access mode. For more information about access modes, see [Apache Airflow access modes](configuring-networking.md).
 + **Apache Airflow 3.3.1 or later required.** IAM Identity Center integration is not available on earlier Apache Airflow versions. The console version gate enforces this.
 + **Same Region required.** The IAM Identity Center instance must be in the same AWS Region as the Amazon MWAA environment. Cross-Region IAM Identity Center instances aren't supported.
 + **Role selection for multi-Permission-Set users.** Users with more than one Permission Set assigned in IAM Identity Center must select a role during login. To eliminate this step, assign a single dedicated Permission Set per user for Amazon MWAA access.
