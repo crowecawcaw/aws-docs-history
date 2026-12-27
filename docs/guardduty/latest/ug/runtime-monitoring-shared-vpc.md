@@ -21,7 +21,10 @@ The AWS accounts that belong to the same organization as the shared Amazon VPC o
 
 The following example shows the default VPC endpoint policy of the shared VPC owner account and the participant account. The `aws:PrincipalOrgID` will show the organization ID associated with the shared VPC resource. The use of this policy is limited to the participant accounts present in the organization of the owner account.
 
-**Example shared VPC endpoint policy**    
+**Example shared VPC endpoint policy**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -47,6 +50,8 @@ The following example shows the default VPC endpoint policy of the shared VPC ow
     ]
 }
 ```
+
+------
 
 ### With GuardDuty automatic agent configuration
 <a name="guardduty-runtime-monitoring-shared-vpc-automatic-agent"></a>

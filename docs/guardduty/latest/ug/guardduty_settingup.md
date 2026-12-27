@@ -166,7 +166,7 @@ GuardDuty recommends configuring settings to export findings because it allows y
               "Service": "guardduty.amazonaws.com"
           },
           "Action": "kms:GenerateDataKey",
-          "Resource": "{{KMS key ARN}}",
+          "Resource": "*",
           "Condition": {
               "StringEquals": {
                   "aws:SourceAccount": "123456789012",
@@ -177,8 +177,6 @@ GuardDuty recommends configuring settings to export findings because it allows y
       ```
 
       Edit the policy by replacing the following values that are formatted in *{{red}}* in the policy example: 
-
-      1. Replace {{KMS key ARN}} with the Amazon Resource Name (ARN) of the KMS key. To locate the key ARN, see [Finding the key ID and ARN](https://docs.aws.amazon.com/kms/latest/developerguide/find-cmk-id-arn.html) in the *AWS Key Management Service Developer Guide*.
 
       1. Replace {{123456789012}} with the AWS account ID that owns the GuardDuty account exporting the findings.
 

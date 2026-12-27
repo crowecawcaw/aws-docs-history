@@ -9,6 +9,7 @@ The permission policies help GuardDuty perform the following tasks:
 + Use AWS Systems Manager actions to manage SSM associations on Amazon EC2 instances when you enable GuardDuty Runtime Monitoring with automated agent for Amazon EC2. When GuardDuty automated agent configuration is disabled, GuardDuty considers only those EC2 instances that have an inclusion tag (`GuardDutyManaged`:`true`).
 + Use AWS Organizations actions to describe associated accounts and organization ID.
 + Use Amazon S3 actions to retrieve information about S3 buckets and objects.
++ Use AWS Lambda actions to retrieve information about your Lambda functions, web function revisions, and tags.
 + Use AWS Lambda actions to retrieve information about your Lambda functions and tags.
 + Use Amazon EKS actions to manage and retrieve information about the EKS clusters and manage [Amazon EKS add-ons](https://docs.aws.amazon.com/eks/latest/userguide/eks-add-ons.html) on EKS clusters. The EKS actions also retrieve the information about the tags associated to GuardDuty.
 + Use IAM to create the [Service-linked role permissions for Malware Protection for EC2](slr-permissions-malware-protection.md) after Malware Protection for EC2 has been enabled.
