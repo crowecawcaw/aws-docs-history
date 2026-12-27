@@ -5,6 +5,9 @@
 You can view CloudTrail metrics for AWS Systems Manager for SAP via AWS Management Console or AWS CLI.
 
 **Example**  
+
+------
+#### [  AWS Management Console ]
 Metrics are grouped first by the service namespace, and then by the various dimension combination within each namespace. Use the following steps to view the metrics in AWS Management Console.  
 
 1. Open https://console.aws.amazon.com/cloudwatch/.
@@ -12,11 +15,16 @@ Metrics are grouped first by the service namespace, and then by the various dime
 1. In the left navigation pane, select **Metrics**.
 
 1. In namespace, select ** AWS/SSMForSAP**.
+
+------
+#### [  AWS Command Line Interface ]
 Use the following command to view the metrics via AWS CLI.  
 
 ```shell
 aws cloudwatch list-metrics --namespace "AWS/SSMForSAP"
 ```
+
+------
 
  **The following are all the metrics available to you.** 
 

@@ -43,6 +43,9 @@ The following parameters are optional:
 The following are examples of the stop operation on a single node SAP ABAP setup and an SAP HANA setup with AWS Systems Manager for SAP:
 
 **Example**  
+
+------
+#### [ SAP ABAP ]
  **Command template**   
 
 ```json
@@ -64,6 +67,9 @@ aws ssm-sap stop-application \
     "OperationId": "a7h4j3k6-8463-836h-018h-7sh377h6hhd6"
 }
 ```
+
+------
+#### [ SAP HANA ]
  **Command template**   
 
 ```json
@@ -84,6 +90,8 @@ aws ssm-sap stop-application \
     "OperationId": "j3h5j4k5-8323-192j-102n-18h7hhh27h27"
 }
 ```
+
+------
 
 ## Step 3: Check Stop Operation status
 <a name="step3-stop-application"></a>

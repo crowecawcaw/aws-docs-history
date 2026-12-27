@@ -6,6 +6,7 @@ The following table describes the documentation releases for Systems Manager for
 
 | Change | Description | Date | 
 | --- |--- |--- |
+| [Support update](doc-history.md) | Systems Manager for SAP now supports [Red Hat Enterprise Linux version 10.0](https://docs.aws.amazon.com/ssm-sap/latest/userguide/supported-versions.html). | December 17, 2026 | 
 | [New feature](doc-history.md) | Systems Manager for SAP now supports [multi-node (scale-out) SAP HANA deployments](https://docs.aws.amazon.com/ssm-sap/latest/userguide/supported-versions.html). | November 9, 2026 | 
 | [Policy update](doc-history.md) | Updated [AWSSSMForSAPServiceLinkedRolePolicy](https://docs.aws.amazon.com/ssm-sap/latest/userguide/slr.html). | August 1, 2025 | 
 | [Minor Changes](doc-history.md) | Systems Manager for SAP now supports [SLES for SAP 15 SP6](https://docs.aws.amazon.com/ssm-sap/latest/userguide/supported-versions.html). Other minor documentation corrections. | July 24, 2025 | 

@@ -171,6 +171,9 @@ Systems Manager for SAP provides two types of components for an SAP HANA applica
 See the following table for examples of single node and high availability SAP HANA database setup with Systems Manager for SAP.
 
 **Example**  
+
+------
+#### [ Single node ]
  **GetComponent API output for parent component**   
 
 ```json
@@ -233,6 +236,9 @@ See the following table for examples of single node and high availability SAP HA
     "Tags": {}
 }
 ```
+
+------
+#### [ High availability ]
  **GetComponent API output for parent component**   
 
 ```json
@@ -316,6 +322,8 @@ See the following table for examples of single node and high availability SAP HA
     "Tags": {}
 }
 ```
+
+------
 
 ## Backup your database – *optional*
 <a name="optional-step"></a>
