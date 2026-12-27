@@ -18,17 +18,32 @@ The following are the service endpoints and service quotas for this service.
 | US East (N. Virginia) | us-east-1 |  ssm-quicksetup.us-east-1.amazonaws.com <br /> ssm-quicksetup-fips.us-east-1.api.aws <br /> ssm-quicksetup-fips.us-east-1.amazonaws.com <br /> ssm-quicksetup.us-east-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 
 | US West (N. California) | us-west-1 |  ssm-quicksetup.us-west-1.amazonaws.com <br /> ssm-quicksetup-fips.us-west-1.api.aws <br /> ssm-quicksetup-fips.us-west-1.amazonaws.com <br /> ssm-quicksetup.us-west-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 
 | US West (Oregon) | us-west-2 |  ssm-quicksetup.us-west-2.amazonaws.com <br /> ssm-quicksetup-fips.us-west-2.api.aws <br /> ssm-quicksetup-fips.us-west-2.amazonaws.com <br /> ssm-quicksetup.us-west-2.api.aws  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 
+| Africa (Cape Town) | af-south-1 |  ssm-quicksetup.af-south-1.amazonaws.com <br /> ssm-quicksetup.af-south-1.api.aws  | HTTPS<br />HTTPS | 
+| Asia Pacific (Hong Kong) | ap-east-1 |  ssm-quicksetup.ap-east-1.amazonaws.com <br /> ssm-quicksetup.ap-east-1.api.aws  | HTTPS<br />HTTPS | 
+| Asia Pacific (Hyderabad) | ap-south-2 |  ssm-quicksetup.ap-south-2.amazonaws.com <br /> ssm-quicksetup.ap-south-2.api.aws  | HTTPS<br />HTTPS | 
+| Asia Pacific (Jakarta) | ap-southeast-3 |  ssm-quicksetup.ap-southeast-3.amazonaws.com <br /> ssm-quicksetup.ap-southeast-3.api.aws  | HTTPS<br />HTTPS | 
+| Asia Pacific (Malaysia) | ap-southeast-5 |  ssm-quicksetup.ap-southeast-5.amazonaws.com <br /> ssm-quicksetup.ap-southeast-5.api.aws  | HTTPS<br />HTTPS | 
+| Asia Pacific (Melbourne) | ap-southeast-4 |  ssm-quicksetup.ap-southeast-4.amazonaws.com <br /> ssm-quicksetup.ap-southeast-4.api.aws  | HTTPS<br />HTTPS | 
 | Asia Pacific (Mumbai) | ap-south-1 |  ssm-quicksetup.ap-south-1.amazonaws.com <br /> ssm-quicksetup.ap-south-1.api.aws  | HTTPS<br />HTTPS | 
+| Asia Pacific (New Zealand) | ap-southeast-6 |  ssm-quicksetup.ap-southeast-6.amazonaws.com <br /> ssm-quicksetup.ap-southeast-6.api.aws  | HTTPS<br />HTTPS | 
 | Asia Pacific (Seoul) | ap-northeast-2 |  ssm-quicksetup.ap-northeast-2.amazonaws.com <br /> ssm-quicksetup.ap-northeast-2.api.aws  | HTTPS<br />HTTPS | 
 | Asia Pacific (Singapore) | ap-southeast-1 |  ssm-quicksetup.ap-southeast-1.amazonaws.com <br /> ssm-quicksetup.ap-southeast-1.api.aws  | HTTPS<br />HTTPS | 
 | Asia Pacific (Sydney) | ap-southeast-2 |  ssm-quicksetup.ap-southeast-2.amazonaws.com <br /> ssm-quicksetup.ap-southeast-2.api.aws  | HTTPS<br />HTTPS | 
+| Asia Pacific (Taipei) | ap-east-2 |  ssm-quicksetup.ap-east-2.amazonaws.com <br /> ssm-quicksetup.ap-east-2.api.aws  | HTTPS<br />HTTPS | 
+| Asia Pacific (Thailand) | ap-southeast-7 |  ssm-quicksetup.ap-southeast-7.amazonaws.com <br /> ssm-quicksetup.ap-southeast-7.api.aws  | HTTPS<br />HTTPS | 
 | Asia Pacific (Tokyo) | ap-northeast-1 |  ssm-quicksetup.ap-northeast-1.amazonaws.com <br /> ssm-quicksetup.ap-northeast-1.api.aws  | HTTPS<br />HTTPS | 
 | Canada (Central) | ca-central-1 |  ssm-quicksetup.ca-central-1.amazonaws.com <br /> ssm-quicksetup-fips.ca-central-1.api.aws <br /> ssm-quicksetup-fips.ca-central-1.amazonaws.com <br /> ssm-quicksetup.ca-central-1.api.aws  | HTTPS<br />HTTPS<br />HTTPS<br />HTTPS | 
+| Canada West (Calgary) | ca-west-1 |  ssm-quicksetup.ca-west-1.amazonaws.com <br /> ssm-quicksetup.ca-west-1.api.aws  | HTTPS<br />HTTPS | 
 | Europe (Frankfurt) | eu-central-1 |  ssm-quicksetup.eu-central-1.amazonaws.com <br /> ssm-quicksetup.eu-central-1.api.aws  | HTTPS<br />HTTPS | 
 | Europe (Ireland) | eu-west-1 |  ssm-quicksetup.eu-west-1.amazonaws.com <br /> ssm-quicksetup.eu-west-1.api.aws  | HTTPS<br />HTTPS | 
 | Europe (London) | eu-west-2 |  ssm-quicksetup.eu-west-2.amazonaws.com <br /> ssm-quicksetup.eu-west-2.api.aws  | HTTPS<br />HTTPS | 
+| Europe (Milan) | eu-south-1 |  ssm-quicksetup.eu-south-1.amazonaws.com <br /> ssm-quicksetup.eu-south-1.api.aws  | HTTPS<br />HTTPS | 
 | Europe (Paris) | eu-west-3 |  ssm-quicksetup.eu-west-3.amazonaws.com <br /> ssm-quicksetup.eu-west-3.api.aws  | HTTPS<br />HTTPS | 
+| Europe (Spain) | eu-south-2 |  ssm-quicksetup.eu-south-2.amazonaws.com <br /> ssm-quicksetup.eu-south-2.api.aws  | HTTPS<br />HTTPS | 
 | Europe (Stockholm) | eu-north-1 |  ssm-quicksetup.eu-north-1.amazonaws.com <br /> ssm-quicksetup.eu-north-1.api.aws  | HTTPS<br />HTTPS | 
+| Europe (Zurich) | eu-central-2 |  ssm-quicksetup.eu-central-2.amazonaws.com <br /> ssm-quicksetup.eu-central-2.api.aws  | HTTPS<br />HTTPS | 
+| Israel (Tel Aviv) | il-central-1 |  ssm-quicksetup.il-central-1.amazonaws.com <br /> ssm-quicksetup.il-central-1.api.aws  | HTTPS<br />HTTPS | 
+| Mexico (Central) | mx-central-1 |  ssm-quicksetup.mx-central-1.amazonaws.com <br /> ssm-quicksetup.mx-central-1.api.aws  | HTTPS<br />HTTPS | 
 | South America (São Paulo) | sa-east-1 |  ssm-quicksetup.sa-east-1.amazonaws.com <br /> ssm-quicksetup.sa-east-1.api.aws  | HTTPS<br />HTTPS | 
 |  AWS GovCloud (US-East) | us-gov-east-1 |  ssm-quicksetup.us-gov-east-1.amazonaws.com  | HTTPS | 
 |  AWS GovCloud (US-West) | us-gov-west-1 |  ssm-quicksetup.us-gov-west-1.amazonaws.com  | HTTPS | 

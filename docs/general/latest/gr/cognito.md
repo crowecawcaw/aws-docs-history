@@ -124,7 +124,7 @@ The following are the service endpoints and service quotas for this service.
 
 | Name | Default | Adjustable | Description | 
 | --- | --- | --- | --- | 
-| Apps per user pool | Each supported Region: 1,000 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cognito-idp/quotas/L-5EAB0605)  | The maximum number of app clients per user pool. | 
+| Apps per user pool | ca-central-1: 10,000<br />eu-central-1: 10,000<br />Each of the other supported Regions: 1,000 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cognito-idp/quotas/L-5EAB0605)  | The maximum number of app clients per user pool. | 
 | Custom domains per account | Each supported Region: 4 | No | The maximum number of custom domains that you can create in this account. | 
 | Groups per user | Each supported Region: 100 | No | The maximum number of groups per user that any individual user can be added to. | 
 | Groups per user pool | Each supported Region: 10,000 | No | The maximum number of groups per user pool. A group is a collection of users in a user pool. | 
@@ -153,8 +153,8 @@ The following are the service endpoints and service quotas for this service.
 | Rate of UserUpdate requests | Each supported Region: 25 per second | No | The maximum combined call rate (requests per second) for all API operations in the UserUpdate category. All operations within a category share the same quota. For the list of included operations, see https://docs.aws.amazon.com/cognito/latest/developerguide/limits.html\#category\_operations. | 
 | Resource servers per user pool | Each supported Region: 100 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cognito-idp/quotas/L-7CDAF993)  | The maximum number of resource servers per user pool. A resource server is a server for access-protected resources. | 
 | Scopes per resource server | Each supported Region: 100 | No | The maximum number of scopes per resource server. A scope is a level of access (such as read or write access) that an app can request to a resource. | 
-| User import jobs per user pool | Each supported Region: 1,000 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cognito-idp/quotas/L-681BB884)  | The maximum number of user import jobs per user pool. | 
-| User pools per account | Each supported Region: 1,000 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cognito-idp/quotas/L-66E6DF30)  | The maximum number of user pools that you can create in this account per region. | 
+| User import jobs per user pool | ca-central-1: 10,000<br />eu-central-1: 10,000<br />Each of the other supported Regions: 1,000 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cognito-idp/quotas/L-681BB884)  | The maximum number of user import jobs per user pool. | 
+| User pools per account | ca-central-1: 10,000<br />eu-central-1: 10,000<br />Each of the other supported Regions: 1,000 |  [Yes](https://console.aws.amazon.com/servicequotas/home/services/cognito-idp/quotas/L-66E6DF30)  | The maximum number of user pools that you can create in this account per region. | 
 
 For more information, see [Quotas in Amazon Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/limits.html) in the *Amazon Cognito Developer Guide*.
 
