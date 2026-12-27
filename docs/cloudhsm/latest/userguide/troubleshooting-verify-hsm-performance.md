@@ -141,6 +141,9 @@ The following examples show the options that you can choose with pkpspeed (Linux
 
 **Example – Using pkpspeed to test RSA performance**  
 You can run this example on Windows, Linux, and compatible operating systems.  
+
+------
+#### [ Linux ]
 Use these instructions for Linux and compatible operating systems.  
 
 ```
@@ -166,6 +169,9 @@ Starting non-blocking speed test using data length of 245 bytes...
 
 Do you want to use static key[y/n] (Make sure that KEK is available)?n
 ```
+
+------
+#### [ Windows ]
 
 ```
 c:\Program Files\Amazon\CloudHSM>pkpspeed_blocking.exe -s {{CU user name}} -p {{password}}
@@ -206,7 +212,12 @@ OPERATIONS/second                852/1
 OPERATIONS/second                837/
 ```
 
+------
+
 **Example – Using pkpspeed to test AES performance**  
+
+------
+#### [ Linux ]
 Use these instructions for Linux and compatible operating systems.  
 
 ```
@@ -229,6 +240,9 @@ Enter the data size [1-16200]: 8192
 Enter time duration in Secs: 60
 Starting non-blocking speed test using data length of 8192 bytes...
 ```
+
+------
+#### [ Windows ]
 
 ```
 c:\Program Files\Amazon\CloudHSM>pkpspeed_blocking.exe -s {{CU user name}} -p {{password}}
@@ -265,3 +279,5 @@ OPERATIONS/second                10/1
 OPERATIONS/second                10/1
 OPERATIONS/second                10/...
 ```
+
+------

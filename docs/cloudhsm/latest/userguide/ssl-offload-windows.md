@@ -43,7 +43,7 @@ To set up web server SSL/TLS offload with AWS CloudHSM, you need the following:
 + A [crypto user](understanding-users.md#crypto-user-chsm-cli) (CU) to own and manage the web server's private key on the HSM.
 
 **Note**  
-This tutorial uses Microsoft Windows Server 2019. Microsoft Windows Server 2016 and 2022 is also supported.
+This tutorial uses Microsoft Windows Server 2019. For supported versions, see [Windows support for AWS CloudHSM Client SDK 5](sdk8-windows.md).
 
 **To set up a Windows Server instance and create a CU on the HSM**
 

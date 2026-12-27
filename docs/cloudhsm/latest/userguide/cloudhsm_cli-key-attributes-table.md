@@ -41,4 +41,6 @@ The following table lists the key attributes, possible values, defaults, and rel
 | verify |  + The value is `True` for AES keys.<br />+ The value is `False` for RSA and EC keys.  | Yes | Yes | 
 | wrap | Default: False | Yes | Yes, except for private keys. | 
 | wrap-template | Values should use the attribute template to match the key wrapped using this wrapping key. | Yes | No | 
-| wrap-with-trusted | Default: `False` | Yes | Yes | 
+| wrap-with-trusted | Default: `False` | Yes | Yes, except for ML-DSA keys.[1](#cli-attr-note-mldsa) | 
+
+[1] To set `wrap-with-trusted` on an ML-DSA private key, see the [known issue](ki-all.md#ki-all-18).

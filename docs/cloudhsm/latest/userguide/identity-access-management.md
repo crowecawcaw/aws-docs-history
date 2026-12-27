@@ -119,7 +119,10 @@ The following are example policies for AWS CloudHSM. For information about how t
 + [Admin Permissions](#admin-permissions)
 
 **Example: Read-only permissions**  
-This policy allows access to the `DescribeClusters` and `DescribeBackups` API actions. It also includes additional permissions for specific Amazon EC2 API actions. It does not allow the user to delete clusters or HSMs.    
+This policy allows access to the `DescribeClusters` and `DescribeBackups` API actions. It also includes additional permissions for specific Amazon EC2 API actions. It does not allow the user to delete clusters or HSMs.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -137,9 +140,14 @@ This policy allows access to the `DescribeClusters` and `DescribeBackups` API ac
 }
 ```
 
+------
+
 **Example: Power user permissions**  
 This policy allows access to a subset of the AWS CloudHSM API actions. It also includes additional permissions for specific Amazon EC2 actions. It does not allow the user to delete clusters or HSMs. You must include the `iam:CreateServiceLinkedRole` action to allow AWS CloudHSM to automatically create the **AWSServiceRoleForCloudHSM** service-linked role in your account. This role allows AWS CloudHSM to log events. For more information, see [Service-linked roles for AWS CloudHSM](service-linked-roles.md).  
-To see the specific permissions for each API, refer to [Actions, resources, and condition keys for AWS CloudHSM](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awscloudhsm.html) in the *Service Authorization Reference*.  
+To see the specific permissions for each API, refer to [Actions, resources, and condition keys for AWS CloudHSM](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awscloudhsm.html) in the *Service Authorization Reference*.
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -179,8 +187,13 @@ To see the specific permissions for each API, refer to [Actions, resources, and 
 }
 ```
 
+------
+
 **Example: Admin permissions**  
-This policy allows access to all AWS CloudHSM API actions, including the actions to delete HSMs and clusters. It also includes additional permissions for specific Amazon EC2 actions. You must include the `iam:CreateServiceLinkedRole` action to allow AWS CloudHSM to automatically create the **AWSServiceRoleForCloudHSM** service-linked role in your account. This role allows AWS CloudHSM to log events. For more information, see [Service-linked roles for AWS CloudHSM](service-linked-roles.md).    
+This policy allows access to all AWS CloudHSM API actions, including the actions to delete HSMs and clusters. It also includes additional permissions for specific Amazon EC2 actions. You must include the `iam:CreateServiceLinkedRole` action to allow AWS CloudHSM to automatically create the **AWSServiceRoleForCloudHSM** service-linked role in your account. This role allows AWS CloudHSM to log events. For more information, see [Service-linked roles for AWS CloudHSM](service-linked-roles.md).  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -210,3 +223,5 @@ This policy allows access to all AWS CloudHSM API actions, including the actions
    }
 }
 ```
+
+------

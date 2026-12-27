@@ -40,10 +40,10 @@ The PKCS \#11 library tables for AWS CloudHSM contain a list of attributes that 
   <tr><td><code>CKA_WRAP</code></td><td>✖</td><td>✔<sup><a href="#f10">3</a></sup></td><td>✖</td><td>✔</td><td>✖</td><td>✖</td><td>False</td><td></td></tr>
   <tr><td><code>CKA_WRAP_TEMPLATE</code></td><td>✖</td><td>✔</td><td>✖</td><td>✔</td><td>✖</td><td>✖</td><td> </td><td></td></tr>
   <tr><td><code>CKA_TRUSTED</code></td><td>✖</td><td>✔</td><td>✖</td><td>✔</td><td>✖</td><td>✔</td><td>False</td><td></td></tr>
-  <tr><td><code>CKA_WRAP_WITH_TRUSTED</code></td><td>✔</td><td>✖</td><td>✔</td><td>✖</td><td>✔</td><td>✖</td><td>False</td><td></td></tr>
+  <tr><td><code>CKA_WRAP_WITH_TRUSTED</code></td><td>✔</td><td>✖</td><td>✔</td><td>✖</td><td>✖<sup><a href="#f11">4</a></sup></td><td>✖</td><td>False</td><td></td></tr>
   <tr><td><code>CKA_UNWRAP</code></td><td>✔<sup><a href="#f10">3</a></sup></td><td>✖</td><td>✔</td><td>✖</td><td>✖</td><td>✖</td><td>False</td><td></td></tr>
   <tr><td><code>CKA_UNWRAP_TEMPLATE</code></td><td>✔</td><td>✖</td><td>✔</td><td>✖</td><td>✖</td><td>✖</td><td> </td><td></td></tr>
-  <tr><td><code>CKA_SENSITIVE</code></td><td>✔<sup><a href="#f8">1</a></sup></td><td>✖</td><td>✔<sup><a href="#f8">1</a></sup></td><td>✖</td><td>✔</td><td>✖</td><td>True</td><td></td></tr>
+  <tr><td><code>CKA_SENSITIVE</code></td><td>✔<sup><a href="#f8">1</a></sup></td><td>✖</td><td>✔<sup><a href="#f8">1</a></sup></td><td>✖</td><td>✔<sup><a href="#f8">1</a></sup></td><td>✖</td><td>True</td><td></td></tr>
   <tr><td><code>CKA_ALWAYS_SENSITIVE</code></td><td>R</td><td>✖</td><td>R</td><td>✖</td><td>✖</td><td>✖</td><td> </td><td></td></tr>
   <tr><td><code>CKA_EXTRACTABLE</code></td><td>✔</td><td>✖</td><td>✔</td><td>✖</td><td>✔</td><td>✖</td><td>True</td><td></td></tr>
   <tr><td><code>CKA_NEVER_EXTRACTABLE</code></td><td>R</td><td>✖</td><td>R</td><td>✖</td><td>✖</td><td>✖</td><td> </td><td></td></tr>
@@ -336,3 +336,4 @@ ML-DSA key import through `C_CreateObject` is not supported. To use ML-DSA keys,
 + [1] This attribute is partially supported by the firmware and must be explicitly set only to the default value.
 + [2] Mandatory attribute.
 + [3] For Ed25519 keys (EC keys with ed25519 curve): CKA\_ENCRYPT, CKA\_DECRYPT, CKA\_WRAP, CKA\_UNWRAP, and CKA\_DERIVE are not functional. Ed25519 keys are signing-only and do not support encryption, wrapping, or key derivation operations.
++ [4] To set this attribute on an ML-DSA private key, see the [known issue](ki-all.md#ki-all-18).

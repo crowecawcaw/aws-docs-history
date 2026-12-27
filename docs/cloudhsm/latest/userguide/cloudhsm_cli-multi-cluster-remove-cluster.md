@@ -22,13 +22,21 @@ configure-cli remove-cluster{{ [OPTIONS]}}
 **Example**  
  Use the `configure-cli remove-cluster` along with the `cluster-id` parameter to remove a cluster (with the ID of `cluster-1234567`) from your configuration.   
 
+------
+#### [ Linux ]
+
 ```
 $ sudo /opt/cloudhsm/bin/configure-cli remove-cluster --cluster-id {{<cluster-1234567>}}
 ```
 
+------
+#### [ Windows ]
+
 ```
 PS C:\> & "C:\Program Files\Amazon\CloudHSM\bin\configure-cli.exe" remove-cluster --cluster-id {{<cluster-1234567>}}
 ```
+
+------
 
 For more information about the `--cluster-id` parameter, see [AWS CloudHSM Client SDK 5 configuration parameters](configure-tool-params5.md).
 

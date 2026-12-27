@@ -27,13 +27,21 @@ configure-cli add-cluster{{ [OPTIONS]}}
 **Example**  
  Use the `configure-cli add-cluster` along with the `cluster-id` parameter to add a cluster (with the ID of `cluster-1234567`) to your configuration.   
 
+------
+#### [ Linux ]
+
 ```
 $ sudo /opt/cloudhsm/bin/configure-cli add-cluster --cluster-id {{<cluster-1234567>}}
 ```
 
+------
+#### [ Windows ]
+
 ```
 PS C:\> & "C:\Program Files\Amazon\CloudHSM\bin\configure-cli.exe" add-cluster --cluster-id {{<cluster-1234567>}}
 ```
+
+------
 
 **Tip**  
 If using `configure-cli add-cluster` with the `cluster-id` parameter doesn't result in the cluster being added, refer to the following example for a longer version of this command that also requires `--region` and `--endpoint` parameters to identify the cluster being added. If, for example, the region of the cluster is different than the one configured as your AWS CLI default, you should use the `--region` parameter to use the correct region. Additionally, you have the ability to specify the AWS CloudHSM API endpoint to use for the call, which may be necessary for various network setups, such as using VPC interface endpoints that don’t use the default DNS hostname for AWS CloudHSM.
@@ -44,13 +52,21 @@ If using `configure-cli add-cluster` with the `cluster-id` parameter doesn't res
 **Example**  
  Use the `configure-cli add-cluster` along with the `cluster-id`, `endpoint`, and `region` parameters to add a cluster (with the ID of `cluster-1234567`) to your configuration.   
 
+------
+#### [ Linux ]
+
 ```
 $ sudo /opt/cloudhsm/bin/configure-cli add-cluster --cluster-id {{<cluster-1234567>}} --region {{<us-east-1>}} --endpoint {{<https://cloudhsmv2.us-east-1.amazonaws.com>}}
 ```
 
+------
+#### [ Windows ]
+
 ```
 PS C:\> & "C:\Program Files\Amazon\CloudHSM\bin\configure-cli.exe" add-cluster --cluster-id {{<cluster-1234567>}} --region {{<us-east-1>}} --endpoint {{<https://cloudhsmv2.us-east-1.amazonaws.com>}}
 ```
+
+------
 
 For more information about the `--cluster-id`, `--region`, and `--endpoint` parameters, see [AWS CloudHSM Client SDK 5 configuration parameters](configure-tool-params5.md).
 

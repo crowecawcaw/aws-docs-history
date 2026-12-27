@@ -18,12 +18,12 @@ For more information, see the following topics:
 
 To set up Windows Server as a certificate authority (CA) with AWS CloudHSM, you need the following:
 + An active AWS CloudHSM cluster with at least one HSM.
-+ An Amazon EC2 instance running a Windows Server operating system with the AWS CloudHSM client software for Windows installed. This tutorial uses Microsoft Windows Server 2016.
++ An Amazon EC2 instance running a Windows Server operating system with the AWS CloudHSM client software for Windows installed. This tutorial uses Microsoft Windows Server 2019. For supported versions, see [Windows support for AWS CloudHSM Client SDK 5](sdk8-windows.md).
 + A cryptographic user (CU) to own and manage the CA's private key on the HSM.
 
 **To set up the prerequisites for a Windows Server CA with AWS CloudHSM**
 
-1. Complete the steps in [Getting started](getting-started.md). When you launch the Amazon EC2 client, choose a Windows Server AMI. This tutorial uses Microsoft Windows Server 2016. When you complete these steps, you have an active cluster with at least one HSM. You also have an Amazon EC2 client instance running Windows Server with the AWS CloudHSM client software for Windows installed.
+1. Complete the steps in [Getting started](getting-started.md). When you launch the Amazon EC2 client, choose a Windows Server AMI. This tutorial uses Microsoft Windows Server 2019. When you complete these steps, you have an active cluster with at least one HSM. You also have an Amazon EC2 client instance running Windows Server with the AWS CloudHSM client software for Windows installed.
 
 1. (Optional) Add more HSMs to your cluster. For more information, see [Adding an HSM to an AWS CloudHSM cluster](add-hsm.md).
 

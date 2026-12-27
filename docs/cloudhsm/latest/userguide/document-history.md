@@ -6,6 +6,7 @@ This topic describes significant updates to the *AWS CloudHSM User Guide*.
 
 **Topics**
 + [Recent updates](#recent-updates)
++ [Platform support by Client SDK version](#platform-support-history)
 + [Earlier updates](#earlier-updates)
 
 ## Recent updates
@@ -85,6 +86,33 @@ For details on new releases, see [Downloads for AWS CloudHSM Client SDK](client-
 | [Added region support](document-history.md) | Added AWS CloudHSM support for the EU (London) region. | June 13, 2018 | 
 | [Added new content](https://docs.aws.amazon.com/cloudhsm/latest/userguide/cmu-install-and-configure-client-linux.html) | Added AWS CloudHSM client and library support for Amazon Linux 2, Red Hat Enterprise Linux (RHEL) 6, Red Hat Enterprise Linux (RHEL) 7, CentOS 6, CentOS 7, and Ubuntu 16.04 LTS.  | May 10, 2018 | 
 | [Added new release](https://docs.aws.amazon.com/cloudhsm/latest/userguide/ksp-library) | Added a Windows AWS CloudHSM client. | April 30, 2018 | 
+
+## Platform support by Client SDK version
+<a name="platform-support-history"></a>
+
+The following table lists the platforms that each Client SDK release added or removed. Releases that did not change platform support are not listed. For the platforms that each Client SDK supports, see [AWS CloudHSM Client SDK 5 supported platforms](client-supported-platforms.md) and [AWS CloudHSM Client SDK 3 supported platforms](sdk3-support.md).
+
+
+| Client SDK version | Platforms added | Platforms removed | 
+| --- | --- | --- | 
+| [5.18.1](latest-releases.md#client-version-5-18-1) | None | None. This is the last release that supports the following platforms:<br />+ Microsoft Windows Server 2016<br />+ Amazon Linux 2 | 
+| [5.18.0](client-version-previous.md#client-version-5-18-0) |  + Ubuntu 26.04 LTS (x86\_64 and ARM64)  | None | 
+| [5.17.0](client-version-previous.md#client-version-5-17-0) |  + RHEL 8 (ARM64)  | None | 
+| [5.16.2](client-version-previous.md#client-version-5-16-2) | + RHEL 10 (x86\_64 and ARM64)<br />The OpenSSL Dynamic Engine is not available on RHEL 10. |  + Ubuntu 20.04 LTS  | 
+| [5.15.0](client-version-previous.md#client-version-5-15-0) |  + Microsoft Windows Server 2025  | None | 
+| [5.14.0](client-version-previous.md#client-version-5-14-0) |  + Microsoft Windows Server 2022  | None | 
+| [5.13.0](client-version-previous.md#client-version-5-13-0) |  + Ubuntu 24.04 LTS (x86\_64 and ARM64)  |  + CentOS 7<br />+ RHEL 7  | 
+| [5.12.0](client-version-previous.md#client-version-5-12-0) |  + Amazon Linux 2023 (ARM64)<br />+ Red Hat Enterprise Linux 9 (9.2\+) (ARM64)<br />+ Ubuntu 22.04 LTS (ARM64)  | None | 
+| [5.11.0](client-version-previous.md#client-version-5-11-0) | + Amazon Linux 2023 (x86\_64)<br />+ Red Hat Enterprise Linux 9 (9.2\+) (x86\_64)<br />This release also adds the OpenSSL Dynamic Engine on Ubuntu 22.04 LTS. |  + Amazon Linux<br />+ Ubuntu 18.04 LTS  | 
+| [5.10.0](client-version-previous.md#client-version-5-10-0) | + Ubuntu 22.04 LTS (x86\_64)<br />The OpenSSL Dynamic Engine is not available on Ubuntu 22.04 LTS in this release. | None | 
+| [5.7.0](deprecated.md#client-version-5-7-0) |  + Amazon Linux 2 (ARM64) for all components  | None | 
+| [5.6.0](deprecated.md#client-version-5-6-0) |  + Ubuntu 20.04 LTS (x86\_64)  | None | 
+| [5.5.0](deprecated.md#client-version-5-5-0) |  + Amazon Linux 2 (ARM64) for the JCE provider only  |  + CentOS 8  | 
+| [5.0.0](deprecated.md#client-version-5-0-0) | First Client SDK 5 release, on x86\_64:<br />+ Amazon Linux<br />+ Amazon Linux 2<br />+ CentOS 7.8\+<br />+ CentOS 8.3\+<br />+ RHEL 7.8\+<br />+ RHEL 8.3\+<br />+ Ubuntu 18.04 LTS<br />+ Microsoft Windows Server 2016<br />+ Microsoft Windows Server 2019 | Not applicable | 
+| [3.3.0](deprecated.md#client-version-3-3-0) | None |  + RHEL 6<br />+ CentOS 6  | 
+| [3.2.1](deprecated.md#client-version-3-2-1) | + CentOS 8<br />+ RHEL 8<br />+ Ubuntu 18.04 LTS<br />The OpenSSL Dynamic Engine is not available on these platforms. | None | 
+| 1.1.0 |  + Amazon Linux 2<br />+ CentOS 6<br />+ CentOS 7<br />+ RHEL 6<br />+ RHEL 7<br />+ Ubuntu 16.04 LTS  | None | 
+| 1.0.18 |  + Microsoft Windows Server 2012<br />+ Microsoft Windows Server 2012 R2<br />+ Microsoft Windows Server 2016  | None | 
 
 ## Earlier updates
 <a name="earlier-updates"></a>

@@ -22,6 +22,7 @@ The following issues impact all AWS CloudHSM users regardless of whether they us
 + [Issue: Client SDK 5 connection fails due to weak CA certificate key](#ki-all-15)
 + [Issue: Cryptographic operations fail with "Sequence number is outside of window" errors under high concurrency](#ki-all-16)
 + [Issue: ML-DSA is not supported on FIPS-mode clusters](#ki-all-17)
++ [Issue: ML-DSA key generation fails with `wrap-with-trusted` set to true](#ki-all-18)
 
 ## Issue: AES key wrapping uses PKCS \#5 padding instead of providing a standards-compliant implementation of key wrap with zero padding
 <a name="ki-all-1"></a>
@@ -139,3 +140,23 @@ Certificate verification error with error code 67 and depth 1: CA certificate ke
 <a name="ki-all-17"></a>
 + **Impact: **ML-DSA (Module-Lattice-Based Digital Signature Algorithm) key generation, signing, and verification are not currently supported on FIPS-mode clusters.
 + **Resolution: **This issue has been resolved. Customers can now use ML-DSA in both FIPS and non-FIPS modes in AWS CloudHSM Client SDK 5.18.
+
+## Issue: ML-DSA key generation fails with `wrap-with-trusted` set to true
+<a name="ki-all-18"></a>
++ **Impact: **In Client SDK 5.18.0 and 5.18.1, ML-DSA key pair generation fails if the private key template sets wrap-with-trusted to true. This affects `CKA_WRAP_WITH_TRUSTED` in the PKCS \#11 library, `WRAP_WITH_TRUSTED` in the JCE provider, and `wrap-with-trusted` in CloudHSM CLI.
+
+  In CloudHSM CLI, you see the following error:
+
+  ```
+  Attribute wrap-with-trusted cannot be set to the value true by the user for this operation
+  ```
++ **Workaround: **Generate the ML-DSA key pair without setting wrap-with-trusted. Then use the [key set-attribute](cloudhsm_cli-key-set-attribute.md) command from CloudHSM CLI to set `wrap-with-trusted` to true on the private key:
+
+  ```
+  aws-cloudhsm > key set-attribute --filter attr.label={{my_mldsa_private_key}} --name wrap-with-trusted --value true
+  ```
+
+  Replace {{my\_mldsa\_private\_key}} with the label of your ML-DSA private key.
+
+  After you set `wrap-with-trusted` to true, you can't set it back to false.
++ **Resolution status: **We are working on a fix. We don't have an ETA at this time.

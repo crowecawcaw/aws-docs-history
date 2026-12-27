@@ -25,7 +25,7 @@ This topic describes the Linux and Windows platforms that the AWS CloudHSM CLI s
 
 ## Windows support
 <a name="w2aac23c15c11b7"></a>
-+ Microsoft Windows Server 2016
 + Microsoft Windows Server 2019
 + Microsoft Windows Server 2022
 + Microsoft Windows Server 2025
++ SDK 5.18.1 was the last release to provide Microsoft Windows Server 2016 platform support. For more information, see the [Microsoft website](https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016).
