@@ -89,12 +89,28 @@ sudo grubby --update-kernel=ALL --args="console=tty0 console=ttyS0,115200n8 net.
 ## Reserve ingress ports - impacts network
 <a name="reserve-ingress-ports"></a>
 
- Reserve all ports in your `AwsGroundStationAgentEndpoint`’s ingress address port range to prevent conflicts with kernel usage. Port usage conflict will lead to contact and data delivery failure. 
+ Reserve all ports in your `AwsGroundStationAgentEndpoint`'s `ingressAddress` port range (DataflowEndpointGroup) or your agent endpoint's `agentIpAndPortAddress` port range (DataflowEndpointGroupV2) to prevent conflicts with kernel usage. Port usage conflict will lead to contact and data delivery failure. 
 
+ For uplink, also reserve the port of the `ingressAddressAndPort` of your `UplinkAwsGroundStationAgentEndpoint`. This is the local address your application sends uplink data to. Your application might send to this address from a socket that it has not bound to a port. The kernel then picks a source port for that socket, and it can pick the same port. 
+
+ When that happens, the agent cannot bind the address and the uplink fails. Reserving the port stops the kernel from picking it and does not affect the agent's own bind. 
++ Send to the `ingressAddressAndPort` address. Do not bind or listen on it.
++ After you reserve the port, restart the application that sends the uplink data. Reserving a port does not release it from an application that already holds it.
++ Before a contact, this command should show nothing:
+
+  ```bash
+  sudo ss -H -uapn 'sport = :<ingress_port>'
+  ```
+
+ `net.ipv4.ip_local_reserved_ports` takes a single comma-separated list. If you set it more than once, the kernel uses only the last value. Include every range on one line, in one file. Remove any earlier `ip_local_reserved_ports` line from `/etc/sysctl.conf`, because that file is read last and overrides the others. 
+
+```bash
+echo "net.ipv4.ip_local_reserved_ports=${port_range_min}-${port_range_max}" | sudo tee /etc/sysctl.d/99-groundstation-reserved-ports.conf
+sudo sysctl --system
+cat /proc/sys/net/ipv4/ip_local_reserved_ports
 ```
-echo "net.ipv4.ip_local_reserved_ports=${port_range_min}-${port_range_max}" >> /etc/sysctl.conf
-```
-+ Example: `echo "net.ipv4.ip_local_reserved_ports=42000-43500" >> /etc/sysctl.conf`.
++ Example: `echo "net.ipv4.ip_local_reserved_ports=42000-43500" | sudo tee /etc/sysctl.d/99-groundstation-reserved-ports.conf`.
++ Example with an uplink ingress address of `127.0.0.1:50001`: `echo "net.ipv4.ip_local_reserved_ports=42000-43500,50001" | sudo tee /etc/sysctl.d/99-groundstation-reserved-ports.conf`.
 
 ## Reboot
 <a name="reboot"></a>
