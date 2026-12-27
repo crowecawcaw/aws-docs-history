@@ -39,7 +39,10 @@ When you create your function in the Lambda console, you can choose to create a 
 For more information about creating an IAM role manually, see [Creating roles and attaching policies (console)](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_job-functions_create-policies.html) in the *IAM User Guide*.
 
 **Example: Role trust policy**  
-You can add this role under the **Trust Relationship** tab in the IAM console. Don't add this policy under the **Permissions** tab.    
+You can add this role under the **Trust Relationship** tab in the IAM console. Don't add this policy under the **Permissions** tab.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -59,6 +62,8 @@ You can add this role under the **Trust Relationship** tab in the IAM console. D
    ]
 }
 ```
+
+------
 
 For more information about the permissions that you need to grant to the execution role, see [Lambda resource access permissions](https://docs.aws.amazon.com/lambda/latest/dg/intro-permission-model.html#lambda-intro-execution-role) in the *AWS Lambda Developer Guide*.
 

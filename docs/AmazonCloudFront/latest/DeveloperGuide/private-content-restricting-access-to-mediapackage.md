@@ -34,7 +34,10 @@ Before you create an OAC or set it up in a CloudFront distribution, make sure th
 Use an IAM policy to allow the CloudFront service principal (`cloudfront.amazonaws.com`) to access the origin. The `Condition` element in the policy allows CloudFront to access the MediaPackage v2 origin *only* when the request is on behalf of the CloudFront distribution that contains the MediaPackage v2 origin. This is the distribution with the MediaPackage v2 origin that you want to add OAC to.
 
 **Example : IAM policy that allows read-only access for a CloudFront distribution with OAC enabled**  
-The following policy allows the CloudFront distribution (`{{E1PDK09ESKHJWT}}`) access to the MediaPackage v2 origin. The origin is the ARN specified for the `Resource` element.    
+The following policy allows the CloudFront distribution (`{{E1PDK09ESKHJWT}}`) access to the MediaPackage v2 origin. The origin is the ARN specified for the `Resource` element.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -54,6 +57,8 @@ The following policy allows the CloudFront distribution (`{{E1PDK09ESKHJWT}}`) a
     ]
 }
 ```
+
+------
 
 **Notes**  
 If you enabled the MQAR feature and origin access control (OAC), add the `mediapackagev2:GetHeadObject` action to the IAM policy. MQAR requires this permission to send `HEAD` requests to the MediaPackage v2 origin. For more information about MQAR, see [Media quality-aware resiliency](media-quality-score.md).

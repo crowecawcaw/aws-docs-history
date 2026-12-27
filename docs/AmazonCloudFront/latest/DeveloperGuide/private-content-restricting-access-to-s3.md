@@ -57,7 +57,10 @@ For information about adding or modifying a bucket policy, see [Adding a bucket 
 
 The following are examples of S3 bucket policies that allow a CloudFront distribution with OAC enabled access to an S3 origin.
 
-**Example S3 bucket policy that allows read-only access for a CloudFront distribution with OAC enabled**    
+**Example S3 bucket policy that allows read-only access for a CloudFront distribution with OAC enabled**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -82,7 +85,12 @@ The following are examples of S3 bucket policies that allow a CloudFront distrib
 }
 ```
 
-**Example S3 bucket policy that allows read and write access for a CloudFront distribution with OAC enabled**    
+------
+
+**Example S3 bucket policy that allows read and write access for a CloudFront distribution with OAC enabled**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -109,6 +117,8 @@ The following are examples of S3 bucket policies that allow a CloudFront distrib
   ]
 }
 ```
+
+------
 
 #### SSE-KMS
 <a name="oac-permissions-sse-kms"></a>
@@ -276,7 +286,10 @@ To migrate from a legacy origin access identity (OAI) to an origin access contro
 
 The following example S3 bucket policy allows both an OAI and a distribution with OAC enabled to access an S3 origin.
 
-**Example S3 bucket policy that allows read-only access for an OAI and a CloudFront distribution with OAC enabled**    
+**Example S3 bucket policy that allows read-only access for an OAI and a CloudFront distribution with OAC enabled**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -309,6 +322,8 @@ The following example S3 bucket policy allows both an OAI and a distribution wit
     ]
 }
 ```
+
+------
 
 After you update the S3 origin's bucket policy to allow access to both OAI and OAC, you can update the distribution configuration to use OAC instead of OAI. For more information, see [Create a new origin access control](#create-oac-overview-s3).
 
@@ -397,7 +412,10 @@ The following examples show Amazon S3 bucket policies that allow CloudFront OAI 
 Find the OAI ID in the CloudFront console under **Security**, **Origin access**, **Identities (legacy)**. Alternatively, use [ListCloudFrontOriginAccessIdentities](https://docs.aws.amazon.com/cloudfront/latest/APIReference/API_ListCloudFrontOriginAccessIdentities.html) in the CloudFront API.
 
 **Example Amazon S3 bucket policy that gives the OAI read access**  
-The following example allows the OAI to read objects in the specified bucket (`s3:GetObject`).    
+The following example allows the OAI to read objects in the specified bucket (`s3:GetObject`).  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -417,8 +435,13 @@ The following example allows the OAI to read objects in the specified bucket (`s
 }
 ```
 
+------
+
 **Example Amazon S3 bucket policy that gives the OAI read and write access**  
-The following example allows the OAI to read and write objects in the specified bucket (`s3:GetObject` and `s3:PutObject`). This allows viewers to upload files to your Amazon S3 bucket through CloudFront.    
+The following example allows the OAI to read and write objects in the specified bucket (`s3:GetObject` and `s3:PutObject`). This allows viewers to upload files to your Amazon S3 bucket through CloudFront.  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -440,6 +463,8 @@ The following example allows the OAI to read and write objects in the specified 
     ]
 }
 ```
+
+------
 
 #### Use Amazon S3 object ACLs (not recommended)
 <a name="private-content-updating-s3-acls"></a>

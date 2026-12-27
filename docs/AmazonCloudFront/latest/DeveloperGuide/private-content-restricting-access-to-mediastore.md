@@ -32,7 +32,10 @@ Use a MediaStore container policy to allow the CloudFront service principal (`cl
 
 The following are examples of MediaStore container policies that allow a CloudFront distribution to access a MediaStore origin.
 
-**Example MediaStore container policy that allows read-only access for a CloudFront distribution with OAC enabled**    
+**Example MediaStore container policy that allows read-only access for a CloudFront distribution with OAC enabled**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -62,7 +65,12 @@ The following are examples of MediaStore container policies that allow a CloudFr
 }
 ```
 
-**Example MediaStore container policy that allows read and write access for a CloudFront distribution with OAC enabled**    
+------
+
+**Example MediaStore container policy that allows read and write access for a CloudFront distribution with OAC enabled**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -92,6 +100,8 @@ The following are examples of MediaStore container policies that allow a CloudFr
         ]
 }
 ```
+
+------
 
 **Note**  
 To allow write access, you must configure **Allowed HTTP methods** to include `PUT` in your CloudFront distribution's behavior settings.
