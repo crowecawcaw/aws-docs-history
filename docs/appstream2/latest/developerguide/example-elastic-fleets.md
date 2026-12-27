@@ -27,7 +27,10 @@
 }
 ```
 
-**Example `aws:SourceArn` Conditional:**    
+**Example `aws:SourceArn` Conditional:**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -52,3 +55,5 @@
     ]
 }
 ```
+
+------

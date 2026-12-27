@@ -4,7 +4,10 @@
 
 WorkSpaces Applications assumes a service role using a variety of resource ARNs, which leads to a complicated conditional statement. We recommend using a wildcard resource type to prevent any unexpected WorkSpaces Applications resources failures.
 
-**Example `aws:SourceAccount` Conditional:**    
+**Example `aws:SourceAccount` Conditional:**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -29,7 +32,12 @@ WorkSpaces Applications assumes a service role using a variety of resource ARNs,
 }
 ```
 
-**Example `aws:SourceArn` Conditional:**    
+------
+
+**Example `aws:SourceArn` Conditional:**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -53,3 +61,5 @@ WorkSpaces Applications assumes a service role using a variety of resource ARNs,
     ]
 }
 ```
+
+------

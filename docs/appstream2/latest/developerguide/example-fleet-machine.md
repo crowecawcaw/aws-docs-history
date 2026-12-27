@@ -2,7 +2,10 @@
 
 # Example: WorkSpaces Applications fleet machine role cross-service confused deputy prevention
 
-**Example `aws:SourceAccount` Conditional:**    
+**Example `aws:SourceAccount` Conditional:**  
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -27,8 +30,13 @@
 }
 ```
 
+------
+
 **Example `aws:SourceArn` Conditional:**  
-If you want to use one IAM role for multiple fleets, we recommend using the `aws:SourceArn` global context condition key with wildcards (**\***) to match multiple WorkSpaces Applications fleet resources.  
+If you want to use one IAM role for multiple fleets, we recommend using the `aws:SourceArn` global context condition key with wildcards (**\***) to match multiple WorkSpaces Applications fleet resources.
+
+------
+#### [ JSON ]  
 ****  
 
 ```json
@@ -52,3 +60,5 @@ If you want to use one IAM role for multiple fleets, we recommend using the `aws
     ]
 }
 ```
+
+------
