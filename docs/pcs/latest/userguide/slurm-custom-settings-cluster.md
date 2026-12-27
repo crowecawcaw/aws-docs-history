@@ -16,7 +16,14 @@ For more information on CLI Filters in AWS PCS, see [Configure Slurm CLI Filter 
 + [CommunicationParameters](https://slurm.schedmd.com/slurm.conf.html#OPT_CommunicationParameters)
 **Important**  
 AWS PCS disables the HTTP endpoint by default. To enable it, specify `enable_http`. 
++ [CompleteWait](https://slurm.schedmd.com/slurm.conf.html#OPT_CompleteWait)
+**Note**  
+We recommend that you also add `reduce_completing_frag` to `SchedulerParameters` when you use `CompleteWait`.
++ [DefCpuPerGPU](https://slurm.schedmd.com/slurm.conf.html#OPT_DefCpuPerGPU)
 + [DefMemPerCPU](https://slurm.schedmd.com/slurm.conf.html#OPT_DefMemPerCPU)
++ [DefMemPerGPU](https://slurm.schedmd.com/slurm.conf.html#OPT_DefMemPerGPU)
+**Note**  
+You can't set `DefMemPerCPU` and `DefMemPerGPU` together at the cluster level. You can set `DefMemPerGPU` on a queue and `DefMemPerCPU` on the cluster. Jobs that use GPUs then get `DefMemPerGPU`, and other jobs get `DefMemPerCPU`.
 + [Epilog](https://slurm.schedmd.com/slurm.conf.html#OPT_Epilog_1)
 + [EnforcePartLimits](https://slurm.schedmd.com/slurm.conf.html#OPT_EnforcePartLimits)
 + [FairShareDampeningFactor](https://slurm.schedmd.com/slurm.conf.html#OPT_FairShareDampeningFactor)
@@ -33,6 +40,9 @@ AWS PCS supports the `REBOOT_ONLY` value, which runs the `HealthCheckProgram` on
 + [MaxArraySize](https://slurm.schedmd.com/slurm.conf.html#OPT_MaxArraySize)
 **Note**  
 AWS PCS rejects a `MaxArraySize` greater than the cluster's `MaxJobCount`, which depends on the cluster size. If you don't set `MaxArraySize`, it equals `MaxJobCount`. For more information, see [Cluster size in AWS PCS](working-with_clusters_size.md).
++ [MaxMemPerNode](https://slurm.schedmd.com/slurm.conf.html#OPT_MaxMemPerNode)
+**Note**  
+A job without `--mem` requests all the memory of the node, unless it gets a default value. Jobs get the default from `DefMemPerCPU`, or from `DefMemPerGPU` when they use GPUs. Slurm doesn't run a job that requests all the node memory when `MaxMemPerNode` is less than the node memory.
 + [MetricsType](https://slurm.schedmd.com/slurm.conf.html#OPT_MetricsType)
 **Note**  
 For more information on Metrics in AWS PCS, see [Slurm metrics in AWS PCS](slurm-metrics.md).

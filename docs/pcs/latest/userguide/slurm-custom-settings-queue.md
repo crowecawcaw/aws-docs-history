@@ -10,6 +10,10 @@ QOS values referenced in `AllowQos`, `DenyQos`, or `QOS` settings must already e
 + [AllowQos](https://slurm.schedmd.com/slurm.conf.html#OPT_AllowQoS)
 + [Default](https://slurm.schedmd.com/slurm.conf.html#OPT_Default)
 + [DefaultTime](https://slurm.schedmd.com/slurm.conf.html#OPT_DefaultTime)
++ [DefCpuPerGPU](https://slurm.schedmd.com/slurm.conf.html#OPT_DefCpuPerGPU_1)
++ [DefMemPerGPU](https://slurm.schedmd.com/slurm.conf.html#OPT_DefMemPerGPU_1)
+**Note**  
+You can set `DefMemPerGPU` on a queue together with `DefMemPerCPU` on the cluster. Jobs that use GPUs then get `DefMemPerGPU`, and other jobs get `DefMemPerCPU`.
 + [DenyAccounts](https://slurm.schedmd.com/slurm.conf.html#OPT_DenyAccounts)
 + [DenyQos](https://slurm.schedmd.com/slurm.conf.html#OPT_DenyQoS)
 + [Exclusive](https://slurm.schedmd.com/slurm.conf.html#OPT_Exclusive)
@@ -19,6 +23,12 @@ QOS values referenced in `AllowQos`, `DenyQos`, or `QOS` settings must already e
 **Note**  
 Slurm deprecates `ExclusiveUser` from version 26.05 in favor of `Exclusive`. AWS PCS continues to support it, but we recommend that you migrate to `Exclusive`.
 + [GraceTime](https://slurm.schedmd.com/slurm.conf.html#OPT_GraceTime)
++ [MaxCPUsPerNode](https://slurm.schedmd.com/slurm.conf.html#OPT_MaxCPUsPerNode)
+**Note**  
+This setting limits the CPUs on each node that jobs in this queue can use. It is most useful when a compute node group is in more than one queue. For example, a CPU queue and a GPU queue can use the same nodes.
++ [MaxMemPerNode](https://slurm.schedmd.com/slurm.conf.html#OPT_MaxMemPerNode_1)
+**Note**  
+If you don't set `MaxMemPerNode` or you set it to 0, the queue uses the cluster value. A job without `--mem` requests all the memory of the node, unless it gets a default value. Jobs get the default from the cluster `DefMemPerCPU`, or from `DefMemPerGPU` when they use GPUs. Slurm doesn't run a job that requests all the node memory when `MaxMemPerNode` is less than the node memory.
 + [MaxTime](https://slurm.schedmd.com/slurm.conf.html#OPT_MaxTime)
 + [OverSubscribe](https://slurm.schedmd.com/slurm.conf.html#OPT_OverSubscribe)
 + [OverTimeLimit](https://slurm.schedmd.com/slurm.conf.html#OPT_OverTimeLimit)
