@@ -49,6 +49,9 @@ The following AWS SDK for Python (Boto3) and AWS CLI examples search for recent 
 
 **Example**  
 
+------
+#### [  AWS SDK (Boto3) ]
+
 ```python
 import boto3
 from botocore.exceptions import ClientError
@@ -79,6 +82,9 @@ for result in response["results"]:
     print(result["text"])
 ```
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore invoke-web-search \
   --region us-east-1 \
@@ -93,5 +99,7 @@ aws bedrock-agentcore invoke-web-search \
     }
   }'
 ```
+
+------
 
 For the request fields and their limits, see [Request and response](web-search-api-reference.md). For the full request and response syntax, see [InvokeWebSearch](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_InvokeWebSearch.html) in the *Amazon Bedrock AgentCore API Reference*.

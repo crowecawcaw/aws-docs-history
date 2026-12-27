@@ -8,6 +8,9 @@ Update a configuration bundle to create a new immutable version with changed con
 <a name="update-bundle-examples"></a>
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 If you added the bundle with `agentcore add config-bundle`, change its `components` in `agentcore/agentcore.json` and deploy. The deployment creates a new immutable version:  
 
 ```bash
@@ -26,6 +29,9 @@ To list the versions of either kind of bundle, run the following command. For a 
 ```bash
 agentcore eval config-bundle version list --id <configuration-bundle-id>
 ```
+
+------
+#### [  AWS SDK (boto3) ]
 Update changing the model ID:  
 
 ```python
@@ -104,6 +110,8 @@ response = cp_client.update_configuration_bundle(
 
 print(f"New version ID: {response['versionId']}")
 ```
+
+------
 
 ## Request parameters
 <a name="update-bundle-params"></a>

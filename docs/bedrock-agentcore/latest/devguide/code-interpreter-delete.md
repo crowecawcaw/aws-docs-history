@@ -9,6 +9,9 @@ Deleting a Code Interpreter permanently removes it and all its configuration. Th
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. ====== To delete a Code Interpreter using the console
 
 1. Open the AgentCore console at [https://console.aws.amazon.com/bedrock-agentcore/home\#](https://console.aws.amazon.com/bedrock-agentcore/home#).
@@ -23,6 +26,9 @@ Deleting a Code Interpreter permanently removes it and all its configuration. Th
 
 1. Choose **Delete** to permanently delete the Code Interpreter.
 
+------
+#### [  AWS CLI ]
+
 1. To delete a Code Interpreter using the AWS CLI, use the `delete-code-interpreter` command:
 
    ```bash
@@ -30,6 +36,9 @@ Deleting a Code Interpreter permanently removes it and all its configuration. Th
      --region <Region> \
      --code-interpreter-id "<your-code-interpreter-id>"
    ```
+
+------
+#### [ Boto3 ]
 
 1. To delete a Code Interpreter using the AWS SDK for Python, use the `delete_code_interpreter` method:
 
@@ -51,6 +60,9 @@ Deleting a Code Interpreter permanently removes it and all its configuration. Th
    print("Code Interpreter deleted successfully")
    ```
 
+------
+#### [ API ]
+
 1. To delete a Code Interpreter instance using the API, use the following call:
 
    ```bash
@@ -60,3 +72,5 @@ Deleting a Code Interpreter permanently removes it and all its configuration. Th
    --service bedrock-agentcore \
    --region <Region>
    ```
+
+------

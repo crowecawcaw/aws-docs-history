@@ -8,6 +8,9 @@ Retrieve the status and results of a recommendation. Poll this operation until t
 <a name="get-rec-examples"></a>
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 Starting a recommendation is asynchronous. Check its status and retrieve its result by ID:  
 
 ```bash
@@ -18,6 +21,9 @@ List all recommendations as JSON:
 ```bash
 agentcore eval recommendation list --json
 ```
+
+------
+#### [  AWS SDK (boto3) ]
 Poll until completion and extract the result:  
 
 ```python
@@ -77,6 +83,8 @@ if result["status"] == "COMPLETED":
         version_id = sys_result["configurationBundle"]["versionId"]
         print(f"Use in A/B test: bundle={bundle_arn}, version={version_id}")
 ```
+
+------
 
 ## Request parameters
 <a name="get-rec-params"></a>

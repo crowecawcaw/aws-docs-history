@@ -108,6 +108,9 @@ Between `InitiatePaymentIntent` and `AuthorizePaymentIntent`, the buyer pays wit
 
 **Example**  
 
+------
+#### [ Stripe ]
+
 1. Mount the Stripe Payment Element with `publishableKey` and `clientSecret` from `partnerIntentData`. For a sample, see [Complete checkout with your payment service provider](payments-agentic-commerce-checkout.md).
 
 1. Pay with the Stripe test card `4242 4242 4242 4242`, any future expiry date, and any CVC.
@@ -117,6 +120,9 @@ Between `InitiatePaymentIntent` and `AuthorizePaymentIntent`, the buyer pays wit
 1. In the Stripe Dashboard, in test mode, check that the payment succeeded.
 To test other payment methods, turn them on in the Stripe Dashboard. Methods that redirect the buyer, such as Klarna, return the buyer to the return URL that you set. Methods that settle later, such as ACH Direct Debit, leave the capture `CAPTURE_PENDING`. Call `AuthorizePaymentIntent` again later to refresh the status.
 
+------
+#### [ PayPal ]
+
 1. Render the PayPal button with your sandbox client ID, and return `orderId` from `partnerIntentData` in the `createOrder` callback.
 
 1. Sign in with your sandbox personal account, and approve the payment.
@@ -124,6 +130,9 @@ To test other payment methods, turn them on in the Stripe Dashboard. Methods tha
 1. Call `AuthorizePaymentIntent` with no `partnerCallbackResult`.
 
 1. In your sandbox merchant account, check the payment under **Activity**.
+
+------
+#### [ Amazon Pay ]
 
 1. Render the Amazon Pay button on your test page with the values in `partnerIntentData`. For a sample, see [Complete checkout with your payment service provider](payments-agentic-commerce-checkout.md).
 
@@ -133,6 +142,8 @@ To test other payment methods, turn them on in the Stripe Dashboard. Methods tha
 
 1. In Seller Central, in the **Sandbox** view, check the transaction.
 Amazon Pay allows one capture of the full amount for a `FUTURE` payment intent.
+
+------
 
 ## Expected results
 <a name="payments-agentic-commerce-test-sandbox-results"></a>

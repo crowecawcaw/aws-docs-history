@@ -133,6 +133,9 @@ You can configure VPC access for Amazon Bedrock AgentCore Runtime and built-in t
 
 **Example**  
 
+------
+#### [  AWS Management Console ]
+
 1. Open the AgentCore console at [https://console.aws.amazon.com/bedrock-agentcore/home\#](https://console.aws.amazon.com/bedrock-agentcore/home#).
 
 1. Navigate to **Agents** 
@@ -151,6 +154,9 @@ You can configure VPC access for Amazon Bedrock AgentCore Runtime and built-in t
 
 1. Save your configuration
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```
@@ -164,6 +170,9 @@ You can configure VPC access for Amazon Bedrock AgentCore Runtime and built-in t
          }
        }'
    ```
+
+------
+#### [  AWS SDK (Python) ]
 
 1. 
 
@@ -188,10 +197,15 @@ You can configure VPC access for Amazon Bedrock AgentCore Runtime and built-in t
    )
    ```
 
+------
+
 ### Code Interpreter configuration
 <a name="code-interpreter-config"></a>
 
 **Example**  
+
+------
+#### [  AWS Management Console ]
 
 1. Open the AgentCore console at [https://console.aws.amazon.com/bedrock-agentcore/home\#](https://console.aws.amazon.com/bedrock-agentcore/home#).
 
@@ -213,6 +227,9 @@ You can configure VPC access for Amazon Bedrock AgentCore Runtime and built-in t
 
 1. Save your configuration
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```
@@ -229,6 +246,9 @@ You can configure VPC access for Amazon Bedrock AgentCore Runtime and built-in t
        }
      }'
    ```
+
+------
+#### [  AWS SDK (Python) ]
 
 1. 
 
@@ -261,10 +281,15 @@ You can configure VPC access for Amazon Bedrock AgentCore Runtime and built-in t
    print(f"Code Interpreter ID: {code_interpreter_id}")
    ```
 
+------
+
 ### Browser Tool configuration
 <a name="browser-tool-config"></a>
 
 **Example**  
+
+------
+#### [  AWS Management Console ]
 
 1. Open the AgentCore console at [https://console.aws.amazon.com/bedrock-agentcore/home\#](https://console.aws.amazon.com/bedrock-agentcore/home#).
 
@@ -283,6 +308,9 @@ You can configure VPC access for Amazon Bedrock AgentCore Runtime and built-in t
 1. Configure security groups for web access requirements
 
 1. Save your configuration
+
+------
+#### [  AWS CLI ]
 
 1. 
 
@@ -307,6 +335,9 @@ You can configure VPC access for Amazon Bedrock AgentCore Runtime and built-in t
      }' \
      --execution-role-arn "arn:aws:iam::123456789012:role/my-execution-role"
    ```
+
+------
+#### [  AWS SDK (Python) ]
 
 1. 
 
@@ -341,6 +372,8 @@ You can configure VPC access for Amazon Bedrock AgentCore Runtime and built-in t
        }
    )
    ```
+
+------
 
 ## Security group considerations
 <a name="agentcore-security-groups"></a>
@@ -515,6 +548,9 @@ Update your subnet route tables as follows:
 
 **Important**  
 Connecting Amazon Bedrock AgentCore Runtime and built-in tools to public subnets does not provide internet access. Always use private subnets with NAT gateways for internet connectivity.
+
+**Note**  
+When you deploy a container Runtime or Harness with the AgentCore CLI, AWS CodeBuild builds the image in the same VPC as your workload by default. If that VPC has no internet egress, the build can’t download the dependencies that your Dockerfile installs. To build on your own machine instead, use the `ContainerLocal` build type. See [Build container images on your machine](agentcore-get-started-cli.md#agentcore-get-started-cli-build-local).
 
 ## Monitoring and troubleshooting
 <a name="agentcore-monitoring"></a>

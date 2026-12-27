@@ -110,6 +110,9 @@ Each property in the top level `SchemaDefinition` maps to a [SchemaDefinition](h
 
 **Example**  
 
+------
+#### [ String ]
+
 1. The `SchemaDefinition` for a string property has the following structure:
 
    ```json
@@ -118,6 +121,9 @@ Each property in the top level `SchemaDefinition` maps to a [SchemaDefinition](h
        "description": "string"
    }
    ```
+
+------
+#### [ Number ]
 
 1. The `SchemaDefinition` for a number property has the following structure:
 
@@ -128,6 +134,9 @@ Each property in the top level `SchemaDefinition` maps to a [SchemaDefinition](h
    }
    ```
 
+------
+#### [ Integer ]
+
 1. The `SchemaDefinition` for a integer property has the following structure:
 
    ```json
@@ -137,6 +146,9 @@ Each property in the top level `SchemaDefinition` maps to a [SchemaDefinition](h
    }
    ```
 
+------
+#### [ Boolean ]
+
 1. The `SchemaDefinition` for a boolean property has the following structure:
 
    ```json
@@ -145,6 +157,9 @@ Each property in the top level `SchemaDefinition` maps to a [SchemaDefinition](h
        "description": "string"
    }
    ```
+
+------
+#### [ Array ]
 
 1. The `SchemaDefinition` for an array property has the following structure:
 
@@ -157,6 +172,9 @@ Each property in the top level `SchemaDefinition` maps to a [SchemaDefinition](h
    ```
 
    The value of the `items` field is a `SchemaDefinition` that defines the structure of each item in the array.
+
+------
+#### [ Object ]
 
 1. The `SchemaDefinition` for an object property has the following structure and matches the top level property schema definition.
 
@@ -171,6 +189,8 @@ Each property in the top level `SchemaDefinition` maps to a [SchemaDefinition](h
    }
    ```
 
+------
+
 If you include another object-type property, you will recursively add another `SchemaDefinition`.
 
 ### Example Lambda tool definitions
@@ -179,6 +199,9 @@ If you include another object-type property, you will recursively add another `S
 Select a tab to see example tool definitions that you can include in your Lambda function.
 
 **Example**  
+
+------
+#### [ Weather tool ]
 
 1. The following `get_weather` tool requires a `location` string argument and can be used to return the weather for that location:
 
@@ -201,6 +224,9 @@ Select a tab to see example tool definitions that you can include in your Lambda
    }
    ```
 
+------
+#### [ Time tool ]
+
 1. The following `get_time` tool requires a `timezone` string argument and can be used to return the time for that timezone:
 
    ```json
@@ -220,6 +246,8 @@ Select a tab to see example tool definitions that you can include in your Lambda
        }
    }
    ```
+
+------
 
 ## Lambda function input format
 <a name="gateway-building-lambda-input"></a>

@@ -23,6 +23,9 @@ Endpoints provide a way to reference specific versions of your harness:
 
 **Example**  
 
+------
+#### [  AWS CLI/boto3 ]
+
 ```python
 import boto3
 
@@ -47,6 +50,9 @@ aws bedrock-agentcore-control update-harness-endpoint \
   --description "Updated production endpoint"
 ```
 
+------
+#### [ AgentCore CLI ]
+
 ```bash
 agentcore harness endpoint update \
   --id MyHarness-UuFdkQoXSL \
@@ -54,6 +60,8 @@ agentcore harness endpoint update \
   --target-version 2
 ```
 Use `--qualifier` for the existing endpoint’s name. To invoke that endpoint, pass `--qualifier production-endpoint` to `agentcore harness invoke --id MyHarness-UuFdkQoXSL`.
+
+------
 
 ## Versioning scenarios
 <a name="harness-versioning-scenarios"></a>
@@ -109,6 +117,9 @@ Create a named endpoint to pin an environment to a specific harness version. If 
 
 **Example**  
 
+------
+#### [  AWS CLI/boto3 ]
+
 ```python
 import boto3
 
@@ -133,6 +144,9 @@ aws bedrock-agentcore-control create-harness-endpoint \
   --description "Production endpoint pinned to V2"
 ```
 
+------
+#### [ AgentCore CLI ]
+
 ```bash
 agentcore harness endpoint create \
   --id MyHarness-UuFdkQoXSL \
@@ -141,12 +155,17 @@ agentcore harness endpoint create \
 ```
 Creation uses `--name`; the commands for an existing endpoint use `--qualifier`. If you omit `--target-version`, the new endpoint points to the latest version at creation time.
 
+------
+
 ## Listing harness versions and endpoints
 <a name="harness-listing-versions"></a>
 
 You can list all versions of a harness by calling the `ListHarnessVersions` operation. To list the endpoints for a harness, call `ListHarnessEndpoints`.
 
 **Example**  
+
+------
+#### [  AWS CLI/boto3 ]
 
 ```python
 import boto3
@@ -177,6 +196,9 @@ aws bedrock-agentcore-control list-harness-endpoints \
   --harness-id "MyHarness-UuFdkQoXSL"
 ```
 Both operations support pagination through `maxResults` and `nextToken`. To retrieve the configuration of a single endpoint, call `GetHarnessEndpoint`; to remove one, call `DeleteHarnessEndpoint`.
+
+------
+#### [ AgentCore CLI ]
 These resource commands work without an AgentCore project:  
 
 ```bash
@@ -198,6 +220,8 @@ agentcore harness endpoint delete \
   --id MyHarness-UuFdkQoXSL \
   --qualifier production-endpoint
 ```
+
+------
 
 ## Related topics
 <a name="_related_topics"></a>

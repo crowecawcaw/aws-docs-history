@@ -9,25 +9,18 @@ The `ListEvaluators` API returns a paginated list of all custom evaluators in yo
  **Summary information:** Returns essential metadata including ARN, name, description, evaluation level, creation and update timestamps, and current lock status for quick overview and selection.
 
 **Topics**
-+ [Code samples for AgentCore SDK and AWS SDK](#list-evaluators-code-samples)
++ [Code samples for the AWS SDK and AWS CLI](#list-evaluators-code-samples)
 + [Console](#list-evaluators-console)
 
-## Code samples for AgentCore SDK and AWS SDK
+## Code samples for the AWS SDK and AWS CLI
 <a name="list-evaluators-code-samples"></a>
 
 The following code samples demonstrate how to list evaluators using different development approaches. Choose the method that best fits your development environment and preferences.
 
 **Example**  
 
-1. 
-
-   ```python
-   from bedrock_agentcore_starter_toolkit import Evaluation
-   
-   eval_client = Evaluation()
-   
-   available_evaluators = eval_client.list_evaluators()
-   ```
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -39,12 +32,17 @@ The following code samples demonstrate how to list evaluators using different de
    list_configs_response = client.list_evaluators(maxResults=20)
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
    aws bedrock-agentcore-control list-evaluators \
        --max-results 20
    ```
+
+------
 
 ## Console
 <a name="list-evaluators-console"></a>

@@ -194,6 +194,9 @@ Invoke the agent with varied prompts to create sessions for evaluation. These pr
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 ```bash
 agentcore invoke --runtime agent --payload '{"prompt":"What is the status of my order ORD-1001?"}'
 agentcore invoke --runtime agent --payload '{"prompt":"I need to return order ORD-1001, the shirt does not fit."}'
@@ -206,6 +209,9 @@ agentcore invoke --runtime agent --payload '{"prompt":"Where is my order ORD-100
 agentcore invoke --runtime agent --payload '{"prompt":"ORD-1003 is really late; I want a discount."}'
 agentcore invoke --runtime agent --payload '{"prompt":"Can you check order ORD-1001 and tell me when it was delivered?"}'
 ```
+
+------
+#### [  AWS SDK (boto3) ]
 
 ```python
 import boto3
@@ -242,6 +248,8 @@ for i, prompt in enumerate(prompts):
 print("\nAll sessions created.")
 ```
 
+------
+
 Wait 2–3 minutes after the last invocation for CloudWatch to ingest the telemetry before proceeding.
 
 ## Step 3: Run batch evaluation
@@ -250,6 +258,9 @@ Wait 2–3 minutes after the last invocation for CloudWatch to ingest the teleme
 Start a batch evaluation to score all recent sessions. The service discovers sessions from CloudWatch Logs, runs each evaluator against each session, and returns aggregate results.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 
 ```bash
 agentcore eval batch-evaluation evaluate \
@@ -262,6 +273,9 @@ The command starts the asynchronous evaluation and returns its batch evaluation 
 ```bash
 agentcore eval batch-evaluation get --id <BATCH_EVALUATION_ID>
 ```
+
+------
+#### [  AWS SDK (boto3) ]
 
 ```python
 import boto3
@@ -304,12 +318,17 @@ while True:
 print(json.dumps(result, indent=4, default=str))
 ```
 
+------
+
 ## Step 4: Read per-session detail
 <a name="batch-gs-step4"></a>
 
 The aggregate scores tell you the overall picture. To see per-turn, per-evaluator scores for individual sessions, use the built-in CLI viewing commands or read the evaluation events directly from CloudWatch Logs.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 View a job and its results by its batch evaluation ID, or list jobs:  
 
 ```bash
@@ -320,6 +339,9 @@ agentcore eval batch-evaluation get --id <BATCH_EVALUATION_ID>
 agentcore eval batch-evaluation list
 ```
 Add `--json` for machine-readable output.
+
+------
+#### [  AWS SDK (boto3) ]
 
 ```python
 # Get the output location from the batch evaluation result
@@ -341,6 +363,8 @@ for event in response["events"]:
     print(f"Explanation: {event_attrs.get('gen_ai.evaluation.explanation', '')[:200]}")
     print()
 ```
+
+------
 
 ## Next steps
 <a name="batch-gs-next-steps"></a>

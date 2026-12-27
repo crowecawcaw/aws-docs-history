@@ -46,6 +46,9 @@ Replace `<Region>` with your actual AWS Region (for example, `us-east-1` or `us-
 
 **Example**  
 
+------
+#### [ SDK Client ]
+
 1. Create a file named `direct_code_execution_sdk.py` and add the following code:
 
    ```python
@@ -91,6 +94,9 @@ Replace `<Region>` with your actual AWS Region (for example, `us-east-1` or `us-
       **Expected output** 
 
      You should see a JSON response containing the execution result with `Hello World!!!` in the output content.
+
+------
+#### [ Boto3 ]
 
 1. Create a file named `direct_code_execution_boto3.py` and add the following code:
 
@@ -169,3 +175,5 @@ Replace `<Region>` with your actual AWS Region (for example, `us-east-1` or `us-
       **Expected output** 
 
      You should see `Hello World!!!` printed as the result of the code execution, along with the session ID information.
+
+------

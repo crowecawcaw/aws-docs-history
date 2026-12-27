@@ -11,15 +11,18 @@ The `UpdateEvaluator` API modifies an existing custom evaluator’s configuratio
 The API returns immediately with updated metadata. Monitor the evaluator status to confirm changes are applied successfully using the `GetEvaluator` API.
 
 **Topics**
-+ [Code samples for AgentCore CLI, AgentCore SDK, and AWS SDK](#update-evaluators-code-samples)
++ [Code samples for the AgentCore CLI, AWS SDK, and AWS CLI](#update-evaluators-code-samples)
 + [Console](#update-evaluator-console)
 
-## Code samples for AgentCore CLI, AgentCore SDK, and AWS SDK
+## Code samples for the AgentCore CLI, AWS SDK, and AWS CLI
 <a name="update-evaluators-code-samples"></a>
 
 The following code samples demonstrate how to update evaluators using different development approaches. Choose the method that best fits your development environment and preferences.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 
 1. 
 
@@ -36,18 +39,8 @@ The following code samples demonstrate how to update evaluators using different 
 **Note**  
 If the evaluator is locked by a running online evaluation, pause that configuration first, or clone the evaluator instead. For a configuration you added with `agentcore add online-eval`, set `enableOnCreate` to `false` in `agentcore/agentcore.json` and run `agentcore deploy`. For a configuration created outside a project, run `agentcore eval online-eval pause --id <ONLINE_EVAL_ID>`, and resume it later with `agentcore eval online-eval resume --id <ONLINE_EVAL_ID>`.
 
-1. 
-
-   ```python
-   from bedrock_agentcore_starter_toolkit import Evaluation
-   
-   eval_client = Evaluation()
-   
-   eval_client.update_evaluator(
-           evaluator_id=evaluator_id,
-           description="Updated custom evaluator description"
-       )
-   ```
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -62,6 +55,9 @@ If the evaluator is locked by a running online evaluation, pause that configurat
    )
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -69,6 +65,8 @@ If the evaluator is locked by a running online evaluation, pause that configurat
        --evaluator-id 'evaluator-abc123' \
        --description "Updated custom evaluator description"
    ```
+
+------
 
 ## Console
 <a name="update-evaluator-console"></a>

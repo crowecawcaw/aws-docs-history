@@ -12,6 +12,9 @@ Select one of the following methods:
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. In an AgentCore project, add the policy engine:
 
    ```bash
@@ -38,6 +41,9 @@ Select one of the following methods:
 
    Add the policy engine to the project with `agentcore add policy-engine` before you run `agentcore add gateway`. The CLI resolves the engine ARN. Run `agentcore status` after deploying to read the gateway ARN.
 
+------
+#### [  AWS CLI ]
+
 1. Run the following code in a terminal to create a gateway with a Policy Engine using the AWS CLI:
 
    ```bash
@@ -59,6 +65,9 @@ Select one of the following methods:
    ```
 
    The `gatewayUrl` in the response is the endpoint to use when you invoke the gateway.
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. The following Python code shows how to create a gateway with a Policy Engine using the AWS Python SDK (Boto3):
 
@@ -88,3 +97,5 @@ Select one of the following methods:
    ```
 
    The `gatewayUrl` in the response is the endpoint to use when you invoke the gateway.
+
+------

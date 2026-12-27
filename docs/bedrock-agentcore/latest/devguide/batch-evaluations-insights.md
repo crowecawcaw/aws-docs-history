@@ -32,6 +32,9 @@ For example, a batch evaluation of about 14 sessions typically finishes in about
 Add `Builtin.FailureAnalysis` to the `evaluators` list when you call `StartBatchEvaluation`. The data source, time range, and output options work as described in [Start a batch evaluation](batch-evaluations-start.md).
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 The following AgentCore CLI command starts a batch evaluation with the failure analysis and goal success rate evaluators.  
 
 ```bash
@@ -53,6 +56,9 @@ agentcore eval batch-evaluation evaluate \
   --region us-west-2 --json
 ```
 The response contains the `batchEvaluationId`. To read the sessions of a deployed agent without writing a data source configuration, pass `--agent` with the agent’s runtime ID instead of `--data-source-config`.
+
+------
+#### [ AgentCore SDK ]
 The AgentCore SDK evaluates the sessions that it creates. `BatchEvaluationRunner` invokes your agent once for each scenario in a dataset, then starts a batch evaluation over those sessions, so you add `Builtin.FailureAnalysis` to `evaluator_ids` rather than selecting sessions by time range. To evaluate sessions that already exist, use the AgentCore CLI or `StartBatchEvaluation` instead. For the dataset format and the `agent_invoker` contract, see [Batch dataset evaluations](dataset-evaluations-batch.md).  
 
 ```python
@@ -92,6 +98,9 @@ result = runner.run_dataset_evaluation(
 
 print(f"Batch evaluation ID: {result.batch_evaluation_id}")
 ```
+
+------
+#### [  AWS CLI ]
 The following AWS CLI command starts a batch evaluation with the failure analysis and goal success rate evaluators.  
 
 ```bash
@@ -115,6 +124,9 @@ aws bedrock-agentcore start-batch-evaluation \
   }'
 ```
 The response contains the `batchEvaluationId`. To select sessions by ID instead of by time range, use `"filterConfig": {"sessionIds": ["<session-id>"]}`.
+
+------
+#### [  AWS SDK (boto3) ]
 The following Python code starts a batch evaluation with the failure analysis and goal success rate evaluators.  
 
 ```python
@@ -146,6 +158,8 @@ batch_eval_id = response["batchEvaluationId"]
 print(f"Batch evaluation ID: {batch_eval_id}")
 ```
 
+------
+
 You can also encrypt the results with a customer managed key by specifying `kmsKeyArn`. The insight results are encrypted with that key. If the key policy does not grant the service the `kms:GenerateDataKey` permission, `StartBatchEvaluation` returns a `ValidationException` and the service does not create a batch evaluation. For the key policy that you need, see [Batch evaluation encryption](batch-evaluations-encryption.md).
 
 ## Read point-in-time insights
@@ -154,6 +168,9 @@ You can also encrypt the results with a customer managed key by specifying `kmsK
 Poll `GetBatchEvaluation` until the status is `COMPLETED`, `COMPLETED_WITH_ERRORS`, `FAILED`, or `STOPPED`. Then read `insightResults` from the response. For the full list of status values and response fields, see [Get batch evaluation results](batch-evaluations-manage.md#batch-evaluations-get).
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 The following AgentCore CLI command gets a batch evaluation, including its `insightResults`. Replace `<batch-evaluation-id>` with your batch evaluation ID.  
 
 ```bash
@@ -162,6 +179,9 @@ agentcore eval batch-evaluation get \
   --region us-west-2 --json
 ```
 The command also reads the per-session results from CloudWatch Logs and returns them alongside the job. Pass `--disable-cw-results` to return only the job itself.
+
+------
+#### [ AgentCore SDK ]
  `run_dataset_evaluation` polls until the job reaches a terminal state, so the insights are on the result that it returns. An empty `insight_results` list means that the analysis ran and found no failures, while `None` means that no insight-providing evaluator ran or that the service could not read its results, in which case `error_details` names the evaluator.  
 
 ```python
@@ -178,6 +198,9 @@ else:
             print(f"  Suggested fix: {cause.suggested_fix}")
 ```
 Call `fetch_evaluation_events` on the runner to read the per-session results from CloudWatch Logs.
+
+------
+#### [  AWS CLI ]
 The following AWS CLI command gets a batch evaluation. Replace `<batch-evaluation-id>` with your batch evaluation ID.  
 
 ```bash
@@ -185,6 +208,9 @@ aws bedrock-agentcore get-batch-evaluation \
   --batch-evaluation-id <batch-evaluation-id> \
   --output json
 ```
+
+------
+#### [  AWS SDK (boto3) ]
 The following Python code polls a batch evaluation until it reaches a terminal state and then prints the insights. Replace `batch_eval_id` with your batch evaluation ID.  
 
 ```python
@@ -210,6 +236,8 @@ for insight in job.get("insightResults", []):
         print(f"  Root cause: {cause['name']}")
         print(f"  Suggested fix: {cause['suggestedFix']}")
 ```
+
+------
 
 ### Read batch-generated insights with the Agent Insights APIs
 <a name="batch-evaluations-insights-agent-insights-api"></a>

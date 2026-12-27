@@ -11,15 +11,18 @@ The `DeleteEvaluator` API permanently removes a custom evaluator and all its con
 The API returns the evaluator ARN and deletion status immediately. The evaluator becomes unavailable for use once deletion completes.
 
 **Topics**
-+ [Code samples for AgentCore CLI, AgentCore SDK, and AWS SDK](#delete-evaluators-code-samples)
++ [Code samples for the AgentCore CLI, AWS SDK, and AWS CLI](#delete-evaluators-code-samples)
 + [Console](#delete-evaluator-console)
 
-## Code samples for AgentCore CLI, AgentCore SDK, and AWS SDK
+## Code samples for the AgentCore CLI, AWS SDK, and AWS CLI
 <a name="delete-evaluators-code-samples"></a>
 
 The following code samples demonstrate how to delete evaluators using different development approaches. Choose the method that best fits your development environment and preferences.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 
 1. 
 
@@ -40,15 +43,8 @@ The following code samples demonstrate how to delete evaluators using different 
 **Note**  
 If the evaluator is referenced by an online evaluation configuration, you must first remove it from that configuration or delete the online evaluation configuration entirely before deleting the evaluator.
 
-1. 
-
-   ```python
-   from bedrock_agentcore_starter_toolkit import Evaluation
-   
-   eval_client = Evaluation()
-   
-   eval_client.delete_evaluator(evaluator_id="your_evaluator_id")
-   ```
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -60,12 +56,17 @@ If the evaluator is referenced by an online evaluation configuration, you must f
    list_configs_response = client.delete_evaluator(evaluatorId='your_evaluator_id')
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
    aws bedrock-agentcore-control delete-evaluator \
        --evaluator-id 'your_evaluator_id'
    ```
+
+------
 
 ## Console
 <a name="delete-evaluator-console"></a>

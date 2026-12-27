@@ -76,6 +76,9 @@ With unified telemetry, the conversation content stays on the span attributes an
 These examples are not complete spans. They show representative data from a real agent interaction, with some fields omitted and long values truncated for readability.
 
 **Example**  
+
+------
+#### [ Invoke agent span ]
 The `gen_ai.operation.name` attribute (`invoke_agent`) identifies this as an invoke agent span. The `gen_ai.input.messages` attribute holds the system prompt and conversation in the object-dict shape, and `gen_ai.output.messages` holds the agent response in the parts-list shape.  
 
 ```json
@@ -101,6 +104,9 @@ The `gen_ai.operation.name` attribute (`invoke_agent`) identifies this as an inv
   }
 }
 ```
+
+------
+#### [ Execute tool span ]
 The `gen_ai.operation.name` attribute (`execute_tool`) identifies this as an execute tool span; `gen_ai.tool.name` holds the tool name. The `gen_ai.tool.call.arguments` attribute holds the tool arguments, and the `gen_ai.tool.call.result` attribute holds the tool result.  
 
 ```json
@@ -127,6 +133,9 @@ The `gen_ai.operation.name` attribute (`execute_tool`) identifies this as an exe
   }
 }
 ```
+
+------
+#### [ Inference span ]
 The `gen_ai.operation.name` attribute (`chat`) identifies this as an inference span. It carries the model metadata and, in `gen_ai.tool.definitions`, the list of tools available to the agent. The conversation messages for the model call are in `gen_ai.input.messages` (object-dict shape) and `gen_ai.output.messages` (parts-list shape).  
 
 ```json
@@ -156,3 +165,5 @@ The `gen_ai.operation.name` attribute (`chat`) identifies this as an inference s
   }
 }
 ```
+
+------

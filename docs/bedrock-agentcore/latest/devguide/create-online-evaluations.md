@@ -12,7 +12,7 @@ To continuously find recurring failure patterns, include `Builtin.FailureAnalysi
 + [Execution status control](#execution-status-control)
 + [Select input log groups](#select-input-log-groups)
 + [Evaluator protection](#evaluator-protection)
-+ [Code samples for AgentCore CLI, AgentCore SDK, and AWS SDK](#create-online-evaluation-code-samples)
++ [Code samples for the AgentCore CLI, AWS SDK, and AWS CLI](#create-online-evaluation-code-samples)
 + [Console](#create-online-evaluation-console)
 
 ## Execution status control
@@ -64,12 +64,15 @@ When you create an evaluation configuration with `executionStatus` set to `ENABL
 +  **No modifications allowed** – You cannot update the evaluator’s configuration, prompts, or settings. Clone a new evaluator if you need to make changes.
 +  **No deletion allowed** – You cannot delete the evaluator while any evaluation job is using it (running).
 
-## Code samples for AgentCore CLI, AgentCore SDK, and AWS SDK
+## Code samples for the AgentCore CLI, AWS SDK, and AWS CLI
 <a name="create-online-evaluation-code-samples"></a>
 
 The following code samples demonstrate how to create online evaluation configurations using different development approaches. Choose the method that best fits your development environment and preferences.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 
 1. 
 
@@ -87,37 +90,8 @@ The following code samples demonstrate how to create online evaluation configura
 **Note**  
 Run this from inside an AgentCore project directory created with `agentcore create`.
 
-1. 
-
-   ```python
-   from bedrock_agentcore_starter_toolkit import Evaluation
-   
-   # Initialize the evaluation client
-   eval_client = Evaluation()
-   
-   # Replace these with your actual values
-   config_name = "YOUR_CONFIG_NAME"
-   agent_id = "YOUR_AGENT_ID"  # e.g., agent_myagent-ABC123xyz
-   
-   # Create online evaluation configuration
-   config = eval_client.create_online_config(
-       config_name=config_name,                  # Must use underscores, not hyphens
-       agent_id=agent_id,                        # Agent ID (e.g., agent_myagent-ABC123xyz)
-       sampling_rate=1.0,                        # Percentage to evaluate (0-100). 1.0 = evaluate 1% of interactions
-       evaluator_list=["Builtin.GoalSuccessRate", "Builtin.Helpfulness"],  # List of evaluator IDs
-       config_description="Online Evaluation Config",  # Optional description
-       auto_create_execution_role=True,          # Automatically creates IAM role (default: True)
-       enable_on_create=True                     # Enable immediately after creation (default: True)
-   )
-   
-   print("✅ Online evaluation configuration created!")
-   print(f"Config ID: {config['onlineEvaluationConfigId']}")
-   print(f"Status: {config['status']}")
-   
-   # Save the config ID for later operations
-   config_id = config['onlineEvaluationConfigId']
-   print(f"\nSaved config_id: {config_id}")
-   ```
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -153,6 +127,9 @@ Run this from inside an AgentCore project directory created with `agentcore crea
    )
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -165,6 +142,8 @@ Run this from inside an AgentCore project directory created with `agentcore crea
        --evaluation-execution-role-arn "arn:aws:iam::{YOUR_ACCOUNT_ID}:role/AgentCoreEvaluationRole" \
        --enable-on-create
    ```
+
+------
 
 ## Console
 <a name="create-online-evaluation-console"></a>

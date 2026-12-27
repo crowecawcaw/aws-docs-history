@@ -7,6 +7,9 @@ Define a harness once with defaults for model, system prompt, tools, memory, and
 This is the core of the config-based model: **reusable configuration on the harness, overrides at invocation time.** You can test multiple model, prompt, and tool combinations without redeploying.
 
 **Example**  
+
+------
+#### [  AWS CLI/boto3 ]
 Defaults on `create-harness`:  
 
 ```bash
@@ -33,6 +36,9 @@ response = client.invoke_harness(
 )
 ```
 To change defaults permanently, use `update-harness`.
+
+------
+#### [ AgentCore CLI ]
 Set defaults when you create or update the harness:  
 
 ```bash
@@ -57,6 +63,9 @@ agentcore invoke --harness researcher \
 ```
  `agentcore invoke --harness` accepts the prompt (`--prompt`), session ID (`--session-id`), optional end-user ID (`--user-id`), and endpoint qualifier (`--qualifier`). Omit `--prompt` for interactive chat. See [Supply an end-user ID](harness-get-started.md#harness-invoke-user-id). Use the SDK when you need per-invocation model, prompt, tool, skill, or limit overrides.  
 To change defaults permanently, edit `app/<name>/harness.yaml` (the system prompt is in `app/<name>/system-prompt.md`) and run `agentcore deploy`. The `harness.yaml` file uses the `CreateHarness` API field names, with CLI extensions for project credential references. For example, the model is under `model.bedrockModelConfig` rather than the `provider` and `modelId` keys of the `--model` JSON.
+
+------
+#### [ Interactive ]
 To add a harness to an existing project, run `agentcore add harness` without flags in the project directory.  
 
 1. Enter the harness name.
@@ -78,6 +87,8 @@ To create a new project with a harness, run `agentcore create` without flags to 
 
 1. Review the summary and confirm. Then run `agentcore deploy` from the project directory.
 To set the API format, edit `app/<name>/harness.yaml` after the project is created and set `apiFormat` in the model configuration, for example `model.bedrockModelConfig.apiFormat`. For key-input examples, see [Configure project model credentials](#harness-model-credentials).
+
+------
 
 ## Configure project model credentials
 <a name="harness-model-credentials"></a>
@@ -168,6 +179,9 @@ When you omit `truncation`, the harness summarizes older conversation turns usin
 Store third-party API keys in [AgentCore Identity’s](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html) token vault as an API key credential provider. The harness pulls the key at invocation time. Your agent code never sees raw credentials.
 
 **Example**  
+
+------
+#### [  AWS CLI/boto3 ]
 Register an API key with [AgentCore Identity](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html):  
 
 ```bash
@@ -231,6 +245,9 @@ response = client.invoke_harness(
     messages=[{"role": "user", "content": [{"text": "Summarize this report."}]}],
 )
 ```
+
+------
+#### [ AgentCore CLI ]
 Add an API key to [AgentCore Identity](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html):  
 
 ```bash
@@ -258,6 +275,8 @@ agentcore invoke --harness my_agent \
 ```
 Use the SDK examples in the preceding tab to switch model providers between turns without changing the deployed harness defaults.
 
+------
+
 Learn more: [AgentCore Identity](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html), [API key credential providers](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-api-key.html).
 
 ### Select the model API format
@@ -284,6 +303,9 @@ Both configurations also accept an optional `additionalParams` field. Provider-s
 Parameters in `additionalParams` can alter provider behavior including endpoint routing, credential handling, and region selection. If your application forwards caller-supplied model configuration to `InvokeHarness`, validate these fields before invocation. See [Shared responsibility model](harness-security.md#harness-shared-responsibility).
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 Set the API format in the `--model` JSON when you add the harness:  
 
 ```bash
@@ -303,6 +325,8 @@ agentcore add harness \
 agentcore deploy
 ```
  `apiFormat` accepts `converse_stream`, `responses`, or `chat_completions` for the `bedrock` provider, and `responses` or `chat_completions` for `open_ai`. For the `bedrock` provider, use `responses` or `chat_completions` only with a model supported by the Bedrock Mantle endpoint, such as `openai.gpt-oss-120b`; use `converse_stream` for Claude model IDs. `apiFormat` does not apply to `gemini` or `lite_llm`.
+
+------
 
 ### Apply Amazon Bedrock Guardrails
 <a name="harness-model-guardrails"></a>
@@ -365,6 +389,9 @@ Providers that authenticate with an API key (such as Google or Anthropic) requir
  `liteLlmModelConfig` also accepts the optional `maxTokens`, `temperature`, and `topP` fields.
 
 **Example**  
+
+------
+#### [ boto3 ]
 Configure a LiteLLM model:  
 
 ```python
@@ -380,6 +407,9 @@ response = client.invoke_harness(
     messages=[{"role": "user", "content": [{"text": "Summarize this paper."}]}],
 )
 ```
+
+------
+#### [ AgentCore CLI ]
 Configure a LiteLLM model in the `--model` JSON:  
 
 ```bash
@@ -397,6 +427,8 @@ agentcore add harness \
 agentcore deploy
 ```
  `apiBase` and `additionalParams` apply only to the `lite_llm` provider. Amazon Bedrock models reached with the `bedrock/` prefix use the execution role’s permissions and don’t need `apiKeyArn`.
+
+------
 
 When your harness uses an API key credential provider, grant the execution role permission to read the key. See [Security and access controls](harness-security.md).
 

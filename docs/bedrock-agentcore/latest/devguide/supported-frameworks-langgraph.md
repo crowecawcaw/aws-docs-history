@@ -35,6 +35,9 @@ When your agent runs with the AWS Distro for OpenTelemetry (ADOT), such as on Am
 Add the instrumentation library for the path you want to your dependencies. The following examples pin a minimum version; use the latest available version unless you have a reason to pin.
 
 **Example**  
+
+------
+#### [ OpenTelemetry ]
 NOTE: Use version `0.55.0` or later. Version 0.55.0 added support for the newer OpenTelemetry [generative-AI agent span conventions](https://github.com/open-telemetry/semantic-conventions-genai/blob/main/docs/gen-ai/gen-ai-agent-spans.md) on the GitHub website, which the evaluation service relies on.  
 Add `opentelemetry-instrumentation-langchain` to your dependencies. The scope name emitted is `opentelemetry.instrumentation.langchain`.  
  `requirements.txt`:  
@@ -50,6 +53,9 @@ dependencies = [
     "opentelemetry-instrumentation-langchain>=0.55.0",
 ]
 ```
+
+------
+#### [ OpenInference ]
 Add `openinference-instrumentation-langchain` to your dependencies. The scope name emitted is `openinference.instrumentation.langchain`.  
  `requirements.txt`:  
 
@@ -65,6 +71,8 @@ dependencies = [
 ]
 ```
 
+------
+
 **Note**  
 Instrumentation is one step in setting up observability. To export telemetry for evaluation, complete the full setup in [Set up observability](supported-frameworks-telemetry.md#supported-frameworks-setup).
 
@@ -74,6 +82,9 @@ Instrumentation is one step in setting up observability. To export telemetry for
 The attribute used to classify spans differs between the two instrumentation libraries.
 
 **Example**  
+
+------
+#### [ OpenTelemetry ]
 The OpenTelemetry instrumentation library classifies spans using the `traceloop.span.kind` attribute, and recent versions also set `gen_ai.operation.name`.  
 
 
@@ -82,6 +93,9 @@ The OpenTelemetry instrumentation library classifies spans using the `traceloop.
 | Invoke agent |  `traceloop.span.kind` = `workflow` (also `gen_ai.operation.name` = `invoke_agent`) | 
 | Execute tool |  `traceloop.span.kind` = `tool` (also `gen_ai.operation.name` = `execute_tool`) | 
 | Inference |  `gen_ai.operation.name` = `chat`  | 
+
+------
+#### [ OpenInference ]
 The OpenInference instrumentation library classifies spans using the `openinference.span.kind` attribute.  
 
 
@@ -90,6 +104,8 @@ The OpenInference instrumentation library classifies spans using the `openinfere
 | Invoke agent |  `openinference.span.kind` = `CHAIN` or `AGENT`  | 
 | Execute tool |  `openinference.span.kind` = `TOOL`  | 
 | Inference |  `openinference.span.kind` = `LLM`  | 
+
+------
 
 ### How evaluation fields are extracted
 <a name="langgraph-extraction"></a>
@@ -134,6 +150,9 @@ These examples are not complete spans. They show representative data from a real
 <a name="langgraph-examples-otel"></a>
 
 **Example**  
+
+------
+#### [ Invoke agent span ]
 The `traceloop.span.kind` attribute (`workflow`) identifies this as an invoke agent span; recent library versions also set `gen_ai.operation.name` = `invoke_agent`.  
 
 ```json
@@ -192,6 +211,9 @@ The correlated event record carries the conversation. Each message’s `content`
   }
 }
 ```
+
+------
+#### [ Execute tool span ]
 The `traceloop.span.kind` attribute (`tool`) identifies this as an execute tool span; `gen_ai.tool.name` holds the tool name and `gen_ai.operation.name` = `execute_tool`.  
 
 ```json
@@ -251,12 +273,17 @@ The correlated event record carries the tool input (arguments) and output (resul
 }
 ```
 
+------
+
 #### OpenInference
 <a name="langgraph-examples-openinference"></a>
 
 With the OpenInference library, the span type is carried in the `openinference.span.kind` attribute, and the agent input and output are serialized in the correlated event record.
 
 **Example**  
+
+------
+#### [ Invoke agent span ]
 The `openinference.span.kind` attribute (`CHAIN`, or `AGENT` when the graph is compiled with a name) identifies this as an invoke agent span.  
 
 ```json
@@ -314,6 +341,9 @@ The correlated event record carries the conversation. The user prompt is the hum
   }
 }
 ```
+
+------
+#### [ Execute tool span ]
 The `openinference.span.kind` attribute (`TOOL`) identifies this as an execute tool span; `tool.name` holds the tool name.  
 
 ```json
@@ -373,6 +403,8 @@ The correlated event record carries the tool input (arguments) and output (resul
 }
 ```
 
+------
+
 ### Example spans in unified telemetry
 <a name="langgraph-examples-unified"></a>
 
@@ -385,6 +417,9 @@ These examples are not complete spans. They show representative data from a real
 <a name="langgraph-examples-unified-otel"></a>
 
 **Example**  
+
+------
+#### [ Invoke agent span ]
 The `gen_ai.task.input` attribute holds the user prompt, and the `gen_ai.task.output` attribute holds the serialized state with the agent response. Both are the serialized LangChain graph state.  
 
 ```json
@@ -410,6 +445,9 @@ The `gen_ai.task.input` attribute holds the user prompt, and the `gen_ai.task.ou
   }
 }
 ```
+
+------
+#### [ Execute tool span ]
 The `gen_ai.tool.call.arguments` attribute holds the tool arguments, and the `gen_ai.tool.call.result` attribute holds the tool result, serialized as a LangChain `ToolMessage`.  
 
 ```json
@@ -437,10 +475,15 @@ The `gen_ai.tool.call.arguments` attribute holds the tool arguments, and the `ge
 }
 ```
 
+------
+
 #### OpenInference
 <a name="langgraph-examples-unified-openinference"></a>
 
 **Example**  
+
+------
+#### [ Invoke agent span ]
 The `input.value` attribute holds the user prompt, and the `output.value` attribute holds the serialized state with the agent response.  
 
 ```json
@@ -464,6 +507,9 @@ The `input.value` attribute holds the user prompt, and the `output.value` attrib
   }
 }
 ```
+
+------
+#### [ Execute tool span ]
 The `input.value` attribute holds the tool arguments, and the `output.value` attribute holds the tool result, serialized as a LangChain `ToolMessage`.  
 
 ```json
@@ -490,6 +536,8 @@ The `input.value` attribute holds the tool arguments, and the `output.value` att
 }
 ```
 
+------
+
 ## TypeScript agent support
 <a name="langgraph-typescript"></a>
 
@@ -501,6 +549,9 @@ A TypeScript LangGraph agent emits the same span types as a Python agent, so the
 Add the instrumentation library for the path you want to your TypeScript dependencies. The following examples pin a minimum version; use the latest available version unless you have a reason to pin.
 
 **Example**  
+
+------
+#### [ ADOT (OpenTelemetry) ]
 For TypeScript agents on ADOT, add the AWS Distro Node autoinstrumentation package (`@aws/aws-distro-opentelemetry-node-autoinstrumentation`) to your dependencies. It includes the built-in LangChain instrumentation, which activates at startup and emits the scope name `@aws/aws-distro-opentelemetry-instrumentation-langchain`.  
  `package.json`:  
 
@@ -511,6 +562,9 @@ For TypeScript agents on ADOT, add the AWS Distro Node autoinstrumentation packa
   }
 }
 ```
+
+------
+#### [ Traceloop (OpenTelemetry) ]
 Add the Traceloop LangChain instrumentation (`@traceloop/instrumentation-langchain`) to your dependencies. The scope name emitted is `@traceloop/instrumentation-langchain`.  
  `package.json`:  
 
@@ -521,6 +575,9 @@ Add the Traceloop LangChain instrumentation (`@traceloop/instrumentation-langcha
   }
 }
 ```
+
+------
+#### [ OpenInference ]
 Add `@arizeai/openinference-instrumentation-langchain` to your dependencies. The scope name emitted is `@arizeai/openinference-instrumentation-langchain`.  
  `package.json`:  
 
@@ -531,6 +588,8 @@ Add `@arizeai/openinference-instrumentation-langchain` to your dependencies. The
   }
 }
 ```
+
+------
 
 **Note**  
 Instrumentation is one step in setting up observability. To export telemetry for evaluation, complete the full setup in [Set up observability](supported-frameworks-telemetry.md#supported-frameworks-setup).
@@ -565,6 +624,9 @@ These examples are not complete spans. They show representative data from a real
 With the ADOT-native library (from the AWS Distro Node autoinstrumentation package `@aws/aws-distro-opentelemetry-node-autoinstrumentation`, emitting the scope name `@aws/aws-distro-opentelemetry-instrumentation-langchain`), the invoke agent span is a structural container and the conversation content lives on the inference (`chat`) span, in the parts-format `gen_ai.input.messages` and `gen_ai.output.messages` attributes.
 
 **Example**  
+
+------
+#### [ Invoke agent span ]
 The `gen_ai.operation.name` attribute (`invoke_agent`) identifies this as an invoke agent span. The span carries the agent name and model but no conversation content.  
 
 ```json
@@ -589,6 +651,9 @@ The `gen_ai.operation.name` attribute (`invoke_agent`) identifies this as an inv
   }
 }
 ```
+
+------
+#### [ Execute tool span ]
 The `gen_ai.operation.name` attribute (`execute_tool`) identifies this as an execute tool span; `gen_ai.tool.name` holds the tool name. The `gen_ai.tool.call.arguments` and `gen_ai.tool.call.result` attributes hold the tool arguments and result.  
 
 ```json
@@ -614,6 +679,9 @@ The `gen_ai.operation.name` attribute (`execute_tool`) identifies this as an exe
   }
 }
 ```
+
+------
+#### [ Inference span ]
 The `gen_ai.operation.name` attribute (`chat`) identifies this as an inference span. The `gen_ai.input.messages` and `gen_ai.output.messages` attributes hold the conversation in the parts-format, and `gen_ai.system_instructions` holds the system prompt.  
 
 ```json
@@ -641,12 +709,17 @@ The `gen_ai.operation.name` attribute (`chat`) identifies this as an inference s
 }
 ```
 
+------
+
 #### OpenTelemetry (Traceloop)
 <a name="langgraph-examples-typescript-traceloop"></a>
 
 With the OpenTelemetry JS library from Traceloop (`@traceloop/instrumentation-langchain`), the span type is carried in the `traceloop.span.kind` attribute (`workflow` for the invoke agent span, `task` for the tool span), and `gen_ai.operation.name` = `workflow` on the invoke agent span. The conversation is in the `traceloop.entity.input` and `traceloop.entity.output` attributes, as serialized LangChain state.
 
 **Example**  
+
+------
+#### [ Invoke agent span ]
 The `traceloop.span.kind` attribute (`workflow`) identifies this as an invoke agent span. The `traceloop.entity.input` and `traceloop.entity.output` attributes hold the serialized LangChain state, from which the user prompt (human message) and agent response (AI message) are parsed.  
 
 ```json
@@ -673,6 +746,9 @@ The `traceloop.span.kind` attribute (`workflow`) identifies this as an invoke ag
   }
 }
 ```
+
+------
+#### [ Execute tool span ]
 The `traceloop.span.kind` attribute (`task`) identifies this as an execute tool span. The `traceloop.entity.input` and `traceloop.entity.output` attributes hold the tool arguments and result.  
 
 ```json
@@ -698,12 +774,17 @@ The `traceloop.span.kind` attribute (`task`) identifies this as an execute tool 
 }
 ```
 
+------
+
 #### OpenInference
 <a name="langgraph-examples-typescript-openinference"></a>
 
 With the OpenInference JS library (`@arizeai/openinference-instrumentation-langchain`), the span type is carried in the `openinference.span.kind` attribute. The conversation content is in the `input.value` and `output.value` attributes, and inference messages also appear on the indexed `llm.input_messages.*` and `llm.output_messages.*` attributes.
 
 **Example**  
+
+------
+#### [ Invoke agent span ]
 The `openinference.span.kind` attribute (`CHAIN`) identifies this as an invoke agent span. The `input.value` and `output.value` attributes hold the serialized LangChain state.  
 
 ```json
@@ -727,6 +808,9 @@ The `openinference.span.kind` attribute (`CHAIN`) identifies this as an invoke a
   }
 }
 ```
+
+------
+#### [ Execute tool span ]
 The `openinference.span.kind` attribute (`TOOL`) identifies this as an execute tool span; `tool.name` holds the tool name. The `input.value` and `output.value` attributes hold the tool arguments and result (serialized as a LangChain `ToolMessage`).  
 
 ```json
@@ -751,6 +835,9 @@ The `openinference.span.kind` attribute (`TOOL`) identifies this as an execute t
   }
 }
 ```
+
+------
+#### [ Inference span ]
 The `openinference.span.kind` attribute (`LLM`) identifies this as an inference span. The `llm.input_messages.*` attributes hold the system prompt and user prompt, and the `llm.output_messages.*` attributes hold the agent response.  
 
 ```json
@@ -779,6 +866,8 @@ The `openinference.span.kind` attribute (`LLM`) identifies this as an inference 
   }
 }
 ```
+
+------
 
 ## Best practices for LangGraph agents
 <a name="langgraph-best-practices"></a>

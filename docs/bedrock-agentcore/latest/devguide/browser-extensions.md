@@ -77,6 +77,9 @@ You can create a browser session with extensions using the AWS CLI, SDK, or API.
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. To start a browser session with extensions using the AWS CLI:
 
    ```bash
@@ -96,6 +99,9 @@ You can create a browser session with extensions using the AWS CLI, SDK, or API.
        }
      ]'
    ```
+
+------
+#### [ Boto3 ]
 
 1. To start a browser session with extensions using the AWS SDK for Python (Boto3):
 
@@ -139,6 +145,9 @@ You can create a browser session with extensions using the AWS CLI, SDK, or API.
    print(f"Automation Stream: {response['streams']['automationStream']['streamEndpoint']}")
    ```
 
+------
+#### [ API ]
+
 1. To start a browser session with extensions using the API:
 
    ```bash
@@ -176,3 +185,5 @@ You can create a browser session with extensions using the AWS CLI, SDK, or API.
        ]
      }'
    ```
+
+------

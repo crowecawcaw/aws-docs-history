@@ -92,6 +92,9 @@ With split telemetry, the span carries the identifying attributes and the conten
 These examples are not complete spans. They show representative data from a real agent interaction, with some fields omitted and long values truncated for readability.
 
 **Example**  
+
+------
+#### [ Invoke agent span ]
 The `openinference.span.kind` attribute (`CHAIN`) on the outer `invocation` span identifies this as an invoke agent span. The span carries no conversation content; it lives in the correlated event record.  
 
 ```json
@@ -145,6 +148,9 @@ The correlated event record carries the conversation. The user prompt is nested 
   }
 }
 ```
+
+------
+#### [ Execute tool span ]
 The `openinference.span.kind` attribute (`TOOL`) identifies this as an execute tool span; `tool.name` holds the tool name. The tool arguments and result live in the correlated event record.  
 
 ```json
@@ -197,6 +203,9 @@ The `openinference.span.kind` attribute (`TOOL`) identifies this as an execute t
   }
 }
 ```
+
+------
+#### [ Inference span ]
 The `openinference.span.kind` attribute (`LLM`) on the `call_llm` span identifies this as an inference span. It carries the model metadata and, in the indexed `llm.input_messages.*` and `llm.output_messages.*` attributes, the messages for the model call.  
 
 ```json
@@ -227,6 +236,8 @@ The `openinference.span.kind` attribute (`LLM`) on the `call_llm` span identifie
 }
 ```
 
+------
+
 ## Example spans in unified telemetry
 <a name="google-adk-examples-unified"></a>
 
@@ -236,6 +247,9 @@ With unified telemetry, the same content stays on the span attributes and no sep
 These examples are not complete spans. They show representative data from a real agent interaction, with some fields omitted and long values truncated for readability.
 
 **Example**  
+
+------
+#### [ Invoke agent span ]
 The `input.value` attribute holds the user prompt (nested under `new_message.parts`), and the `output.value` attribute holds the agent response (nested under `content.parts`).  
 
 ```json
@@ -261,6 +275,9 @@ The `input.value` attribute holds the user prompt (nested under `new_message.par
   }
 }
 ```
+
+------
+#### [ Execute tool span ]
 The `input.value` attribute holds the tool arguments, and the `output.value` attribute holds the tool result.  
 
 ```json
@@ -289,6 +306,9 @@ The `input.value` attribute holds the tool arguments, and the `output.value` att
   }
 }
 ```
+
+------
+#### [ Inference span ]
 The `openinference.span.kind` attribute (`LLM`) on the `call_llm` span identifies this as an inference span. The messages for the model call are inline on the indexed `llm.input_messages.*` and `llm.output_messages.*` attributes.  
 
 ```json
@@ -318,3 +338,5 @@ The `openinference.span.kind` attribute (`LLM`) on the `call_llm` span identifie
   }
 }
 ```
+
+------

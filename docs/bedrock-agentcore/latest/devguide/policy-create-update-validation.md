@@ -21,6 +21,9 @@ Create a policy with strict validation that rejects policies with any findings:
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. This example assumes an AgentCore project with a policy engine named `MyEngine` attached to a deployed gateway named `my-gateway`, for example from `agentcore add policy-engine --name MyEngine --attach-to-gateways my-gateway` followed by `agentcore deploy`. Save the statement to a file, for example `restrict_refunds.cedar`, and use that gatewayâ€™s ARN from `agentcore status --json` in it:
 
    ```cedar
@@ -45,6 +48,9 @@ Create a policy with strict validation that rejects policies with any findings:
    agentcore deploy
    ```
 
+------
+#### [  AWS CLI ]
+
 1. Run the following code in a terminal to create the policy using the AWS CLI:
 
    ```bash
@@ -58,6 +64,9 @@ Create a policy with strict validation that rejects policies with any findings:
        }
      }'
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. Run the following code to create the policy using the AWS SDK for Python:
 
@@ -86,6 +95,8 @@ Create a policy with strict validation that rejects policies with any findings:
    print(response['policyId'], response['status'])
    ```
 
+------
+
 The response indicates the policy is being created:
 
 ```json
@@ -99,6 +110,9 @@ Check the policy status to confirm validation passed:
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. Show the deployed state of the resources in the project:
 
    ```bash
@@ -107,6 +121,9 @@ Check the policy status to confirm validation passed:
 
    To inspect a single policyâ€™s status and findings, use the AWS CLI or an SDK.
 
+------
+#### [  AWS CLI ]
+
 1. Run the following code in a terminal to get the policy using the AWS CLI:
 
    ```bash
@@ -114,6 +131,9 @@ Check the policy status to confirm validation passed:
      --policy-engine-id MyEngine-abc123defg \
      --policy-id RestrictRefunds-ghi789jklm
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. Run the following code to wait for the policy to become active using the AWS SDK for Python:
 
@@ -134,6 +154,8 @@ Check the policy status to confirm validation passed:
    print(policy['status'], policy.get('statusReasons'))
    ```
 
+------
+
 When validation passes, the policy becomes active:
 
 ```json
@@ -151,6 +173,9 @@ If a policy references an action that doesnâ€™t exist in any associated gatewayâ
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. A policy that fails validation fails the whole deploy, not just that resource:
 
    ```bash
@@ -162,6 +187,9 @@ If a policy references an action that doesnâ€™t exist in any associated gatewayâ
    ```
 
    The deploy reports the underlying `CREATE_FAILED` reason. Remove the bad policy with `agentcore remove policy --engine MyEngine --name InvalidPolicy` and deploy again.
+
+------
+#### [  AWS CLI ]
 
 1. Run the following code in a terminal to create a policy that references an undefined action:
 
@@ -184,6 +212,9 @@ If a policy references an action that doesnâ€™t exist in any associated gatewayâ
      --policy-engine-id MyEngine-abc123defg \
      --policy-id InvalidPolicy-jkl012mnop
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. Run the following code to create the policy and read the failure reason using the AWS SDK for Python:
 
@@ -220,6 +251,8 @@ If a policy references an action that doesnâ€™t exist in any associated gatewayâ
    
    print(policy['status'], policy.get('statusReasons'))
    ```
+
+------
 
 When you check the policy status, the response shows the validation failure:
 

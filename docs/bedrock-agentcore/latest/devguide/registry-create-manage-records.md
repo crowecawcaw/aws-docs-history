@@ -13,6 +13,9 @@
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 1. Open the registry detail page in the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#).
 
 1. In the **Registry records** section, choose **Create record**.
@@ -113,6 +116,9 @@ For AWS CLI and SDK examples of creating records with synchronization, see [Sync
 
    1.  **Create and submit for approval** — Creates the record and immediately submits it for approval.
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 1. Open the registry detail page in the [Bedrock-AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#).
 
 1. In the **Registry records** section, choose **Create record**.
@@ -123,6 +129,8 @@ For AWS CLI and SDK examples of creating records with synchronization, see [Sync
 
    1.  **Manual** — Manually configure the record details and protocol configuration.
  **Synchronize from endpoint** 
+
+------
 
 Synchronization is available for MCP and Agent record types. For Agent Skills, Custom, and Web bot record types, use the Manual source type.
 
@@ -173,6 +181,9 @@ For AWS CLI and SDK examples of creating records with synchronization, see [Sync
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```bash
 aws agent-registry-control create-registry-record \
   --registry-id <registryId> \
@@ -184,6 +195,9 @@ aws agent-registry-control create-registry-record \
   --region us-east-1
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 aws bedrock-agentcore-control create-registry-record \
   --registry-id <registryId> \
@@ -194,10 +208,15 @@ aws bedrock-agentcore-control create-registry-record \
   --region us-east-1
 ```
 
+------
+
 ### AWS SDK
 <a name="registry-create-record-sdk"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```python
 import boto3
@@ -228,6 +247,9 @@ print(f"Record ARN: {response['recordArn']}")
 print(f"Status: {response['status']}")  # CREATING
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```python
 import boto3
 import json
@@ -257,6 +279,8 @@ print(f"Record ARN: {response['recordArn']}")
 print(f"Status: {response['status']}")  # CREATING
 ```
 
+------
+
 **Note**  
 In the `agent-registry` namespace, `name` is the unique key within a registry (`name` \+ `recordVersion` combined must be unique). Use `displayName` for the human-readable label. The `descriptors` structure is flat and keyed by primary descriptor type (`mcpServer`, `a2aAgentCard`, `agentSkillsDefinition`, `custom`); the previous `inlineContent`/`schemaVersion` fields are renamed to `data`/`dataSchemaVersion`.
 
@@ -272,6 +296,9 @@ To create a skill record with a skill package or with a source in Amazon S3 or G
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 1. Open the registry detail page in the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#).
 
 1. The **Registry records** section displays:
@@ -281,6 +308,9 @@ To create a skill record with a skill package or with a source in Amazon S3 or G
    1.  **Records table** with columns: Name, Display name, Description, Status, Record type, Record ARN, Last updated.
 
 1. Use the **Search records** bar to filter by name.
+
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
 
 1. Open the registry detail page in the [Bedrock-AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#).
 
@@ -294,10 +324,15 @@ To create a skill record with a skill package or with a source in Amazon S3 or G
 
 1. Use the **Update status** dropdown to perform bulk status changes on selected records.
 
+------
+
 ### AWS CLI
 <a name="registry-list-records-cli"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```bash
 aws agent-registry-control list-registry-records \
@@ -305,16 +340,24 @@ aws agent-registry-control list-registry-records \
   --region us-east-1
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 aws bedrock-agentcore-control list-registry-records \
   --registry-id "<registryId>" \
   --region us-east-1
 ```
 
+------
+
 ### AWS SDK
 <a name="registry-list-records-sdk"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```python
 import boto3
@@ -328,6 +371,9 @@ for record in response['registryRecords']:
     print(f"{record['displayName']} ({record['name']}) - {record['status']} - {record['recordType']}")
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```python
 import boto3
 
@@ -340,6 +386,8 @@ for record in response['registryRecords']:
     print(f"{record['name']} - {record['status']} - {record['descriptorType']}")
 ```
 
+------
+
 **Note**  
 In the `agent-registry` namespace, `ListRegistryRecords` accepts a structured `filters` parameter (a list of `{"name": "<dotted.path>", "values": […​]}` entries) instead of discrete per-field query parameters. Supported filter names: `name`, `status`, and `recordType`.
 
@@ -350,6 +398,9 @@ In the `agent-registry` namespace, `ListRegistryRecords` accepts a structured `f
 <a name="registry-view-record-console"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 1. From the registry detail page in the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#), choose a record name from the records table.
 
@@ -375,6 +426,9 @@ In the `agent-registry` namespace, `ListRegistryRecords` accepts a structured `f
 
    1.  **Manage** button — Choose **Edit** to modify the record, **Delete** to permanently remove it, or **Synchronization** to trigger a fresh sync from the configured source (MCP, Agent, and Skills records). Synchronization opens a confirmation dialog; the record transitions to UPDATING status during synchronization.
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 1. From the registry detail page in the [Bedrock-AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#), choose a record name from the records table.
 
 1. The record detail page displays:
@@ -393,10 +447,15 @@ In the `agent-registry` namespace, `ListRegistryRecords` accepts a structured `f
 
    1.  **Three-dot menu (⋮)** — Edit or Delete.
 
+------
+
 ### AWS CLI
 <a name="registry-view-record-cli"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```bash
 aws agent-registry-control get-registry-record \
@@ -405,6 +464,9 @@ aws agent-registry-control get-registry-record \
   --region us-east-1
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 aws bedrock-agentcore-control get-registry-record \
   --registry-id "<registryId>" \
@@ -412,10 +474,15 @@ aws bedrock-agentcore-control get-registry-record \
   --region us-east-1
 ```
 
+------
+
 ### AWS SDK
 <a name="registry-view-record-sdk"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```python
 import boto3
@@ -434,6 +501,9 @@ print(f"Record Type: {response['recordType']}")
 print(f"Version: {response['recordVersion']}")
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```python
 import boto3
 
@@ -450,6 +520,8 @@ print(f"Descriptor Type: {response['descriptorType']}")
 print(f"Version: {response['recordVersion']}")
 ```
 
+------
+
 ## Update a registry record
 <a name="registry-update-record"></a>
 
@@ -459,6 +531,9 @@ If the registry has a record visibility configuration, the configuration keeps e
 <a name="registry-update-record-console"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 1. From the record detail page in the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#), choose **Manage**, then choose **Edit**.
 
@@ -503,6 +578,9 @@ If the registry has a record visibility configuration, the configuration keeps e
    1.  **Save and submit for approval** — Saves and submits in one step.
 A success banner confirms: "[Name] is updated and submitted for approval successfully."
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 1. From the record detail page in the [Bedrock-AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#), choose the three-dot menu (⋮), then choose **Edit**.
 
 1. On the **Edit record** page, update any of the following:
@@ -536,6 +614,8 @@ A success banner confirms: "[Name] is updated and submitted for approval success
    1.  **Save and submit for approval** — Saves and submits in one step.
 A success banner confirms: "[Name] is updated and submitted for approval successfully."
 
+------
+
 **Note**  
 Tags are not edited from the **Edit record** page in the AWS Agent Registry console. To modify tags, go to the record detail page, choose **Edit** in the **Tags** section, add or remove tags on the **Edit tags** page, and choose **Save changes**. (Tags are only supported in the AWS Agent Registry console.)
 
@@ -543,6 +623,9 @@ Tags are not edited from the **Edit record** page in the AWS Agent Registry cons
 <a name="registry-update-record-cli"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```bash
 aws agent-registry-control update-registry-record \
@@ -552,6 +635,9 @@ aws agent-registry-control update-registry-record \
   --region us-east-1
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 aws bedrock-agentcore-control update-registry-record \
   --registry-id "<registryId>" \
@@ -560,10 +646,15 @@ aws bedrock-agentcore-control update-registry-record \
   --region us-east-1
 ```
 
+------
+
 ### AWS SDK
 <a name="registry-update-record-sdk"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```python
 import boto3
@@ -578,6 +669,9 @@ response = client.update_registry_record(
 print(f"Updated: {response['name']} - Status: {response['status']}")
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```python
 import boto3
 
@@ -590,6 +684,8 @@ response = client.update_registry_record(
 )
 print(f"Updated: {response['name']} - Status: {response['status']}")
 ```
+
+------
 
 To replace or remove a skill package, or to change or synchronize a skill’s source, see [Upload a skill package](registry-skill-package-upload.md), [Synchronize a skill from Amazon S3](registry-skill-sync-s3.md), and [Synchronize a skill from GitHub](registry-skill-sync-github.md).
 
@@ -617,12 +713,18 @@ If the Registry’s Auto-Approval configuration is set to TRUE, then submitting 
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```bash
 aws agent-registry-control submit-registry-record-for-approval \
   --registry-id "<registryId>" \
   --record-id "<recordId>" \
   --region us-east-1
 ```
+
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
 
 ```bash
 aws bedrock-agentcore-control submit-registry-record-for-approval \
@@ -631,10 +733,15 @@ aws bedrock-agentcore-control submit-registry-record-for-approval \
   --region us-east-1
 ```
 
+------
+
 ### AWS SDK
 <a name="registry-submit-record-sdk"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```python
 import boto3
@@ -648,6 +755,9 @@ response = client.submit_registry_record_for_approval(
 print(f"Status: {response['status']}")  # PENDING_APPROVAL or APPROVED
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```python
 import boto3
 
@@ -659,6 +769,8 @@ response = client.submit_registry_record_for_approval(
 )
 print(f"Status: {response['status']}")  # PENDING_APPROVAL or APPROVED
 ```
+
+------
 
 ## Delete a registry record
 <a name="registry-delete-record"></a>
@@ -668,13 +780,21 @@ print(f"Status: {response['status']}")  # PENDING_APPROVAL or APPROVED
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 1. From the record detail page in the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#), choose **Manage**, then choose **Delete**.
 
 1. Confirm the deletion by typing `delete` when prompted.
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 1. From the record detail page in the [Bedrock-AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#), choose the three-dot menu (⋮), then choose **Delete**.
 
 1. Confirm the deletion by typing `delete` when prompted.
+
+------
 
 **Deletion is permanent**  
 You can’t undo a deletion. Deleting a skill record also deletes all of its stored skill packages.
@@ -684,12 +804,18 @@ You can’t undo a deletion. Deleting a skill record also deletes all of its sto
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```bash
 aws agent-registry-control delete-registry-record \
   --registry-id "<registryId>" \
   --record-id "<recordId>" \
   --region us-east-1
 ```
+
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
 
 ```bash
 aws bedrock-agentcore-control delete-registry-record \
@@ -698,10 +824,15 @@ aws bedrock-agentcore-control delete-registry-record \
   --region us-east-1
 ```
 
+------
+
 ### AWS SDK
 <a name="registry-delete-record-sdk"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```python
 import boto3
@@ -715,6 +846,9 @@ response = client.delete_registry_record(
 print("Record deleted successfully")
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```python
 import boto3
 
@@ -726,6 +860,8 @@ response = client.delete_registry_record(
 )
 print("Record deleted successfully")
 ```
+
+------
 
 ## Schema validation
 <a name="registry-schema-validation"></a>

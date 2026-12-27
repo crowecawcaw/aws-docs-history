@@ -18,30 +18,15 @@ The `status` field on an online evaluation configuration reports its lifecycle s
 +  `DELETING` – The configuration is being removed.
 +  `ERROR` – A problem occurred that requires your action. Check the `failureReason` field to identify the issue. Common causes include insufficient IAM role access, missing log group permissions, and exceeded service quotas. After fixing the issue, call `UpdateOnlineEvaluationConfig` to retry or `DeleteOnlineEvaluationConfig` to remove the configuration.
 
-## Code samples for AgentCore SDK and AWS SDK
+## Code samples for the AWS SDK and AWS CLI
 <a name="get-online-evaluation-code-samples"></a>
 
 The following code samples demonstrate how to get online evaluation configuration details using different development approaches. Choose the method that best fits your development environment and preferences.
 
 **Example**  
 
-1. 
-
-   ```python
-   from bedrock_agentcore_starter_toolkit import Evaluation
-   
-   # Initialize the evaluation client
-   eval_client = Evaluation()
-   
-   config_id = "config-abc123"
-   print(f"\nUsing config_id: {config_id}")
-   
-   config_details = eval_client.get_online_config(config_id)
-   # Display configuration details
-   print(f"Config Name: {config_details['onlineEvaluationConfigName']}")
-   print(f"Config ID: {config_details['onlineEvaluationConfigId']}")
-   print(f"Status: {config_details['status']}")
-   ```
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -55,12 +40,17 @@ The following code samples demonstrate how to get online evaluation configuratio
    )
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
    aws bedrock-agentcore-control get-online-evaluation-config \
        --online-evaluation-config-id your_config_id
    ```
+
+------
 
 ## Console
 <a name="get-online-evaluation-console"></a>

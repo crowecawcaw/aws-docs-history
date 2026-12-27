@@ -121,6 +121,9 @@ pip install bedrock-agentcore
 
 **Example**  
 
+------
+#### [ SigV4 (default) ]
+
 1. The following example shows how to open a shell session using default AWS credentials.
 
    ```python
@@ -147,6 +150,9 @@ pip install bedrock-agentcore
    asyncio.run(main())
    ```
 
+------
+#### [ Pre-signed URL ]
+
 1. The following example shows how to open a shell session using a pre-signed URL.
 
    ```python
@@ -167,6 +173,9 @@ pip install bedrock-agentcore
    
    asyncio.run(main())
    ```
+
+------
+#### [ OAuth ]
 
 1. The following example shows how to open a shell session using an OAuth bearer token.
 
@@ -190,6 +199,8 @@ pip install bedrock-agentcore
    
    asyncio.run(main())
    ```
+
+------
 
  **Reconnection** 
 

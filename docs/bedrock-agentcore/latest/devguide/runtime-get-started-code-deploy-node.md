@@ -34,6 +34,9 @@ Optionally, run `npm install @aws/aws-distro-opentelemetry-node-autoinstrumentat
 Create your agent entry point. Your agent must implement the AgentCore Runtime HTTP contract with a `/ping` GET health endpoint and `/invocations` POST handler.
 
 **Example**  
+
+------
+#### [ Strands Agents SDK ]
 Install the [Strands Agents SDK](https://strandsagents.com/latest/) and its dependencies:  
 
 ```
@@ -93,6 +96,9 @@ npx tsc --init --target ES2022 --module commonjs --outDir ./dist
 npx tsc
 ```
 The compiled output in `dist/app.js` is what you deploy. When creating the agent, use `"entryPoint": ["dist/app.js"]` — the compiled JavaScript output, not the `.ts` source.
+
+------
+#### [ HTTP (no framework) ]
 This example uses the built-in `node:http` module with no external dependencies.  
 Create a file named `app.js` :  
 
@@ -140,6 +146,8 @@ server.listen(PORT, "0.0.0.0", () => {
 });
 ```
 
+------
+
 ## Step 3: Test locally
 <a name="step-3-test-locally-node"></a>
 
@@ -148,6 +156,9 @@ Make sure port 8080 is free before starting.
 Open a terminal window and start your agent:
 
 **Example**  
+
+------
+#### [ Strands Agents SDK ]
 
 ```
 node dist/app.js
@@ -161,6 +172,9 @@ curl -X POST http://localhost:8080/invocations \
 ```
  **Success:** You should see a response containing the current time returned by the agent’s `current_time` tool. In the terminal window that’s running the agent, enter `Ctrl+C` to stop the agent.
 
+------
+#### [ HTTP (no framework) ]
+
 ```
 node app.js
 ```
@@ -172,6 +186,8 @@ curl -X POST http://localhost:8080/invocations \
   -d '{"prompt": "Hello!"}'
 ```
  **Success:** You should see a response like `{"result": "Hello from Node.js managed runtime! You said: Hello!","runtime":"NODE_22",…​}` . In the terminal window that’s running the agent, enter `Ctrl+C` to stop the agent.
+
+------
 
 ## Step 4: Enable observability for your agent
 <a name="step-4-enable-observability-node"></a>
@@ -198,6 +214,9 @@ AgentCore Runtime does not run TypeScript (`.ts`) files natively. You must trans
 Create a .zip file with your agent code and dependencies. Ensure any native modules (`.node` files) are compiled for the CPU architecture of your agent runtime (arm64 by default, or x86\_64 on platform version V2). For more information, see [CPU architecture](runtime-how-it-works.md#runtime-cpu-architecture).
 
 **Example**  
+
+------
+#### [ Strands Agents SDK ]
 Package the compiled output and vendored dependencies:  
 
 ```
@@ -205,12 +224,17 @@ npm install --production
 zip -r deployment_package.zip dist/ node_modules/ package.json
 ```
 When creating the agent, use `"entryPoint": ["dist/app.js"]` — the compiled JavaScript output, not the `.ts` source.
+
+------
+#### [ HTTP (no framework) ]
 Since this example has no external dependencies, only the entry point file is needed:  
 
 ```
 zip deployment_package.zip app.js
 ```
 When creating the agent, use `"entryPoint": ["app.js"]` .
+
+------
 
 **Note**  
 The maximum size for a .zip deployment package for AgentCore Runtime is 250 MB (zipped) and 750 MB (unzipped). This limit applies to the combined size of all the files you upload.

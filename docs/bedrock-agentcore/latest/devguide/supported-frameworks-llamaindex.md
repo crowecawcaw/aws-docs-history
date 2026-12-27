@@ -24,6 +24,9 @@ When your agent runs with the AWS Distro for OpenTelemetry (ADOT), such as on Am
 Add the instrumentation library for the path you want to your dependencies. Use the latest available version unless you have a reason to pin.
 
 **Example**  
+
+------
+#### [ OpenTelemetry ]
 NOTE: Use version `0.61.0` or later. This is the earliest version tested with the evaluation service.  
 Add `opentelemetry-instrumentation-llamaindex` to your dependencies. The scope name emitted is `opentelemetry.instrumentation.llamaindex`.  
  `requirements.txt`:  
@@ -39,6 +42,9 @@ dependencies = [
     "opentelemetry-instrumentation-llamaindex>=0.61.0",
 ]
 ```
+
+------
+#### [ OpenInference ]
 NOTE: Use version `4.4.1` or later. This is the earliest version tested with the evaluation service.  
 Add `openinference-instrumentation-llama-index` to your dependencies. The scope name emitted is `openinference.instrumentation.llama_index`.  
  `requirements.txt`:  
@@ -55,6 +61,8 @@ dependencies = [
 ]
 ```
 
+------
+
 **Note**  
 Instrumentation is one step in setting up observability. To export telemetry for evaluation, complete the full setup in [Set up observability](supported-frameworks-telemetry.md#supported-frameworks-setup).
 
@@ -64,6 +72,9 @@ Instrumentation is one step in setting up observability. To export telemetry for
 The attribute used to classify spans differs between the two instrumentation libraries.
 
 **Example**  
+
+------
+#### [ OpenTelemetry ]
 The OpenTelemetry instrumentation library classifies spans using the `traceloop.span.kind` attribute. Because LlamaIndex tags both inference and tool operations as `task`, AgentCore Evaluations disambiguates them by the `traceloop.entity.name` attribute: a `task` whose entity name ends in `Tool.task` is an execute tool span; any other `task` is an inference span.  
 
 
@@ -72,6 +83,9 @@ The OpenTelemetry instrumentation library classifies spans using the `traceloop.
 | Invoke agent |  `traceloop.span.kind` = `workflow`  | 
 | Execute tool |  `traceloop.span.kind` = `tool`, or `traceloop.span.kind` = `task` with `traceloop.entity.name` ending in `Tool.task`  | 
 | Inference |  `traceloop.span.kind` = `task` (not a tool task) | 
+
+------
+#### [ OpenInference ]
 The OpenInference instrumentation library classifies spans using the `openinference.span.kind` attribute. LlamaIndex emits `CHAIN`, `LLM`, and `TOOL` spans; it does not emit `AGENT` spans. The root workflow span (a `CHAIN`) acts as the invoke agent span.  
 
 
@@ -81,6 +95,8 @@ The OpenInference instrumentation library classifies spans using the `openinfere
 | Execute tool |  `openinference.span.kind` = `TOOL`  | 
 | Inference |  `openinference.span.kind` = `LLM`  | 
 LlamaIndex emits several intermediate `CHAIN` spans (for example, for output parsing and tool routing). AgentCore Evaluations treats only the root workflow span as the invoke agent span and reconstructs the user prompt and agent response from the inference (`LLM`) spans in the trace.
+
+------
 
 ## How evaluation fields are extracted
 <a name="llamaindex-extraction"></a>
@@ -121,6 +137,9 @@ These examples are not complete spans. They show representative data from a real
 <a name="llamaindex-examples-split-otel"></a>
 
 **Example**  
+
+------
+#### [ Invoke agent span ]
 The `traceloop.span.kind` attribute (`workflow`) identifies this as an invoke agent span. The workflow span carries no conversation content; AgentCore Evaluations reconstructs the user prompt and agent response from the child spans.  
 
 ```json
@@ -143,6 +162,9 @@ The `traceloop.span.kind` attribute (`workflow`) identifies this as an invoke ag
   }
 }
 ```
+
+------
+#### [ Execute tool span ]
 The `traceloop.span.kind` attribute (`task`) with a `traceloop.entity.name` ending in `Tool.task` identifies this as an execute tool span. The correlated event record carries the tool arguments (wrapped in `kwargs`) and the tool result (wrapped in `blocks`), along with the tool name.  
 
 ```json
@@ -187,6 +209,9 @@ The `traceloop.span.kind` attribute (`task`) with a `traceloop.entity.name` endi
   }
 }
 ```
+
+------
+#### [ Inference span ]
 The `traceloop.span.kind` attribute (`task`), with a `traceloop.entity.name` that does not end in `Tool.task`, identifies this as an inference span. A LlamaIndex agent produces several of these spans per turn. In each one, the content is packed into `body.output` (there is no `body.input`), as a serialized JSON string. AgentCore Evaluations reads the **user prompt** from the chat-history string (a `{"input": […​]}` object) on the first inference span, and the **agent response** from the model-result string (a `{"result": {"response": …​}}` object) on the last inference span.  
 The following is the inference span itself.  
 
@@ -251,10 +276,15 @@ On the last inference span, the event record’s `body.output` content is the mo
 }
 ```
 
+------
+
 ### OpenInference
 <a name="llamaindex-examples-split-openinference"></a>
 
 **Example**  
+
+------
+#### [ Invoke agent span ]
 The `openinference.span.kind` attribute (`CHAIN`) on the root workflow span identifies this as an invoke agent span. The span carries no usable conversation content; AgentCore Evaluations reconstructs the user prompt and agent response from the inference spans.  
 
 ```json
@@ -278,6 +308,9 @@ The `openinference.span.kind` attribute (`CHAIN`) on the root workflow span iden
   }
 }
 ```
+
+------
+#### [ Execute tool span ]
 The `openinference.span.kind` attribute (`TOOL`) identifies this as an execute tool span; `tool.name` holds the tool name. The tool arguments and result live in the correlated event record, wrapped in `kwargs` and `blocks` respectively.  
 
 ```json
@@ -323,6 +356,9 @@ The `openinference.span.kind` attribute (`TOOL`) identifies this as an execute t
   }
 }
 ```
+
+------
+#### [ Inference span ]
 The `openinference.span.kind` attribute (`LLM`) identifies this as an inference span. Message roles are on the span attributes; the content lives in the correlated event record. ADOT flattens the input roles to `user`, so AgentCore Evaluations uses the last plain-text input message as the user prompt. LlamaIndex emits a duplicate `assistant:`-prefixed output message, which AgentCore Evaluations skips in favor of the clean copy.  
 
 ```json
@@ -375,6 +411,8 @@ The `openinference.span.kind` attribute (`LLM`) identifies this as an inference 
 }
 ```
 
+------
+
 ## Example spans in unified telemetry
 <a name="llamaindex-examples-unified"></a>
 
@@ -387,6 +425,9 @@ These examples are not complete spans. They show representative data from a real
 <a name="llamaindex-examples-unified-otel"></a>
 
 **Example**  
+
+------
+#### [ Execute tool span ]
 The `traceloop.entity.input` attribute holds the tool arguments (wrapped in `kwargs`), and the `traceloop.entity.output` attribute holds the tool result (wrapped in `blocks`).  
 
 ```json
@@ -411,6 +452,9 @@ The `traceloop.entity.input` attribute holds the tool arguments (wrapped in `kwa
   }
 }
 ```
+
+------
+#### [ Inference span ]
 The `traceloop.entity.output` attribute holds the chat history, from which AgentCore Evaluations reads the user prompt. The response comes from the model result on the last inference span.  
 
 ```json
@@ -435,10 +479,15 @@ The `traceloop.entity.output` attribute holds the chat history, from which Agent
 }
 ```
 
+------
+
 ### OpenInference
 <a name="llamaindex-examples-unified-openinference"></a>
 
 **Example**  
+
+------
+#### [ Execute tool span ]
 The `input.value` attribute holds the tool arguments (wrapped in `kwargs`), and the `output.value` attribute holds the tool result (wrapped in `blocks`).  
 
 ```json
@@ -463,6 +512,9 @@ The `input.value` attribute holds the tool arguments (wrapped in `kwargs`), and 
   }
 }
 ```
+
+------
+#### [ Inference span ]
 The message content is inline on the indexed attributes. The `llm.input_messages.*` attributes hold the system prompt and user prompt, and the `llm.output_messages.*` attributes hold the model output, from which AgentCore Evaluations extracts the text after `Answer:` as the agent response.  
 
 ```json
@@ -491,6 +543,8 @@ The message content is inline on the indexed attributes. The `llm.input_messages
   }
 }
 ```
+
+------
 
 ## Best practices for LlamaIndex agents
 <a name="llamaindex-best-practices"></a>

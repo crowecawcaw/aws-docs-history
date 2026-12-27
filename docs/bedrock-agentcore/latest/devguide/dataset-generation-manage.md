@@ -8,6 +8,9 @@
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
@@ -20,6 +23,9 @@
      --dataset-id my-dataset-id \
      --id weeknight-sessions-abcd123456
    ```
+
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -40,6 +46,9 @@
    )
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -50,3 +59,5 @@
        --dataset-id my-dataset-id \
        --generation-id weeknight-sessions-abcd123456
    ```
+
+------

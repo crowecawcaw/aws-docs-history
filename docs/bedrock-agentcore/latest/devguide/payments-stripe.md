@@ -37,6 +37,9 @@ A payment credential provider stores your Stripe credentials in AgentCore Identi
 We recommend the Secrets Manager reference. The key then stays in one secret that you own, instead of a second copy in a service-managed secret. Passing the key inline suits quick setup, such as in the console.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 Add the credential to your AgentCore CLI project. Pass the secret as a `file://` path or as `-` to read it from stdin. The CLI rejects inline secret values.  
 
 ```bash
@@ -46,6 +49,9 @@ agentcore add credentials payment stripe \
   --publishable-key pk_test_EXAMPLE
 ```
 Then add the connector, as described in the next section. `agentcore deploy` creates the payment credential provider and the connector.
+
+------
+#### [ AgentCore SDK ]
 
 ```python
 from bedrock_agentcore.services.identity import IdentityClient
@@ -65,6 +71,9 @@ provider = identity_client.create_payment_credential_provider(
 
 provider_arn = provider["credentialProviderArn"]
 ```
+
+------
+#### [  AWS CLI ]
 The following example passes the key inline:  
 
 ```bash
@@ -98,6 +107,9 @@ aws bedrock-agentcore-control create-payment-credential-provider \
   --region us-east-1
 ```
 
+------
+#### [  AWS SDK ]
+
 ```python
 import boto3
 
@@ -121,6 +133,8 @@ provider = client.create_payment_credential_provider(
 provider_arn = provider["credentialProviderArn"]
 ```
 
+------
+
 The response returns `credentialProviderArn` and a `stripeConfiguration` output. The output includes `restrictedKeyArn`, the ARN of the secret that holds the key, and `publishableKey` if you supplied one. It never includes the restricted key value.
 
 ## Create a Stripe payment connector
@@ -129,6 +143,9 @@ The response returns `credentialProviderArn` and a `stripeConfiguration` output.
 Create a connector of type `Stripe` in your Payment Manager, and reference the credential provider ARN.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 Replace `MyPaymentManager` with the name of the Payment Manager in your AgentCore CLI project.  
 
 ```bash
@@ -139,6 +156,9 @@ agentcore add payment-connector \
 
 agentcore deploy
 ```
+
+------
+#### [ AgentCore SDK ]
 
 ```python
 from bedrock_agentcore.payments.client import PaymentClient
@@ -158,6 +178,9 @@ connector = payment_client.create_payment_connector(
 connector_id = connector["paymentConnectorId"]
 ```
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore-control create-payment-connector \
   --payment-manager-id <paymentManagerId> \
@@ -171,6 +194,9 @@ aws bedrock-agentcore-control create-payment-connector \
   --region us-east-1
 ```
 
+------
+#### [  AWS SDK ]
+
 ```python
 connector = client.create_payment_connector(
     paymentManagerId="<paymentManagerId>",
@@ -183,6 +209,8 @@ connector = client.create_payment_connector(
 
 connector_id = connector["paymentConnectorId"]
 ```
+
+------
 
 When the connector status is `READY`, your agent can accept payments using Stripe. Don’t create payment intents with the connector before then.
 

@@ -348,6 +348,9 @@ The override uses CloudFormation property names. To allow a gateway by its workl
 With your authorizer configuration ready, create and deploy the agent runtime. The following examples show how to do this with the AgentCore CLI or the AWS SDK for Python (Boto3). Note the agent runtime ARN from the output — you’ll need it to invoke the agent in the next step.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
  **To configure and deploy your agent**   
 
 1. Add a Python HTTP Runtime to the project that you created in Step 1. The command configures the Cognito discovery URL, client ID, and the `Authorization` request header allowlist:
@@ -409,6 +412,9 @@ With your authorizer configuration ready, create and deploy the agent runtime. T
 
 1. Run `agentcore status --json`. The Runtime resource’s `arn` field contains its ARN. You need the ARN in the next step.
 
+------
+#### [ Python ]
+
 1. 
 
    ```
@@ -439,6 +445,8 @@ With your authorizer configuration ready, create and deploy the agent runtime. T
        },
    )
    ```
+
+------
 
 **Note**  
 If you front the runtime with a gateway, set `allowedWorkloadConfiguration` with the `cdk-stack.ts` override described in [allowedWorkloadConfiguration: restrict invocation to your gateway](#deploy-agent-allowed-workload) before you run `agentcore deploy`.
@@ -493,6 +501,9 @@ Invoke the agent with OAuth.
 
 **Example**  
 
+------
+#### [ Use cURL ]
+
 1. 
 
    ```
@@ -517,6 +528,9 @@ Invoke the agent with OAuth.
    -H "X-Amzn-Bedrock-AgentCore-Runtime-Session-Id: ${SESSION_ID}" \
    -d "${PAYLOAD}"
    ```
+
+------
+#### [ Use Python ]
 
 1. To invoke with a bearer token, use an HTTP client such as the requests library in Python.
 
@@ -603,6 +617,8 @@ Invoke the agent with OAuth.
    python invoke_agent.py
    ```
 
+------
+
 ## OAuth Error Responses
 <a name="oauth-error-responses"></a>
 
@@ -639,6 +655,9 @@ To set up a Google Credential Provider, register your application with Google to
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. Save your Google OAuth2 client secret in a file named `google-client-secret.txt`.
 
 1. Add the credential provider to the project. Replace {{your-client-id}} with your Google OAuth2 client ID:
@@ -667,6 +686,9 @@ To set up a Google Credential Provider, register your application with Google to
 
    Add the `callbackUrl` value from the output to your Google application’s redirect URI list.
 
+------
+#### [  AWS CLI ]
+
 1. Create an OAuth2 credential provider. Replace {{your-client-id}} and {{your-client-secret}} with your actual Google OAuth2 client ID and client secret:
 
    ```
@@ -688,6 +710,8 @@ To set up a Google Credential Provider, register your application with Google to
 **Note**  
 Obtain the `callbackUrl` from the [CreateOauth2CredentialProvider](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_CreateOauth2CredentialProvider.html) response and add the URI to your Google application’s redirect URI list. The callback URL should look like: https://bedrock-agentcore.us-east-1.amazonaws.com/identities/oauth2/callback/\*\*\*\*\*\*\*\*-\*\*\*\*-\*\*\*\*-\*\*\*\*-\*\*\*\*\*\*\*\*\*\*\*\*
 
+------
+
 Make sure your invocation role has the necessary permissions for accessing the credential provider.
 
 ### Step 6.2: Enable agent to read Google Drive contents
@@ -698,6 +722,9 @@ Create a tool with agent core SDK annotations as shown in the following example 
 The example uses the provider name `google-provider` from the AWS CLI tab. If you created the provider with the AgentCore CLI, set `provider_name` to `OAuthAgentProject_default_google-provider`.
 
 **Example**  
+
+------
+#### [ Python ]
 
 ```
 import asyncio
@@ -718,6 +745,9 @@ async def read_from_google_drive(*, access_token: str):
 
 asyncio.run(read_from_google_drive(access_token=""))
 ```
+
+------
+#### [ Rust ]
 The agent requests the token inside an invocation, so the request uses the workload access token that AgentCore Runtime sent with it.  
 
 ```rust
@@ -760,6 +790,8 @@ async fn main() -> Result<(), bedrock_agentcore::Error> {
     BedrockAgentCoreApp::builder().invocation(handle).build()?.run().await
 }
 ```
+
+------
 
 **Note**  
 For a sample local callback server implementation to handle [session binding](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/oauth2-authorization-url-session-binding.html) , refer to [oauth2\_callback\_server.py on GitHub](https://github.com/awslabs/amazon-bedrock-agentcore-samples/blob/main/01-features/05-authenticate-and-authorize/02-outbound-auth/02-outbound-auth-3lo/oauth2_callback_server.py) 
@@ -809,6 +841,9 @@ cd ../..
 You can skip validating the token signature here because AgentCore Runtime has already validated the token during inbound authorization.
 
 **Example**  
+
+------
+#### [ Python ]
 In `app/OAuthAgent/main.py`, add `import json` and `import jwt` at the top of the file. Then add the header handling at the start of the existing `invoke` function inside `create_app()`, and keep the rest of the handler unchanged.  
 
 ```python
@@ -835,6 +870,9 @@ def create_app():
         log.info("Invoking agent.")
         # Keep the existing handler logic below this point.
 ```
+
+------
+#### [ Rust ]
 If your agent is written in Rust, read the `Authorization` header from the request context. The example decodes the claims with the `base64` crate:  
 
 ```rust
@@ -866,6 +904,8 @@ async fn main() -> Result<(), bedrock_agentcore::Error> {
     BedrockAgentCoreApp::builder().invocation(invoke).build()?.run().await
 }
 ```
+
+------
 
 ### Step 7.2: Deploy the updated agent
 <a name="oauth-propagate-jwt-token-create-agent"></a>

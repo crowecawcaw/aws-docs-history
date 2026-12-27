@@ -43,6 +43,9 @@ The `agentcore add harness` wizard does not configure skills. With the AgentCore
 
 **Example**  
 
+------
+#### [  AWS CLI/boto3 ]
+
 ```bash
 aws bedrock-agentcore-control create-harness \
   --harness-name "MyHarness" \
@@ -60,6 +63,9 @@ response = client.invoke_harness(
 )
 ```
 
+------
+#### [ AgentCore CLI ]
+
 ```bash
 agentcore add harness \
   --name my_harness \
@@ -68,12 +74,17 @@ agentcore add harness \
 agentcore deploy
 ```
 
+------
+
 ### Enable skills by category
 <a name="_enable_skills_by_category"></a>
 
 Use glob patterns to enable specific skill categories:
 
 **Example**  
+
+------
+#### [  AWS CLI/boto3 ]
 
 ```bash
 aws bedrock-agentcore-control create-harness \
@@ -82,6 +93,9 @@ aws bedrock-agentcore-control create-harness \
   --skills '[{"awsSkills": {"paths": ["core-skills/*", "specialized-skills/operations-skills/*"]}}]'
 ```
 
+------
+#### [ AgentCore CLI ]
+
 ```bash
 agentcore add harness \
   --name my_harness \
@@ -89,6 +103,8 @@ agentcore add harness \
 
 agentcore deploy
 ```
+
+------
 
 ### Enable a single specific skill
 <a name="_enable_a_single_specific_skill"></a>
@@ -120,6 +136,9 @@ Multiple `awsSkills` entries in the same payload are merged.
 Clone a skill from any public or private Git repository. Supports subdirectories within monorepos using sparse checkout.
 
 **Example**  
+
+------
+#### [  AWS CLI/boto3 ]
 Public repository:  
 
 ```python
@@ -147,6 +166,9 @@ skills=[
     }
 ]
 ```
+
+------
+#### [ AgentCore CLI ]
 Set Git skills in the `--skills` JSON when you add the harness. Use `path` to select a subdirectory:  
 
 ```bash
@@ -167,6 +189,8 @@ agentcore add harness \
 agentcore deploy
 ```
 To change the configured skills, edit the `skills` list in `app/<harness-name>/harness.yaml`, then run `agentcore deploy`. The YAML file uses the API field names (`git.url`, `git.path`, `git.auth`, `s3.uri`), not the `--skills` flag names `gitUrl` and `s3Uri`. Use the SDK when you need invocation-time skill overrides.
+
+------
 +  `url` (required) - HTTPS URL of the Git repository.
 +  `path` (optional) - subdirectory within the repo containing the skill. If omitted, the repository root is used.
 +  `auth.credentialArn` (optional) - ARN of an API key credential provider holding a personal access token for private repos.
@@ -181,6 +205,9 @@ Fetch a skill from a customer-owned S3 bucket. Uses the harness execution role c
 
 **Example**  
 
+------
+#### [  AWS CLI/boto3 ]
+
 ```python
 response = client.invoke_harness(
     harnessArn=HARNESS_ARN,
@@ -191,6 +218,9 @@ response = client.invoke_harness(
     messages=[{"role": "user", "content": [{"text": "Draft a summary following our style guide."}]}],
 )
 ```
+
+------
+#### [ AgentCore CLI ]
 Set the S3 skill in the `--skills` JSON:  
 
 ```bash
@@ -200,6 +230,8 @@ agentcore add harness \
 agentcore deploy
 ```
 The execution role needs `s3:GetObject` and `s3:ListBucket` on the bucket. See [Security and access controls](harness-security.md).
+
+------
 +  `uri` (required) - S3 URI pointing to the skill directory (e.g., `s3://bucket/prefix/`).
 + The execution role must have `s3:GetObject` and `s3:ListBucket` permissions on the bucket. See [Security and access controls](harness-security.md).
 + Each S3 skill must be 1 GB or smaller.
@@ -212,6 +244,9 @@ Reference a skill already on the harness filesystem - baked into the container i
 
 **Example**  
 
+------
+#### [  AWS CLI/boto3 ]
+
 ```python
 response = client.invoke_harness(
     harnessArn=HARNESS_ARN,
@@ -221,12 +256,17 @@ response = client.invoke_harness(
 )
 ```
 
+------
+#### [ AgentCore CLI ]
+
 ```bash
 agentcore add harness \
   --name my_harness \
   --skills '[{"path":".agents/skills/xlsx"}]'
 agentcore deploy
 ```
+
+------
 
 ### Bake into the container image
 <a name="_bake_into_the_container_image"></a>

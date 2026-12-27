@@ -6,6 +6,9 @@ Once you have stored your API keys in the AgentCore Identity vault, you can retr
 
 **Example**  
 
+------
+#### [ Python ]
+
 ```
 import asyncio
 from bedrock_agentcore.identity.auth import requires_api_key
@@ -21,6 +24,9 @@ async def need_api_key(*, api_key: str):
 # asyncio.run(need_api_key())
 ```
 
+------
+#### [ Rust ]
+
 ```rust
 use bedrock_agentcore::identity::IdentityClient;
 
@@ -33,5 +39,7 @@ async fn need_api_key(identity: &IdentityClient) -> Result<(), bedrock_agentcore
     Ok(())
 }
 ```
+
+------
 
 In Rust, create one `IdentityClient` when your agent starts and call `api_key` on it. Inside an invocation on AgentCore Runtime, the request uses the workload access token of that invocation.

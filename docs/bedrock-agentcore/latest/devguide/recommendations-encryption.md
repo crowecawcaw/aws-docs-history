@@ -103,6 +103,9 @@ You can use this encryption context in key policy conditions to restrict KMS ope
 Specify the `kmsKeyArn` parameter when calling `StartRecommendation`:
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 Create `recommendation-config.json` as shown in [Start a system prompt recommendation](recommendations-system-prompt.md).  
 
 ```bash
@@ -112,6 +115,9 @@ agentcore eval recommendation start \
   --recommendation-config file://recommendation-config.json \
   --kms-key-arn arn:aws:kms:us-east-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab
 ```
+
+------
+#### [  AWS CLI ]
 
 ```bash
 aws bedrock-agentcore start-recommendation \
@@ -137,6 +143,9 @@ aws bedrock-agentcore start-recommendation \
     }
   }'
 ```
+
+------
+#### [  AWS SDK (boto3) ]
 
 ```python
 import boto3
@@ -169,6 +178,8 @@ response = client.start_recommendation(
 
 print(f"Recommendation ID: {response['recommendationId']}")
 ```
+
+------
 
 ## Monitoring KMS usage for recommendations
 <a name="recommendations-encryption-monitoring"></a>

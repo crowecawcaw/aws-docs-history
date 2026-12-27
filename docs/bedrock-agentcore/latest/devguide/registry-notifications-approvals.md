@@ -18,6 +18,9 @@
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```json
 {
  "version":"0",
@@ -30,6 +33,9 @@
 }
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```json
 {
  "version":"0",
@@ -41,6 +47,8 @@
  "detail":{"registryRecordId":"REC_ID","registryId":"REG_ID"}
 }
 ```
+
+------
 
 ## Create an Amazon EventBridge rule
 <a name="registry-notifications-create-rule"></a>

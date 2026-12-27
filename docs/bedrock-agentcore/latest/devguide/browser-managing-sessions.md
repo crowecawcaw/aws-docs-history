@@ -9,6 +9,9 @@ After creating a browser, you can start a session to interact with web applicati
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. To start a Browser session using the AWS CLI, use the `start-browser-session` command:
 
    ```bash
@@ -19,6 +22,9 @@ After creating a browser, you can start a session to interact with web applicati
      --session-timeout-seconds 900 \
      --view-port width=1456,height=819
    ```
+
+------
+#### [ Boto3 ]
 
 1. To start a Browser session using the AWS SDK for Python (Boto3), use the `start_browser_session` method:
 
@@ -37,6 +43,9 @@ After creating a browser, you can start a session to interact with web applicati
        }
    )
    ```
+
+------
+#### [ BrowserClient ]
 
 1. To start a browser session using the BrowserClient class for more control over the session lifecycle:
 
@@ -61,6 +70,9 @@ After creating a browser, you can start a session to interact with web applicati
        client.stop()
    ```
 
+------
+#### [ API ]
+
 1. To create a new browser session using the API, use the following call:
 
    ```bash
@@ -82,12 +94,17 @@ After creating a browser, you can start a session to interact with web applicati
      }'
    ```
 
+------
+
 ## Get Browser session
 <a name="browser-session-get"></a>
 
 You can get information about a browser session that you have created.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. To get information about a browser session using the AWS CLI, use the `get-browser-session` command:
 
@@ -97,6 +114,9 @@ You can get information about a browser session that you have created.
      --browser-identifier "aws.browser.v1" \
      --session-id "<your-session-id>"
    ```
+
+------
+#### [ Boto3 ]
 
 1. To get information about a browser session using the AWS SDK for Python (Boto3), use the `get_browser_session` method:
 
@@ -110,6 +130,9 @@ You can get information about a browser session that you have created.
        sessionId="<your-session-id>"
    )
    ```
+
+------
+#### [ API ]
 
 1. To get information about a browser session using the API, use the following call:
 
@@ -147,12 +170,17 @@ You can get information about a browser session that you have created.
    }
    ```
 
+------
+
 ## Interacting with a browser session
 <a name="browser-interact"></a>
 
 Once you have started a Browser session, you can interact with it using the WebSocket API. You can also use the InvokeBrowser API for direct operating system-level control, including mouse clicks, keyboard input, and full-screen screenshots. For more information, see [Browser OS action](browser-invoke.md).
 
 **Example**  
+
+------
+#### [ Console ]
 
 1. ====== To interact with a Browser session using the console
 
@@ -161,6 +189,9 @@ Once you have started a Browser session, you can interact with it using the WebS
 1. Use the browser interface to navigate to websites, interact with web elements, and perform other browser actions.
 
 1. You can view the browser activity in real-time through the live view feature.
+
+------
+#### [ SDK ]
 
 1. To interact with a Browser session programmatically, use the WebSocket-based streaming API with the following URL format:
 
@@ -261,12 +292,17 @@ Once you have started a Browser session, you can interact with it using the WebS
        main()
    ```
 
+------
+
 ## Listing browser sessions
 <a name="browser-list-sessions"></a>
 
 You can list all active browser sessions to monitor and manage your resources. This is useful for tracking active sessions, identifying long-running sessions, or finding sessions that need to be stopped.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. To list Browser sessions using the AWS CLI, use the `list-browser-sessions` command:
 
@@ -285,6 +321,9 @@ You can list all active browser sessions to monitor and manage your resources. T
      --browser-id "<your-browser-id>" \
      --status "READY"
    ```
+
+------
+#### [ Boto3 ]
 
 1. To list Browser sessions using the AWS SDK for Python (Boto3), use the `list_browser_sessions` method:
 
@@ -313,6 +352,9 @@ You can list all active browser sessions to monitor and manage your resources. T
        print(f"Name: {session['name']}")
        print("---")
    ```
+
+------
+#### [ API ]
 
 1. To list browser sessions using the API, use the following call:
 
@@ -345,12 +387,17 @@ You can list all active browser sessions to monitor and manage your resources. T
      }'
    ```
 
+------
+
 ## Stopping a browser session
 <a name="browser-stop-session"></a>
 
 When you are finished using a Browser session, you should stop it to release resources and avoid unnecessary charges.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. To stop a Browser session using the AWS CLI, use the `stop-browser-session` command:
 
@@ -360,6 +407,9 @@ When you are finished using a Browser session, you should stop it to release res
      --browser-id "<your-browser-id>" \
      --session-id "<your-session-id>"
    ```
+
+------
+#### [ Boto3 ]
 
 1. To stop a Browser session using the AWS SDK for Python (Boto3), use the `stop_browser_session` method:
 
@@ -374,6 +424,9 @@ When you are finished using a Browser session, you should stop it to release res
        )
    ```
 
+------
+#### [ API ]
+
 1. To stop a browser session using the API, use the following call:
 
    ```bash
@@ -386,12 +439,17 @@ When you are finished using a Browser session, you should stop it to release res
      --region <Region>
    ```
 
+------
+
 ## Updating browser streams
 <a name="browser-update-stream"></a>
 
 You can update browser streams to enable or disable automation. This is useful when you need to enter sensitive information like login credentials that you don’t want the agent to see.
 
 **Example**  
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -406,6 +464,9 @@ You can update browser streams to enable or disable automation. This is useful w
        }
    )
    ```
+
+------
+#### [ API ]
 
 1. 
 
@@ -425,6 +486,9 @@ You can update browser streams to enable or disable automation. This is useful w
      }'
    ```
 
+------
+#### [ CLI ]
+
 1. 
 
    ```
@@ -434,3 +498,5 @@ You can update browser streams to enable or disable automation. This is useful w
      --session-id "<your-session-id>" \
      --stream-update automationStreamUpdate={streamStatus=ENABLED}
    ```
+
+------

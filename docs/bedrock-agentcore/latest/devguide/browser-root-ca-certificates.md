@@ -55,6 +55,9 @@ Before you can use a root CA certificate with Amazon Bedrock AgentCore Browser, 
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -64,6 +67,9 @@ Before you can use a root CA certificate with Amazon Bedrock AgentCore Browser, 
      --secret-string file://my-root-ca.pem \
      --region <region>
    ```
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -85,6 +91,8 @@ Before you can use a root CA certificate with Amazon Bedrock AgentCore Browser, 
    print(f"Secret ARN: {response['ARN']}")
    ```
 
+------
+
 Note the secret ARN from the output. You will use this ARN when starting sessions with certificate configuration.
 
 **Important**  
@@ -96,6 +104,9 @@ The secret must contain a valid PEM-encoded X.509 certificate. The certificate m
 To start a browser session that trusts your custom root CA certificates, include the `certificates` parameter in your `StartBrowserSession` request.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. 
 
@@ -113,6 +124,9 @@ To start a browser session that trusts your custom root CA certificates, include
        }
      ]'
    ```
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -139,6 +153,9 @@ To start a browser session that trusts your custom root CA certificates, include
    print(f"Status: {response['status']}")
    ```
 
+------
+#### [ API ]
+
 1. 
 
    ```json
@@ -156,12 +173,17 @@ To start a browser session that trusts your custom root CA certificates, include
    }
    ```
 
+------
+
 ## Using multiple certificates
 <a name="browser-root-ca-multiple-certificates"></a>
 
 You can provide multiple root CA certificates in a single browser session. This is useful when your environment requires trust for multiple internal certificate authorities, such as separate CAs for different internal services or environments.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. 
 
@@ -186,6 +208,9 @@ You can provide multiple root CA certificates in a single browser session. This 
        }
      ]'
    ```
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -212,6 +237,8 @@ You can provide multiple root CA certificates in a single browser session. This 
    )
    ```
 
+------
+
 ## Configure certificates at the tool level
 <a name="browser-root-ca-tool-level"></a>
 
@@ -220,6 +247,9 @@ You can configure certificates at the tool level when creating a custom browser.
 This is useful for organization-wide certificates that should be trusted by all browser sessions.
 
 **Example**  
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -241,6 +271,8 @@ This is useful for organization-wide certificates that should be trusted by all 
    browser_id = response['browserIdentifier']
    print(f"Browser ID: {browser_id}")
    ```
+
+------
 
 When you start a session with a browser that has certificates configured, the tool-level certificates are combined with any session-level certificates. Tool-level certificates are applied first, followed by session-level certificates.
 

@@ -489,6 +489,9 @@ To use sessions with WebSocket connections, generate a unique session ID for eac
 
 **Example**  
 
+------
+#### [ SigV4 Headers ]
+
 1. 
 
    ```python
@@ -523,6 +526,9 @@ To use sessions with WebSocket connections, generate a unique session ID for eac
    
    asyncio.run(websocket_with_session())
    ```
+
+------
+#### [ SigV4 Pre-signed URL ]
 
 1. 
 
@@ -560,6 +566,9 @@ To use sessions with WebSocket connections, generate a unique session ID for eac
    asyncio.run(websocket_with_session())
    ```
 
+------
+#### [ OAuth ]
+
 1. 
 
    ```python
@@ -596,6 +605,8 @@ To use sessions with WebSocket connections, generate a unique session ID for eac
    
    asyncio.run(websocket_with_session())
    ```
+
+------
 
 **Tip**  
 For best results, use a UUID or other unique identifier for your session IDs to avoid collisions between different users or conversations.

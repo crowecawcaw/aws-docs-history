@@ -17,6 +17,9 @@ To have your own code invoke the agent, see [Choose how to run a dataset evaluat
 <a name="start-batch-eval-examples"></a>
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 Pass the ID of the deployed Runtime or harness with `--agent`. The CLI reads the Runtime or harness to find its log group and service name, so your credentials need the `ResolveAgentForCli` permissions in [Required IAM permissions](batch-evaluations-prereqs.md#batch-eval-iam-permissions). To skip this lookup, pass the log group and service name with `--data-source-config` instead of `--agent`.  
 
 ```bash
@@ -87,6 +90,9 @@ The `--ground-truth` file holds a JSON array with one entry per session:
 ]
 ```
 The command starts the asynchronous job and returns its ID. Use `agentcore eval batch-evaluation get --id <id>` to retrieve status and results. To replay a dataset against a Runtime before evaluation, use `agentcore eval batch-evaluation simulate`. It replays only fixed scenarios that have scripted `turns`. For dynamic scenarios that contain `actor_profile`, use the AgentCore SDK as described in [User simulation](user-simulation.md).
+
+------
+#### [  AWS SDK (boto3) ]
 
 ```python
 import boto3
@@ -174,6 +180,8 @@ response = client.start_batch_evaluation(
     clientToken=str(uuid.uuid4()),
 )
 ```
+
+------
 
 ## Request parameters
 <a name="start-batch-eval-params"></a>

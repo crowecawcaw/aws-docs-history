@@ -8,6 +8,9 @@ First, create a memory with the semantic, summary, and user preference long-term
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. The AgentCore CLI memory commands must be run inside an existing AgentCore project. If you don’t have one yet, create a project first:
 
    ```bash
@@ -23,6 +26,9 @@ First, create a memory with the semantic, summary, and user preference long-term
    agentcore deploy
    ```
 
+------
+#### [ Interactive ]
+
 1. Run `agentcore add memory` to open the Memory wizard.
 
 1. Enter the memory name, such as `ComprehensiveAgentMemory`.
@@ -34,6 +40,8 @@ First, create a memory with the semantic, summary, and user preference long-term
 1. Review the configuration and press Enter to add the memory.
 
 1. Press Ctrl\+C to exit the TUI, then run `agentcore deploy` to provision the memory in AWS.
+
+------
 
  **Install dependencies** 
 

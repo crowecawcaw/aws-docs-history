@@ -138,6 +138,9 @@ The following code samples demonstrate how to create code-based evaluators using
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
@@ -159,6 +162,9 @@ The following code samples demonstrate how to create code-based evaluators using
    ```
 **Note**  
 Run these commands from inside an AgentCore project directory created with `agentcore create`.
+
+------
+#### [ AgentCore SDK ]
 
 1. 
 
@@ -195,6 +201,9 @@ Run these commands from inside an AgentCore project directory created with `agen
        )
    ```
 
+------
+#### [  AWS SDK ]
+
 1. 
 
    ```python
@@ -219,6 +228,9 @@ Run these commands from inside an AgentCore project directory created with `agen
    print(f"Evaluator ARN: {response['evaluatorArn']}")
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -235,12 +247,17 @@ Run these commands from inside an AgentCore project directory created with `agen
        }'
    ```
 
+------
+
 ## Run on-demand evaluation with a code-based evaluator
 <a name="run-on-demand-code-based"></a>
 
 Once created, use the custom code-based evaluator with the `Evaluate` API the same way you would use any other evaluator. The service handles Lambda invocation, parallel fan-out, and result mapping automatically.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 
 1. 
 
@@ -250,6 +267,9 @@ Once created, use the custom code-based evaluator with the `Evaluate` API the sa
      --session-ids "your_session_id" \
      --evaluators "code-based-evaluator-id"
    ```
+
+------
+#### [ AgentCore SDK ]
 
 1. 
 
@@ -268,6 +288,9 @@ Once created, use the custom code-based evaluator with the `Evaluate` API the sa
        log_group_name="log-group-name",
    )
    ```
+
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -289,12 +312,17 @@ Once created, use the custom code-based evaluator with the `Evaluate` API the sa
            print(f"Explanation: {result.get('explanation', '')}")
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
    aws bedrock-agentcore evaluate \
        --cli-input-json file://session_span_logs.json
    ```
+
+------
 
 ### Using evaluation targets
 <a name="code-based-evaluation-targets"></a>
@@ -339,6 +367,9 @@ You can use a custom code-based evaluator in an online evaluation configuration 
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
@@ -354,23 +385,8 @@ You can use a custom code-based evaluator in an online evaluation configuration 
 **Note**  
 Run this from inside an AgentCore project directory created with `agentcore create`.
 
-1. 
-
-   ```python
-   from bedrock_agentcore_starter_toolkit import Evaluation
-   
-   eval_client = Evaluation()
-   
-   config = eval_client.create_online_config(
-       config_name="my_online_eval_config",
-       agent_id="agent-id",
-       sampling_rate=1.0,
-       evaluator_list=["code-based-evaluator-id"],
-       enable_on_create=True
-   )
-   
-   print(f"Config ID: {config['onlineEvaluationConfigId']}")
-   ```
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -396,6 +412,9 @@ Run this from inside an AgentCore project directory created with `agentcore crea
    print(f"Config ID: {response['onlineEvaluationConfigId']}")
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -407,6 +426,8 @@ Run this from inside an AgentCore project directory created with `agentcore crea
        --evaluation-execution-role-arn "arn:aws:iam::account-id:role/AgentCoreEvaluationRole" \
        --enable-on-create
    ```
+
+------
 
 **Note**  
 When an online evaluation configuration referencing a code-based evaluator is enabled, the evaluator is automatically locked and cannot be modified or deleted until the configuration is disabled or deleted. To make changes to the evaluator, disable the online evaluation configuration first, or clone the evaluator and create a new configuration.

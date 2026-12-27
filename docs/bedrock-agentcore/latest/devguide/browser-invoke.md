@@ -117,6 +117,9 @@ The following examples show how to invoke browser actions using the AWS CLI, AWS
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. To click at a specific position:
 
    ```bash
@@ -156,6 +159,9 @@ The following examples show how to invoke browser actions using the AWS CLI, AWS
      --session-id "<your-session-id>" \
      --action '{"screenshot": {"format": "PNG"}}'
    ```
+
+------
+#### [ Boto3 ]
 
 1. To click at a specific position:
 
@@ -211,6 +217,9 @@ The following examples show how to invoke browser actions using the AWS CLI, AWS
        print("Screenshot saved as screenshot.png")
    ```
 
+------
+#### [ API ]
+
 1. To click at a specific position:
 
    ```bash
@@ -251,3 +260,5 @@ The following examples show how to invoke browser actions using the AWS CLI, AWS
        }
      }'
    ```
+
+------

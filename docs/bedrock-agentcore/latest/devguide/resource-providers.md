@@ -137,6 +137,9 @@ Payment credential providers support the following vendors. Supply exactly one c
 For each secret field, pass the value inline, or pass a reference to a secret already stored in AWS Secrets Manager. The reference uses the `<field>Config` member, with `secretId` and `jsonKey`, and `<field>Source` set to `EXTERNAL`. The inline value and the reference are mutually exclusive. For Amazon Pay, Stripe, and PayPal examples, see [Set up a payment auth and connector for your payment service provider](payments-agentic-commerce-setup.md).
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 In an AgentCore project, add a Coinbase CDP payment credential and deploy the project. The secrets must be your base64-encoded Coinbase CDP keys, from a file or standard input:  
 
 ```bash
@@ -149,6 +152,9 @@ printf '%s' "$API_KEY_SECRET" | agentcore add credentials payment \
 agentcore deploy
 ```
 To use the interactive wizard instead, run `agentcore add credentials payment` with no options.
+
+------
+#### [  AWS CLI ]
 The following example creates a payment credential provider for Coinbase CDP:  
 
 ```bash
@@ -227,6 +233,9 @@ aws bedrock-agentcore-control create-payment-credential-provider \
   }' \
   --region us-east-1
 ```
+
+------
+#### [  AWS SDK ]
 The following example configures a provider for Coinbase CDP:  
 
 ```python
@@ -321,6 +330,9 @@ stripe_privy_provider = client.create_payment_credential_provider(
     }
 )
 ```
+
+------
+#### [ AgentCore SDK ]
 The following example configures a provider for Coinbase CDP:  
 
 ```python
@@ -415,3 +427,5 @@ stripe_privy_provider = identity_client.create_payment_credential_provider(
     }
 )
 ```
+
+------

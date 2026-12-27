@@ -21,6 +21,9 @@ The status of a batch evaluation is one of the following:
 Terminal states are `COMPLETED`, `COMPLETED_WITH_ERRORS`, `FAILED`, and `STOPPED`.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 The following AgentCore CLI command starts a job and waits for it to reach a terminal state:  
 
 ```bash
@@ -32,6 +35,9 @@ Without `--wait`, the command starts the job and returns immediately. To check a
 agentcore view batch-evaluation <batch-evaluation-id>
 ```
 Add `--json` for machine-readable output.
+
+------
+#### [  AWS SDK (boto3) ]
 The following Python code polls a batch evaluation until it reaches a terminal state and then prints the results. Replace `batch_eval_id` with your batch evaluation ID.  
 
 ```python
@@ -63,17 +69,25 @@ if result.get("evaluationResults"):
         print(f"  {summary['evaluatorId']}: {avg}")
 ```
 
+------
+
 ## List batch evaluations
 <a name="batch-evaluations-list"></a>
 
 List the batch evaluations in your account. The results are paginated. For the API, see [ListBatchEvaluations](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_ListBatchEvaluations.html) in the * AWS API Reference*.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 The following AgentCore CLI command lists your batch evaluations. The CLI refreshes running jobs from the service.  
 
 ```bash
 agentcore batch-evaluations history --json
 ```
+
+------
+#### [  AWS SDK (boto3) ]
 The following Python code lists all of your batch evaluations. It uses the `nextToken` value from each response to retrieve the next page.  
 
 ```python
@@ -101,6 +115,8 @@ for evaluation in evaluations:
     )
 ```
 
+------
+
 ## Stop a batch evaluation
 <a name="batch-evaluations-stop"></a>
 
@@ -109,11 +125,17 @@ Stop a running batch evaluation. The job moves to `STOPPING` and then `STOPPED`.
 If the job is not in a state that can be stopped, such as a job that already completed, the service returns a `ConflictException`. For the API, see [StopBatchEvaluation](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StopBatchEvaluation.html) in the * AWS API Reference*.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 The following AgentCore CLI command stops a batch evaluation. Replace `<batch-evaluation-id>` with your batch evaluation ID.  
 
 ```bash
 agentcore stop batch-evaluation -i <batch-evaluation-id>
 ```
+
+------
+#### [  AWS SDK (boto3) ]
 The following Python code stops a batch evaluation. Replace `batch_eval_id` with your batch evaluation ID.  
 
 ```python
@@ -126,17 +148,25 @@ response = client.stop_batch_evaluation(batchEvaluationId=batch_eval_id)
 print(f"Status: {response['status']}")  # STOPPING or STOPPED
 ```
 
+------
+
 ## Delete a batch evaluation
 <a name="batch-evaluations-delete"></a>
 
 Delete a batch evaluation and its metadata. The job must be in a terminal state (`COMPLETED`, `COMPLETED_WITH_ERRORS`, `FAILED`, or `STOPPED`). To delete a running job, stop it first. Deleting a job removes it from the list of batch evaluations. The per-session results that the job wrote to your CloudWatch Logs log group remain. For the API, see [DeleteBatchEvaluation](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_DeleteBatchEvaluation.html) in the * AWS API Reference*.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 The following AgentCore CLI command archives a batch evaluation, which deletes its record from the service and clears the local history. Replace `<batch-evaluation-id>` with your batch evaluation ID.  
 
 ```bash
 agentcore archive batch-evaluation -i <batch-evaluation-id>
 ```
+
+------
+#### [  AWS SDK (boto3) ]
 The following Python code deletes a batch evaluation. Replace `batch_eval_id` with your batch evaluation ID.  
 
 ```python
@@ -149,3 +179,5 @@ response = client.delete_batch_evaluation(batchEvaluationId=batch_eval_id)
 print(f"Deleted: {response['batchEvaluationId']}")
 print(f"Status: {response['status']}")
 ```
+
+------

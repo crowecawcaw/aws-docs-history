@@ -151,6 +151,9 @@ Note the three underscores that separate the target name from the method and URI
 To create the policy, put the statement in the `policy` field of the `definition` property. For more information, see [Create a policy](policy-create-policies.md). Otherwise it is created like any other policy.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 The interactive wizard is the easiest way to add a guardrail, because it builds the statement for you.  
 
 1. Run `agentcore add policy` with no flags:
@@ -178,6 +181,9 @@ The interactive wizard is the easiest way to add a guardrail, because it builds 
 
    For more information, see [Getting started with guardrails](policy-guardrails-getting-started.md).
 
+------
+#### [  AWS CLI ]
+
 1. Run the following AWS CLI command in a terminal to create the policy:
 
    ```bash
@@ -191,6 +197,9 @@ The interactive wizard is the easiest way to add a guardrail, because it builds 
        }
      }'
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. Run the following Python code to create the policy using the AWS SDK for Python:
 
@@ -223,6 +232,8 @@ The interactive wizard is the easiest way to add a guardrail, because it builds 
    )
    print(response["policyId"])
    ```
+
+------
 
 Whichever surface you use, prefer expressing the rule as a `permit` with the inverse comparison. Policy evaluation is deny-by-default, so a single `permit` that holds only while the score stays low both grants the action and gates it:
 

@@ -34,6 +34,9 @@ COMPONENT_ARN = "arn:aws:bedrock-agentcore:us-west-2:123456789012:runtime/MyAgen
 Create a bundle with your agent’s initial configuration. The bundle stores key-value pairs (system prompt, model ID, temperature, tool descriptions) keyed by the component ARN.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 Save the initial component map as `components.json`. Replace `<component-arn>` with your agent’s Runtime ARN:  
 
 ```json
@@ -56,6 +59,9 @@ agentcore eval config-bundle create \
   --components file://components.json
 ```
 The CLI returns the bundle ID and initial version ID.
+
+------
+#### [  AWS SDK (boto3) ]
 
 ```python
 import boto3
@@ -85,12 +91,17 @@ print(f"Created bundle: {bundle_id}")
 print(f"Initial version: {version_id}")
 ```
 
+------
+
 ## Step 2: Update the bundle
 <a name="cfg-gs-step2"></a>
 
 After running a batch evaluation and identifying that your agent’s responses are too verbose, update the system prompt. Each update creates a new immutable version.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 Save the complete replacement component map as `components-v2.json`:  
 
 ```json
@@ -112,6 +123,9 @@ agentcore eval config-bundle update \
   --components file://components-v2.json \
   --commit-message "Reduce verbosity: shorter prompt, lower temperature"
 ```
+
+------
+#### [  AWS SDK (boto3) ]
 
 ```python
 response = client.update_configuration_bundle(
@@ -137,6 +151,8 @@ new_version_id = response["versionId"]
 print(f"New version: {new_version_id}")
 ```
 
+------
+
 ## Step 3: Read the bundle
 <a name="cfg-gs-step3"></a>
 
@@ -144,10 +160,16 @@ Retrieve the current configuration to verify the update took effect.
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 ```bash
 agentcore eval config-bundle get --id <configuration-bundle-id>
 agentcore eval config-bundle version list --id <configuration-bundle-id>
 ```
+
+------
+#### [  AWS SDK (boto3) ]
 
 ```python
 response = client.get_configuration_bundle(bundleId=bundle_id)
@@ -159,12 +181,17 @@ print(f"Model: {config['model_id']}")
 print(f"Temperature: {config.get('temperature')}")
 ```
 
+------
+
 ## Step 4: Compare versions
 <a name="cfg-gs-step4"></a>
 
 Diff two versions to see exactly what changed:
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 Retrieve each immutable version and compare the returned component maps:  
 
 ```bash
@@ -176,6 +203,9 @@ agentcore eval config-bundle get \
   --id <configuration-bundle-id> \
   --version <version-2>
 ```
+
+------
+#### [  AWS SDK (boto3) ]
 
 ```python
 # Fetch both versions
@@ -192,6 +222,8 @@ for key in set(list(v1_config.keys()) + list(v2_config.keys())):
         print(f"  before: {v1_config.get(key)}")
         print(f"  after:  {v2_config.get(key)}")
 ```
+
+------
 
 ## Next steps
 <a name="cfg-gs-next-steps"></a>

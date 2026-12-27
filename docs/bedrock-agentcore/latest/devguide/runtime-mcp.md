@@ -298,6 +298,7 @@ Create a new file `my_mcp_client_remote.py` and execute it using `python my_mcp_
 import asyncio
 import os
 import sys
+import uuid
 
 import httpx2
 from mcp import Client
@@ -315,8 +316,13 @@ async def main():
     mcp_url = f"https://bedrock-agentcore.{region}.amazonaws.com/runtimes/{encoded_arn}/invocations?qualifier=DEFAULT"
     print(f"Invoking: {mcp_url}\n")
 
+    # Use one session ID for each client session to keep every request on the same microVM.
+    session_id = str(uuid.uuid4())
     http_client = httpx2.AsyncClient(
-        headers={"Authorization": f"Bearer {bearer_token}"},
+        headers={
+            "Authorization": f"Bearer {bearer_token}",
+            "X-Amzn-Bedrock-AgentCore-Runtime-Session-Id": session_id,
+        },
         timeout=httpx2.Timeout(30, read=300),
     )
     async with http_client:
@@ -326,6 +332,8 @@ async def main():
 
 asyncio.run(main())
 ```
+
+The client sends the same `X-Amzn-Bedrock-AgentCore-Runtime-Session-Id` value on every request. MCP protocol version `2026-07-28` has no MCP sessions. Because of this, an MCP client sends no session ID unless you add one. Without a session ID, AgentCore Runtime starts a new runtime session, in a new microVM, for each request. Generate one session ID of at least 33 characters for each client session, and send it on every request in that client session. Don’t share one fixed session ID across unrelated client sessions, for example by hard-coding it in an agent’s tool settings. If you do, those client sessions share one microVM and any state that your server keeps in memory. For more information about how AgentCore Runtime routes MCP requests, see [MCP session management and microVM stickiness](runtime-mcp-protocol-contract.md#mcp-session-management).
 
 You can also test your deployed server using the MCP Inspector as described in [Remote testing with MCP inspector](#runtime-mcp-appendix-c).
 

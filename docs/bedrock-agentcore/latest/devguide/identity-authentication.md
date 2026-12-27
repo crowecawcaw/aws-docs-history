@@ -6,6 +6,9 @@ AgentCore Identity enables developers to obtain OAuth tokens for either user-del
 
 **Example**  
 
+------
+#### [ Python ]
+
 ```
 # Injects Google Access Token
 @requires_access_token(
@@ -28,6 +31,9 @@ async def write_to_google_drive(*, access_token: str):
 # To invoke:
 # asyncio.run(write_to_google_drive())
 ```
+
+------
+#### [ Rust ]
 
 ```rust
 use bedrock_agentcore::identity::{AuthFlow, AuthorizationUrl, IdentityClient};
@@ -56,9 +62,14 @@ async fn write_to_google_drive(identity: &IdentityClient) -> Result<(), bedrock_
 }
 ```
 
+------
+
 The process is similar to obtain a token for machine-to-machine calls, as shown in the following example:
 
 **Example**  
+
+------
+#### [ Python ]
 
 ```
 import asyncio
@@ -77,6 +88,9 @@ async def need_token_2LO_async(*, access_token: str):
 # asyncio.run(need_token_2LO_async())
 ```
 
+------
+#### [ Rust ]
+
 ```rust
 use bedrock_agentcore::identity::{AuthFlow, IdentityClient};
 
@@ -89,6 +103,8 @@ async fn need_token_2lo(identity: &IdentityClient) -> Result<(), bedrock_agentco
     Ok(())
 }
 ```
+
+------
 
 **Topics**
 + [Automatic refresh token storage and usage](#automatic-refresh-token-storage)
@@ -132,6 +148,9 @@ For three-legged OAuth (3LO) flows, your agent needs to provide the authorizatio
 
 **Example**  
 
+------
+#### [ Python ]
+
 ```
 import asyncio
 from bedrock_agentcore.identity.auth import requires_access_token
@@ -158,6 +177,9 @@ def stream_to_caller(data):
     # Examples: WebSocket, Server-Sent Events, HTTP chunked response
     response_stream.send(json.dumps(data))
 ```
+
+------
+#### [ Rust ]
 
 ```rust
 use bedrock_agentcore::identity::{AuthFlow, AuthorizationUrl, IdentityClient};
@@ -194,9 +216,14 @@ async fn agent_with_streaming_auth(
 }
 ```
 
+------
+
  **Callback pattern** – For applications using callbacks or webhooks, store the authorization URL and notify the caller:
 
 **Example**  
+
+------
+#### [ Python ]
 
 ```
 import asyncio
@@ -229,6 +256,9 @@ def handle_auth_callback(authorization_url):
     })
 ```
 
+------
+#### [ Rust ]
+
 ```rust
 use bedrock_agentcore::identity::{AuthFlow, AuthorizationUrl, IdentityClient};
 use serde_json::{Value, json};
@@ -253,9 +283,14 @@ async fn agent_with_callback_auth(identity: &IdentityClient) -> Result<Value, be
 }
 ```
 
+------
+
  **Polling pattern** – For applications that prefer polling, store the authorization URL in a retrievable location:
 
 **Example**  
+
+------
+#### [ Python ]
 
 ```
 import asyncio
@@ -282,6 +317,9 @@ def store_auth_url_for_polling(authorization_url):
     }, ttl=300)  # 5 minute expiration
 ```
 
+------
+#### [ Rust ]
+
 ```rust
 use bedrock_agentcore::identity::{AuthFlow, AuthorizationUrl, IdentityClient};
 use serde_json::{Value, json};
@@ -305,6 +343,8 @@ async fn agent_with_polling_auth(identity: &IdentityClient) -> Result<Value, bed
     Ok(json!({ "status": "success", "data": "processed" }))
 }
 ```
+
+------
 
 Choose the pattern that best fits your application architecture. Streaming responses provide the best user experience for real-time applications, while callback and polling patterns work well for asynchronous or batch processing scenarios.
 

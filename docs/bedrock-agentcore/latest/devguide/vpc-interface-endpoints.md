@@ -70,6 +70,9 @@ The following examples show endpoint policies for different AgentCore components
 
 **Example**  
 
+------
+#### [ Runtime ]
+
 1. The following endpoint policy allows specific IAM principals to invoke agent runtime resources.
 
    ```json
@@ -120,6 +123,9 @@ The following examples show endpoint policies for different AgentCore components
 
    The above policy allows only the IAM principal to make `InvokeAgentRuntime` calls to `customAgent1` . It also allows both IAM principals and OAuth callers to make `InvokeAgentRuntime` calls to `customAgent2`.
 
+------
+#### [ Code Interpreter Tool ]
+
 1. The following endpoint policy allows specific IAM principals to invoke Code Interpreter resources.
 
    ```json
@@ -138,6 +144,9 @@ The following examples show endpoint policies for different AgentCore components
       ]
    }
    ```
+
+------
+#### [ Memory ]
 
 1. ====== All data plane operations
 
@@ -226,6 +235,9 @@ The following examples show endpoint policies for different AgentCore components
    }
    ```
 
+------
+#### [ Browser Tool ]
+
 1. The following endpoint policy allows specific IAM principals to connect to Browser Tool resources.
 
    ```json
@@ -245,6 +257,9 @@ The following examples show endpoint policies for different AgentCore components
    }
    ```
 
+------
+#### [ Gateway ]
+
 1. The following is an example of a custom endpoint policy. When you attach this policy to your interface endpoint, it allows all principals to invoke the gateway specified in the `Resource` field.
 
    ```json
@@ -262,6 +277,9 @@ The following examples show endpoint policies for different AgentCore components
    }
    ```
 
+------
+#### [ Identity ]
+
 1. The following endpoint policy allows access to Identity resources.
 
    ```json
@@ -278,6 +296,9 @@ The following examples show endpoint policies for different AgentCore components
       ]
    }
    ```
+
+------
+#### [ Evaluations and Optimizations ]
 
 1. The following endpoint policy allows specific IAM principals to access Evaluations and Optimizations operations.
 
@@ -378,3 +399,5 @@ The following examples show endpoint policies for different AgentCore components
       ]
    }
    ```
+
+------

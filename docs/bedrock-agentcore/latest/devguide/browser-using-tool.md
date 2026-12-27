@@ -9,6 +9,9 @@ You can create a Browser Tool using the Amazon Bedrock AgentCore console, AWS CL
 
 **Example**  
 
+------
+#### [ Console ]
+
 1.  **To create a Browser Tool using the console** 
 
 1. Open the AgentCore console at [https://console.aws.amazon.com/bedrock-agentcore/home\#](https://console.aws.amazon.com/bedrock-agentcore/home#).
@@ -26,6 +29,9 @@ You can create a Browser Tool using the Amazon Bedrock AgentCore console, AWS CL
 1. Under **Permissions** , specify an IAM execution role that defines what AWS resources the Browser Tool can access.
 
 1. Choose **Create**.
+
+------
+#### [  AWS CLI ]
 
 1. To create a Browser Tool using the AWS CLI, use the `create-browser` command:
 
@@ -46,6 +52,9 @@ You can create a Browser Tool using the Amazon Bedrock AgentCore console, AWS CL
      }' \
      --execution-role-arn "arn:aws:iam::123456789012:role/my-execution-role"
    ```
+
+------
+#### [ Boto3 ]
 
 1. To create a Browser Tool using the AWS SDK for Python (Boto3), use the `create_browser` method:
 
@@ -71,6 +80,9 @@ You can create a Browser Tool using the Amazon Bedrock AgentCore console, AWS CL
        }
    )
    ```
+
+------
+#### [ API ]
 
 1. To create a new browser instance using the API, use the following call:
 
@@ -99,12 +111,17 @@ You can create a Browser Tool using the Amazon Bedrock AgentCore console, AWS CL
      }'
    ```
 
+------
+
 ## Get AgentCore Browser tool
 <a name="browser-get"></a>
 
 You can get information about the Browser tool in your account and view their details, status, and configurations.
 
 **Example**  
+
+------
+#### [ Console ]
 
 1.  **To get information about the Browser tool using the console** 
 
@@ -116,6 +133,9 @@ You can get information about the Browser tool in your account and view their de
 
 1. You can choose a tool that you created to view it’s details such as name, ID, status, and creation date for each browser tool.
 
+------
+#### [  AWS CLI ]
+
 1. To get information about a Browser tool using the AWS CLI, use the `get-browser` command:
 
    ```bash
@@ -123,6 +143,9 @@ You can get information about the Browser tool in your account and view their de
      --region <Region> \
      --browser-id "<your-browser-id>"
    ```
+
+------
+#### [ Boto3 ]
 
 1. To get information about the Browser tool using the AWS SDK for Python (Boto3), use the `get_browser` method:
 
@@ -136,6 +159,9 @@ You can get information about the Browser tool in your account and view their de
    )
    ```
 
+------
+#### [ API ]
+
 1. To get the browser tool using the API, use the following call:
 
    ```bash
@@ -148,12 +174,17 @@ You can get information about the Browser tool in your account and view their de
      --region <Region>
    ```
 
+------
+
 ## Listing AgentCore Browser tools
 <a name="browser-list"></a>
 
 You can list all browser tools in your account to view their details, status, and configurations.
 
 **Example**  
+
+------
+#### [ Console ]
 
 1.  **To list browser tools using the console** 
 
@@ -164,6 +195,9 @@ You can list all browser tools in your account to view their details, status, an
 1. The browser tools are listed in the **Browser tools** section.
 
 1. You can view details such as name, ID, status, and creation date for each browser tool.
+
+------
+#### [  AWS CLI ]
 
 1. To list browser tools using the AWS CLI, use the `list-browsers` command:
 
@@ -189,6 +223,9 @@ You can list all browser tools in your account to view their details, status, an
      --next-token "<your-pagination-token>"
    ```
 
+------
+#### [ Boto3 ]
+
 1. To list browser tools using the AWS SDK for Python (Boto3), use the `list_browsers` method:
 
     **Request Syntax** 
@@ -198,6 +235,9 @@ You can list all browser tools in your account to view their details, status, an
    ```json
    response = cp_client.list_browsers(type="CUSTOM")
    ```
+
+------
+#### [ API ]
 
 1. To list browser tools using the API, use the following call:
 
@@ -233,12 +273,17 @@ You can list all browser tools in your account to view their details, status, an
      --region <Region>
    ```
 
+------
+
 ## Deleting an AgentCore Browser
 <a name="browser-delete"></a>
 
 When you no longer need a browser tool, you can delete it to free up resources. Before deleting a browser tool, make sure to stop all active sessions associated with it.
 
 **Example**  
+
+------
+#### [ Console ]
 
 1.  **To delete a Browser tool using the console** 
 
@@ -254,6 +299,9 @@ When you no longer need a browser tool, you can delete it to free up resources. 
 **Note**  
 You cannot delete a browser tool that has active sessions. Stop all sessions before attempting to delete the tool.
 
+------
+#### [  AWS CLI ]
+
 1. To delete a Browser tool using the AWS CLI, use the `delete-browser` command:
 
    ```bash
@@ -261,6 +309,9 @@ You cannot delete a browser tool that has active sessions. Stop all sessions bef
      --region <Region> \
      --browser-id "<your-browser-id>"
    ```
+
+------
+#### [ Boto3 ]
 
 1. To delete a Browser tool using the AWS SDK for Python (Boto3), use the `delete_browser` method:
 
@@ -274,6 +325,9 @@ You cannot delete a browser tool that has active sessions. Stop all sessions bef
        )
    ```
 
+------
+#### [ API ]
+
 1. To delete a browser tool using the API, use the following call:
 
    ```bash
@@ -285,3 +339,5 @@ You cannot delete a browser tool that has active sessions. Stop all sessions bef
      --service bedrock-agentcore-control \
      --region <Region>
    ```
+
+------

@@ -10,6 +10,9 @@ You cannot delete a bundle that is referenced by an active A/B test. Stop the A/
 <a name="delete-bundle-examples"></a>
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 If you added the bundle with `agentcore add config-bundle`, remove it from the project and deploy. The deployment deletes the bundle and all of its versions:  
 
 ```bash
@@ -21,6 +24,9 @@ To delete a configuration bundle that your project does not manage, such as one 
 ```bash
 agentcore eval config-bundle delete --id <configuration-bundle-id>
 ```
+
+------
+#### [  AWS SDK (boto3) ]
 
 ```python
 import boto3
@@ -34,6 +40,8 @@ response = client.delete_configuration_bundle(
 print(f"Bundle ID: {response['bundleId']}")
 print(f"Status: {response['status']}")  # DELETING
 ```
+
+------
 
 ## Request parameters
 <a name="delete-bundle-params"></a>

@@ -23,6 +23,9 @@ The following example demonstrates the complete dataset lifecycle: create a data
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    Create a file named `my_eval_dataset.jsonl`, a JSON Lines (JSONL) file. Save the following examples to it, one JSON object per line:
@@ -83,6 +86,9 @@ The following example demonstrates the complete dataset lifecycle: create a data
    ```
 
    The `create` and `publish` commands return while the dataset is still `CREATING` or `UPDATING`. The `update` command waits for each batch of changes to finish before it returns.
+
+------
+#### [ AgentCore SDK ]
 
 1. 
 
@@ -153,5 +159,7 @@ The following example demonstrates the complete dataset lifecycle: create a data
    # 6. Cleanup
    client.delete_dataset_and_wait(datasetId=dataset_id)
    ```
+
+------
 
 After you publish a version, choose whether AgentCore or your code invokes the agent. See [Choose how to run a dataset evaluation](dataset-evaluations.md#dataset-evaluations-choose).

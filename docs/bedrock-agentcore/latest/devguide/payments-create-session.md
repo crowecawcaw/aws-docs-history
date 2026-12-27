@@ -9,6 +9,9 @@ You can automate the steps on this page with the AgentCore payments skill in the
 
 **Example**  
 
+------
+#### [ AgentCore SDK ]
+
 ```python
 from bedrock_agentcore.payments import PaymentManager
 
@@ -25,6 +28,9 @@ session = manager.create_payment_session(
 )
 ```
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore create-payment-session \
     --payment-manager-arn "arn:aws:bedrock-agentcore:us-west-2:123456789012:payment-manager/my-manager" \
@@ -34,6 +40,9 @@ aws bedrock-agentcore create-payment-session \
     --client-token "$(uuidgen)" \
     --region us-west-2
 ```
+
+------
+#### [  AWS SDK ]
 
 ```python
 import boto3
@@ -52,10 +61,15 @@ session = dp_client.create_payment_session(
 )
 ```
 
+------
+
 ## Get a payment session
 <a name="payments-create-session-get"></a>
 
 **Example**  
+
+------
+#### [ AgentCore SDK ]
 
 ```python
 session = manager.get_payment_session(
@@ -67,12 +81,18 @@ available = session["availableLimits"]["availableSpendAmount"]
 print(f"Remaining: {available['value']} of {limit['value']} {limit['currency']}")
 ```
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore get-payment-session \
     --payment-manager-arn "arn:aws:bedrock-agentcore:us-west-2:123456789012:payment-manager/my-manager" \
     --payment-session-id "payment-session-abc123" \
     --region us-west-2
 ```
+
+------
+#### [  AWS SDK ]
 
 ```python
 from decimal import Decimal
@@ -88,12 +108,17 @@ spent = Decimal(limit["value"]) - Decimal(available["value"])
 print(f"Spent: {spent} / {limit['value']} {limit['currency']}")
 ```
 
+------
+
 ## Delete a payment session
 <a name="payments-create-session-delete"></a>
 
 A payment session ends when it expires. To end it earlier, delete it. After you delete a payment session, your agent can’t make payments in it.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 ```bash
 aws bedrock-agentcore delete-payment-session \
@@ -103,6 +128,9 @@ aws bedrock-agentcore delete-payment-session \
     --region us-west-2
 ```
 
+------
+#### [  AWS SDK ]
+
 ```python
 dp_client.delete_payment_session(
     userId="test-user-123",
@@ -110,5 +138,7 @@ dp_client.delete_payment_session(
     paymentSessionId=SESSION_ID
 )
 ```
+
+------
 
 For the complete request and response schema, see [DeletePaymentSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_DeletePaymentSession.html) in the API Reference.

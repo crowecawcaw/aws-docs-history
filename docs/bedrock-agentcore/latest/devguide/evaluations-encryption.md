@@ -112,6 +112,9 @@ To encrypt a custom evaluator, specify the `kmsKeyArn` parameter when calling [C
 
 **Example**  
 
+------
+#### [ CLI ]
+
 ```bash
 aws bedrock-agentcore-control create-evaluator \
   --evaluator-name "MyEncryptedEvaluator" \
@@ -134,6 +137,9 @@ aws bedrock-agentcore-control create-evaluator \
     }
   }'
 ```
+
+------
+#### [ Python (Boto3) ]
 
 ```python
 import boto3
@@ -164,6 +170,8 @@ response = client.create_evaluator(
 
 print(f"Evaluator ID: {response['evaluatorId']}")
 ```
+
+------
 
 ### Changing encryption configuration on an existing evaluator
 <a name="evaluations-encryption-changing"></a>

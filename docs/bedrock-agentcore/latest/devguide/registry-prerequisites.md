@@ -42,6 +42,9 @@ For administrators who manage the full lifecycle of registries, records, and app
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```json
 {
 "Version": "2012-10-17",		 	 	 
@@ -145,6 +148,9 @@ For administrators who manage the full lifecycle of registries, records, and app
     ]
 }
 ```
+
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
 
 ```json
 {
@@ -250,6 +256,8 @@ For administrators who manage the full lifecycle of registries, records, and app
 }
 ```
 
+------
+
 To set, replace, or remove a registry’s record visibility configuration, an administrator also needs `agent-registry:PutRecordVisibilityConfiguration`. It’s a permission-only action, available only in the `agent-registry` namespace. AWS Agent Registry checks this permission on each `CreateRegistry` or `UpdateRegistry` request that includes `recordVisibilityConfiguration`. On `CreateRegistry`, it checks the action on `registry/*`. On `UpdateRegistry`, it checks the action on the registry. The following policy grants the permission:
 
 ```json
@@ -281,6 +289,9 @@ For guidance on delegating this permission, see [Delegate configuration manageme
 For curators who review and approve/reject records but don’t perform administrative operations:
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```json
 {
@@ -346,6 +357,9 @@ For curators who review and approve/reject records but don’t perform administr
 }
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```json
 {
 "Version": "2012-10-17",		 	 	 
@@ -410,6 +424,8 @@ For curators who review and approve/reject records but don’t perform administr
 }
 ```
 
+------
+
 ### Publisher permissions
 <a name="registry-prereq-publisher-permissions"></a>
 
@@ -422,6 +438,9 @@ The `AllowWorkloadIdentityForSynchronization` and `AllowGetResourceOauth2TokenFo
 Scope the `AllowGetResourceOauth2TokenForOauthBasedSynchronization` statement to the specific OAuth credential provider ARN whose access token this identity needs. Avoid wildcards in the provider segment of the ARN — patterns such as `token-vault/ ` or `token-vault/default/oauth2credentialprovider/` grant access to every OAuth credential provider in the account, which can enable cross-team credential access. Follow the principle of least privilege by naming the specific provider in the `Resource` field, for example `arn:aws:bedrock-agentcore:<region>:<account>:token-vault/default/oauth2credentialprovider/<oauthProviderName>`.
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```json
 {
@@ -527,6 +546,9 @@ Scope the `AllowGetResourceOauth2TokenForOauthBasedSynchronization` statement to
 }
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```json
 {
 "Version": "2012-10-17",		 	 	 
@@ -631,6 +653,8 @@ Scope the `AllowGetResourceOauth2TokenForOauthBasedSynchronization` statement to
 }
 ```
 
+------
+
 To upload skill packages, or to synchronize skills from Amazon S3 or GitHub, publishers also need the permissions in [Permissions for skill packages and skill synchronization](registry-iam-permissions.md#registry-iam-skills).
 
 ### Consumer permissions
@@ -639,6 +663,9 @@ To upload skill packages, or to synchronize skills from Amazon S3 or GitHub, pub
 For consumers who search for and use approved resources:
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```json
 {
@@ -685,6 +712,9 @@ For consumers who search for and use approved resources:
 }
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```json
 {
 "Version": "2012-10-17",		 	 	 
@@ -727,6 +757,8 @@ For consumers who search for and use approved resources:
     ]
 }
 ```
+
+------
 
 With these permissions, a consumer can call the discovery APIs. If the registry has a record visibility configuration, the configuration then decides which approved records the consumer receives. On a registry encrypted with a customer managed key, IAM consumers can also need `kms:Decrypt` on the key. For more information, see [Entitlement-based discovery in AWS Agent Registry](registry-record-visibility.md) and [KMS permissions used by each API operation](registry-data-encryption.md#registry-encryption-per-api).
 

@@ -6,6 +6,9 @@ To list all available resource templates that an AgentCore gateway provides, mak
 
 **Example**  
 
+------
+#### [ 2025-11-25 and earlier ]
+
 ```http
 POST /mcp HTTP/1.1
 Host: ${GatewayEndpoint}
@@ -16,6 +19,9 @@ MCP-Protocol-Version: ${McpProtocolVersion}
 
 ${RequestBody}
 ```
+
+------
+#### [ 2026-07-28 ]
 On version `2026-07-28`, each request carries the `MCP-Protocol-Version` header, the `Mcp-Method` request-metadata header, and the `_meta` version fields in the body.  
 
 ```http
@@ -29,6 +35,8 @@ Mcp-Method: resources/templates/list
 
 ${RequestBody}
 ```
+
+------
 
 **Note**  
 The gateway accepts only the MCP protocol versions listed in the `supportedVersions` field of its `protocolConfiguration.mcp` configuration. To use version `2026-07-28`, make sure that your gateway’s `supportedVersions` includes it. You can change the supported versions with the [UpdateGateway](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_UpdateGateway.html) API.
@@ -53,6 +61,9 @@ Resource templates use RFC 6570 URI templates to describe parameterized resource
 To see examples of listing available resource templates in the gateway, select one of the following methods:
 
 **Example**  
+
+------
+#### [ Python requests package (2025-11-25 and earlier) ]
 Set the `MCP-Protocol-Version` header to a version that your gateway supports.  
 
 ```python
@@ -81,6 +92,9 @@ access_token = "${AccessToken}" # Replace with your actual access token
 templates = list_resource_templates(gateway_url, access_token)
 print(json.dumps(templates, indent=2))
 ```
+
+------
+#### [ Python requests package (2026-07-28) ]
 On version `2026-07-28`, add the `MCP-Protocol-Version` and `Mcp-Method` headers, and include the `_meta` version fields in the request body. Your gateway’s `supportedVersions` must include `2026-07-28`.  
 
 ```python
@@ -117,6 +131,9 @@ access_token = "${AccessToken}" # Replace with your actual access token
 templates = list_resource_templates(gateway_url, access_token)
 print(json.dumps(templates, indent=2))
 ```
+
+------
+#### [ MCP Client ]
 
 ```python
 import asyncio
@@ -184,6 +201,9 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
+------
+#### [ Strands MCP Client ]
+
 ```python
 # NOTE: Strands SDK resource template support may vary. Use the MCP Client
 # approach above for the most reliable resources/templates/list implementation.
@@ -202,6 +222,9 @@ def run_agent(mcp_url: str, access_token: str):
 
 run_agent(<MCP URL>, <Access token>)
 ```
+
+------
+#### [ LangGraph MCP Client ]
 
 ```python
 # NOTE: LangGraph MCP adapter resource template support may vary. Use the MCP
@@ -224,3 +247,5 @@ async def list_resource_templates(url, token):
 
 asyncio.run(list_resource_templates("https://${GatewayEndpoint}/mcp", "${AccessToken}"))
 ```
+
+------

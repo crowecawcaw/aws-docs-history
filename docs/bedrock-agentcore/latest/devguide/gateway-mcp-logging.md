@@ -43,6 +43,9 @@ Log messages are informational and do not require a response from the client. Th
 <a name="gateway-mcp-logging-examples"></a>
 
 **Example**  
+
+------
+#### [ curl (2025-11-25 and earlier) ]
 Call a tool and receive log messages in the SSE stream. Set the `MCP-Protocol-Version` header to a version that your gateway supports.  
 
 ```bash
@@ -83,6 +86,9 @@ data: {"jsonrpc":"2.0","method":"notifications/message","params":{"level":"info"
 event: message
 data: {"jsonrpc":"2.0","id":"tool-call-1","result":{"content":[{"type":"text","text":"Successfully deployed my-api to staging environment."}]}}
 ```
+
+------
+#### [ curl (2026-07-28) ]
 On version `2026-07-28`, the client opts into log messages for each request by setting `io.modelcontextprotocol/logLevel` in `_meta` (the `logging/setLevel` operation is retired in this version). The server sends `notifications/message` only at or above the requested level. Also include the `Mcp-Method` and `Mcp-Name` request-metadata headers and the `_meta` version fields. The `MCP-Protocol-Version` header must match `_meta.io.modelcontextprotocol/protocolVersion`. Your gateway’s `supportedVersions` must include `2026-07-28`.  
 
 ```bash
@@ -134,6 +140,9 @@ data: {"jsonrpc":"2.0","method":"notifications/message","params":{"level":"info"
 event: message
 data: {"jsonrpc":"2.0","id":"tool-call-1","result":{"content":[{"type":"text","text":"Successfully deployed my-api to staging environment."}]}}
 ```
+
+------
+#### [ Python requests package (2025-11-25 and earlier) ]
 Set the `MCP-Protocol-Version` header to a version that your gateway supports.  
 
 ```python
@@ -171,6 +180,9 @@ for event in client.events():
         print(f"Tool result: {data['result']}")
         break
 ```
+
+------
+#### [ Python requests package (2026-07-28) ]
 On version `2026-07-28`, opt into log messages by setting `io.modelcontextprotocol/logLevel` in `_meta` (the `logging/setLevel` operation is retired in this version). Also add the `MCP-Protocol-Version`, `Mcp-Method`, and `Mcp-Name` headers and the `_meta` version fields. Your gateway’s `supportedVersions` must include `2026-07-28`.  
 
 ```python
@@ -217,6 +229,9 @@ for event in client.events():
         break
 ```
 
+------
+#### [ MCP Client ]
+
 ```python
 from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
@@ -252,6 +267,9 @@ asyncio.run(use_logging(
 ))
 ```
 
+------
+#### [ Strands MCP Client ]
+
 ```python
 from mcp.client.streamable_http import streamablehttp_client
 from strands import Agent
@@ -272,3 +290,5 @@ with mcp_client:
     response = agent("Deploy my-api to staging")
     print(response)
 ```
+
+------

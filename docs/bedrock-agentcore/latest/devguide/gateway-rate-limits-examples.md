@@ -11,6 +11,9 @@ The following example creates a rate limit that controls requests per second on 
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. Run the following command:
 
    ```bash
@@ -39,6 +42,9 @@ The following example creates a rate limit that controls requests per second on 
            }
        ]'
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -76,12 +82,17 @@ The following example creates a rate limit that controls requests per second on 
    print(f"Rate Limit ID: {response['rateLimitId']}")
    ```
 
+------
+
 ## Create a per-caller requests-per-minute limit
 <a name="gateway-rate-limits-examples-per-caller-rpm"></a>
 
 The following example creates a rate limit based on the caller’s JWT `sub` claim. Premium users get 300 RPM, and all other users get 60 RPM.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. Run the following command:
 
@@ -120,6 +131,9 @@ The following example creates a rate limit based on the caller’s JWT `sub` cla
            }
        ]'
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -166,12 +180,17 @@ The following example creates a rate limit based on the caller’s JWT `sub` cla
    print(f"Rate Limit ID: {response['rateLimitId']}")
    ```
 
+------
+
 ## Create a multi-dimension limit with tokens
 <a name="gateway-rate-limits-examples-multi-dim-tokens"></a>
 
 The following example creates a rate limit with three dimension keys that limits both requests and tokens per minute. Each caller gets their own budget scoped to a specific target and model.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. Run the following command:
 
@@ -213,6 +232,9 @@ The following example creates a rate limit with three dimension keys that limits
            }
        ]'
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -262,12 +284,17 @@ The following example creates a rate limit with three dimension keys that limits
    print(f"Rate Limit ID: {response['rateLimitId']}")
    ```
 
+------
+
 ## Create a connection rate limit
 <a name="gateway-rate-limits-examples-connection"></a>
 
 The following example creates a connection rate limit per model. This limits the requests started each second plus the requests still in flight for each model, which is useful for protecting targets that have limited concurrency capacity.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. Run the following command:
 
@@ -297,6 +324,9 @@ The following example creates a connection rate limit per model. This limits the
            }
        ]'
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -334,12 +364,17 @@ The following example creates a connection rate limit per model. This limits the
    print(f"Rate Limit ID: {response['rateLimitId']}")
    ```
 
+------
+
 ## Block a caller with rate zero
 <a name="gateway-rate-limits-examples-block-caller"></a>
 
 The following example blocks a specific caller by setting their rate to 0. This denies all requests from the blocked caller once the change propagates (up to 30 seconds).
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. Run the following command:
 
@@ -369,6 +404,9 @@ The following example blocks a specific caller by setting their rate to 0. This 
            }
        ]'
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -406,12 +444,17 @@ The following example blocks a specific caller by setting their rate to 0. This 
    print(f"Rate Limit ID: {response['rateLimitId']}")
    ```
 
+------
+
 ## Rate limit by a request header with an identity co-dimension
 <a name="gateway-rate-limits-examples-custom-context"></a>
 
 The following example rate limits by a caller-supplied `X-Customer-Id` request header, scoped to the authenticated caller. Because a header value is caller-supplied, the rate limit also includes the `$.context.jwt.sub` identity co-dimension (required for custom request header and body dimensions — see [Custom request header and body dimensions](gateway-rate-limits-dimensions.md#gateway-rate-limits-dimensions-custom-context)). Requests carrying `X-Customer-Id: premium` get 100 RPS per caller; all other header values each get their own 10 RPS bucket per caller.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. Run the following command:
 
@@ -441,6 +484,9 @@ The following example rate limits by a caller-supplied `X-Customer-Id` request h
            }
        ]'
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -478,12 +524,17 @@ The following example rate limits by a caller-supplied `X-Customer-Id` request h
    print(f"Rate Limit ID: {response['rateLimitId']}")
    ```
 
+------
+
 ## Get a rate limit
 <a name="gateway-rate-limits-examples-get"></a>
 
 The following example retrieves the details of a specific rate limit.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. Run the following command:
 
@@ -492,6 +543,9 @@ The following example retrieves the details of a specific rate limit.
        --gateway-identifier my-gateway-abc1234567 \
        --rate-limit-id rl-abc123def456
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -510,6 +564,8 @@ The following example retrieves the details of a specific rate limit.
    print(f"Entries: {len(response['entries'])}")
    ```
 
+------
+
 ## Update a rate limit
 <a name="gateway-rate-limits-examples-update"></a>
 
@@ -519,6 +575,9 @@ The following example updates the entries of an existing rate limit to increase 
 The `dimensionKeys` field is immutable after creation. To change dimension keys, delete the rate limit and create a new one.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. Run the following command:
 
@@ -548,6 +607,9 @@ The `dimensionKeys` field is immutable after creation. To change dimension keys,
            }
        ]'
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -585,6 +647,8 @@ The `dimensionKeys` field is immutable after creation. To change dimension keys,
    print(f"Status: {response['status']}")
    ```
 
+------
+
 ## List rate limits
 <a name="gateway-rate-limits-examples-list"></a>
 
@@ -592,12 +656,18 @@ The following example lists all rate limits for a gateway.
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. Run the following command:
 
    ```bash
    aws bedrock-agentcore-control list-gateway-rate-limits \
        --gateway-identifier my-gateway-abc1234567
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -617,6 +687,8 @@ The following example lists all rate limits for a gateway.
            )
    ```
 
+------
+
 **Note**  
 Results might be paginated. Use the `nextToken` value from the response to retrieve additional pages, or use the Boto3 paginator as shown above.
 
@@ -627,6 +699,9 @@ The following example deletes a rate limit from a gateway.
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. Run the following command:
 
    ```bash
@@ -634,6 +709,9 @@ The following example deletes a rate limit from a gateway.
        --gateway-identifier my-gateway-abc1234567 \
        --rate-limit-id rl-abc123def456
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -650,6 +728,8 @@ The following example deletes a rate limit from a gateway.
    print(f"Status: {response['status']}")
    ```
 
+------
+
 ## Batch put rate limits
 <a name="gateway-rate-limits-examples-batch-put"></a>
 
@@ -659,6 +739,9 @@ The following example creates or updates multiple rate limits in a single call. 
 Batch put is idempotent. You can safely retry failed calls without creating duplicate rate limits.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. Run the following command:
 
@@ -688,6 +771,9 @@ Batch put is idempotent. You can safely retry failed calls without creating dupl
            }
        ]'
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -729,3 +815,5 @@ Batch put is idempotent. You can safely retry failed calls without creating dupl
    for result in response["rateLimits"]:
        print(f"ID: {result['rateLimitId']}, Status: {result['status']}")
    ```
+
+------

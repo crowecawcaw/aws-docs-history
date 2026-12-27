@@ -178,6 +178,9 @@ After the metric filter is in place, create an alarm that triggers when the thro
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. Run the following command:
 
    ```bash
@@ -193,6 +196,9 @@ After the metric filter is in place, create an alarm that triggers when the thro
        --alarm-description "Alert when rate limit throttles exceed 100 in 5 minutes" \
        --alarm-actions "arn:aws:sns:us-west-2:123456789012:my-alarm-topic"
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -216,6 +222,8 @@ After the metric filter is in place, create an alarm that triggers when the thro
    
    print("Alarm created successfully")
    ```
+
+------
 
 ### Step 4: Build a dashboard
 <a name="_step_4_build_a_dashboard"></a>

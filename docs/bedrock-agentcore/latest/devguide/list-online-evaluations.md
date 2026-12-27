@@ -6,30 +6,15 @@ The `ListOnlineEvaluationConfigs` API retrieves a paginated list of all online e
 
 The response includes an array of evaluation configuration summaries containing the configuration ARN, ID, name, description, lifecycle status (`ACTIVE`, `CREATING`, `CREATE_FAILED`, `UPDATING`, `UPDATE_FAILED`, `DELETING`, or `ERROR`), execution status (`ENABLED` or `DISABLED`), creation and update timestamps, and any failure reasons.
 
-## Code samples for AgentCore SDK and AWS SDK
+## Code samples for the AWS SDK and AWS CLI
 <a name="list-online-evaluations-code-samples"></a>
 
 The following code samples demonstrate how to list online evaluation configurations using different development approaches. Choose the method that best fits your development environment and preferences.
 
 **Example**  
 
-1. 
-
-   ```python
-   from bedrock_agentcore_starter_toolkit import Evaluation
-   
-   # Initialize the evaluation client
-   eval_client = Evaluation()
-   
-   # List all online evaluation configurations, optionally filtered by agent.
-   configs= eval_client.list_online_configs()
-   agent_config_list = configs.get('onlineEvaluationConfigs', [])
-   print(f"Found {len(agent_config_list)} configuration(s) for this agent")
-   for cfg in agent_config_list:
-       print(f"  • {cfg['onlineEvaluationConfigName']}")
-       print(f"    ID: {cfg['onlineEvaluationConfigId']}")
-       print(f"    Status: {cfg['status']}")
-   ```
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -41,12 +26,17 @@ The following code samples demonstrate how to list online evaluation configurati
    list_configs_response = client.list_online_evaluation_configs(maxResults=20)
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
    aws bedrock-agentcore-control list-online-evaluation-configs \
        --max-results 20
    ```
+
+------
 
 ## Console
 <a name="list-online-evaluations-console"></a>

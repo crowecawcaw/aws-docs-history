@@ -11,6 +11,9 @@ The following examples show how to publish a version with the AgentCore CLI, Age
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
@@ -18,6 +21,9 @@ The following examples show how to publish a version with the AgentCore CLI, Age
    ```
 
    The command returns the new `datasetVersion` while the dataset is still `UPDATING`. Run `agentcore eval dataset get --id <DATASET_ID> --version <VERSION>` until the status is `ACTIVE` before you download the version.
+
+------
+#### [ AgentCore SDK ]
 
 1. 
 
@@ -30,6 +36,9 @@ The following examples show how to publish a version with the AgentCore CLI, Age
    print(f"Published, draftStatus: {ds.get('draftStatus')}")
    ```
 
+------
+#### [  AWS SDK ]
+
 1. 
 
    ```python
@@ -40,12 +49,17 @@ The following examples show how to publish a version with the AgentCore CLI, Age
    client.create_dataset_version(datasetId='my-dataset-id')
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
    aws bedrock-agentcore-control create-dataset-version \
        --dataset-id my-dataset-id
    ```
+
+------
 
 ## ListDatasetVersions
 <a name="datasets-list-versions"></a>
@@ -77,6 +91,9 @@ The following AgentCore SDK, AWS SDK, and AWS CLI examples show how to list vers
 
 **Example**  
 
+------
+#### [ AgentCore SDK ]
+
 1. 
 
    ```python
@@ -94,6 +111,9 @@ The following AgentCore SDK, AWS SDK, and AWS CLI examples show how to list vers
        filter={"exampleCountByField": [{"anyOf": ["TURNS"], "min": 1}]},
    )
    ```
+
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -113,6 +133,9 @@ The following AgentCore SDK, AWS SDK, and AWS CLI examples show how to list vers
    )
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -124,3 +147,5 @@ The following AgentCore SDK, AWS SDK, and AWS CLI examples show how to list vers
        --dataset-id my-dataset-id \
        --filter '{"exampleCountByField": [{"anyOf": ["TURNS"], "min": 1}]}'
    ```
+
+------

@@ -141,6 +141,9 @@ The search tools on the registry’s MCP endpoint apply the same visibility rule
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 1. Open the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#).
 
 1. In the navigation pane, choose **Record directory**.
@@ -153,6 +156,9 @@ The search tools on the registry’s MCP endpoint apply the same visibility rule
 
 1. Choose a record from the results to view its full descriptor content.
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 1. Open the AWS Agent Registry page in the [Bedrock-AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#).
 
 1. In the navigation pane, choose **Registry**, and then choose the registry name.
@@ -160,6 +166,8 @@ The search tools on the registry’s MCP endpoint apply the same visibility rule
 1. Choose the **Search records** tab.
 
 1. Enter your search query and view results.
+
+------
 
 **Note**  
 Console search is available only for registries that use IAM-based inbound authorization. For JWT-authorized registries, use the search API directly with an HTTP client (such as `curl`) and a valid JWT bearer token, or use the MCP endpoint for the registry via an MCP client.
@@ -169,6 +177,9 @@ Console search is available only for registries that use IAM-based inbound autho
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```bash
 aws agent-registry search-discoverable-registry-records \
   --search-query "weather" \
@@ -177,6 +188,9 @@ aws agent-registry search-discoverable-registry-records \
   --region us-east-1
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 aws bedrock-agentcore search-registry-records \
   --search-query "weather" \
@@ -184,12 +198,17 @@ aws bedrock-agentcore search-registry-records \
   --region us-east-1
 ```
 
+------
+
 In the `agent-registry` namespace, the AWS CLI pages through the results for you and returns every result, up to the result limit for the search type. To get only the first page, add `--no-paginate`. To set the number of records in each page, add `--page-size`, and to cap the total number of records, add `--max-items`. For more information, see [Using the AWS CLI pagination options](https://docs.aws.amazon.com/cli/latest/userguide/cli-usage-pagination.html) in the * AWS Command Line Interface User Guide*.
 
 ## AWS SDK (Registry with IAM based Inbound Authorization)
 <a name="registry-search-sdk-iam"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```python
 import boto3
@@ -207,6 +226,9 @@ for record in response['registryRecords']:
     print(f"{record.get('displayName', record['name'])} ({record['name']}) - {record['recordType']} - {record['status']}")
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```python
 import boto3
 
@@ -220,6 +242,8 @@ response = client.search_registry_records(
 for record in response['registryRecords']:
     print(f"{record['name']} - {record['descriptorType']} - {record['status']}")
 ```
+
+------
 
 ## HTTP client (Registry with OAuth based Inbound Authorization)
 <a name="registry-search-http-oauth"></a>
@@ -240,6 +264,9 @@ Then search with the bearer token:
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```bash
 curl -X POST "https://agent-registry.<region>.api.aws/discoverable-records-search" \
   -H "Content-Type: application/json" \
@@ -247,12 +274,17 @@ curl -X POST "https://agent-registry.<region>.api.aws/discoverable-records-searc
   -d '{"registryIds": ["<registryARN>"], "searchQuery": "weather", "searchType": "KEYWORD", "maxResults": 10}'
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 curl -X POST "https://bedrock-agentcore.<region>.amazonaws.com/registry-records/search" \
   -H "Content-Type: application/json" \
   -H "Authorization: Bearer <accessToken>" \
   -d '{"registryIds": ["<registryARN>"], "searchQuery": "weather", "maxResults": 10}'
 ```
+
+------
 
 ## Eventual consistency in AWS Agent Registry search
 <a name="registry-search-eventual-consistency"></a>

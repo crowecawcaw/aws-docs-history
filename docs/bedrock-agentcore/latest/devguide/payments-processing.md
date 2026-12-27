@@ -153,6 +153,9 @@ AgentCore payments connects to an external wallet provider for wallet operations
 
 **Example**  
 
+------
+#### [ Coinbase CDP ]
+
 1. Log in to the [Coinbase Developer Platform](https://docs.cdp.coinbase.com/api-reference/v2/authentication#1-create-client-api-key) and create or log in to your account. Select a project.
 
 1. Navigate to your **API Keys dashboard**, choose **Create secret API Key**, and note the API Key ID and API Key Secret. Go back to your project.
@@ -169,6 +172,9 @@ You will use these values in the next step:
 |  `API Key Secret`  | Private secret for signing API requests | 
 |  `Wallet Secret`  | Secret for cryptographic wallet operations (deriving addresses, signing transactions) | 
 
+------
+#### [ Privy ]
+
 1. Create a **dedicated** Privy app at [dashboard.privy.io](https://dashboard.privy.io/). Do not reuse apps that serve other purposes.
 
 1. Copy the **App ID** and **App Secret** from your app settings.
@@ -184,6 +190,8 @@ You will use these four values in the next step:
 |  `Authorization ID`  | Public key identifier from the P-256 key pair | 
 |  `Authorization Private Key`  | Private key from the P-256 key pair | 
 
+------
+
 For full details including security best practices and credential rotation, see [Set up your wallet provider](payments-wallet-setup.md).
 
 ### Step 2: Store credentials in AgentCore Identity (manual flow)
@@ -192,6 +200,9 @@ For full details including security best practices and credential rotation, see 
 Store your payment service provider credentials as a PaymentCredentialProvider. This keeps secrets in AWS Secrets Manager rather than in your application code. If you are using Coinbase **Quick create**, skip this step. AgentCore payments creates and stores the credential provider for you in Step 3.
 
 **Example**  
+
+------
+#### [ Coinbase CDP ]
 
 ```python
 import boto3
@@ -212,6 +223,9 @@ credential_provider = client.create_payment_credential_provider(
 CREDENTIAL_PROVIDER_ARN = credential_provider["credentialProviderArn"]
 print(f"Credential provider created: {CREDENTIAL_PROVIDER_ARN}")
 ```
+
+------
+#### [ Privy ]
 
 ```python
 import boto3
@@ -234,6 +248,8 @@ CREDENTIAL_PROVIDER_ARN = credential_provider["credentialProviderArn"]
 print(f"Credential provider created: {CREDENTIAL_PROVIDER_ARN}")
 ```
 
+------
+
 For the complete request and response schema, see [CreatePaymentCredentialProvider](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_CreatePaymentCredentialProvider.html) in the API Reference.
 
 #### CLI alternative: Store credentials
@@ -250,6 +266,9 @@ First, create the **Payment Manager** (common to all providers):
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon Bedrock AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/).
 
 1. In the navigation pane, under **Connections**, choose **Payments**.
@@ -264,6 +283,9 @@ First, create the **Payment Manager** (common to all providers):
 
 1. Choose **Create**. You add the connector in the provider section that follows.
 For the full console walkthrough including JWT authorization and custom claims, see [Create a Payment Manager](payments-getting-started.md#payments-create-manager).
+
+------
+#### [ AgentCore CLI ]
 If you don’t have an AgentCore CLI project, install the CLI and create a project with a Runtime for Step 6. The Runtime must allow the two payment headers that Step 6 sends. For details, see [Pass custom headers to Amazon Bedrock AgentCore Runtime](runtime-header-allowlist.md):  
 
 ```bash
@@ -293,6 +315,9 @@ agentcore add payment-manager \
 ```
 Add the connector in the provider section below, then run `agentcore deploy`. After the deployment, run `agentcore status --json`. Use the payment-manager `arn` as `PAYMENT_MANAGER_ARN` and the `id` of the payment-connector under its `children` as `PAYMENT_CONNECTOR_ID` in Steps 4 and 5.
 
+------
+#### [ AgentCore SDK ]
+
 ```python
 from bedrock_agentcore.payments.client import PaymentClient
 
@@ -309,6 +334,9 @@ PAYMENT_MANAGER_ARN = manager["paymentManagerArn"]
 ```
 Use `PAYMENT_MANAGER_ID` with `payment_client` to create the connector in the provider section below.
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore-control create-payment-manager \
   --name "MyPaymentManager" \
@@ -317,6 +345,9 @@ aws bedrock-agentcore-control create-payment-manager \
   --region us-west-2
 ```
 Wait for the manager to reach `READY`, then create the connector in the provider section below.
+
+------
+#### [  AWS SDK ]
 
 ```python
 import time
@@ -333,6 +364,8 @@ while client.get_payment_manager(paymentManagerId=PAYMENT_MANAGER_ID)["status"] 
     time.sleep(5)
 ```
 
+------
+
 Then create a **Payment Connector** for your provider. Choose the **Coinbase** section (Quick create or Manual) or the **Stripe (Privy)** section.
 
 #### Coinbase — Quick create (recommended)
@@ -342,6 +375,9 @@ With Quick create, you do not obtain or store Coinbase credentials. In the conso
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. In the **Payment connector** section, choose **Add outbound auth** > **Create payment auth**, and for **Payment provider** choose **Coinbase**.
 
 1. Choose **Quick create configurations - recommended**, then choose **Create payment auth**.
@@ -349,6 +385,9 @@ With Quick create, you do not obtain or store Coinbase credentials. In the conso
 1. A Coinbase window opens — sign in or sign up and authorize (link) your Coinbase CDP account.
 
 1. AgentCore payments provisions the Coinbase CDP API key and Wallet secret and stores them for you. The connector moves from `PENDING_AUTHENTICATION` to `READY`.
+
+------
+#### [ AgentCore CLI ]
 
 ```bash
 agentcore add payment-connector \
@@ -359,6 +398,9 @@ agentcore add payment-connector \
 agentcore deploy
 ```
  `agentcore deploy` prints `Authorize payment connector "<name>": <url>`. Open the URL in a browser and authorize through Coinbase. The service then provisions the credentials and the connector reaches `READY`.
+
+------
+#### [ AgentCore SDK ]
 
 ```python
 connector = payment_client.create_payment_connector(
@@ -372,6 +414,9 @@ PAYMENT_CONNECTOR_ID = connector["paymentConnectorId"]
 # Open connector["authorizationUrl"], authorize through Coinbase,
 # then poll get_payment_connector until status == "READY".
 ```
+
+------
+#### [  AWS CLI ]
 
 ```bash
 aws bedrock-agentcore-control create-payment-connector \
@@ -391,6 +436,9 @@ aws bedrock-agentcore-control get-payment-connector \
   --region us-west-2
 ```
 
+------
+#### [  AWS SDK ]
+
 ```python
 connector = client.create_payment_connector(
     paymentManagerId=PAYMENT_MANAGER_ID,
@@ -405,12 +453,17 @@ print(connector["status"], connector.get("authorizationUrl"))
 # Open the authorizationUrl, authorize, then poll get_payment_connector until READY.
 ```
 
+------
+
 #### Coinbase — Manual
 <a name="payments-getting-started-step3-coinbase-manual"></a>
 
 Use Coinbase CDP credentials that you generated yourself (Steps 1–2). Create the credential provider, then create the connector referencing its ARN. For the **Console** or **AgentCore CLI** manual walkthrough, see [Set up your wallet provider](payments-wallet-setup.md).
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 Add the credential provider, then add the connector that uses it. Pass each secret as a `file://` path or as `-` to read it from stdin. The CLI rejects inline secret values.  
 
 ```bash
@@ -429,6 +482,9 @@ agentcore add payment-connector \
 agentcore deploy
 ```
 
+------
+#### [ AgentCore SDK ]
+
 ```python
 connector = payment_client.create_payment_connector(
     payment_manager_id=PAYMENT_MANAGER_ID,
@@ -441,6 +497,9 @@ connector = payment_client.create_payment_connector(
 PAYMENT_CONNECTOR_ID = connector["paymentConnectorId"]
 ```
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore-control create-payment-connector \
   --payment-manager-id "<PAYMENT_MANAGER_ID>" \
@@ -449,6 +508,9 @@ aws bedrock-agentcore-control create-payment-connector \
   --credential-provider-configurations '[{"coinbaseCDP":{"credentialProviderArn":"<CREDENTIAL_PROVIDER_ARN>"}}]' \
   --region us-west-2
 ```
+
+------
+#### [  AWS SDK ]
 
 ```python
 connector = client.create_payment_connector(
@@ -460,12 +522,17 @@ connector = client.create_payment_connector(
 PAYMENT_CONNECTOR_ID = connector["paymentConnectorId"]
 ```
 
+------
+
 #### Stripe (Privy) — Manual
 <a name="payments-getting-started-step3-stripe"></a>
 
 Stripe (Privy) uses the manual flow only. Create the credential provider from your Privy credentials (Steps 1–2), then create the connector referencing its ARN. For the **Console** or **AgentCore CLI** manual walkthrough, see [Set up your wallet provider](payments-wallet-setup.md).
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 Add the credential provider, then add the connector that uses it. Pass each secret as a `file://` path or as `-` to read it from stdin. The CLI rejects inline secret values.  
 
 ```bash
@@ -485,6 +552,9 @@ agentcore add payment-connector \
 agentcore deploy
 ```
 
+------
+#### [ AgentCore SDK ]
+
 ```python
 connector = payment_client.create_payment_connector(
     payment_manager_id=PAYMENT_MANAGER_ID,
@@ -497,6 +567,9 @@ connector = payment_client.create_payment_connector(
 PAYMENT_CONNECTOR_ID = connector["paymentConnectorId"]
 ```
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore-control create-payment-connector \
   --payment-manager-id "<PAYMENT_MANAGER_ID>" \
@@ -505,6 +578,9 @@ aws bedrock-agentcore-control create-payment-connector \
   --credential-provider-configurations '[{"stripePrivy":{"credentialProviderArn":"<CREDENTIAL_PROVIDER_ARN>"}}]' \
   --region us-west-2
 ```
+
+------
+#### [  AWS SDK ]
 
 ```python
 connector = client.create_payment_connector(
@@ -516,6 +592,8 @@ connector = client.create_payment_connector(
 PAYMENT_CONNECTOR_ID = connector["paymentConnectorId"]
 ```
 
+------
+
 If you do not have a service role, see [IAM roles for AgentCore payments](payments-iam-roles.md) for instructions on creating one. The console can also create a role on your behalf. For the complete request and response schemas, see [CreatePaymentManager](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_CreatePaymentManager.html) and [CreatePaymentConnector](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_CreatePaymentConnector.html) in the Amazon Bedrock AgentCore Control API Reference.
 
 ### Step 4: Create a payment instrument
@@ -524,6 +602,9 @@ If you do not have a service role, see [IAM roles for AgentCore payments](paymen
 A payment instrument is an embedded crypto wallet that your agent uses to pay merchants on behalf of a user. Each instrument is associated with a specific blockchain network.
 
 **Example**  
+
+------
+#### [ AgentCore SDK ]
 
 ```python
 from bedrock_agentcore.payments import PaymentManager
@@ -550,6 +631,9 @@ print(f"Instrument created: {INSTRUMENT_ID}")
 print(f"Fund the wallet at: {REDIRECT_URL}")
 ```
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore create-payment-instrument \
     --payment-manager-arn "$PAYMENT_MANAGER_ARN" \
@@ -566,6 +650,9 @@ aws bedrock-agentcore create-payment-instrument \
     --region us-west-2
 ```
 Save `paymentInstrument.paymentInstrumentId` and `paymentInstrument.paymentInstrumentDetails.embeddedCryptoWallet.redirectUrl` from the response.
+
+------
+#### [  AWS SDK ]
 
 ```python
 import uuid
@@ -593,6 +680,8 @@ print(f"Instrument created: {INSTRUMENT_ID}")
 print(f"Fund the wallet at: {REDIRECT_URL}")
 ```
 
+------
+
 For the complete request and response schema, see [CreatePaymentInstrument](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_CreatePaymentInstrument.html) in the API Reference.
 
 #### Fund the wallet and grant permissions
@@ -608,6 +697,9 @@ After funding, poll the instrument status until it becomes `ACTIVE`:
 
 **Example**  
 
+------
+#### [ AgentCore SDK ]
+
 ```python
 instrument = manager.get_payment_instrument(
     user_id="test-user-123",
@@ -616,12 +708,18 @@ instrument = manager.get_payment_instrument(
 print(f"Status: {instrument['status']}")
 ```
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore get-payment-instrument \
     --payment-manager-arn "$PAYMENT_MANAGER_ARN" \
     --payment-instrument-id "$INSTRUMENT_ID" \
     --region us-west-2
 ```
+
+------
+#### [  AWS SDK ]
 
 ```python
 while True:
@@ -636,6 +734,8 @@ while True:
     time.sleep(10)
 ```
 
+------
+
 For more details on funding flows by provider, see [Funding the wallet](payments-how-it-works.md#payments-how-it-works-funding-wallet).
 
 ### Step 5: Create a payment session
@@ -644,6 +744,9 @@ For more details on funding flows by provider, see [Funding the wallet](payments
 A payment session is a time-bounded context with optional spending limits. When the session expires or the budget is exhausted, the agent cannot make further payments within that session.
 
 **Example**  
+
+------
+#### [ AgentCore SDK ]
 
 ```python
 from bedrock_agentcore.payments import PaymentManager
@@ -662,6 +765,9 @@ SESSION_ID = session["paymentSessionId"]
 print(f"Session created: {SESSION_ID} (expires in 60 minutes, $5.00 limit)")
 ```
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore create-payment-session \
     --payment-manager-arn "$PAYMENT_MANAGER_ARN" \
@@ -671,6 +777,9 @@ aws bedrock-agentcore create-payment-session \
     --client-token "$(uuidgen)" \
     --region us-west-2
 ```
+
+------
+#### [  AWS SDK ]
 
 ```python
 session = dp_client.create_payment_session(
@@ -685,6 +794,8 @@ print(f"Session created: {SESSION_ID} (expires in 60 minutes, $5.00 limit)")
 ```
 For the complete request and response schema, see [CreatePaymentSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_CreatePaymentSession.html) in the API Reference.
 
+------
+
 Save the returned payment session ID. In the next step, pass this ID and the payment instrument ID from Step 4 when invoking your agent.
 
 ### Step 6: Process a payment with a Strands agent
@@ -693,6 +804,9 @@ Save the returned payment session ID. In the next step, pass this ID and the pay
 With all resources in place, create a Strands agent that handles x402 payments automatically. When the agent calls a paid endpoint and receives an HTTP 402 response, the payments plugin signs the transaction and retries the request.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 Update your Python agent with `AgentCorePaymentsPlugin` using the **AgentCore SDK** example in this step. Deploy the updated agent from your project directory:  
 
 ```bash
@@ -708,6 +822,9 @@ agentcore invoke --runtime MyRuntime \
     --header "X-Amzn-Bedrock-AgentCore-Runtime-Custom-Payment-Instrument-Id: $INSTRUMENT_ID"
 ```
 These are application-defined headers. The entrypoint in the AgentCore SDK example reads them and supplies their values to the payment plugin. The CLI’s `--session-id` option identifies a Runtime session, not a payment session.
+
+------
+#### [ AgentCore SDK ]
 Add `bedrock-agentcore[strands-agents]` to your agent’s dependencies. If you don’t deploy the Runtime with the AgentCore CLI, set `PAYMENT_MANAGER_ARN` in the Runtime’s environment to the manager ARN from Step 3, and make sure that its execution role can access that manager. The Runtime must also allow the two payment headers in its request header allowlist. This IAM example uses `test-user-123`, the payment user from the preceding steps.  
 The following Runtime entrypoint reads the payment headers and configures a Strands agent for each request. The plugin provides the HTTP request tool and handles its x402 responses.  
 
@@ -752,6 +869,9 @@ if __name__ == "__main__":
     app.run()
 ```
 For standalone Strands agents and payment-error handling, see [Strands Agents](payments-framework-integrations.md#payments-framework-strands). To handle payment proof and retries yourself, see [Process a payment](payments-process-payment.md).
+
+------
+#### [  AWS CLI ]
 Call `process-payment` directly with an x402 payload (used when you handle payment orchestration yourself):  
 
 ```bash
@@ -778,6 +898,9 @@ aws bedrock-agentcore process-payment \
     --region us-west-2
 ```
 For the complete request and response schema, see [ProcessPayment](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_ProcessPayment.html) in the API Reference.
+
+------
+#### [  AWS SDK ]
 If your application handles the merchant’s HTTP 402 response directly, call `process_payment` with its payment requirements. Replace the example requirements below with those returned by the merchant.  
 
 ```python
@@ -809,12 +932,17 @@ print(payment["paymentOutput"])
 ```
 For the complete request and response schema of the underlying API call, see [ProcessPayment](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_ProcessPayment.html) in the API Reference.
 
+------
+
 ### Verify the payment
 <a name="payments-getting-started-verify"></a>
 
 After the agent processes a payment, check the session to confirm the transaction was recorded:
 
 **Example**  
+
+------
+#### [ AgentCore SDK ]
 
 ```python
 session = manager.get_payment_session(
@@ -838,6 +966,9 @@ token_balance = balance["tokenBalance"]
 print(f"Wallet balance: {token_balance['amount']} {token_balance['token']}")
 ```
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore get-payment-session \
     --payment-manager-arn "$PAYMENT_MANAGER_ARN" \
@@ -853,6 +984,9 @@ aws bedrock-agentcore get-payment-instrument-balance \
     --token USDC \
     --region us-west-2
 ```
+
+------
+#### [  AWS SDK ]
 
 ```python
 from decimal import Decimal
@@ -880,6 +1014,8 @@ token_balance = balance["tokenBalance"]
 print(f"Wallet balance: {token_balance['amount']} {token_balance['token']}")
 ```
 
+------
+
 ## Troubleshooting
 <a name="payments-getting-started-troubleshooting"></a>
 
@@ -901,12 +1037,18 @@ Delete the resources you created during this tutorial:
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 ```bash
 agentcore remove payment-manager --name MyPaymentManager
 agentcore remove credential --name my_coinbase_credentials
 agentcore deploy
 ```
 Removing the payment manager also removes its connectors. If you used the manual flow, remove the credential you added in Step 3 (`my_coinbase_credentials` or `my_privy_credentials`). Quick create adds no credential to your project, so skip that command. The `remove` commands update the local configuration. The follow-up `deploy` tears down the payment infrastructure in your account.
+
+------
+#### [ AgentCore SDK ]
 
 ```python
 from bedrock_agentcore.payments.client import PaymentClient
@@ -919,6 +1061,9 @@ payment_client.delete_payment_manager(
 
 print("Payment Manager deleted.")
 ```
+
+------
+#### [  AWS CLI ]
 
 ```bash
 aws bedrock-agentcore delete-payment-instrument \
@@ -941,6 +1086,9 @@ aws bedrock-agentcore-control delete-payment-credential-provider \
     --name "my-coinbase-credentials" \
     --region us-west-2
 ```
+
+------
+#### [  AWS SDK ]
 
 ```python
 # Delete payment instrument
@@ -966,6 +1114,8 @@ client.delete_payment_credential_provider(name="my-coinbase-credentials")
 
 print("All payment resources deleted.")
 ```
+
+------
 
 ## What you’ve built
 <a name="payments-getting-started-what-youve-built"></a>

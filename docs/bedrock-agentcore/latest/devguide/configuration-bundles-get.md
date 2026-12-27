@@ -17,6 +17,9 @@ Retrieve a configuration bundle to inspect its metadata or read the full configu
 <a name="get-bundle-examples"></a>
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 Get the latest version on the `mainline` branch:  
 
 ```bash
@@ -37,6 +40,9 @@ agentcore eval config-bundle get \
   --version <version-id>
 ```
 Without `--version`, the command returns the latest version on the branch named by `--branch-name`, which defaults to `mainline`. With `--version`, it returns that exact version and ignores the branch.
+
+------
+#### [  AWS SDK (boto3) ]
 Get bundle metadata and latest version content:  
 
 ```python
@@ -66,6 +72,8 @@ print(f"Version created at: {response['versionCreatedAt']}")
 print(f"Commit message: {response.get('lineageMetadata', {}).get('commitMessage', '')}")
 print(f"Components: {response['components']}")
 ```
+
+------
 
 ## Request parameters
 <a name="get-bundle-params"></a>

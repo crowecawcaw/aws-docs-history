@@ -59,6 +59,9 @@ The following examples show endpoint policies for each AWS Agent Registry endpoi
 
 **Example**  
 
+------
+#### [ Control plane (registry and record management) ]
+
 1. The following endpoint policy allows a specific IAM principal to manage registries and their records through the control plane endpoint.
 
    ```json
@@ -146,6 +149,9 @@ The following examples show endpoint policies for each AWS Agent Registry endpoi
    }
    ```
 
+------
+#### [ Data plane (record discovery) ]
+
 1. The following endpoint policy allows a specific IAM principal to search and browse approved records in one registry through the data plane endpoint.
 
    ```json
@@ -211,6 +217,9 @@ The following examples show endpoint policies for each AWS Agent Registry endpoi
    }
    ```
 
+------
+#### [ Data plane (registry MCP endpoint) ]
+
 1. The following endpoint policy allows any authenticated caller to invoke the registry MCP endpoint on a JWT-authorized registry. Because the MCP endpoint on a JWT-authorized registry is authenticated by bearer token rather than SigV4, set `Principal` to \*.
 
    ```json
@@ -230,3 +239,5 @@ The following examples show endpoint policies for each AWS Agent Registry endpoi
    ```
 
     `InvokeRegistryMcp` is not exposed as an SDK client method — it is the IAM action that authorizes traffic sent to the registry’s MCP protocol path over the data plane endpoint. Invoking the registry MCP endpoint requires both `agent-registry:InvokeRegistryMcp` and the discovery-search action. In the `agent-registry` namespace the search action is `agent-registry:SearchDiscoverableRegistryRecords`; in the legacy `bedrock-agentcore` namespace it is `bedrock-agentcore:SearchRegistryRecords`.
+
+------

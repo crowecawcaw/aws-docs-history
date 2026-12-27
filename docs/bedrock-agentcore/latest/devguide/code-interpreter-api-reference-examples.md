@@ -11,6 +11,9 @@ These examples demonstrate how to execute code in a Code Interpreter session.
 
 **Example**  
 
+------
+#### [ Boto3 ]
+
 1. 
 
    ```python
@@ -27,6 +30,9 @@ These examples demonstrate how to execute code in a Code Interpreter session.
            "arguments": params
        })
    ```
+
+------
+#### [ API ]
 
 1. 
 
@@ -48,6 +54,8 @@ These examples demonstrate how to execute code in a Code Interpreter session.
      }'
    ```
 
+------
+
 ## Terminal Commands
 <a name="code-interpreter-api-terminal-commands"></a>
 
@@ -57,6 +65,9 @@ These examples demonstrate how to execute terminal commands in a Code Interprete
 <a name="code-interpreter-api-execute-command"></a>
 
 **Example**  
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -73,6 +84,9 @@ These examples demonstrate how to execute terminal commands in a Code Interprete
            "arguments": params
        })
    ```
+
+------
+#### [ API ]
 
 1. 
 
@@ -93,10 +107,15 @@ These examples demonstrate how to execute terminal commands in a Code Interprete
      }'
    ```
 
+------
+
 ### Start Command Execution
 <a name="code-interpreter-api-start-command"></a>
 
 **Example**  
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -113,6 +132,9 @@ These examples demonstrate how to execute terminal commands in a Code Interprete
            "arguments": params
        })
    ```
+
+------
+#### [ API ]
 
 1. 
 
@@ -133,10 +155,15 @@ These examples demonstrate how to execute terminal commands in a Code Interprete
      }'
    ```
 
+------
+
 ### Get Task
 <a name="code-interpreter-api-get-task"></a>
 
 **Example**  
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -153,6 +180,9 @@ These examples demonstrate how to execute terminal commands in a Code Interprete
            "arguments": params
        })
    ```
+
+------
+#### [ API ]
 
 1. 
 
@@ -173,10 +203,15 @@ These examples demonstrate how to execute terminal commands in a Code Interprete
      }'
    ```
 
+------
+
 ### Stop Command Execution Task
 <a name="code-interpreter-api-stop-task"></a>
 
 **Example**  
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -193,6 +228,9 @@ These examples demonstrate how to execute terminal commands in a Code Interprete
            "arguments": params
        })
    ```
+
+------
+#### [ API ]
 
 1. 
 
@@ -213,6 +251,8 @@ These examples demonstrate how to execute terminal commands in a Code Interprete
      }'
    ```
 
+------
+
 ## File Management
 <a name="code-interpreter-api-file-management"></a>
 
@@ -222,6 +262,9 @@ These examples demonstrate how to manage files in a Code Interpreter session.
 <a name="code-interpreter-api-write-files"></a>
 
 **Example**  
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -238,6 +281,9 @@ These examples demonstrate how to manage files in a Code Interpreter session.
            "arguments": params
        })
    ```
+
+------
+#### [ API ]
 
 1. 
 
@@ -258,10 +304,15 @@ These examples demonstrate how to manage files in a Code Interpreter session.
      }'
    ```
 
+------
+
 ### Read Files
 <a name="code-interpreter-api-read-files"></a>
 
 **Example**  
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -278,6 +329,9 @@ These examples demonstrate how to manage files in a Code Interpreter session.
            "arguments": params
        })
    ```
+
+------
+#### [ API ]
 
 1. 
 
@@ -298,10 +352,15 @@ These examples demonstrate how to manage files in a Code Interpreter session.
      }'
    ```
 
+------
+
 ### Remove Files
 <a name="code-interpreter-api-remove-files"></a>
 
 **Example**  
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -318,6 +377,9 @@ These examples demonstrate how to manage files in a Code Interpreter session.
            "arguments": params
        })
    ```
+
+------
+#### [ API ]
 
 1. 
 
@@ -338,10 +400,15 @@ These examples demonstrate how to manage files in a Code Interpreter session.
      }'
    ```
 
+------
+
 ### List Files
 <a name="code-interpreter-api-list-files"></a>
 
 **Example**  
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -358,6 +425,9 @@ These examples demonstrate how to manage files in a Code Interpreter session.
            "arguments": params
        })
    ```
+
+------
+#### [ API ]
 
 1. 
 
@@ -377,3 +447,5 @@ These examples demonstrate how to manage files in a Code Interpreter session.
        }
      }'
    ```
+
+------

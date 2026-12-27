@@ -90,6 +90,9 @@ With split telemetry, the span carries the identifying attributes and the conten
 These examples are not complete spans. They show representative data from a real agent interaction, with some fields omitted and long values truncated for readability.
 
 **Example**  
+
+------
+#### [ Invoke agent span ]
 The `openinference.span.kind` attribute (`AGENT`) identifies this as an invoke agent span. The span carries the model metadata; the conversation content lives in the correlated event record.  
 
 ```json
@@ -137,6 +140,9 @@ The `openinference.span.kind` attribute (`AGENT`) identifies this as an invoke a
   }
 }
 ```
+
+------
+#### [ Execute tool span ]
 The `openinference.span.kind` attribute (`TOOL`) identifies this as an execute tool span; `tool.name` holds the tool name and `tool.id` the tool call ID. The tool result lives in the correlated event record as Anthropic content blocks, which AgentCore Evaluations unwraps.  
 
 ```json
@@ -189,6 +195,8 @@ The `openinference.span.kind` attribute (`TOOL`) identifies this as an execute t
 }
 ```
 
+------
+
 ## Example spans in unified telemetry
 <a name="claude-agent-sdk-examples-unified"></a>
 
@@ -198,6 +206,9 @@ With unified telemetry, the same content stays on the span attributes and no sep
 These examples are not complete spans. They show representative data from a real agent interaction, with some fields omitted and long values truncated for readability.
 
 **Example**  
+
+------
+#### [ Invoke agent span ]
 The `input.value` attribute holds the user prompt, and the `output.value` attribute holds the agent response, both as plain text.  
 
 ```json
@@ -225,6 +236,9 @@ The `input.value` attribute holds the user prompt, and the `output.value` attrib
   }
 }
 ```
+
+------
+#### [ Execute tool span ]
 The `input.value` attribute holds the tool arguments, and the `output.value` attribute holds the tool result as Anthropic content blocks, which AgentCore Evaluations unwraps.  
 
 ```json
@@ -253,3 +267,5 @@ The `input.value` attribute holds the tool arguments, and the `output.value` att
   }
 }
 ```
+
+------

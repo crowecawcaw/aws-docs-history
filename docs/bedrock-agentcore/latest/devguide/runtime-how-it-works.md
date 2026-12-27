@@ -125,6 +125,9 @@ x86\_64 is available on platform version V2 only, in a subset of AWS Regions. Fo
 The following examples create an agent runtime with x86\_64 architecture:
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 In your AgentCore CLI project, pass `--cpu-configurations` when you add a runtime. X86\_64 requires `--platform-version V2`.  
 
 ```bash
@@ -149,6 +152,9 @@ The CLI writes the `cpuConfigurations` field to `agentcore.json`:
 }
 ```
 If you omit `--cpu-configurations`, the runtime uses ARM64. The `cpuConfigurations` field accepts a JSON array with at most one entry. To change the architecture after creation, delete and recreate the runtime.
+
+------
+#### [  AWS CLI ]
 Set `--cpu-configurations` on the `create-agent-runtime` command:  
 
 ```bash
@@ -164,6 +170,9 @@ aws bedrock-agentcore-control create-agent-runtime \
   --platform-version V2 \
   --cpu-configurations '[{"architecture": "X86_64"}]'
 ```
+
+------
+#### [  AWS SDK ]
 The following example uses boto3 to create an agent runtime with x86\_64 architecture:  
 
 ```python
@@ -185,12 +194,17 @@ client.create_agent_runtime(
 )
 ```
 
+------
+
 ### Enable V2
 <a name="runtime-enable-v2"></a>
 
 You set the platform version with the `platformVersion` field (`V1` or `V2`) on each agent runtime. Set it when you create a runtime, or update an existing runtime to move it between platform versions. If you omit `platformVersion` when you create a runtime, the runtime uses V2. In AWS GovCloud (US-West), where V2 isn’t available, the runtime uses V1. If you omit it when you update a runtime, the runtime keeps its current platform version. To keep a new runtime on V1, set `platformVersion` to `V1` when you create it.
 
 **Example**  
+
+------
+#### [  AWS Management Console ]
 
 1. Open the Amazon Bedrock AgentCore console and choose **Agents**.
 
@@ -207,12 +221,18 @@ You set the platform version with the `platformVersion` field (`V1` or `V2`) on 
 1. (Optional) Configure **Inbound auth**, **Advanced configurations**, and **Permissions**, such as the IAM execution role and KMS encryption key.
 
 1. Choose **Create runtime**. AgentCore creates agent runtime version 1 and a `DEFAULT` endpoint that points to it.
+
+------
+#### [ AgentCore CLI ]
 In your AgentCore CLI project, run the following commands. Replace `myagent` with the name of your agent.  
 
 ```bash
 agentcore add runtime --name myagent --platform-version V2
 agentcore deploy
 ```
+
+------
+#### [  AWS CLI ]
 
 1. Set `--platform-version V2` on the `create-agent-runtime` command.
 
@@ -237,6 +257,9 @@ agentcore deploy
      --query platformVersion
    ```
 
+------
+#### [  AWS SDK ]
+
 1. The following example uses boto3 to create an agent runtime on V2.
 
    ```python
@@ -258,6 +281,8 @@ agentcore deploy
    ```
 
 1. To confirm the platform version, call `get_agent_runtime`.
+
+------
 
 ### What to expect
 <a name="runtime-v2-what-to-expect"></a>
@@ -348,6 +373,9 @@ To choose a baseline, start with consumption-based pricing and monitor the `CPUU
 To set a resource configuration, include `resourceConfigurations` with one entry when you create or update a V2 agent runtime. You set the baseline in memory with `minimumMemoryInMiB`. vCPU is proportional to memory: 1 vCPU for every 4 GB.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 In your AgentCore CLI project, run the following commands. Replace `myagent` with the name of your agent.  
 
 ```bash
@@ -355,6 +383,9 @@ agentcore add runtime --name myagent --platform-version V2 \
   --resource-configurations '[{"minimumMemoryInMiB":4096}]'
 agentcore deploy
 ```
+
+------
+#### [  AWS CLI ]
 
 ```bash
 aws bedrock-agentcore-control create-agent-runtime \
@@ -369,6 +400,9 @@ aws bedrock-agentcore-control create-agent-runtime \
   --platform-version V2 \
   --resource-configurations '[{"minimumMemoryInMiB": 4096}]'
 ```
+
+------
+#### [  AWS SDK ]
 
 ```python
 import boto3
@@ -388,6 +422,8 @@ client.create_agent_runtime(
     resourceConfigurations=[{"minimumMemoryInMiB": 4096}],
 )
 ```
+
+------
 
 #### Change or remove a resource configuration
 <a name="runtime-v2-change-resource-configurations"></a>

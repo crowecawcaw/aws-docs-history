@@ -9,25 +9,18 @@ The `GetEvaluator` API retrieves complete details of a specific custom or built-
 Use this API to inspect evaluator settings, verify configuration changes, and check availability for modification or deletion.
 
 **Topics**
-+ [Code samples for AgentCore SDK and AWS SDK](#get-evaluators-code-samples)
++ [Code samples for the AWS SDK and AWS CLI](#get-evaluators-code-samples)
 + [Console](#get-evaluator-console)
 
-## Code samples for AgentCore SDK and AWS SDK
+## Code samples for the AWS SDK and AWS CLI
 <a name="get-evaluators-code-samples"></a>
 
 The following code samples demonstrate how to get evaluator details using different development approaches. Choose the method that best fits your development environment and preferences.
 
 **Example**  
 
-1. 
-
-   ```python
-   from bedrock_agentcore_starter_toolkit import Evaluation
-   
-   eval_client = Evaluation()
-   
-   eval_client.get_evaluator(evaluator_id="your_evaluator_id")
-   ```
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -39,12 +32,17 @@ The following code samples demonstrate how to get evaluator details using differ
    list_configs_response = client.get_evaluator(evaluatorId='your_evaluator_id')
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
    aws bedrock-agentcore-control get-evaluator \
        --evaluator-id 'your_evaluator_id'
    ```
+
+------
 
 ## Console
 <a name="get-evaluator-console"></a>

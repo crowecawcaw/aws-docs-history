@@ -18,6 +18,9 @@ The following example creates a temporal policy on a policy engine:
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. Save the statement to a file — for example `disburse_only_approved.dw`:
 
    ```cedar
@@ -46,6 +49,9 @@ The following example creates a temporal policy on a policy engine:
 
     `agentcore add` only records the policy in `agentcore/agentcore.json`; `agentcore deploy` is what creates it.
 
+------
+#### [  AWS CLI ]
+
 1. Run the following code in a terminal to create the temporal policy using the AWS CLI:
 
    ```bash
@@ -59,6 +65,9 @@ The following example creates a temporal policy on a policy engine:
        }
      }'
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. Run the following code to create the temporal policy using the AWS SDK for Python:
 
@@ -93,6 +102,8 @@ The following example creates a temporal policy on a policy engine:
    )
    print(response["policyId"])
    ```
+
+------
 
 This temporal policy depends on an authorized `approve_claim` request. Without a plain permit for that prerequisite action, deny-by-default prevents the request from running and no `response` event is recorded. Create a separate policy containing the following statement:
 

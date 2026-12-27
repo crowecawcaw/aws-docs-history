@@ -18,6 +18,9 @@ The following example masks managed identifiers and a custom pattern before any 
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
@@ -27,6 +30,9 @@ The following example masks managed identifiers and a custom pattern before any 
      --scenario-type dynamic \
      --generation-config '{"sourceConfig": {"cloudWatchLogs": {"logGroupNames": ["/aws/bedrock-agentcore/runtimes/my-agent-DEFAULT"], "serviceNames": ["my-agent.DEFAULT"]}}, "redactionConfiguration": {"identifiers": ["EMAIL_ADDRESS", "PHONE_NUMBER_US", "CREDIT_CARD_NUMBER"], "customDataIdentifiers": [{"name": "Internal_Case_ID", "regex": "CASE-[0-9]{6}"}]}}'
    ```
+
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -59,6 +65,9 @@ The following example masks managed identifiers and a custom pattern before any 
    print(response['generationId'])
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -68,3 +77,5 @@ The following example masks managed identifiers and a custom pattern before any 
        --scenario-type DYNAMIC \
        --source '{"traceGeneration": {"sourceConfig": {"cloudWatchLogs": {"logGroupNames": ["/aws/bedrock-agentcore/runtimes/my-agent-DEFAULT"], "serviceNames": ["my-agent.DEFAULT"]}}, "redactionConfiguration": {"identifiers": ["EMAIL_ADDRESS", "PHONE_NUMBER_US", "CREDIT_CARD_NUMBER"], "customDataIdentifiers": [{"name": "Internal_Case_ID", "regex": "CASE-[0-9]{6}"}]}}}'
    ```
+
+------

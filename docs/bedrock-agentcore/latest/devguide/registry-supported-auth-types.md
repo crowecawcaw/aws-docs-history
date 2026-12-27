@@ -36,6 +36,9 @@ IAM-based authorization uses the caller’s AWS IAM credentials (SigV4 signing) 
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```json
 {
 "Version": "2012-10-17",		 	 	 
@@ -52,6 +55,9 @@ IAM-based authorization uses the caller’s AWS IAM credentials (SigV4 signing) 
 }
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```json
 {
 "Version": "2012-10-17",		 	 	 
@@ -65,6 +71,8 @@ IAM-based authorization uses the caller’s AWS IAM credentials (SigV4 signing) 
   }]
 }
 ```
+
+------
 
 ## JWT-based authorization
 <a name="registry-jwt-auth"></a>

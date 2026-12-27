@@ -32,14 +32,25 @@ Call `AuthorizePaymentIntent` within 15 minutes of the buyer approval. After tha
  `AuthorizePaymentIntent` is idempotent. If a call times out, retry it with the same `clientToken`.
 
 **Example**  
+
+------
+#### [ Amazon Pay ]
 + Pass the `amazonCheckoutSessionId` value from your return URL as `partnerCallbackResult`. For Amazon Pay, `partnerCallbackResult` is required.
 + AgentCore payments reads the Amazon Pay checkout session, checks that it belongs to this payment intent, and completes it. It doesn’t complete the same checkout session twice.
 + For `FUTURE`, `partnerAuthorizationReference` is the Amazon Pay charge ID.
 + If the buyer canceled the checkout in Amazon Pay, `AuthorizePaymentIntent` returns a `ValidationException`. No funds move.
+
+------
+#### [ Stripe ]
 + Call `AuthorizePaymentIntent` without `partnerCallbackResult`. AgentCore payments checks the payment that the buyer confirmed in the Payment Element.
 +  `SETUP` payment intents skip this step. For more information, see [Save a payment method for later charges](payments-agentic-commerce-save-payment-method.md).
+
+------
+#### [ PayPal ]
 + After the buyer approves the order, call `AuthorizePaymentIntent` without `partnerCallbackResult`. AgentCore payments captures or authorizes the approved order.
 + For `FUTURE`, `partnerAuthorizationReference` is the PayPal authorization ID.
+
+------
 
 ## Capture the funds
 <a name="payments-agentic-commerce-capture"></a>
@@ -72,17 +83,28 @@ Amazon Pay and PayPal can accept a capture without settling it. The capture stat
 To release an authorization or abandon a payment intent that you haven’t captured, call `CancelPaymentIntent`. The status becomes `CANCELLED`. For an `INSTANT` or `FUTURE` payment intent, you can cancel only in `CREATED`, `INITIATED`, or `AUTHORIZED` status. For any other status, including `PARTIALLY_CAPTURED`, `CancelPaymentIntent` returns a `ConflictException`. A `SETUP` payment intent can also be cancelled in `SAVE_PENDING` or `SAVED` status. A `CREATED` payment intent is cancelled without a call to the payment service provider.
 
 **Example**  
+
+------
+#### [ Amazon Pay ]
 +  `INITIATED`, before the buyer returns from Amazon Pay: AgentCore payments cancels the payment intent. The unused Amazon Pay checkout session expires.
 +  `INITIATED`, after an `AuthorizePaymentIntent` call that didn’t complete, for example because the buyer was still in checkout: AgentCore payments closes the stored Amazon Pay checkout session.
 +  `AUTHORIZED`: AgentCore payments cancels the Amazon Pay charge and releases the hold.
 + For an `INSTANT` payment whose checkout session already completed, the funds are captured, so `CancelPaymentIntent` returns a `ConflictException`.
 + While a capture is `CAPTURE_PENDING`, `CancelPaymentIntent` returns a `ConflictException`.
+
+------
+#### [ Stripe ]
 + AgentCore payments cancels the Stripe PaymentIntent, which releases any hold.
 + If a capture is `CAPTURE_PENDING`, the cancel still goes through, and the pending capture becomes `FAILED`.
+
+------
+#### [ PayPal ]
 +  `AUTHORIZED`: AgentCore payments voids the PayPal authorization.
 +  `INITIATED`, for a `FUTURE` order that the buyer approved: AgentCore payments authorizes the order, and then voids it.
 + For an `INSTANT` order that PayPal already captured, `CancelPaymentIntent` returns a `ConflictException`.
 + While a capture is `CAPTURE_PENDING`, `CancelPaymentIntent` returns a `ConflictException`.
+
+------
 
 For Amazon Pay and PayPal, `CancelPaymentIntent` also returns a `ConflictException` within 2 minutes of an `AuthorizePaymentIntent` attempt, because the authorization might still complete. Wait, and then retry.
 

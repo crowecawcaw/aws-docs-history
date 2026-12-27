@@ -21,6 +21,9 @@ When creating an AgentCore Memory, consider the following factors to maintain it
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. The AgentCore CLI memory commands must be run inside an existing AgentCore project. If you don’t have one yet, create a project first:
 
    ```bash
@@ -50,6 +53,9 @@ When creating an AgentCore Memory, consider the following factors to maintain it
    agentcore memory get --id <memory-id>
    ```
 
+------
+#### [ Interactive ]
+
 1. Run `agentcore add memory` from the project directory to open the Memory wizard.
 
 1. Enter the memory name.
@@ -72,6 +78,9 @@ When creating an AgentCore Memory, consider the following factors to maintain it
    agentcore status --json
    agentcore memory get --id <memory-id>
    ```
+
+------
+#### [  AWS SDK ]
 
 1. For more information, see [AWS SDK](aws-sdk-memory.md).
 
@@ -122,6 +131,9 @@ When creating an AgentCore Memory, consider the following factors to maintain it
        time.sleep(10)
    ```
 
+------
+#### [ Console ]
+
 1. ====== To create an AgentCore memory
 
 1. Open the [Amazon Bedrock AgentCore](https://console.aws.amazon.com/bedrock-agentcore/) console.
@@ -150,6 +162,8 @@ When creating an AgentCore Memory, consider the following factors to maintain it
    +  [Self-managed strategy](memory-self-managed-strategies.md) 
 
 1. Choose **Create memory** to create the AgentCore Memory.
+
+------
 
 **Topics**
 + [Encrypt your Amazon Bedrock AgentCore Memory](storage-encryption.md)

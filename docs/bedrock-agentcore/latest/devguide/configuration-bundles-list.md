@@ -12,6 +12,9 @@ Both operations support pagination.
 <a name="list-bundles-examples"></a>
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 List configuration bundles:  
 
 ```bash
@@ -24,6 +27,9 @@ List immutable versions of a bundle:
 agentcore eval config-bundle version list --id <configuration-bundle-id>
 ```
 Use `--max-results` and `--next-token` with either list command for pagination.
+
+------
+#### [  AWS SDK (boto3) ]
 List all bundles with pagination:  
 
 ```python
@@ -53,6 +59,8 @@ for version in response["versions"]:
         f"{lineage.get('commitMessage', '')}"
     )
 ```
+
+------
 
 ## Request parameters
 <a name="list-bundles-params"></a>

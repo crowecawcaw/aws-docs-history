@@ -60,6 +60,9 @@ The following tables list every permission that you need to use agent and worklo
 
 **Example**  
 
+------
+#### [ Account-level provider ]
+
 
 | Who | Permissions | Needed in | Reference | 
 | --- | --- | --- | --- | 
@@ -69,6 +72,9 @@ The following tables list every permission that you need to use agent and worklo
 | AgentCore console users | To find providers and templates: `iam:ListWorkloadIdentityProviders`, `iam:GetWorkloadIdentityProvider`, `iam:ListWorkloadIdentityTemplates`, `iam:GetWorkloadIdentityTemplate`, and `iam:GetWorkloadIdentityTemplateAttestationPolicy`. For **Auto create a new setup**, also `iam:CreateWorkloadIdentityProvider`, `iam:CreateWorkloadIdentityTemplate`, and `iam:PutWorkloadIdentityTemplateAttestationPolicy`. |  [Create an agent runtime that uses the template](#runtime-agent-workload-identity-turn-on) (console) |  [Example policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_agent-workload-enable-console.html)  | 
 | The agent’s execution role | None. You don’t need to update your existing execution role. | – | – | 
 
+------
+#### [ Organization-level provider ]
+
 
 | Who | Permissions | Needed in | Reference | 
 | --- | --- | --- | --- | 
@@ -77,6 +83,8 @@ The following tables list every permission that you need to use agent and worklo
 | The IAM user or role that creates or updates the agent runtime |  `iam:PassWorkloadIdentityTemplate` on the template, with `iam:PassedToService` set to `bedrock-agentcore.amazonaws.com`  |  [Create an agent runtime that uses the template](#runtime-agent-workload-identity-turn-on)  |  [Permission to assign a template](https://docs.aws.amazon.com/IAM/latest/UserGuide/workload-identity-attestation-policies.html#wi-ap-pass)  | 
 | AgentCore console users | To find providers and templates: `iam:ListWorkloadIdentityProviders`, `iam:GetWorkloadIdentityProvider`, `iam:ListWorkloadIdentityTemplates`, `iam:GetWorkloadIdentityTemplate`, and `iam:GetWorkloadIdentityTemplateAttestationPolicy`. **Auto create a new setup** uses the organization’s template and creates nothing. |  [Create an agent runtime that uses the template](#runtime-agent-workload-identity-turn-on) (console) |  [Example policy](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_examples_agent-workload-enable-console.html)  | 
 | The agent’s execution role | None. You don’t need to update your existing execution role. | – | – | 
+
+------
 
 For example, the following policy lets the IAM user or role pass any template in your account (`111122223333`) or organization (`o-a1b2c3d4e5`) to AgentCore:
 
@@ -142,6 +150,9 @@ Every definition ARN starts with `arn:aws:iam::aws:workload-identity-template-de
 
 **Example**  
 
+------
+#### [ Account-level provider ]
+
 
 | Identity | Definition | Example identifier | 
 | --- | --- | --- | 
@@ -159,6 +170,9 @@ aws iam create-workload-identity-template \
     }
   }'
 ```
+
+------
+#### [ Organization-level provider ]
 
 
 | Identity | Definition | Example identifier | 
@@ -178,6 +192,8 @@ aws iam create-workload-identity-template \
     }
   }'
 ```
+
+------
 
 For the permissions that you need, see [Permissions](#runtime-agent-workload-identity-permissions).
 
@@ -267,6 +283,9 @@ The IAM user or role that creates or updates the runtime needs permission to pas
 
 **Example**  
 
+------
+#### [  AWS Management Console ]
+
 1. Open the Amazon Bedrock AgentCore console at https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1\# and choose **Agents**.
 
 1. On the **Agents** page, choose **Create Host agent (runtime)**.
@@ -284,6 +303,9 @@ The IAM user or role that creates or updates the runtime needs permission to pas
    The console shows the agent’s identity format, for example `spiffe://111122223333.aws.internal/{Region}/bedrock-agentcore/runtime/{RuntimeName}/{RuntimeId}`. It isn’t the actual identifier: values that AgentCore sets when the agent runs, such as the session ID, appear as placeholders. To see the actual identifier after the first invocation, see [Find the agent’s identity in CloudTrail](#runtime-agent-workload-identity-cloudtrail).
 
    The console calls IAM with your credentials. For the permissions that you need, see [Permissions](#runtime-agent-workload-identity-permissions).
+
+------
+#### [  AWS CLI ]
 Set `--workload-identity-template-arn` on the `create-agent-runtime` command, along with your other runtime settings.  
 
 ```bash
@@ -296,6 +318,8 @@ aws bedrock-agentcore-control create-agent-runtime \
 ```
 The response doesn’t include the agent’s identifier. To see it after the first invocation, see [Find the agent’s identity in CloudTrail](#runtime-agent-workload-identity-cloudtrail).  
 For the Instances compute type, first create a [capacity provider](runtime-instances-how-it-works.md#runtime-instances-capacity-provider). Then replace `--platform-version V2` with `--capacity-provider-configuration` and your capacity provider’s ARN. For the setup and the full command, see [Get started with Instances using the AWS CLI or SDK](runtime-instances-get-started-cli.md).
+
+------
 
 After you create the runtime, invoke it as you do today. Callers don’t change anything; AgentCore attaches the agent’s identity on each invocation. For more information, see [Invoke an AgentCore Runtime agent](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-invoke-agent.html).
 

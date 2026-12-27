@@ -23,6 +23,9 @@ To use [StopRuntimeSession](https://docs.aws.amazon.com/bedrock-agentcore/latest
 
 **Example**  
 
+------
+#### [  AWS SDK ]
+
 1. You can use the AWS SDK to stop AgentCore Runtime sessions programmatically.
 
    Python example using boto3 to stop a AgentCore Runtime session.
@@ -51,6 +54,9 @@ To use [StopRuntimeSession](https://docs.aws.amazon.com/bedrock-agentcore/latest
    except Exception as e:
        print(f"Error stopping session: {str(e)}")
    ```
+
+------
+#### [ HTTPS request ]
 
 1. For applications using OAuth authentication, make direct HTTPS requests:
 
@@ -97,6 +103,8 @@ To use [StopRuntimeSession](https://docs.aws.amazon.com/bedrock-agentcore/latest
        bearer_token="your-oauth-token"
    )
    ```
+
+------
 
 ## Response format
 <a name="response-format"></a>

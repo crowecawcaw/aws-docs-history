@@ -36,6 +36,9 @@ The following examples show how to create a gateway with interceptors that have 
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. Add the gateway to your project:
 
    ```bash
@@ -78,6 +81,9 @@ The following examples show how to create a gateway with interceptors that have 
    agentcore deploy
    ```
 
+------
+#### [  AWS CLI ]
+
 1. Use the following AWS CLI command to create a gateway with interceptors configured to pass request headers. The gateway service role must allow `lambda:InvokeFunction` on the interceptor function:
 
    ```bash
@@ -104,6 +110,9 @@ The following examples show how to create a gateway with interceptors that have 
          }
      }]'
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. Use the following Python code with the AWS Python SDK (Boto3) to create a gateway with interceptors configured to pass request headers. The gateway service role must allow `lambda:InvokeFunction` on the interceptor function:
 
@@ -140,6 +149,8 @@ The following examples show how to create a gateway with interceptors that have 
    
    print(f"MCP Endpoint: {gateway['gatewayUrl']}")
    ```
+
+------
 
 ## Updating interceptor configurations
 <a name="gateway-interceptors-configuration-update"></a>

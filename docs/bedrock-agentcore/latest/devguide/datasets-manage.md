@@ -22,6 +22,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
@@ -32,6 +35,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
    ```
 
    The command returns the dataset ID while the dataset is still `CREATING`. Run `agentcore eval dataset get --id <DATASET_ID>` until the status is `ACTIVE` before you change the dataset.
+
+------
+#### [ AgentCore SDK ]
 
 1. 
 
@@ -65,6 +71,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
    ```
 **Note**  
 For S3 ingestion, each line in the JSONL file must include an `exampleId` field. The S3 bucket must be accessible using the caller’s credentials.
+
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -106,6 +115,9 @@ For S3 ingestion, each line in the JSONL file must include an `exampleId` field.
        time.sleep(2)
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -123,6 +135,8 @@ For S3 ingestion, each line in the JSONL file must include an `exampleId` field.
    aws bedrock-agentcore-control get-dataset \
        --dataset-id my-dataset-id
    ```
+
+------
 
 ## Get dataset
 <a name="datasets-get"></a>
@@ -143,6 +157,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
@@ -161,6 +178,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
      --file-path my_eval_dataset-v1.jsonl
    ```
 
+------
+#### [ AgentCore SDK ]
+
 1. 
 
    ```python
@@ -176,6 +196,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
    # Get a specific published version
    ds_v1 = client.get_dataset(datasetId="my-dataset-id", datasetVersion="1")
    ```
+
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -197,6 +220,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
    response = client.get_dataset(datasetId='my-dataset-id', datasetVersion='1')
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -209,6 +235,8 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
        --dataset-id my-dataset-id \
        --dataset-version 1
    ```
+
+------
 
 ## List datasets
 <a name="datasets-list"></a>
@@ -232,11 +260,17 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
    agentcore eval dataset list
    ```
+
+------
+#### [ AgentCore SDK ]
 
 1. 
 
@@ -255,6 +289,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
    )
    ```
 
+------
+#### [  AWS SDK ]
+
 1. 
 
    ```python
@@ -272,6 +309,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
    )
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -281,6 +321,8 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
    aws bedrock-agentcore-control list-datasets \
        --filter '{"exampleCountByField": [{"anyOf": ["TURNS"], "min": 1}]}'
    ```
+
+------
 
 ## Update dataset
 <a name="datasets-update"></a>
@@ -293,7 +335,13 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. The `agentcore eval dataset update` command changes DRAFT examples, not dataset metadata. To change the description, use the AgentCore SDK or the AWS SDK instead.
+
+------
+#### [ AgentCore SDK ]
 
 1. 
 
@@ -305,6 +353,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
    client.update_dataset(datasetId="my-dataset-id", description="Updated description")
    ```
 
+------
+#### [  AWS SDK ]
+
 1. 
 
    ```python
@@ -315,6 +366,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
    client.update_dataset(datasetId='my-dataset-id', description='Updated description')
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -322,6 +376,8 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
        --dataset-id my-dataset-id \
        --description "Updated description"
    ```
+
+------
 
 ## Delete dataset
 <a name="datasets-delete"></a>
@@ -339,6 +395,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
@@ -348,6 +407,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
    # Delete entire dataset
    agentcore eval dataset delete --id <DATASET_ID>
    ```
+
+------
+#### [ AgentCore SDK ]
 
 1. 
 
@@ -363,6 +425,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
    client.delete_dataset_and_wait(datasetId="my-dataset-id")
    ```
 
+------
+#### [  AWS SDK ]
+
 1. 
 
    ```python
@@ -377,6 +442,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
    client.delete_dataset(datasetId='my-dataset-id')
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -389,3 +457,5 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
    aws bedrock-agentcore-control delete-dataset \
        --dataset-id my-dataset-id
    ```
+
+------

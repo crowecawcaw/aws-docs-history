@@ -14,6 +14,9 @@ The AgentCore CLI lifecycle commands identify a test by its A/B test ID. Get the
 <a name="manage-ab-test-start-stop"></a>
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 List all A/B test jobs, or view one in detail, including its variants, execution status, and results:  
 
 ```bash
@@ -35,6 +38,9 @@ Stop a test permanently. All traffic reverts to the control variant. This cannot
 ```bash
 agentcore eval ab-test stop --id <ab-test-id>
 ```
+
+------
+#### [  AWS SDK (boto3) ]
 Start a test (set execution status to `RUNNING`):  
 
 ```python
@@ -71,12 +77,17 @@ response = client.update_ab_test(
 print(f"Execution status: {response['executionStatus']}")
 ```
 
+------
+
 ### Route traffic to the winning variant
 <a name="manage-ab-test-promote"></a>
 
 When the results are statistically significant, stop the test. For a target-based test, no routing change is required if the control won. If the treatment won, create or update a Gateway rule that routes traffic to the treatment target. For a configuration-bundle test, create or update a Gateway rule for the winning bundle version even if the control won, because the agent’s default configuration can differ from the control bundle.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 The `ab-test stop` command uses the AgentCore CLI, and the rule commands use the AWS CLI.  
 For a target-based A/B test:  
 
@@ -108,7 +119,12 @@ aws bedrock-agentcore-control delete-gateway-rule \
   --gateway-identifier <gateway-id> \
   --rule-id <rule-id>
 ```
+
+------
+#### [  AWS SDK (boto3) ]
 To route traffic to the winning variant, stop the test, then call `create_gateway_rule` or `update_gateway_rule` on the `bedrock-agentcore-control` client. For examples, see [Gateway rules API examples](gateway-rules-examples.md).
+
+------
 
 ### Delete an A/B test
 <a name="manage-ab-test-remove"></a>
@@ -117,9 +133,15 @@ Delete an A/B test and its associated metadata. The test must be in `STOPPED` ex
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 ```bash
 agentcore eval ab-test delete --id <ab-test-id>
 ```
+
+------
+#### [  AWS SDK (boto3) ]
 Stop and then delete:  
 
 ```python
@@ -141,6 +163,8 @@ response = client.delete_ab_test(
 )
 print(f"Deleted: {response['abTestId']}")
 ```
+
+------
 
 ## Execution status transitions
 <a name="manage-ab-test-execution-states"></a>

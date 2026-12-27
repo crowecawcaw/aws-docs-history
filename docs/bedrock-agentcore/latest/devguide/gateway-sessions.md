@@ -117,6 +117,9 @@ If an MCP server target’s session expires or is lost before the gateway sessio
 
 **Example**  
 
+------
+#### [ curl ]
+
 1. Send an `initialize` request to start a session:
 
    ```bash
@@ -185,6 +188,9 @@ If an MCP server target’s session expires or is lost before the gateway sessio
    }'
    ```
 
+------
+#### [ Python requests package ]
+
 1. 
 
    ```python
@@ -229,6 +235,9 @@ If an MCP server target’s session expires or is lost before the gateway sessio
    print(json.dumps(tool_response.json(), indent=2))
    ```
 
+------
+#### [ MCP Client ]
+
 1. 
 
    ```python
@@ -261,6 +270,9 @@ If an MCP server target’s session expires or is lost before the gateway sessio
    ))
    ```
 
+------
+#### [ Strands MCP Client ]
+
 1. 
 
    ```python
@@ -283,3 +295,5 @@ If an MCP server target’s session expires or is lost before the gateway sessio
        response = agent("Search for wireless headphones")
        print(response)
    ```
+
+------

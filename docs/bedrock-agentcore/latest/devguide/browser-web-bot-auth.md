@@ -54,6 +54,9 @@ To enable Web Bot Auth, you need to configure it when creating a Browser Tool:
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. To create a Browser Tool with Web Bot Auth enabled using the AWS CLI:
 
    ```bash
@@ -65,6 +68,9 @@ To enable Web Bot Auth, you need to configure it when creating a Browser Tool:
      --execution-role-arn "arn:aws:iam::<account-id>:role/<execution-role>" \
      --browser-signing '{"enabled": true}'
    ```
+
+------
+#### [ Boto3 ]
 
 1. To create a Browser Tool with Web Bot Auth enabled using Boto3:
 
@@ -86,6 +92,9 @@ To enable Web Bot Auth, you need to configure it when creating a Browser Tool:
    )
    ```
 
+------
+#### [ Console ]
+
 1. ====== To enable Web Bot Auth in the console
 
 1. Open the AgentCore console at [https://console.aws.amazon.com/bedrock-agentcore/home\#](https://console.aws.amazon.com/bedrock-agentcore/home#).
@@ -103,6 +112,8 @@ To enable Web Bot Auth, you need to configure it when creating a Browser Tool:
 1. Under **Permissions** , specify an IAM execution role that defines what AWS resources the Browser Tool can access.
 
 1. Configure other browser settings as needed and choose **Create**.
+
+------
 
 **Important**  
 Web Bot Auth requires an execution role with a trust policy, but does not require any managed or inline policies. The feature is disabled by default and must be explicitly enabled during browser creation. You should add the following trust policy to the execution role: [source,json,subs="verbatim,attributes"] ---- { "Version":"2012-10-17", "Statement": [{ "Sid": "BedrockAgentCoreBuiltInTools", "Effect": "Allow", "Principal": { "Service": "bedrock-agentcore.amazonaws.com" }, "Action": "sts:AssumeRole", "Condition": { "StringEquals": { "aws:SourceAccount": "111122223333" }, "ArnLike": { "aws:SourceArn": "arn:aws:bedrock-agentcore:us-east-1:111122223333:\*" } } }] } ----

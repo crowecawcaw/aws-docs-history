@@ -8,6 +8,9 @@ List all recommendations in your account. Results are paginated and can be filte
 <a name="list-rec-examples"></a>
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 List recommendations:  
 
 ```bash
@@ -29,6 +32,9 @@ Add `--json` for machine-readable output:
 ```bash
 agentcore eval recommendation list --json
 ```
+
+------
+#### [  AWS SDK (boto3) ]
 
 ```python
 import boto3
@@ -56,6 +62,8 @@ for page in paginator.paginate(statusFilter="COMPLETED"):
     for rec in page["recommendationSummaries"]:
         print(rec["recommendationId"])
 ```
+
+------
 
 ## Request parameters
 <a name="list-rec-params"></a>

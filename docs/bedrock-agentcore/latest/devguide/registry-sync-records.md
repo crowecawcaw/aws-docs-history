@@ -22,6 +22,9 @@ For Public MCP servers that don’t require authentication or authorization:
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 1. Open the registry detail page in the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#).
 
 1. In the **Registry records** section, choose **Create record**.
@@ -38,6 +41,9 @@ For Public MCP servers that don’t require authentication or authorization:
 
 1. Choose **Create record**.
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 1. Open the registry detail page in the [Bedrock-AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#).
 
 1. In the **Registry records** section, choose **Create record**.
@@ -52,12 +58,17 @@ For Public MCP servers that don’t require authentication or authorization:
 
 1. Choose **Create record**.
 
+------
+
 The record is created in CREATING status. The registry connects to the endpoint, extracts server and tool definitions, and populates the record’s descriptors. After synchronization completes, the record transitions to DRAFT. If synchronization fails, the record transitions to CREATE\_FAILED status with the error details available in the Status Reason field. For troubleshooting, see [Record synchronization errors](registry-troubleshooting.md#registry-troubleshooting-sync-errors).
 
 ### AWS CLI
 <a name="registry-sync-public-cli"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```bash
 aws agent-registry-control create-registry-record \
@@ -77,6 +88,9 @@ aws agent-registry-control create-registry-record \
   --region us-east-1
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 aws bedrock-agentcore-control create-registry-record \
   --registry-id $REGISTRY_ID \
@@ -92,10 +106,15 @@ aws bedrock-agentcore-control create-registry-record \
   --region us-east-1
 ```
 
+------
+
 ### AWS SDK
 <a name="registry-sync-public-sdk"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```python
 import boto3
@@ -121,6 +140,9 @@ print(f"Record ARN: {response['recordArn']}")
 print(f"Status: {response['status']}")  # CREATING
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```python
 import boto3
 
@@ -141,6 +163,8 @@ print(f"Record ARN: {response['recordArn']}")
 print(f"Status: {response['status']}")  # CREATING
 ```
 
+------
+
 **Note**  
 In the `agent-registry` namespace, sync configuration moves inside each descriptor as `source`. It’s supported on the `mcpServer` and `a2aAgentCard` primary descriptors, and for skill records on `agentSkillsDefinition.additionalData.skillMd` and `agentSkillsDefinition.additionalData.skillPackage`. For skill sources, see [Synchronize a skill from Amazon S3](registry-skill-sync-s3.md) and [Synchronize a skill from GitHub](registry-skill-sync-github.md). The top-level `synchronizationType`/`synchronizationConfiguration` fields no longer exist.
 
@@ -155,6 +179,9 @@ When the MCP server is protected by OAuth, you will need to create an M2M client
 <a name="registry-sync-oauth-console"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 1. Open the registry detail page in the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#).
 
@@ -180,6 +207,9 @@ When the MCP server is protected by OAuth, you will need to create an M2M client
 
 1. Choose **Create record**.
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 1. Open the registry detail page in the [Bedrock-AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#).
 
 1. In the **Registry records** section, choose **Create record**.
@@ -202,12 +232,17 @@ When the MCP server is protected by OAuth, you will need to create an M2M client
 
 1. Choose **Create record**.
 
+------
+
 The record is created in CREATING status. The registry connects to the endpoint using the OAuth credentials, extracts server and tool definitions, and populates the record’s descriptors. After synchronization completes, the record transitions to DRAFT. If synchronization fails, the record transitions to CREATE\_FAILED status with the error details available in the Status Reason field. For troubleshooting, see [Record synchronization errors](registry-troubleshooting.md#registry-troubleshooting-sync-errors).
 
 ### AWS CLI
 <a name="registry-sync-oauth-cli"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```bash
 aws agent-registry-control create-registry-record \
@@ -238,6 +273,9 @@ aws agent-registry-control create-registry-record \
   --region us-east-1
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 aws bedrock-agentcore-control create-registry-record \
   --registry-id $REGISTRY_ID \
@@ -266,6 +304,8 @@ aws bedrock-agentcore-control create-registry-record \
   }' \
   --region us-east-1
 ```
+
+------
 
  **Additional IAM permissions required:** 
 
@@ -323,6 +363,9 @@ Besides the IAM role, you must specify the `service` field for SigV4 signing. If
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 1. Open the registry detail page in the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#).
 
 1. In the **Registry records** section, choose **Create record**.
@@ -345,6 +388,9 @@ Besides the IAM role, you must specify the `service` field for SigV4 signing. If
 
 1. Choose **Create record**.
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 1. Open the registry detail page in the [Bedrock-AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#).
 
 1. In the **Registry records** section, choose **Create record**.
@@ -365,12 +411,17 @@ Besides the IAM role, you must specify the `service` field for SigV4 signing. If
 
 1. Choose **Create record**.
 
+------
+
 The record is created in CREATING status. The registry connects to the endpoint using IAM credentials, extracts server and tool definitions, and populates the record’s descriptors. After synchronization completes, the record transitions to DRAFT. If synchronization fails, the record transitions to CREATE\_FAILED status with the error details available in the Status Reason field. For troubleshooting, see [Record synchronization errors](registry-troubleshooting.md#registry-troubleshooting-sync-errors).
 
 ### AWS CLI
 <a name="registry-sync-iam-cli"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```bash
 aws agent-registry-control create-registry-record \
@@ -402,6 +453,9 @@ aws agent-registry-control create-registry-record \
   --region us-east-1
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 aws bedrock-agentcore-control create-registry-record \
   --registry-id $REGISTRY_ID \
@@ -431,6 +485,8 @@ aws bedrock-agentcore-control create-registry-record \
   }' \
   --region us-east-1
 ```
+
+------
 
  **Additional IAM permissions required:** 
 
@@ -473,6 +529,9 @@ Provide the agent card URL or the agent’s base URL where `.well-known/agent-ca
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 1. Open the registry detail page in the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#).
 
 1. In the **Registry records** section, choose **Create record**.
@@ -495,6 +554,9 @@ Provide the agent card URL or the agent’s base URL where `.well-known/agent-ca
 
 1. Choose **Create record**.
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 1. Open the registry detail page in the [Bedrock-AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#).
 
 1. In the **Registry records** section, choose **Create record**.
@@ -515,12 +577,17 @@ Provide the agent card URL or the agent’s base URL where `.well-known/agent-ca
 
 1. Choose **Create record**.
 
+------
+
 The record is created in CREATING status. The registry connects to the endpoint, extracts the agent card metadata, and populates the record’s descriptors. After synchronization completes, the record transitions to DRAFT. If synchronization fails, the record transitions to CREATE\_FAILED status with the error details available in the Status Reason field. For troubleshooting, see [Record synchronization errors](registry-troubleshooting.md#registry-troubleshooting-sync-errors).
 
 ### AWS CLI
 <a name="registry-sync-a2a-cli"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```bash
 aws agent-registry-control create-registry-record \
@@ -540,6 +607,9 @@ aws agent-registry-control create-registry-record \
   --region us-east-1
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 aws bedrock-agentcore-control create-registry-record \
   --registry-id $REGISTRY_ID \
@@ -550,9 +620,14 @@ aws bedrock-agentcore-control create-registry-record \
   --region us-east-1
 ```
 
+------
+
 You can also specify credential providers for A2A synchronization, for example you can synchronize from an agent hosted on AgentCore. Use `agent-registry` as the `service` field when the sync target is an agent hosted on AgentCore Runtime or Gateway.
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```bash
 aws agent-registry-control create-registry-record \
@@ -580,6 +655,9 @@ aws agent-registry-control create-registry-record \
   }"
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 aws bedrock-agentcore-control create-registry-record \
   --registry-id $REGISTRY_ID \
@@ -602,6 +680,8 @@ aws bedrock-agentcore-control create-registry-record \
   }"
 ```
 
+------
+
 ## Trigger synchronization on an existing record
 <a name="registry-sync-trigger"></a>
 
@@ -611,6 +691,9 @@ aws bedrock-agentcore-control create-registry-record \
 1. Open the record detail page for an MCP, Agent, or Skills record that has synchronization configured.
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 1. From the record detail page in the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#), choose **Manage**, then choose **Synchronization**.
 
@@ -630,6 +713,9 @@ Alternatively, you can trigger synchronization during editing:
 1. Choose **Save changes**.
 If a Skills record’s GitHub source needs a user to approve access, the console shows **Authorize on GitHub**, and the record has the status **Update pending authorization** until the approval completes.
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 1. From the record detail page in the [Bedrock-AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#), choose the **Sync** button in the header actions.
 
 1. In the confirmation dialog, review the message that syncing will revert the record to draft state.
@@ -643,12 +729,17 @@ Alternatively, you can trigger synchronization during editing:
 
 1. Choose **Save changes**.
 
+------
+
 The record transitions to UPDATING status during synchronization. After completion, it returns to DRAFT with updated descriptors from the source. If synchronization fails, the record transitions to UPDATE\_FAILED status with the error details available in the Status Reason field. For troubleshooting, see [Record synchronization errors](registry-troubleshooting.md#registry-troubleshooting-sync-errors).
 
 ### AWS CLI
 <a name="registry-sync-trigger-cli"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```bash
 aws agent-registry-control update-registry-record \
@@ -658,6 +749,9 @@ aws agent-registry-control update-registry-record \
   --region us-east-1
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 aws bedrock-agentcore-control update-registry-record \
   --registry-id $REGISTRY_ID \
@@ -666,10 +760,15 @@ aws bedrock-agentcore-control update-registry-record \
   --region us-east-1
 ```
 
+------
+
 ### AWS SDK
 <a name="registry-sync-trigger-sdk"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```python
 import boto3
@@ -684,6 +783,9 @@ response = client.update_registry_record(
 print(f"Status: {response['status']}")
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```python
 import boto3
 
@@ -696,6 +798,8 @@ response = client.update_registry_record(
 )
 print(f"Status: {response['status']}")
 ```
+
+------
 
 **Note**  
 If the record is in a non-DRAFT status (e.g., APPROVED), the update creates a new DRAFT revision. The approved revision remains discoverable.

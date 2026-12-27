@@ -161,6 +161,9 @@ On version `2026-07-28` and later, the gateway returns a `-32021` error (HTTP `4
 In form mode, the server sends a structured schema for the client to fill out. The request remains open while waiting for the response.
 
 **Example**  
+
+------
+#### [ Python requests package (2025-11-25 and earlier) ]
 On these versions, the client declares the elicitation capability during `initialize`, and the elicitation arrives as an `elicitation/create` request on the open SSE stream. Set the `MCP-Protocol-Version` header to a version that your gateway supports.  
 
 ```python
@@ -219,6 +222,9 @@ for event in client.events():
         print(f"Tool result: {data['result']}")
         break
 ```
+
+------
+#### [ Python requests package (2026-07-28) ]
 On version `2026-07-28`, elicitation uses the multi round-trip requests pattern instead of a server-initiated request on the SSE stream. The client declares the elicitation capability in `_meta` on each request. If the tool needs input, the response is an `input_required` result containing `inputRequests` and an opaque `requestState`. The client gathers the input and retries the original request with a new `id`, the `inputResponses`, and the unmodified `requestState`. Sessions and the `initialize` handshake are not used. Your gateway’s `supportedVersions` must include `2026-07-28`.  
 
 ```python
@@ -274,6 +280,9 @@ if result.get("resultType") == "input_required":
 print(f"Tool result: {result}")
 ```
 
+------
+#### [ MCP Client ]
+
 ```python
 from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
@@ -308,6 +317,9 @@ asyncio.run(use_elicitation(
 ))
 ```
 
+------
+#### [ Strands MCP Client ]
+
 ```python
 from mcp.client.streamable_http import streamablehttp_client
 from mcp.types import ElicitResult
@@ -335,6 +347,9 @@ with mcp_client:
     response = agent("Delete the file s3://my-bucket/important-file using AWS CLI")
     print(response)
 ```
+
+------
+#### [ LangGraph MCP Client ]
 
 ```python
 from langchain_mcp_adapters.client import MultiServerMCPClient
@@ -375,12 +390,17 @@ result = await agent.ainvoke(
 )
 ```
 
+------
+
 ### URL mode example
 <a name="gateway-mcp-elicitation-examples-url"></a>
 
 In URL mode, the server sends a URL that the user must visit to complete an action (typically OAuth authentication). The request remains open while waiting for the user to complete the action at the URL.
 
 **Example**  
+
+------
+#### [ Python requests package (2025-11-25 and earlier) ]
 On these versions, the URL elicitation arrives as an `elicitation/create` request on the open SSE stream within an MCP session. Set the `MCP-Protocol-Version` header to a version that your gateway supports.  
 
 ```python
@@ -432,6 +452,9 @@ for event in client.events():
         print(f"Tool result: {data['result']}")
         break
 ```
+
+------
+#### [ Python requests package (2026-07-28) ]
 On version `2026-07-28`, the URL elicitation arrives as an `input_required` result through the multi round-trip requests pattern instead of on the SSE stream. The user completes the action at the URL, then the client retries the original request with a new `id`, the `inputResponses`, and the unmodified `requestState`. Sessions are not used. Your gateway’s `supportedVersions` must include `2026-07-28`.  
 
 ```python
@@ -491,6 +514,9 @@ if result.get("resultType") == "input_required":
 print(f"Tool result: {result}")
 ```
 
+------
+#### [ MCP Client ]
+
 ```python
 from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
@@ -531,6 +557,9 @@ asyncio.run(use_url_elicitation(
 ))
 ```
 
+------
+#### [ Strands MCP Client ]
+
 ```python
 from mcp.client.streamable_http import streamablehttp_client
 from mcp.types import ElicitResult
@@ -562,6 +591,9 @@ with mcp_client:
     response = agent("Access the my-org/my-repo GitHub repository")
     print(response)
 ```
+
+------
+#### [ LangGraph MCP Client ]
 
 ```python
 from langchain_mcp_adapters.client import MultiServerMCPClient
@@ -602,3 +634,5 @@ result = await agent.ainvoke(
     {"messages": [{"role": "user", "content": "Access the my-org/my-repo GitHub repository"}]}
 )
 ```
+
+------

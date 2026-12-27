@@ -203,6 +203,9 @@ After the payment auth is created, the console selects it for the connector. Cho
 The following examples show more ways to create wallet connectors, including Payment Managers with JWT authorization.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 After you add the Payment Manager (`agentcore add payment-manager`), add a connector. Use Quick create for Coinbase, or add your own Coinbase or Stripe (Privy) credentials.  
  **Coinbase, Quick create (recommended):**   
 Quick create provisions the Coinbase credential provider for you, so you do not pass any API keys:  
@@ -252,6 +255,9 @@ agentcore add payment-connector \
 
 agentcore deploy
 ```
+
+------
+#### [ AgentCore SDK ]
 The AgentCore SDK supports Coinbase **Quick create** (shown first) and manual provisioning. The manual examples that follow pass provider credentials directly. The IAM examples use the convenience method `create_payment_manager_with_connector`, which creates the Payment Manager, credential provider, and connector in a single call. This method does not accept an authorizer configuration, so the JWT examples create each resource separately.  
  **Coinbase, Quick create (recommended):**   
 With Quick create, you create the connector with an empty `credential_provider_configurations` list and `provision_mode="QUICK_CREATE"`. The connector returns status `PENDING_AUTHENTICATION` and an authorization URL. After you authorize through Coinbase, the service provisions the credential provider and the connector reaches `READY`.  
@@ -471,6 +477,9 @@ manager_arn = manager["paymentManagerArn"]
 connector_id = connector["paymentConnectorId"]
 provider_arn = provider["credentialProviderArn"]
 ```
+
+------
+#### [  AWS CLI ]
  **Coinbase, Quick create (recommended):**   
 With Quick create, you create the connector with an empty credential-provider-configurations list and `--provision-mode QUICK_CREATE`. You do not create a credential provider first.  
 
@@ -532,6 +541,9 @@ aws bedrock-agentcore-control create-payment-connector \
   }]' \
   --region us-east-1
 ```
+
+------
+#### [  AWS SDK ]
  **Coinbase, Quick create (recommended):**   
 With Quick create, you create the connector with an empty `credentialProviderConfigurations` list and `provisionMode="QUICK_CREATE"`. You do not create a credential provider first.  
 
@@ -628,6 +640,8 @@ payment_connector = client.create_payment_connector(
 )
 ```
 
+------
+
 ## Rotate service-managed connector credentials
 <a name="payments-rotate-connector-credentials"></a>
 
@@ -696,6 +710,9 @@ Rotate the API key as routine maintenance. Amazon Bedrock AgentCore registers th
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [Amazon Bedrock AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/).
 
 1. In the navigation pane, under **Connections**, choose **Payments**.
@@ -709,6 +726,9 @@ Rotate the API key as routine maintenance. Amazon Bedrock AgentCore registers th
 1. In the **Rotate API secrets** dialog box, review the warning. Rotation deletes the current API secrets and creates new ones by using the Coinbase account that you linked with this payment auth. All connectors that use this payment auth are also affected.
 
 1. Choose **Rotate**. The console displays a message that rotation can take up to one minute. When rotation finishes, a success message confirms that the API secrets were rotated.
+
+------
+#### [  AWS CLI ]
 Confirm that the connector is eligible, and note its current `credentialsUpdatedAt` value:  
 
 ```bash
@@ -726,6 +746,9 @@ aws bedrock-agentcore-control rotate-payment-connector-credentials \
   --credentials-to-rotate '{"coinbaseCDP": {"secrets": ["API_KEY"]}}' \
   --region us-east-1
 ```
+
+------
+#### [ AgentCore CLI ]
 After checking [connector eligibility](#payments-rotate-eligibility), rotate its service-managed API key:  
 
 ```bash
@@ -736,6 +759,9 @@ agentcore payment connector rotate-credentials \
   --region us-east-1
 ```
  `--secrets` selects credential kinds, not new secret values. The service creates the replacement.
+
+------
+#### [  AWS SDK ]
 
 ```python
 import boto3
@@ -764,6 +790,8 @@ print(f"Status: {response['status']}")
 print(f"Rotation completed at: {response['lastUpdatedAt']}")
 ```
 
+------
+
 ### Rotate the Wallet secret
 <a name="payments-rotate-wallet-secret"></a>
 
@@ -773,6 +801,9 @@ Rotate the Wallet secret only if it is compromised or lost. A Coinbase CDP proje
 Expect up to one minute of downtime for the `ProcessPayment` API while the Wallet secret rotates. Plan the rotation for a period of low payment activity, and make sure that your agent handles failed payments gracefully.
 
 **Example**  
+
+------
+#### [ Console ]
 
 1. Open the [Amazon Bedrock AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/).
 
@@ -786,6 +817,9 @@ Expect up to one minute of downtime for the `ProcessPayment` API while the Walle
 
 1. Choose **Rotate**. The console displays a message that rotation can take up to one minute. When rotation finishes, a success message confirms that the Wallet secret was rotated.
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore-control rotate-payment-connector-credentials \
   --payment-manager-id <paymentManagerId> \
@@ -795,6 +829,9 @@ aws bedrock-agentcore-control rotate-payment-connector-credentials \
 ```
 Confirm that payments succeed after the rotation, because the Wallet secret signs every wallet write operation.
 
+------
+#### [ AgentCore CLI ]
+
 ```bash
 agentcore payment connector rotate-credentials \
   --manager-id <paymentManagerId> \
@@ -803,6 +840,9 @@ agentcore payment connector rotate-credentials \
   --region us-east-1
 ```
 The same eligibility and downtime requirements apply. Confirm that payments succeed after the rotation.
+
+------
+#### [  AWS SDK ]
 
 ```python
 response = client.rotate_payment_connector_credentials(
@@ -815,6 +855,8 @@ print(f"Status: {response['status']}")
 print(f"Rotation completed at: {response['lastUpdatedAt']}")
 ```
 
+------
+
 ### Rotate both secrets in one request
 <a name="payments-rotate-both"></a>
 
@@ -826,6 +868,9 @@ To keep the two rotations independent, send a separate request for each secret. 
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore-control rotate-payment-connector-credentials \
   --payment-manager-id <paymentManagerId> \
@@ -833,6 +878,9 @@ aws bedrock-agentcore-control rotate-payment-connector-credentials \
   --credentials-to-rotate '{"coinbaseCDP": {"secrets": ["API_KEY", "WALLET_SECRET"]}}' \
   --region us-east-1
 ```
+
+------
+#### [ AgentCore CLI ]
 
 ```bash
 agentcore payment connector rotate-credentials \
@@ -843,6 +891,9 @@ agentcore payment connector rotate-credentials \
 ```
 Pass the credential kinds as space-separated values. You can add `--client-token <token>` for idempotent retries; reuse that token only when retrying the same request.
 
+------
+#### [  AWS SDK ]
+
 ```python
 response = client.rotate_payment_connector_credentials(
     paymentManagerId="<paymentManagerId>",
@@ -852,6 +903,8 @@ response = client.rotate_payment_connector_credentials(
     }
 )
 ```
+
+------
 
 ### Errors
 <a name="payments-rotate-errors"></a>

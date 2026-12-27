@@ -106,6 +106,9 @@ The `stickinessConfiguration` tells the gateway to use the `x-session-id` header
 For observability, your agent must also set this same session ID in its trace context (for example, as `session.id` baggage). This lets online evaluation score agent sessions and traces, and attribute them to the correct A/B test treatment.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 If you don’t have an AgentCore CLI project, create one:  
 
 ```bash
@@ -143,6 +146,9 @@ agentcore add gateway-target \
   --target-configuration file://control-target.json
 ```
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore-control create-gateway \
   --name cs-3p-abtest-gw \
@@ -175,6 +181,8 @@ aws bedrock-agentcore-control create-gateway-target \
     }
   ]'
 ```
+
+------
 
 For the AgentCore CLI workflow, create `treatment-target.json` with the treatment name and function URL, then add it with the same command:
 
@@ -275,6 +283,9 @@ Your agent is now a gateway target emitting telemetry. Two steps remain:
 When you send traffic through the gateway, direct it to the control variant’s target. The gateway splits all traffic arriving at the control target across the control (`C`) and treatment (`T1`) targets according to your A/B test configuration.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 Add one online evaluation config per variant — using the `service.name` and event log group from [Step 1: Instrument your agent for AgentCore observability](#ab-testing-3p-step1-observability) as the data source — then start the test in `target-based` mode:  
 
 ```bash
@@ -303,7 +314,12 @@ agentcore eval ab-test target-based run \
   --gateway-filter '{"targetPaths":["/customer-support-control/*"]}'
 ```
 Each online evaluation create command returns an `onlineEvaluationConfigId`, and the A/B test command returns an `abTestId`. Use `agentcore eval ab-test get --id <ab-test-id>` to view per-variant results and `agentcore eval ab-test stop --id <ab-test-id>` to end the test.
+
+------
+#### [  AWS SDK (boto3) ]
 Create one online evaluation config per variant with `create_online_evaluation_config`. Set `serviceNames` to the endpoint’s `service.name` and `logGroupNames` to its event log group. Then create the test with `create_ab_test`, using `perVariantOnlineEvaluationConfig`. For the full boto3 example — including polling results and stopping the test — see [Run an A/B test with target-based routing](ab-testing-target-based.md), starting from the **Create the A/B test** step.
+
+------
 
 ### Send traffic
 <a name="ab-testing-3p-send-traffic"></a>

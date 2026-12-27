@@ -37,6 +37,9 @@ Some scopes match the OpenTelemetry prefixes but are not GenAI agent frameworks.
 The service classifies each span into one of three types using the standard identifying attribute for its convention. Set this attribute on every span you want evaluated. Its value tells the service what the span represents, and the service reads it from the span itself, regardless of where the conversation content is stored.
 
 **Example**  
+
+------
+#### [ OpenTelemetry ]
 The service classifies spans using `gen_ai.operation.name`, and falls back to `traceloop.span.kind` when the operation name is absent.  
 
 
@@ -45,6 +48,9 @@ The service classifies spans using `gen_ai.operation.name`, and falls back to `t
 | Invoke agent |  `gen_ai.operation.name` = `invoke_agent` (or `traceloop.span.kind` = `workflow`) | 
 | Execute tool |  `gen_ai.operation.name` = `execute_tool` (or `traceloop.span.kind` = `tool`) | 
 | Inference |  `gen_ai.operation.name` = `chat` (or `llm.request.type` = `chat`) | 
+
+------
+#### [ OpenInference ]
 The service classifies spans using `openinference.span.kind`.  
 
 
@@ -53,6 +59,8 @@ The service classifies spans using `openinference.span.kind`.
 | Invoke agent |  `openinference.span.kind` = `AGENT` or `CHAIN`  | 
 | Execute tool |  `openinference.span.kind` = `TOOL`  | 
 | Inference |  `openinference.span.kind` = `LLM`  | 
+
+------
 
 ## How evaluation fields are extracted
 <a name="generic-extraction"></a>

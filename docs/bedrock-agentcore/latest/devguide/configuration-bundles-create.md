@@ -8,6 +8,9 @@ Create a configuration bundle to store a versioned snapshot of your agent’s dy
 <a name="create-bundle-examples"></a>
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 Create a bundle directly:  
 
 ```bash
@@ -42,6 +45,9 @@ Sample `components.json`:
 }
 ```
 
+------
+#### [  AWS SDK (boto3) ]
+
 ```python
 import boto3
 import uuid
@@ -71,6 +77,8 @@ print(f"Bundle ID: {response['bundleId']}")
 print(f"Bundle ARN: {response['bundleArn']}")
 print(f"Version ID: {response['versionId']}")
 ```
+
+------
 
 ## Request parameters
 <a name="create-bundle-params"></a>

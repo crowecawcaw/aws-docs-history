@@ -24,11 +24,17 @@ Store the key as an API key credential provider in AgentCore Identity. For conso
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore-control create-api-key-credential-provider \
   --name my-guardrail-provider-key \
   --api-key "<your provider API key>"
 ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 ```python
 import boto3
@@ -41,6 +47,8 @@ response = client.create_api_key_credential_provider(
 )
 print(response["credentialProviderArn"])
 ```
+
+------
 
 Keep the `credentialProviderArn` from the response. You use it when you register the provider.
 
@@ -211,6 +219,9 @@ You can register providers on an existing engine, or when you create the engine.
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Open the [AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#), choose **Policy**, and then choose your policy engine.
 
 1. In the **Guardrail providers** section, choose **Register guardrail provider**. The list already includes **Bedrock Guardrails (provided by default)**.  
@@ -227,6 +238,9 @@ You can register providers on an existing engine, or when you create the engine.
 
    The provider appears in the **Guardrail providers** list with its endpoint and the authentication type **API key**.  
 ![Guardrail providers list showing Bedrock Guardrails provided by default and Check Point registered with endpoint https://api.lakera.ai and authentication type API key.](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/images/policy/3p-guardrail-providers-registered.png)
+
+------
+#### [  AWS CLI ]
 To register a provider on an existing engine:  
 
 ```bash
@@ -262,6 +276,9 @@ aws bedrock-agentcore-control create-policy-engine \
   }'
 ```
 
+------
+#### [  AWS Python SDK (Boto3) ]
+
 ```python
 import boto3
 
@@ -285,6 +302,8 @@ client.update_policy_engine(
 # UpdatePolicyEngine returns 202 - wait until the engine is ACTIVE again
 client.get_waiter("policy_engine_active").wait(policyEngineId=ENGINE_ID)
 ```
+
+------
 
 An update changes only the providers and fields that you name. To register another provider, call `UpdatePolicyEngine` with that provider’s ID and a `credentialProvider`. To change the URL back to the provider’s default URL, send `"url": {}`.
 

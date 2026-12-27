@@ -399,6 +399,9 @@ To configure an S3 Files access point, specify the access point ARN and mount pa
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -424,6 +427,9 @@ To configure an S3 Files access point, specify the access point ARN and mount pa
        }
      }]'
    ```
+
+------
+#### [  AWS SDK ]
 
 1. Python example using boto3 to create an AgentCore Runtime with an S3 Files access point.
 
@@ -458,6 +464,8 @@ To configure an S3 Files access point, specify the access point ARN and mount pa
    )
    ```
 
+------
+
 For PUBLIC mode, keep the access point configuration and set `platformVersion="V2"` and `networkConfiguration={"networkMode": "PUBLIC"}`.
 
 ### Configure an Amazon EFS access point
@@ -466,6 +474,9 @@ For PUBLIC mode, keep the access point configuration and set `platformVersion="V
 To configure an EFS access point, specify the access point ARN and mount path in `filesystemConfigurations`. Use the VPC configuration below for VPC mode. For PUBLIC mode, use platform version V2 and replace the network configuration with `{"networkMode": "PUBLIC"}`; the access point configuration and mount path do not change.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. 
 
@@ -492,6 +503,9 @@ To configure an EFS access point, specify the access point ARN and mount path in
        }
      }]'
    ```
+
+------
+#### [  AWS SDK ]
 
 1. Python example using boto3 to create an AgentCore Runtime with an EFS access point.
 
@@ -526,6 +540,8 @@ To configure an EFS access point, specify the access point ARN and mount path in
    )
    ```
 
+------
+
 For PUBLIC mode, keep the access point configuration and set `platformVersion="V2"` and `networkConfiguration={"networkMode": "PUBLIC"}`.
 
 ### Configure an Amazon S3 bucket mount
@@ -543,6 +559,9 @@ Include `{runtimeSessionId}` in the prefix. AgentCore Runtime replaces it with t
 The following examples create an agent runtime with a per-session S3 bucket mount. Replace `<account-id>` with your AWS account ID, `<region>` with your Region, and {{amzn-s3-demo-bucket}} with your bucket name.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 In your AgentCore CLI project, run the following AgentCore CLI commands to add an agent runtime with a per-session Amazon S3 bucket mount and deploy it. Replace {{myagent}} with the name of your agent. The execution role needs the permissions described in this [section](#configure-s3-bucket-mount-per-session-role-policy).  
 
 ```bash
@@ -551,6 +570,9 @@ agentcore add runtime --name myagent --language python --platform-version V2 \
   --filesystem-configurations '[{"s3BucketMount":{"bucket":"amzn-s3-demo-bucket","mountPath":"/mnt/data","prefix":"sessions/{runtimeSessionId}/"}}]'
 agentcore deploy
 ```
+
+------
+#### [  AWS CLI ]
 
 1. 
 
@@ -573,6 +595,9 @@ agentcore deploy
        }
      }]'
    ```
+
+------
+#### [  AWS SDK ]
 
 1. Python example using boto3 to create an AgentCore Runtime with a per-session S3 bucket mount.
 
@@ -602,6 +627,8 @@ agentcore deploy
        ]
    )
    ```
+
+------
 
 When a session with `runtimeSessionId` `session-a-0123456789abcdef0123456789ab` writes `/mnt/data/report.md`, the object is stored at `sessions/session-a-0123456789abcdef0123456789ab/report.md`. A session with ID `session-b-0123456789abcdef0123456789ab` writes to `sessions/session-b-0123456789abcdef0123456789ab/report.md` and can’t see the first session’s files through its mount.
 
@@ -707,6 +734,9 @@ Add `filesystemConfigurations` with a `sessionStorage` entry when creating or up
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -724,6 +754,9 @@ Add `filesystemConfigurations` with a `sessionStorage` entry when creating or up
        }
      }]'
    ```
+
+------
+#### [  AWS SDK ]
 
 1. Python example using boto3 to create an AgentCore Runtime with session storage.
 
@@ -750,6 +783,8 @@ Add `filesystemConfigurations` with a `sessionStorage` entry when creating or up
    )
    ```
 
+------
+
 You can also add session storage to an existing agent runtime using [UpdateAgentRuntime](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_UpdateAgentRuntime.html) with the same `filesystemConfigurations` parameter.
 
 ### Configure a capacity provider volume
@@ -758,6 +793,9 @@ You can also add session storage to an existing agent runtime using [UpdateAgent
 To mount a capacity provider volume, first define the volume on the capacity provider. Then reference it by name in `filesystemConfigurations` when you create the agent runtime. This applies to runtimes that use the Instances compute type.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. Define the volume on the capacity provider (in `ec2Configuration.volumes`) when you create it, then reference it by `volumeName` on the agent runtime.
 
@@ -780,6 +818,9 @@ To mount a capacity provider volume, first define the volume on the capacity pro
        }
      }]'
    ```
+
+------
+#### [  AWS SDK ]
 
 1. Python example using boto3 to create an AgentCore Runtime on Instances with a capacity provider volume.
 
@@ -809,6 +850,8 @@ To mount a capacity provider volume, first define the volume on the capacity pro
        ]
    )
    ```
+
+------
 
 The `volumeName` must match a volume defined in the capacity provider’s `ec2Configuration.volumes`. For the steps to define volumes on the capacity provider, see [Get started with Instances using the AWS CLI](runtime-instances-get-started-cli.md).
 

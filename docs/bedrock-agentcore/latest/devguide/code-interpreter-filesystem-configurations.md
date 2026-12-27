@@ -178,6 +178,9 @@ The following sections show both API calls for each file system type.
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -199,6 +202,9 @@ The following sections show both API calls for each file system type.
        }
      }]'
    ```
+
+------
+#### [  AWS SDK ]
 
 1. Python example using boto3 to create a code interpreter with an S3 Files access point.
 
@@ -229,9 +235,14 @@ The following sections show both API calls for each file system type.
    )
    ```
 
+------
+
  **Data plane: `StartCodeInterpreterSession` ** 
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. 
 
@@ -248,6 +259,9 @@ The following sections show both API calls for each file system type.
        }
      }]'
    ```
+
+------
+#### [  AWS SDK ]
 
 1. Python example using boto3 to start a code interpreter session with an S3 Files access point.
 
@@ -274,12 +288,17 @@ The following sections show both API calls for each file system type.
    session_id = response["sessionId"]
    ```
 
+------
+
 ### Configure an Amazon EFS access point
 <a name="_configure_an_amazon_efs_access_point"></a>
 
  **Control plane: `CreateCodeInterpreter` ** 
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. 
 
@@ -302,6 +321,9 @@ The following sections show both API calls for each file system type.
        }
      }]'
    ```
+
+------
+#### [  AWS SDK ]
 
 1. Python example using boto3 to create a code interpreter with an EFS access point.
 
@@ -332,9 +354,14 @@ The following sections show both API calls for each file system type.
    )
    ```
 
+------
+
  **Data plane: `StartCodeInterpreterSession` ** 
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. 
 
@@ -351,6 +378,9 @@ The following sections show both API calls for each file system type.
        }
      }]'
    ```
+
+------
+#### [  AWS SDK ]
 
 1. Python example using boto3 to start a code interpreter session with an EFS access point.
 
@@ -376,6 +406,8 @@ The following sections show both API calls for each file system type.
    
    session_id = response["sessionId"]
    ```
+
+------
 
 ### Combine file systems
 <a name="_combine_file_systems"></a>

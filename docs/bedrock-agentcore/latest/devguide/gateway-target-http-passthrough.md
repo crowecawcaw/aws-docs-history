@@ -81,6 +81,9 @@ The following examples create a passthrough target that routes to different type
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. Passthrough targets need a gateway created without `--protocol-type MCP`. Create the gateway, and declare each OAuth credential that a target uses:
 
    ```bash
@@ -182,6 +185,9 @@ The following examples create a passthrough target that routes to different type
      }'
    agentcore deploy
    ```
+
+------
+#### [  AWS CLI ]
 
 1. Route to an A2A agent using an OAuth credential:
 
@@ -302,6 +308,8 @@ The following examples create a passthrough target that routes to different type
        ]
    }'
    ```
+
+------
 
 ## Invoking an HTTP passthrough target
 <a name="gateway-target-http-passthrough-invoke"></a>

@@ -97,6 +97,9 @@ The following example configures a Lambda decision hook before each invocation, 
 ```
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 Apply the hooks:  
 
 ```bash
@@ -104,6 +107,9 @@ aws bedrock-agentcore-control update-harness \
   --harness-id "MyHarness-UuFdkQoXSL" \
   --hooks file://hooks.json
 ```
+
+------
+#### [ Boto3 ]
 Load and apply the same configuration:  
 
 ```python
@@ -120,6 +126,8 @@ client.update_harness(
     hooks=hooks,
 )
 ```
+
+------
 
 When you pass `hooks` to `UpdateHarness`, the supplied list replaces the existing hook configuration. Pass an empty list to remove all hooks. Omit `hooks` to retain the existing configuration.
 

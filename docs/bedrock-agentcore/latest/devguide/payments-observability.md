@@ -18,11 +18,19 @@ After you complete the following setup procedures, data plane API calls (for exa
 Create a log group:
 
 **Example**  
+
+------
+#### [ Console ]
 Open the CloudWatch console, go to **Logs > Log groups**, and choose **Create log group**. Enter a name like `/bedrock-agentcore/payments/my-logs` and select your preferred retention period.
+
+------
+#### [  AWS CLI ]
 
 ```bash
 aws logs create-log-group --log-group-name /bedrock-agentcore/payments/my-logs
 ```
+
+------
 
 ## IAM permissions
 <a name="payments-observability-iam"></a>
@@ -296,6 +304,9 @@ On `CreatePaymentIntent`, and on `CancelPaymentIntent` before checkout starts, `
 <a name="payments-observability-enable"></a>
 
 **Example**  
+
+------
+#### [ Console ]
 From the Payment Manager details page in the Amazon Bedrock AgentCore console:  
 
 1. Navigate to the **Log deliveries and tracing** section.
@@ -304,6 +315,9 @@ From the Payment Manager details page in the Amazon Bedrock AgentCore console:
 
 1. Enable traces to view spans in AWS X-Ray.
 The **Observability** section on the Payment Manager details page provides real-time metrics including session counts, API invocations, transaction success rates, and error rates.
+
+------
+#### [  AWS CLI ]
 
 ```bash
 # Step 1: Allow vended log delivery for your Payment Manager
@@ -342,6 +356,9 @@ aws logs create-delivery \
     --delivery-source-name "payments-traces" \
     --delivery-destination-arn "arn:aws:logs:us-west-2:123456789012:delivery-destination:payments-trace-destination"
 ```
+
+------
+#### [  AWS SDK ]
 
 ```python
 import boto3
@@ -395,5 +412,7 @@ logs_client.create_delivery(
     deliveryDestinationArn=trace_destination["deliveryDestination"]["arn"]
 )
 ```
+
+------
 
 For more information on AgentCore observability, see [AgentCore Observability](observability.md). For gateway-specific metrics and spans, see [AgentCore generated gateway observability data](observability-gateway-metrics.md).

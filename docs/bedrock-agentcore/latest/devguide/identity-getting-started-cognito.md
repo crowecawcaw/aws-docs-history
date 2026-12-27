@@ -142,6 +142,9 @@ This credential provider will be used by your agent’s code to get access token
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. Create the credential provider directly. The command returns the callback URL that you need in the next step. The AgentCore CLI accepts secrets from a file or standard input, not as inline arguments.
 
    ```bash
@@ -155,6 +158,9 @@ This credential provider will be used by your agent’s code to get access token
    
    echo "OAuth2 Callback URL: $OAUTH2_CALLBACK_URL"
    ```
+
+------
+#### [  AWS CLI ]
 
 1. 
 
@@ -179,6 +185,8 @@ This credential provider will be used by your agent’s code to get access token
    
    echo "OAuth2 Callback URL: $OAUTH2_CALLBACK_URL"
    ```
+
+------
 
 ## Step 2.5: Add the callback URL to your OAuth 2.0 authorization server
 <a name="identity-update-credential-provider"></a>

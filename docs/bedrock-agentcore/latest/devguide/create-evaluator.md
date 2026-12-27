@@ -57,12 +57,12 @@ Custom evaluators that use ground truth placeholders ( `assertions` , `expected_
 The API returns the evaluator ARN, ID, creation timestamp, and initial status. Once created, the evaluator can be referenced in online evaluation configurations.
 
 **Topics**
-+ [Code samples for AgentCore CLI, AgentCore SDK, and AWS SDK](#custom-evaluator-code-samples)
++ [Code samples for the AgentCore CLI, AWS SDK, and AWS CLI](#custom-evaluator-code-samples)
 + [Custom evaluator config examples with ground truth](#custom-evaluator-gt-examples)
 + [Console](#create-evaluator-console)
 + [Custom evaluator best practices](#custom-evaluator-best-practices)
 
-## Code samples for AgentCore CLI, AgentCore SDK, and AWS SDK
+## Code samples for the AgentCore CLI, AWS SDK, and AWS CLI
 <a name="custom-evaluator-code-samples"></a>
 
 The following code samples demonstrate how to create custom evaluators using different development approaches. Choose the method that best fits your development environment and preferences.
@@ -133,6 +133,9 @@ Using either configuration, you can create the custom evaluator through the API 
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
@@ -144,30 +147,12 @@ Using either configuration, you can create the custom evaluator through the API 
      --rating-scale '{"categorical":[{"label":"Pass","definition":"Meets the evaluation criteria"},{"label":"Fail","definition":"Does not meet the evaluation criteria"}]}'
    ```
 
-   Store the `instructions` text from the preceding configuration in `evaluator-instructions.txt` as plain text. Replace each `\n` escape with a real line break. Pass the rating scale as a preset name or inline JSON. An evaluator that the AgentCore CLI deploys uses `maxTokens` 4096 and `temperature` 0. To set other inference parameters, use the AgentCore SDK, AWS SDK, or AWS CLI tab. Numerical rating values must be integers. The example uses a categorical scale. To reuse the numerical scale from the preceding configuration, use the AgentCore SDK, AWS SDK, or AWS CLI tab. This command adds the evaluator to your local `agentcore.json` configuration. Run `agentcore deploy` to create it in your AWS account. In the AgentCore CLI, the `--rating-scale` option takes a single numerical or categorical scale. To define dimensions, use the AWS SDK or AWS CLI tab with a configuration like the one in [Custom multi-dimension evaluators](multi-dimension-evaluators.md).
+   Store the `instructions` text from the preceding configuration in `evaluator-instructions.txt` as plain text. Replace each `\n` escape with a real line break. Pass the rating scale as a preset name or inline JSON. An evaluator that the AgentCore CLI deploys uses `maxTokens` 4096 and `temperature` 0. To set other inference parameters, use the AWS SDK or AWS CLI tab. Numerical rating values must be integers. The example uses a categorical scale. To reuse the numerical scale from the preceding configuration, use the AWS SDK or AWS CLI tab. This command adds the evaluator to your local `agentcore.json` configuration. Run `agentcore deploy` to create it in your AWS account. In the AgentCore CLI, the `--rating-scale` option takes a single numerical or categorical scale. To define dimensions, use the AWS SDK or AWS CLI tab with a configuration like the one in [Custom multi-dimension evaluators](multi-dimension-evaluators.md).
 **Note**  
 Run this from inside an AgentCore project directory created with `agentcore create`.
 
-1. 
-
-   ```python
-   import json
-   from bedrock_agentcore_starter_toolkit import Evaluation
-   
-   eval_client = Evaluation()
-   
-   # Load the configuration JSON file
-   with open('custom_evaluator_config.json') as f:
-       evaluator_config = json.load(f)
-   
-   # Create the custom evaluator
-   custom_evaluator = eval_client.create_evaluator(
-       name="your_custom_evaluator_name",
-       level="TRACE",
-       description="Response quality evaluator",
-       config=evaluator_config
-   )
-   ```
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -189,6 +174,9 @@ Run this from inside an AgentCore project directory created with `agentcore crea
    )
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -198,12 +186,17 @@ Run this from inside an AgentCore project directory created with `agentcore crea
        --evaluator-config file://custom_evaluator_config.json
    ```
 
+------
+
 ## Custom evaluator config examples with ground truth
 <a name="custom-evaluator-gt-examples"></a>
 
 The following examples show how to create custom evaluators that use ground truth placeholders for different evaluation scenarios.
 
 **Example**  
+
+------
+#### [ Trajectory compliance evaluator (session-level) ]
 
 1. This evaluator uses an LLM to compare the expected and actual tool trajectories, allowing for nuanced judgment — for example, tolerating minor deviations like extra helper tool calls. It uses the `expected_tool_trajectory` and `actual_tool_trajectory` placeholders.
 
@@ -240,6 +233,9 @@ The following examples show how to create custom evaluators that use ground trut
      --evaluator-config file://trajectory_compliance_config.json
    ```
 
+------
+#### [ Assertion checker evaluator (session-level) ]
+
 1. This evaluator checks whether the agent’s behavior satisfies a set of assertions, returning a categorical PASS/FAIL/INCONCLUSIVE verdict. It uses the `assertions` placeholder along with `context` and `available_tools`.
 
    Save the following as `assertion_checker_config.json` :
@@ -274,6 +270,9 @@ The following examples show how to create custom evaluators that use ground trut
      --description 'Checks whether the agent session satisfies a set of assertions.' \
      --evaluator-config file://assertion_checker_config.json
    ```
+
+------
+#### [ Response similarity evaluator (trace-level) ]
 
 1. This evaluator compares the agent’s actual response against an expected response, scoring semantic similarity. It uses the `expected_response` placeholder to receive the ground truth at evaluation time.
 
@@ -310,6 +309,8 @@ The following examples show how to create custom evaluators that use ground trut
      --description 'Evaluates how closely the agent response matches the expected response.' \
      --evaluator-config file://response_similarity_config.json
    ```
+
+------
 
 ## Console
 <a name="create-evaluator-console"></a>

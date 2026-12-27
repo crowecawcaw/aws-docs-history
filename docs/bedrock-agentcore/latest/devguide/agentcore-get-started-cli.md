@@ -27,7 +27,7 @@ To get started with AWS, you need an AWS account. For information about creating
 +  **uv.** The generated Python project uses `uv` to install and manage dependencies. See [Installing uv](https://docs.astral.sh/uv/getting-started/installation/).
 +  **IAM permissions.** Your identity needs permissions to make AgentCore API calls and to assume the CDK bootstrap roles used during deployment. See [Use the AgentCore CLI](runtime-permissions.md#runtime-permissions-cli).
 +  **Model access.** Amazon Bedrock enables access to foundation models by default. Available models include Amazon Nova, Anthropic Claude, Meta Llama, and Mistral AI models. To use non-foundation models, follow the [model access steps](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html#model-access-sdk-step4).
-+  **Container engine (for local container development only).** Docker, Podman, or Finch is required to run `agentcore dev` with the `agent-python-strands-container` template. Cloud container builds and deployments use AWS CodeBuild and do not require a local container engine. The `agent-python-strands` template in this quickstart uses a `CodeZip` build.
++  **Container engine (for local container development only).** You need Docker, Podman, or Finch to run `agentcore dev` with the `agent-python-strands-container` template. You also need one to build with `ContainerLocal`. For information about local builds, see [Build container images on your machine](#agentcore-get-started-cli-build-local). Cloud container builds and deployments use AWS CodeBuild. The `agent-python-strands` template in this quickstart uses a `CodeZip` build.
 
 This quickstart uses Amazon Bedrock and AgentCore Memory. The CLI’s default recipe does not apply to China Regions. For the CLI-specific alternatives and restrictions, see [CLI project scope in China Regions](#agentcore-get-started-cli-china).
 
@@ -92,6 +92,77 @@ agentcore create \
 The CDK application uploads the container source and uses AWS CodeBuild to build the image and push it to Amazon ECR during deployment. You need a running Docker, Podman, or Finch engine only when testing this container locally with `agentcore dev`.
 
 To run the agent in Strands Box, use a Box template such as `agent-python-strands-box-container`. For more information about Strands Box, see [Get started with Strands Box on AgentCore Runtime](runtime-get-started-box.md).
+
+### Build container images on your machine
+<a name="agentcore-get-started-cli-build-local"></a>
+
+By default, a container build runs in AWS CodeBuild in your account, and the CodeBuild project uses the same VPC as your workload. If your VPC has no internet egress, the build can’t download the dependencies that your Dockerfile installs. With the `ContainerLocal` build type, you build the image on your workstation or CI runner with Docker, Finch, or Podman. During `agentcore deploy`, AWS CDK publishes the image to the ECR repository of your CDK bootstrap stack.
+
+The `ContainerLocal` build type is always an explicit choice. The CLI never selects it for you. Runtimes still start as `CodeZip` and switch to `Container` when the CLI detects a `Dockerfile`. This automatic switch leaves an explicit `ContainerLocal` build alone.
+
+ **Requirements** 
+
+ARM64 support  
+Use a container engine that can build `linux/arm64` images for AgentCore Runtime and Harness. On an x86\_64 host, use ARM64 emulation such as QEMU. The CLI checks for ARM64 support before building and tells you how to add it if it’s missing.
+
+Container engine selection  
+The CLI uses the engine you set in the `CDK_DOCKER` environment variable. For example, set `CDK_DOCKER=finch` to use Finch. The CLI resolves relative paths in `CDK_DOCKER` against your current directory. If you leave `CDK_DOCKER` unset, the CLI detects the engine the same way that `agentcore dev` does.
+
+CDK dependency  
+Use an `@aws/agentcore-cdk` version that supports `ContainerLocal`. If your dependency is too old, the CLI prompts you to update it in your project’s CDK directory and run `npm install`.
+
+ **Select the build type** 
+
+Pass the `--build-config` option, a JSON object, to `agentcore add runtime` or `agentcore add harness`. The following examples add a Runtime and a Harness that use `ContainerLocal`.
+
+```bash
+agentcore add runtime \
+  --name orders \
+  --language python \
+  --build-config '{"build":"ContainerLocal","dockerfile":"Dockerfile"}'
+```
+
+```bash
+agentcore add harness \
+  --name assistant \
+  --dockerfile Dockerfile \
+  --build-config '{"build":"ContainerLocal"}'
+```
+
+The `--build-config` option accepts the following keys.
+
+ `build`   
+Use `ContainerLocal` as the build type.
+
+ `dockerfile`   
+Specify the path to an existing Dockerfile. For a Runtime, you must specify this key when you use `ContainerLocal`. For a Harness, choose one way to specify the path, either this key or the `--dockerfile` option.
+
+ `buildContextPath`   
+Specify the build context directory relative to the project root. The CLI rejects absolute paths. If you omit this key, the build context is `app/<name>/`.
+
+ `customDockerBuildArgs`   
+Specify build arguments as a JSON object of string values.
+
+The following rules apply to the Dockerfile path:
++ Without `buildContextPath`, the CLI resolves `dockerfile` relative to the current directory. It copies the file once to `app/<name>/Dockerfile`. If a `<dockerfile>.dockerignore` file exists, the CLI copies it alongside the Dockerfile. The CLI uses the copy from then on, so later edits to the original file have no effect. If a different `app/<name>/Dockerfile` already exists, the command fails. To use the existing file, set `"dockerfile": "app/<name>/Dockerfile"`.
++ With `buildContextPath`, `dockerfile` is relative to that build context, and the CLI uses the file in place.
++ For a Harness, you can’t combine the `--dockerfile` option with `dockerfile` or `buildContextPath` in the JSON.
+
+ **Build and deploy** 
+
+Run `agentcore build` to build the images locally. This command doesn’t push images and doesn’t need AWS credentials, so you can find Dockerfile errors before you deploy. When a build fails, the error names the build context and the Dockerfile.
+
+Run `agentcore deploy` to deploy. CDK builds and pushes only the images that aren’t already in the bootstrap repository, and it reuses your local layer cache. A redeploy with no source changes pushes no image.
+
+If your active `buildx` builder uses the `docker-container` driver, it doesn’t send images to the local image store. The push then fails with `No such image`. During deployment, the CLI selects the builder that uses the `docker` driver for your active Docker context. If the CLI can’t read the Docker context, it warns you. In that case, you need to switch to a builder that uses the `docker` driver. For example, run `docker buildx use default`.
+
+ **Things to know** 
+
+Keep the following points in mind when you use `ContainerLocal`:
++  **You can’t switch the build type of a deployed workload** – Before making changes, `agentcore deploy` rejects switches between `CodeZip` and container builds on deployed Runtimes. It also rejects switches into or out of `ContainerLocal` on deployed workloads. The error message lists the recovery steps. To detect build-type changes, the CLI calls `cloudformation:DescribeStacks` and `cloudformation:GetTemplate`. If your identity lacks these permissions, deployments of projects that use `ContainerLocal` fail. Other deployments continue with a warning.
++  **Build arguments aren’t secret** – They can appear in logs, asset manifests, and image metadata. Keep credentials out of `customDockerBuildArgs`. Only `Container` builds restrict the `AWS_*` and `CODEBUILD_*` keys.
++  **Execution role** – If you set `executionRoleArn` on a `ContainerLocal` workload, the role must have permission to pull from the ECR repository of the CDK bootstrap stack. Otherwise, the deployment succeeds, but the workload fails the first time you invoke it. The CLI warns you about this when you deploy.
++  **Interactive terminal interface** – Use the command-line options to configure `ContainerLocal`.
 
 ### Choose a Runtime model provider
 <a name="agentcore-get-started-cli-model-providers"></a>

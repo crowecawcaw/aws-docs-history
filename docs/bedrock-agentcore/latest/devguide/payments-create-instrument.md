@@ -9,6 +9,9 @@ You can automate the steps on this page with the AgentCore payments skill in the
 
 **Example**  
 
+------
+#### [ AgentCore SDK ]
+
 ```python
 from bedrock_agentcore.payments import PaymentManager
 
@@ -33,6 +36,9 @@ instrument = manager.create_payment_instrument(
 ```
 For Solana compatible chain, use enum `SOLANA` for network input.
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore create-payment-instrument \
     --payment-manager-arn "arn:aws:bedrock-agentcore:us-west-2:123456789012:payment-manager/my-manager" \
@@ -49,6 +55,9 @@ aws bedrock-agentcore create-payment-instrument \
     --region us-west-2
 ```
 For Solana compatible chain, use `"network": "SOLANA"`.
+
+------
+#### [  AWS SDK ]
 
 ```python
 import boto3
@@ -78,6 +87,8 @@ instrument = dp_client.create_payment_instrument(
 ```
 For Solana compatible chain, use enum `SOLANA` for network input.
 
+------
+
 **Note**  
 Once the payment instrument is created, the end user must fund the instrument and grant signing permissions before the agent can process payments. For detailed instructions, see [Fund the wallet and grant agent permissions](payments-fund-wallet.md).
 
@@ -85,6 +96,9 @@ Once the payment instrument is created, the end user must fund the instrument an
 <a name="payments-create-instrument-get"></a>
 
 **Example**  
+
+------
+#### [ AgentCore SDK ]
 
 ```python
 instrument = manager.get_payment_instrument(
@@ -94,6 +108,9 @@ instrument = manager.get_payment_instrument(
 print(f"Status: {instrument['status']}")
 ```
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore get-payment-instrument \
     --payment-manager-arn "arn:aws:bedrock-agentcore:us-west-2:123456789012:payment-manager/my-manager" \
@@ -101,6 +118,9 @@ aws bedrock-agentcore get-payment-instrument \
     --user-id "test-user-123" \
     --region us-west-2
 ```
+
+------
+#### [  AWS SDK ]
 
 ```python
 response = dp_client.get_payment_instrument(
@@ -111,10 +131,15 @@ instrument = response["paymentInstrument"]
 print(f"Status: {instrument['status']}, Network: {instrument['paymentInstrumentDetails']['embeddedCryptoWallet']['network']}")
 ```
 
+------
+
 ## List payment instruments
 <a name="payments-create-instrument-list"></a>
 
 **Example**  
+
+------
+#### [ AgentCore SDK ]
 
 ```python
 instruments = manager.list_payment_instruments(
@@ -124,12 +149,18 @@ for inst in instruments['paymentInstruments']:
     print(f"{inst['paymentInstrumentId']} - {inst['status']}")
 ```
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore list-payment-instruments \
     --payment-manager-arn "arn:aws:bedrock-agentcore:us-west-2:123456789012:payment-manager/my-manager" \
     --user-id "test-user-123" \
     --region us-west-2
 ```
+
+------
+#### [  AWS SDK ]
 
 ```python
 response = dp_client.list_payment_instruments(
@@ -140,10 +171,15 @@ for inst in response['paymentInstruments']:
     print(f"{inst['paymentInstrumentId']} - {inst['status']}")
 ```
 
+------
+
 ## Check instrument balance
 <a name="payments-create-instrument-balance"></a>
 
 **Example**  
+
+------
+#### [ AgentCore SDK ]
 
 ```python
 balance = manager.get_payment_instrument_balance(
@@ -157,6 +193,9 @@ token_balance = balance["tokenBalance"]
 print(f"Balance: {token_balance['amount']} {token_balance['token']} on {token_balance['chain']}")
 ```
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore get-payment-instrument-balance \
     --payment-manager-arn "arn:aws:bedrock-agentcore:us-west-2:123456789012:payment-manager/my-manager" \
@@ -167,6 +206,9 @@ aws bedrock-agentcore get-payment-instrument-balance \
     --token USDC \
     --region us-west-2
 ```
+
+------
+#### [  AWS SDK ]
 
 ```python
 response = dp_client.get_payment_instrument_balance(
@@ -181,10 +223,15 @@ token_balance = response["tokenBalance"]
 print(f"Balance: {token_balance['amount']} {token_balance['token']} on {token_balance['chain']}")
 ```
 
+------
+
 ## Delete a payment instrument
 <a name="payments-create-instrument-delete"></a>
 
 **Example**  
+
+------
+#### [ AgentCore SDK ]
 
 ```python
 manager.delete_payment_instrument(
@@ -194,6 +241,9 @@ manager.delete_payment_instrument(
 )
 ```
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore delete-payment-instrument \
     --payment-manager-arn "arn:aws:bedrock-agentcore:us-west-2:123456789012:payment-manager/my-manager" \
@@ -202,6 +252,9 @@ aws bedrock-agentcore delete-payment-instrument \
     --region us-west-2
 ```
 
+------
+#### [  AWS SDK ]
+
 ```python
 dp_client.delete_payment_instrument(
     paymentManagerArn=PAYMENT_MANAGER_ARN,
@@ -209,3 +262,5 @@ dp_client.delete_payment_instrument(
     paymentInstrumentId="payment-instrument-abc123"
 )
 ```
+
+------

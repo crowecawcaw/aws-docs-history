@@ -91,6 +91,9 @@ To enforce enterprise policies that cannot be overridden, create a custom browse
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -109,6 +112,9 @@ To enforce enterprise policies that cannot be overridden, create a custom browse
        }
      ]'
    ```
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -137,6 +143,9 @@ To enforce enterprise policies that cannot be overridden, create a custom browse
    print(f"Created browser: {browser_id}")
    ```
 
+------
+#### [ API ]
+
 1. 
 
    ```bash
@@ -161,6 +170,8 @@ To enforce enterprise policies that cannot be overridden, create a custom browse
      }'
    ```
 
+------
+
 ## Starting a session with recommended policies
 <a name="browser-enterprise-policies-recommended"></a>
 
@@ -170,6 +181,9 @@ Recommended policies can be applied to sessions using the default browser ( `aws
 For the default browser, set `browserIdentifier` to `aws.browser.v1`.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. 
 
@@ -191,6 +205,9 @@ For the default browser, set `browserIdentifier` to `aws.browser.v1`.
        }
      ]'
    ```
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -220,6 +237,9 @@ For the default browser, set `browserIdentifier` to `aws.browser.v1`.
    print(f"Session ID: {response['sessionId']}")
    ```
 
+------
+#### [ API ]
+
 1. 
 
    ```bash
@@ -245,6 +265,8 @@ For the default browser, set `browserIdentifier` to `aws.browser.v1`.
        ]
      }'
    ```
+
+------
 
 ## Considerations
 <a name="browser-enterprise-policies-considerations"></a>

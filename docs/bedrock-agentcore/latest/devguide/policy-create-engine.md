@@ -23,6 +23,9 @@ A policy engine name must match `[A-Za-z][A-Za-z0-9_]*` and be at most 48 charac
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. In an AgentCore project, add a policy engine to the project configuration:
 
    ```bash
@@ -41,6 +44,9 @@ A policy engine name must match `[A-Za-z][A-Za-z0-9_]*` and be at most 48 charac
 
     `agentcore add` only records the engine in `agentcore/agentcore.json`. `agentcore deploy` creates it. The deploy output includes the engine ID and ARN. `--attach-to-gateways` and `--attach-mode` attach the engine to a gateway in the same step. Start with `log-only` so that an engine with no policies does not deny live traffic. To encrypt the engine with your own KMS key, add `--encryption-key-arn`. For more information, see [Customize your policy engine’s encryption](policy-encryption.md).
 
+------
+#### [  AWS CLI ]
+
 1. Run the following code in a terminal to create a policy engine using the AWS CLI:
 
    ```bash
@@ -50,6 +56,9 @@ A policy engine name must match `[A-Za-z][A-Za-z0-9_]*` and be at most 48 charac
    ```
 
    The response contains both `policyEngineId` and `policyEngineArn`. Keep both. They are used in different places, as described in [Identifiers you need afterwards](#policy-engine-arn-usage).
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. The following Python code shows how to create a policy engine using the AWS Python SDK (Boto3):
 
@@ -66,6 +75,8 @@ A policy engine name must match `[A-Za-z][A-Za-z0-9_]*` and be at most 48 charac
    print(f"Policy Engine ID: {response['policyEngineId']}")
    print(f"Policy Engine ARN: {response['policyEngineArn']}")
    ```
+
+------
 
 ## Identifiers you need afterwards
 <a name="policy-engine-arn-usage"></a>

@@ -6,6 +6,9 @@ The following examples show how an AgentCore Runtime agent can stream a response
 
 **Example**  
 
+------
+#### [ Python ]
+
 ```
 from strands import Agent
 from bedrock_agentcore import BedrockAgentCoreApp
@@ -28,6 +31,9 @@ async def agent_invocation(payload):
 if __name__ == "__main__":
     app.run()
 ```
+
+------
+#### [ Rust ]
 
 ```rust
 use bedrock_agentcore::runtime::{BedrockAgentCoreApp, Response};
@@ -80,3 +86,5 @@ async fn main() -> Result<(), bedrock_agentcore::Error> {
     BedrockAgentCoreApp::builder().invocation(invoke).build()?.run().await
 }
 ```
+
+------

@@ -49,6 +49,9 @@ Both kinds of payments use the same Payment Manager. To pay for resources, an ag
 For `CUSTOM_JWT` authorization, set `discoveryUrl` and at least one of `allowedAudience`, `allowedClients`, `allowedScopes`, or `customClaims`. The AgentCore SDK examples set only `allowedClients`. The AWS CLI and AWS SDK examples show more fields. AgentCore payments checks the authorizer configuration before it creates any resource, so an invalid configuration fails right away with a `ValidationException`.
 
 **Example**  
+
+------
+#### [ Console ]
 <a name="payments-setup-pm-console-step1"></a> **Step 1: Open the Payments page**   
 
 1. Open the [Amazon Bedrock AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/).
@@ -111,6 +114,9 @@ After you choose **Create**, the console navigates to the Payment Manager detail
 + Enable log deliveries and traces to view metrics in the observability dashboard.
 The Payment Manager details page includes the **Payment manager details**, the **Payment connectors** table, and **Integration code templates**. In **Integration code templates**, choose a **Payment type** to see sample code for the AgentCore SDK, Strands Agents, and LangGraph, and for discovering paid MCP tools and endpoints.  
 To add another connector later, open the Payment Manager, and in the **Payment connectors** section, choose **Add**.
+
+------
+#### [ AgentCore CLI ]
 The AgentCore CLI can declare a Payment Manager and add a connector from an AgentCore project.  
 To use wizards, run `agentcore add payment-manager` in a terminal to open the payment manager wizard. Run `agentcore add credentials payment` to enter provider credentials in a wizard. Then run `agentcore add payment-connector` to add a Quick create connector or reuse a payment credential. Run `agentcore deploy` afterward.  
 To use flags instead, first add the Payment Manager:  
@@ -121,6 +127,9 @@ agentcore add payment-manager \
   --default-spend-limit 10.00
 ```
 Then add a connector in [Step 2](#payments-create-manager-connectors).
+
+------
+#### [ AgentCore SDK ]
 
 ```python
 from bedrock_agentcore.payments.client import PaymentClient
@@ -137,6 +146,9 @@ PAYMENT_MANAGER_ID = manager["paymentManagerId"]
 PAYMENT_MANAGER_ARN = manager["paymentManagerArn"]
 ```
 For a Payment Manager with JWT authorization and a wallet connector, see [More wallet connector examples](payments-wallet-setup.md#payments-wallet-setup-examples).
+
+------
+#### [  AWS CLI ]
 Create a Payment Manager with IAM authorization:  
 
 ```bash
@@ -163,6 +175,9 @@ aws bedrock-agentcore-control create-payment-manager \
   --region us-east-1
 ```
 The Payment Manager status starts as `CREATING` and transitions to `READY` when provisioning completes.
+
+------
+#### [  AWS SDK ]
 Create a Payment Manager with IAM authorization:  
 
 ```python
@@ -206,6 +221,8 @@ payment_manager = client.create_payment_manager(
     }
 )
 ```
+
+------
 
 ## Step 2: Add a payment connector
 <a name="payments-create-manager-connectors"></a>
@@ -262,6 +279,9 @@ To let your agent discover AWS Marketplace products that it can pay for with AWS
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 ```bash
 agentcore add payment-connector \
   --manager MyPaymentManager \
@@ -270,6 +290,9 @@ agentcore add payment-connector \
 
 agentcore deploy
 ```
+
+------
+#### [ AgentCore SDK ]
 Omit `credential_provider_configurations`. The service uses the AWS Marketplace service-linked role in your account:  
 
 ```python
@@ -282,6 +305,9 @@ connector = payment_client.create_payment_connector(
 
 print(f"Connector ID: {connector['paymentConnectorId']}")
 ```
+
+------
+#### [  AWS CLI ]
  ** AWS Billing:** An AWS Billing connector uses the AWS Marketplace service-linked role in your account instead of a credential provider. Create the service-linked role before you create the connector. For more information, see [AWS Billing service-linked role](payments-prerequisites.md#payments-prereq-aws-billing).  
 The following AWS CLI command creates an AWS Billing connector. Replace `<paymentManagerId>` with your Payment Manager ID. Omit `--credential-provider-configurations`. The service binds the AWS Marketplace service-linked role for you.  
 
@@ -293,6 +319,9 @@ aws bedrock-agentcore-control create-payment-connector \
   --region us-east-1
 ```
 In the response, `credentialProviderConfigurations` shows the role that the service bound: a single `awsBilling` entry whose `iamRoleArn` is the ARN of the service-linked role in your account. You can’t supply this entry in the request. If the request includes it, `CreatePaymentConnector` returns a `ValidationException`.
+
+------
+#### [  AWS SDK ]
 For AWS Billing, omit `credentialProviderConfigurations`. The service uses the AWS Marketplace service-linked role in your account:  
 
 ```python
@@ -305,6 +334,8 @@ payment_connector = client.create_payment_connector(
 
 print(f"Connector ID: {payment_connector['paymentConnectorId']}")
 ```
+
+------
 
 ## Next steps
 <a name="payments-getting-started-continue"></a>

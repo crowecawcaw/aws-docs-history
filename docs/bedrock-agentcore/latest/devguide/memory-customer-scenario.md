@@ -24,6 +24,9 @@ First, you create a memory resource with both short-term and long-term memory ca
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. Create an AgentCore project if you don’t have one yet:
 
    ```bash
@@ -46,6 +49,9 @@ First, you create a memory resource with both short-term and long-term memory ca
 **Note**  
 To write events, use the AWS SDK. To inspect events and records, you can also use `agentcore memory event list --id <memory-id> --actor-id <actor-id> --session-id <session-id>` and `agentcore memory record list --id <memory-id>`.
 
+------
+#### [ Interactive ]
+
 1. In your AgentCore project directory, run `agentcore add memory` to open the Memory wizard.
 
 1. Enter a name for the memory, such as `ShoppingSupportAgentMemory`.
@@ -67,6 +73,9 @@ To write events, use the AWS SDK. To inspect events and records, you can also us
    ```bash
    agentcore status --json
    ```
+
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -117,6 +126,8 @@ To write events, use the AWS SDK. To inspect events and records, you can also us
        print("Waiting for memory to become active...")
        time.sleep(10)
    ```
+
+------
 
 If you created the memory with the AgentCore CLI, run the following code before the next steps. Replace `<memory-id>` with the memory ID from the `agentcore status --json` output.
 

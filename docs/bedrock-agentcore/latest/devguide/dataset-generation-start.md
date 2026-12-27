@@ -13,6 +13,9 @@ The following example starts a `DYNAMIC` generation from CloudWatch Logs and sel
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
@@ -24,6 +27,9 @@ The following example starts a `DYNAMIC` generation from CloudWatch Logs and sel
    ```
 
    The `--generation-config` value is the `traceGeneration` source as JSON. You can also pass `file://<path>` to read it from a file, or `-` to read it from standard input. The CLI rejects keys that the source doesn’t have. `--scenario-type` takes `fixed` or `dynamic`; when you omit it, the service uses `DYNAMIC`.
+
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -56,6 +62,9 @@ The following example starts a `DYNAMIC` generation from CloudWatch Logs and sel
    print(response['generationId'])
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -65,6 +74,8 @@ The following example starts a `DYNAMIC` generation from CloudWatch Logs and sel
        --scenario-type DYNAMIC \
        --source '{"traceGeneration": {"sourceConfig": {"cloudWatchLogs": {"logGroupNames": ["/aws/bedrock-agentcore/runtimes/my-agent-DEFAULT"], "serviceNames": ["my-agent.DEFAULT"]}}, "selection": {"filters": {"turnCount": {"min": 2, "max": 100}}}, "sampling": {"maxScenarios": 100}}}'
    ```
+
+------
 
 For more examples, see [Select sessions](dataset-generation-select.md) and [Redact sensitive data](dataset-generation-redaction.md).
 

@@ -113,6 +113,9 @@ Turns in a scenario share one Runtime session ID, so your agent can keep convers
 
 **Example**  
 
+------
+#### [  AWS SDK (boto3) ]
+
 ```python
 import json
 import time
@@ -172,6 +175,9 @@ while True:
 print(json.dumps(result, indent=4, default=str))
 ```
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore start-batch-evaluation \
   --region us-west-2 \
@@ -200,6 +206,8 @@ aws bedrock-agentcore get-batch-evaluation \
   --region us-west-2 \
   --batch-evaluation-id <batch-evaluation-id>
 ```
+
+------
 
 A job can take from a few minutes to several hours. The duration depends on the number of scenarios and turns, the number of evaluators, and how long your agent takes to respond. To end a job before it finishes, see [Stop a job](#batch-dataset-stop).
 

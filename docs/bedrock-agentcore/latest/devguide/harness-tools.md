@@ -74,6 +74,9 @@ Remote MCP connections originate inside the harness session microVM. MCP URLs ca
 Before you invoke the harness for less-trusted application users, validate or replace caller-supplied tool configurations, including MCP URLs and headers. Scope the execution role and AgentCore Identity access to the resources and credentials the harness needs. For more information, see [Trust boundary and input validation](harness-security.md#harness-trust-boundary) and [MicroVM Metadata Service (MMDS)](security-credentials-management.md#mmds).
 
 **Example**  
+
+------
+#### [  AWS CLI/boto3 ]
 Pass `tools` at create, update, or invoke time:  
 
 ```python
@@ -169,6 +172,9 @@ response = client.invoke_harness(
     messages=[{"role": "user", "content": [{"text": "Find a mechanical keyboard under $200 and request approval."}]}],
 )
 ```
+
+------
+#### [ AgentCore CLI ]
 Set the harness tools with the `--tools` JSON when you add it to a project. Include only the tool entries that the harness needs:  
 
 ```bash
@@ -187,6 +193,8 @@ agentcore deploy
 ```
 Use the SDK when you need to override the tools for one invocation without changing the deployed harness.
 
+------
+
 ## Model Context Protocol (MCP) versions
 <a name="harness-mcp-protocol-versions"></a>
 
@@ -201,6 +209,9 @@ You don’t need to configure the MCP version for `remote_mcp` and `agentcore_ga
 <a name="harness-mcp-session-state"></a>
 
 Version `2026-07-28` has no MCP sessions, so the harness doesn’t send or receive an `Mcp-Session-Id` header. If your server needs to keep state across tool calls, take that state from each call. For example, read it from an explicit handle argument or a request header. Don’t assume that two calls share any server-side state, whether they are in the same runtime session or not. A server that keys state on the MCP session must not offer `2026-07-28`, so that the harness uses `2025-11-25`.
+
+**Note**  
+On a `2026-07-28` connection, the harness sends no session header. If your server runs on AgentCore Runtime, each MCP request then starts a new session, in a new microVM, on the server’s agent runtime. To keep the requests of one harness runtime session on one server microVM, pass the tool in the `tools` override of each `InvokeHarness` request. In the tool’s headers, set `X-Amzn-Bedrock-AgentCore-Runtime-Session-Id` to a value that’s unique to that runtime session. Don’t set a fixed value in the harness configuration. If you do, every runtime session shares one server microVM. For more information about how AgentCore Runtime routes MCP requests, see [MCP session management and microVM stickiness](runtime-mcp-protocol-contract.md#mcp-session-management).
 
 ### Server information in tool results
 <a name="harness-mcp-server-info"></a>
@@ -251,6 +262,9 @@ Complete the following steps to set up web search for your harness.
 1.  **Attach the gateway to the harness.** Add it as an `agentcore_gateway` tool with the default `AWS_IAM` outbound auth. The following examples show how to attach the gateway at create time.
 
 **Example**  
+
+------
+#### [  AWS CLI/boto3 ]
 Attach the gateway at create time (or pass `tools` on `update_harness` / `invoke_harness`):  
 
 ```python
@@ -280,6 +294,9 @@ response = client.invoke_harness(
     messages=[{"role": "user", "content": [{"text": "Search the web for the latest AWS announcements and cite your sources."}]}],
 )
 ```
+
+------
+#### [ AgentCore CLI ]
 With the AgentCore CLI, you can declare the gateway and its web-search connector target in the project instead of following the setup page. Deploy the project in `us-east-1`. On the first deploy, `--region us-east-1` sets the Region of the default deployment target.  
 
 ```bash
@@ -301,6 +318,8 @@ agentcore invoke --harness research_agent \
   --prompt "Search the web for the latest AWS announcements and cite your sources."
 ```
 
+------
+
 ## Web answer
 <a name="harness-web-answer"></a>
 
@@ -318,6 +337,9 @@ Complete the following steps to set up Web Answer for your harness.
 1.  **Attach the gateway to the harness.** Add it as an `agentcore_gateway` tool with the default `AWS_IAM` outbound auth. The following examples show how to attach the gateway at create time.
 
 **Example**  
+
+------
+#### [  AWS CLI/boto3 ]
 Attach the gateway at create time (or pass `tools` on `update_harness` / `invoke_harness`):  
 
 ```python
@@ -348,6 +370,8 @@ response = client.invoke_harness(
 )
 ```
 
+------
+
 You can also add a Web Search Tool target and a Web Answer target to the same gateway, so the agent can choose raw results or a finished answer for each question.
 
 ## Inline function calls
@@ -356,6 +380,9 @@ You can also add a Web Search Tool target and a Web Answer target to the same ga
 Inline functions let you define a tool that executes in your code, not on the harness. This is useful for human-in-the-loop approvals, calling internal APIs, or any logic you want to control client-side.
 
 **Example**  
+
+------
+#### [  AWS CLI/boto3 ]
 Pass an inline function tool at invoke time:  
 
 ```python
@@ -445,6 +472,9 @@ After the agent hands off an inline function call, send its result before you se
   The agent treats the error as a failed tool call. It continues the turn and might call the function again.
 Before using an `after_tool_call` event for an inline function as an authorization or audit signal, read [Use tool-call hooks with inline functions](harness-lifecycle-hooks.md#harness-hook-inline-functions).  
 Consume `response["stream"]` to receive the streamed tool result and any subsequent agent output. If the last `messageStop` has `stopReason` set to `tool_use`, repeat the handoff flow for the next inline function.
+
+------
+#### [ AgentCore CLI ]
 Add an inline function tool to a harness:  
 
 ```bash
@@ -454,6 +484,8 @@ agentcore add harness \
 agentcore deploy
 ```
 The CLI stores the tool in the `tools` collection of `app/my_agent/harness.yaml`. When the agent calls the inline function, `agentcore invoke --harness my_agent` shows the tool call and the turn ends with `stopReason` set to `tool_use`. To return the result and continue the session, use the SDK flow in the preceding tab.
+
+------
 
 Learn more about each tool:
 +  [AgentCore Gateway](gateway.md) · [create a gateway](gateway-create.md) · [policies](policy.md) 

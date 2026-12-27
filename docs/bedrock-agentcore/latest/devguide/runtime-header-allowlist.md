@@ -79,6 +79,9 @@ Create `app/MyHeaderAgent/main.py` to access the custom headers from the request
 
 **Example**  
 
+------
+#### [ Python ]
+
 ```python
 import json
 from bedrock_agentcore.runtime import BedrockAgentCoreApp, RequestContext
@@ -105,6 +108,9 @@ def agent_invocation(payload, context: RequestContext):
 app.run()
 ```
 The `context.request_headers` property contains only the `Authorization` header and headers prefixed with `X-Amzn-Bedrock-AgentCore-Runtime-Custom-`. To read other allowlisted headers, such as `X-Custom-Signature`, use the headers of the underlying request, `context.request.headers`.
+
+------
+#### [ Rust ]
 If your agent is written in Rust, read the headers from the request context in the invocation handler:  
 
 ```rust
@@ -156,6 +162,8 @@ async fn main() -> Result<(), bedrock_agentcore::Error> {
 ```
  `RequestContext::request_headers` contains the headers of the request as the server received them, including the headers that the allowlist lets through, such as `X-Custom-Signature`. `RequestContext::headers` contains only the `Authorization` header, headers prefixed with `X-Amzn-Bedrock-AgentCore-Runtime-Custom-`, and the workload access token header. Forward only the headers of `RequestContext::headers` to other services.
 
+------
+
 ## Step 2: Configure and deploy your agent with custom headers
 <a name="deploy-agentcore-runtime"></a>
 
@@ -182,6 +190,9 @@ Pass custom headers when invoking your agent so that your agent code can access 
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. Use `--header` to pass a custom header with `agentcore invoke`:
 
    ```bash
@@ -199,6 +210,9 @@ Pass custom headers when invoking your agent so that your agent code can access 
      --header "X-Api-Key: my-api-key" \
      --header "X-Amzn-Bedrock-AgentCore-Runtime-Custom-UserId: user-123"
    ```
+
+------
+#### [  AWS SDK ]
 
 1. Use boto3 with event handlers to add custom headers to your agent invocation. For more details on botocore events, see [botocore events documentation](https://botocore.amazonaws.com/v1/documentation/api/latest/topics/events.html).
 
@@ -235,12 +249,17 @@ Pass custom headers when invoking your agent so that your agent code can access 
    print(json.loads(''.join(content)))
    ```
 
+------
+
 ## Step 4: (Optional) Configure inbound JWT authentication
 <a name="pass-jwt-token"></a>
 
 To pass the JWT token used for OAuth-based inbound access to your agent, configure `authorizerType` and `authorizerConfiguration` in your agent configuration.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 
 1. To use JWT authentication, run the following command instead of the `agentcore add runtime` command in Step 1:
 
@@ -276,4 +295,9 @@ To pass the JWT token used for OAuth-based inbound access to your agent, configu
      --header "X-Custom-Signature: sha256=abc123def456"
    ```
 
+------
+#### [  AWS SDK ]
+
 1. For information about setting up an agent with OAuth inbound access using the AWS SDK, see [Authenticate and authorize with Inbound Auth and Outbound Auth](runtime-oauth.md).
+
+------

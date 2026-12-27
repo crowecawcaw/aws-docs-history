@@ -25,6 +25,9 @@ Create a registry with IAM authorization and manual approval.
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 1. Open the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#).
 
 1. In the navigation pane, choose **Registry**.
@@ -47,6 +50,9 @@ This **Auto-approval** setting controls internal discovery only. Public discover
 
 1. Choose **Create registry**.
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 1. Open the AWS Agent Registry page in the [Bedrock-AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#).
 
 1. In the navigation pane, choose **Registry**.
@@ -65,12 +71,17 @@ This **Auto-approval** setting controls internal discovery only. Public discover
 
 1. Choose **Create registry**.
 
+------
+
 #### Creating a registry with JWT-based authorization
 <a name="registry-get-started-step1-console-jwt"></a>
 
 Identity provider authorization uses JSON Web Tokens (JWT) to control access to the registry’s discoverable data-plane APIs and MCP endpoint. You can use Amazon Cognito to quickly set up authorization, or bring your own identity provider to enable OAuth 2.0.
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 1. Open the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#).
 
@@ -112,6 +123,9 @@ The discovery URL cannot be changed after the registry is created.
 
 1. Choose **Create registry**.
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 1. Open the AWS Agent Registry page in the [Bedrock-AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#).
 
 1. In the navigation pane, choose **Registry**.
@@ -150,6 +164,8 @@ The discovery URL cannot be changed after the registry is created.
 
 1. Choose **Create registry**.
 
+------
+
 **Note**  
 \* At least one **JWT authorization configuration** field is required: allowed audiences, allowed clients, allowed scopes, or custom claims. If you configure more than one, AWS Agent Registry verifies all of them. \* The discovery URL cannot be changed after the registry is created. \* The authorization type (IAM or JWT) cannot be changed after the registry is created. \* A registry supports only one form of inbound authorization type at a time — IAM SigV4 or JWT Bearer Token. You cannot use both simultaneously. Search via IAM is only supported via IAM-based registry; and search via Oauth is only supported via Oauth based registry.
 
@@ -173,6 +189,9 @@ After creating the registry, the console navigates to the registry details page.
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```bash
 aws agent-registry-control create-registry \
   --name "MyFirstRegistry" \
@@ -180,12 +199,17 @@ aws agent-registry-control create-registry \
   --region us-east-1
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 aws bedrock-agentcore-control create-registry \
   --name "MyFirstRegistry" \
   --description "My first Agent Registry" \
   --region us-east-1
 ```
+
+------
 
 The registry status starts as CREATING and transitions to READY when provisioning completes.
 
@@ -206,6 +230,9 @@ For what auto-detection does and how to work with the records it creates, see [A
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```python
 import boto3
 
@@ -217,6 +244,9 @@ response = client.create_registry(
 )
 print(response['registryArn'])
 ```
+
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
 
 ```python
 import boto3
@@ -230,6 +260,8 @@ response = client.create_registry(
 print(response['registryArn'])
 ```
 
+------
+
 ## Step 2: Add a registry record
 <a name="registry-get-started-step2"></a>
 
@@ -241,6 +273,9 @@ Create a record for an MCP server in your registry.
 A registry record represents an agent, tool, skill, or custom resource.
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 1. Open the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#).
 
@@ -294,6 +329,9 @@ A registry record represents an agent, tool, skill, or custom resource.
 
 1. Choose **Create record**.
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 1. Open the AWS Agent Registry page in the [Bedrock-AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#).
 
 1. In the navigation pane, choose **Registry**, and then choose the name of the registry where you want to add a record.
@@ -334,6 +372,8 @@ A registry record represents an agent, tool, skill, or custom resource.
 
 1. Choose **Create record**.
 
+------
+
 **Note**  
 To add a server or agent to the registry that does not conform to the standard MCP or A2A protocol schemas, use the Custom record type.
 
@@ -343,6 +383,9 @@ After you choose Create record, AWS Agent Registry begins provisioning the recor
 <a name="registry-get-started-step2-cli"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```bash
 aws agent-registry-control create-registry-record \
@@ -355,6 +398,9 @@ aws agent-registry-control create-registry-record \
   --region us-east-1
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 aws bedrock-agentcore-control create-registry-record \
   --registry-id <registryId> \
@@ -365,12 +411,17 @@ aws bedrock-agentcore-control create-registry-record \
   --region us-east-1
 ```
 
+------
+
 The record is created in CREATING status and transitions to DRAFT when processing completes. For more AWS CLI examples for creating records of other types, refer to the [Create and manage records](registry-create-manage-records.md) section.
 
 ### AWS SDK
 <a name="registry-get-started-step2-sdk"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```python
 import boto3
@@ -424,6 +475,9 @@ print(f"Record ARN: {response['recordArn']}")
 print(f"Status: {response['status']}")  # CREATING
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```python
 import boto3
 import json
@@ -475,6 +529,8 @@ print(f"Record ARN: {response['recordArn']}")
 print(f"Status: {response['status']}")  # CREATING
 ```
 
+------
+
 ## Step 3: Submit the record for approval
 <a name="registry-get-started-step3"></a>
 
@@ -487,6 +543,9 @@ Submitting a record for approval starts the review process that makes the record
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 1. Open the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#).
 
 1. In the navigation pane, choose **Registry**, and then choose the registry name.
@@ -495,6 +554,9 @@ Submitting a record for approval starts the review process that makes the record
 
 1. Choose **Update status**, and then choose **Submit for approval**.
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 1. Open the AWS Agent Registry page in the [Bedrock-AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#).
 
 1. In the navigation pane, choose **Registry**, and then choose the registry name.
@@ -502,11 +564,16 @@ Submitting a record for approval starts the review process that makes the record
 1. In the **Registry records** section, select the record that you want to submit.
 
 1. Choose **Update status**, and then choose **Submit for approval**.
+
+------
 
  **To submit a record for approval from the record details page** 
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 1. Open the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#).
 
 1. In the navigation pane, choose **Registry**, and then choose the registry name.
@@ -515,6 +582,9 @@ Submitting a record for approval starts the review process that makes the record
 
 1. Choose **Update status**, and then choose **Submit for approval**.
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 1. Open the AWS Agent Registry page in the [Bedrock-AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#).
 
 1. In the navigation pane, choose **Registry**, and then choose the registry name.
@@ -522,6 +592,8 @@ Submitting a record for approval starts the review process that makes the record
 1. In the **Registry records** section, choose the name of the record that you want to submit.
 
 1. Choose **Update status**, and then choose **Submit for approval**.
+
+------
 
 After you submit a record for approval, the record status changes based on the registry’s approval setting:
 + If the registry has **Auto-approval** turned on, the record status changes directly to **Approved** and becomes visible in search results shortly after.
@@ -532,12 +604,18 @@ After you submit a record for approval, the record status changes based on the r
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```bash
 aws agent-registry-control submit-registry-record-for-approval \
   --registry-id <registryId> \
   --record-id <recordId> \
   --region us-east-1
 ```
+
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
 
 ```bash
 aws bedrock-agentcore-control submit-registry-record-for-approval \
@@ -546,12 +624,17 @@ aws bedrock-agentcore-control submit-registry-record-for-approval \
   --region us-east-1
 ```
 
+------
+
 The record moves to PENDING\_APPROVAL (or directly to APPROVED if auto-approval is enabled).
 
 ### AWS SDK
 <a name="registry-get-started-step3-sdk"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```python
 import boto3
@@ -568,6 +651,9 @@ print(f"Status: {response['status']}")  # PENDING_APPROVAL or APPROVED
 print(f"Updated At: {response['updatedAt']}")
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```python
 import boto3
 
@@ -582,6 +668,8 @@ print(f"Record ID: {response['recordId']}")
 print(f"Status: {response['status']}")  # PENDING_APPROVAL or APPROVED
 print(f"Updated At: {response['updatedAt']}")
 ```
+
+------
 
 ## Step 4: Approve the record
 <a name="registry-get-started-step4"></a>
@@ -593,6 +681,9 @@ print(f"Updated At: {response['updatedAt']}")
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 1. Open the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#).
 
 1. In the navigation pane, choose **Registry**, and then choose the registry name.
@@ -605,6 +696,9 @@ print(f"Updated At: {response['updatedAt']}")
 
 1. Choose **Confirm**.
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 1. Open the AWS Agent Registry page in the [Bedrock-AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#).
 
 1. In the navigation pane, choose **Registry**, and then choose the registry name.
@@ -616,11 +710,16 @@ print(f"Updated At: {response['updatedAt']}")
 1. In the confirmation dialog, enter a reason for the status change.
 
 1. Choose **Confirm**.
+
+------
 
  **To approve a record from the record details page** 
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 1. Open the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#).
 
 1. In the navigation pane, choose **Registry**, and then choose the registry name.
@@ -632,6 +731,9 @@ print(f"Updated At: {response['updatedAt']}")
 1. In the confirmation dialog, enter a reason for the status change.
 
 1. Choose **Confirm**.
+
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
 
 1. Open the AWS Agent Registry page in the [Bedrock-AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#).
 
@@ -645,10 +747,15 @@ print(f"Updated At: {response['updatedAt']}")
 
 1. Choose **Confirm**.
 
+------
+
 ### AWS CLI
 <a name="registry-get-started-step4-cli"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```bash
 aws agent-registry-control update-registry-record-status \
@@ -659,6 +766,9 @@ aws agent-registry-control update-registry-record-status \
   --region us-east-1
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 aws bedrock-agentcore-control update-registry-record-status \
   --registry-id <registryId> \
@@ -668,10 +778,15 @@ aws bedrock-agentcore-control update-registry-record-status \
   --region us-east-1
 ```
 
+------
+
 ### AWS SDK
 <a name="registry-get-started-step4-sdk"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```python
 import boto3
@@ -689,6 +804,9 @@ print(f"Status: {response['status']}")  # APPROVED
 print(f"Reason: {response['statusReason']}")
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```python
 import boto3
 
@@ -704,6 +822,8 @@ print(f"Record ARN: {response['recordArn']}")
 print(f"Status: {response['status']}")  # APPROVED
 print(f"Reason: {response['statusReason']}")
 ```
+
+------
 
 ## Step 5: Discover approved records
 <a name="registry-get-started-step5"></a>
@@ -719,6 +839,9 @@ The registry in this tutorial has no record visibility configuration, so every c
 Console-based discovery is available only for registries that use **Use IAM** as the authorization type. If your registry uses JSON Web Tokens (JWT), call the discoverable data-plane APIs directly using an HTTP client such as curl or Postman with a valid JWT Bearer Token in the request header. For more details, see [Search for registry records](registry-search-records.md).
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
  **To browse or search approved records**   
 
 1. Open the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#).
@@ -733,6 +856,9 @@ Console-based discovery is available only for registries that use **Use IAM** as
 
 1. Choose a card or row to open the record’s full details.
 The Record directory surfaces records in **Approved** status only. Records in Draft, Pending approval, Rejected, or Deprecated status don’t appear.
+
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
  **To search for registry records**   
 
 1. Open the AWS Agent Registry page in the [Bedrock-AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#).
@@ -747,6 +873,8 @@ The Record directory surfaces records in **Approved** status only. Records in Dr
 
 1. Choose **Search**.
 Search returns only records in **Approved** status. Records in other states such as Draft, Pending approval, Rejected, or Deprecated status don’t appear in search results.
+
+------
 
 ### AWS CLI
 <a name="registry-get-started-step5-cli"></a>
@@ -763,6 +891,9 @@ aws agent-registry list-discoverable-registry-records \
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```bash
 aws agent-registry search-discoverable-registry-records \
   --search-query "weather" \
@@ -770,12 +901,17 @@ aws agent-registry search-discoverable-registry-records \
   --region us-east-1
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 aws bedrock-agentcore search-registry-records \
   --search-query "weather" \
   --registry-ids "<registry-id>" \
   --region us-east-1
 ```
+
+------
 
  **Retrieve full details for many records at once**:
 
@@ -810,6 +946,9 @@ for record in list_response['registryRecords']:
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```python
 import boto3
 
@@ -828,6 +967,9 @@ for record in response['registryRecords']:
     print(f"  Version: {record['recordVersion']}")
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```python
 import boto3
 
@@ -844,6 +986,8 @@ for record in response['registryRecords']:
     print(f"  Status: {record['status']}")
     print(f"  Version: {record['version']}")
 ```
+
+------
 
  **Retrieve full details for many records at once**:
 

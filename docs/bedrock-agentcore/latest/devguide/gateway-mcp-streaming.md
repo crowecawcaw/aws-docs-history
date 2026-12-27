@@ -70,6 +70,9 @@ To receive streaming responses, clients must:
 
 **Example**  
 
+------
+#### [ curl ]
+
 1. Send a tool call request with SSE accept header:
 
    ```bash
@@ -109,6 +112,9 @@ To receive streaming responses, clients must:
    event: message
    data: {"jsonrpc":"2.0","id":"tool-call-1","result":{"content":[{"type":"text","text":"Analysis complete. Found 3 anomalies."}]}}
    ```
+
+------
+#### [ Python requests package ]
 
 1. 
 
@@ -150,6 +156,9 @@ To receive streaming responses, clients must:
            break
    ```
 
+------
+#### [ MCP Client ]
+
 1. 
 
    ```python
@@ -180,3 +189,5 @@ To receive streaming responses, clients must:
        token="YOUR_ACCESS_TOKEN"
    ))
    ```
+
+------

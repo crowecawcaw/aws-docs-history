@@ -18,6 +18,9 @@ The following example polls a generation until it finishes, then prints the resu
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
@@ -27,6 +30,9 @@ The following example polls a generation until it finishes, then prints the resu
    ```
 
    Run the command until `status` is `COMPLETED`, `COMPLETED_WITH_ERRORS`, or `FAILED`.
+
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -52,6 +58,9 @@ The following example polls a generation until it finishes, then prints the resu
        print(f"{error['errorCode']}: {error['count']} sessions")
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -59,6 +68,8 @@ The following example polls a generation until it finishes, then prints the resu
        --dataset-id my-dataset-id \
        --generation-id weeknight-sessions-abcd123456
    ```
+
+------
 
 ## Response
 <a name="dataset-generation-get-response"></a>

@@ -22,6 +22,9 @@ As a curator, you can find records awaiting review from the registry detail page
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 1. Open the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#).
 
 1. In the navigation pane, choose **Registry**, and then choose the registry you want to review.
@@ -31,6 +34,9 @@ As a curator, you can find records awaiting review from the registry detail page
 1. Filter the records table by **Status** to show only records in **Pending approval** status.
 
 1. Choose a record’s name to open its detail page and review its content.
+
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
 
 1. Open the AWS Agent Registry page in the [Bedrock-AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#).
 
@@ -42,10 +48,15 @@ As a curator, you can find records awaiting review from the registry detail page
 
 1. Choose a record’s name to open its detail page and review its content.
 
+------
+
 ### AWS CLI
 <a name="registry-reviewing-view-pending-cli"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```bash
 aws agent-registry-control list-registry-records \
@@ -54,6 +65,9 @@ aws agent-registry-control list-registry-records \
   --region us-east-1
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 aws bedrock-agentcore-control list-registry-records \
   --registry-id "<registryId>" \
@@ -61,10 +75,15 @@ aws bedrock-agentcore-control list-registry-records \
   --region us-east-1
 ```
 
+------
+
 ### AWS SDK
 <a name="registry-reviewing-view-pending-sdk"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```python
 import boto3
@@ -79,6 +98,9 @@ for record in response['registryRecords']:
     print(f"{record['displayName']} ({record['name']}) - {record['recordType']}")
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```python
 import boto3
 
@@ -91,6 +113,8 @@ response = client.list_registry_records(
 for record in response['registryRecords']:
     print(f"{record['name']} - {record['descriptorType']}")
 ```
+
+------
 
 ## Review a skill package
 <a name="registry-reviewing-skill-package"></a>
@@ -176,6 +200,9 @@ If the registry is encrypted with a customer managed key, you need permission to
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```bash
 aws agent-registry-control update-registry-record-status \
   --registry-id "<registryId>" \
@@ -184,6 +211,9 @@ aws agent-registry-control update-registry-record-status \
   --status-reason "Reviewed and approved" \
   --region us-east-1
 ```
+
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
 
 ```bash
 aws bedrock-agentcore-control update-registry-record-status \
@@ -194,10 +224,15 @@ aws bedrock-agentcore-control update-registry-record-status \
   --region us-east-1
 ```
 
+------
+
 ### AWS SDK
 <a name="registry-reviewing-approve-sdk"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```python
 import boto3
@@ -214,6 +249,9 @@ print(f"Status: {response['status']}")  # APPROVED
 print(f"StatusReason: {response['statusReason']}")
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```python
 import boto3
 
@@ -228,6 +266,8 @@ response = client.update_registry_record_status(
 print(f"Status: {response['status']}")  # APPROVED
 print(f"StatusReason: {response['statusReason']}")
 ```
+
+------
 
 ## Reject a record
 <a name="registry-reviewing-reject"></a>
@@ -248,6 +288,9 @@ print(f"StatusReason: {response['statusReason']}")
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```bash
 aws agent-registry-control update-registry-record-status \
   --registry-id "<registryId>" \
@@ -256,6 +299,9 @@ aws agent-registry-control update-registry-record-status \
   --status-reason "Missing tool input schemas" \
   --region us-east-1
 ```
+
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
 
 ```bash
 aws bedrock-agentcore-control update-registry-record-status \
@@ -266,10 +312,15 @@ aws bedrock-agentcore-control update-registry-record-status \
   --region us-east-1
 ```
 
+------
+
 ### AWS SDK
 <a name="registry-reviewing-reject-sdk"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```python
 import boto3
@@ -286,6 +337,9 @@ print(f"Status: {response['status']}")  # REJECTED
 print(f"StatusReason: {response['statusReason']}")
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```python
 import boto3
 
@@ -300,6 +354,8 @@ response = client.update_registry_record_status(
 print(f"Status: {response['status']}")  # REJECTED
 print(f"StatusReason: {response['statusReason']}")
 ```
+
+------
 
 **Note**  
 Publisher can edit and resubmit, or curator can directly approve a rejected record.

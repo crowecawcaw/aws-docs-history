@@ -213,6 +213,9 @@ If you are using the Bedrock AgentCore SDK, upgrade to the latest version, where
 
 **Example**  
 
+------
+#### [ Python ]
+
 ```python
 @app.entrypoint
 def my_agent(payload, context):
@@ -228,6 +231,9 @@ def my_agent(payload, context):
     )
     return result
 ```
+
+------
+#### [ Rust ]
 In the invocation handler, call `session_id` on the request context:  
 
 ```rust
@@ -243,6 +249,8 @@ s3_client
     .send()
     .await?;
 ```
+
+------
 
  **Solution 2:** For custom runtime HTTP servers
 

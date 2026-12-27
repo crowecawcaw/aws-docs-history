@@ -79,6 +79,9 @@ Create a browser profile resource to store session data.
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. To create a browser profile using the AWS CLI:
 
    ```bash
@@ -87,6 +90,9 @@ Create a browser profile resource to store session data.
      --name "profile_demo" \
      --description "example profile"
    ```
+
+------
+#### [ Boto3 ]
 
 1. To create a browser profile using the AWS SDK for Python (Boto3):
 
@@ -105,6 +111,9 @@ Create a browser profile resource to store session data.
    print(f"Created profile: {profile_id}")
    ```
 
+------
+#### [ API ]
+
 1. To create a browser profile using the API:
 
    ```bash
@@ -120,12 +129,17 @@ Create a browser profile resource to store session data.
      }'
    ```
 
+------
+
 ### Step 2: Start a browser session and perform actions
 <a name="browser-profiles-step2"></a>
 
 Start a browser session and perform actions such as login a website. The session state, including cookies and local storage, will be captured.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. To start a browser session using the AWS CLI:
 
@@ -138,6 +152,9 @@ Start a browser session and perform actions such as login a website. The session
    ```
 
    Use the returned session ID to interact with the browser and perform your desired actions (for example, login into a website).
+
+------
+#### [ Boto3 ]
 
 1. To start a browser session using Boto3:
 
@@ -160,6 +177,9 @@ Start a browser session and perform actions such as login a website. The session
    # ... your browser automation code here ...
    ```
 
+------
+#### [ API ]
+
 1. To start a browser session using the API:
 
    ```bash
@@ -175,12 +195,17 @@ Start a browser session and perform actions such as login a website. The session
      }'
    ```
 
+------
+
 ### Step 3: Save the session to a profile
 <a name="browser-profiles-step3"></a>
 
 After performing actions in the browser session, save the current state to your browser profile. This captures cookies, local storage, and other session data.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. To save a browser session to a profile using the AWS CLI:
 
@@ -191,6 +216,9 @@ After performing actions in the browser session, save the current state to your 
      --browser-identifier "aws.browser.v1" \
      --session-id "<SessionId>"
    ```
+
+------
+#### [ Boto3 ]
 
 1. To save a browser session to a profile using Boto3:
 
@@ -209,6 +237,9 @@ After performing actions in the browser session, save the current state to your 
    print(f"Profile saved successfully")
    ```
 
+------
+#### [ API ]
+
 1. To save a browser session to a profile using the API:
 
    ```bash
@@ -225,12 +256,17 @@ After performing actions in the browser session, save the current state to your 
      }'
    ```
 
+------
+
 ### Step 4: Start a new session with the profile
 <a name="browser-profiles-step4"></a>
 
 Start a new browser session using the saved profile. The session will be initialized with the saved state, including authentication cookies and local storage.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. To start a browser session with a profile using the AWS CLI:
 
@@ -244,6 +280,9 @@ Start a new browser session using the saved profile. The session will be initial
        "profileIdentifier":"<ProfileId>"
      }'
    ```
+
+------
+#### [ Boto3 ]
 
 1. To start a browser session with a profile using Boto3:
 
@@ -267,6 +306,9 @@ Start a new browser session using the saved profile. The session will be initial
    print("Session is now authenticated with saved cookies and state")
    ```
 
+------
+#### [ API ]
+
 1. To start a browser session with a profile using the API:
 
    ```bash
@@ -286,6 +328,8 @@ Start a new browser session using the saved profile. The session will be initial
      }'
    ```
 
+------
+
 ## Browser profile operations
 <a name="browser-profiles-operations"></a>
 
@@ -298,12 +342,18 @@ You can list all browser profiles in your account.
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. To list browser profiles using the AWS CLI:
 
    ```bash
    aws bedrock-agentcore-control list-browser-profiles \
      --region <Region>
    ```
+
+------
+#### [ Boto3 ]
 
 1. To list browser profiles using Boto3:
 
@@ -322,6 +372,9 @@ You can list all browser profiles in your account.
        print("---")
    ```
 
+------
+#### [ API ]
+
 1. To list browser profiles using the API:
 
    ```bash
@@ -332,12 +385,17 @@ You can list all browser profiles in your account.
      --region <Region>
    ```
 
+------
+
 ### Getting browser profile details
 <a name="browser-profiles-get"></a>
 
 You can retrieve details about a specific browser profile.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. To get browser profile details using the AWS CLI:
 
@@ -346,6 +404,9 @@ You can retrieve details about a specific browser profile.
      --region <Region> \
      --profile-id "<ProfileId>"
    ```
+
+------
+#### [ Boto3 ]
 
 1. To get browser profile details using Boto3:
 
@@ -366,6 +427,9 @@ You can retrieve details about a specific browser profile.
    print(f"Created: {response['createdAt']}")
    ```
 
+------
+#### [ API ]
+
 1. To get browser profile details using the API:
 
    ```bash
@@ -376,12 +440,17 @@ You can retrieve details about a specific browser profile.
      --region <Region>
    ```
 
+------
+
 ### Deleting a browser profile
 <a name="browser-profiles-delete"></a>
 
 When you no longer need a browser profile, you can delete it to free up resources.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. To delete a browser profile using the AWS CLI:
 
@@ -390,6 +459,9 @@ When you no longer need a browser profile, you can delete it to free up resource
      --region <Region> \
      --profile-id "<ProfileId>"
    ```
+
+------
+#### [ Boto3 ]
 
 1. To delete a browser profile using Boto3:
 
@@ -406,6 +478,9 @@ When you no longer need a browser profile, you can delete it to free up resource
    print(f"Profile deleted successfully")
    ```
 
+------
+#### [ API ]
+
 1. To delete a browser profile using the API:
 
    ```bash
@@ -415,6 +490,8 @@ When you no longer need a browser profile, you can delete it to free up resource
      --service bedrock-agentcore-control \
      --region <Region>
    ```
+
+------
 
 ## Use cases
 <a name="browser-profiles-use-cases"></a>

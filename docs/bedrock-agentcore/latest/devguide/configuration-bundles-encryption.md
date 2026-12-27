@@ -79,6 +79,9 @@ To encrypt a configuration bundle, specify the `kmsKeyArn` parameter when callin
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore-control create-configuration-bundle \
   --bundle-name "MyEncryptedBundle" \
@@ -92,6 +95,9 @@ aws bedrock-agentcore-control create-configuration-bundle \
     }
   }'
 ```
+
+------
+#### [  AWS SDK (boto3) ]
 
 ```python
 import boto3
@@ -113,6 +119,8 @@ response = client.create_configuration_bundle(
 
 print(f"Bundle ID: {response['bundleId']}")
 ```
+
+------
 
 ### Changing encryption configuration on an existing bundle
 <a name="configuration-bundles-encryption-changing"></a>

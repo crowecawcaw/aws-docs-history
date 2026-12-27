@@ -6,6 +6,9 @@ When you are finished using a Code Interpreter session, you should stop it to re
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. To stop a code interpreter session using the AWS CLI, use the `stop-code-interpreter-session` command:
 
    ```bash
@@ -14,6 +17,9 @@ When you are finished using a Code Interpreter session, you should stop it to re
      --code-interpreter-id "<your-code-interpreter-id>" \
      --session-id "<your-session-id>"
    ```
+
+------
+#### [ Boto3 ]
 
 1. To stop a Code Interpreter session using the AWS SDK for Python, use the `stop_code_interpreter_session` method:
 
@@ -36,6 +42,9 @@ When you are finished using a Code Interpreter session, you should stop it to re
    print("Session stopped successfully")
    ```
 
+------
+#### [ API ]
+
 1. To stop a code interpreter session using the API, use the following call:
 
    ```bash
@@ -47,3 +56,5 @@ When you are finished using a Code Interpreter session, you should stop it to re
      --service bedrock-agentcore \
      --region <Region>
    ```
+
+------

@@ -27,6 +27,9 @@ Each progress notification includes:
 <a name="gateway-mcp-progress-examples"></a>
 
 **Example**  
+
+------
+#### [ curl (2025-11-25 and earlier) ]
 Call a tool with a progress token. Set the `MCP-Protocol-Version` header to a version that your gateway supports.  
 
 ```bash
@@ -69,6 +72,9 @@ data: {"jsonrpc":"2.0","method":"notifications/progress","params":{"progressToke
 event: message
 data: {"jsonrpc":"2.0","id":"tool-call-1","result":{"content":[{"type":"text","text":"Analysis complete. Found 3 anomalies in dataset ds-12345."}]}}
 ```
+
+------
+#### [ curl (2026-07-28) ]
 On version `2026-07-28`, include the `Mcp-Method` and `Mcp-Name` request-metadata headers and the `_meta` version fields in the body. Keep `progressToken` in `_meta` to opt into progress notifications. The `MCP-Protocol-Version` header must match `_meta.io.modelcontextprotocol/protocolVersion`. Your gateway’s `supportedVersions` must include `2026-07-28`.  
 
 ```bash
@@ -119,6 +125,9 @@ data: {"jsonrpc":"2.0","method":"notifications/progress","params":{"progressToke
 event: message
 data: {"jsonrpc":"2.0","id":"tool-call-1","result":{"content":[{"type":"text","text":"Analysis complete. Found 3 anomalies in dataset ds-12345."}]}}
 ```
+
+------
+#### [ Python requests package (2025-11-25 and earlier) ]
 Set the `MCP-Protocol-Version` header to a version that your gateway supports.  
 
 ```python
@@ -157,6 +166,9 @@ for event in client.events():
         print(f"Tool result: {data['result']}")
         break
 ```
+
+------
+#### [ Python requests package (2026-07-28) ]
 On version `2026-07-28`, add the `MCP-Protocol-Version`, `Mcp-Method`, and `Mcp-Name` headers, and include the `_meta` version fields in the request body. Keep `progressToken` in `_meta` to opt into progress notifications. Your gateway’s `supportedVersions` must include `2026-07-28`.  
 
 ```python
@@ -203,6 +215,9 @@ for event in client.events():
         break
 ```
 
+------
+#### [ MCP Client ]
+
 ```python
 from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
@@ -238,6 +253,9 @@ asyncio.run(use_progress(
 ))
 ```
 
+------
+#### [ Strands MCP Client ]
+
 ```python
 from mcp.client.streamable_http import streamablehttp_client
 from strands import Agent
@@ -258,3 +276,5 @@ with mcp_client:
     response = agent("Analyze dataset ds-12345")
     print(response)
 ```
+
+------

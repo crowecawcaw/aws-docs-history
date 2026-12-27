@@ -22,6 +22,9 @@ To customize the managed memory at create time:
 
 **Example**  
 
+------
+#### [  AWS CLI/boto3 ]
+
 ```bash
 aws bedrock-agentcore-control create-harness \
   --harness-name "MyHarness" \
@@ -35,6 +38,9 @@ aws bedrock-agentcore-control update-harness \
   --harness-id "MyHarness-UuFdkQoXSL" \
   --memory '{"optionalValue": {"managedMemoryConfiguration": {"strategies": ["SEMANTIC", "SUMMARIZATION", "USER_PREFERENCE", "EPISODIC"]}}}'
 ```
+
+------
+#### [ AgentCore CLI ]
 Create an empty project, then add a harness with managed memory:  
 
 ```bash
@@ -52,6 +58,8 @@ agentcore add harness \
   --name no_memory \
   --memory '{"mode":"disabled"}'
 ```
+
+------
 
 Managed memory is fully managed by the harness:
 + Strategy configuration is controlled through `UpdateHarness`. You can still read/write events and query records directly through the Memory APIs.
@@ -82,6 +90,9 @@ To choose the model for extraction and consolidation, configure the memory with 
 Managed memory already accepts `encryptionKeyArn` for a customer managed key in AWS Key Management Service (AWS KMS). You cannot change the key after creation.
 
 **Example**  
+
+------
+#### [  AWS CLI/boto3 ]
 Create a memory instance:  
 
 ```bash
@@ -97,6 +108,9 @@ aws bedrock-agentcore-control update-harness \
   --harness-id "MyHarness-UuFdkQoXSL" \
   --memory '{"optionalValue": {"agentCoreMemoryConfiguration": {"arn": "arn:aws:bedrock-agentcore:us-west-2:123456789012:memory/MyMemory-abc1234567"}}}'
 ```
+
+------
+#### [ AgentCore CLI ]
 
 ```bash
 agentcore create --name MyHarnessProject --template empty
@@ -116,6 +130,8 @@ agentcore add harness \
 agentcore deploy
 ```
 A by-name reference also accepts `retrievalConfig`, and `agentcore export harness` can wire it into the exported agent. A reference by ARN supports neither.
+
+------
 
 ## Disable memory
 <a name="harness-memory-disable"></a>

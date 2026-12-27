@@ -91,6 +91,9 @@ You can create a browser session with proxy configuration using the AWS CLI, SDK
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. To start a browser session with a proxy using the AWS CLI:
 
    ```bash
@@ -127,6 +130,9 @@ You can create a browser session with proxy configuration using the AWS CLI, SDK
        }]
      }'
    ```
+
+------
+#### [ Boto3 ]
 
 1. To start a browser session with a proxy using the AWS SDK for Python (Boto3):
 
@@ -168,6 +174,9 @@ You can create a browser session with proxy configuration using the AWS CLI, SDK
    }
    ```
 
+------
+#### [ API ]
+
 1. To start a browser session with a proxy using the API:
 
    ```bash
@@ -194,6 +203,8 @@ You can create a browser session with proxy configuration using the AWS CLI, SDK
    }
    ```
 
+------
+
 ## Configuration options
 <a name="browser-proxies-configuration"></a>
 
@@ -203,6 +214,9 @@ You can create a browser session with proxy configuration using the AWS CLI, SDK
 Use `domainPatterns` to route specific domains through designated proxies:
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. 
 
@@ -229,6 +243,9 @@ Use `domainPatterns` to route specific domains through designated proxies:
      }'
    ```
 
+------
+#### [ Boto3 ]
+
 1. 
 
    ```python
@@ -250,6 +267,9 @@ Use `domainPatterns` to route specific domains through designated proxies:
        ]
    }
    ```
+
+------
+#### [ API ]
 
 1. 
 
@@ -275,6 +295,8 @@ Use `domainPatterns` to route specific domains through designated proxies:
    }
    ```
 
+------
+
 With this configuration:
 + Requests to \*.company.com and \*.internal.corp route through `corp-proxy.example.com` 
 + All other requests route through `general-proxy.example.com` (default)
@@ -296,6 +318,9 @@ Use `bypass.domainPatterns` for domains that should connect directly without any
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -315,6 +340,9 @@ Use `bypass.domainPatterns` for domains that should connect directly without any
      }'
    ```
 
+------
+#### [ Boto3 ]
+
 1. 
 
    ```python
@@ -330,6 +358,9 @@ Use `bypass.domainPatterns` for domains that should connect directly without any
        }
    }
    ```
+
+------
+#### [ API ]
 
 1. 
 
@@ -348,6 +379,8 @@ Use `bypass.domainPatterns` for domains that should connect directly without any
      }
    }
    ```
+
+------
 
 **Note**  
 Proxy configuration is a browser-level routing setting and does not provide network-level traffic control. For network-layer enforcement, deploy browser sessions in your VPC. See [Configure Amazon Bedrock AgentCore Runtime and tools for VPC](agentcore-vpc.md).
@@ -369,6 +402,9 @@ Traffic routes according to this precedence (highest to lowest):
 The following examples show a full proxy configuration with domain patterns, bypass domains, and authentication credentials.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. 
 
@@ -394,6 +430,9 @@ The following examples show a full proxy configuration with domain patterns, byp
        }
      }'
    ```
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -426,6 +465,9 @@ The following examples show a full proxy configuration with domain patterns, byp
    print(f"Session ID: {response['sessionId']}")
    ```
 
+------
+#### [ API ]
+
 1. 
 
    ```bash
@@ -455,6 +497,8 @@ The following examples show a full proxy configuration with domain patterns, byp
      }
    }
    ```
+
+------
 
 ## Use cases
 <a name="browser-proxies-use-cases"></a>

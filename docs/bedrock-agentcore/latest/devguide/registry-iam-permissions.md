@@ -22,6 +22,9 @@ In the `bedrock-agentcore` namespace, the actions listed below are covered by th
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 
 | Action | Description | Access level | 
 | --- | --- | --- | 
@@ -32,6 +35,9 @@ In the `bedrock-agentcore` namespace, the actions listed below are covered by th
 |  `agent-registry:ListRegistries`  | Grants permission to list registries | List | 
 |  `agent-registry:PutRecordVisibilityConfiguration`  | Grants permission to set, replace, or remove a registry’s record visibility configuration through `CreateRegistry` or `UpdateRegistry`. Permission only. | Permissions management | 
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 
 | Action | Description | Access level | 
 | --- | --- | --- | 
@@ -41,12 +47,17 @@ In the `bedrock-agentcore` namespace, the actions listed below are covered by th
 |  `bedrock-agentcore:DeleteRegistry`  | Grants permission to delete a registry | Write | 
 |  `bedrock-agentcore:ListRegistries`  | Grants permission to list registries | List | 
 
+------
+
  `agent-registry:PutRecordVisibilityConfiguration` is a permission-only action with no API of its own. AWS Agent Registry checks it, in addition to `CreateRegistry` or `UpdateRegistry`, on any request that includes `recordVisibilityConfiguration`. Record visibility configurations are available only in the `agent-registry` namespace. For how the check evaluates registry tags, see [Prerequisites for a record visibility configuration](registry-record-visibility-configure.md#registry-record-visibility-configure-prereqs). For guidance on delegating configuration management, see [Delegate configuration management deliberately](registry-record-visibility-security.md#registry-record-visibility-security-manage).
 
 ## Registry record control plane actions
 <a name="registry-iam-record-control-plane"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 
 | Action | Description | Access level | 
@@ -62,6 +73,9 @@ In the `bedrock-agentcore` namespace, the actions listed below are covered by th
 |  `agent-registry:UnquarantineRegisteredWorkload`  | Grants permission to lift the quarantine on the agent runtime that an auto-detected registry record describes | Write | 
 |  `agent-registry:CompleteRegistryRecordTokenAuth`  | Grants permission to complete a user-delegated OAuth authorization that records in a registry are waiting on. The AWS Agent Registry console uses it to complete GitHub authorization for skill records; you don’t call it directly. Requires `bedrock-agentcore:CompleteResourceTokenAuth`. See [Permissions for a GitHub source](#registry-iam-skills-github). | Write | 
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 
 | Action | Description | Access level | 
 | --- | --- | --- | 
@@ -73,10 +87,15 @@ In the `bedrock-agentcore` namespace, the actions listed below are covered by th
 |  `bedrock-agentcore:SubmitRegistryRecordForApproval`  | Grants permission to submit a registry record for approval | Write | 
 |  `bedrock-agentcore:UpdateRegistryRecordStatus`  | Grants permission to approve, reject, or deprecate a registry record | Write | 
 
+------
+
 ## Registry data plane actions
 <a name="registry-iam-data-plane"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 
 | Action | Description | Access level | 
@@ -86,11 +105,16 @@ In the `bedrock-agentcore` namespace, the actions listed below are covered by th
 |  `agent-registry:GetDiscoverableRegistryRecord`  | Grants permission to retrieve an approved registry record. Also authorizes `BatchGetDiscoverableRegistryRecord`. | Read | 
 |  `agent-registry:InvokeRegistryMcp`  | Grants permission to invoke the registry MCP endpoint | Read | 
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 
 | Action | Description | Access level | 
 | --- | --- | --- | 
 |  `bedrock-agentcore:SearchRegistryRecords`  | Grants permission to search registry records | Read | 
 |  `bedrock-agentcore:InvokeRegistryMcp`  | Grants permission to invoke the registry MCP endpoint | Read | 
+
+------
 
 **Note**  
 For invoking the registry MCP endpoint, you need both the search action and the `InvokeRegistryMcp` action. In the `agent-registry` namespace, the search action is `agent-registry:SearchDiscoverableRegistryRecords`; in the `bedrock-agentcore` namespace it is `bedrock-agentcore:SearchRegistryRecords`.
@@ -295,14 +319,22 @@ The following resource types are defined for AWS Agent Registry:
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 
 | Resource type | ARN format | 
 | --- | --- | 
 | Registry |  `arn:aws:agent-registry:{region}:{account}:registry/{registryId}`  | 
 | Registry record |  `arn:aws:agent-registry:{region}:{account}:registry/{registryId}/record/{recordId}`  | 
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 
 | Resource type | ARN format | 
 | --- | --- | 
 | Registry |  `arn:aws:bedrock-agentcore:{region}:{account}:registry/{registryId}`  | 
 | Registry record |  `arn:aws:bedrock-agentcore:{region}:{account}:registry/{registryId}/record/{recordId}`  | 
+
+------

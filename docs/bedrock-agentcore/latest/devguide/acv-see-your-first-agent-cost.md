@@ -19,6 +19,9 @@ CloudWatch Transaction Search is not on by default. It is per account and per Re
 
 **Example**  
 
+------
+#### [ CloudWatch console ]
+
 **To turn on CloudWatch Transaction Search in the CloudWatch console**
 
 1. Open the [CloudWatch](https://console.aws.amazon.com/cloudwatch) console.
@@ -31,6 +34,9 @@ CloudWatch Transaction Search is not on by default. It is per account and per Re
 
 1. Choose **Save**.
 
+------
+#### [ API ]
+
 **To turn on CloudWatch Transaction Search using an API**
 
 1. Add a CloudWatch Logs resource policy that lets AWS X-Ray (`xray.amazonaws.com`) write spans to the `aws/spans` log group, with [PutResourcePolicy](https://docs.aws.amazon.com/xray/latest/api/API_PutResourcePolicy.html).
@@ -40,6 +46,8 @@ CloudWatch Transaction Search is not on by default. It is per account and per Re
    ```
    aws xray update-trace-segment-destination --destination CloudWatchLogs
    ```
+
+------
 
 **Note**  
 After you turn it on, the status can stay `PENDING` for more than 5 minutes. Per-resource tracing deliveries fail until the status is `ACTIVE`.

@@ -145,6 +145,9 @@ The following examples show you how to set authorization through an OAuth client
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. Run the credential command inside an existing AgentCore project. If you don’t have one yet, create a project with `agentcore create --name <ProjectName>`.
 
    ```bash
@@ -158,6 +161,9 @@ The following examples show you how to set authorization through an OAuth client
    ```
 
    To use the interactive wizard instead, run `agentcore add credentials oauth` with no options.
+
+------
+#### [  AWS CLI ]
 
 1. 
 
@@ -175,6 +181,9 @@ The following examples show you how to set authorization through an OAuth client
        }
      }'
    ```
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -197,6 +206,8 @@ The following examples show you how to set authorization through an OAuth client
      }
    )
    ```
+
+------
 
 ## Set up outbound authorization with an API key
 <a name="gateway-outbound-auth-api-key"></a>
@@ -277,6 +288,9 @@ The following examples show you how to set an API key for your gateway target:
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. Run the credential command inside an existing AgentCore project. If you don’t have one yet, create a project with `agentcore create --name <ProjectName>`.
 
    ```bash
@@ -288,6 +302,9 @@ The following examples show you how to set an API key for your gateway target:
 
    To use the interactive wizard instead, run `agentcore add credentials api-key` with no options.
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -295,6 +312,9 @@ The following examples show you how to set an API key for your gateway target:
      --name api-key-credential-provider \
      --api-key <API_KEY_VALUE>
    ```
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -308,6 +328,8 @@ The following examples show you how to set an API key for your gateway target:
      apiKey="<API_KEY_VALUE>"
    )
    ```
+
+------
 
 ## Set up outbound authorization with JWT-SVID (Preview)
 <a name="gateway-outbound-auth-jwt-svid"></a>

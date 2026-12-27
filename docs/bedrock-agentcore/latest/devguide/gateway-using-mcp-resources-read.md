@@ -6,6 +6,9 @@ To read a specific resource, make a POST request to the gateway’s MCP endpoint
 
 **Example**  
 
+------
+#### [ 2025-11-25 and earlier ]
+
 ```http
 POST /mcp HTTP/1.1
 Host: ${GatewayEndpoint}
@@ -16,6 +19,9 @@ MCP-Protocol-Version: ${McpProtocolVersion}
 
 ${RequestBody}
 ```
+
+------
+#### [ 2026-07-28 ]
 On version `2026-07-28`, each request carries the `MCP-Protocol-Version` header, the `Mcp-Method` and `Mcp-Name` request-metadata headers, and the `_meta` version fields in the body. For `resources/read`, `Mcp-Name` is the resource `uri`.  
 
 ```http
@@ -30,6 +36,8 @@ Mcp-Name: ${ResourceUri}
 
 ${RequestBody}
 ```
+
+------
 
 **Note**  
 The gateway accepts only the MCP protocol versions listed in the `supportedVersions` field of its `protocolConfiguration.mcp` configuration. To use version `2026-07-28`, make sure that your gateway’s `supportedVersions` includes it. You can change the supported versions with the [UpdateGateway](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_UpdateGateway.html) API.
@@ -58,6 +66,9 @@ The `uri` parameter is passed through to the downstream MCP server target withou
 To see examples of reading a resource from the gateway, select one of the following methods:
 
 **Example**  
+
+------
+#### [ curl (2025-11-25 and earlier) ]
 The following curl request shows an example request to read a resource with URI `config://app-settings` through a gateway with the ID `mygateway-abcdefghij`. Set the `MCP-Protocol-Version` header to a version that your gateway supports.  
 
 ```bash
@@ -76,6 +87,9 @@ curl -X POST \
     }
 }'
 ```
+
+------
+#### [ curl (2026-07-28) ]
 On version `2026-07-28`, include the `Mcp-Method` and `Mcp-Name` request-metadata headers and the `_meta` version fields in the body. For `resources/read`, `Mcp-Name` is the resource `uri`, and the `MCP-Protocol-Version` header must match `_meta.io.modelcontextprotocol/protocolVersion`. Your gateway’s `supportedVersions` must include `2026-07-28`.  
 
 ```bash
@@ -104,6 +118,9 @@ curl -X POST \
     }
 }'
 ```
+
+------
+#### [ Python requests package (2025-11-25 and earlier) ]
 Set the `MCP-Protocol-Version` header to a version that your gateway supports.  
 
 ```python
@@ -139,6 +156,9 @@ result = read_resource(
 )
 print(json.dumps(result, indent=2))
 ```
+
+------
+#### [ Python requests package (2026-07-28) ]
 On version `2026-07-28`, include the `Mcp-Method` and `Mcp-Name` request-metadata headers and the `_meta` version fields in the body. For `resources/read`, `Mcp-Name` is the resource `uri`, and the `MCP-Protocol-Version` header must match `_meta.io.modelcontextprotocol/protocolVersion`. Your gateway’s `supportedVersions` must include `2026-07-28`.  
 
 ```python
@@ -181,6 +201,9 @@ result = read_resource(
 )
 print(json.dumps(result, indent=2))
 ```
+
+------
+#### [ MCP Client ]
 
 ```python
 from mcp import ClientSession
@@ -238,6 +261,9 @@ async def main():
 if __name__ == "__main__":
     asyncio.run(main())
 ```
+
+------
+#### [ Strands MCP Client ]
 NOTE: Strands SDK resource support might vary. Use the MCP Client approach shown previously for the most reliable `resources/read` implementation.  
 
 ```python
@@ -256,6 +282,9 @@ def run_agent(mcp_url: str, access_token: str):
 
 run_agent(<MCP URL>, <Access token>)
 ```
+
+------
+#### [ LangGraph MCP Client ]
 NOTE: LangGraph MCP adapter resource support might vary. Use the MCP Client approach shown previously for the most reliable `resources/read` implementation.  
 
 ```python
@@ -284,6 +313,8 @@ asyncio.run(read_resource(
     "config://app-settings"
 ))
 ```
+
+------
 
 ## Errors
 <a name="gateway-using-mcp-resources-read-errors"></a>

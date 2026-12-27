@@ -267,6 +267,9 @@ To invoke the AG-UI server programmatically, choose the language that matches yo
 
 **Example**  
 
+------
+#### [ Python ]
+
 1. Install the required packages:
 
    ```bash
@@ -318,6 +321,9 @@ To invoke the AG-UI server programmatically, choose the language that matches yo
    asyncio.run(invoke_agui_agent("Hello!"))
    ```
 
+------
+#### [ TypeScript ]
+
 1. Install the required packages:
 
    ```bash
@@ -359,6 +365,8 @@ To invoke the AG-UI server programmatically, choose the language that matches yo
    
    void invokeAguiAgent("Hello!");
    ```
+
+------
 
 For building full UI applications, see [CopilotKit](https://docs.copilotkit.ai/) or the [AG-UI TypeScript client SDK](https://docs.ag-ui.com/sdk/js/client/overview).
 

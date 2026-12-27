@@ -16,6 +16,9 @@ Use the `CreateCapacityProvider` operation to define your EC2 infrastructure. Th
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -47,6 +50,9 @@ Use the `CreateCapacityProvider` operation to define your EC2 infrastructure. Th
        }
      }'
    ```
+
+------
+#### [  AWS SDK ]
 
 1. Python example using boto3 to create a capacity provider.
 
@@ -87,6 +93,8 @@ Use the `CreateCapacityProvider` operation to define your EC2 infrastructure. Th
    print(f"Capacity provider ARN: {response['capacityProviderArn']}")
    ```
 
+------
+
 To run GPU workloads, include an instance type from a supported GPU or accelerator family in `allowedInstanceTypes`. AgentCore provisions the GPU drivers on the instance, so standard container images work without bundling drivers. The supported GPU and accelerator families are `g4dn`, `g5`, `g6`, `g6e`, `gr6`, `g6f`, `gr6f`, `g7`, `g7e`, and `inf2`.
 
 If you include an instance type from an accelerator family that isn’t supported, the request fails with a `ValidationException`. For more information, see [Use GPU instance types](runtime-instances-how-it-works.md#runtime-instances-gpu).
@@ -106,6 +114,9 @@ Both resources use a `lifecycleConfiguration` member, but they are different str
 Do not pass `networkConfiguration` when you specify `capacityProviderConfiguration`. An Instances runtime inherits its networking from the capacity provider’s `ec2Configuration.vpcConfiguration`, so specifying both fails with a `ValidationException`.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. 
 
@@ -131,6 +142,9 @@ Do not pass `networkConfiguration` when you specify `capacityProviderConfigurati
        }
      ]'
    ```
+
+------
+#### [  AWS SDK ]
 
 1. Python example using boto3 to create an agent runtime on Instances.
 
@@ -164,12 +178,17 @@ Do not pass `networkConfiguration` when you specify `capacityProviderConfigurati
    print(f"Agent runtime ARN: {response['agentRuntimeArn']}")
    ```
 
+------
+
 ## Step 3: Invoke the agent
 <a name="runtime-instances-api-invoke"></a>
 
 Invoke the runtime the same way you would a microVM-backed runtime. Reuse the same `runtimeSessionId` across invocations to keep the session on the same instance. This lets your agent access data from previous invocations. To co-locate collaborating agents, use the same `runtimeSessionId` across multiple runtimes that share a capacity provider.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. 
 
@@ -185,6 +204,8 @@ Invoke the runtime the same way you would a microVM-backed runtime. Reuse the sa
    ```
 
    The `payload` parameter is a binary blob, and the AWS CLI expects blobs to be base64-encoded by default. Passing raw JSON inline, such as `--payload '{"prompt": "…​"}'`, fails client-side with an `Invalid base64` error before the request reaches the service. The `fileb://` form used here reads the file as binary regardless of the `cli_binary_format` setting, so it avoids the encoding step.
+
+------
 The agent’s response is a streaming blob that the AWS CLI writes to the output file you name as the last argument, in this example `response.json`. Standard output carries only the `runtimeSessionId`, `contentType`, and `statusCode` fields, so read the output file to see what your agent returned.    
  AWS SDK  
 
@@ -267,6 +288,9 @@ To stop a specific agent runtime on a session, call the [StopRuntimeSession](htt
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -274,6 +298,9 @@ To stop a specific agent runtime on a session, call the [StopRuntimeSession](htt
      --agent-runtime-arn "arn:aws:bedrock-agentcore:us-west-2:111122223333:runtime/my_instances_agent-suffix" \
      --runtime-session-id "project-xyz-0000000000000000000000000000"
    ```
+
+------
+#### [  AWS SDK ]
 
 1. Python example using boto3 to stop a runtime session.
 
@@ -288,6 +315,8 @@ To stop a specific agent runtime on a session, call the [StopRuntimeSession](htt
    )
    ```
 
+------
+
 To delete a session and deprovision all of its resources — including any persistent EBS volumes — call `DeleteCapacityProviderSession` with the capacity provider ID and the session ID. The operation is idempotent and asynchronous: it returns immediately while AgentCore terminates the instance and deletes the volumes in the background.
 
 Session IDs are values that you supply on invocation, and there is no operation that lists the sessions on a capacity provider. Keep a record of the `runtimeSessionId` values you use so that you can delete each session afterwards. If you no longer have them, you can find the instances that are still running, and then delete the capacity provider to deprovision all of its sessions:
@@ -300,6 +329,9 @@ aws ec2 describe-instances --include-managed-resources \
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -307,6 +339,9 @@ aws ec2 describe-instances --include-managed-resources \
      --capacity-provider-id "my_capacity_provider-a1b2c3d4e5" \
      --session-id "project-xyz-0000000000000000000000000000"
    ```
+
+------
+#### [  AWS SDK ]
 
 1. Python example using boto3 to delete a capacity provider session.
 
@@ -323,6 +358,8 @@ aws ec2 describe-instances --include-managed-resources \
    print("Session status:", response["status"])
    ```
 
+------
+
 ## Delete a capacity provider
 <a name="_delete_a_capacity_provider"></a>
 
@@ -330,12 +367,18 @@ When you no longer need a capacity provider, delete it with the `DeleteCapacityP
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
    aws bedrock-agentcore-control delete-capacity-provider \
      --capacity-provider-id "my_capacity_provider-a1b2c3d4e5"
    ```
+
+------
+#### [  AWS SDK ]
 
 1. Python example using boto3 to delete a capacity provider.
 
@@ -348,3 +391,5 @@ When you no longer need a capacity provider, delete it with the `DeleteCapacityP
        capacityProviderId="my_capacity_provider-a1b2c3d4e5",
    )
    ```
+
+------

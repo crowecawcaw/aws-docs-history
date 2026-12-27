@@ -56,6 +56,9 @@ Create memory with semantic strategy:
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
@@ -63,6 +66,9 @@ Create memory with semantic strategy:
    
    agentcore deploy
    ```
+
+------
+#### [ Interactive ]
 
 1. Run `agentcore add memory` to open the Memory wizard.
 
@@ -74,6 +80,8 @@ Create memory with semantic strategy:
 ![Choosing a Memory name, extraction strategies, and retention period, then reviewing the configuration.](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/images/tui/add-memory.gif)
 
 1. Press Ctrl\+C to exit the TUI, then run `agentcore deploy` to provision the memory in AWS.
+
+------
 
 After deployment, run `agentcore status --json` and copy the memory `arn`. The memory ID is the part of the ARN after `memory/`. Then check that the memory status is `ACTIVE`:
 

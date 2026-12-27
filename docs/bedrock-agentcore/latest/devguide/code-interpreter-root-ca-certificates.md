@@ -55,6 +55,9 @@ Before you can use a root CA certificate with Amazon Bedrock AgentCore Code Inte
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -64,6 +67,9 @@ Before you can use a root CA certificate with Amazon Bedrock AgentCore Code Inte
      --secret-string file://my-root-ca.pem \
      --region <region>
    ```
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -85,6 +91,8 @@ Before you can use a root CA certificate with Amazon Bedrock AgentCore Code Inte
    print(f"Secret ARN: {response['ARN']}")
    ```
 
+------
+
 Note the secret ARN from the output. You will use this ARN when starting sessions with certificate configuration.
 
 **Important**  
@@ -96,6 +104,9 @@ The secret must contain a valid PEM-encoded X.509 certificate. The certificate m
 To start a code interpreter session that trusts your custom root CA certificates, include the `certificates` parameter in your `StartCodeInterpreterSession` request.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. 
 
@@ -113,6 +124,9 @@ To start a code interpreter session that trusts your custom root CA certificates
        }
      ]'
    ```
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -139,6 +153,9 @@ To start a code interpreter session that trusts your custom root CA certificates
    print(f"Status: {response['status']}")
    ```
 
+------
+#### [ API ]
+
 1. 
 
    ```json
@@ -156,12 +173,17 @@ To start a code interpreter session that trusts your custom root CA certificates
    }
    ```
 
+------
+
 ## Using multiple certificates
 <a name="code-interpreter-root-ca-multiple-certificates"></a>
 
 You can provide multiple root CA certificates in a single code interpreter session. This is useful when your environment requires trust for multiple internal certificate authorities, such as separate CAs for different internal services or environments.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. 
 
@@ -186,6 +208,9 @@ You can provide multiple root CA certificates in a single code interpreter sessi
        }
      ]'
    ```
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -212,6 +237,8 @@ You can provide multiple root CA certificates in a single code interpreter sessi
    )
    ```
 
+------
+
 ## Configure certificates at the tool level
 <a name="code-interpreter-root-ca-tool-level"></a>
 
@@ -220,6 +247,9 @@ You can configure certificates at the tool level when creating a custom code int
 This is useful for organization-wide certificates that should be trusted by all code interpreter sessions.
 
 **Example**  
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -241,6 +271,8 @@ This is useful for organization-wide certificates that should be trusted by all 
    ci_id = response['codeInterpreterIdentifier']
    print(f"Code Interpreter ID: {ci_id}")
    ```
+
+------
 
 When you start a session with a code interpreter that has certificates configured, the tool-level certificates are combined with any session-level certificates. Tool-level certificates are applied first, followed by session-level certificates.
 

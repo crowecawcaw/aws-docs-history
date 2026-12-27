@@ -57,6 +57,9 @@ Package and deploy your agent using one of the following methods:
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. For a CLI-managed `CodeZip` project, the AgentCore CLI packages and deploys the project for you. To deploy your existing agent with the AgentCore CLI, create a project from the minimal template:
 
    ```bash
@@ -80,6 +83,9 @@ Package and deploy your agent using one of the following methods:
    ```
 
    You can also run `agentcore` with no arguments to open the interactive terminal UI, then choose **deploy** to watch deployment progress. For local testing, see [Get started with AgentCore Runtime using the AgentCore CLI](runtime-get-started-cli.md).
+
+------
+#### [ Boto3 ]
 
 1. To download a wheel that’s compatible with AgentCore Runtime, use the uv pip `--python-platform` option. By default, agent runtimes use the **arm64** architecture. On platform version V2, if your agent runtime uses x86\_64, use `x86_64-manylinux2014` instead of `aarch64-manylinux2014`. For more information, see [CPU architecture](runtime-how-it-works.md#runtime-cpu-architecture). Run the following command, and replace `3.13` in `--python-version` with your Python version.
 
@@ -159,6 +165,9 @@ The AgentCore Runtime needs permission to read the files in your deployment pack
    ```
 
    For more information about invoking an agent programmatically, see [Invoke streaming agents](runtime-invoke-agent.md#runtime-invoke-streaming-example).
+
+------
+#### [  AWS Management Console ]
 You can deploy your agent using the Amazon Bedrock AgentCore console with managed runtime support.  
 To deploy using the console, first create your deployment package following the steps in the *Boto3* tab above.  
  **Create agent through console**   
@@ -185,12 +194,17 @@ Select an endpoint and choose **Test Endpoint** to navigate to the Playground/Sa
  **Execution role requirements**   
 Your agent requires an execution role with appropriate permissions. For detailed information about execution roles and permissions, see [AgentCore Runtime permissions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-permissions.html) . The execution role must include basic Amazon Bedrock AgentCore runtime permissions, S3 access permissions for your deployment package, and CloudWatch Logs permissions for observability.
 
+------
+
 ## Step 4: Stop a session, update, or clean up
 <a name="step-6-update-cleanup"></a>
 
 Stop your runtime session, update, or cleanup your agent using one of the following methods:
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 
 1. Deploy the project again to update the Runtime:
 
@@ -206,6 +220,9 @@ Stop your runtime session, update, or cleanup your agent using one of the follow
    ```
 
    To stop an active Runtime session, use the [StopRuntimeSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_StopRuntimeSession.html) API operation.
+
+------
+#### [ Boto3 ]
 
 1. Following boto3 code will update an AgentCore Runtime.
 
@@ -288,6 +305,9 @@ Stop your runtime session, update, or cleanup your agent using one of the follow
    )
    print("Archive deleted successfully from S3!")
    ```
+
+------
+#### [  AWS Management Console ]
  **Update agent**   
 From the Agent details page, choose **Update hosting** to create a new version with updated code or configuration.  
  **Update endpoint**   
@@ -296,6 +316,8 @@ Select an endpoint from the Endpoints table and choose **Edit** to update the de
 Select an endpoint and choose **Delete** . You’ll need to type "delete" to confirm the deletion.  
  **Delete agent**   
 From the agent list or details page, select your agent and choose **Delete** to remove the agent and all associated resources.
+
+------
 
 ## Python-specific concepts for direct code deployment
 <a name="runtime-code-deploy-python-concepts"></a>

@@ -34,6 +34,9 @@ Deprecation is available from any record status.
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```bash
 aws agent-registry-control update-registry-record-status \
   --registry-id "<registryId>" \
@@ -42,6 +45,9 @@ aws agent-registry-control update-registry-record-status \
   --status-reason "Replaced by v2" \
   --region us-east-1
 ```
+
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
 
 ```bash
 aws bedrock-agentcore-control update-registry-record-status \
@@ -52,10 +58,15 @@ aws bedrock-agentcore-control update-registry-record-status \
   --region us-east-1
 ```
 
+------
+
 ### AWS SDK
 <a name="registry-deprecating-sdk"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```python
 import boto3
@@ -72,6 +83,9 @@ print(f"Status: {response['status']}")  # DEPRECATED
 print(f"StatusReason: {response['statusReason']}")
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```python
 import boto3
 
@@ -86,3 +100,5 @@ response = client.update_registry_record_status(
 print(f"Status: {response['status']}")  # DEPRECATED
 print(f"StatusReason: {response['statusReason']}")
 ```
+
+------

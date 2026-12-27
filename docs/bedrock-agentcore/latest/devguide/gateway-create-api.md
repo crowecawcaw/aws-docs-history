@@ -60,6 +60,9 @@ The following examples show the structure of the CustomClaimValidationsType obje
 
 **Example**  
 
+------
+#### [ String matches string ]
+
 1. 
 
    ```json
@@ -74,6 +77,9 @@ The following examples show the structure of the CustomClaimValidationsType obje
      }
    }
    ```
+
+------
+#### [ Array contains string ]
 
 1. 
 
@@ -90,6 +96,9 @@ The following examples show the structure of the CustomClaimValidationsType obje
    }
    ```
 
+------
+#### [ Array contains any value in array ]
+
 1. 
 
    ```json
@@ -104,6 +113,8 @@ The following examples show the structure of the CustomClaimValidationsType obje
      }
    }
    ```
+
+------
 
 To see examples of how to create a gateway, expand the section that corresponds to your use case:
 
@@ -121,6 +132,9 @@ If you choose an option that involves specifying an overt gateway service role A
 Select one of the following methods:
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 
 1. Use the AgentCore CLI to declare a gateway in your project and deploy it.
 
@@ -153,6 +167,9 @@ Select one of the following methods:
 
    After deployment, run `agentcore status --json` to get the gateway ARN. The gateway ID is the last segment of the ARN. To call the gateway, get an access token from your identity provider and run `agentcore invoke --gateway my-gateway --bearer-token <ACCESS_TOKEN>`.
 
+------
+#### [ Interactive ]
+
 1. From your AgentCore project directory, run `agentcore add gateway`.
 
 1. Enter the gateway name and press **Enter**.
@@ -164,6 +181,9 @@ Select one of the following methods:
 1. Review the configuration and press **Enter** to add the gateway to `agentcore.json`.
 
 1. Press **Ctrl\+C** to exit the TUI, then run `agentcore deploy` to provision the gateway.
+
+------
+#### [  AWS CLI ]
 
 1. Run the following code in a terminal to create a basic gateway with the AWS CLI:
 
@@ -182,6 +202,9 @@ Select one of the following methods:
    ```
 
    The `gatewayUrl` in the response is the endpoint to use when you invoke the gateway.
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. The following Python code shows how to create a basic gateway with the AWS Python SDK (Boto3):
 
@@ -208,6 +231,8 @@ Select one of the following methods:
    print(f"MCP Endpoint: {gateway['gatewayUrl']}")
    ```
 
+------
+
 ## Create a gateway: basic example (IAM authorization)
 <a name="gateway-create-ex-basic-iam"></a>
 
@@ -216,6 +241,9 @@ This section provides basic examples of creating a gateway using IAM authorizati
 Select one of the following methods:
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 
 1. Run the following commands in your AgentCore project. The CLI creates a gateway service role when you don’t provide one:
 
@@ -226,6 +254,9 @@ Select one of the following methods:
    agentcore deploy
    ```
 
+------
+#### [  AWS CLI ]
+
 1. Run the following in a terminal:
 
    ```bash
@@ -235,6 +266,9 @@ Select one of the following methods:
    --protocol-type MCP \
    --authorizer-type AWS_IAM
    ```
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -253,6 +287,8 @@ Select one of the following methods:
    )
    ```
 
+------
+
 ## Create a gateway: basic example (NONE authorizer)
 <a name="gateway-create-ex-basic-none-auth"></a>
 
@@ -266,6 +302,9 @@ Select one of the following methods:
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. Use the AgentCore CLI to create a gateway with the NONE authorizer type:
 
    ```bash
@@ -276,6 +315,9 @@ Select one of the following methods:
    ```
 
    After deployment, run `agentcore status --json` to get the gateway ARN. The gateway ID is the last segment of the ARN. To call the gateway, run `agentcore invoke --gateway my-gateway`.
+
+------
+#### [ Interactive ]
 
 1. From your AgentCore project directory, run `agentcore add gateway`.
 
@@ -289,6 +331,9 @@ Select one of the following methods:
 
 1. Press **Ctrl\+C** to exit the TUI, then run `agentcore deploy` to provision the gateway.
 
+------
+#### [  AWS CLI ]
+
 1. Run the following code in a terminal to create a gateway with NONE authorizer type using the AWS CLI:
 
    ```bash
@@ -300,6 +345,9 @@ Select one of the following methods:
    ```
 
    The `gatewayUrl` in the response is the endpoint to use when you invoke the gateway.
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. The following Python code shows how to create a gateway with NONE authorizer type using the AWS Python SDK (Boto3):
 
@@ -320,6 +368,8 @@ Select one of the following methods:
    print(f"MCP Endpoint: {gateway['gatewayUrl']}")
    ```
 
+------
+
 ## Create a gateway: basic example (AUTHENTICATE\_ONLY authorization)
 <a name="gateway-create-ex-basic-authenticate-only"></a>
 
@@ -332,6 +382,9 @@ Select one of the following methods:
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. Run the following command to create a gateway with `AUTHENTICATE_ONLY` authorization:
 
    ```bash
@@ -342,6 +395,9 @@ Select one of the following methods:
    ```
 
    The `gatewayUrl` in the response is the endpoint to use when you invoke the gateway.
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. The following Python code shows how to create a gateway with `AUTHENTICATE_ONLY` authorization:
 
@@ -361,6 +417,8 @@ Select one of the following methods:
    print(f"Gateway URL: {gateway['gatewayUrl']}")
    ```
 
+------
+
 ## Create a gateway with semantic search
 <a name="gateway-create-ex-semantic"></a>
 
@@ -369,6 +427,9 @@ This section provides basic examples of creating a gateway with a tool to allow 
 Select one of the following methods:
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 
 1. Semantic search is disabled by default. To enable it, create an MCP gateway and pass `--enable-semantic-search`:
 
@@ -379,6 +440,9 @@ Select one of the following methods:
      --enable-semantic-search
    agentcore deploy
    ```
+
+------
+#### [ Interactive ]
 
 1. From your AgentCore project directory, run `agentcore add gateway`.
 
@@ -391,6 +455,9 @@ Select one of the following methods:
 1. Review the configuration and press **Enter** to add the gateway to `agentcore.json`.
 
 1. Press **Ctrl\+C** to exit the TUI, then run `agentcore deploy` to provision the gateway.
+
+------
+#### [  AWS CLI ]
 
 1. Turn on semantic search when creating a gateway in the AWS CLI by specifying `searchType` as `SEMANTIC` in the `--protocol-configuration` object, as in the following example:
 
@@ -414,6 +481,9 @@ Select one of the following methods:
    ```
 
    The `gatewayUrl` in the response is the endpoint to use when you invoke the gateway.
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. Turn on semantic search when creating a gateway using the AWS Python SDK (Boto3) by specifying `searchType` as `SEMANTIC` in the `protocolConfiguration` object, as in the following example:
 
@@ -445,6 +515,8 @@ Select one of the following methods:
    print(f"MCP Endpoint: {gateway['gatewayUrl']}")
    ```
 
+------
+
 ## Create a gateway with debugging messages
 <a name="gateway-create-ex-debug"></a>
 
@@ -457,12 +529,18 @@ Select one of the following methods:
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. When you create a gateway using the AgentCore CLI, pass the `--exception-level` flag to enable debugging messages:
 
    ```bash
    agentcore add gateway --name my-gateway --exception-level debug
    agentcore deploy
    ```
+
+------
+#### [  AWS CLI ]
 
 1. Run the following code in a terminal to create a gateway with debugging messages turned on in the AWS CLI:
 
@@ -482,6 +560,9 @@ Select one of the following methods:
    ```
 
    The `gatewayUrl` in the response is the endpoint to use when you invoke the gateway.
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. The following Python code shows how to create a basic gateway with the AWS Python SDK (Boto3):
 
@@ -509,6 +590,8 @@ Select one of the following methods:
    print(f"MCP Endpoint: {gateway['gatewayUrl']}")
    ```
 
+------
+
 ## Create a gateway with interceptor configurations
 <a name="gateway-create-ex-basic-interceptors"></a>
 
@@ -520,6 +603,9 @@ If you choose an option that involves specifying an overt gateway service role A
 Select one of the following methods:
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 
 1. Add the gateway to your project:
 
@@ -559,6 +645,9 @@ Select one of the following methods:
    agentcore deploy
    ```
 
+------
+#### [ Interactive ]
+
 1. From your AgentCore project directory, run `agentcore add gateway`.
 
 1. Enter the gateway name and press **Enter**.
@@ -572,6 +661,9 @@ Select one of the following methods:
 1. Press **Ctrl\+C** to exit the TUI, then declare the interceptor in `agentcore/cdk/lib/cdk-stack.ts` as shown in the AgentCore CLI tab.
 
 1. Run `agentcore deploy` to provision the gateway with the interceptor.
+
+------
+#### [  AWS CLI ]
 
 1. Run the following code in a terminal to create a gateway with interceptor configurations using the AWS CLI:
 
@@ -598,6 +690,9 @@ Select one of the following methods:
    ```
 
    The `gatewayUrl` in the response is the endpoint to use when you invoke the gateway.
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. The following Python code shows how to create a gateway with interceptor configurations using the AWS Python SDK (Boto3):
 
@@ -632,12 +727,17 @@ Select one of the following methods:
    print(f"MCP Endpoint: {gateway['gatewayUrl']}")
    ```
 
+------
+
 ## Create a gateway with a policy engine configuration
 <a name="gateway-create-ex-policy-engine"></a>
 
 You can create a gateway with a policy engine configuration. A policy engine is a collection of policies that evaluates and authorizes agent tool calls. When associated with a gateway, the policy engine intercepts all agent requests and determines whether to allow or deny each action based on the defined policies. The enforcement `mode` specifies whether to test policies ( `LOG_ONLY` ) or enforce them ( `ENFORCE` ).
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 
 1. First, add a policy engine to your project. Then, create a gateway that references the policy engine:
 
@@ -662,6 +762,9 @@ You can create a gateway with a policy engine configuration. A policy engine is 
 
    To enforce policies instead of only logging decisions, change `--policy-engine-mode` to `enforce`.
 
+------
+#### [  AWS CLI ]
+
 1. Run the following command to create a gateway with a policy engine configuration using the AWS CLI:
 
    ```bash
@@ -685,6 +788,8 @@ You can create a gateway with a policy engine configuration. A policy engine is 
 
    The `gatewayUrl` in the response is the endpoint to use when you invoke the gateway.
 
+------
+
 ## Create a gateway with IAM Agent and workload identity (Preview)
 <a name="gateway-create-ex-iam-agent-workload-identity"></a>
 
@@ -693,6 +798,9 @@ This section provides examples of creating a gateway with IAM Agent and workload
 Select one of the following methods:
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. Run the following AWS CLI command to create a gateway with IAM Agent and workload identity:
 
@@ -706,6 +814,9 @@ Select one of the following methods:
    ```
 
    Replace {{111122223333}} with your AWS account ID, {{my-gateway-service-role}} with the name of your gateway service role, and {{my-gateway-template}} with the name of your workload identity template. The `gatewayUrl` in the response is the endpoint to use when you invoke the gateway.
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. The following Python code example creates a gateway with IAM Agent and workload identity:
 
@@ -728,3 +839,5 @@ Select one of the following methods:
    ```
 
    Replace {{111122223333}} with your AWS account ID, {{my-gateway-service-role}} with the name of your gateway service role, and {{my-gateway-template}} with the name of your workload identity template.
+
+------

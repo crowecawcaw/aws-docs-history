@@ -13,12 +13,15 @@ The execution status parameter controls whether your online evaluation configura
 +  **Enabling evaluation** – When changing from DISABLED to ENABLED, the system provisions the service to begin processing traces from your specified data sources.
 +  **Disabling evaluation** – When changing from ENABLED to DISABLED, the system stops processing new traces while preserving your configuration for future use.
 
-## Code samples for AgentCore CLI, AgentCore SDK, and AWS SDK
+## Code samples for the AgentCore CLI, AWS SDK, and AWS CLI
 <a name="update-online-evaluations-code-samples"></a>
 
 The following code samples demonstrate how to update online evaluation configurations using different development approaches. Choose the method that best fits your development environment and preferences.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 
 1. 
 
@@ -45,23 +48,8 @@ The following code samples demonstrate how to update online evaluation configura
 **Note**  
 The configuration must be in `ACTIVE`, `UPDATE_FAILED`, or `ERROR` lifecycle status before you can update it.
 
-1. 
-
-   ```python
-   from bedrock_agentcore_starter_toolkit import Evaluation
-   
-   # Initialize the evaluation client
-   eval_client = Evaluation()
-   config_id = "config-abc123"
-   print(f"\nUsing config_id: {config_id}")
-   
-   # update description
-   eval_client.update_online_config(
-       config_id=config_id,
-       description="Updated description for online evaluation"
-   )
-   print("✅ Description updated")
-   ```
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -76,6 +64,9 @@ The configuration must be in `ACTIVE`, `UPDATE_FAILED`, or `ERROR` lifecycle sta
    )
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -83,6 +74,8 @@ The configuration must be in `ACTIVE`, `UPDATE_FAILED`, or `ERROR` lifecycle sta
        --online-evaluation-config-id your_config_id \
        --description "Updated description for online evaluation"
    ```
+
+------
 
 ## Console
 <a name="update-online-evaluations-console"></a>

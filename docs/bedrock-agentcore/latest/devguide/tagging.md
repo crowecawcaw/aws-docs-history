@@ -64,6 +64,9 @@ You can add, edit, or delete tags for AgentCore resources using the console, API
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. You can add tags when you create the following AgentCore resources:
    + Agent runtime
    + Agent runtime endpoint
@@ -108,6 +111,9 @@ You can add, edit, or delete tags for AgentCore resources using the console, API
 
 1. Choose **Save changes**.
 
+------
+#### [ API ]
+
 1. You can add tags when you create resources or to existing resources using the AgentCore API.
 
     **Adding tags when creating resources** 
@@ -139,6 +145,9 @@ You can add, edit, or delete tags for AgentCore resources using the console, API
 
      Use the [TagResource](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_TagResource.html) operation to add tags to existing resources.
 
+------
+#### [ CLI ]
+
 1. You can use the CLI to add tags to AgentCore resources.
 
     **To add tags to a resource** 
@@ -151,10 +160,15 @@ You can add, edit, or delete tags for AgentCore resources using the console, API
        --tags Key=Environment,Value=Production Key=Team,Value=AI
    ```
 
+------
+
 ### Managing tags
 <a name="tagging-managing"></a>
 
 **Example**  
+
+------
+#### [ Console ]
 
 1. You can edit tag values for existing resources in the console.
 
@@ -170,6 +184,9 @@ You can add, edit, or delete tags for AgentCore resources using the console, API
 
 1. Choose **Save changes**.
 
+------
+#### [ API ]
+
 1. You can use the AgentCore API to list and manage tags for resources.
 
     **Listing tags** 
@@ -179,6 +196,9 @@ You can add, edit, or delete tags for AgentCore resources using the console, API
     **Updating tags** 
 
    Use the [TagResource](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_TagResource.html) operation to update existing tags by adding new values for existing keys.
+
+------
+#### [ CLI ]
 
 1. You can use the CLI to list and manage tags for AgentCore resources.
 
@@ -201,10 +221,15 @@ You can add, edit, or delete tags for AgentCore resources using the console, API
        --tags Key=Environment,Value=Staging
    ```
 
+------
+
 ### Deleting tags
 <a name="tagging-deleting"></a>
 
 **Example**  
+
+------
+#### [ Console ]
 
 1. You can remove tags from resources in the console.
 
@@ -220,11 +245,17 @@ You can add, edit, or delete tags for AgentCore resources using the console, API
 
 1. Choose **Save changes**.
 
+------
+#### [ API ]
+
 1. You can use the AgentCore API to remove tags from resources.
 
     **Removing tags** 
 
    Use the [UntagResource](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_UntagResource.html) operation to remove tags from a resource.
+
+------
+#### [ CLI ]
 
 1. You can use the CLI to remove tags from AgentCore resources.
 
@@ -237,3 +268,5 @@ You can add, edit, or delete tags for AgentCore resources using the console, API
        --resource-arn arn:aws:bedrock-agentcore:us-east-1:123456789012:agent-runtime/example-runtime \
        --tag-keys Environment Team
    ```
+
+------

@@ -54,6 +54,9 @@ The following example reads sessions from an online evaluation configuration and
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
@@ -63,6 +66,9 @@ The following example reads sessions from an online evaluation configuration and
      --scenario-type dynamic \
      --generation-config '{"sourceConfig": {"onlineEvaluation": {"onlineEvaluationConfigArn": "ONLINE_EVALUATION_CONFIG_ARN"}}, "selection": {"filters": {"evaluatorFilters": [{"evaluatorId": "Builtin.Helpfulness", "operator": "GreaterThanOrEqual", "value": {"doubleValue": 0.8}, "aggregation": "Min"}]}}}'
    ```
+
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -100,6 +106,9 @@ The following example reads sessions from an online evaluation configuration and
    print(response['generationId'])
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -109,6 +118,8 @@ The following example reads sessions from an online evaluation configuration and
        --scenario-type DYNAMIC \
        --source '{"traceGeneration": {"sourceConfig": {"onlineEvaluation": {"onlineEvaluationConfigArn": "ONLINE_EVALUATION_CONFIG_ARN"}}, "selection": {"filters": {"evaluatorFilters": [{"evaluatorId": "Builtin.Helpfulness", "operator": "GreaterThanOrEqual", "value": {"doubleValue": 0.8}, "aggregation": "Min"}]}}}}'
    ```
+
+------
 
 ## Select by ID
 <a name="dataset-generation-select-identifiers"></a>
@@ -130,6 +141,9 @@ The following example selects sessions and traces by ID instead of by filter.
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
@@ -139,6 +153,9 @@ The following example selects sessions and traces by ID instead of by filter.
      --scenario-type dynamic \
      --generation-config '{"sourceConfig": {"cloudWatchLogs": {"logGroupNames": ["/aws/bedrock-agentcore/runtimes/my-agent-DEFAULT"], "serviceNames": ["my-agent.DEFAULT"]}}, "selection": {"identifiers": {"sessionIds": ["session-abc", "session-def"], "traceIds": ["0123456789abcdef0123456789abcdef"]}}}'
    ```
+
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -171,6 +188,9 @@ The following example selects sessions and traces by ID instead of by filter.
    print(response['generationId'])
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -180,3 +200,5 @@ The following example selects sessions and traces by ID instead of by filter.
        --scenario-type DYNAMIC \
        --source '{"traceGeneration": {"sourceConfig": {"cloudWatchLogs": {"logGroupNames": ["/aws/bedrock-agentcore/runtimes/my-agent-DEFAULT"], "serviceNames": ["my-agent.DEFAULT"]}}, "selection": {"identifiers": {"sessionIds": ["session-abc", "session-def"], "traceIds": ["0123456789abcdef0123456789abcdef"]}}}}'
    ```
+
+------

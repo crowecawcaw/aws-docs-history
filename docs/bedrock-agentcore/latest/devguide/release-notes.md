@@ -7,6 +7,23 @@ We recommend subscribing to the RSS feed so updates to these notes are delivered
 ## December 2026
 <a name="_december_2026"></a>
 
+### AgentCore Starter Toolkit: Repository archived
+<a name="_agentcore_starter_toolkit_repository_archived_2"></a>
+
+On December 11, 2026, AWS archived the GitHub repository and PyPI project for the Amazon Bedrock AgentCore Starter Toolkit (`bedrock-agentcore-starter-toolkit`). Version 0.3.15 is the final release, and the toolkit receives no further updates, including security fixes. Archiving doesn’t affect agents or other AgentCore resources that you already deployed with the toolkit.
+
+ AWS plans to deprecate the toolkit on June 10, 2027. Before then, move to the [AgentCore CLI](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html) by following the [migration guide](https://github.com/awslabs/agentcore-samples/blob/main/MIGRATION.md) on the GitHub website. For Python agent code, use the [AgentCore Python SDK](https://pypi.org/project/bedrock-agentcore/). For direct AWS API calls, use the [AWS SDK for Python (Boto3)](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/bedrock-agentcore.html).
+
+To move to the AgentCore CLI and the AgentCore Python SDK:
+
+1. Uninstall the Starter Toolkit with `pip uninstall bedrock-agentcore-starter-toolkit`. Both tools install an `agentcore` command, so an existing toolkit install can shadow the new CLI.
+
+1. Install the AgentCore CLI with `npm install -g @aws/agentcore`. For more information, see [Get started with Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html).
+
+1. Migrate your toolkit projects by following the [migration guide](https://github.com/awslabs/agentcore-samples/blob/main/MIGRATION.md) on the GitHub website.
+
+1. If you call the Python API of the toolkit, such as the `Runtime` or `Evaluation` classes, replace those calls with the [AgentCore Python SDK](https://pypi.org/project/bedrock-agentcore/) or the [AWS SDK for Python (Boto3)](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/bedrock-agentcore.html).
+
 ### Runtime: PUBLIC mode EFS and S3 Files mounts are generally available
 <a name="_runtime_public_mode_efs_and_s3_files_mounts_are_generally_available_2"></a>
 
@@ -207,6 +224,15 @@ G7 instances on Instances are available in the following AWS Regions:
 + Asia Pacific (Mumbai) and Asia Pacific (Sydney)
 
 For more information, see [Use GPU instance types](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-instances-how-it-works.html#runtime-instances-gpu) in the *Amazon Bedrock AgentCore Developer Guide*.
+
+### AgentCore CLI: Build container images on your machine
+<a name="_agentcore_cli_build_container_images_on_your_machine_2"></a>
+
+By default, the AgentCore CLI builds container images in AWS CodeBuild in your account. The CodeBuild project uses the same VPC as your workload, so a VPC without internet egress blocks Dockerfile steps that download dependencies.
+
+AgentCore CLI 1.2.0 adds the `ContainerLocal` build type for Runtimes and Harnesses. The CLI builds the image on your workstation or CI runner with Docker, Finch, or Podman, and AWS CDK publishes it to the ECR repository of your CDK bootstrap stack when you deploy. Select it with the new `--build-config` option of `agentcore add runtime` and `agentcore add harness`. Use `agentcore build` to build images locally without AWS credentials before you deploy. Existing projects and defaults don’t change.
+
+For more information, see [Build container images on your machine](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-get-started-cli.html#agentcore-get-started-cli-build-local).
 
 ### Runtime: Run virtual machines in agents on Instances
 <a name="_runtime_run_virtual_machines_in_agents_on_instances_2"></a>

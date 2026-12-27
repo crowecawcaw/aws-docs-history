@@ -18,13 +18,25 @@ Policy evaluation applies only to MCP tools. Regardless of the policy evaluation
 
 Tool listing is treated as a **meta action** . When a principal lists available tools, the policy engine does not evaluate the full context of a specific tool invocation (for example, input parameters).
 
-A principal is only allowed to see tools in the listing that they would be permitted to call by policy. Because the full context of a tool call is not available during listing, this means a principal is allowed to list a tool **if there exists any set of circumstances under which a call to that tool would be permitted**.
+Policy filtering of the listing is **best effort**. Its purpose is to streamline agent trajectories by keeping irrelevant tools out of an agent’s context, not to act as a security control.
+
+Because the full context of a tool call is not available during listing, the gateway returns the tools that the principal **may** be permitted to call. A tool is included in the listing if there exists any set of circumstances under which a call to that tool would be permitted, including when the policy engine cannot determine from the partial context whether a call would be permitted. Conditions that depend on context known only at call time, such as input parameters, therefore do not remove a tool from the listing.
+
+An error during filtering does not fail the list operation. The gateway returns the listing with the filtering step skipped.
 
 As a result, a tool appearing in the list does not guarantee that a subsequent call to that tool will be authorized. The authorization decision for an actual tool invocation is evaluated separately using the full request context, including input parameters.
+
+**Note**  
+Tool listing is a best-effort filter, not an authorization boundary.  
+A tool’s absence from the listing is not an access control. Do not rely on it as one.
+A tool’s presence in the listing is not evidence that a call will be authorized. Every `tools/call` request is authorized separately, using the full request context.
 
 Select one of the following methods:
 
 **Example**  
+
+------
+#### [ curl ]
 
 1. 
 
@@ -39,6 +51,9 @@ Select one of the following methods:
        "method": "tools/list"
      }'
    ```
+
+------
+#### [ Python requests package ]
 
 1. 
 
@@ -68,7 +83,9 @@ Select one of the following methods:
    print(json.dumps(tools, indent=2))
    ```
 
-   The response returns only the tools that your policies allow you to see. Tools that are denied by policies will not appear in the list.
+   The response returns the tools that your policies may allow you to call.
+
+------
 
 ## Call gateway tools with policy
 <a name="call-gateway-tools"></a>
@@ -78,6 +95,9 @@ Make tool calls to your gateway. Policy evaluation determines whether the call i
 Select one of the following methods:
 
 **Example**  
+
+------
+#### [ curl ]
 
 1. 
 
@@ -97,6 +117,9 @@ Select one of the following methods:
        }
      }'
    ```
+
+------
+#### [ Python requests package ]
 
 1. 
 
@@ -138,6 +161,8 @@ Select one of the following methods:
    )
    print(json.dumps(result, indent=2))
    ```
+
+------
 
 ## Passing the policy session ID for temporal policies
 <a name="use-gateway-policy-session-id"></a>

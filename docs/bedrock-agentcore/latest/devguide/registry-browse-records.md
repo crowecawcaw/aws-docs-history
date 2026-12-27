@@ -46,6 +46,9 @@ A `nextToken` continues only the list that it came from. Continue each list as t
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 1. Open the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#).
 
 1. In the navigation pane, choose **Record directory**.
@@ -55,7 +58,12 @@ A `nextToken` continues only the list that it came from. Continue each list as t
 1. (Optional) Use the **Properties** menu next to the search bar to filter by **Record type**.
 
 1. Choose a record’s name to view its full descriptor content. For a Skills record with an approved skill package, you can download the package and view its checksum in the **Skill package** section, and browse its files under **Skill package files**. If you open the record from search results instead of the record list, the console doesn’t show the package.
+
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
 Browsing the approved-record catalog with `ListDiscoverableRegistryRecords` is only available in the `agent-registry` namespace. The older Bedrock-AgentCore console does not have a **Record directory** page or a browse feature. To find records in a registry created under the `bedrock-agentcore` namespace, use the **Search records** tab on the registry detail page — see [Search for registry records](registry-search-records.md).
+
+------
 
 **Note**  
 The **Record directory** page requires IAM-based inbound authorization on the selected registry. For JWT-authorized registries, call `ListDiscoverableRegistryRecords` directly with an HTTP client and a valid JWT bearer token.

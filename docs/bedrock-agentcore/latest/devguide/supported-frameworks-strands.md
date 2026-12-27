@@ -80,6 +80,9 @@ With split telemetry, the span carries the identifying attributes and the conten
 These examples are not complete spans. They show representative data from a real agent interaction, with some fields omitted and long values truncated for readability.
 
 **Example**  
+
+------
+#### [ Invoke agent span ]
 The `gen_ai.operation.name` attribute (`invoke_agent`) identifies this as an invoke agent span. The `gen_ai.agent.tools` attribute lists the tools available to the agent.  
 
 ```json
@@ -144,6 +147,9 @@ The correlated event record carries the conversation content. The user prompt is
   }
 }
 ```
+
+------
+#### [ Execute tool span ]
 The `gen_ai.operation.name` attribute (`execute_tool`) identifies this as an execute tool span. The `gen_ai.tool.name` attribute holds the tool name.  
 
 ```json
@@ -210,6 +216,8 @@ The correlated event record carries the tool input (arguments) and output (resul
 }
 ```
 
+------
+
 ### Example spans in unified telemetry
 <a name="strands-examples-unified"></a>
 
@@ -219,6 +227,9 @@ With unified telemetry, the same content is carried in inline span events on the
 These examples are not complete spans. They show representative data from a real agent interaction, with some fields omitted and long values truncated for readability.
 
 **Example**  
+
+------
+#### [ Invoke agent span ]
 The `gen_ai.user.message` event holds the user prompt, and the `gen_ai.choice` event holds the agent response.  
 
 ```json
@@ -252,6 +263,9 @@ The `gen_ai.user.message` event holds the user prompt, and the `gen_ai.choice` e
   ]
 }
 ```
+
+------
+#### [ Execute tool span ]
 The `gen_ai.tool.message` event holds the tool arguments, and the `gen_ai.choice` event holds the tool result.  
 
 ```json
@@ -290,6 +304,8 @@ The `gen_ai.tool.message` event holds the tool arguments, and the `gen_ai.choice
 }
 ```
 
+------
+
 ## TypeScript agent support
 <a name="strands-typescript"></a>
 
@@ -322,6 +338,9 @@ The following examples are from a TypeScript Strands travel-planning agent deplo
 These examples are not complete spans. They show representative data from a real agent interaction, with some fields omitted and long values truncated for readability.
 
 **Example**  
+
+------
+#### [ Invoke agent span ]
 The `gen_ai.operation.name` attribute (`invoke_agent`) identifies this as an invoke agent span, and `gen_ai.agent.tools` lists the tools available to the agent. The `gen_ai.user.message` event holds the user prompt, and the `gen_ai.choice` event holds the agent response.  
 
 ```json
@@ -359,6 +378,9 @@ The `gen_ai.operation.name` attribute (`invoke_agent`) identifies this as an inv
   ]
 }
 ```
+
+------
+#### [ Execute tool span ]
 The `gen_ai.operation.name` attribute (`execute_tool`) identifies this as an execute tool span; `gen_ai.tool.name` holds the tool name. The `gen_ai.tool.message` event holds the tool arguments, and the `gen_ai.choice` event holds the tool result.  
 
 ```json
@@ -398,3 +420,5 @@ The `gen_ai.operation.name` attribute (`execute_tool`) identifies this as an exe
   ]
 }
 ```
+
+------

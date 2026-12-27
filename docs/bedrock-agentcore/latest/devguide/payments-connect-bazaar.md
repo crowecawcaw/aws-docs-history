@@ -15,6 +15,9 @@ The Coinbase x402 Bazaar MCP server uses the following settings:
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. Navigate to the **Target** section.
 
 1. (Optional) Change the generated **Target name**.
@@ -28,6 +31,9 @@ The Coinbase x402 Bazaar MCP server uses the following settings:
 1. Select **Coinbase x402 Bazaar**.
 
 1. Skip **Outbound Auth configurations**. "No Authorization" is the only supported option and is selected by default.
+
+------
+#### [ AgentCore CLI ]
 The Gateway must already be in your project. To add one, run `agentcore add gateway --name MyGateway`. This command creates a Gateway with no inbound authorization. The agent examples on this page send an `Authorization: Bearer` header, which only a Gateway with `CUSTOM_JWT` inbound authorization needs. For a Gateway with no inbound authorization, remove that header. To set up `CUSTOM_JWT`, see [Set up inbound authorization for your gateway](gateway-inbound-auth.md).  
 
 ```bash
@@ -38,6 +44,9 @@ agentcore add gateway-target \
 
 agentcore deploy
 ```
+
+------
+#### [  AWS SDK ]
 
 ```python
 import boto3
@@ -57,6 +66,9 @@ target = agentcore_client.create_gateway_target(
     }
 )
 ```
+
+------
+#### [ Strands SDK ]
 Use the Coinbase x402 Bazaar Gateway Target with your agent:  
 
 ```python
@@ -96,6 +108,9 @@ with mcp_client:
     response = agent("Search for available x402 paid APIs related to weather data")
     print(response)
 ```
+
+------
+#### [ LangGraph ]
 Use the Coinbase x402 Bazaar Gateway Target with your LangGraph agent:  
 
 ```python
@@ -144,6 +159,8 @@ async def main():
 
 asyncio.run(main())
 ```
+
+------
 
 Once the Bazaar target is configured, your agents can discover and call paid x402 endpoints through the Gateway. When an endpoint returns HTTP 402, AgentCore payments handles the payment flow automatically if you have configured a payments plugin (Strands) or middleware (LangGraph) in your agent. To learn more, see [Framework integrations](payments-framework-integrations.md).
 

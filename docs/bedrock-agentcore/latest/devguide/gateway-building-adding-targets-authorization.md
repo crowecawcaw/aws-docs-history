@@ -67,6 +67,9 @@ Select one of the following methods:
 
 **Example**  
 
+------
+#### [ Client credentials ]
+
 1. Specify the `grantType` as `CLIENT_CREDENTIALS` , as in the following example:
 
    ```json
@@ -87,6 +90,9 @@ Select one of the following methods:
        }
    }
    ```
+
+------
+#### [ Authorization code ]
 
 1. Specify the `grantType` as `AUTHORIZATION_CODE` and include, in the `defaultReturnUrl` field, the URL to which to redirect the end user’s browser after obtaining the authorization code, as in the following example:
 
@@ -112,6 +118,9 @@ Select one of the following methods:
 
    To learn more about 3LO authentication, see [OAuth 2.0 authorization URL session binding](oauth2-authorization-url-session-binding.md).
 
+------
+#### [ Token exchange (On-behalf-of) ]
+
 1. Specify the `grantType` as `TOKEN_EXCHANGE`. The gateway exchanges the inbound user’s access token for a target-scoped token via the credential provider. Include any IdP-specific parameters in `customParameters`. For more information about configuring the credential provider, see [On-behalf-of token exchange](on-behalf-of-token-exchange.md).
 
    ```json
@@ -134,6 +143,8 @@ Select one of the following methods:
    ```
 **Note**  
 The `customParameters` field passes values directly to the identity provider’s token endpoint. Required parameters vary by provider. For example, Okta requires an `audience` parameter in addition to `subject_token_type`. See your identity provider’s documentation and [On-behalf-of token exchange](on-behalf-of-token-exchange.md) for details.
+
+------
 
 ## API key authorization
 <a name="gateway-building-adding-targets-authorization-api-key"></a>

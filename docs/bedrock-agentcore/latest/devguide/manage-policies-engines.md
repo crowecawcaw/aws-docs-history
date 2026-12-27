@@ -25,11 +25,17 @@ Select one of the following methods:
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
    aws bedrock-agentcore-control list-policy-engines
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -45,6 +51,8 @@ Select one of the following methods:
        print(f"Created: {engine['createdAt']}")
        print(f"ARN: {engine['policyEngineArn']}")
    ```
+
+------
 
 ## List summaries without decrypting
 <a name="list-summaries"></a>
@@ -67,11 +75,17 @@ Retrieve detailed information about a specific Policy Engine:
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
    aws bedrock-agentcore-control get-policy-engine --policy-engine-id my_policy_engine-a1b2c3d4e5
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -92,6 +106,8 @@ Retrieve detailed information about a specific Policy Engine:
    print(f"Updated: {response['updatedAt']}")
    ```
 
+------
+
 ## List policies in a Policy Engine
 <a name="list-policies-in-engine"></a>
 
@@ -99,11 +115,17 @@ View all policies within a specific Policy Engine:
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
    aws bedrock-agentcore-control list-policies --policy-engine-id my_policy_engine-a1b2c3d4e5
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -123,6 +145,8 @@ View all policies within a specific Policy Engine:
        print(f"Created: {policy['createdAt']}")
    ```
 
+------
+
 ## Get Policy
 <a name="get-policy"></a>
 
@@ -130,11 +154,17 @@ Retrieve detailed information about a specific policy:
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
    aws bedrock-agentcore-control get-policy --policy-engine-id my_policy_engine-a1b2c3d4e5 --policy-id my_policy-a1b2c3d4e5
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -157,6 +187,8 @@ Retrieve detailed information about a specific policy:
    print(f"Cedar Statement: {response['definition']['policy']['statement']}")
    ```
 
+------
+
 ## Update existing policies
 <a name="update-existing-policies"></a>
 
@@ -168,6 +200,9 @@ Validation happens in two phases. A malformed statement is rejected on the call 
 If the updated policy is a temporal policy, or the update adds or removes temporal expressions, updating it invalidates the engine’s active temporal policy sessions. In-flight sessions return an HTTP 409 `ConflictException` and must be restarted. For more information, see [Session invalidation](policy-temporal.md#policy-temporal-session-invalidation).
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. 
 
@@ -181,6 +216,9 @@ If the updated policy is a temporal policy, or the update adds or removes tempor
        }
      }'
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -207,12 +245,17 @@ If the updated policy is a temporal policy, or the update adds or removes tempor
    waiter.wait(policyEngineId='my_policy_engine-a1b2c3d4e5', policyId='my_policy-a1b2c3d4e5')
    ```
 
+------
+
 ## Delete policies
 <a name="delete-policies"></a>
 
 Delete a policy from the Policy Engine.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 
 1. For a policy your AgentCore project manages, remove it from the project and deploy:
 
@@ -223,11 +266,17 @@ Delete a policy from the Policy Engine.
 
     `agentcore remove` only edits the project configuration; the policy is deleted from your account on the next `agentcore deploy`.
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
    aws bedrock-agentcore-control delete-policy --policy-engine-id my_policy_engine-a1b2c3d4e5 --policy-id my_policy-a1b2c3d4e5
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -241,6 +290,8 @@ Delete a policy from the Policy Engine.
    waiter.wait(policyEngineId='my_policy_engine-a1b2c3d4e5', policyId='my_policy-a1b2c3d4e5')
    ```
 
+------
+
 ## Delete Policy Engine
 <a name="delete-policy-engine"></a>
 
@@ -252,6 +303,9 @@ You cannot delete a policy engine that still has policies in it. Delete every po
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. For an engine your AgentCore project manages, remove it from the project and deploy:
 
    ```bash
@@ -261,11 +315,17 @@ You cannot delete a policy engine that still has policies in it. Delete every po
 
    Removing a gateway does not remove the policy engine attached to it; remove the engine separately.
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
    aws bedrock-agentcore-control delete-policy-engine --policy-engine-id my_policy_engine-a1b2c3d4e5
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -276,3 +336,5 @@ You cannot delete a policy engine that still has policies in it. Delete every po
    
    client.delete_policy_engine(policyEngineId='my_policy_engine-a1b2c3d4e5')
    ```
+
+------

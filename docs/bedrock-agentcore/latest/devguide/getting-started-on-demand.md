@@ -89,66 +89,28 @@ Once you have made a few invocations to your agent, you are ready to evaluate it
   + If you are not using the AgentCore CLI, we will show how to download logs using session-id and use them for evaluation using the AWS SDK.
 
 **Topics**
-+ [Code samples for AgentCore CLI and AgentCore SDK](#agentcore-cli-evaluation)
++ [Evaluate with the AgentCore CLI](#agentcore-cli-evaluation)
 + [Replay a dataset and evaluate the sessions](#simulate-on-demand)
 + [AWS SDK](#aws-sdk-evaluation)
 
-### Code samples for AgentCore CLI and AgentCore SDK
+### Evaluate with the AgentCore CLI
 <a name="agentcore-cli-evaluation"></a>
 
-The following code samples demonstrate how to run on-demand evaluations using different development approaches. Choose the method that best fits your development environment and preferences.
+```bash
+# Runs evaluation for the specified runtime and session.
+# It auto queries cloudwatch logs and orchestrates evaluation over multiple evaluators.
 
-**Example**  
+RUNTIME_ID="your_runtime_id"
+SESSION_ID="YOUR_SESSION_ID"
+agentcore eval ondemand evaluate \
+  --agent "$RUNTIME_ID" \
+  --session-ids "$SESSION_ID" \
+  --evaluators "Builtin.Helpfulness" "Builtin.GoalSuccessRate"
+```
 
-1. 
+Use the Runtime ID, which is the part of the Runtime ARN after `runtime/`. For a project deployed with the AgentCore CLI, `agentcore status` shows the Runtime ARN.
 
-   ```bash
-   # Runs evaluation for the specified runtime and session.
-   # It auto queries cloudwatch logs and orchestrates evaluation over multiple evaluators.
-   
-   RUNTIME_ID="your_runtime_id"
-   SESSION_ID="YOUR_SESSION_ID"
-   agentcore eval ondemand evaluate \
-     --agent "$RUNTIME_ID" \
-     --session-ids "$SESSION_ID" \
-     --evaluators "Builtin.Helpfulness" "Builtin.GoalSuccessRate"
-   ```
-
-   Use the Runtime ID, which is the part of the Runtime ARN after `runtime/`. For a project deployed with the AgentCore CLI, `agentcore status` shows the Runtime ARN.
-
-   The command queries the agent’s CloudWatch traces and prints the evaluation scores synchronously. Omit `--session-ids` and use `--lookback-days`, or use `--start-time` and `--end-time`, to evaluate a time window.
-
-1. 
-
-   ```python
-   from bedrock_agentcore_starter_toolkit import Evaluation
-   
-   # Initialize the evaluation client
-   eval_client = Evaluation()
-   
-   # Run evaluation on a specific session
-   results = eval_client.run(
-       agent_id="YOUR_AGENT_ID",      # Replace with your agent ID
-       session_id="YOUR_SESSION_ID",  # Replace with your session ID
-       evaluators=["Builtin.Helpfulness", "Builtin.GoalSuccessRate"]
-   )
-   
-   # Display results
-   successful = results.get_successful_results()
-   failed = results.get_failed_results()
-   
-   print(f"  Successful: {len(successful)}")
-   print(f"  Failed:     {len(failed)}")
-   
-   if successful:
-       result = successful[0]
-       print("\n📊 Result:")
-       print(f"  Evaluator: {result.evaluator_name}")
-       print(f"  Score:     {result.value:.2f}")
-       print(f"  Label:     {result.label}")
-       if result.explanation:
-           print(f"  Explanation: {result.explanation[:150]}...")
-   ```
+The command queries the agent’s CloudWatch traces and prints the evaluation scores synchronously. Omit `--session-ids` and use `--lookback-days`, or use `--start-time` and `--end-time`, to evaluate a time window.
 
 ### Replay a dataset and evaluate the sessions
 <a name="simulate-on-demand"></a>

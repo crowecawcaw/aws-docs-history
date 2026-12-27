@@ -19,6 +19,9 @@ Use it to:
 
 **Example**  
 
+------
+#### [  AWS CLI/boto3 ]
+
 ```python
 response = client.invoke_agent_runtime_command(
     agentRuntimeArn=HARNESS_ARN,
@@ -37,6 +40,9 @@ for event in response["stream"]:
     elif "contentStop" in chunk:
         print(f"\n[exit code: {chunk['contentStop']['exitCode']}]")
 ```
+
+------
+#### [ AgentCore CLI ]
 
 ```bash
 # The harness ID is the part of the harness ARN after "harness/"
@@ -57,6 +63,8 @@ agentcore harness exec \
 ```
 The base environment includes Python and bash. For tools like `git`, `node`, or other runtimes, install them at session start (e.g. `apt-get install -y git`) or use a [custom environment](#harness-custom-container).
 Run `agentcore status --json` to find the deployed harness ARN. The harness ID is the part of the ARN after `harness/`. The session ID must be 33 to 100 characters. Run `agentcore harness exec --id <harness-id>` without `--command` to open the interactive exec experience. In the chat that `agentcore invoke --harness <name>` opens, press Ctrl\+E to switch between chat mode and exec mode.
+
+------
 See [InvokeAgentRuntimeCommand API](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_InvokeAgentRuntimeCommand.html) for details.
 
 **Note**  
@@ -87,6 +95,9 @@ The harness overrides your container’s `ENTRYPOINT` and `CMD` to keep it runni
 
 **Example**  
 
+------
+#### [  AWS CLI/boto3 ]
+
 ```bash
 aws bedrock-agentcore-control create-harness \
   --harness-name "CodingAgent" \
@@ -95,6 +106,9 @@ aws bedrock-agentcore-control create-harness \
   --system-prompt '[{"text": "You are an expert TypeScript developer."}]'
 ```
 The execution role needs ECR pull permissions. See the [execution role policy](harness-security.md#harness-execution-role-policy) for details.
+
+------
+#### [ AgentCore CLI ]
 Scaffold a harness with a Dockerfile. The Dockerfile must exist before you run `agentcore add harness`. The CLI copies it to `app/<name>/Dockerfile`.  
 
 ```bash
@@ -107,6 +121,17 @@ agentcore add harness \
 agentcore deploy
 ```
 At deploy, AWS CodeBuild builds the image in your account, pushes it to ECR, and attaches it to the harness. This cloud build does not require a local Docker daemon.  
+To build the image on your own machine instead, for example when your VPC has no internet egress for CodeBuild, select the `ContainerLocal` build type. The CLI builds the image with Docker, Finch, or Podman, and AWS CDK pushes it to the ECR repository of your CDK bootstrap stack at deploy.  
+
+```bash
+agentcore add harness \
+  --name coding_agent \
+  --dockerfile ./Dockerfile \
+  --build-config '{"build":"ContainerLocal"}'
+agentcore build
+agentcore deploy
+```
+With a harness, don’t combine `--dockerfile` with `dockerfile` or `buildContextPath` in the `--build-config` JSON. For the requirements, supported keys, and limits, see [Build container images on your machine](agentcore-get-started-cli.md#agentcore-get-started-cli-build-local).  
 Or reference a pre-built image:  
 
 ```bash
@@ -116,6 +141,8 @@ agentcore add harness \
 agentcore deploy
 ```
 
+------
+
 ## Environment variables
 <a name="harness-env-vars"></a>
 
@@ -123,12 +150,18 @@ Set environment variables that are passed to the runtime container. Environment 
 
 **Example**  
 
+------
+#### [  AWS CLI/boto3 ]
+
 ```bash
 aws bedrock-agentcore-control create-harness \
   --harness-name "MyHarness" \
   --execution-role-arn "arn:aws:iam::123456789012:role/MyHarnessRole" \
   --environment-variables '{"MY_API_URL": "https://api.example.com", "LOG_LEVEL": "debug"}'
 ```
+
+------
+#### [ AgentCore CLI ]
 Set environment variables when you add the harness:  
 
 ```bash
@@ -138,30 +171,42 @@ agentcore add harness \
 agentcore deploy
 ```
 
+------
+
 ## Filesystem
 <a name="harness-filesystem"></a>
 
 The harness mounts persistent storage at paths you specify. Files written to these mounts survive session termination and are visible to later invocations.
 
 A harness supports three filesystem types:
-+  **Session storage** - service-managed, per-session storage that persists across stop/resume cycles for the same `runtimeSessionId`. No VPC required.
-+  **Amazon EFS access point** - bring-your-own EFS file system, shared across sessions and agents. VPC required.
-+  **Amazon S3 Files access point** - bring-your-own S3 Files file system that syncs bidirectionally with an S3 bucket. VPC required.
++  **Session storage** – The service manages this per-session storage, which persists across stop and resume cycles for the same `runtimeSessionId`. It doesn’t require a virtual private cloud (VPC).
++  **Amazon Elastic File System (Amazon EFS) access point** – You bring your own Amazon EFS file system, which is shared across sessions and agents. It requires a VPC.
++  **Amazon S3 Files access point** – You bring your own S3 Files file system, which syncs bidirectionally with an S3 bucket. It requires a VPC.
 
 For prerequisites (VPC networking, IAM permissions, security groups), type comparison, limits, and lifecycle behavior, see [File system configurations for AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-filesystem-configurations.html). The same requirements apply to harnesses.
 
 ### Session storage
 <a name="_session_storage"></a>
 
-Files written to the mount path persist across stop/resume cycles when you invoke with the same `runtimeSessionId`.
+With session storage, files you write to the mount path persist across stop and resume cycles when you invoke with the same `runtimeSessionId`.
+
+**Session storage in VPC mode**  
+In VPC mode, session storage restores and saves your session’s files through your VPC, using an Amazon S3 bucket that AgentCore manages. The Amazon S3 gateway endpoint that a VPC harness already needs (see [Network configuration](harness-security.md#harness-network-config)) provides this route.  
+If that gateway endpoint has a custom endpoint policy, the policy must also allow `s3:GetObject`, `s3:PutObject`, and `s3:ListBucket` on the session storage bucket. Otherwise, sessions that use session storage fail to start. For the bucket name and a sample endpoint policy, see [Networking requirements](runtime-filesystem-configurations.md#session-storage-networking).
 
 **Example**  
+
+------
+#### [  AWS CLI/boto3 ]
 
 ```bash
 aws bedrock-agentcore-control update-harness \
   --harness-id "MyHarness-UuFdkQoXSL" \
   --environment '{"agentCoreRuntimeEnvironment": {"filesystemConfigurations": [{"sessionStorage": {"mountPath": "/mnt/data/"}}]}}'
 ```
+
+------
+#### [ AgentCore CLI ]
 
 ```bash
 agentcore add harness \
@@ -170,12 +215,17 @@ agentcore add harness \
 agentcore deploy
 ```
 
+------
+
 ### Amazon EFS access point
 <a name="_amazon_efs_access_point"></a>
 
-Attach an EFS access point ARN at a mount path under `/mnt`. Data persists in your account and can be shared with other harnesses or agent runtimes that mount the same access point.
+Attach an Amazon EFS access point ARN at a mount path under `/mnt`. Data persists in your account and can be shared with other harnesses or agent runtimes that mount the same access point.
 
 **Example**  
+
+------
+#### [  AWS CLI/boto3 ]
 
 ```bash
 aws bedrock-agentcore-control create-harness \
@@ -201,7 +251,10 @@ aws bedrock-agentcore-control create-harness \
     }
   }'
 ```
-Attach an EFS access point with `--efs-access-points`. EFS requires VPC network mode:  
+
+------
+#### [ AgentCore CLI ]
+Attach an Amazon EFS access point with `--efs-access-points`. Amazon EFS requires VPC network mode:  
 
 ```bash
 agentcore add harness \
@@ -211,7 +264,9 @@ agentcore add harness \
   --efs-access-points '[{"accessPointArn":"arn:aws:elasticfilesystem:us-west-2:123456789012:access-point/fsap-0123456789abcdef0","mountPath":"/mnt/efs"}]'
 agentcore deploy
 ```
-The mount path must be under `/mnt`. You can configure up to two EFS mounts. EFS and S3 Files mounts require `--network-mode VPC` and `--network-config`.
+The mount path must be under `/mnt`. You can configure up to two Amazon EFS mounts. Amazon EFS and S3 Files mounts require `--network-mode VPC` and `--network-config`.
+
+------
 
 ### Amazon S3 Files access point
 <a name="_amazon_s3_files_access_point"></a>
@@ -219,6 +274,9 @@ The mount path must be under `/mnt`. You can configure up to two EFS mounts. EFS
 Attach an S3 Files access point ARN at a mount path under `/mnt`. Files at the mount path sync bidirectionally with the backing S3 bucket.
 
 **Example**  
+
+------
+#### [  AWS CLI/boto3 ]
 
 ```bash
 aws bedrock-agentcore-control create-harness \
@@ -244,6 +302,9 @@ aws bedrock-agentcore-control create-harness \
     }
   }'
 ```
+
+------
+#### [ AgentCore CLI ]
 Attach an S3 Files access point with `--s3-access-points`. S3 Files requires VPC network mode:  
 
 ```bash
@@ -255,6 +316,8 @@ agentcore add harness \
 agentcore deploy
 ```
 You can configure up to two S3 Files mounts.
+
+------
 
 **Important**  
  `UpdateHarness` replaces the entire `filesystemConfigurations` list. To add a new mount to a harness that already has filesystems configured, call `GetHarness` first, then send the full desired list (existing entries plus the new one) in `UpdateHarness`.

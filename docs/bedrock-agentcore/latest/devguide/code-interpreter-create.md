@@ -6,6 +6,9 @@ You can create a Code Interpreter using the Amazon Bedrock AgentCore console, AW
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. ====== To create a Code Interpreter using the console
 
 1. Open the AgentCore console at [https://console.aws.amazon.com/bedrock-agentcore/home\#](https://console.aws.amazon.com/bedrock-agentcore/home#).
@@ -25,11 +28,29 @@ You can create a Code Interpreter using the Amazon Bedrock AgentCore console, AW
 1. Choose **Create**.
 
    After creating a Code Interpreter tool, the console displays important details about the tool:
+
+------
+#### [ Tool Resource ARN ]
 The Amazon Resource Name (ARN) that uniquely identifies the Code Interpreter tool resource (e.g., arn:aws:bedrock-agentcore:<Region>:123456789012:code-interpreter/code-interpreter-custom).
+
+------
+#### [ Code Interpreter Tool ID ]
 The unique identifier for the Code Interpreter tool, used in API calls (e.g., code-interpreter-custom-abc123).
+
+------
+#### [ IAM Role ]
 The IAM role that the Code Interpreter assumes when executing code, determining what AWS resources it can access.
+
+------
+#### [ Network Mode ]
 The network configuration for the Code Interpreter (Sandbox or Public).
+
+------
+#### [ Creation Time ]
 The date and time when the Code Interpreter tool was created.
+
+------
+#### [  AWS CLI ]
 
 1. To create a Code Interpreter using the AWS CLI, use the `create-code-interpreter` command:
 
@@ -43,6 +64,9 @@ The date and time when the Code Interpreter tool was created.
      }' \
      --execution-role-arn "arn:aws:iam::123456789012:role/my-execution-role"
    ```
+
+------
+#### [ Boto3 ]
 
 1. To create a Code Interpreter using the AWS SDK for Python, use the `create_code_interpreter` method:
 
@@ -71,6 +95,9 @@ The date and time when the Code Interpreter tool was created.
    print(f"Code Interpreter ID: {code_interpreter_id}")
    ```
 
+------
+#### [ API ]
+
 1. To create a new Code Interpreter instance using the API, use the following call:
 
    ```bash
@@ -88,3 +115,5 @@ The date and time when the Code Interpreter tool was created.
        }
    }'
    ```
+
+------

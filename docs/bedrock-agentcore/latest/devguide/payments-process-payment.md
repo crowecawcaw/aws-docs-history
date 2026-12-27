@@ -23,7 +23,13 @@ You can automate the steps on this page with the AgentCore payments skill in the
 Choose how to process a payment:
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 Invoke a payment-enabled Runtime with `agentcore invoke --runtime <name>`, passing the existing payment session and instrument IDs through `--header`. Your agent reads these application-defined headers and passes their values to `AgentCorePaymentsPluginConfig`. For the Python entrypoint and CLI commands, see [Process a payment with a Strands agent](payments-processing.md#payments-getting-started-step6).
+
+------
+#### [ AgentCore SDK ]
 Use the `PaymentManager` class to generate payment headers manually within any agent framework:  
 
 ```python
@@ -50,6 +56,9 @@ payment_proof_headers = manager.generate_payment_header(
 )
 ```
  `payment_proof_headers` contains the payment proof header. Include this header when retrying the request to the paid endpoint. You can also call the `process_payment` method of `PaymentManager` for more control over inputs.
+
+------
+#### [  AWS CLI ]
 The following example processes an x402 payment by passing the merchant’s payload in `paymentInput.cryptoX402`:  
 
 ```bash
@@ -76,6 +85,9 @@ aws bedrock-agentcore process-payment \
     --region us-west-2
 ```
 To learn how to build the `paymentInput` for each protocol, including the MPP ` AWS ` CLI example, see [Pay an x402 payment request](#payments-process-payment-x402) and [Pay an MPP challenge](#payments-process-payment-mpp).
+
+------
+#### [  AWS SDK ]
 The following example processes an x402 payment by calling `process_payment` with the merchant’s payload in `paymentInput.cryptoX402`:  
 
 ```python
@@ -128,6 +140,9 @@ Response:
 ```
 A `status` of `PROOF_GENERATED` indicates the transaction was signed and the payment proof is included in `paymentOutput`.  
 To learn how to build the `paymentInput` for each protocol, including the MPP ` AWS ` SDK example and its response, see [Pay an x402 payment request](#payments-process-payment-x402) and [Pay an MPP challenge](#payments-process-payment-mpp).
+
+------
+#### [ Strands SDK ]
 The AgentCore payments plugin provides automated payment processing for Strands Agents. It supports the [x402 Payment Required](https://www.x402.org/) protocol, enabling agents to automatically handle HTTP 402 responses.  
  **Installation:**   
 
@@ -165,6 +180,9 @@ agent = Agent(
 agent("access https://drvd12nxpcyd5.cloudfront.net/market-recap")
 ```
 The AgentCore payments plugin intercepts x402 payment requests automatically, processes the payment, and retries the request with payment proof for the agent.
+
+------
+#### [ LangGraph ]
 The AgentCore payments middleware provides automated payment processing for LangGraph agents. It supports the [x402 Payment Required](https://www.x402.org/) protocol, enabling agents to automatically handle HTTP 402 responses.  
  **Installation:**   
 
@@ -200,6 +218,8 @@ result = agent.invoke({"messages": [{"role": "user", "content": "access https://
 print(result)
 ```
 The AgentCore payments middleware intercepts x402 payment requests automatically, processes the payment, and retries the request with payment proof for the agent.
+
+------
 
 ## Pay an x402 payment request
 <a name="payments-process-payment-x402"></a>
@@ -240,6 +260,9 @@ The following example processes an `upto` payment and grants an allowance of 1 U
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore process-payment \
     --payment-manager-arn "arn:aws:bedrock-agentcore:us-west-2:123456789012:payment-manager/my-manager" \
@@ -264,6 +287,9 @@ aws bedrock-agentcore process-payment \
     --client-token "$(uuidgen)" \
     --region us-west-2
 ```
+
+------
+#### [  AWS SDK ]
 
 ```python
 import uuid
@@ -292,6 +318,8 @@ payment = dp_client.process_payment(
     clientToken=str(uuid.uuid4()),
 )
 ```
+
+------
 
 ### Limitations
 <a name="_limitations"></a>
@@ -324,6 +352,9 @@ The following example processes an MPP challenge. Set `--payment-type "MPP"` and
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore process-payment \
     --payment-manager-arn "arn:aws:bedrock-agentcore:us-west-2:123456789012:payment-manager/my-manager" \
@@ -341,6 +372,9 @@ aws bedrock-agentcore process-payment \
     --client-token "$(uuidgen)" \
     --region us-west-2
 ```
+
+------
+#### [  AWS SDK ]
 
 ```python
 import uuid
@@ -385,6 +419,8 @@ Response:
 }
 ```
 A `status` of `PROOF_GENERATED` indicates the credential was signed and is included in `paymentOutput.mpp.paymentCredential`.
+
+------
 
 ### Methods and tokens
 <a name="_methods_and_tokens"></a>
@@ -458,6 +494,9 @@ The following example pays an AWS Marketplace quote. Replace the `payload` value
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore process-payment \
     --payment-manager-arn "arn:aws:bedrock-agentcore:us-west-2:123456789012:payment-manager/my-manager" \
@@ -481,6 +520,9 @@ aws bedrock-agentcore process-payment \
     --client-token "$(uuidgen)" \
     --region us-west-2
 ```
+
+------
+#### [  AWS SDK ]
 
 ```python
 import base64
@@ -512,6 +554,8 @@ payment = dp_client.process_payment(
 
 payment_token = payment["paymentOutput"]["awsBillingX402"]["paymentToken"]
 ```
+
+------
 
 ### Limitations
 <a name="_limitations_3"></a>

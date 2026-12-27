@@ -81,6 +81,9 @@ if __name__ == "__main__":
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
@@ -94,6 +97,9 @@ if __name__ == "__main__":
      --policy-engine-mode enforce
    ```
 
+------
+#### [  AWS CLI ]
+
 1. Create the policy engine:
 
    ```bash
@@ -101,6 +107,9 @@ if __name__ == "__main__":
    ```
 
 1. Create the gateway with the engine attached in `ENFORCE` mode. The request takes the engine ARN returned earlier. For the full request, see [Create gateway with Policy Engine](create-gateway-with-policy.md).
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. Create the policy engine:
 
@@ -117,6 +126,8 @@ if __name__ == "__main__":
    ```
 
 1. Pass `policyEngineConfiguration={'arn': engine['policyEngineArn'], 'mode': 'ENFORCE'}` to `create_gateway`. For more information, see [Create gateway with Policy Engine](create-gateway-with-policy.md).
+
+------
 
 Step 4 connects the gateway to the Runtime through a target that you create with the AWS CLI. The AgentCore CLI grants the gateway’s execution role permissions only for targets in the project, so grant the role access to the Runtime and to the target’s schema in `agentcore/cdk/lib/cdk-stack.ts`. Add the following after the line that creates the `AgentCoreApplication`, and replace `<BUCKET_NAME>` with the name of the bucket for the schema:
 
@@ -218,6 +229,9 @@ Wait until the target status is `READY` before adding the policy. The target is 
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. Create a Cedar statement for the guardrail:
 
    ```cedar
@@ -231,6 +245,8 @@ Wait until the target status is `READY` before adding the policy. The target is 
      )["VIOLENCE"].confidenceScore.greaterThan(decimal("0.7"))
    };
    ```
+
+------
 Save the statement as `block_violence.cedar`, replacing `<gateway-arn>` with the gateway ARN from `agentcore status --json`. Then add it to the project:  
 
 ```bash
@@ -301,6 +317,9 @@ Because a policy engine in ENFORCE mode denies all actions unless explicitly per
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
@@ -311,6 +330,9 @@ Because a policy engine in ENFORCE mode denies all actions unless explicitly per
      --validation-mode ignore-all-findings \
      --enforcement-mode active
    ```
+
+------
+#### [  AWS CLI ]
 
 1. 
 
@@ -326,6 +348,9 @@ Because a policy engine in ENFORCE mode denies all actions unless explicitly per
        }
      }'
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -349,6 +374,8 @@ Because a policy engine in ENFORCE mode denies all actions unless explicitly per
    )
    print(response['policyId'])
    ```
+
+------
 
 ## Step 6: Deploy the policies
 <a name="policy-guardrails-getting-started-deploy-policy"></a>
@@ -411,6 +438,9 @@ This guide uses a runtime target. For the effects that apply only to inference a
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
@@ -418,6 +448,8 @@ This guide uses a runtime target. For the effects that apply only to inference a
      --gateway-identifier "$GATEWAY_ID" \
      --target-id "$TARGET_ID"
    ```
+
+------
 Wait until `agentcore gateway target get` fails to find the target. Delete the lines that you added to `agentcore/cdk/lib/cdk-stack.ts` in Step 2, because they refer to the gateway and Runtime that the next commands remove. Then remove the project resources:  
 
 ```bash

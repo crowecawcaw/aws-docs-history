@@ -79,6 +79,9 @@ All limits are optional; omit them to use service defaults. Because harness is b
 
 **Example**  
 
+------
+#### [  AWS CLI/boto3 ]
+
 ```bash
 aws bedrock-agentcore-control update-harness \
   --harness-id "MyHarness-UuFdkQoXSL" \
@@ -87,6 +90,9 @@ aws bedrock-agentcore-control update-harness \
   --max-tokens 8192
 ```
 Or override on a single invocation by passing `maxIterations`, `timeoutSeconds`, or `maxTokens` in `invoke_harness`.
+
+------
+#### [ AgentCore CLI ]
 Set defaults:  
 
 ```bash
@@ -101,6 +107,8 @@ agentcore deploy
 ```
 The `strategy` field in the `--truncation` JSON accepts `sliding_window`, `summarization`, or `none`. The lifecycle values are in seconds. Use the SDK when you need to override limits for a single invocation.
 
+------
+
 ## Tags
 <a name="harness-tags"></a>
 
@@ -108,12 +116,18 @@ Apply tags to your harness for cost allocation and access control.
 
 **Example**  
 
+------
+#### [  AWS CLI/boto3 ]
+
 ```bash
 aws bedrock-agentcore-control create-harness \
   --harness-name "MyHarness" \
   --execution-role-arn "arn:aws:iam::123456789012:role/MyHarnessRole" \
   --tags '{"team": "platform", "environment": "staging"}'
 ```
+
+------
+#### [ AgentCore CLI ]
 Set tags when you add the harness:  
 
 ```bash
@@ -122,6 +136,8 @@ agentcore add harness \
   --tags '{"team":"platform","environment":"staging"}'
 agentcore deploy
 ```
+
+------
 
 AgentCore copies tags to the resources that it creates for a harness only when it creates them:
 + The managed Runtime, its `DEFAULT` Runtime endpoint, and the managed Memory get the tags that you specify in `CreateHarness`.

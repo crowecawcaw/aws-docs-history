@@ -6,6 +6,9 @@ Once you have started a Code Interpreter session, you can execute code in the se
 
 **Example**  
 
+------
+#### [ Boto3 ]
+
 1. To execute code using the AWS SDK for Python, use the `invoke_code_interpreter` method:
 
    ```python
@@ -40,6 +43,9 @@ Once you have started a Code Interpreter session, you can execute code in the se
                        print(content_item["text"])
    ```
 
+------
+#### [ API ]
+
 1. To execute code in a code interpreter session using the API, use the following call:
 
    ```bash
@@ -60,3 +66,5 @@ Once you have started a Code Interpreter session, you can execute code in the se
        }
      }'
    ```
+
+------

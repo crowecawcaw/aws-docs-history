@@ -36,6 +36,9 @@ Select one of the following methods:
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. Add a Lambda function target with a complete target configuration. The tool schema file path is relative to the project:
 
    ```bash
@@ -52,69 +55,8 @@ Select one of the following methods:
    agentcore deploy
    ```
 
-   For the AgentCore Python SDK and Boto3, provide the tool schema with `inlinePayload`.
-
-1. With the AgentCore Python SDK, you can create an AWS Lambda target with default configurations.
-
-   ```python
-   # Import dependencies
-   from bedrock_agentcore_starter_toolkit.operations.gateway.client import GatewayClient
-   
-   # Initialize the client
-   client = GatewayClient(region_name="us-east-1")
-   
-   # Create a lambda target.
-   lambda_target = client.create_mcp_gateway_target(
-       gateway=gateway,
-       name=None, # If you don't set one, one will be generated.
-       target_type="lambda",
-       target_payload=None, # Define your own lambda if you pre-created one. Otherwise leave this as None and one will be created for you.
-       credentials=None, # If you leave this as None, one will be created for you
-   )
-   ```
-
-   The following is an example argument you can provide for the `target_payload` . If you omit the `target_payload` argument, this payload is used:
-
-   ```json
-   {
-       "lambdaArn": "<insert your lambda arn>",
-       "toolSchema": {
-           "inlinePayload": [
-               {
-                   "name": "get_weather",
-                   "description": "Get weather for a location",
-                   "inputSchema": {
-                       "type": "object",
-                       "properties": {
-                           "location": {
-                               "type": "string",
-                               "description": "the location e.g. seattle, wa"
-                           }
-                       },
-                       "required": [
-                           "location"
-                       ]
-                   }
-               },
-               {
-                   "name": "get_time",
-                   "description": "Get time for a timezone",
-                   "inputSchema": {
-                       "type": "object",
-                       "properties": {
-                           "timezone": {
-                               "type": "string"
-                           }
-                       },
-                       "required": [
-                           "timezone"
-                       ]
-                   }
-               }
-           ]
-       }
-   }
-   ```
+------
+#### [ Boto3 ]
 
 1. The following Python code shows how to add a Lambda target using the AWS Python SDK (Boto3):
 
@@ -165,6 +107,8 @@ Select one of the following methods:
    )
    ```
 
+------
+
 ## Add an API Gateway stage target
 <a name="gateway-add-target-api-gateway"></a>
 
@@ -177,6 +121,9 @@ The following examples show how to add an API Gateway target. The following conf
 Select one of the following methods:
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 
 1. Add an API Gateway REST API stage as a target with a complete target configuration:
 
@@ -208,6 +155,9 @@ Select one of the following methods:
      }'
    agentcore deploy
    ```
+
+------
+#### [  AWS CLI ]
 
 1. The following command uses the AWS CLI:
 
@@ -248,6 +198,9 @@ Select one of the following methods:
            }
        ]'
    ```
+
+------
+#### [ Boto3 ]
 
 1. The following code uses the AWS Python SDK (Boto3):
 
@@ -296,12 +249,17 @@ Select one of the following methods:
    )
    ```
 
+------
+
 ## Add an OpenAPI target
 <a name="gateway-add-target-api-openapi"></a>
 
 Select one of the following methods:
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 
 1. Add an API key credential to the project, then add an OpenAPI schema target that references it:
 
@@ -327,6 +285,9 @@ Select one of the following methods:
      }'
    agentcore deploy
    ```
+
+------
+#### [ Boto3 ]
 
 1. The following Python code shows how to add an OpenAPI target using the AWS Python SDK (Boto3). The schema has been uploaded to an S3 location whose URI is referenced in the `target_payload` . Outbound authorization for the target is through an API key.
 
@@ -365,12 +326,17 @@ Select one of the following methods:
    )
    ```
 
+------
+
 ## Add a Smithy target
 <a name="gateway-add-target-api-smithy"></a>
 
 Select one of the following methods:
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 
 1. Add a Smithy model target and provide the path to the model file:
 
@@ -388,6 +354,9 @@ Select one of the following methods:
      }'
    agentcore deploy
    ```
+
+------
+#### [ Boto3 ]
 
 1. The following Python code shows how to add a Smithy model target using the AWS Python SDK (Boto3):
 
@@ -419,6 +388,8 @@ Select one of the following methods:
    )
    ```
 
+------
+
 ## Add an HTTP runtime target
 <a name="gateway-add-target-api-http-runtime"></a>
 
@@ -430,6 +401,9 @@ Select one of the following methods:
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. Add a runtime from your project as a target. Create the gateway without `--protocol-type MCP`. Declare the runtime first, for example with `agentcore add runtime --name MyAgent --language python --protocol HTTP`:
 
    ```bash
@@ -439,6 +413,9 @@ Select one of the following methods:
      --runtime MyAgent
    agentcore deploy
    ```
+
+------
+#### [  AWS CLI ]
 
 1. The following command creates an HTTP runtime target with IAM authorization:
 
@@ -458,6 +435,9 @@ Select one of the following methods:
            "credentialProviderType": "GATEWAY_IAM_ROLE"
        }]'
    ```
+
+------
+#### [ Boto3 ]
 
 1. The following Python code shows how to add an HTTP runtime target using the AWS Python SDK (Boto3):
 
@@ -485,6 +465,8 @@ Select one of the following methods:
    )
    ```
 
+------
+
 ## Add an MCP server target
 <a name="gateway-add-target-api-MCPserver"></a>
 
@@ -502,6 +484,9 @@ The value of `service` depends on where your MCP server is hosted. The following
 Select one of the following methods:
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. 
 
@@ -526,6 +511,9 @@ Select one of the following methods:
            }
        }]'
    ```
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -558,6 +546,8 @@ Select one of the following methods:
    )
    ```
 
+------
+
  **MCP server with OAuth authorization** 
 
 The following example creates an MCP server target with OAuth (client credentials) authorization.
@@ -578,6 +568,9 @@ aws cognito-idp create-user-pool-client \
 Select one of the following methods:
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. 
 
@@ -603,6 +596,9 @@ Select one of the following methods:
        }]'
    ```
 
+------
+#### [ AgentCore CLI ]
+
 1. Declare the OAuth credential in the project, then reference it when you add the MCP server target:
 
    ```bash
@@ -621,6 +617,9 @@ Select one of the following methods:
      --credential-name MyOauthCredential
    agentcore deploy
    ```
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -653,6 +652,8 @@ Select one of the following methods:
    )
    ```
 
+------
+
  **MCP server with API key authorization** 
 
 The following example creates an MCP server target with API key authorization.
@@ -660,6 +661,9 @@ The following example creates an MCP server target with API key authorization.
 Select one of the following methods:
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. 
 
@@ -686,6 +690,9 @@ Select one of the following methods:
            }
        }]'
    ```
+
+------
+#### [ Boto3 ]
 
 1. 
 
@@ -720,6 +727,8 @@ Select one of the following methods:
    )
    ```
 
+------
+
 ## Add a Connector target with Amazon Bedrock Managed Knowledge Bases
 <a name="gateway-add-target-api-connector-managed-kb"></a>
 
@@ -737,6 +746,9 @@ For `AgenticRetrieveStream`, set `retrievers` (the managed knowledge bases to qu
 The connector supports only managed knowledge bases. Connector targets support only the `GATEWAY_IAM_ROLE` credential provider type.
 
 **Example**  
+
+------
+#### [ Boto3 ]
 
 1. The following Python code shows how to create a Gateway Target with the Amazon Bedrock Managed Knowledge Bases connector configuration using the AWS Python SDK (Boto3):
 
@@ -786,6 +798,9 @@ The connector supports only managed knowledge bases. Connector targets support o
    )
    ```
 
+------
+#### [  AWS CLI ]
+
 1. The following command creates a Gateway Target with the Amazon Bedrock Managed Knowledge Bases connector configuration using the AWS CLI:
 
    ```bash
@@ -832,6 +847,9 @@ The connector supports only managed knowledge bases. Connector targets support o
      --region "<REGION>"
    ```
 
+------
+#### [ AgentCore CLI ]
+
 1. Add a managed knowledge base connector target:
 
    ```bash
@@ -844,6 +862,8 @@ The connector supports only managed knowledge bases. Connector targets support o
    ```
 
    This shortcut configures only the `Retrieve` tool. To also configure `AgenticRetrieveStream`, pass a complete target with `agentcore add gateway-connector --gateway MyGateway --connector-configuration file://kb-target.json`. In the file, set `name`, set `targetType` to `connector` and `connectorId` to `bedrock-knowledge-bases`, and use the same two `configurations` entries shown in the other tabs: `AgenticRetrieveStream` with `retrievers` and `agenticRetrieveConfiguration`, and `Retrieve` with `knowledgeBaseId`.
+
+------
 
 After you call `CreateGatewayTarget`, the Gateway validates the configuration asynchronously (typically within about 30 seconds), which includes a `GetKnowledgeBase` check on each bound knowledge base. Poll `GetGatewayTarget` until `status` is `READY`; a `FAILED` status includes a reason describing the problem.
 
@@ -991,6 +1011,9 @@ You can optionally pin the target to a specific connector version by including `
 
 **Example**  
 
+------
+#### [ Boto3 ]
+
 1. The following Python code shows how to create a Gateway Target with the Web Search Tool connector configuration using the AWS Python SDK (Boto3):
 
    ```python
@@ -1014,6 +1037,9 @@ You can optionally pin the target to a specific connector version by including `
        ],
    )
    ```
+
+------
+#### [  AWS CLI ]
 
 1. The following command creates a Gateway Target with the Web Search Tool connector configuration using the AWS CLI:
 
@@ -1041,6 +1067,9 @@ You can optionally pin the target to a specific connector version by including `
      --region "<REGION>"
    ```
 
+------
+#### [ AgentCore CLI ]
+
 1. Add a Web Search Tool target:
 
    ```bash
@@ -1050,6 +1079,8 @@ You can optionally pin the target to a specific connector version by including `
      --name MyWebSearchTarget
    agentcore deploy
    ```
+
+------
 
 ### Configure domain filtering
 <a name="gateway-add-target-api-connector-web-search-domain-filtering"></a>
@@ -1063,6 +1094,9 @@ Request-level filters (domain include/exclude and published-date range) are avai
 The following examples create a Web Search Tool target pinned to version `1.2.0` with both domain include and exclude lists:
 
 **Example**  
+
+------
+#### [ Boto3 ]
 
 1. The following Python code shows how to create a Web Search Tool target with domain filtering using the AWS Python SDK (Boto3):
 
@@ -1098,6 +1132,9 @@ The following examples create a Web Search Tool target pinned to version `1.2.0`
    )
    ```
 
+------
+#### [  AWS CLI ]
+
 1. The following command creates a Web Search Tool target with domain filtering using the AWS CLI:
 
    ```bash
@@ -1129,6 +1166,9 @@ The following examples create a Web Search Tool target pinned to version `1.2.0`
      --region "<REGION>"
    ```
 
+------
+#### [ AgentCore CLI ]
+
 1. Pass a complete connector configuration to exclude domains:
 
    ```bash
@@ -1154,6 +1194,8 @@ The following examples create a Web Search Tool target pinned to version `1.2.0`
      }'
    agentcore deploy
    ```
+
+------
 
 You can also update an existing target to add or modify domain filtering using `UpdateGatewayTarget`.
 
@@ -1204,6 +1246,9 @@ In the following examples, replace `<GATEWAY_ID>` with the identifier of your ga
 
 **Example**  
 
+------
+#### [ Boto3 ]
+
 1. The following Python code shows how to create a Gateway Target with the Web Answer connector configuration using the AWS Python SDK (Boto3):
 
    ```python
@@ -1227,6 +1272,9 @@ In the following examples, replace `<GATEWAY_ID>` with the identifier of your ga
        ],
    )
    ```
+
+------
+#### [  AWS CLI ]
 
 1. The following command creates a Gateway Target with the Web Answer connector configuration using the AWS CLI:
 
@@ -1253,6 +1301,8 @@ In the following examples, replace `<GATEWAY_ID>` with the identifier of your ga
      --region "us-east-1"
    ```
 
+------
+
 Wait until `GetGatewayTarget` reports the target status as `READY` before you call the tool. The tool appears in `tools/list` as `<target-name>_WebAnswer_WebAnswer`.
 
 ### Configure domain filtering
@@ -1267,6 +1317,9 @@ Web Answer enforces both lists server-side, and your agent can’t see them. Req
 The following examples create a Web Answer target with both domain include and exclude lists. Replace `<GATEWAY_ID>` with the identifier of your gateway, and replace the example domains with your own.
 
 **Example**  
+
+------
+#### [ Boto3 ]
 
 1. The following Python code shows how to create a Web Answer target with domain filtering using the AWS Python SDK (Boto3):
 
@@ -1302,6 +1355,9 @@ The following examples create a Web Answer target with both domain include and e
    )
    ```
 
+------
+#### [  AWS CLI ]
+
 1. The following command creates a Web Answer target with domain filtering using the AWS CLI:
 
    ```bash
@@ -1331,6 +1387,8 @@ The following examples create a Web Answer target with both domain include and e
      --credential-provider-configurations '[{"credentialProviderType": "GATEWAY_IAM_ROLE"}]' \
      --region "us-east-1"
    ```
+
+------
 
 You can also update an existing target to add or modify domain filtering using `UpdateGatewayTarget`.
 
@@ -1392,6 +1450,9 @@ The AWS Region of your gateway.
 
 **Example**  
 
+------
+#### [ Boto3 ]
+
 1. The following Python code shows how to create a Gateway Target with the Step Functions connector configuration using the AWS Python SDK (Boto3):
 
    ```python
@@ -1424,6 +1485,9 @@ The AWS Region of your gateway.
        ],
    )
    ```
+
+------
+#### [  AWS CLI ]
 
 1. The following command creates a Gateway Target with the Step Functions connector configuration using the AWS CLI:
 
@@ -1468,6 +1532,9 @@ The AWS Region of your gateway.
      --region "<REGION>"
    ```
 
+------
+#### [ AgentCore CLI ]
+
 1. To add a Step Functions target, run `agentcore add gateway-target` with `--type connector --connector states`:
 
    ```bash
@@ -1478,6 +1545,8 @@ The AWS Region of your gateway.
      --gateway MyGateway
    agentcore deploy
    ```
+
+------
 
 After the target reaches `READY`, call `tools/list` on the Gateway. The pinned `stateMachineArn` doesn’t appear in any tool schema. For example, `orders___StartExecution` advertises only `input`.
 
@@ -1583,6 +1652,9 @@ In the examples, replace `<GATEWAY_ID>` with the identifier of your gateway.
 
 **Example**  
 
+------
+#### [ Boto3 ]
+
 1. The following Python code shows how to create a Gateway Target with the AWS Marketplace connector configuration using the AWS Python SDK (Boto3):
 
    ```python
@@ -1611,6 +1683,9 @@ In the examples, replace `<GATEWAY_ID>` with the identifier of your gateway.
    )
    ```
 
+------
+#### [  AWS CLI ]
+
 1. The following command creates a Gateway Target with the AWS Marketplace connector configuration using the AWS CLI:
 
    ```bash
@@ -1635,6 +1710,8 @@ In the examples, replace `<GATEWAY_ID>` with the identifier of your gateway.
      --credential-provider-configurations '[{"credentialProviderType": "GATEWAY_IAM_ROLE"}]' \
      --region us-east-1
    ```
+
+------
 
 After the target reaches `READY`, call `tools/list` on the Gateway. It returns `marketplace_SearchListings_GetListing`, and `marketplace___ListFulfillmentOptions`.
 

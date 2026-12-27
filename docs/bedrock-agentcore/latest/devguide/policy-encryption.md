@@ -251,6 +251,9 @@ To encrypt your policy engine, supply the key ARN when you create it:
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. Add the engine with `--encryption-key-arn`, then deploy:
 
    ```bash
@@ -262,6 +265,9 @@ To encrypt your policy engine, supply the key ARN when you create it:
    agentcore deploy
    ```
 
+------
+#### [  AWS CLI ]
+
 1. Run the following code in a terminal to create the encrypted policy engine using the AWS CLI:
 
    ```bash
@@ -270,6 +276,9 @@ To encrypt your policy engine, supply the key ARN when you create it:
      --description "Policy engine with customer-managed encryption" \
      --encryption-key-arn "arn:aws:kms:us-east-1:123456789012:key/1234abcd-12ab-34cd-56ef-1234567890ab"
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. Run the following code to create the encrypted policy engine using the AWS SDK for Python:
 
@@ -285,6 +294,8 @@ To encrypt your policy engine, supply the key ARN when you create it:
    )
    print(response['policyEngineId'], response['status'])
    ```
+
+------
 
 The response includes the policy engine ARN and status:
 
@@ -370,6 +381,9 @@ First, list the policy engines in the account, including the key each one uses. 
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. List the engines, then the policies in an affected engine:
 
    ```bash
@@ -378,6 +392,9 @@ First, list the policy engines in the account, including the key each one uses. 
    aws bedrock-agentcore-control list-policy-summaries \
      --policy-engine-id <policy-engine-id>
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. List the engines, then the policies in an affected engine:
 
@@ -394,6 +411,8 @@ First, list the policy engines in the account, including the key each one uses. 
    )['policySummaries']:
        print(policy['policyId'], policy['name'], policy['status'], policy['enforcementMode'])
    ```
+
+------
 
 The engine summary gives each engine’s `policyEngineId`, `name`, `status`, and `encryptionKeyArn`. Use `encryptionKeyArn` to confirm which engines depend on the affected key. The policy summary gives each policy’s `policyId`, `name`, `status`, and `enforcementMode`, but not its `definition` — the statement is the encrypted part and is omitted. The summary operations give you a complete inventory. Deleting what you find, however, depends on the key.
 
@@ -418,6 +437,9 @@ Once the key works again, the read operations return the policy definitions and 
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. For resources the project manages, remove them and deploy:
 
    ```bash
@@ -425,6 +447,9 @@ Once the key works again, the read operations return the policy definitions and 
    agentcore remove policy-engine --name <engine-name> --yes
    agentcore deploy --yes
    ```
+
+------
+#### [  AWS CLI ]
 
 1. Delete the policies by ID, then the engine:
 
@@ -436,6 +461,9 @@ Once the key works again, the read operations return the policy definitions and 
    aws bedrock-agentcore-control delete-policy-engine \
      --policy-engine-id <policy-engine-id>
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. Delete every policy, waiting for each, then delete the engine:
 
@@ -457,6 +485,8 @@ Once the key works again, the read operations return the policy definitions and 
    client.delete_policy_engine(policyEngineId=ENGINE_ID)
    client.get_waiter('policy_engine_deleted').wait(policyEngineId=ENGINE_ID)
    ```
+
+------
 
 An engine also cannot be deleted while it is still associated with a gateway, whatever the state of the key. Disassociate it first; see [Update existing gateway with Policy Engine](update-gateway-with-policy.md).
 

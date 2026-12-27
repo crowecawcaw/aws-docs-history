@@ -72,6 +72,9 @@ You can set the `enforcementMode` field on a policy when you create or update th
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. Save the statement to `log_only_violence.dw`, then add it with `LOG_ONLY` enforcement and deploy:
 
    ```bash
@@ -84,6 +87,9 @@ You can set the `enforcementMode` field on a policy when you create or update th
    agentcore deploy --yes
    ```
 
+------
+#### [  AWS CLI ]
+
 1. Run the following code in a terminal to create the policy in `LOG_ONLY` mode using the AWS CLI:
 
    ```bash
@@ -94,6 +100,9 @@ You can set the `enforcementMode` field on a policy when you create or update th
      --validation-mode IGNORE_ALL_FINDINGS \
      --definition '{"policy":{"statement":"forbid (principal, action == AgentCore::Action::\"MyTarget___send_message\", resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:111122223333:gateway/my-gateway-a1b2c3d4e5\") when guardrails { BedrockGuardrails::ContentFilter([\"VIOLENCE\"], [context.input.userMessage])[\"VIOLENCE\"].confidenceScore.greaterThan(decimal(\"0.7\")) };"}}'
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. Run the following code to create the policy in `LOG_ONLY` mode using the AWS SDK for Python:
 
@@ -123,6 +132,8 @@ You can set the `enforcementMode` field on a policy when you create or update th
    print(response['policyId'], response['enforcementMode'])
    ```
 
+------
+
 The response echoes the policy with "enforcementMode": "LOG\_ONLY". The policy begins evaluating against traffic and from that point its matches appear in traces and CloudWatch metrics — without affecting any decision.
 
  **List policies and their enforcement modes** 
@@ -130,6 +141,9 @@ The response echoes the policy with "enforcementMode": "LOG\_ONLY". The policy b
 ListPolicies returns `enforcementMode` in each policy summary, so you can see at a glance which policies are observing and which are enforcing.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 
 1. Show the deployed policies the project manages and their state:
 
@@ -139,6 +153,9 @@ ListPolicies returns `enforcementMode` in each policy summary, so you can see at
 
     `agentcore status` covers only this project’s resources. Use the AWS CLI or an SDK to list every policy in an engine.
 
+------
+#### [  AWS CLI ]
+
 1. Run the following code in a terminal to list policies and their enforcement modes using the AWS CLI:
 
    ```bash
@@ -146,6 +163,9 @@ ListPolicies returns `enforcementMode` in each policy summary, so you can see at
      --policy-engine-id my_policy_engine-a1b2c3d4e5 \
      --query 'policies[].{name:name,enforcementMode:enforcementMode,status:status}'
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. Run the following code to list policies and their enforcement modes using the AWS SDK for Python:
 
@@ -159,6 +179,8 @@ ListPolicies returns `enforcementMode` in each policy summary, so you can see at
        for policy in page['policies']:
            print(policy['name'], policy['enforcementMode'], policy['status'])
    ```
+
+------
 
  **response** 
 
@@ -206,6 +228,9 @@ When you are confident in a `LOG_ONLY` policy, promote it to enforcement with `U
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. Change the policy’s enforcement mode in the project and deploy:
 
    ```bash
@@ -218,6 +243,9 @@ When you are confident in a `LOG_ONLY` policy, promote it to enforcement with `U
    agentcore deploy --yes
    ```
 
+------
+#### [  AWS CLI ]
+
 1. Run the following code in a terminal to promote the policy using the AWS CLI:
 
    ```bash
@@ -226,6 +254,9 @@ When you are confident in a `LOG_ONLY` policy, promote it to enforcement with `U
      --policy-id LogOnlyViolenceFilter-a1b2c3d4e5 \
      --enforcement-mode ACTIVE
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. Run the following code to promote the policy using the AWS SDK for Python:
 
@@ -240,6 +271,8 @@ When you are confident in a `LOG_ONLY` policy, promote it to enforcement with `U
        enforcementMode='ACTIVE',
    )
    ```
+
+------
 
 The reverse is also supported: you can move an `ACTIVE` policy back to `LOG_ONLY` to take it out of enforcement while keeping it in place and continuing to observe it.
 
@@ -258,6 +291,9 @@ Analyze the scores against ground truth. If you have a labeled test set (prompts
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. Edit the threshold in `log_only_violence.dw`, then re-add the policy with `ACTIVE` enforcement and deploy:
 
    ```bash
@@ -270,6 +306,9 @@ Analyze the scores against ground truth. If you have a labeled test set (prompts
    agentcore deploy --yes
    ```
 
+------
+#### [  AWS CLI ]
+
 1. Run the following code in a terminal to update the threshold and promote the policy using the AWS CLI:
 
    ```bash
@@ -279,6 +318,9 @@ Analyze the scores against ground truth. If you have a labeled test set (prompts
      --enforcement-mode ACTIVE \
      --definition '{"policy":{"statement":"forbid (principal, action == AgentCore::Action::\"MyTarget___send_message\", resource == AgentCore::Gateway::\"arn:aws:bedrock-agentcore:us-east-1:111122223333:gateway/my-gateway-a1b2c3d4e5\") when guardrails { BedrockGuardrails::ContentFilter([\"VIOLENCE\"], [context.input.userMessage])[\"VIOLENCE\"].confidenceScore.greaterThan(decimal(\"0.65\")) };"}}'
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. Run the following code to update the threshold and promote the policy using the AWS SDK for Python:
 
@@ -305,6 +347,8 @@ Analyze the scores against ground truth. If you have a labeled test set (prompts
        definition={'policy': {'statement': statement}},
    )
    ```
+
+------
 
 This workflow ensures the threshold reflects your actual traffic patterns rather than a generic default.
 

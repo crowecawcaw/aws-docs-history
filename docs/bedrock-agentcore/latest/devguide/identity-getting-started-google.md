@@ -34,14 +34,22 @@ To get started, install the AgentCore SDK for your language:
 
 **Example**  
 
+------
+#### [ Python ]
+
 ```bash
 pip install bedrock-agentcore
 ```
+
+------
+#### [ Rust ]
 
 ```bash
 cargo add bedrock-agentcore aws-config
 cargo add tokio --features macros,rt-multi-thread
 ```
+
+------
 
 ### Obtain Google Client ID and Client Secret
 <a name="identity-getting-started-google-credentials"></a>
@@ -93,10 +101,16 @@ Add these imports to your agent code:
 
 **Example**  
 
+------
+#### [ Python ]
+
 ```python
 from bedrock_agentcore.services.identity import IdentityClient
 from bedrock_agentcore.identity.auth import requires_access_token, requires_api_key
 ```
+
+------
+#### [ Rust ]
 
 ```rust
 use aws_config::BehaviorVersion;
@@ -106,6 +120,8 @@ use bedrock_agentcore::{
 };
 ```
 
+------
+
 ## Step 3: Obtain an OAuth 2.0 access token
 <a name="identity-getting-started-step3"></a>
 
@@ -114,6 +130,9 @@ Once you have the Google Credential Provider created in the previous step, add t
 The following code sample is intended to be integrated into your agent code to invoke an authorization workflow. This is not standalone code that can be copied and run independently.
 
 **Example**  
+
+------
+#### [ Python ]
 
 ```python
 import asyncio
@@ -139,6 +158,9 @@ async def write_to_google_drive(*, access_token: str):
 
 asyncio.run(write_to_google_drive(access_token=""))
 ```
+
+------
+#### [ Rust ]
 The AgentCore SDK for Rust does not create a workload identity for a local run. Create one first, for example with `aws bedrock-agentcore-control create-workload-identity --name my-rust-agent`. The code gets a workload access token for that identity and a user ID that you choose, and gives it to the token request.  
 
 ```rust
@@ -190,6 +212,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
 }
 ```
 
+------
+
 Behind the scenes, the `@requires_access_token` decorator runs through the following sequence:
 
 ![Flow diagram showing the sequence of API calls made by the @requires_access_token decorator](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/images/identity_access_token_flow.png)
@@ -197,7 +221,7 @@ Behind the scenes, the `@requires_access_token` decorator runs through the follo
 
 1. The SDK makes API calls to `CreateWorkloadIdentity` , `GetWorkloadAccessToken` , and `GetResourceOauth2Token`.
 
-1. When running the agent code locally, the SDK automatically generates an agent identity ID and a random user ID for local testing, and stores them in a local file called `.bedrock_agentcore.yaml`.
+1. When you run the Python agent locally, the SDK creates a workload identity and a random user ID on the first run. It saves the workload identity name and user ID in `.agentcore.json` in the working directory and reuses them on subsequent runs.
 
 1. When running the agent code with AgentCore Runtime, the SDK does not generate an agent identity ID or random user ID. Instead, it uses the agent identity ID assigned, and the user ID or JWT token passed in by the agent caller.
 
@@ -218,18 +242,29 @@ First, install the libraries that call Google Drive:
 
 **Example**  
 
+------
+#### [ Python ]
+
 ```bash
 pip install --upgrade google-api-python-client google-auth-httplib2 google-auth-oauthlib
 ```
+
+------
+#### [ Rust ]
 
 ```bash
 cargo add reqwest --features json
 cargo add serde --features derive
 ```
 
+------
+
 Then, copy the following code:
 
 **Example**  
+
+------
+#### [ Python ]
 
 ```python
 import asyncio
@@ -291,6 +326,9 @@ if __name__ == "__main__":
 
     asyncio.run(read_from_google_drive(access_token=""))
 ```
+
+------
+#### [ Rust ]
 
 ```rust
 use aws_config::BehaviorVersion;
@@ -371,6 +409,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 ```
+
+------
 
 **Note**  
 For a sample local callback server implementation to handle [session binding](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/oauth2-authorization-url-session-binding.html) , refer to [oauth2\_callback\_server.py on GitHub](https://github.com/awslabs/amazon-bedrock-agentcore-samples/blob/main/01-features/05-authenticate-and-authorize/02-outbound-auth/02-outbound-auth-3lo/oauth2_callback_server.py) 

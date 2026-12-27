@@ -11,10 +11,16 @@ Deleting a recommendation removes the record from `ListRecommendations`. It does
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 ```bash
 agentcore eval recommendation delete --id MyPromptRec-AB1CD2EF3G
 ```
 The recommendation must be in a terminal state (`COMPLETED` or `FAILED`).
+
+------
+#### [  AWS SDK (boto3) ]
 
 ```python
 import boto3
@@ -27,6 +33,8 @@ response = client.delete_recommendation(
 print(f"Deleted: {response['recommendationId']}")
 print(f"Status: {response['status']}")
 ```
+
+------
 
 ## Request parameters
 <a name="delete-rec-params"></a>

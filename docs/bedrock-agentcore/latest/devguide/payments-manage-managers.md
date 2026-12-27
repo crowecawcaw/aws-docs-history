@@ -46,10 +46,16 @@ A Payment Connector transitions through the following states. The `PENDING_AUTHE
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 ```bash
 agentcore payment manager get --id <paymentManagerId>
 ```
 For a Payment Manager in your project, run `agentcore status --json`. The Payment Manager ID is the last segment of its `arn`, and the connector IDs are under its `children`.
+
+------
+#### [ AgentCore SDK ]
 
 ```python
 from bedrock_agentcore.payments.client import PaymentClient
@@ -61,11 +67,17 @@ response = payment_client.get_payment_manager(
 print(f"Status: {response['status']}")
 ```
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore-control get-payment-manager \
   --payment-manager-id <paymentManagerId> \
   --region us-east-1
 ```
+
+------
+#### [  AWS SDK ]
 
 ```python
 import boto3
@@ -78,14 +90,22 @@ response = client.get_payment_manager(
 print(f"Status: {response['status']}")
 ```
 
+------
+
 ## List Payment Managers
 <a name="_list_payment_managers"></a>
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 ```bash
 agentcore payment manager list
 ```
+
+------
+#### [ AgentCore SDK ]
 
 ```python
 from bedrock_agentcore.payments.client import PaymentClient
@@ -96,10 +116,16 @@ for pm in response['paymentManagers']:
     print(f"{pm['name']} - {pm['status']}")
 ```
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore-control list-payment-managers \
   --region us-east-1
 ```
+
+------
+#### [  AWS SDK ]
 
 ```python
 import boto3
@@ -111,10 +137,15 @@ for pm in response['paymentManagers']:
     print(f"{pm['name']} - {pm['status']}")
 ```
 
+------
+
 ## Delete a Payment Manager
 <a name="_delete_a_payment_manager"></a>
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 
 ```bash
 agentcore remove payment-manager --name MyPaymentManager
@@ -122,6 +153,9 @@ agentcore remove credential --name CoinbaseCreds
 agentcore deploy
 ```
 Removing the Payment Manager also removes its connectors. If you added a payment credential for a manual connector, remove it too (`CoinbaseCreds` or `PrivyCreds`). Quick create adds no credential to your project, so skip that command. The `remove` commands update local configuration. The follow-up `deploy` tears down the payment infrastructure in your account.
+
+------
+#### [ AgentCore SDK ]
 
 ```python
 from bedrock_agentcore.payments.client import PaymentClient
@@ -132,11 +166,17 @@ payment_client.delete_payment_manager(
 )
 ```
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore-control delete-payment-manager \
   --payment-manager-id <paymentManagerId> \
   --region us-east-1
 ```
+
+------
+#### [  AWS SDK ]
 
 ```python
 import boto3
@@ -148,6 +188,8 @@ client.delete_payment_manager(
 )
 ```
 
+------
+
 ## Get a payment connector
 <a name="payments-setup-connector-get"></a>
 
@@ -155,11 +197,17 @@ The response includes the connector’s status and provider type. It doesn’t i
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 ```bash
 agentcore payment connector get \
   --manager-id <paymentManagerId> \
   --connector-id <paymentConnectorId>
 ```
+
+------
+#### [ AgentCore SDK ]
 
 ```python
 from bedrock_agentcore.payments.client import PaymentClient
@@ -172,12 +220,18 @@ response = payment_client.get_payment_connector(
 print(f"{response['name']} ({response['providerType']}) - {response['status']}")
 ```
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore-control get-payment-connector \
   --payment-manager-id <paymentManagerId> \
   --payment-connector-id <paymentConnectorId> \
   --region us-east-1
 ```
+
+------
+#### [  AWS SDK ]
 
 ```python
 import boto3
@@ -191,14 +245,22 @@ response = client.get_payment_connector(
 print(f"{response['name']} ({response['type']}) - {response['status']}")
 ```
 
+------
+
 ## List payment connectors
 <a name="payments-setup-connector-list"></a>
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 ```bash
 agentcore payment connector list --manager-id <paymentManagerId>
 ```
+
+------
+#### [ AgentCore SDK ]
 
 ```python
 from bedrock_agentcore.payments.client import PaymentClient
@@ -211,11 +273,17 @@ for connector in response['paymentConnectors']:
     print(f"{connector['name']} ({connector['providerType']}) - {connector['status']}")
 ```
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore-control list-payment-connectors \
   --payment-manager-id <paymentManagerId> \
   --region us-east-1
 ```
+
+------
+#### [  AWS SDK ]
 
 ```python
 import boto3
@@ -229,6 +297,8 @@ for connector in response['paymentConnectors']:
     print(f"{connector['name']} ({connector['type']}) - {connector['status']}")
 ```
 
+------
+
 ## Delete a payment connector
 <a name="payments-setup-connector-delete"></a>
 
@@ -236,11 +306,17 @@ If you created the connector’s payment auth (payment credential provider) your
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 ```bash
 agentcore remove payment-connector --name MyConnector --manager MyPaymentManager
 agentcore deploy
 ```
 The `remove` command updates local configuration. The follow-up `deploy` deletes the connector in your account.
+
+------
+#### [ AgentCore SDK ]
 
 ```python
 from bedrock_agentcore.payments.client import PaymentClient
@@ -252,12 +328,18 @@ payment_client.delete_payment_connector(
 )
 ```
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore-control delete-payment-connector \
   --payment-manager-id <paymentManagerId> \
   --payment-connector-id <paymentConnectorId> \
   --region us-east-1
 ```
+
+------
+#### [  AWS SDK ]
 
 ```python
 import boto3
@@ -269,3 +351,5 @@ client.delete_payment_connector(
     paymentConnectorId="<paymentConnectorId>"
 )
 ```
+
+------

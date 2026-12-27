@@ -119,6 +119,9 @@ You **must** include `related_request_id=ctx.request_context.request_id` in your
 To handle sampling requests from your gateway, use the Python requests package or the MCP Client approach shown below.
 
 **Example**  
+
+------
+#### [ Python requests package (2025-11-25 and earlier) ]
 On these versions, the client declares the sampling capability during `initialize`, and the sampling request arrives as a `sampling/createMessage` request on the open SSE stream. Set the `MCP-Protocol-Version` header to a version that your gateway supports.  
 
 ```python
@@ -182,6 +185,9 @@ for event in client.events():
         print(f"Tool result: {data['result']}")
         break
 ```
+
+------
+#### [ Python requests package (2026-07-28) ]
 On version `2026-07-28`, sampling uses the multi round-trip requests pattern instead of a server-initiated request on the SSE stream. The client declares the sampling capability in `_meta` on each request. If the tool needs a completion, the response is an `input_required` result containing a `sampling/createMessage` request in `inputRequests` and an opaque `requestState`. The client invokes its model and retries the original request with a new `id`, the `inputResponses`, and the unmodified `requestState`. Sessions and the `initialize` handshake are not used. Your gateway’s `supportedVersions` must include `2026-07-28`.  
 
 ```python
@@ -243,6 +249,9 @@ if result.get("resultType") == "input_required":
 print(f"Tool result: {result}")
 ```
 
+------
+#### [ MCP Client ]
+
 ```python
 from mcp import ClientSession
 from mcp.client.streamable_http import streamablehttp_client
@@ -281,3 +290,5 @@ asyncio.run(use_sampling(
     token="YOUR_ACCESS_TOKEN"
 ))
 ```
+
+------

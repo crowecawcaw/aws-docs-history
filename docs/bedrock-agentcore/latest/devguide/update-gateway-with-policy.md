@@ -6,6 +6,9 @@ Associate a policy engine with an existing gateway:
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. In an AgentCore project that already contains the gateway, attach the engine to it:
 
    ```bash
@@ -21,6 +24,9 @@ Associate a policy engine with an existing gateway:
    ```
 
    The CLI issues the `UpdateGateway` call for you and preserves the gateway’s other settings. To change only the mode on an already-attached engine, set `mode` to `LOG_ONLY` or `ENFORCE` in the gateway’s `policyEngineConfiguration` in `agentcore/agentcore.json`, and deploy again.
+
+------
+#### [  AWS CLI ]
 
 1. Run the following code in a terminal to update a gateway with a Policy Engine using the AWS CLI:
 
@@ -44,6 +50,9 @@ Associate a policy engine with an existing gateway:
    ```
 
    The `gatewayUrl` in the response is the endpoint to use when you invoke the gateway.
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. The following Python code shows how to update a gateway with a Policy Engine using the AWS Python SDK (Boto3):
 
@@ -75,3 +84,5 @@ Associate a policy engine with an existing gateway:
    ```
 
    The `gatewayUrl` in the response is the endpoint to use when you invoke the gateway.
+
+------

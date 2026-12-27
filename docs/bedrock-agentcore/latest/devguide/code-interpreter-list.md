@@ -6,6 +6,9 @@ You can view a list of all your Code Interpreter tools to manage and monitor the
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. ====== To list code interpreters using the console
 
 1. Open the AgentCore console at [https://console.aws.amazon.com/bedrock-agentcore/home\#](https://console.aws.amazon.com/bedrock-agentcore/home#).
@@ -17,6 +20,9 @@ You can view a list of all your Code Interpreter tools to manage and monitor the
 1. You can use the search box to filter the list by name or other attributes.
 
 1. Select a Code Interpreter to view its details, including active sessions and configuration settings.
+
+------
+#### [  AWS CLI ]
 
 1. To list Code Interpreters using the AWS CLI, use the `list-code-interpreters` command:
 
@@ -34,6 +40,9 @@ You can view a list of all your Code Interpreter tools to manage and monitor the
      --max-results 10 \
      --next-token "<your-pagination-token>"
    ```
+
+------
+#### [ Boto3 ]
 
 1. To list Code Interpreters using the AWS SDK for Python, use the `list_code_interpreters` method:
 
@@ -66,6 +75,9 @@ You can view a list of all your Code Interpreter tools to manage and monitor the
        # Process next_page...
    ```
 
+------
+#### [ API ]
+
 1. To list Code Interpreter instances using the API, use the following call:
 **Note**  
 For pagination, include the nextToken parameter.
@@ -77,3 +89,5 @@ For pagination, include the nextToken parameter.
      --service bedrock-agentcore \
      --region <Region>
    ```
+
+------

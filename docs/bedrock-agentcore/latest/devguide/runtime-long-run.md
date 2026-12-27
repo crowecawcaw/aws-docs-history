@@ -41,9 +41,15 @@ To get started, install the AgentCore SDK for your language:
 
 **Example**  
 
+------
+#### [ Python ]
+
 ```
 pip install bedrock-agentcore
 ```
+
+------
+#### [ Rust ]
 
 ```
 cargo add bedrock-agentcore
@@ -52,9 +58,14 @@ cargo add serde --features derive
 cargo add serde_json
 ```
 
+------
+
 AgentCore SDK provides following options for integration asynchronous processing.
 
 **Example**  
+
+------
+#### [ API based task management ]
 
 1. To build interactive agents that perform asynchronous tasks, you need to call `add_async_task` when starting a task and `complete_async_task` when the task completes. The SDK handles task tracking and manages Ping status automatically. In Rust, call `track` on the task registry of the request context and move the returned guard into the task. The task is complete when the guard is dropped.
 
@@ -81,6 +92,9 @@ AgentCore SDK provides following options for integration asynchronous processing
        // Do work...
    });
    ```
+
+------
+#### [ Custom ping handler ]
 
 1. You can implement your own custom ping handler to manage the Runtime Session’s state. Your agent’s health is reported through the /ping endpoint:
 
@@ -109,6 +123,8 @@ AgentCore SDK provides following options for integration asynchronous processing
    + "Healthy": Ready for new work
    + "HealthyBusy": Processing background task
 
+------
+
 **Important**  
 Ensure the invocation handler (`@app.entrypoint` in Python, the function given to `invocation` in Rust) does not perform blocking operations, as this might also block the /ping health check endpoint. Use separate threads or async methods for blocking operations.
 
@@ -116,6 +132,9 @@ Ensure the invocation handler (`@app.entrypoint` in Python, the function given t
 <a name="runtime-long-run-complete-example"></a>
 
 **Example**  
+
+------
+#### [ Python ]
 First, install the required package:  
 
 ```
@@ -160,6 +179,9 @@ if __name__ == "__main__":
     print("Test: curl -X POST http://localhost:8080/invocations -H 'Content-Type: application/json' -d '{\"prompt\": \"start a 3 second task\"}'")
     app.run()
 ```
+
+------
+#### [ Rust ]
 First, add the required crates:  
 
 ```bash
@@ -240,6 +262,8 @@ async fn main() -> Result<(), bedrock_agentcore::Error> {
     BedrockAgentCoreApp::builder().invocation(invoke).build()?.run().await
 }
 ```
+
+------
 
 This example demonstrates:
 + Creating a background task that runs asynchronously

@@ -108,6 +108,9 @@ You can use this encryption context in key policy conditions to restrict KMS ope
 Specify the `kmsKeyArn` parameter when calling `StartBatchEvaluation`:
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 With the AgentCore CLI, use `--kms-key-arn` to specify a KMS key for encrypting batch evaluation results.  
 
 ```bash
@@ -117,6 +120,9 @@ agentcore eval batch-evaluation evaluate \
   --name my_encrypted_eval \
   --kms-key-arn arn:aws:kms:us-east-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab
 ```
+
+------
+#### [  AWS CLI ]
 
 ```bash
 aws bedrock-agentcore start-batch-evaluation \
@@ -136,6 +142,9 @@ aws bedrock-agentcore start-batch-evaluation \
     }
   }'
 ```
+
+------
+#### [ Python (Boto3) ]
 
 ```python
 import boto3
@@ -162,6 +171,8 @@ response = client.start_batch_evaluation(
 
 print(f"Batch Evaluation ID: {response['batchEvaluationId']}")
 ```
+
+------
 
 ## Monitoring KMS usage for batch evaluations
 <a name="batch-evaluations-encryption-monitoring"></a>

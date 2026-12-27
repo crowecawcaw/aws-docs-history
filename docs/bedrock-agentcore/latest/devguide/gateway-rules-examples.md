@@ -11,6 +11,9 @@ The following example creates a rule that pins a specific IAM principal to a con
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. Run the following command:
 
    ```bash
@@ -43,6 +46,9 @@ The following example creates a rule that pins a specific IAM principal to a con
            }
        ]'
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -84,12 +90,17 @@ The following example creates a rule that pins a specific IAM principal to a con
    print(f"Rule ID: {response['ruleId']}")
    ```
 
+------
+
 ## Create a catch-all default rule
 <a name="gateway-rules-create-catchall"></a>
 
 The following example creates a rule with no conditions. This rule matches all traffic and serves as a default. Assign a high priority number so that more specific rules take precedence.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. Run the following command:
 
@@ -109,6 +120,9 @@ The following example creates a rule with no conditions. This rule matches all t
            }
        ]'
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -136,12 +150,17 @@ The following example creates a rule with no conditions. This rule matches all t
    print(f"Rule ID: {response['ruleId']}")
    ```
 
+------
+
 ## Create a rule with weighted configuration bundle split
 <a name="gateway-rules-create-weighted"></a>
 
 The following example creates a rule that splits traffic between two configuration bundle versions for A/B testing. In this example, 80% of traffic uses variant A and 20% uses variant B.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. Run the following command:
 
@@ -179,6 +198,9 @@ The following example creates a rule that splits traffic between two configurati
            }
        ]'
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -224,6 +246,8 @@ The following example creates a rule that splits traffic between two configurati
    print(f"Rule ID: {response['ruleId']}")
    ```
 
+------
+
 **Note**  
 To maintain a consistent user experience during A/B testing, include the `X-Amzn-Bedrock-AgentCore-Runtime-Session-Id` header in your gateway invoke requests. For more information, see [Session stickiness for weighted rules](gateway-rules-session-stickiness.md).
 
@@ -233,6 +257,9 @@ To maintain a consistent user experience during A/B testing, include the `X-Amzn
 The following example creates a rule that routes requests matching a specific path pattern to a target.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. Run the following command:
 
@@ -260,6 +287,9 @@ The following example creates a rule that routes requests matching a specific pa
            }
        ]'
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -293,12 +323,17 @@ The following example creates a rule that routes requests matching a specific pa
    print(f"Rule ID: {response['ruleId']}")
    ```
 
+------
+
 ## Create a rule with weighted target routing
 <a name="gateway-rules-create-weighted-target"></a>
 
 The following example creates a rule that splits traffic between two targets. In this example, 90% of traffic routes to the primary target and 10% routes to the canary target.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. Run the following command:
 
@@ -330,6 +365,9 @@ The following example creates a rule that splits traffic between two targets. In
            }
        ]'
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -369,12 +407,17 @@ The following example creates a rule that splits traffic between two targets. In
    print(f"Rule ID: {response['ruleId']}")
    ```
 
+------
+
 ## Create a rule with combined conditions and actions
 <a name="gateway-rules-create-combined"></a>
 
 The following example creates a rule with both condition types and both action types. The request must match at least one entry from each condition type (AND logic across types).
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. Run the following command:
 
@@ -422,6 +465,9 @@ The following example creates a rule with both condition types and both action t
            }
        ]'
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -475,6 +521,8 @@ The following example creates a rule with both condition types and both action t
    print(f"Rule ID: {response['ruleId']}")
    ```
 
+------
+
 **Note**  
 This rule matches only when the caller is the QA role AND the request path matches `/my-target-canary/*`. Both conditions must be satisfied.
 
@@ -485,6 +533,9 @@ The following example retrieves the details of a specific gateway rule.
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. Run the following command:
 
    ```bash
@@ -492,6 +543,9 @@ The following example retrieves the details of a specific gateway rule.
        --gateway-identifier my-gateway-abc1234567 \
        --rule-id 12345678-1234-1234-1234-123456789012
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -510,12 +564,17 @@ The following example retrieves the details of a specific gateway rule.
    print(f"Actions: {response['actions']}")
    ```
 
+------
+
 ## Update a gateway rule
 <a name="gateway-rules-update"></a>
 
 The following example updates the priority and description of an existing gateway rule.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. Run the following command:
 
@@ -526,6 +585,9 @@ The following example updates the priority and description of an existing gatewa
        --priority 200 \
        --description "Updated priority for QA rule"
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -544,6 +606,8 @@ The following example updates the priority and description of an existing gatewa
    print(f"Status: {response['status']}")
    ```
 
+------
+
 ## List gateway rules
 <a name="gateway-rules-list"></a>
 
@@ -551,12 +615,18 @@ The following example lists all rules for a gateway. Results are sorted by prior
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. Run the following command:
 
    ```bash
    aws bedrock-agentcore-control list-gateway-rules \
        --gateway-identifier my-gateway-abc1234567
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -573,12 +643,17 @@ The following example lists all rules for a gateway. Results are sorted by prior
        print(f"Rule: {rule['ruleId']}, Priority: {rule['priority']}, Status: {rule['status']}")
    ```
 
+------
+
 ## Delete a gateway rule
 <a name="gateway-rules-delete"></a>
 
 The following example deletes a gateway rule.
 
 **Example**  
+
+------
+#### [  AWS CLI ]
 
 1. Run the following command:
 
@@ -587,6 +662,9 @@ The following example deletes a gateway rule.
        --gateway-identifier my-gateway-abc1234567 \
        --rule-id 12345678-1234-1234-1234-123456789012
    ```
+
+------
+#### [  AWS Python SDK (Boto3) ]
 
 1. 
 
@@ -602,3 +680,5 @@ The following example deletes a gateway rule.
    
    print(f"Status: {response['status']}")
    ```
+
+------

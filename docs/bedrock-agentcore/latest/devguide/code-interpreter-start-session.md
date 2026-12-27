@@ -6,6 +6,9 @@ After creating a Code Interpreter, you can start a session to execute code.
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. To start a Code Interpreter session using the AWS CLI, use the `start-code-interpreter-session` command:
 
    ```bash
@@ -16,6 +19,9 @@ After creating a Code Interpreter, you can start a session to execute code.
      --description "My Code Interpreter session for data analysis" \
      --session-timeout-seconds 900
    ```
+
+------
+#### [ Boto3 ]
 
 1. To start a Code Interpreter session using the AWS SDK for Python, use the `start_code_interpreter_session` method:
 
@@ -41,6 +47,9 @@ After creating a Code Interpreter, you can start a session to execute code.
    print(f"Session created: {session_id}")
    ```
 
+------
+#### [ API ]
+
 1. To start a new Code Interpreter session using the API, use the following call:
 
    ```bash
@@ -59,3 +68,5 @@ After creating a Code Interpreter, you can start a session to execute code.
    ```
 **Note**  
 You can use the managed resource ID `aws.codeinterpreter.v1` or a resource ID you get by creating a code interpreter with `CreateCodeInterpreter`.
+
+------

@@ -11,12 +11,18 @@ The most direct method is to include strategies when you create a new AgentCore 
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
    agentcore add memory --name ShoppingMemory --strategies USER_PREFERENCE
    agentcore deploy
    ```
+
+------
+#### [ Interactive ]
 
 1. Run `agentcore add memory` to open the Memory wizard.
 
@@ -29,6 +35,8 @@ The most direct method is to include strategies when you create a new AgentCore 
 1. Review the configuration and press Enter to add the memory.
 
 1. Press Ctrl\+C to exit the TUI, then run `agentcore deploy` to provision the memory in AWS.
+
+------
 
 ## Adding long-term strategies to an existing AgentCore Memory
 <a name="long-term-adding-strategies-to-existing-memory"></a>

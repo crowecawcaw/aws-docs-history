@@ -236,6 +236,9 @@ Start the A/B test with `agentcore eval ab-test target-based run`. Each variant 
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 ```bash
 agentcore eval ab-test target-based run \
   --name customerSupportTargetTest \
@@ -246,6 +249,9 @@ agentcore eval ab-test target-based run \
   --gateway-filter '{"targetPaths":["/customer-support-control/*"]}'
 ```
 The test starts running by default. Pass `--enable-on-create false` to create it paused. The `--gateway` value is the deployed Gateway ID from Step 5, and each `online-eval` value is an ID returned in Step 4. The command returns the `abTestId` that the lifecycle commands below require. Only one test can be running per Gateway at a time.
+
+------
+#### [  AWS SDK (boto3) ]
 
 ```python
 import boto3
@@ -351,6 +357,8 @@ print(f"Status: {response['status']}")
 print(f"Execution status: {response['executionStatus']}")
 ```
 
+------
+
 ## Step 7: Send traffic through the AgentCore Gateway
 <a name="target-based-send-traffic"></a>
 
@@ -407,6 +415,9 @@ bash loadgen.sh
 Poll the A/B test to monitor results as sample sizes grow. Polling does not affect statistical validity.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 Get current results (replace `<ab-test-id>` with the ID returned in Step 6):  
 
 ```bash
@@ -417,6 +428,9 @@ Get results as JSON:
 ```bash
 agentcore eval ab-test get --id <ab-test-id> --json
 ```
+
+------
+#### [  AWS SDK (boto3) ]
 Poll until results reach statistical significance:  
 
 ```python
@@ -465,6 +479,8 @@ while True:
 
     time.sleep(300)  # Poll every 5 minutes
 ```
+
+------
 
 **Note**  
 The time it takes for results to appear depends primarily on the session timeout configured in your online evaluation configs. A session is considered complete once no new requests arrive within the timeout window. After a session ends, results typically appear within 15 minutes. Results accumulate as more sessions complete — statistical significance improves with sample size.

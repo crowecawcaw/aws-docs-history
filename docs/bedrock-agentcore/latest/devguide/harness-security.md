@@ -121,12 +121,18 @@ By default, harness sessions run on the public network. To access private resour
 
 **Example**  
 
+------
+#### [  AWS CLI/boto3 ]
+
 ```bash
 aws bedrock-agentcore-control create-harness \
   --harness-name "VpcHarness" \
   --execution-role-arn "arn:aws:iam::123456789012:role/MyHarnessRole" \
   --environment '{"agentCoreRuntimeEnvironment": {"networkConfiguration": {"networkMode": "VPC", "networkModeConfig": {"securityGroups": ["sg-0abc1234def56789a"], "subnets": ["subnet-0abc1234def56789a"]}}}}'
 ```
+
+------
+#### [ AgentCore CLI ]
 
 ```bash
 agentcore add harness \
@@ -136,6 +142,8 @@ agentcore add harness \
 
 agentcore deploy
 ```
+
+------
 
 **Important**  
 In VPC mode, the harness pulls its managed application container from a private Amazon ECR repository in the harness Region at the start of each session. Your VPC does not need a NAT gateway or internet access for this pull. Instead, create interface VPC endpoints for `com.amazonaws.<region>.ecr.dkr` and `com.amazonaws.<region>.ecr.api`, and a gateway VPC endpoint for `com.amazonaws.<region>.s3`, so the image and its layers resolve inside your VPC. If your agent calls Amazon Bedrock for inference, also create an interface endpoint for `com.amazonaws.<region>.bedrock-runtime`. Without the required endpoints, sessions fail to start due to image pull timeouts. The execution role must allow pulling from the private repository. See the [execution role policy](#harness-execution-role-policy).
@@ -148,6 +156,9 @@ For additional network configuration guidance, see [Configure AgentCore Runtime 
 Require callers to present a valid JWT issued by a configured identity provider before they can invoke the harness. [AgentCore Identity](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html) threads the end-user identity through the agent, so downstream tools can call APIs with scoped user credentials instead of a shared service account.
 
 **Example**  
+
+------
+#### [  AWS CLI/boto3 ]
 
 ```bash
 aws bedrock-agentcore-control create-harness \
@@ -164,6 +175,9 @@ curl -X POST "https://bedrock-agentcore.us-west-2.amazonaws.com/harnesses/invoke
   -H "X-Amzn-Bedrock-AgentCore-Runtime-Session-Id: $(uuidgen)" \
   -d '{"messages": [{"role": "user", "content": [{"text": "Hi"}]}]}'
 ```
+
+------
+#### [ AgentCore CLI ]
 
 ```bash
 agentcore add harness \
@@ -199,6 +213,8 @@ agentcore deploy
 ```
 Configure exactly one of `managedVpcResource` or `selfManagedLatticeResource`. A managed VPC resource requires `vpcIdentifier`, `subnetIds`, and `endpointIpAddressType` (`IPV4` or `IPV6`).
 See [inbound JWT authorizer](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/inbound-jwt-authorizer.html) for the full OAuth setup flow.
+
+------
 
 Learn more: [AgentCore Identity](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html) · [inbound JWT authorizer](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/inbound-jwt-authorizer.html) · [outbound credentials](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity-outbound-credential-provider.html) 
 

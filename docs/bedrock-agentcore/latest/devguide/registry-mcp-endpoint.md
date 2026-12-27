@@ -15,13 +15,21 @@ The MCP endpoint returns record metadata as publishers provide it. Before your a
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```
 https://agent-registry.<region>.api.aws/registry/<registryId>/mcp
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```
 https://bedrock-agentcore.<region>.amazonaws.com/registry/<registryId>/mcp
 ```
+
+------
 
 In the `agent-registry` namespace, the MCP endpoint exposes all three discovery data-plane APIs as MCP tools:
 +  `search_discoverable_registry_records_paginated` — Search for approved records with a choice of search type, and page through the results.
@@ -32,6 +40,9 @@ In the `agent-registry` namespace, the MCP endpoint exposes all three discovery 
 In the `bedrock-agentcore` namespace, only the `search_registry_records` tool is exposed. The following tables show the tool definitions:
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```
 Tool name: search_discoverable_registry_records_paginated
@@ -109,6 +120,9 @@ The response returns HTTP 200 even on partial failure. Records that could not be
 with an errorCode (RESOURCE_NOT_FOUND, ACCESS_DENIED, or INTERNAL_ERROR) rather than causing the whole call to fail.
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```
 Tool name: search_registry_records
 
@@ -122,6 +136,8 @@ Parameters:
   $in) and logical operators ($and, $or) on filterable fields (name, descriptorType, version). Example:
   {"descriptorType": {"$eq": "MCP"}}
 ```
+
+------
 
 For a SKILL record whose approved revision has a skill package, each record in the `registryRecords` list of the `batch_get_discoverable_registry_record` result also contains `artifact`, with `downloadUrl` (a presigned URL that is valid for up to 5 minutes) and `sha256` (the package checksum to verify the download against). The `search_discoverable_registry_records_paginated`, `search_discoverable_registry_records`, and `list_discoverable_registry_records` tools don’t return `artifact`. For more information, see [Download a skill package](registry-skill-package-download.md).
 
@@ -198,17 +214,28 @@ The client can discover the metadata from `WWW-Authenticate` header as well:
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```
 www-authenticate: Bearer resource_metadata="https://agent-registry.<region>.api.aws/.well-known/oauth-protected-resource/registry/<registryId>/mcp"
 ```
+
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
 
 ```
 www-authenticate: Bearer resource_metadata="https://bedrock-agentcore.<region>.amazonaws.com/.well-known/oauth-protected-resource/registry/<registryId>/mcp"
 ```
 
+------
+
 Once you obtained the access token, you can validate it:
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```bash
 curl -s -X POST "https://agent-registry.<region>.api.aws/registry/<registryId>/mcp" \
@@ -217,12 +244,17 @@ curl -s -X POST "https://agent-registry.<region>.api.aws/registry/<registryId>/m
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_discoverable_registry_records","arguments":{"searchQuery":"weather"}}}'
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 curl -s -X POST "https://bedrock-agentcore.<region>.amazonaws.com/registry/<registryId>/mcp" \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -H "Content-Type: application/json" \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_registry_records","arguments":{"searchQuery":"weather"}}}'
 ```
+
+------
 
 Depending on your authorization server and organization’s security requirements, you may choose one of the following approaches to configure your MCP client:
 
@@ -242,6 +274,9 @@ In most IDEs, you can configure authorization header bearer token in an mcp conf
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```json
 {
   "mcpServers": {
@@ -255,6 +290,9 @@ In most IDEs, you can configure authorization header bearer token in an mcp conf
   }
 }
 ```
+
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
 
 ```json
 {
@@ -270,6 +308,8 @@ In most IDEs, you can configure authorization header bearer token in an mcp conf
 }
 ```
 
+------
+
 #### Pre-registered client
 <a name="registry-mcp-connect-oauth-preregistered"></a>
 
@@ -278,6 +318,9 @@ You can create a new client based on authorization code grant in your authorizat
 Once you have the client ID, make sure you allowlist it in registry:
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```bash
 aws agent-registry-control update-registry \
@@ -294,6 +337,9 @@ aws agent-registry-control update-registry \
   }'
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 aws bedrock-agentcore-control update-registry \
   --registry-id <registryId> \
@@ -307,9 +353,14 @@ aws bedrock-agentcore-control update-registry \
   }'
 ```
 
+------
+
 Then you can configure your MCP client if it supports specifying clientId. An example in Claude code:
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```json
 {
@@ -326,6 +377,9 @@ Then you can configure your MCP client if it supports specifying clientId. An ex
 }
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```json
 {
   "mcpServers": {
@@ -341,6 +395,8 @@ Then you can configure your MCP client if it supports specifying clientId. An ex
 }
 ```
 
+------
+
 **Note**  
 Some authorization servers like Auth0 and Cognito don’t let you configure a range of ports as allowed redirect URIs, so you need to explicitly set one in the preregistered client’s allowed redirect/callback URL, as well as in the mcp.json.
 
@@ -350,6 +406,9 @@ Some authorization servers like Auth0 and Cognito don’t let you configure a ra
 Most MCP client applications support dynamic client registration. In this case, you should NOT specify `allowedClients` value in registry. Instead, you can choose to set `allowedAudience`. The value can be the same as your MCP registry. You should configure your authorization server to issue JWT with `aud` field with the same value as in `allowedAudience`.
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```bash
 aws agent-registry-control update-registry \
@@ -366,6 +425,9 @@ aws agent-registry-control update-registry \
   }'
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 aws bedrock-agentcore-control update-registry \
   --registry-id <registryId> \
@@ -379,9 +441,14 @@ aws bedrock-agentcore-control update-registry \
   }'
 ```
 
+------
+
 Then you can configure your MCP client simply using an url:
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```json
 {
@@ -394,6 +461,9 @@ Then you can configure your MCP client simply using an url:
 }
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```json
 {
   "mcpServers": {
@@ -404,6 +474,8 @@ Then you can configure your MCP client simply using an url:
   }
 }
 ```
+
+------
 
 Common errors when you setup dynamic client registration:
 + You must ensure the authorization server supports dynamic client registration.
@@ -420,6 +492,9 @@ For MCP initialization and tool listing:
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```json
 {
     "Effect": "Allow",
@@ -427,6 +502,9 @@ For MCP initialization and tool listing:
     "Resource": "arn:aws:agent-registry:*:<account>:registry/*"
 }
 ```
+
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
 
 ```json
 {
@@ -436,9 +514,14 @@ For MCP initialization and tool listing:
 }
 ```
 
+------
+
 For searching via MCP tool invocation, with either `search_discoverable_registry_records_paginated` or `search_discoverable_registry_records`, you also need:
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```json
 {
@@ -452,6 +535,9 @@ For searching via MCP tool invocation, with either `search_discoverable_registry
 }
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```json
 {
     "Effect": "Allow",
@@ -464,9 +550,14 @@ For searching via MCP tool invocation, with either `search_discoverable_registry
 }
 ```
 
+------
+
 You can verify permission with command:
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```bash
 curl -s -X POST "https://agent-registry.<region>.api.aws/registry/<registryId>/mcp" \
@@ -477,6 +568,9 @@ curl -s -X POST "https://agent-registry.<region>.api.aws/registry/<registryId>/m
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_discoverable_registry_records","arguments":{"searchQuery":"weather"}}}'
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 curl -s -X POST "https://bedrock-agentcore.<region>.amazonaws.com/registry/<registryId>/mcp" \
   -H "Content-Type: application/json" \
@@ -486,12 +580,17 @@ curl -s -X POST "https://bedrock-agentcore.<region>.amazonaws.com/registry/<regi
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_registry_records","arguments":{"searchQuery":"weather"}}}'
 ```
 
+------
+
 ### IAM-based MCP client setup
 <a name="registry-mcp-connect-iam-setup"></a>
 
 You can use [mcp-proxy-for-aws](https://github.com/aws/mcp-proxy-for-aws) on the GitHub website to connect to an IAM-based registry. For example, in Kiro mcp.json:
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```json
 {
@@ -515,6 +614,9 @@ You can use [mcp-proxy-for-aws](https://github.com/aws/mcp-proxy-for-aws) on the
 }
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```json
 {
   "mcpServers": {
@@ -536,6 +638,8 @@ You can use [mcp-proxy-for-aws](https://github.com/aws/mcp-proxy-for-aws) on the
   }
 }
 ```
+
+------
 
 ## Develop your own MCP client
 <a name="registry-mcp-develop-client"></a>

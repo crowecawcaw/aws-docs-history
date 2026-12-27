@@ -6,12 +6,15 @@ The `DeleteOnlineEvaluationConfig` API permanently removes an online evaluation 
 
 An online evaluation can only be deleted when the configuration is in `ACTIVE`, `UPDATE_FAILED`, `CREATE_FAILED`, or `ERROR` status. Configurations currently being created, updated, or deleted must complete their operations before another deletion is allowed.
 
-## Code samples for AgentCore CLI, AgentCore SDK, and AWS SDK
+## Code samples for the AgentCore CLI, AWS SDK, and AWS CLI
 <a name="delete-online-evaluations-code-samples"></a>
 
 The following code samples demonstrate how to delete online evaluation configurations using different development approaches. Choose the method that best fits your development environment and preferences.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 
 1. 
 
@@ -30,21 +33,8 @@ The following code samples demonstrate how to delete online evaluation configura
    agentcore eval online-eval delete --id <ONLINE_EVAL_ID>
    ```
 
-1. 
-
-   ```python
-   from bedrock_agentcore_starter_toolkit import Evaluation
-   
-   # Initialize the evaluation client
-   eval_client = Evaluation()
-   config_id = "config-abc123"
-   print(f"\nUsing config_id: {config_id}")
-   
-   eval_client.delete_online_config(
-        config_id=config_id,
-        delete_execution_role=True  # Also delete the IAM role
-   )
-   ```
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -58,12 +48,17 @@ The following code samples demonstrate how to delete online evaluation configura
    )
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
    aws bedrock-agentcore-control delete-online-evaluation-config \
        --online-evaluation-config-id your_config_id
    ```
+
+------
 
 ## Console
 <a name="delete-online-evaluations-console"></a>

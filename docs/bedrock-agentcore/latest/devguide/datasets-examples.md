@@ -17,6 +17,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. Download the DRAFT, append scenarios to the downloaded JSONL file, then reconcile it with the DRAFT:
 
    ```bash
@@ -32,6 +35,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
    ```
 
    Running this command adds lines that have no `exampleId` and writes their assigned `exampleId` values back to the file. Unchanged lines that keep their `exampleId` are not uploaded again.
+
+------
+#### [ AgentCore SDK ]
 
 1. 
 
@@ -64,6 +70,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
    print(f"Example count: {ds['exampleCount']}")
    ```
 
+------
+#### [  AWS SDK ]
+
 1. 
 
    ```python
@@ -88,6 +97,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
        time.sleep(2)
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -95,6 +107,8 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
        --dataset-id my-dataset-id \
        --source '{"inlineExamples": {"examples": [{"scenario_id": "TC-02", "turns": [{"input": "What is 15 + 27?", "expected_response": "15 + 27 = 42"}]}]}}'
    ```
+
+------
 
 ## UpdateDatasetExamples
 <a name="datasets-update-examples"></a>
@@ -104,6 +118,9 @@ Each entry must include `exampleId` plus the updated content fields. The dataset
 The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show how to update dataset examples:
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 
 1. Modify existing scenarios in a JSONL file downloaded from the DRAFT, then reconcile it with the DRAFT:
 
@@ -115,6 +132,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
    ```
 
    Running the command diffs your local file against the service and updates changed examples. Each line must retain its `exampleId` for the service to recognize it as an update rather than a new example.
+
+------
+#### [ AgentCore SDK ]
 
 1. 
 
@@ -134,6 +154,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
        ],
    )
    ```
+
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -162,6 +185,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
        time.sleep(2)
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -169,6 +195,8 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
        --dataset-id my-dataset-id \
        --cli-input-json file://update-examples.json
    ```
+
+------
 
 ## DeleteDatasetExamples
 <a name="datasets-delete-examples"></a>
@@ -178,6 +206,9 @@ The dataset must be in `ACTIVE`, `UPDATE_FAILED`, or `CREATE_FAILED` status.
 The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show how to delete dataset examples:
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 
 1. Remove the corresponding lines from a JSONL file downloaded from the DRAFT, then reconcile it with the DRAFT:
 
@@ -189,6 +220,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
    ```
 
    Running the command deletes each DRAFT example whose `exampleId` is not in the file.
+
+------
+#### [ AgentCore SDK ]
 
 1. 
 
@@ -202,6 +236,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
        exampleIds=["example-id-1", "example-id-2"],
    )
    ```
+
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -224,6 +261,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
        time.sleep(2)
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -231,6 +271,8 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
        --dataset-id my-dataset-id \
        --example-ids '["example-id-1", "example-id-2"]'
    ```
+
+------
 
 ## ListDatasetExamples
 <a name="datasets-list-examples"></a>
@@ -251,6 +293,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
@@ -265,6 +310,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
      --version 1 \
      --file-path my_eval_dataset-v1.jsonl
    ```
+
+------
+#### [ AgentCore SDK ]
 
 1. 
 
@@ -287,6 +335,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
        filter={"exampleFields": [{"anyOf": ["INPUT", "ACTOR_PROFILE"]}]},
    )
    ```
+
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -318,6 +369,9 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
            break
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -335,6 +389,8 @@ The following AgentCore CLI, AgentCore SDK, AWS SDK, and AWS CLI examples show h
        --dataset-id my-dataset-id \
        --filter '{"exampleFields": [{"anyOf": ["TURNS"]}]}'
    ```
+
+------
 
 When you filter, a page might contain fewer than `maxResults` items, or none, and still return a `nextToken`. Keep paging until the response has no `nextToken`. Send the same `filter` on every page; if the `filter` changes between pages, the request fails with `ValidationException`.
 

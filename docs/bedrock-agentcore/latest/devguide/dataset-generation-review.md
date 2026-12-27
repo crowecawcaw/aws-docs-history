@@ -8,6 +8,9 @@ To change the generated examples before you publish, edit or delete them with th
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
@@ -23,6 +26,9 @@ To change the generated examples before you publish, edit or delete them with th
    The AgentCore CLI doesn’t filter by generation, so `agentcore eval dataset get --file-path` downloads every example in the Draft. To find the generated examples in the file, look for the generation ID in `metadata.generation_id`.
 **Important**  
  `agentcore eval dataset update` replaces the Draft with the contents of your file. If you edit a file that you downloaded before the generation ran, `update` deletes the generated examples. After the generation completes, download the Draft again and edit that file.
+
+------
+#### [  AWS SDK ]
 
 1. 
 
@@ -52,6 +58,9 @@ To change the generated examples before you publish, edit or delete them with th
    client.create_dataset_version(datasetId='my-dataset-id')
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -62,3 +71,5 @@ To change the generated examples before you publish, edit or delete them with th
    aws bedrock-agentcore-control create-dataset-version \
        --dataset-id my-dataset-id
    ```
+
+------

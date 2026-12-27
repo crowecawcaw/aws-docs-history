@@ -87,6 +87,9 @@ TRACE_ID_2   = "<trace-id-2>"   # Turn 2: "What's the weather?"
 
 **Example**  
 
+------
+#### [ AgentCore SDK ]
+
 1. 
 
    ```python
@@ -125,6 +128,9 @@ TRACE_ID_2   = "<trace-id-2>"   # Turn 2: "What's the weather?"
    )
    ```
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
@@ -146,39 +152,8 @@ TRACE_ID_2   = "<trace-id-2>"   # Turn 2: "What's the weather?"
 
    The command prints JSON, so you can redirect it to a file, for example `> results.json`.
 
-1. 
-
-   ```python
-   from bedrock_agentcore_starter_toolkit import Evaluation, ReferenceInputs
-   
-   eval_client = Evaluation(region=REGION)
-   
-   # String form — matched against the last trace
-   results = eval_client.run(
-       agent_id=AGENT_ID,
-       session_id=SESSION_ID,
-       evaluators=["Builtin.Correctness"],
-       reference_inputs=ReferenceInputs(
-           expected_response="The weather is sunny",
-       ),
-   )
-   
-   for r in results.get_successful_results():
-       print(f"Score: {r.value:.2f}, Label: {r.label}")
-   ```
-
-   To target a specific trace, pass a tuple of `(trace_id, expected_response)` :
-
-   ```python
-   results = eval_client.run(
-       agent_id=AGENT_ID,
-       session_id=SESSION_ID,
-       evaluators=["Builtin.Correctness"],
-       reference_inputs=ReferenceInputs(
-           expected_response=(TRACE_ID_1, "15 + 27 = 42"),
-       ),
-   )
-   ```
+------
+#### [  AWS SDK (boto3) ]
 
 1. 
 
@@ -216,6 +191,8 @@ TRACE_ID_2   = "<trace-id-2>"   # Turn 2: "What's the weather?"
        print(f"Score: {result['value']}, Label: {result['label']}")
    ```
 
+------
+
 ## GoalSuccessRate with assertions
 <a name="gt-goal-success-rate"></a>
 
@@ -225,6 +202,9 @@ TRACE_ID_2   = "<trace-id-2>"   # Turn 2: "What's the weather?"
 The examples below use assertions that validate tool usage, but assertions are free-form natural language — you can use them to assert on any aspect of agent behavior, such as response tone, factual accuracy, safety compliance, or business logic.
 
 **Example**  
+
+------
+#### [ AgentCore SDK ]
 
 1. 
 
@@ -251,6 +231,9 @@ The examples below use assertions that validate tool usage, but assertions are f
        print(f"Explanation: {r['explanation'][:200]}")
    ```
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
@@ -270,29 +253,8 @@ The examples below use assertions that validate tool usage, but assertions are f
      ]'
    ```
 
-1. 
-
-   ```python
-   from bedrock_agentcore_starter_toolkit import Evaluation, ReferenceInputs
-   
-   eval_client = Evaluation(region=REGION)
-   
-   results = eval_client.run(
-       agent_id=AGENT_ID,
-       session_id=SESSION_ID,
-       evaluators=["Builtin.GoalSuccessRate"],
-       reference_inputs=ReferenceInputs(
-           assertions=[
-               "Agent used the calculator tool to compute the result",
-               "Agent returned the correct numerical answer of 42",
-               "Agent used the weather tool when asked about weather",
-           ],
-       ),
-   )
-   
-   for r in results.get_successful_results():
-       print(f"Score: {r.value:.2f}, Label: {r.label}")
-   ```
+------
+#### [  AWS SDK (boto3) ]
 
 1. 
 
@@ -324,6 +286,8 @@ The examples below use assertions that validate tool usage, but assertions are f
        print(f"Score: {result['value']}, Label: {result['label']}")
    ```
 
+------
+
 ## Trajectory matching with expected trajectory
 <a name="gt-trajectory-matching"></a>
 
@@ -337,6 +301,9 @@ The trajectory evaluators compare the agent’s actual tool call sequence agains
 |  `Builtin.TrajectoryAnyOrderMatch`  | All expected tools must be present, order doesn’t matter, extras allowed | Expected: `[calculator, weather]` , Actual: `[weather, calculator]` → Pass. | 
 
 **Example**  
+
+------
+#### [ AgentCore SDK ]
 
 1. 
 
@@ -363,6 +330,9 @@ The trajectory evaluators compare the agent’s actual tool call sequence agains
        print(f"  {r['explanation'][:150]}")
    ```
 
+------
+#### [ AgentCore CLI ]
+
 1. Pass the expected tool names in `expectedTrajectory.toolNames`:
 
    ```bash
@@ -378,29 +348,8 @@ The trajectory evaluators compare the agent’s actual tool call sequence agains
      ]'
    ```
 
-1. 
-
-   ```python
-   from bedrock_agentcore_starter_toolkit import Evaluation, ReferenceInputs
-   
-   eval_client = Evaluation(region=REGION)
-   
-   results = eval_client.run(
-       agent_id=AGENT_ID,
-       session_id=SESSION_ID,
-       evaluators=[
-           "Builtin.TrajectoryExactOrderMatch",
-           "Builtin.TrajectoryInOrderMatch",
-           "Builtin.TrajectoryAnyOrderMatch",
-       ],
-       reference_inputs=ReferenceInputs(
-           expected_trajectory=["calculator", "weather"],
-       ),
-   )
-   
-   for r in results.get_successful_results():
-       print(f"{r.evaluator_name}: {r.value:.2f} ({r.label})")
-   ```
+------
+#### [  AWS SDK (boto3) ]
 
 1. 
 
@@ -435,12 +384,17 @@ The trajectory evaluators compare the agent’s actual tool call sequence agains
            print(f"{result['evaluatorId']}: {result['value']} ({result['label']})")
    ```
 
+------
+
 ## Combining all ground truth fields in one request
 <a name="gt-combining-fields"></a>
 
 You can pass all ground truth fields together in a single evaluation call. The service routes each field to the appropriate evaluator and ignores fields that a given evaluator doesn’t use. This means you can construct your reference inputs once and reuse them across different evaluators without modifying the payload.
 
 **Example**  
+
+------
+#### [ AgentCore SDK ]
 
 1. 
 
@@ -476,6 +430,9 @@ You can pass all ground truth fields together in a single evaluation call. The s
            print(f"  Ignored fields: {ignored}")
    ```
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    ```bash
@@ -499,36 +456,8 @@ You can pass all ground truth fields together in a single evaluation call. The s
      ]' > results.json
    ```
 
-1. 
-
-   ```python
-   from bedrock_agentcore_starter_toolkit import Evaluation, ReferenceInputs
-   
-   eval_client = Evaluation(region=REGION)
-   
-   results = eval_client.run(
-       agent_id=AGENT_ID,
-       session_id=SESSION_ID,
-       evaluators=[
-           "Builtin.Correctness",
-           "Builtin.GoalSuccessRate",
-           "Builtin.TrajectoryExactOrderMatch",
-           "Builtin.TrajectoryInOrderMatch",
-           "Builtin.TrajectoryAnyOrderMatch",
-       ],
-       reference_inputs=ReferenceInputs(
-           expected_response="The weather is sunny",
-           assertions=[
-               "Agent used the calculator tool for math",
-               "Agent used the weather tool when asked about weather",
-           ],
-           expected_trajectory=["calculator", "weather"],
-       ),
-   )
-   
-   for r in results.get_successful_results():
-       print(f"{r.evaluator_name}: {r.value:.2f} ({r.label})")
-   ```
+------
+#### [  AWS SDK (boto3) ]
 
 1. 
 
@@ -574,6 +503,8 @@ You can pass all ground truth fields together in a single evaluation call. The s
            if ignored:
                print(f"  Ignored fields: {ignored}")
    ```
+
+------
 
 ## Understanding ignored reference input fields
 <a name="gt-ignored-fields"></a>

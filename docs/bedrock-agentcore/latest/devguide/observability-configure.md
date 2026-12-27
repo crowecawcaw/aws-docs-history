@@ -38,6 +38,9 @@ Use one of the following procedures to enable Transaction Search.
 
 **Example**  
 
+------
+#### [ CloudWatch console ]
+
 1. ====== To enable CloudWatch Transaction Search in the CloudWatch console
 
 1. Open the [CloudWatch](https://console.aws.amazon.com/cloudwatch) console.
@@ -49,6 +52,9 @@ Use one of the following procedures to enable Transaction Search.
 1. Select the checkbox to ingest spans as structured logs.
 
 1. Choose **Save**.
+
+------
+#### [ API ]
 
 1. ====== To enable CloudWatch Transaction Search using an API
 
@@ -105,6 +111,8 @@ Use one of the following procedures to enable Transaction Search.
    ```
    aws xray update-indexing-rule --name "Default" --rule '{"Probabilistic": {"DesiredSamplingPercentage": number}}'
    ```
+
+------
 
 ### Span destination for agents hosted in Amazon Bedrock AgentCore runtime
 <a name="observability-configure-unified-traces"></a>
@@ -338,6 +346,9 @@ To configure log destinations for memory or gateway logs in the AgentCore consol
 
 **Example**  
 
+------
+#### [ Memory ]
+
 1. ====== To configure log delivery for memory resources (console)
 
 1. Open the [Memory](https://console.aws.amazon.com/bedrock-agentcore/memory) page in the AgentCore console.
@@ -358,6 +369,9 @@ To configure log destinations for memory or gateway logs in the AgentCore consol
 
 1. Choose **Add**.
 
+------
+#### [ Gateway ]
+
 1. ====== To configure log delivery for gateway resources (console)
 
 1. Open the [Gateways](https://console.aws.amazon.com/bedrock-agentcore/toolsAndGateways) page in the AgentCore console.
@@ -376,6 +390,9 @@ To configure log destinations for memory or gateway logs in the AgentCore consol
 
 1. Choose **Add**.
 
+------
+#### [ Runtime ]
+
 1. ====== To configure log delivery for agent runtime resources (console)
 
 1. Open the [Agent Runtime](https://console.aws.amazon.com/bedrock-agentcore/agents) page in the AgentCore console.
@@ -391,6 +408,9 @@ To configure log destinations for memory or gateway logs in the AgentCore consol
    + If using Amazon Data Firehose as the logging destination, specify a destination delivery stream.
 
 1. Verify that the log delivery status is set to **Delivery active**.
+
+------
+#### [ Built-in tools ]
 
 1. ====== To configure log delivery for built-in tools resources (console)
 
@@ -408,6 +428,9 @@ To configure log destinations for memory or gateway logs in the AgentCore consol
 
 1. Verify that the log delivery status is set to **Delivery active**.
 
+------
+#### [ Identity ]
+
 1. WorkloadIdentity log delivery enablement is handled at the associated resource level, including agent runtime or agent gateway resources.
 
     **To configure WorkloadIdentity log delivery for associated resources (console)** 
@@ -424,12 +447,17 @@ To configure log destinations for memory or gateway logs in the AgentCore consol
 
 1. Verify that the log delivery status is set to **Delivery active**.
 
+------
+
 ### Configure tracing delivery to CloudWatch using the console
 <a name="observability-configure-tracing"></a>
 
 This section describes how to enable trace delivery to CloudWatch to track the flow of interactions through your application allowing you to visualize requests, identify performance bottlenecks, troubleshoot errors, and optimize performance.
 
 **Example**  
+
+------
+#### [ Memory ]
 
 1. ====== To configure tracing for memory resources (console)
 
@@ -438,6 +466,9 @@ This section describes how to enable trace delivery to CloudWatch to track the f
 1. In the **Memory** pane, select the memory resource for which you want to enable tracing.
 
 1. In the **Tracing** pane, choose **Edit** , toggle the widget to **Enable** , and then choose **Save**.
+
+------
+#### [ Runtime ]
 
 1. ====== To configure tracing for runtime resources (console)
 
@@ -459,6 +490,9 @@ This section describes how to enable trace delivery to CloudWatch to track the f
 
    WorkloadIdentity tracing will be enabled for the selected agent and spans will be available in the `aws/spans` log group.
 
+------
+#### [ Built-in tools ]
+
 1. ====== To configure tracing for built-in tools (console)
 
 1. Open the [Built-in tools](https://console.aws.amazon.com/bedrock-agentcore/builtInTools) page in the AgentCore console.
@@ -468,6 +502,9 @@ This section describes how to enable trace delivery to CloudWatch to track the f
 1. In the **Tracing** pane, choose **Edit** , toggle the widget to **Enable** , and then choose **Save**.
 
    Tracing will be enabled for the selected code interpreter or browser tool and spans will be available in the `aws/spans` log group.
+
+------
+#### [ Gateway ]
 
 1. ====== To configure tracing for gateway resources (console)
 
@@ -491,6 +528,9 @@ This section describes how to enable trace delivery to CloudWatch to track the f
 **Note**  
 You must have [CloudWatch Transaction Search](#observability-configure-builtin-cw) enabled before you can enable tracing.
 
+------
+#### [ Identity ]
+
 1. ====== To configure tracing for identity resources (console)
 
 1. Open the [Identity](https://console.aws.amazon.com/bedrock-agentcore/identity) page in the AgentCore console.
@@ -498,6 +538,8 @@ You must have [CloudWatch Transaction Search](#observability-configure-builtin-c
 1. In the **Identity** pane, select the OAuth client or the API key for which you want to enable tracing.
 
 1. In the **Tracing** pane, choose **Edit** , toggle the widget to **Enable** , and then choose **Save**.
+
+------
 
 ### Configure CloudWatch resources using an AWS SDK
 <a name="observability-configure-cloudwatch-sdk"></a>

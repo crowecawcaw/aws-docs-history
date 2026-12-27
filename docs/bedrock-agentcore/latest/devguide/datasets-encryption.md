@@ -134,6 +134,9 @@ Specify the `kmsKeyArn` parameter when calling `CreateDataset`:
 
 **Example**  
 
+------
+#### [ AgentCore CLI ]
+
 1. 
 
    The following AgentCore CLI command creates an encrypted dataset by passing `--kms-key-arn` with the JSONL source. Replace the KMS key ARN with your own key ARN.
@@ -144,6 +147,9 @@ Specify the `kmsKeyArn` parameter when calling `CreateDataset`:
      --source file://encrypted_dataset.jsonl \
      --kms-key-arn "arn:aws:kms:us-east-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"
    ```
+
+------
+#### [ AgentCore SDK ]
 
 1. 
 
@@ -165,6 +171,9 @@ Specify the `kmsKeyArn` parameter when calling `CreateDataset`:
    )
    ```
 
+------
+#### [  AWS SDK ]
+
 1. 
 
    ```python
@@ -185,6 +194,9 @@ Specify the `kmsKeyArn` parameter when calling `CreateDataset`:
    )
    ```
 
+------
+#### [  AWS CLI ]
+
 1. 
 
    ```bash
@@ -193,6 +205,8 @@ Specify the `kmsKeyArn` parameter when calling `CreateDataset`:
        --kms-key-arn "arn:aws:kms:us-east-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab" \
        --source '{"inlineExamples": {"examples": [{"scenario_id": "TC-01", "turns": [{"input": "Hello"}]}]}}'
    ```
+
+------
 
 ## Monitoring KMS usage for datasets
 <a name="datasets-encryption-monitoring"></a>

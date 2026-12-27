@@ -337,6 +337,9 @@ The wildcard principal ( "Principal": "\*" ) is **required** for OAuth authentic
 Select one of the following methods:
 
 **Example**  
+
+------
+#### [  AWS CLI ]
  **Create or update a resource policy**   
 Use the `put-resource-policy` command:  
 
@@ -359,6 +362,9 @@ Use the `delete-resource-policy` command:
 aws bedrock-agentcore-control delete-resource-policy \
     --resource-arn arn:aws:bedrock-agentcore:us-west-2:111122223333:runtime/AGENTID
 ```
+
+------
+#### [ Python (Boto3) ]
 
 1. The following examples show how to manage resource policies using the AWS Python SDK (Boto3):
 
@@ -401,6 +407,8 @@ aws bedrock-agentcore-control delete-resource-policy \
        resourceArn='arn:aws:bedrock-agentcore:us-west-2:111122223333:runtime/AGENTID'
    )
    ```
+
+------
 
 ## Security best practices
 <a name="resource-based-policies-best-practices"></a>

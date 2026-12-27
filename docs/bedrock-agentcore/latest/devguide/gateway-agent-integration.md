@@ -8,6 +8,9 @@ To learn how to create an agent, connect it to a gateway, and invoke it to answe
 
 **Example**  
 
+------
+#### [ Strands ]
+
 1. 
 
    ```python
@@ -58,6 +61,9 @@ To learn how to create an agent, connect it to a gateway, and invoke it to answe
        print(_response)
    ```
 
+------
+#### [ LangGraph ]
+
 1. 
 
    ```python
@@ -82,6 +88,9 @@ To learn how to create an agent, connect it to a gateway, and invoke it to answe
            agent = create_react_agent(model, tools)
            math_response = await agent.ainvoke({"messages": "what's (3 + 5) x 12?"})
    ```
+
+------
+#### [ Claude Code ]
 
 1. 
 
@@ -114,3 +123,5 @@ To learn how to create an agent, connect it to a gateway, and invoke it to answe
        exit 1
    fi
    ```
+
+------

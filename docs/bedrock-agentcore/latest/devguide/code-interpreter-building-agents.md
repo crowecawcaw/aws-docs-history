@@ -6,6 +6,9 @@ You can build agents that use the Code Interpreter tool to execute code and anal
 
 **Example**  
 
+------
+#### [ Strands ]
+
 1. You can build an agent that uses the Code Interpreter tool using the Strands framework:
 
     **Install dependencies** 
@@ -104,6 +107,9 @@ You can build agents that use the Code Interpreter tool to execute code and anal
    
    asyncio.run(main())
    ```
+
+------
+#### [ LangChain ]
 
 1. You can build an agent that uses the Code Interpreter tool using the LangChain framework:
 
@@ -215,3 +221,5 @@ You can build agents that use the Code Interpreter tool to execute code and anal
    #print the result
    print(resp['output'][0]['text'])
    ```
+
+------

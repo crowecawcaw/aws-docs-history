@@ -145,6 +145,9 @@ The policy contains the following statements:
 
 **Example**  
 
+------
+#### [ Console ]
+
 1. ====== To encrypt your gateway with a customer-managed KMS key
 
 1. Follow the **Console** steps at [Create an Amazon Bedrock AgentCore gateway](gateway-create.md) and expand the **KMS key - optional** section.
@@ -156,6 +159,9 @@ The policy contains the following statements:
 If you don’t see your KMS key, go over the [Prerequisites for encrypting your AgentCore gateway](#gateway-encryption-prereqs) and check that the permissions are properly configured.
 
 1. Continue through the remaining console steps.
+
+------
+#### [ CLI ]
 
 1. To encrypt your gateway using the AWS CLI, include the `kms-key-arn` when sending either of the following requests through an [AgentCore control plane](https://docs.aws.amazon.com/cli/latest/reference/bedrock-agentcore-control/) client.:
    +  [create-gateway](https://docs.aws.amazon.com/cli/latest/reference/bedrock-agentcore-control/create-gateway.html) 
@@ -177,6 +183,9 @@ If you don’t see your KMS key, go over the [Prerequisites for encrypting your 
          }
        }'
      ```
+
+------
+#### [ Python (Boto3) ]
 
 1. To encrypt your gateway using the AWS Python SDK (Boto3), include the `kms-key-arn` when sending either of the following requests through an [AgentCore control plane](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/bedrock-agentcore-control.html) client.:
    +  [create\_gateway](https://boto3.amazonaws.com/v1/documentation/api/latest/reference/services/bedrock-agentcore-control/client/create_gateway.html) 
@@ -204,3 +213,5 @@ If you don’t see your KMS key, go over the [Prerequisites for encrypting your 
        }
      )
      ```
+
+------

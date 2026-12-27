@@ -69,6 +69,9 @@ Hook headers are reserved. AgentCore Runtime drops them from session endpoint re
 Specify `hooksConfiguration` when you create or update an agent runtime. The following example creates a V2 runtime with a build warmup hook that calls `POST /warmup` on port `8080`. For what the hook does, see [Warmup hook](#runtime-lifecycle-hooks-warmup). Replace the Region, container image URI, and execution role ARN with your values.
 
 **Example**  
+
+------
+#### [ AgentCore CLI ]
 In your AgentCore CLI project, run the following commands. Replace `myagent` with the name of your agent.  
 
 ```bash
@@ -78,6 +81,9 @@ agentcore add runtime --name myagent --language python --platform-version V2 \
 agentcore deploy
 ```
 Without a `port`, AgentCore Runtime calls the hook on your agent’s serving port.
+
+------
+#### [  AWS SDK ]
 
 ```python
 import boto3
@@ -114,6 +120,9 @@ except client.exceptions.ValidationException as e:
     print(f"Validation error: {e}")
 ```
 
+------
+#### [  AWS CLI ]
+
 ```bash
 aws bedrock-agentcore-control create-agent-runtime \
   --agent-runtime-name "my_agent_runtime" \
@@ -135,6 +144,8 @@ aws bedrock-agentcore-control create-agent-runtime \
     }
   }'
 ```
+
+------
 
  `UpdateAgentRuntime` replaces the whole hook configuration. Include `hooksConfiguration` in every update request for which you want to keep your hooks. To remove your hooks, call `UpdateAgentRuntime` without `hooksConfiguration`.
 
@@ -175,6 +186,9 @@ With the AgentCore SDK, register your warmup work as handlers on `BedrockAgentCo
 
 **Example**  
 
+------
+#### [ Python ]
+
 ```python
 from bedrock_agentcore import BedrockAgentCoreApp, HookConfig, WarmupType
 
@@ -207,6 +221,9 @@ if __name__ == "__main__":
     app.run()
 ```
 
+------
+#### [ TypeScript ]
+
 ```typescript
 import { readFile } from 'fs/promises'
 import { BedrockAgentCoreApp } from 'bedrock-agentcore/runtime'
@@ -236,6 +253,9 @@ const app = new BedrockAgentCoreApp({
 
 app.run()
 ```
+
+------
+#### [ Rust ]
 
 ```rust
 use std::io::Read;
@@ -291,6 +311,8 @@ async fn main() -> Result<(), bedrock_agentcore::Error> {
         .await
 }
 ```
+
+------
 
 The path that you give the SDK, and the port if you set one, must match `httpPost` in `hooksConfiguration`. If a handler fails, the warmup call fails, and so does the create or update.
 

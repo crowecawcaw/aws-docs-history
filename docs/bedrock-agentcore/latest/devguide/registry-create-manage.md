@@ -13,6 +13,9 @@
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 1. Open the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#).
 
 1. In the navigation pane, under **Discover**, choose **Registry**.
@@ -33,6 +36,9 @@
 
 1. Choose **Create registry**.
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 1. Open the [Amazon Bedrock AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#).
 
 1. In the navigation pane, under **Discover**, choose **Registry**.
@@ -50,6 +56,8 @@
 1. (Optional) Expand **KMS key** to configure encryption at rest with a customer managed key. By default, your registry is encrypted with an AWS owned key. To use your own key, select **Customize encryption settings (advanced)** and enter the ARN of your KMS key, or choose **Create an AWS KMS key** to create a new key. The KMS key cannot be changed after the registry is created. For more information, see [Data protection in AWS Agent Registry](registry-data-protection.md).
 
 1. Choose **Create registry**.
+
+------
 
 The registry status starts as **Creating** and transitions to **Ready** when provisioning completes.
 
@@ -91,12 +99,18 @@ Turning on auto-approval for public association removes human review of what you
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```bash
 aws agent-registry-control create-registry \
   --name "MyRegistry" \
   --description "Production registry" \
   --region us-east-1
 ```
+
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
 
 ```bash
 aws bedrock-agentcore-control create-registry \
@@ -105,9 +119,14 @@ aws bedrock-agentcore-control create-registry \
   --region us-east-1
 ```
 
+------
+
  **JWT-based registry:** 
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```bash
 aws agent-registry-control create-registry \
@@ -115,6 +134,9 @@ aws agent-registry-control create-registry \
   --discovery-configuration '{"authorizerType": "CUSTOM_JWT", "authorizerConfiguration": {"customJWTAuthorizer": {"discoveryUrl": "https://cognito-idp.us-east-1.amazonaws.com/<poolId>/.well-known/openid-configuration", "allowedClients": ["<appClientId>"]}}}' \
   --region us-east-1
 ```
+
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
 
 ```bash
 aws bedrock-agentcore-control create-registry \
@@ -124,10 +146,15 @@ aws bedrock-agentcore-control create-registry \
   --region us-east-1
 ```
 
+------
+
 #### Registry with a customer managed key
 <a name="_registry_with_a_customer_managed_key"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```bash
 aws agent-registry-control create-registry \
@@ -137,6 +164,9 @@ aws agent-registry-control create-registry \
   --region us-east-1
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 aws bedrock-agentcore-control create-registry \
   --name "MyEncryptedRegistry" \
@@ -144,6 +174,8 @@ aws bedrock-agentcore-control create-registry \
   --encryption-configuration '{"kmsKeyArn":"arn:aws:kms:us-east-1:111122223333:key/a1b2c3d4-5678-90ab-cdef-EXAMPLE22222"}' \
   --region us-east-1
 ```
+
+------
 
 **Note**  
 You can only set the `--encryption-configuration` parameter during registry creation. You cannot change the KMS key after the registry is created. If you omit this parameter, the registry uses an AWS owned key by default.
@@ -160,6 +192,9 @@ To create a registry with a record visibility configuration, add `--record-visib
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```python
 import boto3
 
@@ -171,6 +206,9 @@ response = client.create_registry(
 )
 print(response['registryArn'])
 ```
+
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
 
 ```python
 import boto3
@@ -184,9 +222,14 @@ response = client.create_registry(
 print(response['registryArn'])
 ```
 
+------
+
  **JWT-based registry:** 
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```python
 import boto3
@@ -208,6 +251,9 @@ response = client.create_registry(
 print(response['registryArn'])
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```python
 import boto3
 
@@ -226,10 +272,15 @@ response = client.create_registry(
 print(response['registryArn'])
 ```
 
+------
+
 #### Registry with a customer managed key
 <a name="_registry_with_a_customer_managed_key_2"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```python
 import boto3
@@ -246,6 +297,9 @@ response = client.create_registry(
 print(response['registryArn'])
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```python
 import boto3
 
@@ -261,6 +315,8 @@ response = client.create_registry(
 print(response['registryArn'])
 ```
 
+------
+
 #### Registry with a record visibility configuration
 <a name="_registry_with_a_record_visibility_configuration_2"></a>
 
@@ -273,6 +329,9 @@ To create a registry with a record visibility configuration, pass the configurat
 <a name="registry-list-console"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 1. Open the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#).
 
@@ -298,6 +357,9 @@ To create a registry with a record visibility configuration, pass the configurat
 
 1. Use the pagination controls to navigate through results.
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 1. Open the [Amazon Bedrock AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#).
 
 1. In the navigation pane, under **Discover**, choose **Registry**.
@@ -322,25 +384,38 @@ To create a registry with a record visibility configuration, pass the configurat
 
 1. Use the pagination controls to navigate through results.
 
+------
+
 ### AWS CLI
 <a name="registry-list-cli"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```bash
 aws agent-registry-control list-registries \
   --region us-east-1
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 aws bedrock-agentcore-control list-registries \
   --region us-east-1
 ```
 
+------
+
 ### AWS SDK
 <a name="registry-list-sdk"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```python
 import boto3
@@ -352,6 +427,9 @@ for registry in response['registries']:
     print(f"{registry['name']} - {registry['status']} - {registry['registryArn']}")
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```python
 import boto3
 
@@ -362,6 +440,8 @@ for registry in response['registries']:
     print(f"{registry['name']} - {registry['status']} - {registry['registryArn']}")
 ```
 
+------
+
 ## View registry details
 <a name="registry-view-details"></a>
 
@@ -369,6 +449,9 @@ for registry in response['registries']:
 <a name="registry-view-console"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 1. Open the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#).
 
@@ -392,6 +475,9 @@ for registry in response['registries']:
 
 1. To search or browse approved records in this registry, choose **Record directory** in the top-right of the page (or in the navigation pane). See [Get started with Agent Registry](registry-get-started.md) for the discovery walkthrough.
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 1. Open the [Amazon Bedrock AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#).
 
 1. In the navigation pane, under **Discover**, choose **Registry**.
@@ -410,10 +496,15 @@ for registry in response['registries']:
 
 1. The **Search API Authorization** (Inbound Authorization) section shows the current authorization type.
 
+------
+
 ### AWS CLI
 <a name="registry-view-cli"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```bash
 aws agent-registry-control get-registry \
@@ -421,11 +512,16 @@ aws agent-registry-control get-registry \
   --region us-east-1
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```bash
 aws bedrock-agentcore-control get-registry \
   --registry-id "<registryId>" \
   --region us-east-1
 ```
+
+------
 
 If the registry has a record visibility configuration, or a configuration change is pending, the response includes `recordVisibilityConfigurationState`. It shows the `current` configuration and its revision, and any `pending` change. Only the registry owner’s account receives `recordVisibilityConfigurationState`. For more information, see [Check the configuration state](registry-record-visibility-configure.md#registry-record-visibility-configure-state).
 
@@ -433,6 +529,9 @@ If the registry has a record visibility configuration, or a configuration change
 <a name="registry-view-sdk"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```python
 import boto3
@@ -447,6 +546,9 @@ print(f"Status: {response['status']}")
 print(f"ARN: {response['registryArn']}")
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```python
 import boto3
 
@@ -460,6 +562,8 @@ print(f"Status: {response['status']}")
 print(f"ARN: {response['registryArn']}")
 ```
 
+------
+
 ## Update a registry
 <a name="registry-update"></a>
 
@@ -467,6 +571,9 @@ print(f"ARN: {response['registryArn']}")
 <a name="registry-update-console"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 1. Open the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#).
 
@@ -486,6 +593,9 @@ print(f"ARN: {response['registryArn']}")
 
 1. Choose **Save changes**.
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 1. Open the [Amazon Bedrock AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#).
 
 1. In the navigation pane, under **Discover**, choose **Registry**.
@@ -501,6 +611,8 @@ print(f"ARN: {response['registryArn']}")
    1.  **Record approval** — Toggle **Auto-approval** on or off. Changes only affect records submitted after the update.
 
 1. Choose **Save changes**.
+
+------
 
 **Note**  
 Tags are not edited from the **Edit registry** page. To modify tags, go to the registry detail page, choose **Edit** in the **Tags** section, add or remove tags on the **Edit tags** page, and choose **Save changes**. (Tags are only supported in the AWS Agent Registry console.)
@@ -521,12 +633,18 @@ The **Edit registry** page doesn’t change the record visibility configuration.
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```bash
 aws agent-registry-control update-registry \
   --registry-id "<registryId>" \
   --description '{"optionalValue": "Updated description"}' \
   --region us-east-1
 ```
+
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
 
 ```bash
 aws bedrock-agentcore-control update-registry \
@@ -535,12 +653,17 @@ aws bedrock-agentcore-control update-registry \
   --region us-east-1
 ```
 
+------
+
 To replace or remove a record visibility configuration, include `--record-visibility-configuration` in the `aws agent-registry-control update-registry` command. Omit it to keep the current configuration, except when you retry a failed configuration update. For the request format, permissions, and revision preconditions, see [Add or replace a configuration](registry-record-visibility-configure.md#registry-record-visibility-configure-api).
 
 ### AWS SDK
 <a name="registry-update-sdk"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```python
 import boto3
@@ -554,6 +677,9 @@ response = client.update_registry(
 print(f"Updated: {response['name']} - Status: {response['status']}")
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```python
 import boto3
 
@@ -566,6 +692,8 @@ response = client.update_registry(
 print(f"Updated: {response['name']} - Status: {response['status']}")
 ```
 
+------
+
 ## Delete a registry
 <a name="registry-delete"></a>
 
@@ -573,6 +701,9 @@ print(f"Updated: {response['name']} - Status: {response['status']}")
 <a name="registry-delete-console"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 1. Open the [AWS Agent Registry console](https://console.aws.amazon.com/agent-registry/home?region=us-east-1#).
 
@@ -586,6 +717,9 @@ print(f"Updated: {response['name']} - Status: {response['status']}")
 
 1. Choose **Delete**.
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 1. Open the [Amazon Bedrock AgentCore console](https://console.aws.amazon.com/bedrock-agentcore/home?region=us-east-1#).
 
 1. In the navigation pane, under **Discover**, choose **Registry**.
@@ -598,6 +732,8 @@ print(f"Updated: {response['name']} - Status: {response['status']}")
 
 1. Choose **Delete**.
 
+------
+
 The registry status changes to **Deleting**. A success banner confirms when deletion completes.
 
 ### AWS CLI
@@ -605,11 +741,17 @@ The registry status changes to **Deleting**. A success banner confirms when dele
 
 **Example**  
 
+------
+#### [  AWS Agent Registry namespace ]
+
 ```bash
 aws agent-registry-control delete-registry \
   --registry-id "<registryId>" \
   --region us-east-1
 ```
+
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
 
 ```bash
 aws bedrock-agentcore-control delete-registry \
@@ -617,10 +759,15 @@ aws bedrock-agentcore-control delete-registry \
   --region us-east-1
 ```
 
+------
+
 ### AWS SDK
 <a name="registry-delete-sdk"></a>
 
 **Example**  
+
+------
+#### [  AWS Agent Registry namespace ]
 
 ```python
 import boto3
@@ -633,6 +780,9 @@ response = client.delete_registry(
 print(f"Status: {response['status']}")  # DELETING
 ```
 
+------
+#### [ Amazon Bedrock AgentCore namespace (to be deprecated) ]
+
 ```python
 import boto3
 
@@ -643,3 +793,5 @@ response = client.delete_registry(
 )
 print(f"Status: {response['status']}")  # DELETING
 ```
+
+------

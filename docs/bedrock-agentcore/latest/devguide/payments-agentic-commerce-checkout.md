@@ -30,6 +30,9 @@ In this example, the Python variable `partner_intent_data` holds the `partnerInt
 Pass `partnerIntentData` to your web page, and use your payment service provider’s own frontend. Payment details go only to the payment service provider.
 
 **Example**  
+
+------
+#### [ Amazon Pay ]
 AgentCore payments builds the Amazon Pay checkout session payload and signs it as your Solution Provider. `partnerIntentData` contains the following keys:  
 +  `merchantId`: your Amazon Pay merchant ID.
 +  `publicKeyId`: the ID of the Solution Provider public key that signed the payload.
@@ -66,6 +69,9 @@ For `LIVE` payments, serve the page from an origin that is in the **JavaScript o
 ```
 When the buyer completes checkout, Amazon Pay redirects the browser to your `returnUrl` and adds an `amazonCheckoutSessionId` query parameter, for example `https://shop.example.com/checkout/amazon-pay/return?amazonCheckoutSessionId=EXAMPLE-SESSION-ID`. You pass this value to `AuthorizePaymentIntent`.  
 If the buyer cancels on the Amazon Pay payment selection page, Amazon Pay returns the browser to the page that showed the button. AgentCore payments doesn’t set a separate cancel URL. No funds move, and the payment intent stays `INITIATED`. To let the buyer try again, show the button again. To end the checkout, call `CancelPaymentIntent`.
+
+------
+#### [ Stripe ]
 AgentCore payments finds or creates a Stripe Customer for the payment intent’s `userId`, and then creates a Stripe PaymentIntent. `partnerIntentData` contains the following keys:  
 +  `clientSecret`: the Stripe PaymentIntent client secret.
 +  `publishableKey`: your Stripe publishable key. This key is present only if you added a publishable key to the credential provider. For more information, see [Set up Stripe](payments-stripe.md).
@@ -95,6 +101,9 @@ document.querySelector('#pay').addEventListener('click', async () => {
 ```
 Pass a `return_url` to `confirmPayment`. AgentCore payments turns on automatic payment methods for the Stripe PaymentIntent, so Stripe requires a `return_url`. With `redirect: 'if_required'`, Stripe redirects the buyer only for payment methods that need a redirect. If Stripe redirects the buyer, `confirmPayment` doesn’t return on this page. In that case, call `AuthorizePaymentIntent` from your `return_url` page. Call `AuthorizePaymentIntent` only after the buyer confirms the payment. An earlier call returns a `ConflictException`.  
 For a `SETUP` payment intent, `partnerIntentData` contains `setupCheckoutUrl` instead. For more information, see [Save a payment method for later charges](payments-agentic-commerce-save-payment-method.md).
+
+------
+#### [ PayPal ]
 AgentCore payments creates a PayPal Orders v2 order. `partnerIntentData` contains its `orderId`.  
 
 1. On your web page, load the PayPal JavaScript SDK with your own PayPal client ID. For more information, see [JavaScript SDK](https://developer.paypal.com/sdk/js/) in the PayPal documentation.
@@ -103,5 +112,7 @@ AgentCore payments creates a PayPal Orders v2 order. `partnerIntentData` contain
 
 1. In the button’s `onApprove` callback, tell your backend to call `AuthorizePaymentIntent`.
 The buyer signs in to PayPal and approves the order. You don’t need to save any value from PayPal for the next step. `AuthorizePaymentIntent` takes only the payment intent ID, and AgentCore payments finds the PayPal order from the payment intent.
+
+------
 
 Next, [authorize the payment](payments-agentic-commerce-authorize-capture.md).

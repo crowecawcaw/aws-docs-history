@@ -57,12 +57,23 @@ When you include line items, the sum of `amount` × `quantity` across them, plus
 <a name="payments-agentic-commerce-create-intent-provider"></a>
 
 **Example**  
+
+------
+#### [ Amazon Pay ]
 +  `checkoutDetails.returnUrl` is required. Amazon Pay sends the buyer back to this URL with an `amazonCheckoutSessionId` query parameter.
 +  `captureStrategy` is `INSTANT` or `FUTURE`. Amazon Pay doesn’t support `SETUP`.
 +  `checkoutDetails.referenceId` is sent to Amazon Pay as custom information on the checkout session, so you can match the Amazon Pay charge to your own order.
+
+------
+#### [ Stripe ]
 +  `captureStrategy` is `INSTANT`, `FUTURE`, or `SETUP`.
 +  `checkoutDetails.referenceId` is added to the Stripe PaymentIntent as the `reference_id` metadata key. For `SETUP`, it’s added to the Checkout Session and SetupIntent metadata.
+
+------
+#### [ PayPal ]
 +  `captureStrategy` is `INSTANT` or `FUTURE`. PayPal doesn’t support `SETUP`.
 +  `checkoutDetails.referenceId` is sent to PayPal as the invoice ID. PayPal rejects an invoice ID that a completed or voided payment already used.
+
+------
 
 Next, [get buyer approval](payments-buyer-approval.md) for the payment intent.

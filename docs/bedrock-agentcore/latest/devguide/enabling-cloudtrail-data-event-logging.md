@@ -13,6 +13,9 @@ When you log data events for a trail in CloudTrail, you must use advanced event 
 
 **Example**  
 
+------
+#### [  AWS CLI ]
+
 1. To enable CloudTrail data events for gateway resources using the AWS CLI, you can run the following command in a terminal:
 
    ```bash
@@ -35,6 +38,9 @@ When you log data events for a trail in CloudTrail, you must use advanced event 
        }
      ]'
    ```
+
+------
+#### [  AWS CDK ]
 
 1. The following example demonstrates how to create a CloudTrail trail with AgentCore Gateway data events using the AWS CDK:
 
@@ -161,3 +167,5 @@ When you log data events for a trail in CloudTrail, you must use advanced event 
      }
    }
    ```
+
+------

@@ -34,6 +34,9 @@ When your agent runs with the AWS Distro for OpenTelemetry (ADOT), such as on Am
 Add the instrumentation library for the path you want to your dependencies. Use the latest available version unless you have a reason to pin.
 
 **Example**  
+
+------
+#### [ OpenTelemetry ]
 NOTE: Use version `0.61.0` or later. This is the earliest version tested with the evaluation service.  
 Add `opentelemetry-instrumentation-openai-agents` to your dependencies. The scope name emitted is `opentelemetry.instrumentation.openai_agents`.  
  `requirements.txt`:  
@@ -49,6 +52,9 @@ dependencies = [
     "opentelemetry-instrumentation-openai-agents>=0.61.0",
 ]
 ```
+
+------
+#### [ OpenInference ]
 NOTE: Use version `1.5.0` or later. This is the earliest version tested with the evaluation service.  
 Add `openinference-instrumentation-openai-agents` to your dependencies. The scope name emitted is `openinference.instrumentation.openai_agents`.  
  `requirements.txt`:  
@@ -65,6 +71,8 @@ dependencies = [
 ]
 ```
 
+------
+
 **Note**  
 Instrumentation is one step in setting up observability. To export telemetry for evaluation, complete the full setup in [Set up observability](supported-frameworks-telemetry.md#supported-frameworks-setup).
 
@@ -74,6 +82,9 @@ Instrumentation is one step in setting up observability. To export telemetry for
 The attribute used to classify spans differs between the two instrumentation libraries.
 
 **Example**  
+
+------
+#### [ OpenTelemetry ]
 The OpenTelemetry instrumentation library classifies spans using the `gen_ai.operation.name` attribute.  
 
 
@@ -83,6 +94,9 @@ The OpenTelemetry instrumentation library classifies spans using the `gen_ai.ope
 | Execute tool |  `gen_ai.operation.name` = `execute_tool`  | 
 | Inference |  `gen_ai.operation.name` = `chat`  | 
 OpenAI Agents also emits internal turn-boundary spans with `gen_ai.operation.name` = `unknown`. The evaluation service skips these.
+
+------
+#### [ OpenInference ]
 The OpenInference instrumentation library classifies spans using the `openinference.span.kind` attribute.  
 
 
@@ -92,6 +106,8 @@ The OpenInference instrumentation library classifies spans using the `openinfere
 | Execute tool |  `openinference.span.kind` = `TOOL`  | 
 | Inference |  `openinference.span.kind` = `LLM`  | 
 With the OpenInference library, the `AGENT` and `CHAIN` spans are empty structural containers: they carry no conversation content. The user prompt and agent response are reconstructed from the inference (`LLM`) spans in the same trace.
+
+------
 
 ### How evaluation fields are extracted
 <a name="openai-agents-extraction"></a>
@@ -138,6 +154,9 @@ These examples are not complete spans. They show representative data from a real
 <a name="openai-agents-examples-split-otel"></a>
 
 **Example**  
+
+------
+#### [ Invoke agent span ]
 The `gen_ai.operation.name` attribute (`invoke_agent`) identifies this as an invoke agent span.  
 
 ```json
@@ -192,6 +211,9 @@ The correlated event record carries the conversation. Each message’s `content`
   }
 }
 ```
+
+------
+#### [ Execute tool span ]
 The `gen_ai.operation.name` attribute (`execute_tool`) identifies this as an execute tool span; `gen_ai.tool.name` holds the tool name. With the OpenTelemetry library, the tool arguments and result stay on the span attributes even with split telemetry.  
 
 ```json
@@ -217,6 +239,9 @@ The `gen_ai.operation.name` attribute (`execute_tool`) identifies this as an exe
   }
 }
 ```
+
+------
+#### [ Inference span ]
 The `gen_ai.operation.name` attribute (`chat`) identifies this as an inference span. This span carries the model metadata and, in `gen_ai.tool.definitions`, the list of tools available to the agent. The conversation messages for the model call live in the correlated event record, in `body.input` and `body.output`.  
 
 ```json
@@ -273,12 +298,17 @@ The `gen_ai.operation.name` attribute (`chat`) identifies this as an inference s
 }
 ```
 
+------
+
 #### OpenInference
 <a name="openai-agents-examples-split-openinference"></a>
 
 With the OpenInference library, the invoke agent (`AGENT`) span is an empty container. AgentCore Evaluations reconstructs the user prompt and agent response from the inference (`LLM`) span, whose content lives in a correlated event record.
 
 **Example**  
+
+------
+#### [ Invoke agent span ]
 The `openinference.span.kind` attribute (`AGENT`) identifies this as an invoke agent span. The span carries no conversation content.  
 
 ```json
@@ -302,6 +332,9 @@ The `openinference.span.kind` attribute (`AGENT`) identifies this as an invoke a
   }
 }
 ```
+
+------
+#### [ Execute tool span ]
 The `openinference.span.kind` attribute (`TOOL`) identifies this as an execute tool span; `tool.name` holds the tool name. The tool arguments and result live in the correlated event record.  
 
 ```json
@@ -348,6 +381,9 @@ The `openinference.span.kind` attribute (`TOOL`) identifies this as an execute t
   }
 }
 ```
+
+------
+#### [ Inference span ]
 The `openinference.span.kind` attribute (`LLM`) identifies this as an inference span. Message roles and tool definitions are on the span attributes; the message content lives in the correlated event record. ADOT flattens the input roles to `user`, so AgentCore Evaluations uses the last plain-text input message as the user prompt. The output message is the OpenAI Response object, from which AgentCore Evaluations reads the response text.  
 
 ```json
@@ -402,6 +438,8 @@ The `openinference.span.kind` attribute (`LLM`) identifies this as an inference 
 }
 ```
 
+------
+
 ### Example spans in unified telemetry
 <a name="openai-agents-examples-unified"></a>
 
@@ -414,6 +452,9 @@ These examples are not complete spans. They show representative data from a real
 <a name="openai-agents-examples-unified-otel"></a>
 
 **Example**  
+
+------
+#### [ Invoke agent span ]
 The `gen_ai.input.messages` attribute holds the user prompt, and the `gen_ai.output.messages` attribute holds the agent response. Both are OpenAI parts-format arrays.  
 
 ```json
@@ -439,6 +480,9 @@ The `gen_ai.input.messages` attribute holds the user prompt, and the `gen_ai.out
   }
 }
 ```
+
+------
+#### [ Execute tool span ]
 The `gen_ai.tool.call.arguments` attribute holds the tool arguments, and the `gen_ai.tool.call.result` attribute holds the tool result.  
 
 ```json
@@ -463,6 +507,9 @@ The `gen_ai.tool.call.arguments` attribute holds the tool arguments, and the `ge
   }
 }
 ```
+
+------
+#### [ Inference span ]
 The `gen_ai.operation.name` attribute (`chat`) identifies this as an inference span. The model metadata and the `gen_ai.tool.definitions` attribute (the list of tools available to the agent) stay inline on the span.  
 
 ```json
@@ -491,10 +538,15 @@ The `gen_ai.operation.name` attribute (`chat`) identifies this as an inference s
 }
 ```
 
+------
+
 #### OpenInference
 <a name="openai-agents-examples-unified-openinference"></a>
 
 **Example**  
+
+------
+#### [ Execute tool span ]
 The `input.value` attribute holds the tool arguments, and the `output.value` attribute holds the tool result.  
 
 ```json
@@ -519,6 +571,9 @@ The `input.value` attribute holds the tool arguments, and the `output.value` att
   }
 }
 ```
+
+------
+#### [ Inference span ]
 The message content is inline on the indexed attributes. The `llm.input_messages.*` attributes hold the system prompt and user prompt, and the `llm.output_messages.*` attributes hold the agent response. AgentCore Evaluations reconstructs the user prompt and agent response from this span and backfills the empty invoke agent (`AGENT`) span.  
 
 ```json
@@ -548,6 +603,8 @@ The message content is inline on the indexed attributes. The `llm.input_messages
 }
 ```
 
+------
+
 ## TypeScript agent support
 <a name="openai-agents-typescript"></a>
 
@@ -559,6 +616,9 @@ A TypeScript OpenAI Agents agent emits the same span types, identifying attribut
 Add the instrumentation library for the convention you want to your TypeScript dependencies. Use the latest available version unless you have a reason to pin.
 
 **Example**  
+
+------
+#### [ ADOT (OpenTelemetry) ]
 For TypeScript agents on ADOT, add the AWS Distro Node autoinstrumentation package (`@aws/aws-distro-opentelemetry-node-autoinstrumentation`) to your dependencies. It includes the built-in OpenAI Agents instrumentation, which activates at startup and emits the scope name `@aws/aws-distro-opentelemetry-instrumentation-openai-agents`.  
  `package.json`:  
 
@@ -569,6 +629,9 @@ For TypeScript agents on ADOT, add the AWS Distro Node autoinstrumentation packa
   }
 }
 ```
+
+------
+#### [ OpenInference ]
 Add `@arizeai/openinference-instrumentation-openai-agents` to your dependencies. The scope name emitted is `@arizeai/openinference-instrumentation-openai-agents`.  
  `package.json`:  
 
@@ -579,6 +642,8 @@ Add `@arizeai/openinference-instrumentation-openai-agents` to your dependencies.
   }
 }
 ```
+
+------
 
 **Note**  
 Instrumentation is one step in setting up observability. To export telemetry for evaluation, complete the full setup in [Set up observability](supported-frameworks-telemetry.md#supported-frameworks-setup).
@@ -607,6 +672,9 @@ These examples are not complete spans. They show representative data from a real
 With the ADOT-native library (from the AWS Distro Node autoinstrumentation package `@aws/aws-distro-opentelemetry-node-autoinstrumentation`, emitting the scope name `@aws/aws-distro-opentelemetry-instrumentation-openai-agents`), the invoke agent span is a structural container and the conversation content lives on the inference (`chat`) span, in the parts-format `gen_ai.input.messages` and `gen_ai.output.messages` attributes. AgentCore Evaluations reconstructs the user prompt and agent response from the inference span.
 
 **Example**  
+
+------
+#### [ Invoke agent span ]
 The `gen_ai.operation.name` attribute (`invoke_agent`) identifies this as an invoke agent span. The span carries the agent name and tool list but no conversation content.  
 
 ```json
@@ -631,6 +699,9 @@ The `gen_ai.operation.name` attribute (`invoke_agent`) identifies this as an inv
   }
 }
 ```
+
+------
+#### [ Execute tool span ]
 The `gen_ai.operation.name` attribute (`execute_tool`) identifies this as an execute tool span; `gen_ai.tool.name` holds the tool name. The `gen_ai.tool.call.arguments` and `gen_ai.tool.call.result` attributes hold the tool arguments and result.  
 
 ```json
@@ -656,6 +727,9 @@ The `gen_ai.operation.name` attribute (`execute_tool`) identifies this as an exe
   }
 }
 ```
+
+------
+#### [ Inference span ]
 The `gen_ai.operation.name` attribute (`chat`) identifies this as an inference span. The `gen_ai.input.messages` and `gen_ai.output.messages` attributes hold the conversation in the parts-format, `gen_ai.system_instructions` holds the system prompt, and `gen_ai.tool.definitions` lists the tools available to the agent.  
 
 ```json
@@ -686,12 +760,17 @@ The `gen_ai.operation.name` attribute (`chat`) identifies this as an inference s
 }
 ```
 
+------
+
 #### OpenInference
 <a name="openai-agents-examples-typescript-openinference"></a>
 
 With the OpenInference JS library, the invoke agent (`AGENT`) and turn (`CHAIN`) spans are empty containers. AgentCore Evaluations reconstructs the user prompt and agent response from the inference (`LLM`) span, whose messages are on the indexed `llm.input_messages.*` and `llm.output_messages.*` attributes.
 
 **Example**  
+
+------
+#### [ Invoke agent span ]
 The `openinference.span.kind` attribute (`AGENT`) identifies this as an invoke agent span. The span carries no conversation content.  
 
 ```json
@@ -715,6 +794,9 @@ The `openinference.span.kind` attribute (`AGENT`) identifies this as an invoke a
   }
 }
 ```
+
+------
+#### [ Execute tool span ]
 The `openinference.span.kind` attribute (`TOOL`) identifies this as an execute tool span; `tool.name` holds the tool name. The `input.value` and `output.value` attributes hold the tool arguments and result.  
 
 ```json
@@ -739,6 +821,9 @@ The `openinference.span.kind` attribute (`TOOL`) identifies this as an execute t
   }
 }
 ```
+
+------
+#### [ Inference span ]
 The `openinference.span.kind` attribute (`LLM`) identifies this as an inference span. The `llm.input_messages.*` attributes hold the system prompt and user prompt, the `llm.output_messages.*` attributes hold the agent response, and the `llm.tools.*.tool.json_schema` attributes hold the tool definitions. AgentCore Evaluations reconstructs the user prompt and agent response from this span and backfills the empty invoke agent (`AGENT`) span.  
 
 ```json
@@ -768,3 +853,5 @@ The `openinference.span.kind` attribute (`LLM`) identifies this as an inference 
   }
 }
 ```
+
+------

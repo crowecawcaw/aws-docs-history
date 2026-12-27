@@ -71,6 +71,9 @@ If the agent’s caller does not have a JWT identifying the end user, request a 
 The examples below illustrate using the AgentCore SDK for Python or Rust to retrieve a workload access token using these two methods:
 
 **Example**  
+
+------
+#### [ Python ]
 The following Python example retrieves a workload access token with the `IdentityClient`:  
 
 ```
@@ -82,6 +85,9 @@ workload_access_token= identity_client.get_workload_access_token(workload_name= 
 # Use this when a JWT is not available. The platform does not verify this string.
 workload_access_token= identity_client.get_workload_access_token(workload_name= “my-demo-agent”, user_id= “insert-user-name-or-identifier”)
 ```
+
+------
+#### [ Rust ]
 The following Rust example retrieves a workload access token with the client that `IdentityClient::data_plane` returns:  
 
 ```rust
@@ -118,6 +124,8 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     Ok(())
 }
 ```
+
+------
 
 ## Security controls for `GetWorkloadAccessTokenForUserId` API
 <a name="security-controls-getuserid-api"></a>

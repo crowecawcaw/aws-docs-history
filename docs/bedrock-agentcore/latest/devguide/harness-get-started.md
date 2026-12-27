@@ -14,6 +14,9 @@ You can use the harness through the [AgentCore CLI](https://github.com/aws/agent
 <a name="harness-get-started-options"></a>
 
 **Example**  
+
+------
+#### [  AWS CLI/boto3 ]
 Create the harness with a name and execution role:  
 
 ```bash
@@ -51,6 +54,9 @@ for event in response["stream"]:
     elif "runtimeClientError" in event:
         print(f"\nError: {event['runtimeClientError']['message']}")
 ```
+
+------
+#### [ AgentCore CLI ]
 Create a harness project. The CLI sets the harness model to Anthropic Claude Sonnet 5.5 on Amazon Bedrock (`global.anthropic.claude-sonnet-5-5`):  
 
 ```bash
@@ -73,6 +79,9 @@ agentcore invoke --harness MyResearchAgent --session-id "$(uuidgen)"
 ```
 For project names of up to 15 characters, the harness has the same name as the project. For longer names, run `agentcore status` to see the harness name.  
 To add another harness to an existing project, use `agentcore add harness`.
+
+------
+#### [ Interactive ]
 Run `agentcore create` without flags to launch the interactive wizard:  
 
 ```bash
@@ -97,6 +106,8 @@ To create a standalone harness without a project, run `agentcore harness create`
 
 ![Configuring a standalone harness and reviewing its model, memory, tools, and system prompt.](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/images/tui/harness-create.gif)
 
+
+------
 
 That’s all you need to get a harness running. The following sections cover everything you can configure.
 
