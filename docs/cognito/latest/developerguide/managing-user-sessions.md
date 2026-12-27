@@ -44,6 +44,14 @@ Session tracking is off by default. To use session management, you must opt in b
 
 Session tracking requires the user pool to be in the [Essentials or Plus feature plan](cognito-sign-in-feature-plans.md). If you try to enable session tracking on a pool in an ineligible tier, the operation returns `FeatureUnavailableInTierException`. If you downgrade a user pool with session tracking enabled to the Lite feature plan, Amazon Cognito returns an error. Disable session tracking before you downgrade.
 
+### Domain and app client requirements
+<a name="managing-user-sessions-requirements"></a>
+
+The following conditions also affect session tracking:
++ If your user pool has a domain, the domain must use the managed login branding version (`ManagedLoginVersion` 2). You can't turn on session tracking while a domain uses the classic hosted UI branding version (`ManagedLoginVersion` 1). While session tracking is on, you can't change a domain to the classic hosted UI or create a classic hosted UI domain.
++ Amazon Cognito creates token sessions only for app clients that have token revocation turned on. For an app client without token revocation, Amazon Cognito tracks only the SSO session, and the tokens don't have a `sid` claim. For more information, see [Ending user sessions with token revocation](token-revocation.md).
++ Token sessions that started before you turned on session tracking appear in session lists after their next token refresh, if the app client has token revocation turned on. Managed login sessions from that time aren't tracked: their session cookie keeps working until it expires, and the user gets a tracked session the next time they sign in.
+
 ### Configure pool-level settings
 <a name="managing-user-sessions-pool-settings"></a>
 

@@ -26,6 +26,52 @@ For changes to this guide that don't change the service, see [Document history](
 ## December 2026
 <a name="whats-new-2026-12"></a>
 
+### Share managed login styles and terms documents between app clients
+<a name="whats-new-2026-12-23-shared-branding"></a>
+
+New · User pools, Managed login · Essentials, Plus · December 23, 2026
+
+You can now assign one managed login branding style and one set of terms documents to up to 100 app clients in a user pool. When you update a shared style or set of terms documents, the change applies to every app client that displays it.
+
+To change the style of an app client, assign a different style with `AssociateManagedLoginBranding`. You no longer need to delete and re-create the style.
+
+See [Assign, update, and delete styles](cognito-user-pools-managed-login.md#managed-login-branding-update), [Share one set of terms documents between app clients](managed-login-terms-documents.md#managed-login-terms-documents-share), and the [What's New post](https://aws.amazon.com/about-aws/whats-new/2026/12/cognito-shared-branding/) on the AWS website.
+
+### Reset passwords without sending a code
+<a name="whats-new-2026-12-22-admin-reset-suppress"></a>
+
+New · User pools · December 22, 2026
+
+You can now reset a user's password as an administrator without sending them a password-reset code. Set `MessageAction` to `SUPPRESS` in an `AdminResetUserPassword` request. Amazon Cognito moves the user to the `RESET_REQUIRED` status, and the user must set a new password before they can sign in. Amazon Cognito sends them a code when they start self-service password recovery.
+
+The user must still have a verified email address or phone number. When you omit `MessageAction` or set it to `SEND`, `AdminResetUserPassword` sends a code as before.
+
+See [Password reset and recovery](managing-users-passwords.md#user-pool-password-reset-and-recovery).
+
+### Local testing with AWS Emulator
+<a name="whats-new-2026-12-21-aws-emulator"></a>
+
+New · User pools · December 21, 2026
+
+You can now test applications that use Amazon Cognito user pools on your own computer or in a continuous integration (CI) environment with AWS Emulator, without an AWS account. Use the same AWS CLI and AWS SDK calls that you use with AWS. You can create user pools and app clients, get user and machine-to-machine (M2M) tokens to test your API, and test sign-up, password reset, and MFA flows without sending email or SMS messages.
+
+AWS Emulator is available at no additional charge. It's for building and testing, not for production or security testing.
+
+See [Testing your application locally with AWS Emulator](cognito-test-locally.md) and the [What's New post](https://aws.amazon.com/about-aws/whats-new/2026/11/aws-emulator-now-available/) on the AWS website.
+
+### Amazon Cognito Identity SDK for JavaScript version 10
+<a name="whats-new-2026-12-14-identity-js-v10"></a>
+
+New · User pools · December 14, 2026
+
+Version 10 of the Amazon Cognito Identity SDK for JavaScript (`amazon-cognito-identity-js`) adds sign-up, sign-in, and session management for user pools to browser, Node.js server, and React Native apps with one library. It doesn't depend on the AWS SDKs or Amplify, and its method names follow Amplify JavaScript v6.
+
+Version 10 supports passkeys, choice-based sign-in, email one-time passwords, MFA with authenticator apps, and failover between multi-Region replicas. On a server, it supports app clients with a client secret and keeps user sessions in HttpOnly cookies.
+
+Version 10 replaces the version 6 API, and you must update your code when you upgrade. Your users stay signed in, because version 10 reads the sessions that version 6 stored. See [Migrating from version 6](https://github.com/aws/amazon-cognito-identity-js#migrating-from-version-6) on GitHub.
+
+See [Authentication with the Amazon Cognito Identity SDK for JavaScript](cognito-integrate-apps.md#cognito-integrate-apps-identity-js) and the [What's New post](https://aws.amazon.com/about-aws/whats-new/2026/12/cognito-js-sdk-v10/) on the AWS website.
+
 ### Amazon Pinpoint analytics for user pool app clients
 <a name="whats-new-2026-12-14-pinpoint-analytics"></a>
 
@@ -38,6 +84,17 @@ Amazon Pinpoint analytics didn't move to AWS End User Messaging. Only the SMS, v
 **What you need to do:** Remove `AnalyticsConfiguration` from the `CreateUserPoolClient` and `UpdateUserPoolClient` requests in your applications, AWS CloudFormation templates, and other automation. To monitor sign-up and sign-in activity, use [user pool metrics in CloudWatch](metrics-for-cognito-user-pools.md).
 
 See [Using Amazon Pinpoint for user pool analytics](cognito-user-pools-pinpoint-integration.md).
+
+### Higher default quota for users in a user pool
+<a name="whats-new-2026-12-14-users-quota"></a>
+
+Changed · User pools · December 14, 2026
+
+The default quota for users in each user pool is now 1 billion, up from 40 million. To request a higher quota, contact your account team.
+
+**What you need to do:** Nothing. The higher default applies to your user pools automatically.
+
+See [Resource quotas](quotas.md#resource-quotas-cup).
 
 ## November 2026
 <a name="whats-new-2026-11"></a>
@@ -426,7 +483,7 @@ New · Managed login · Essentials, Plus · October 2, 2025
 
 You can now add links to your terms of use and privacy policy to managed login sign-up pages.
 
-See [Terms documents](cognito-user-pools-managed-login.md#managed-login-terms-documents) and the [What's New post](https://aws.amazon.com/about-aws/whats-new/2025/10/amazon-cognito-terms-use-privacy-policy-documents-managed-login).
+See [Terms documents](managed-login-terms-documents.md) and the [What's New post](https://aws.amazon.com/about-aws/whats-new/2025/10/amazon-cognito-terms-use-privacy-policy-documents-managed-login).
 
 ## August 2025
 <a name="whats-new-2025-08"></a>

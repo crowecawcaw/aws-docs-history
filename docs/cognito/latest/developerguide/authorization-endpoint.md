@@ -85,7 +85,7 @@ A random value that you can add to the request. The nonce value that you provide
 
 **`lang`**  
 Optional.  
-The language that you want to display user-interactive pages in. Managed login pages can be localized, but hosted UI (classic) pages can't. For more information, see [Managed login localization](cognito-user-pools-managed-login.md#managed-login-localization).
+The language that you want to display user-interactive pages in. Managed login pages can be localized, but hosted UI (classic) pages can't. For more information, see [Managed login localization](managed-login-localization.md).
 
 **`login_hint`**  
 Optional.  
@@ -341,9 +341,6 @@ Amazon Cognito might deny your request. Negative requests come with an HTTP erro
 
 ## Example: Step-up authentication request
 <a name="authorization-endpoint-step-up"></a>
-
-**Note**  
-Authentication levels with ACR and AMR claims is rolling out gradually. This feature might not yet be available to your user pool. If the behavior described here isn't available, check back later as the rollout continues.
 
 Amazon Cognito supports step-up authentication with managed login. It isn't supported in the hosted UI (classic). With the hosted UI (classic), Amazon Cognito silently ignores `acr_values` and `max_age`, and tokens contain default `acr` and `amr` values. For example, local users receive level 1 even if they completed MFA. If your application relies on ACR and AMR, use managed login. For more information, see [Hosted UI (classic) behavior](cognito-user-pools-step-up-authentication.md#cognito-user-pools-step-up-hosted-ui-classic).
 

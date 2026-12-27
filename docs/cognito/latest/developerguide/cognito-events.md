@@ -31,6 +31,9 @@ When configuring a Amazon Cognito Sync trigger outside of the console, you must 
 **Example Lambda Resource-Based Policy**  
 The following AWS Lambda resource-based policy grants Amazon Cognito a limited ability to invoke a Lambda function. Amazon Cognito can only invoke the function on behalf of the identity pool in the `aws:SourceArn` condition and the account in the `aws:SourceAccount` condition.  
 
+   ------
+   #### [ JSON ]
+
 ****  
 
    ```json
@@ -58,6 +61,8 @@ The following AWS Lambda resource-based policy grants Amazon Cognito a limited a
        ]
    }
    ```
+
+   ------
 
 1. On the Configure function screen, enter a name and description for your function. Leave Runtime set to "Node.js." Leave the code unchanged for our example. The default example makes no changes to the data being synced. It only logs the fact that the Amazon Cognito Sync Trigger event occurred. Leave Handler name set to "index.handler." For Role, select an IAM role that grants your code permission to access AWS Lambda. To modify roles, see the IAM console. Leave Advanced settings unchanged. Click Next.
 

@@ -26,6 +26,7 @@ The Amazon Cognito user pools API shares its namespace with several classes of A
 + [Authentication with the Amazon Cognito Identity SDK for JavaScript](#cognito-integrate-apps-identity-js)
 + [Authentication with AWS SDKs](#amazon-cognito-authentication-with-sdks)
 + [How authentication works with Amazon Cognito](cognito-how-to-authenticate.md)
++ [Testing your application locally with AWS Emulator](cognito-test-locally.md)
 + [Using this service with an AWS SDK](sdk-general-information-section.md)
 + [Authorization with Amazon Verified Permissions](amazon-cognito-authorization-with-avp.md)
 

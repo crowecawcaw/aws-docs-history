@@ -19,7 +19,7 @@ Choose [choice-based authentication](authentication-flows-selection-sdk.md#authe
 Choose [client-based authentication](authentication-flows-selection-sdk.md#authentication-flows-selection-client) when your application already knows how the user will sign in and declares the flow up front, for example `USER_SRP_AUTH`. Client-based authentication is the only way to use the [custom authentication](amazon-cognito-user-pools-authentication-flow-methods.md#amazon-cognito-user-pools-authentication-flow-methods-custom) and [refresh token](amazon-cognito-user-pools-authentication-flow-methods.md#amazon-cognito-user-pools-authentication-flow-methods-refresh) flows.
 
 **Prerequisites for choice-based authentication**  
-Choice-based authentication applies to both managed login and the AWS SDKs. To use it, add `ALLOW_USER_AUTH` to the allowed authentication flows of your app client. The passwordless and passkey methods additionally require a [managed login domain](managed-login-branding.md) and a [feature plan](cognito-sign-in-feature-plans.md) above the **Lite** tier (Essentials or Plus).
+Choice-based authentication applies to both managed login and the AWS SDKs. To use it, add `ALLOW_USER_AUTH` to the allowed authentication flows of your app client. The passwordless and passkey methods additionally require a [managed login domain](cognito-set-up-sign-in-surface.md#managed-login-branding-choose) and a [feature plan](cognito-sign-in-feature-plans.md) above the **Lite** tier (Essentials or Plus).
 
 **Topics**
 + [Application-specific settings with app clients](user-pool-settings-client-apps.md)

@@ -9,11 +9,10 @@ If your next priority is to examine and apply application security options in yo
 Amazon Cognito has feature plans that add functional and security options when you opt in to higher tiers. You can start with the *Lite* plan, add advanced authentication and authorization options with the *Essentials* plan, and add automated-reasoning security guardrails with the *Plus* plan. For more information, see [User pool feature plans](cognito-sign-in-feature-plans.md).
 
 The following are some additional Amazon Cognito user pools features:
-+ [Apply branding to managed login pages](managed-login-branding.md)
++ [Branding editor](managed-login-brandingeditor.md)
 + [Adding MFA to a user pool](user-pool-settings-mfa.md)
 + [Advanced security with threat protection](cognito-user-pool-settings-threat-protection.md)
 + [Customizing user pool workflows with Lambda triggers](cognito-user-pools-working-with-lambda-triggers.md)
-+ [Using Amazon Pinpoint for user pool analytics](cognito-user-pools-pinpoint-integration.md)
 
 For an overview of Amazon Cognito authentication and authorization models, see [How authentication works with Amazon Cognito](cognito-how-to-authenticate.md).
 

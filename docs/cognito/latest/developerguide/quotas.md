@@ -381,7 +381,9 @@ The following quotas describe the maximum number or length of items that you can
 | Users per user pool | 1,000,000,000 | Yes | Contact your account team. | 
 | Total combined changes in pre token generation Lambda trigger[1](#cognito-resource-quotas-claims-note) | 5,000 | Yes | Contact your account team. | 
 | Managed login branding styles per user pool | 20 | No | N/A | 
+| App clients per managed login branding style | 100 | No | N/A | 
 | Managed login terms documents per user pool | 40 | No | N/A | 
+| App clients per managed login terms document | 100 | No | N/A | 
 | Custom attributes per user pool | 50 | No | N/A | 
 | Characters per attribute | 2,048 bytes | No | N/A | 
 | Characters in custom attribute name | 20 | No | N/A | 
@@ -420,7 +422,8 @@ The following quotas describe the available settings for the duration of authent
 | ID token | 5 minutes – 1 day | 
 | Refresh token | 1 hour – 3,650 days | 
 | Access token | 5 minutes – 1 day | 
-| Hosted UI session cookie | 1 hour | 
+| Hosted UI (classic) session cookie | 1 hour | 
+| Managed login session cookie | 1 hour. With session tracking turned on, 0 minutes to 90 days for each app client (default 60 minutes). For more information about session duration for each app client, see [Configure per-client SSO session validity](managing-user-sessions.md#managing-user-sessions-client-settings). | 
 | Authentication session token | 3 minutes – 15 minutes | 
 
 ### Amazon Cognito user pools code security resource quotas (non-adjustable)

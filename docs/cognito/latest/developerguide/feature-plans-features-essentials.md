@@ -10,7 +10,7 @@ The sections that follows present a brief overview of the features that you can 
 + Access token customization: [Pre token generation Lambda trigger](user-pool-lambda-pre-token-generation.md)
 + Email MFA: [SMS and email message MFA](user-pool-settings-mfa-sms-email-message.md)
 + Password history: [Passwords, account recovery, and password policies](managing-users-passwords.md)
-+ Enhanced UI: [Apply branding to managed login pages](managed-login-branding.md)
++ Enhanced UI: [Branding editor](managed-login-brandingeditor.md)
 + Session management: [Managing user sessions](managing-user-sessions.md)
 + Step-up authentication: [Authentication levels with ACR and AMR claims](cognito-user-pools-step-up-authentication.md)
 + Token exchange: [Exchanging tokens for downstream services](cognito-user-pools-token-exchange.md)

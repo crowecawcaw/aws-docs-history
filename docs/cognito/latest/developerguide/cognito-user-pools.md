@@ -94,7 +94,7 @@ To set up managed login, complete these prerequisites in order:
 
 1. Add a user pool domain (a prefix domain or a custom domain). See [Configuring a user pool domain](cognito-user-pools-assign-domain.md).
 
-1. Create an app client and set its branding version and return URL. See [User pool managed login](cognito-user-pools-managed-login.md).
+1. Create an app client and set its return URL, and set the branding version on your user pool domain. See [User pool managed login](cognito-user-pools-managed-login.md).
 
 **Related topics**
 + [User pool managed login](cognito-user-pools-managed-login.md)

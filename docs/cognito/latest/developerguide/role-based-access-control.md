@@ -82,7 +82,7 @@ Lambda functions use resource-based policy, where the policy is attached directl
 
 For users who log in through Amazon Cognito user pools, roles can be passed in the ID token that was assigned by the user pool. The roles appear in the following claims in the ID token:
 + The `cognito:preferred_role` claim is the role ARN.
-+ The `cognito:roles` claim is a comma-separated string containing a set of allowed role ARNs.
++ The `cognito:roles` claim is an array containing a set of allowed role ARNs.
 
 The claims are set as follows:
 + The `cognito:preferred_role` claim is set to the role from the group with the best (lowest) `Precedence` value. If there is only one allowed role, `cognito:preferred_role` is set to that role. If there are multiple roles and no single role has the best precedence, this claim is not set.

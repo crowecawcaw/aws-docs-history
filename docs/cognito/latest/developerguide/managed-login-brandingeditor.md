@@ -1,8 +1,8 @@
 
 
-# The branding editor and customizing managed login
+# Branding editor
 
-The branding editor is a visual design and editing tool for your managed login webpages. It's built into the Amazon Cognito console. In the branding editor, you start with a preview of your login pages and can proceed into a quick-setup option or a detailed view with advanced options. You can modify and preview style parameters or add a custom background image and logo. You can configure light mode and dark mode.
+With the branding editor, you can visually design and edit the managed login pages of your Amazon Cognito user pool. It's built into the Amazon Cognito console. In the branding editor, you start with a preview of your login pages and can proceed into a quick-setup option or a detailed view with advanced options. You can modify and preview style parameters or add a custom background image and logo. You can configure light mode and dark mode.
 
 ![A preview of the branding editor visual editor for Amazon Cognito user pools.](https://docs.aws.amazon.com/cognito/latest/developerguide/images/hosted-ui-customization-editor-preview.png)
 
@@ -13,21 +13,13 @@ To begin, create a style that you can apply to your user pool or an app client.
 
 1. [Create a domain](cognito-user-pools-assign-domain.md) from the **Domain** tab, or update your existing domain. Under **Branding version**, set your domain to use **Managed login**.
 
-1. Delete the existing app client style, if any.
-
-   1. In the **App clients** menu, select your app client.
-
-   1. Under **Managed login style**, select the style assigned to your app client.
-
-   1. Choose **Delete style**. Confirm your selection.
-
 1. Navigate to the **Managed login** menu in your user pool. If you haven't already, follow the prompt to select a [feature plan](cognito-sign-in-feature-plans.md) that includes managed login. You can also select **Preview this feature** if you want to check out the branding editor without making changes.
 
 1. Under **Styles**, choose **Create a style**.
 
-1. Choose the app client that you want to assign your style to and select **Create**. You can also create a new app client.
+1. Enter a **Style name**, choose the app clients that you want to display your style, and select **Create**. You can choose more than one app client, create a new one, or create the style without app clients.
 
-1. The Amazon Cognito console launches the branding editor.
+1. The Amazon Cognito console launches the branding editor. When your style has more than one app client, choose the app client that the preview and the editor represent. Your edits apply to the style itself, so they affect every app client that displays it.
 
 1. Choose a tab where you want to start editing, or select **Launch editor** and enter [quick setup](#branding-designer-quick-setup). The following tabs are available:  
 **Preview**  
@@ -42,7 +34,7 @@ Configure styles for headers, footers, and individual UI elements.
 ## Text and localization
 <a name="branding-designer-loc"></a>
 
-You can't modify or localize text in the branding editor. Instead, add a `lang` query parameter to the URL that you distribute to users. This parameters causes your managed login pages to be localized into one of several available languages. For more information, see [Managed login localization](cognito-user-pools-managed-login.md#managed-login-localization). 
+You can't modify or localize text in the branding editor. Instead, add a `lang` query parameter to the URL that you distribute to users. This parameters causes your managed login pages to be localized into one of several available languages. For more information, see [Managed login localization](managed-login-localization.md). 
 
 ## Quick setup
 <a name="branding-designer-quick-setup"></a>
@@ -167,7 +159,9 @@ Styles for the text around form inputs.
 
 You can also apply branding to a managed login style with the API operations [CreateManagedLoginBranding](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_CreateManagedLoginBranding.html) and [UpdateManagedLoginBranding](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateManagedLoginBranding.html). These operations are ideal for creating identical or slightly modified versions of a branding style for another app client or user pool. Query the managed login branding of an existing style with the API operation [DescribeManagedLoginBranding](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DescribeManagedLoginBranding.html), then modify the output as needed and apply it to another resource.
 
-The `UpdateManagedLoginBranding` operation doesn't change the app client that your style is applied to. It only updates the existing style that's assigned to an app client. To completely replace the style for an app client, delete the existing style with [DeleteManagedLoginBranding](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DeleteManagedLoginBranding.html) and assign a new style with `CreateManagedLoginBranding`. In the Amazon Cognito console, the same is true: you must delete the existing style and create a new one.
+For more information about how to assign styles to app clients, see [Assign, update, and delete styles](cognito-user-pools-managed-login.md#managed-login-branding-update).
+
+To work with the styles in a user pool, list them with [ListManagedLoginBrandings](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ListManagedLoginBrandings.html). The response has a summary of each style, including the `ManagedLoginBrandingName` that you set in your create or update request. Give your styles names that describe the applications they serve, for example `retail-apps`, so that you can tell them apart in the response. To find the app clients that display a style, pass its ID to [ListManagedLoginBrandingAssociations](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_ListManagedLoginBrandingAssociations.html).
 
 Setting up managed login branding in an API or SDK request requires that your settings be embedded in a JSON file that's converted to a `Document` datatype. The following is guidance for images that you can add and for generating programmatic requests to configure a branding style.
 

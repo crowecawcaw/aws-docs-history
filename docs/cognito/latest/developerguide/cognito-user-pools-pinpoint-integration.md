@@ -62,7 +62,7 @@ For all AWS Regions except those in the preceding table, Amazon Cognito can only
 ### Specifying Amazon Pinpoint analytics settings (AWS Management Console)
 <a name="cognito-user-pools-pinpoint-integration-console"></a>
 
-You can configure your Amazon Cognito user pool to send analytics data to Amazon Pinpoint. Amazon Cognito only sends analytics data to Amazon Pinpoint for local users. After you configure your user pool to associate with a Amazon Pinpoint project, you must include `AnalyticsMetadata` in your API requests. For more information, see [Integrating your app with Amazon Pinpoint](#cognito-user-pools-pinpoint-integration-client).
+Amazon Cognito no longer sends analytics data to Amazon Pinpoint. These analytics settings have no effect. Amazon Cognito only sends analytics data to Amazon Pinpoint for local users. After you configure your user pool to associate with a Amazon Pinpoint project, you must include `AnalyticsMetadata` in your API requests. For more information, see [Integrating your app with Amazon Pinpoint](#cognito-user-pools-pinpoint-integration-client).
 
 **To specify analytics settings**
 

@@ -8,8 +8,6 @@ You can create multiple apps for a user pool. An app client might be linked to t
 
 You can apply settings for the following user pool features at the app client level:
 
-1. [Analytics](cognito-user-pools-pinpoint-integration.md)
-
 1. [Managed login](cognito-user-pools-managed-login.md) IdPs, grant types, callback URLs, and customization
 
 1. [Resource servers and custom scopes](cognito-user-pools-define-resource-servers.md)

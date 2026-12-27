@@ -53,6 +53,7 @@ A point-in-time recovery reverts changes to user data that occurred between the 
 
 Point-in-time recovery restores the following user data:
 + User profiles, including standard and custom attribute values
++ Whether each user is enabled or disabled. A user that you disabled after the recovery point is enabled again, and a user that you enabled after the recovery point is disabled again.
 + Groups and group memberships
 + Passwords of re-created users. When Amazon Cognito re-creates a user that was deleted after the recovery point, it also restores the password of the user.
 + User MFA settings, including authenticator app (TOTP) MFA
@@ -60,6 +61,9 @@ Point-in-time recovery restores the following user data:
 
 **Note**  
 Point-in-time recovery doesn't revert password changes. Users who changed their password after the recovery point keep their existing password. To require users to reset their password after a recovery, use the [AdminResetUserPassword](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminResetUserPassword.html) API operation.
+
+**Important**  
+If you disabled or deleted users after the recovery point, for example to contain compromised accounts, the recovery enables or re-creates them. Users that you disabled keep any password that was set after the recovery point, and re-created users get back the password they had at the recovery point. After the recovery completes, check these users against your incident timeline. Disable them again with [AdminDisableUser](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminDisableUser.html), and sign them out with [AdminUserGlobalSignOut](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AdminUserGlobalSignOut.html).
 
 The following resources and settings aren't restored and keep their current state after a recovery:
 + User pool configuration, including the attribute schema, password and MFA policies, Lambda triggers, message templates, threat protection settings, and multi-Region replication settings
